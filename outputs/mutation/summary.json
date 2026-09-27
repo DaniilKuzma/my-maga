@@ -1,0 +1,2863 @@
+{
+ "checkers": {
+  "B1": "answer text at coordinates equals some gold answer after SQuAD normalisation (is_legal analogue)",
+  "B2": "B1 + same answer count, compared by index",
+  "C": "scripts/check_qa_export.py validate (frozen)"
+ },
+ "code_sha256": {
+  "scripts/baseline_answer_check.py": "056e5daf3b931bdd24c1363b9eb6d98c63963022930daf88d9c3bdcdc4937948",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+  "scripts/mutation_checker.py": "278c8a8b9e011088ab9d042227e8509ecab0914105a3e659802591408c40254c"
+ },
+ "corpora": {
+  "sberquad": {
+   "annotations": 963,
+   "false_alarm_ids": {
+    "B1": [],
+    "B2": [],
+    "C": []
+   },
+   "false_alarms_on_originals": {
+    "B1": 0,
+    "B2": 0,
+    "C": 0
+   },
+   "mutants": {
+    "M01_start_plus_1": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 963,
+      "B2": 963,
+      "C": 963
+     },
+     "detected": {
+      "B1": 940,
+      "B2": 940,
+      "C": 963
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 23,
+      "B2": 23,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "246:argument_group_move:e573c233562ca5c4baccec3b919c40bbf0fc4707bfad4275348404316496e3ed",
+       "348:argument_group_move:bccf83c81e87c82200032401bafa2061832ba3bf2b2cf7c8a7dd2727640e6e86",
+       "348:argument_group_move:3287e7bb50b35ea728ef16c7d021641ac53092fe68722729c9454422d3705d2f",
+       "994:argument_group_move:c24872e519fc8e0d6148b75fed0b930367b83f733dec7decc2b0d9912a3c4981",
+       "1348:time_group_move:90a6b61511bd18179e5e8e152be49f77395dabea0935a27bcc110ed6c9a10381"
+      ],
+      "B2": [
+       "246:argument_group_move:e573c233562ca5c4baccec3b919c40bbf0fc4707bfad4275348404316496e3ed",
+       "348:argument_group_move:bccf83c81e87c82200032401bafa2061832ba3bf2b2cf7c8a7dd2727640e6e86",
+       "348:argument_group_move:3287e7bb50b35ea728ef16c7d021641ac53092fe68722729c9454422d3705d2f",
+       "994:argument_group_move:c24872e519fc8e0d6148b75fed0b930367b83f733dec7decc2b0d9912a3c4981",
+       "1348:time_group_move:90a6b61511bd18179e5e8e152be49f77395dabea0935a27bcc110ed6c9a10381"
+      ],
+      "C": []
+     },
+     "mutated": 963,
+     "rate": {
+      "B1": 0.9761,
+      "B2": 0.9761,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {
+       "answer text at coordinates differs from gold": 940
+      },
+      "B2": {
+       "answer text at coordinates differs from gold": 940
+      },
+      "C": {
+       "annotation occurrence changed or fragmented": 963
+      }
+     },
+     "zone": "answer"
+    },
+    "M02_start_minus_1": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 929,
+      "B2": 929,
+      "C": 929
+     },
+     "detected": {
+      "B1": 874,
+      "B2": 874,
+      "C": 929
+     },
+     "equivalent": 0,
+     "inapplicable": 34,
+     "missed": {
+      "B1": 55,
+      "B2": 55,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "246:argument_group_move:e573c233562ca5c4baccec3b919c40bbf0fc4707bfad4275348404316496e3ed",
+       "471:time_group_move:ee6662174dd32ca89d3f6fbe6471a8e79a01930c3a5ad31709ffb4ca4aeadae2",
+       "918:argument_group_move:8e6a7fadc7c0c8c9a5b3e00f2187c2ec53d3f1af5faaf091fa27545ca0450af0",
+       "1106:place_group_move:f4b40a13699a5e4620840aa4d4066a0d97ccfd93340142dc7365b577958752ec",
+       "1106:place_group_move:33a3056d575c6de70012357d2eb1c283b0a48cb125681928d163c40273210359"
+      ],
+      "B2": [
+       "246:argument_group_move:e573c233562ca5c4baccec3b919c40bbf0fc4707bfad4275348404316496e3ed",
+       "471:time_group_move:ee6662174dd32ca89d3f6fbe6471a8e79a01930c3a5ad31709ffb4ca4aeadae2",
+       "918:argument_group_move:8e6a7fadc7c0c8c9a5b3e00f2187c2ec53d3f1af5faaf091fa27545ca0450af0",
+       "1106:place_group_move:f4b40a13699a5e4620840aa4d4066a0d97ccfd93340142dc7365b577958752ec",
+       "1106:place_group_move:33a3056d575c6de70012357d2eb1c283b0a48cb125681928d163c40273210359"
+      ],
+      "C": []
+     },
+     "mutated": 929,
+     "rate": {
+      "B1": 0.9408,
+      "B2": 0.9408,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {
+       "answer text at coordinates differs from gold": 874
+      },
+      "B2": {
+       "answer text at coordinates differs from gold": 874
+      },
+      "C": {
+       "annotation occurrence changed or fragmented": 929
+      }
+     },
+     "zone": "answer"
+    },
+    "M03_first_occurrence": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 12,
+      "B2": 12,
+      "C": 12
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 12
+     },
+     "equivalent": 951,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 12,
+      "B2": 12,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "492:argument_group_move:c1923a03197281f64f90e418d0230a49404ee3326b00514554ae5ff999f1263d",
+       "492:argument_group_move:29f53c93be1723991da51a2dddd622a7bb098d5b3ba0f7a27c302f441fbb9ea4",
+       "2133:argument_group_move:ac4af0247c69857d5b32de89650d726d8ca9afbff1a099ddc66248c13ac0d7a8",
+       "2426:argument_group_move:68d4a3377d68fe7bc9a4808180c455d877d3c16b762025e5d4a4a7bc729fadc3",
+       "2991:time_group_move:e041a7a5df877e21a747c20d544c5b704f893a7c6c476c93f541b9295f46c148"
+      ],
+      "B2": [
+       "492:argument_group_move:c1923a03197281f64f90e418d0230a49404ee3326b00514554ae5ff999f1263d",
+       "492:argument_group_move:29f53c93be1723991da51a2dddd622a7bb098d5b3ba0f7a27c302f441fbb9ea4",
+       "2133:argument_group_move:ac4af0247c69857d5b32de89650d726d8ca9afbff1a099ddc66248c13ac0d7a8",
+       "2426:argument_group_move:68d4a3377d68fe7bc9a4808180c455d877d3c16b762025e5d4a4a7bc729fadc3",
+       "2991:time_group_move:e041a7a5df877e21a747c20d544c5b704f893a7c6c476c93f541b9295f46c148"
+      ],
+      "C": []
+     },
+     "mutated": 12,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "annotation occurrence changed or fragmented": 12
+      }
+     },
+     "zone": "answer"
+    },
+    "M04_drop_annotation": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "equivalent": 0,
+     "inapplicable": 963,
+     "missed": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 0,
+     "rate": {
+      "B1": null,
+      "B2": null,
+      "C": null
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {}
+     },
+     "zone": "answer"
+    },
+    "M05_duplicate_annotation": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 963,
+      "B2": 963,
+      "C": 963
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 963,
+      "C": 963
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 963,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 963,
+     "rate": {
+      "B1": 0.0,
+      "B2": 1.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {
+       "answer count changed": 963
+      },
+      "C": {
+       "lost or added annotation": 963
+      }
+     },
+     "zone": "answer"
+    },
+    "M06_glued_answer": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 857,
+      "B2": 857,
+      "C": 857
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 857
+     },
+     "equivalent": 0,
+     "inapplicable": 106,
+     "missed": {
+      "B1": 857,
+      "B2": 857,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 857,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "answer glued to adjacent word": 857
+      }
+     },
+     "zone": "answer"
+    },
+    "M07_unlisted_case_change": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 913,
+      "B2": 913,
+      "C": 913
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 913
+     },
+     "equivalent": 0,
+     "inapplicable": 50,
+     "missed": {
+      "B1": 913,
+      "B2": 913,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 913,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "mapped character changed": 913
+      }
+     },
+     "zone": "answer"
+    },
+    "M08_stray_char_outside": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 963,
+      "B2": 963,
+      "C": 963
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 963
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 963,
+      "B2": 963,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 963,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "inserted non-join character": 963
+      }
+     },
+     "zone": "outside"
+    },
+    "M09_stray_punct_in_answer": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 963,
+      "B2": 963,
+      "C": 963
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 963
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 963,
+      "B2": 963,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 963,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "inserted non-join character": 963
+      }
+     },
+     "zone": "answer"
+    },
+    "M10_map_run_overlap": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 963,
+      "B2": 963,
+      "C": 963
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 963
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 963,
+      "B2": 963,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 963,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "overlapping map runs": 963
+      }
+     },
+     "zone": "outside"
+    },
+    "M11_map_run_out_of_bounds": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 963,
+      "B2": 963,
+      "C": 963
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 963
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 963,
+      "B2": 963,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 963,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "map outside context": 963
+      }
+     },
+     "zone": "outside"
+    },
+    "M12_source_hash_ascii": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 963,
+      "B2": 963,
+      "C": 963
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 963
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 963,
+      "B2": 963,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 963,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "source checksum mismatch": 963
+      }
+     },
+     "zone": "outside"
+    },
+    "M13_question_swapped": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 700,
+      "B2": 700,
+      "C": 700
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 700
+     },
+     "equivalent": 0,
+     "inapplicable": 263,
+     "missed": {
+      "B1": 700,
+      "B2": 700,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 700,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "question changed": 700
+      }
+     },
+     "zone": "outside"
+    },
+    "M14_comma_deleted_unlisted": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 957,
+      "B2": 957,
+      "C": 957
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 957
+     },
+     "equivalent": 0,
+     "inapplicable": 6,
+     "missed": {
+      "B1": 957,
+      "B2": 957,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 957,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "deleted non-join character": 957
+      }
+     },
+     "zone": "outside"
+    },
+    "M15_annotations_reversed": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "equivalent": 0,
+     "inapplicable": 963,
+     "missed": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 0,
+     "rate": {
+      "B1": null,
+      "B2": null,
+      "C": null
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {}
+     },
+     "zone": "answer"
+    },
+    "M16_word_dropped": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 864,
+      "B2": 864,
+      "C": 864
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 864
+     },
+     "equivalent": 0,
+     "inapplicable": 99,
+     "missed": {
+      "B1": 864,
+      "B2": 864,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "B2": [
+       "6:argument_group_move:690580eb45dcdcbe2d2ea47fa11ac54d31d6539e6f95dfbaa1fc67e6aca5a198",
+       "9:argument_group_move:acc90e2b5694b6393939c69db19dd75ddf96c8ae3ec4fc8a89192a6fd8785f41",
+       "19:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c",
+       "19:place_group_move:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a",
+       "23:place_group_move:26ab4a5285aaacab7c0cb0d392a4f9d7a1c038a0d09cde22bb9b7b9d3944e36c"
+      ],
+      "C": []
+     },
+     "mutated": 864,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "deleted non-join character": 815,
+       "invalid case-change origin": 49
+      }
+     },
+     "zone": "outside"
+    }
+   },
+   "records": 963,
+   "zones": {
+    "all": {
+     "denominator": {
+      "B1": 11973,
+      "B2": 11973,
+      "C": 11973
+     },
+     "detected": {
+      "B1": 1814,
+      "B2": 2777,
+      "C": 11973
+     },
+     "mutated": 11973,
+     "rate": {
+      "B1": 0.1515,
+      "B2": 0.2319,
+      "C": 1.0
+     }
+    },
+    "answer": {
+     "denominator": {
+      "B1": 5600,
+      "B2": 5600,
+      "C": 5600
+     },
+     "detected": {
+      "B1": 1814,
+      "B2": 2777,
+      "C": 5600
+     },
+     "mutated": 5600,
+     "rate": {
+      "B1": 0.3239,
+      "B2": 0.4959,
+      "C": 1.0
+     }
+    },
+    "outside": {
+     "denominator": {
+      "B1": 6373,
+      "B2": 6373,
+      "C": 6373
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 6373
+     },
+     "mutated": 6373,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     }
+    }
+   }
+  },
+  "supplementary": {
+   "annotations": 41,
+   "false_alarm_ids": {
+    "B1": [],
+    "B2": [],
+    "C": []
+   },
+   "false_alarms_on_originals": {
+    "B1": 0,
+    "B2": 0,
+    "C": 0
+   },
+   "mutants": {
+    "M01_start_plus_1": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "detected": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 38,
+     "rate": {
+      "B1": 1.0,
+      "B2": 1.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {
+       "answer text at coordinates differs from gold": 38
+      },
+      "B2": {
+       "answer text at coordinates differs from gold": 38
+      },
+      "C": {
+       "annotation occurrence changed or fragmented": 38
+      }
+     },
+     "zone": "answer"
+    },
+    "M02_start_minus_1": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 30,
+      "B2": 30,
+      "C": 30
+     },
+     "detected": {
+      "B1": 30,
+      "B2": 30,
+      "C": 30
+     },
+     "equivalent": 0,
+     "inapplicable": 8,
+     "missed": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 30,
+     "rate": {
+      "B1": 1.0,
+      "B2": 1.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {
+       "answer text at coordinates differs from gold": 30
+      },
+      "B2": {
+       "answer text at coordinates differs from gold": 30
+      },
+      "C": {
+       "annotation occurrence changed or fragmented": 30
+      }
+     },
+     "zone": "answer"
+    },
+    "M03_first_occurrence": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 1,
+      "B2": 1,
+      "C": 1
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 1
+     },
+     "equivalent": 37,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 1,
+      "B2": 1,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8"
+      ],
+      "C": []
+     },
+     "mutated": 1,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "annotation occurrence changed or fragmented": 1
+      }
+     },
+     "zone": "answer"
+    },
+    "M04_drop_annotation": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 1,
+      "B2": 1,
+      "C": 1
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 1,
+      "C": 1
+     },
+     "equivalent": 0,
+     "inapplicable": 37,
+     "missed": {
+      "B1": 1,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8"
+      ],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 1,
+     "rate": {
+      "B1": 0.0,
+      "B2": 1.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {
+       "answer count changed": 1
+      },
+      "C": {
+       "lost or added annotation": 1
+      }
+     },
+     "zone": "answer"
+    },
+    "M05_duplicate_annotation": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 38,
+      "C": 38
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 38,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 38,
+     "rate": {
+      "B1": 0.0,
+      "B2": 1.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {
+       "answer count changed": 38
+      },
+      "C": {
+       "lost or added annotation": 38
+      }
+     },
+     "zone": "answer"
+    },
+    "M06_glued_answer": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 38
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 38,
+      "B2": 38,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "C": []
+     },
+     "mutated": 38,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "answer glued to adjacent word": 38
+      }
+     },
+     "zone": "answer"
+    },
+    "M07_unlisted_case_change": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 37,
+      "B2": 37,
+      "C": 37
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 37
+     },
+     "equivalent": 0,
+     "inapplicable": 1,
+     "missed": {
+      "B1": 37,
+      "B2": 37,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5"
+      ],
+      "C": []
+     },
+     "mutated": 37,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "mapped character changed": 37
+      }
+     },
+     "zone": "answer"
+    },
+    "M08_stray_char_outside": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 38
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 38,
+      "B2": 38,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "C": []
+     },
+     "mutated": 38,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "inserted non-join character": 38
+      }
+     },
+     "zone": "outside"
+    },
+    "M09_stray_punct_in_answer": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 38
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 38,
+      "B2": 38,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "C": []
+     },
+     "mutated": 38,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "inserted non-join character": 38
+      }
+     },
+     "zone": "answer"
+    },
+    "M10_map_run_overlap": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 38
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 38,
+      "B2": 38,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "C": []
+     },
+     "mutated": 38,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "overlapping map runs": 38
+      }
+     },
+     "zone": "outside"
+    },
+    "M11_map_run_out_of_bounds": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 38
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 38,
+      "B2": 38,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "C": []
+     },
+     "mutated": 38,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "map outside context": 38
+      }
+     },
+     "zone": "outside"
+    },
+    "M12_source_hash_ascii": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 38
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 38,
+      "B2": 38,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "C": []
+     },
+     "mutated": 38,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "source checksum mismatch": 38
+      }
+     },
+     "zone": "outside"
+    },
+    "M13_question_swapped": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 14,
+      "B2": 14,
+      "C": 14
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 14
+     },
+     "equivalent": 0,
+     "inapplicable": 24,
+     "missed": {
+      "B1": 14,
+      "B2": 14,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "12:source_group_move:ddc0b90d0d5aa5608cd4d11a11b5874e53fee131525f10f3374df4ab50990f56",
+       "12:place_group_move:acf9538c215b5029f0db63fccb23a3968f171332800621981cdbfa0dddeb4384",
+       "13:source_group_move:ddc0b90d0d5aa5608cd4d11a11b5874e53fee131525f10f3374df4ab50990f56"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "12:source_group_move:ddc0b90d0d5aa5608cd4d11a11b5874e53fee131525f10f3374df4ab50990f56",
+       "12:place_group_move:acf9538c215b5029f0db63fccb23a3968f171332800621981cdbfa0dddeb4384",
+       "13:source_group_move:ddc0b90d0d5aa5608cd4d11a11b5874e53fee131525f10f3374df4ab50990f56"
+      ],
+      "C": []
+     },
+     "mutated": 14,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "question changed": 14
+      }
+     },
+     "zone": "outside"
+    },
+    "M14_comma_deleted_unlisted": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 22,
+      "B2": 22,
+      "C": 22
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 22
+     },
+     "equivalent": 0,
+     "inapplicable": 16,
+     "missed": {
+      "B1": 22,
+      "B2": 22,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "8:argument_group_move:add21b7f42bfe3f669aa1d59295d8bda5a57dbdf6771c25bbb1e59123296f293"
+      ],
+      "B2": [
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "8:argument_group_move:add21b7f42bfe3f669aa1d59295d8bda5a57dbdf6771c25bbb1e59123296f293"
+      ],
+      "C": []
+     },
+     "mutated": 22,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "deleted non-join character": 22
+      }
+     },
+     "zone": "outside"
+    },
+    "M15_annotations_reversed": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 1,
+      "B2": 1,
+      "C": 1
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 1,
+      "C": 1
+     },
+     "equivalent": 0,
+     "inapplicable": 37,
+     "missed": {
+      "B1": 1,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8"
+      ],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 1,
+     "rate": {
+      "B1": 0.0,
+      "B2": 1.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {
+       "answer text at coordinates differs from gold": 1
+      },
+      "C": {
+       "annotation identity changed": 1
+      }
+     },
+     "zone": "answer"
+    },
+    "M16_word_dropped": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 38,
+      "B2": 38,
+      "C": 38
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 38
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 38,
+      "B2": 38,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "B2": [
+       "0:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "1:time_group_move:b1f33fcaaf1f90d37684cecb5bbc4f097020aaa88b684bac0beb16e82c688fe8",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+       "1:argument_group_move:d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+       "0:time_group_move:649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997"
+      ],
+      "C": []
+     },
+     "mutated": 38,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "deleted non-join character": 29,
+       "invalid case-change origin": 9
+      }
+     },
+     "zone": "outside"
+    }
+   },
+   "records": 38,
+   "zones": {
+    "all": {
+     "denominator": {
+      "B1": 448,
+      "B2": 448,
+      "C": 448
+     },
+     "detected": {
+      "B1": 68,
+      "B2": 108,
+      "C": 448
+     },
+     "mutated": 448,
+     "rate": {
+      "B1": 0.1518,
+      "B2": 0.2411,
+      "C": 1.0
+     }
+    },
+    "answer": {
+     "denominator": {
+      "B1": 222,
+      "B2": 222,
+      "C": 222
+     },
+     "detected": {
+      "B1": 68,
+      "B2": 108,
+      "C": 222
+     },
+     "mutated": 222,
+     "rate": {
+      "B1": 0.3063,
+      "B2": 0.4865,
+      "C": 1.0
+     }
+    },
+    "outside": {
+     "denominator": {
+      "B1": 226,
+      "B2": 226,
+      "C": 226
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 226
+     },
+     "mutated": 226,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     }
+    }
+   }
+  },
+  "xquad": {
+   "annotations": 430,
+   "false_alarm_ids": {
+    "B1": [],
+    "B2": [],
+    "C": []
+   },
+   "false_alarms_on_originals": {
+    "B1": 0,
+    "B2": 0,
+    "C": 0
+   },
+   "mutants": {
+    "M01_start_plus_1": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 430,
+      "B2": 430,
+      "C": 430
+     },
+     "detected": {
+      "B1": 422,
+      "B2": 422,
+      "C": 430
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 8,
+      "B2": 8,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "132:time_group_move:7be148e08b1a8035aa50827aac3b59e1904a9824f18a8a764d87b600832c1a5d",
+       "579:time_group_move:d67aa2ca0ee444d2d35e1d2eaa4f657bed64075645424a66bc716bcf79da1dd9",
+       "579:time_group_move:b3532bd1380b5899be04b07a0d1eedb72e836630ab931f7501087260d496243e",
+       "587:time_group_move:2c0a0b56fea22264666f6d20ce1e6893124f94a967980c1aa4ad2073c363fe4b",
+       "630:argument_group_move:4a9fb40ff38cbc2243ddc54b84a7cbaa021bb3cf2b5f522dd1413d6cacb60edb"
+      ],
+      "B2": [
+       "132:time_group_move:7be148e08b1a8035aa50827aac3b59e1904a9824f18a8a764d87b600832c1a5d",
+       "579:time_group_move:d67aa2ca0ee444d2d35e1d2eaa4f657bed64075645424a66bc716bcf79da1dd9",
+       "579:time_group_move:b3532bd1380b5899be04b07a0d1eedb72e836630ab931f7501087260d496243e",
+       "587:time_group_move:2c0a0b56fea22264666f6d20ce1e6893124f94a967980c1aa4ad2073c363fe4b",
+       "630:argument_group_move:4a9fb40ff38cbc2243ddc54b84a7cbaa021bb3cf2b5f522dd1413d6cacb60edb"
+      ],
+      "C": []
+     },
+     "mutated": 430,
+     "rate": {
+      "B1": 0.9814,
+      "B2": 0.9814,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {
+       "answer text at coordinates differs from gold": 422
+      },
+      "B2": {
+       "answer text at coordinates differs from gold": 422
+      },
+      "C": {
+       "annotation occurrence changed or fragmented": 430
+      }
+     },
+     "zone": "answer"
+    },
+    "M02_start_minus_1": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 426,
+      "B2": 426,
+      "C": 426
+     },
+     "detected": {
+      "B1": 406,
+      "B2": 406,
+      "C": 426
+     },
+     "equivalent": 0,
+     "inapplicable": 4,
+     "missed": {
+      "B1": 20,
+      "B2": 20,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "132:time_group_move:7be148e08b1a8035aa50827aac3b59e1904a9824f18a8a764d87b600832c1a5d",
+       "310:argument_group_move:dcd2429bdff0e2cb684a95d99c74ded578479b80e7a150f310da7b7d314f6879",
+       "548:argument_group_move:151cafdb44df846e9eb55de537dd0cb6380fcd122de67fe62f800d0a9d88c0d4",
+       "579:time_group_move:d67aa2ca0ee444d2d35e1d2eaa4f657bed64075645424a66bc716bcf79da1dd9",
+       "579:time_group_move:b3532bd1380b5899be04b07a0d1eedb72e836630ab931f7501087260d496243e"
+      ],
+      "B2": [
+       "132:time_group_move:7be148e08b1a8035aa50827aac3b59e1904a9824f18a8a764d87b600832c1a5d",
+       "310:argument_group_move:dcd2429bdff0e2cb684a95d99c74ded578479b80e7a150f310da7b7d314f6879",
+       "548:argument_group_move:151cafdb44df846e9eb55de537dd0cb6380fcd122de67fe62f800d0a9d88c0d4",
+       "579:time_group_move:d67aa2ca0ee444d2d35e1d2eaa4f657bed64075645424a66bc716bcf79da1dd9",
+       "579:time_group_move:b3532bd1380b5899be04b07a0d1eedb72e836630ab931f7501087260d496243e"
+      ],
+      "C": []
+     },
+     "mutated": 426,
+     "rate": {
+      "B1": 0.9531,
+      "B2": 0.9531,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {
+       "answer text at coordinates differs from gold": 406
+      },
+      "B2": {
+       "answer text at coordinates differs from gold": 406
+      },
+      "C": {
+       "annotation occurrence changed or fragmented": 426
+      }
+     },
+     "zone": "answer"
+    },
+    "M03_first_occurrence": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 7,
+      "B2": 7,
+      "C": 7
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 7
+     },
+     "equivalent": 423,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 7,
+      "B2": 7,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "220:time_group_move:b2815bf2321a47b7d5e5edcee3ae31aaedf6829569b8a842033d9ee41cfcfa0a",
+       "271:time_group_move:e71a699701061430ba099969a397ebecfc11157d25327085f1c7ecc6c079f318",
+       "399:time_group_move:693635701e84ec75b2f2301e6339e66175c05b92fc23945fa6a708054f0f5040",
+       "399:time_group_move:6b529f78ba6d8a9f715bf953e9dd09014b4e7c4e5ba19d95926fe6976f7b3aa9",
+       "399:time_group_move:c83bb71bee87c7891bbe1dde5eafda4930d341d7ef196116211739d3d9cadc0e"
+      ],
+      "B2": [
+       "220:time_group_move:b2815bf2321a47b7d5e5edcee3ae31aaedf6829569b8a842033d9ee41cfcfa0a",
+       "271:time_group_move:e71a699701061430ba099969a397ebecfc11157d25327085f1c7ecc6c079f318",
+       "399:time_group_move:693635701e84ec75b2f2301e6339e66175c05b92fc23945fa6a708054f0f5040",
+       "399:time_group_move:6b529f78ba6d8a9f715bf953e9dd09014b4e7c4e5ba19d95926fe6976f7b3aa9",
+       "399:time_group_move:c83bb71bee87c7891bbe1dde5eafda4930d341d7ef196116211739d3d9cadc0e"
+      ],
+      "C": []
+     },
+     "mutated": 7,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "annotation occurrence changed or fragmented": 7
+      }
+     },
+     "zone": "answer"
+    },
+    "M04_drop_annotation": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "equivalent": 0,
+     "inapplicable": 430,
+     "missed": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 0,
+     "rate": {
+      "B1": null,
+      "B2": null,
+      "C": null
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {}
+     },
+     "zone": "answer"
+    },
+    "M05_duplicate_annotation": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 430,
+      "B2": 430,
+      "C": 430
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 430,
+      "C": 430
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 430,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 430,
+     "rate": {
+      "B1": 0.0,
+      "B2": 1.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {
+       "answer count changed": 430
+      },
+      "C": {
+       "lost or added annotation": 430
+      }
+     },
+     "zone": "answer"
+    },
+    "M06_glued_answer": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 381,
+      "B2": 381,
+      "C": 381
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 381
+     },
+     "equivalent": 0,
+     "inapplicable": 49,
+     "missed": {
+      "B1": 381,
+      "B2": 381,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "C": []
+     },
+     "mutated": 381,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "answer glued to adjacent word": 381
+      }
+     },
+     "zone": "answer"
+    },
+    "M07_unlisted_case_change": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 364,
+      "B2": 364,
+      "C": 364
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 364
+     },
+     "equivalent": 0,
+     "inapplicable": 66,
+     "missed": {
+      "B1": 364,
+      "B2": 364,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "16:argument_group_move:b04714ae424c9751f33929edca3b9ed5c685310a30b5d15390c914f9fbc8a223",
+       "18:argument_group_move:b04714ae424c9751f33929edca3b9ed5c685310a30b5d15390c914f9fbc8a223"
+      ],
+      "B2": [
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "16:argument_group_move:b04714ae424c9751f33929edca3b9ed5c685310a30b5d15390c914f9fbc8a223",
+       "18:argument_group_move:b04714ae424c9751f33929edca3b9ed5c685310a30b5d15390c914f9fbc8a223"
+      ],
+      "C": []
+     },
+     "mutated": 364,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "mapped character changed": 364
+      }
+     },
+     "zone": "answer"
+    },
+    "M08_stray_char_outside": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 430,
+      "B2": 430,
+      "C": 430
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 430
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 430,
+      "B2": 430,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "C": []
+     },
+     "mutated": 430,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "inserted non-join character": 430
+      }
+     },
+     "zone": "outside"
+    },
+    "M09_stray_punct_in_answer": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 430,
+      "B2": 430,
+      "C": 430
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 430
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 430,
+      "B2": 430,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "C": []
+     },
+     "mutated": 430,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "inserted non-join character": 430
+      }
+     },
+     "zone": "answer"
+    },
+    "M10_map_run_overlap": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 430,
+      "B2": 430,
+      "C": 430
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 430
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 430,
+      "B2": 430,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "C": []
+     },
+     "mutated": 430,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "overlapping map runs": 430
+      }
+     },
+     "zone": "outside"
+    },
+    "M11_map_run_out_of_bounds": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 430,
+      "B2": 430,
+      "C": 430
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 430
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 430,
+      "B2": 430,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "C": []
+     },
+     "mutated": 430,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "map outside context": 430
+      }
+     },
+     "zone": "outside"
+    },
+    "M12_source_hash_ascii": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 430,
+      "B2": 430,
+      "C": 430
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 430
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 430,
+      "B2": 430,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "C": []
+     },
+     "mutated": 430,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "source checksum mismatch": 430
+      }
+     },
+     "zone": "outside"
+    },
+    "M13_question_swapped": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 347,
+      "B2": 347,
+      "C": 347
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 347
+     },
+     "equivalent": 0,
+     "inapplicable": 83,
+     "missed": {
+      "B1": 347,
+      "B2": 347,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "C": []
+     },
+     "mutated": 347,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "question changed": 347
+      }
+     },
+     "zone": "outside"
+    },
+    "M14_comma_deleted_unlisted": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 430,
+      "B2": 430,
+      "C": 430
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 430
+     },
+     "equivalent": 0,
+     "inapplicable": 0,
+     "missed": {
+      "B1": 430,
+      "B2": 430,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "C": []
+     },
+     "mutated": 430,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "deleted non-join character": 430
+      }
+     },
+     "zone": "outside"
+    },
+    "M15_annotations_reversed": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "equivalent": 0,
+     "inapplicable": 430,
+     "missed": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [],
+      "B2": [],
+      "C": []
+     },
+     "mutated": 0,
+     "rate": {
+      "B1": null,
+      "B2": null,
+      "C": null
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {}
+     },
+     "zone": "answer"
+    },
+    "M16_word_dropped": {
+     "crashes": {
+      "B1": 0,
+      "B2": 0,
+      "C": 0
+     },
+     "denominator": {
+      "B1": 391,
+      "B2": 391,
+      "C": 391
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 391
+     },
+     "equivalent": 0,
+     "inapplicable": 39,
+     "missed": {
+      "B1": 391,
+      "B2": 391,
+      "C": 0
+     },
+     "missed_ids": {
+      "B1": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "B2": [
+       "0:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "3:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "5:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "7:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a",
+       "8:argument_group_move:385f2bc8b9827ed65b59e8720e1701dc8282cf9969ee643f6edfa7eea1a0179a"
+      ],
+      "C": []
+     },
+     "mutated": 391,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     },
+     "reasons": {
+      "B1": {},
+      "B2": {},
+      "C": {
+       "deleted non-join character": 369,
+       "invalid case-change origin": 22
+      }
+     },
+     "zone": "outside"
+    }
+   },
+   "records": 430,
+   "zones": {
+    "all": {
+     "denominator": {
+      "B1": 5356,
+      "B2": 5356,
+      "C": 5356
+     },
+     "detected": {
+      "B1": 828,
+      "B2": 1258,
+      "C": 5356
+     },
+     "mutated": 5356,
+     "rate": {
+      "B1": 0.1546,
+      "B2": 0.2349,
+      "C": 1.0
+     }
+    },
+    "answer": {
+     "denominator": {
+      "B1": 2468,
+      "B2": 2468,
+      "C": 2468
+     },
+     "detected": {
+      "B1": 828,
+      "B2": 1258,
+      "C": 2468
+     },
+     "mutated": 2468,
+     "rate": {
+      "B1": 0.3355,
+      "B2": 0.5097,
+      "C": 1.0
+     }
+    },
+    "outside": {
+     "denominator": {
+      "B1": 2888,
+      "B2": 2888,
+      "C": 2888
+     },
+     "detected": {
+      "B1": 0,
+      "B2": 0,
+      "C": 2888
+     },
+     "mutated": 2888,
+     "rate": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "C": 1.0
+     }
+    }
+   }
+  }
+ },
+ "hypotheses": {
+  "HM1": {
+   "missed_by_corpus": {
+    "sberquad": {},
+    "xquad": {}
+   },
+   "result": "confirmed",
+   "statement": "certificate checker detects 100% of mutated records of every mutant on main data"
+  },
+  "HM2": {
+   "qualifying_mutants": {
+    "sberquad": [
+     "M03_first_occurrence",
+     "M06_glued_answer",
+     "M07_unlisted_case_change",
+     "M09_stray_punct_in_answer"
+    ],
+    "xquad": [
+     "M06_glued_answer",
+     "M07_unlisted_case_change",
+     "M09_stray_punct_in_answer"
+    ]
+   },
+   "result": {
+    "sberquad": "confirmed",
+    "xquad": "confirmed"
+   },
+   "statement": ">= 3 answer-zone mutants with >= 10 mutated records, C = 100%, B2 <= 50%, per corpus"
+  },
+  "HM3": {
+   "false_alarms": {
+    "sberquad": {
+     "B1": 0,
+     "B2": 0,
+     "C": 0
+    },
+    "supplementary": {
+     "B1": 0,
+     "B2": 0,
+     "C": 0
+    },
+    "xquad": {
+     "B1": 0,
+     "B2": 0,
+     "C": 0
+    }
+   },
+   "result": "confirmed",
+   "statement": "no checker fires on unmutated records"
+  }
+ },
+ "inputs": {
+  "annotations_demo": {
+   "path": "outputs/generator/annotations_demo.allowed.jsonl",
+   "sha256": "489df0b24af8e0db1db708b186041d2e32534c8e628c86d2c62f0672a20aba16"
+  },
+  "checked_demo": {
+   "path": "outputs/generator/checked_demo.allowed.jsonl",
+   "sha256": "e2cd815bd0529f119b79283009a315675c82870fcb5ead37856b1f2c798aef62"
+  },
+  "demo": {
+   "path": "outputs/generator/demo.allowed.jsonl",
+   "sha256": "7ff4fc604fc749ffdb883cc429ea5ff1c17b9c3a925c753d6aab1865a16de43e"
+  },
+  "extended_demo": {
+   "path": "outputs/generator/extended_demo.allowed.jsonl",
+   "sha256": "1d4bdc27a35d8e76cea2d0d345a475a1b89f999eadbefaf97eb93c70db10698e"
+  },
+  "sberquad": {
+   "path": "outputs/main_experiment/sberquad/M2/run.allowed.jsonl",
+   "sha256": "ca898336917a5114116e3df01124c1c7ebdb7c72708db5e7c8a533c67c283f94"
+  },
+  "xquad": {
+   "path": "outputs/main_experiment/xquad/M2/run.allowed.jsonl",
+   "sha256": "9acbc4d4003617cff24d6dfd315ce92b1bc707d41b44b3af56e6786bf74f32f6"
+  }
+ },
+ "protocol": {
+  "path": "research/mutation_protocol.md",
+  "sha256": "a36214180ded15960fd1d5de6278f48a257be9ddaf3dce4ab95af854a113b3a6"
+ },
+ "task": "З27"
+}

@@ -1,0 +1,37 @@
+{
+  "input_records": 9,
+  "processed_records": 9,
+  "complete": true,
+  "source_states": {
+    "ALLOW": 3,
+    "DEFER": 5,
+    "REJECT": 1
+  },
+  "candidate_states": {
+    "ALLOW": 3,
+    "DEFER": 3,
+    "REJECT": 1
+  },
+  "candidate_reasons": {
+    "reference_group": 1,
+    "discourse_marker": 1,
+    "unsupported_time_from": 1,
+    "uncertain_lowercase": 1
+  },
+  "independent_semantic_validation": false,
+  "before_quality_checks": {
+    "ALLOW": 3,
+    "DEFER": 3,
+    "REJECT": 1
+  },
+  "before_parser_check": {
+    "ALLOW": 3,
+    "DEFER": 3,
+    "REJECT": 1
+  },
+  "parser_check": {
+    "checked_candidates": 0,
+    "disagreements": 0,
+    "newly_deferred": 0
+  }
+}

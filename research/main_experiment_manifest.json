@@ -1,0 +1,1231 @@
+{
+ "prepared_at_utc": "2026-09-24T09:57:59.020926+00:00",
+ "frozen": {
+  "protocol_sha256": "dbde0d8ecffb0ecad62d28f7a45cabef43997a3eed2f296606e8a0b45aeaabcd",
+  "code_sha256": {
+   "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+   "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+   "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+   "nir1/families.py": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c",
+   "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+   "nir1/inputs.py": "503ed8c6f75fe22a3df5089e43859440f28a3b8cec714b93c14c4da944bd4906",
+   "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+   "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+   "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+   "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+   "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+   "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+   "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+   "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+   "scripts/generate_qa.py": "4b92fdc56056e95651383d2e286aee410e4685eabd7cbcf02c3349f56f8cd79e",
+   "scripts/review_selection.py": "492768b9bc38b659280cdbdc9bbb183d80643c3cc04c20af4264dbeef326597d"
+  },
+  "environment": {
+   "python": "3.12.1",
+   "packages": {
+    "natasha": "1.6.0",
+    "numpy": "2.3.5",
+    "razdel": "0.5.0",
+    "navec": "0.10.0",
+    "slovnet": "0.6.0",
+    "pymorphy3": "2.0.6",
+    "pymorphy3-dicts-ru": "2.4.417150.4580142",
+    "ufal.udpipe": "1.4.0.1",
+    "pyarrow": "24.0.0"
+   },
+   "models": {
+    "navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca",
+    "slovnet_morph_news_v1.tar": "54812762a641c742dbfa9c950c4b53bbb469301983077ed01b9f074643d540d3",
+    "slovnet_syntax_news_v1.tar": "0759ce82eaac4430f5b4ac27b2444aa6e4b6501ca38c2f45d62467265383d85e",
+    "russian-syntagrus-ud-2.5-191206.udpipe": "16894d425ee328ace668a9d2f7ea5ff945468247d146333e8688f9200fa114e2"
+   },
+   "requirements_lock_sha256": "284d7ea71907659461a8b1bb7e8db5a3a59982162aa427375990362882178e11"
+  },
+  "data": {
+   "sberquad": {
+    "dataset": "kuznetsoffandrey/sberquad",
+    "revision": "deb870ee29b280657470f2c3851e9b23899fdbc3",
+    "split": "train",
+    "file": "sberquad/train-00000-of-00001.parquet",
+    "sha256": "9c0ec202bab5e3a0ebfeb9d09943b88777fa2ddce4feb8f43b4c2e766f3dd095",
+    "order": "unique contexts sorted by SHA-256(seed + '\\n' + context), then context",
+    "order_seed": "nir1-pilot-2026-09-20",
+    "ranks": [
+     501,
+     1500
+    ],
+    "questions": "all questions of each context, by int(id)",
+    "output": "data/sberquad_main.jsonl"
+   },
+   "sberquad_other_splits": {
+    "purpose": "exact-context overlap check with XQuAD only",
+    "validation_sha256": "6a2617d1212cb32e26e5a19f95a3e36a9c89fca8e60f6bcc9fe363ea78610d6f",
+    "test_sha256": "6e92c4d24f2fb2d70d4046237ed8f277b4889b9a424e41eebddf97e3d62f9ac9"
+   },
+   "xquad": {
+    "dataset": "google/xquad",
+    "revision": "51adfef1c1287aab1d2d91b5bead9bcfb9c68583",
+    "file": "xquad.ru/validation-00000-of-00001.parquet",
+    "sha256": "90034e23fcdf29dbfc589951a160240cbf8e82afcb10995cfaf7e4ea98d10232",
+    "expected": {
+     "questions": 1190,
+     "paragraphs": 240
+    },
+    "output": "data/xquad_ru.jsonl"
+   }
+  },
+  "methods": {
+   "M0": {
+    "arguments": [],
+    "common_arguments": [
+     "--parse-cache",
+     ".cache/parses"
+    ],
+    "expected_identity": {
+     "parser_check": "none",
+     "input_format": "auto",
+     "code_sha256": {
+      "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+      "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+      "nir1/inputs.py": "503ed8c6f75fe22a3df5089e43859440f28a3b8cec714b93c14c4da944bd4906",
+      "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+      "scripts/generate_qa.py": "4b92fdc56056e95651383d2e286aee410e4685eabd7cbcf02c3349f56f8cd79e",
+      "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66"
+     },
+     "reviews_sha256": [],
+     "python": "3.12.1",
+     "packages": {
+      "natasha": "1.6.0",
+      "numpy": "2.3.5",
+      "razdel": "0.5.0",
+      "navec": "0.10.0",
+      "slovnet": "0.6.0",
+      "pymorphy3": "2.0.6",
+      "pymorphy3-dicts-ru": "2.4.417150.4580142"
+     },
+     "models": {
+      "navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca",
+      "slovnet_morph_news_v1.tar": "54812762a641c742dbfa9c950c4b53bbb469301983077ed01b9f074643d540d3",
+      "slovnet_syntax_news_v1.tar": "0759ce82eaac4430f5b4ac27b2444aa6e4b6501ca38c2f45d62467265383d85e"
+     }
+    }
+   },
+   "M1": {
+    "arguments": [
+     "--candidates",
+     "all",
+     "--positions",
+     "clause"
+    ],
+    "common_arguments": [
+     "--parse-cache",
+     ".cache/parses"
+    ],
+    "expected_identity": {
+     "parser_check": "none",
+     "input_format": "auto",
+     "code_sha256": {
+      "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+      "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+      "nir1/inputs.py": "503ed8c6f75fe22a3df5089e43859440f28a3b8cec714b93c14c4da944bd4906",
+      "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+      "scripts/generate_qa.py": "4b92fdc56056e95651383d2e286aee410e4685eabd7cbcf02c3349f56f8cd79e",
+      "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+      "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+      "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55"
+     },
+     "reviews_sha256": [],
+     "python": "3.12.1",
+     "packages": {
+      "natasha": "1.6.0",
+      "numpy": "2.3.5",
+      "razdel": "0.5.0",
+      "navec": "0.10.0",
+      "slovnet": "0.6.0",
+      "pymorphy3": "2.0.6",
+      "pymorphy3-dicts-ru": "2.4.417150.4580142"
+     },
+     "models": {
+      "navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca",
+      "slovnet_morph_news_v1.tar": "54812762a641c742dbfa9c950c4b53bbb469301983077ed01b9f074643d540d3",
+      "slovnet_syntax_news_v1.tar": "0759ce82eaac4430f5b4ac27b2444aa6e4b6501ca38c2f45d62467265383d85e"
+     },
+     "candidates": "all",
+     "positions": "clause"
+    }
+   },
+   "M2": {
+    "arguments": [
+     "--candidates",
+     "all",
+     "--positions",
+     "clause",
+     "--families",
+     "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap"
+    ],
+    "common_arguments": [
+     "--parse-cache",
+     ".cache/parses"
+    ],
+    "expected_identity": {
+     "parser_check": "none",
+     "input_format": "auto",
+     "code_sha256": {
+      "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+      "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+      "nir1/inputs.py": "503ed8c6f75fe22a3df5089e43859440f28a3b8cec714b93c14c4da944bd4906",
+      "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+      "scripts/generate_qa.py": "4b92fdc56056e95651383d2e286aee410e4685eabd7cbcf02c3349f56f8cd79e",
+      "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+      "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+      "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+      "nir1/families.py": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c"
+     },
+     "reviews_sha256": [],
+     "python": "3.12.1",
+     "packages": {
+      "natasha": "1.6.0",
+      "numpy": "2.3.5",
+      "razdel": "0.5.0",
+      "navec": "0.10.0",
+      "slovnet": "0.6.0",
+      "pymorphy3": "2.0.6",
+      "pymorphy3-dicts-ru": "2.4.417150.4580142"
+     },
+     "models": {
+      "navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca",
+      "slovnet_morph_news_v1.tar": "54812762a641c742dbfa9c950c4b53bbb469301983077ed01b9f074643d540d3",
+      "slovnet_syntax_news_v1.tar": "0759ce82eaac4430f5b4ac27b2444aa6e4b6501ca38c2f45d62467265383d85e"
+     },
+     "candidates": "all",
+     "positions": "clause",
+     "families": [
+      "time_group_move",
+      "argument_group_move",
+      "source_group_move",
+      "place_group_move",
+      "adverbial_clause_swap"
+     ]
+    }
+   },
+   "M2+S": {
+    "arguments": [
+     "--candidates",
+     "all",
+     "--positions",
+     "clause",
+     "--families",
+     "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+     "--parser-check",
+     "subtree"
+    ],
+    "common_arguments": [
+     "--parse-cache",
+     ".cache/parses"
+    ],
+    "expected_identity": {
+     "parser_check": "subtree",
+     "input_format": "auto",
+     "code_sha256": {
+      "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+      "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+      "nir1/inputs.py": "503ed8c6f75fe22a3df5089e43859440f28a3b8cec714b93c14c4da944bd4906",
+      "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+      "scripts/generate_qa.py": "4b92fdc56056e95651383d2e286aee410e4685eabd7cbcf02c3349f56f8cd79e",
+      "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+      "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+      "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+      "nir1/families.py": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c",
+      "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+      "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11"
+     },
+     "reviews_sha256": [],
+     "python": "3.12.1",
+     "packages": {
+      "natasha": "1.6.0",
+      "numpy": "2.3.5",
+      "razdel": "0.5.0",
+      "navec": "0.10.0",
+      "slovnet": "0.6.0",
+      "pymorphy3": "2.0.6",
+      "pymorphy3-dicts-ru": "2.4.417150.4580142",
+      "ufal.udpipe": "1.4.0.1"
+     },
+     "models": {
+      "navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca",
+      "slovnet_morph_news_v1.tar": "54812762a641c742dbfa9c950c4b53bbb469301983077ed01b9f074643d540d3",
+      "slovnet_syntax_news_v1.tar": "0759ce82eaac4430f5b4ac27b2444aa6e4b6501ca38c2f45d62467265383d85e",
+      "russian-syntagrus-ud-2.5-191206.udpipe": "16894d425ee328ace668a9d2f7ea5ff945468247d146333e8688f9200fa114e2"
+     },
+     "candidates": "all",
+     "positions": "clause",
+     "families": [
+      "time_group_move",
+      "argument_group_move",
+      "source_group_move",
+      "place_group_move",
+      "adverbial_clause_swap"
+     ]
+    }
+   },
+   "M2+L": {
+    "arguments": [
+     "--candidates",
+     "all",
+     "--positions",
+     "clause",
+     "--families",
+     "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+     "--casing",
+     "lexicon"
+    ],
+    "common_arguments": [
+     "--parse-cache",
+     ".cache/parses"
+    ],
+    "expected_identity": {
+     "parser_check": "none",
+     "input_format": "auto",
+     "code_sha256": {
+      "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+      "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+      "nir1/inputs.py": "503ed8c6f75fe22a3df5089e43859440f28a3b8cec714b93c14c4da944bd4906",
+      "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+      "scripts/generate_qa.py": "4b92fdc56056e95651383d2e286aee410e4685eabd7cbcf02c3349f56f8cd79e",
+      "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+      "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+      "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+      "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+      "nir1/families.py": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c"
+     },
+     "reviews_sha256": [],
+     "python": "3.12.1",
+     "packages": {
+      "natasha": "1.6.0",
+      "numpy": "2.3.5",
+      "razdel": "0.5.0",
+      "navec": "0.10.0",
+      "slovnet": "0.6.0",
+      "pymorphy3": "2.0.6",
+      "pymorphy3-dicts-ru": "2.4.417150.4580142"
+     },
+     "models": {
+      "navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca",
+      "slovnet_morph_news_v1.tar": "54812762a641c742dbfa9c950c4b53bbb469301983077ed01b9f074643d540d3",
+      "slovnet_syntax_news_v1.tar": "0759ce82eaac4430f5b4ac27b2444aa6e4b6501ca38c2f45d62467265383d85e"
+     },
+     "candidates": "all",
+     "positions": "clause",
+     "casing": "lexicon",
+     "families": [
+      "time_group_move",
+      "argument_group_move",
+      "source_group_move",
+      "place_group_move",
+      "adverbial_clause_swap"
+     ]
+    }
+   }
+  },
+  "review": {
+   "module": "scripts/review_selection.py",
+   "seed": "nir1-main-2026-09-24",
+   "main_size": 150,
+   "stratum_caps": {
+    "lexicon": 30,
+    "new_families": 15,
+    "subtree": 15
+   },
+   "control_sizes": {
+    "DEFER": 25,
+    "REJECT": 25
+   },
+   "rubric": {
+    "source": [
+     "OK",
+     "QUESTIONABLE",
+     "DEFECT"
+    ],
+    "meaning": [
+     "SAME",
+     "UNSURE",
+     "CHANGED"
+    ],
+    "answer": [
+     "CORRECT",
+     "UNSURE",
+     "WRONG"
+    ],
+    "grammar": [
+     "OK",
+     "UNSURE",
+     "BROKEN"
+    ]
+   },
+   "error_types": [
+    "meaning_shift",
+    "scope",
+    "attachment",
+    "answer_boundary",
+    "proper_name_case",
+    "punctuation",
+    "agreement",
+    "discourse",
+    "source_defect",
+    "other"
+   ],
+   "reviewer": "assistant",
+   "independent": false
+  },
+  "statistics": {
+   "unit": "context",
+   "bootstrap_resamples": 10000,
+   "bootstrap_seed": 20260924,
+   "confidence": 0.95,
+   "interval": "percentile",
+   "noninferiority_margin": 0.1
+  },
+  "canary": {
+   "input": "data/extended_demo.jsonl",
+   "input_sha256": "4ece4d0e77166a7a228304c210455d14218abcaa9194c193d66b56127955e780",
+   "decision_digest": {
+    "M0": "810cd63d838a1315adbd6efb7cba77a3f11624f22ebbebe04e2f9f6bad9ce7fa",
+    "M1": "03c27908f5a6fb13e959428588ecbfed2e157e30d9ec7b720126d7506a3fe601",
+    "M2": "85ed3ef9ceb3b15670f8bcfe9e6d6c4a11d9e79505ba61fe1db838862c24c223",
+    "M2+S": "241e2f0764ebc9437df1999b45c3a3616ebff91e77a70f64fe189ba15d91ccc6",
+    "M2+L": "192d7e16cb361debce008789c8be0b2628279a105667f1e8bc7a797fb07f262f"
+   }
+  },
+  "development_reference": {
+   "data": "SberQuAD train, ranks 1-500 of the same order, all questions (development data)",
+   "input_sha256": "8badb444494efcc039d16ac475470e548a382c9b33098565239ece098db0a550",
+   "methods": {
+    "M0": {
+     "questions": 2564,
+     "contexts": 500,
+     "candidates": 1600,
+     "candidate_states": {
+      "ALLOW": 195,
+      "DEFER": 226,
+      "REJECT": 1179
+     },
+     "allowed_by_family": {
+      "argument_group_move": 115,
+      "time_group_move": 80
+     },
+     "contexts_with_allow": 114,
+     "questions_with_allow": 186
+    },
+    "M1": {
+     "questions": 2564,
+     "contexts": 500,
+     "candidates": 4110,
+     "candidate_states": {
+      "ALLOW": 414,
+      "DEFER": 534,
+      "REJECT": 3162
+     },
+     "allowed_by_family": {
+      "argument_group_move": 205,
+      "time_group_move": 209
+     },
+     "contexts_with_allow": 168,
+     "questions_with_allow": 288
+    },
+    "M2": {
+     "questions": 2564,
+     "contexts": 500,
+     "candidates": 4326,
+     "candidate_states": {
+      "ALLOW": 481,
+      "DEFER": 588,
+      "REJECT": 3257
+     },
+     "allowed_by_family": {
+      "argument_group_move": 205,
+      "place_group_move": 65,
+      "source_group_move": 2,
+      "time_group_move": 209
+     },
+     "contexts_with_allow": 179,
+     "questions_with_allow": 319
+    },
+    "M2+S": {
+     "questions": 2564,
+     "contexts": 500,
+     "candidates": 4326,
+     "candidate_states": {
+      "ALLOW": 425,
+      "DEFER": 644,
+      "REJECT": 3257
+     },
+     "allowed_by_family": {
+      "argument_group_move": 156,
+      "place_group_move": 64,
+      "source_group_move": 2,
+      "time_group_move": 203
+     },
+     "contexts_with_allow": 165,
+     "questions_with_allow": 289
+    },
+    "M2+L": {
+     "questions": 2564,
+     "contexts": 500,
+     "candidates": 4326,
+     "candidate_states": {
+      "ALLOW": 549,
+      "DEFER": 520,
+      "REJECT": 3257
+     },
+     "allowed_by_family": {
+      "adverbial_clause_swap": 2,
+      "argument_group_move": 237,
+      "place_group_move": 75,
+      "source_group_move": 2,
+      "time_group_move": 233
+     },
+     "contexts_with_allow": 197,
+     "questions_with_allow": 360
+    }
+   },
+   "selection_sizes": {
+    "candidates": 4326,
+    "union_allowed": 549,
+    "never_allowed": 3777,
+    "allowed_M0": 195,
+    "allowed_M1": 414,
+    "allowed_M2": 481,
+    "allowed_M2+S": 425,
+    "allowed_M2+L": 549,
+    "stratum_lexicon": 68,
+    "stratum_new_families": 79,
+    "stratum_subtree": 56,
+    "control_pool_DEFER": 520,
+    "control_pool_REJECT": 3257,
+    "selected_items": 240
+   }
+  }
+ },
+ "frozen_sha256": "7e2a27dbdf691b1d6a82d2450facb122e66fc8e6e678e0a011a4f9380b52fb63",
+ "addenda": [
+  {
+   "kind": "data",
+   "task": "З17",
+   "written_at_utc": "2026-09-24T10:05:32.823144+00:00",
+   "path": "data/sberquad_main.jsonl",
+   "sha256": "e7fbc1e8d041baeb44be3c9d8bc1be2965d36ee8b6a94cf83eab5cb9a0917e08",
+   "bytes": 8178923,
+   "source_sha256_verified": "9c0ec202bab5e3a0ebfeb9d09943b88777fa2ddce4feb8f43b4c2e766f3dd095",
+   "records_read_by_generator": 4975,
+   "checks": {
+    "questions": 4975,
+    "contexts": 1000,
+    "unique_ids": 4975,
+    "answers_per_question": {
+     "1": 4975
+    },
+    "questions_with_all_answers_exact": 3919
+   },
+   "ranks": [
+    501,
+    1500
+   ],
+   "contexts_shared_with_ranks_1_500": 0,
+   "contexts_shared_with_historical_data_files": 0,
+   "other_splits_sha256_verified": {
+    "validation_sha256": "6a2617d1212cb32e26e5a19f95a3e36a9c89fca8e60f6bcc9fe363ea78610d6f",
+    "test_sha256": "6e92c4d24f2fb2d70d4046237ed8f277b4889b9a424e41eebddf97e3d62f9ac9"
+   }
+  },
+  {
+   "kind": "data",
+   "task": "З17",
+   "written_at_utc": "2026-09-24T10:05:32.823144+00:00",
+   "path": "data/xquad_ru.jsonl",
+   "sha256": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+   "bytes": 2213962,
+   "source_sha256_verified": "90034e23fcdf29dbfc589951a160240cbf8e82afcb10995cfaf7e4ea98d10232",
+   "records_read_by_generator": 1190,
+   "checks": {
+    "questions": 1190,
+    "contexts": 240,
+    "unique_ids": 1190,
+    "answers_per_question": {
+     "1": 1190
+    },
+    "questions_with_all_answers_exact": 1185
+   },
+   "source_questions": 1190,
+   "source_paragraphs": 240,
+   "expected_by_authors": {
+    "questions": 1190,
+    "paragraphs": 240
+   },
+   "overlap_with_sberquad": {
+    "paragraphs_exact": 0,
+    "paragraphs_normalized_only": 0,
+    "questions_excluded": 0
+   },
+   "columns": [
+    "answers",
+    "context",
+    "id",
+    "question"
+   ]
+  },
+  {
+   "kind": "run",
+   "task": "З18",
+   "corpus": "sberquad",
+   "method": "M0",
+   "finished_at_utc": "2026-09-24T10:11:12.172701+00:00",
+   "path": "outputs/main_experiment/sberquad/M0/run.jsonl",
+   "arguments": [
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "16a7f386efa39df9ebe9b6c6052b990fb778456e91361f5d5230da42c824ff11",
+   "allowed_sha256": "985660fe6d367a28fce19208ed01c580fb6fea0a36888ad7bb37b5f0f489ae0d",
+   "seconds": 46.29,
+   "peak_memory_mb": 215.3,
+   "output_mb": 70.9,
+   "parse_cache": {
+    "hits": 0,
+    "misses": 3166,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 405,
+    "annotations": 405,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 4975,
+    "contexts": 1000,
+    "candidates": 3263,
+    "candidate_states": {
+     "ALLOW": 405,
+     "DEFER": 449,
+     "REJECT": 2409
+    },
+    "allowed_by_family": {
+     "argument_group_move": 262,
+     "time_group_move": 143
+    },
+    "contexts_with_allow": 226,
+    "questions_with_allow": 377
+   }
+  },
+  {
+   "kind": "run",
+   "task": "З18",
+   "corpus": "sberquad",
+   "method": "M1",
+   "finished_at_utc": "2026-09-24T10:12:49.079791+00:00",
+   "path": "outputs/main_experiment/sberquad/M1/run.jsonl",
+   "arguments": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "5ee66826da7277d845da2a6c56558ff26814664887c92abb0da758a66cadc7e2",
+   "allowed_sha256": "5991db0f3fefb97f70455c8f0729f4431ed9f7a2ec983059bb192e62baeb84ba",
+   "seconds": 96.11,
+   "peak_memory_mb": 213.9,
+   "output_mb": 136.5,
+   "parse_cache": {
+    "hits": 3166,
+    "misses": 3020,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 844,
+    "annotations": 844,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 4975,
+    "contexts": 1000,
+    "candidates": 8088,
+    "candidate_states": {
+     "ALLOW": 844,
+     "DEFER": 1060,
+     "REJECT": 6184
+    },
+    "allowed_by_family": {
+     "argument_group_move": 427,
+     "time_group_move": 417
+    },
+    "contexts_with_allow": 351,
+    "questions_with_allow": 622
+   }
+  },
+  {
+   "kind": "run",
+   "task": "З18",
+   "corpus": "sberquad",
+   "method": "M2",
+   "finished_at_utc": "2026-09-24T10:13:42.601397+00:00",
+   "path": "outputs/main_experiment/sberquad/M2/run.jsonl",
+   "arguments": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--families",
+    "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "4d8368b3a435a0303a98c2c3557efc615ebada691ff310fa7b2a052ee9b403b8",
+   "allowed_sha256": "ca898336917a5114116e3df01124c1c7ebdb7c72708db5e7c8a533c67c283f94",
+   "seconds": 52.08,
+   "peak_memory_mb": 213.9,
+   "output_mb": 145.5,
+   "parse_cache": {
+    "hits": 6186,
+    "misses": 304,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 963,
+    "annotations": 963,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 4975,
+    "contexts": 1000,
+    "candidates": 8575,
+    "candidate_states": {
+     "ALLOW": 963,
+     "DEFER": 1170,
+     "REJECT": 6442
+    },
+    "allowed_by_family": {
+     "adverbial_clause_swap": 4,
+     "argument_group_move": 427,
+     "place_group_move": 116,
+     "time_group_move": 416
+    },
+    "contexts_with_allow": 367,
+    "questions_with_allow": 658
+   }
+  },
+  {
+   "kind": "run",
+   "task": "З18",
+   "corpus": "sberquad",
+   "method": "M2+S",
+   "finished_at_utc": "2026-09-24T10:15:02.703993+00:00",
+   "path": "outputs/main_experiment/sberquad/M2_S/run.jsonl",
+   "arguments": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--families",
+    "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+    "--parser-check",
+    "subtree",
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "382728033e7c198f6e89118c82d3a94bf4c499c9101574bd1c054db588d9d274",
+   "allowed_sha256": "cfe4b6369e15650db4b92f3294b750735259c2210667aa7c876e0baefcd5c414",
+   "seconds": 78.59,
+   "peak_memory_mb": 414.1,
+   "output_mb": 164.1,
+   "parse_cache": {
+    "hits": 6490,
+    "misses": 0,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 816,
+    "annotations": 816,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 4975,
+    "contexts": 1000,
+    "candidates": 8575,
+    "candidate_states": {
+     "ALLOW": 816,
+     "DEFER": 1317,
+     "REJECT": 6442
+    },
+    "allowed_by_family": {
+     "adverbial_clause_swap": 4,
+     "argument_group_move": 335,
+     "place_group_move": 98,
+     "time_group_move": 379
+    },
+    "contexts_with_allow": 321,
+    "questions_with_allow": 566
+   }
+  },
+  {
+   "kind": "run",
+   "task": "З18",
+   "corpus": "sberquad",
+   "method": "M2+L",
+   "finished_at_utc": "2026-09-24T10:15:22.789232+00:00",
+   "path": "outputs/main_experiment/sberquad/M2_L/run.jsonl",
+   "arguments": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--families",
+    "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+    "--casing",
+    "lexicon",
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "b47ab6be28752d88380648fbdf1aacdd4765a50c25737dc72eb5c6e3e77e8fd8",
+   "allowed_sha256": "e39fa326fb24f72e8e2508e523fe07efa25b9cc7ef37d34925aebab818c06a0c",
+   "seconds": 18.59,
+   "peak_memory_mb": 215.4,
+   "output_mb": 146.2,
+   "parse_cache": {
+    "hits": 6490,
+    "misses": 0,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 1105,
+    "annotations": 1105,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 4975,
+    "contexts": 1000,
+    "candidates": 8575,
+    "candidate_states": {
+     "ALLOW": 1105,
+     "DEFER": 1028,
+     "REJECT": 6442
+    },
+    "allowed_by_family": {
+     "adverbial_clause_swap": 5,
+     "argument_group_move": 520,
+     "place_group_move": 122,
+     "source_group_move": 2,
+     "time_group_move": 456
+    },
+    "contexts_with_allow": 411,
+    "questions_with_allow": 746
+   }
+  },
+  {
+   "kind": "run",
+   "task": "З19",
+   "corpus": "xquad",
+   "method": "M0",
+   "finished_at_utc": "2026-09-24T10:20:08.198928+00:00",
+   "path": "outputs/main_experiment/xquad/M0/run.jsonl",
+   "arguments": [
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "ff6c36083ebed0fdc6e05a210f1f04dfaa0238aa5766d90e69cb9d3ea0f4d85b",
+   "allowed_sha256": "69f6858c84021c568c08b3ddb5af325b6618a68549e8bcb18a5933dd0df1ee70",
+   "seconds": 14.97,
+   "peak_memory_mb": 213.5,
+   "output_mb": 21.6,
+   "parse_cache": {
+    "hits": 0,
+    "misses": 917,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 174,
+    "annotations": 174,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 1190,
+    "contexts": 240,
+    "candidates": 1043,
+    "candidate_states": {
+     "ALLOW": 174,
+     "DEFER": 127,
+     "REJECT": 742
+    },
+    "allowed_by_family": {
+     "argument_group_move": 105,
+     "time_group_move": 69
+    },
+    "contexts_with_allow": 89,
+    "questions_with_allow": 168
+   }
+  },
+  {
+   "kind": "run",
+   "task": "З19",
+   "corpus": "xquad",
+   "method": "M1",
+   "finished_at_utc": "2026-09-24T10:20:44.808365+00:00",
+   "path": "outputs/main_experiment/xquad/M1/run.jsonl",
+   "arguments": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "3115c7ee1e0d6bf571e985ceb8bbbeeab2b5cb89d4cf019ab9055572825a8dc0",
+   "allowed_sha256": "5394b831a0e3ddfe8756f8c08d93e8fe128f9160bb6d00909fcf29c87bcb18d6",
+   "seconds": 36.26,
+   "peak_memory_mb": 213.2,
+   "output_mb": 50.7,
+   "parse_cache": {
+    "hits": 917,
+    "misses": 1228,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 389,
+    "annotations": 389,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 1190,
+    "contexts": 240,
+    "candidates": 3126,
+    "candidate_states": {
+     "ALLOW": 389,
+     "DEFER": 396,
+     "REJECT": 2341
+    },
+    "allowed_by_family": {
+     "argument_group_move": 190,
+     "time_group_move": 199
+    },
+    "contexts_with_allow": 123,
+    "questions_with_allow": 259
+   }
+  },
+  {
+   "kind": "run",
+   "task": "З19",
+   "corpus": "xquad",
+   "method": "M2",
+   "finished_at_utc": "2026-09-24T10:21:06.232602+00:00",
+   "path": "outputs/main_experiment/xquad/M2/run.jsonl",
+   "arguments": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--families",
+    "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "1a93ad33feaa3c68a709efe03fe6f6ab651e52ccba10d5325a5f8c394d0e4c1c",
+   "allowed_sha256": "9acbc4d4003617cff24d6dfd315ce92b1bc707d41b44b3af56e6786bf74f32f6",
+   "seconds": 20.78,
+   "peak_memory_mb": 214.0,
+   "output_mb": 54.4,
+   "parse_cache": {
+    "hits": 2145,
+    "misses": 140,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 430,
+    "annotations": 430,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 1190,
+    "contexts": 240,
+    "candidates": 3339,
+    "candidate_states": {
+     "ALLOW": 430,
+     "DEFER": 453,
+     "REJECT": 2456
+    },
+    "allowed_by_family": {
+     "adverbial_clause_swap": 1,
+     "argument_group_move": 190,
+     "place_group_move": 40,
+     "time_group_move": 199
+    },
+    "contexts_with_allow": 129,
+    "questions_with_allow": 280
+   }
+  },
+  {
+   "kind": "run",
+   "task": "З19",
+   "corpus": "xquad",
+   "method": "M2+S",
+   "finished_at_utc": "2026-09-24T10:21:34.447262+00:00",
+   "path": "outputs/main_experiment/xquad/M2_S/run.jsonl",
+   "arguments": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--families",
+    "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+    "--parser-check",
+    "subtree",
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "5029c480d86c749b41385cb01121f7e8b9aa4e8edc395df1c6f010ec5ca47522",
+   "allowed_sha256": "08fccdd561566260c5f29a906f35332a24b27be982d1edc341c516bc9f7bdab0",
+   "seconds": 27.52,
+   "peak_memory_mb": 428.4,
+   "output_mb": 61.0,
+   "parse_cache": {
+    "hits": 2285,
+    "misses": 0,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 397,
+    "annotations": 397,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 1190,
+    "contexts": 240,
+    "candidates": 3339,
+    "candidate_states": {
+     "ALLOW": 397,
+     "DEFER": 486,
+     "REJECT": 2456
+    },
+    "allowed_by_family": {
+     "adverbial_clause_swap": 1,
+     "argument_group_move": 164,
+     "place_group_move": 39,
+     "time_group_move": 193
+    },
+    "contexts_with_allow": 122,
+    "questions_with_allow": 259
+   }
+  },
+  {
+   "kind": "run",
+   "task": "З19",
+   "corpus": "xquad",
+   "method": "M2+L",
+   "finished_at_utc": "2026-09-24T10:21:42.754683+00:00",
+   "path": "outputs/main_experiment/xquad/M2_L/run.jsonl",
+   "arguments": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--families",
+    "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+    "--casing",
+    "lexicon",
+    "--parse-cache",
+    ".cache/parses"
+   ],
+   "identity_matches_frozen": true,
+   "complete": true,
+   "results_sha256": "923da0474787019e13e12a6aa789fcd098578394498bb95951da4c1cba26a600",
+   "allowed_sha256": "fc03cc6c3677a2edae06f3d981e0fc9e689acadb05a7ea6aa097c819f225fe85",
+   "seconds": 7.59,
+   "peak_memory_mb": 213.8,
+   "output_mb": 54.8,
+   "parse_cache": {
+    "hits": 2285,
+    "misses": 0,
+    "rejected_entries": 0
+   },
+   "checker": {
+    "records": 481,
+    "annotations": 481,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   },
+   "statistics": {
+    "questions": 1190,
+    "contexts": 240,
+    "candidates": 3339,
+    "candidate_states": {
+     "ALLOW": 481,
+     "DEFER": 402,
+     "REJECT": 2456
+    },
+    "allowed_by_family": {
+     "adverbial_clause_swap": 2,
+     "argument_group_move": 217,
+     "place_group_move": 49,
+     "time_group_move": 213
+    },
+    "contexts_with_allow": 140,
+    "questions_with_allow": 311
+   }
+  },
+  {
+   "kind": "note",
+   "task": "З20",
+   "written_at_utc": "2026-09-24T10:28:45.023465+00:00",
+   "text": "Protocol §5 lists the pairs M0->M1, M1->M2, M2->M2+S, M2->M2+L; criterion К3 (§9) also needs M2-M0. The summary adds the pair M0->M2 with the same definitions. No other metric was added or changed."
+  },
+  {
+   "kind": "selection",
+   "task": "З21",
+   "corpus": "sberquad",
+   "written_at_utc": "2026-09-24T10:44:37.593363+00:00",
+   "command": "scripts/review_selection.py --run M0=... --run M1=... --run M2=... --run M2+S=... --run M2+L=... --output outputs/main_experiment/sberquad",
+   "packet_sha256": "b3e519dc012dc633c887f485a80ac8e74e6cf473c9e1df83483ab6194d7ebec6",
+   "selection_sha256": "b2b53b735ebd2e6e00afdecba363435abdcf855a18c4a9706b14a5925a44bdb9",
+   "sizes": {
+    "candidates": 8575,
+    "union_allowed": 1105,
+    "never_allowed": 7470,
+    "allowed_M0": 405,
+    "allowed_M1": 844,
+    "allowed_M2": 963,
+    "allowed_M2+S": 816,
+    "allowed_M2+L": 1105,
+    "stratum_lexicon": 142,
+    "stratum_new_families": 128,
+    "stratum_subtree": 147,
+    "control_pool_DEFER": 1028,
+    "control_pool_REJECT": 6442,
+    "selected_items": 256
+   },
+   "inclusion_probabilities": {
+    "main": 0.13574660633484162,
+    "lexicon": 0.2112676056338028,
+    "new_families": 0.1171875,
+    "subtree": 0.10204081632653061
+   }
+  },
+  {
+   "kind": "reviews",
+   "task": "З21",
+   "corpus": "sberquad",
+   "written_at_utc": "2026-09-24T10:50:12.810080+00:00",
+   "path": "outputs/main_experiment/sberquad/reviews.json",
+   "sha256": "b3de5f9aa290be6f81255e5cb61f2384d986f019d578288cf56804566a1ed5de",
+   "reviewer": "assistant",
+   "independent": false,
+   "note": "Written from packet.jsonl only; not joined with selection.json before the XQuAD reviews (З22) are written."
+  },
+  {
+   "kind": "selection",
+   "task": "З22",
+   "corpus": "xquad",
+   "written_at_utc": "2026-09-24T10:58:20.513001+00:00",
+   "command": "scripts/review_selection.py --run M0=... --run M1=... --run M2=... --run M2+S=... --run M2+L=... --output outputs/main_experiment/xquad",
+   "packet_sha256": "d5ffa11de4aac83d15c7e0e0a6497bd7a9271e4c7feb9cd6c7e0f652cd8111f0",
+   "selection_sha256": "a0b2bce69218f86db380dbe557d2ad51120f75716fa3c4f3ec03ab55357198a6",
+   "sizes": {
+    "candidates": 3339,
+    "union_allowed": 481,
+    "never_allowed": 2858,
+    "allowed_M0": 174,
+    "allowed_M1": 389,
+    "allowed_M2": 430,
+    "allowed_M2+S": 397,
+    "allowed_M2+L": 481,
+    "stratum_lexicon": 51,
+    "stratum_new_families": 51,
+    "stratum_subtree": 33,
+    "control_pool_DEFER": 402,
+    "control_pool_REJECT": 2456,
+    "selected_items": 244
+   },
+   "inclusion_probabilities": {
+    "main": 0.31185031185031187,
+    "lexicon": 0.5882352941176471,
+    "new_families": 0.29411764705882354,
+    "subtree": 0.45454545454545453
+   }
+  },
+  {
+   "kind": "reviews",
+   "task": "З22",
+   "corpus": "xquad",
+   "written_at_utc": "2026-09-24T11:03:27.160279+00:00",
+   "path": "outputs/main_experiment/xquad/reviews.json",
+   "sha256": "c98a31bfedfa8e564b0f8b4af784cea061c05d6a8f4acfc15b5687ddfe18c312",
+   "reviewer": "assistant",
+   "independent": false,
+   "note": "Written from packet.jsonl only, before any join of either corpus with selection.json."
+  },
+  {
+   "kind": "blind_packet",
+   "task": "З24",
+   "written_at_utc": "2026-09-24T11:25:36.522284+00:00",
+   "command": "scripts/prepare_blind_review.py",
+   "files_sha256": {
+    "packet.jsonl": "96277a0e8003724c15a8ac7ddab3ff7c11c4583dde3538a707960d2e64deeaf8",
+    "packet.md": "f62aef87affb02ca66fb8bb90aa27a4e73fff637d3fcf22f85047d2f7ebe8181",
+    "key.json": "79d3b4ca984a166189abb1f98c34ddbecf9af72704474265e4f02e940d4c2671"
+   },
+   "items": 50,
+   "strata": {
+    "xquad": {
+     "controls DEFER": 5,
+     "controls REJECT": 5,
+     "allow argument_group_move": 5,
+     "allow other": 5,
+     "allow time_group_move": 5
+    },
+    "sberquad": {
+     "controls REJECT": 5,
+     "allow argument_group_move": 5,
+     "allow other": 5,
+     "allow time_group_move": 5,
+     "controls DEFER": 5
+    }
+   },
+   "estimated_minutes": 69
+  }
+ ]
+}

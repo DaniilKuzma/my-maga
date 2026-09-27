@@ -1,0 +1,3971 @@
+{
+ "protocol_sha256": "dbde0d8ecffb0ecad62d28f7a45cabef43997a3eed2f296606e8a0b45aeaabcd",
+ "frozen_sha256": "7e2a27dbdf691b1d6a82d2450facb122e66fc8e6e678e0a011a4f9380b52fb63",
+ "definitions": {
+  "test": "source QA + transformed context + mapped answer starts; derivations merged, best status",
+  "coverage_unit": "context (SberQuAD context, XQuAD paragraph)",
+  "one_question_per_context": "first question of each context in input order",
+  "families": "family of the derivation the generator kept (a later identical text is dropped)",
+  "bootstrap": {
+   "unit": "context",
+   "bootstrap_resamples": 10000,
+   "bootstrap_seed": 20260924,
+   "confidence": 0.95,
+   "interval": "percentile",
+   "noninferiority_margin": 0.1,
+   "method": "random.Random(seed) per corpus; numpy percentile, linear"
+  }
+ },
+ "corpora": {
+  "sberquad": {
+   "input": {
+    "questions": 4975,
+    "contexts": 1000,
+    "input_states": {
+     "DEFER": 1090,
+     "ELIGIBLE": 3885
+    },
+    "input_reasons": {
+     "text_mismatch": 1056,
+     "invalid_bounds": 373,
+     "inside_token": 34
+    }
+   },
+   "runs": {
+    "M0": {
+     "path": "outputs/main_experiment/sberquad/M0/run.jsonl",
+     "results_sha256": "16a7f386efa39df9ebe9b6c6052b990fb778456e91361f5d5230da42c824ff11",
+     "seconds": 46.29,
+     "peak_memory_mb": 215.3,
+     "output_mb": 70.9,
+     "exports": 405,
+     "checker_violations": 0
+    },
+    "M1": {
+     "path": "outputs/main_experiment/sberquad/M1/run.jsonl",
+     "results_sha256": "5ee66826da7277d845da2a6c56558ff26814664887c92abb0da758a66cadc7e2",
+     "seconds": 96.11,
+     "peak_memory_mb": 213.9,
+     "output_mb": 136.5,
+     "exports": 844,
+     "checker_violations": 0
+    },
+    "M2": {
+     "path": "outputs/main_experiment/sberquad/M2/run.jsonl",
+     "results_sha256": "4d8368b3a435a0303a98c2c3557efc615ebada691ff310fa7b2a052ee9b403b8",
+     "seconds": 52.08,
+     "peak_memory_mb": 213.9,
+     "output_mb": 145.5,
+     "exports": 963,
+     "checker_violations": 0
+    },
+    "M2+S": {
+     "path": "outputs/main_experiment/sberquad/M2_S/run.jsonl",
+     "results_sha256": "382728033e7c198f6e89118c82d3a94bf4c499c9101574bd1c054db588d9d274",
+     "seconds": 78.59,
+     "peak_memory_mb": 414.1,
+     "output_mb": 164.1,
+     "exports": 816,
+     "checker_violations": 0
+    },
+    "M2+L": {
+     "path": "outputs/main_experiment/sberquad/M2_L/run.jsonl",
+     "results_sha256": "b47ab6be28752d88380648fbdf1aacdd4765a50c25737dc72eb5c6e3e77e8fd8",
+     "seconds": 18.59,
+     "peak_memory_mb": 215.4,
+     "output_mb": 146.2,
+     "exports": 1105,
+     "checker_violations": 0
+    }
+   },
+   "all_questions": {
+    "methods": {
+     "M0": {
+      "questions": 4975,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 377,
+       "DEFER": 1520,
+       "NO_CANDIDATE": 989,
+       "REJECT": 2089
+      },
+      "candidates": 3263,
+      "candidate_states": {
+       "ALLOW": 405,
+       "DEFER": 449,
+       "REJECT": 2409
+      },
+      "tests": 3263,
+      "test_states": {
+       "ALLOW": 405,
+       "DEFER": 449,
+       "REJECT": 2409
+      },
+      "reason_codes": {
+       "crossed_boundary": 1606,
+       "different_clause": 1461,
+       "uncertain_lowercase": 1281,
+       "reference_group": 526,
+       "group_punctuation": 460,
+       "multiple_direct_subjects": 414,
+       "morphology": 406,
+       "answer_transfer": 226,
+       "focus_scope": 198,
+       "parser_disagreement": 171,
+       "discourse_marker": 163,
+       "capitalization_conflict": 73,
+       "adjacent_modifier_left_behind": 39,
+       "output_annotation": 4,
+       "unsupported_time_from": 2
+      },
+      "unique_allowed_texts": 298,
+      "contexts_with_allow": 226,
+      "questions_with_allow": 377,
+      "context_coverage": {
+       "value": 0.226,
+       "ci95": [
+        0.201,
+        0.252
+       ]
+      },
+      "question_coverage": {
+       "value": 0.0758,
+       "ci95": [
+        0.0657,
+        0.0862
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.405,
+       "ci95": [
+        0.35,
+        0.463
+       ]
+      },
+      "families": {
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 262,
+         "DEFER": 348,
+         "REJECT": 2051
+        },
+        "allowed_tests": 262,
+        "contexts_with_allow": 177,
+        "context_coverage": {
+         "value": 0.177,
+         "ci95": [
+          0.154,
+          0.201
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.262,
+         "ci95": [
+          0.223,
+          0.304
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 143,
+         "DEFER": 101,
+         "REJECT": 358
+        },
+        "allowed_tests": 143,
+        "contexts_with_allow": 84,
+        "context_coverage": {
+         "value": 0.084,
+         "ci95": [
+          0.067,
+          0.102
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.143,
+         "ci95": [
+          0.11,
+          0.178
+         ]
+        }
+       }
+      }
+     },
+     "M1": {
+      "questions": 4975,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 622,
+       "DEFER": 1758,
+       "NO_CANDIDATE": 989,
+       "REJECT": 1606
+      },
+      "candidates": 8088,
+      "candidate_states": {
+       "ALLOW": 844,
+       "DEFER": 1060,
+       "REJECT": 6184
+      },
+      "tests": 8088,
+      "test_states": {
+       "ALLOW": 844,
+       "DEFER": 1060,
+       "REJECT": 6184
+      },
+      "reason_codes": {
+       "crossed_boundary": 4690,
+       "different_clause": 3924,
+       "uncertain_lowercase": 2417,
+       "reference_group": 1475,
+       "morphology": 1205,
+       "multiple_direct_subjects": 1116,
+       "group_punctuation": 940,
+       "focus_scope": 827,
+       "parser_disagreement": 635,
+       "answer_transfer": 602,
+       "clause_membership": 490,
+       "discourse_marker": 443,
+       "nonfinite_clause": 386,
+       "capitalization_conflict": 141,
+       "adjacent_modifier_left_behind": 108,
+       "relative_clause_left_behind": 21,
+       "output_annotation": 12,
+       "unsupported_time_from": 2
+      },
+      "unique_allowed_texts": 609,
+      "contexts_with_allow": 351,
+      "questions_with_allow": 622,
+      "context_coverage": {
+       "value": 0.351,
+       "ci95": [
+        0.322,
+        0.381
+       ]
+      },
+      "question_coverage": {
+       "value": 0.125,
+       "ci95": [
+        0.1125,
+        0.1379
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.844,
+       "ci95": [
+        0.747,
+        0.946
+       ]
+      },
+      "families": {
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 427,
+         "DEFER": 844,
+         "REJECT": 5547
+        },
+        "allowed_tests": 427,
+        "contexts_with_allow": 253,
+        "context_coverage": {
+         "value": 0.253,
+         "ci95": [
+          0.226,
+          0.28
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.427,
+         "ci95": [
+          0.374,
+          0.483
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 417,
+         "DEFER": 216,
+         "REJECT": 637
+        },
+        "allowed_tests": 417,
+        "contexts_with_allow": 149,
+        "context_coverage": {
+         "value": 0.149,
+         "ci95": [
+          0.127,
+          0.171
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.417,
+         "ci95": [
+          0.342,
+          0.497
+         ]
+        }
+       }
+      }
+     },
+     "M2": {
+      "questions": 4975,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 658,
+       "DEFER": 1795,
+       "NO_CANDIDATE": 958,
+       "REJECT": 1564
+      },
+      "candidates": 8575,
+      "candidate_states": {
+       "ALLOW": 963,
+       "DEFER": 1170,
+       "REJECT": 6442
+      },
+      "tests": 8575,
+      "test_states": {
+       "ALLOW": 963,
+       "DEFER": 1170,
+       "REJECT": 6442
+      },
+      "reason_codes": {
+       "crossed_boundary": 4890,
+       "different_clause": 4056,
+       "uncertain_lowercase": 2482,
+       "reference_group": 1485,
+       "morphology": 1205,
+       "multiple_direct_subjects": 1148,
+       "group_punctuation": 966,
+       "focus_scope": 847,
+       "parser_disagreement": 697,
+       "answer_transfer": 619,
+       "clause_membership": 540,
+       "discourse_marker": 477,
+       "nonfinite_clause": 386,
+       "capitalization_conflict": 141,
+       "adjacent_modifier_left_behind": 128,
+       "clause_pronoun": 24,
+       "relative_clause_left_behind": 21,
+       "place_apposition_left_behind": 16,
+       "clause_internal_punctuation": 14,
+       "motion_verb_argument": 12,
+       "output_annotation": 12,
+       "clause_attachment": 4,
+       "sentence_initial_conjunction": 3,
+       "correlative_word": 2,
+       "unsupported_time_from": 2
+      },
+      "unique_allowed_texts": 686,
+      "contexts_with_allow": 367,
+      "questions_with_allow": 658,
+      "context_coverage": {
+       "value": 0.367,
+       "ci95": [
+        0.338,
+        0.398
+       ]
+      },
+      "question_coverage": {
+       "value": 0.1323,
+       "ci95": [
+        0.1196,
+        0.1456
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.963,
+       "ci95": [
+        0.847,
+        1.088
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "ALLOW": 4,
+         "DEFER": 25,
+         "REJECT": 6
+        },
+        "allowed_tests": 4,
+        "contexts_with_allow": 2,
+        "context_coverage": {
+         "value": 0.002,
+         "ci95": [
+          0.0,
+          0.005
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.004,
+         "ci95": [
+          0.0,
+          0.011
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 427,
+         "DEFER": 844,
+         "REJECT": 5547
+        },
+        "allowed_tests": 427,
+        "contexts_with_allow": 253,
+        "context_coverage": {
+         "value": 0.253,
+         "ci95": [
+          0.226,
+          0.28
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.427,
+         "ci95": [
+          0.374,
+          0.483
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 116,
+         "DEFER": 82,
+         "REJECT": 244
+        },
+        "allowed_tests": 116,
+        "contexts_with_allow": 44,
+        "context_coverage": {
+         "value": 0.044,
+         "ci95": [
+          0.032,
+          0.057
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.116,
+         "ci95": [
+          0.076,
+          0.166
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "DEFER": 3,
+         "REJECT": 8
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 416,
+         "DEFER": 216,
+         "REJECT": 637
+        },
+        "allowed_tests": 416,
+        "contexts_with_allow": 149,
+        "context_coverage": {
+         "value": 0.149,
+         "ci95": [
+          0.127,
+          0.171
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.416,
+         "ci95": [
+          0.341,
+          0.496
+         ]
+        }
+       }
+      }
+     },
+     "M2+S": {
+      "questions": 4975,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 566,
+       "DEFER": 1887,
+       "NO_CANDIDATE": 958,
+       "REJECT": 1564
+      },
+      "candidates": 8575,
+      "candidate_states": {
+       "ALLOW": 816,
+       "DEFER": 1317,
+       "REJECT": 6442
+      },
+      "tests": 8575,
+      "test_states": {
+       "ALLOW": 816,
+       "DEFER": 1317,
+       "REJECT": 6442
+      },
+      "reason_codes": {
+       "crossed_boundary": 4890,
+       "different_clause": 4056,
+       "uncertain_lowercase": 2482,
+       "reference_group": 1485,
+       "morphology": 1205,
+       "multiple_direct_subjects": 1148,
+       "group_punctuation": 966,
+       "focus_scope": 847,
+       "parser_disagreement": 697,
+       "answer_transfer": 619,
+       "clause_membership": 540,
+       "discourse_marker": 477,
+       "nonfinite_clause": 386,
+       "subtree_disagreement": 147,
+       "capitalization_conflict": 141,
+       "adjacent_modifier_left_behind": 128,
+       "clause_pronoun": 24,
+       "relative_clause_left_behind": 21,
+       "place_apposition_left_behind": 16,
+       "clause_internal_punctuation": 14,
+       "motion_verb_argument": 12,
+       "output_annotation": 12,
+       "clause_attachment": 4,
+       "sentence_initial_conjunction": 3,
+       "correlative_word": 2,
+       "unsupported_time_from": 2
+      },
+      "unique_allowed_texts": 585,
+      "contexts_with_allow": 321,
+      "questions_with_allow": 566,
+      "context_coverage": {
+       "value": 0.321,
+       "ci95": [
+        0.292,
+        0.351
+       ]
+      },
+      "question_coverage": {
+       "value": 0.1138,
+       "ci95": [
+        0.1016,
+        0.1264
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.816,
+       "ci95": [
+        0.715,
+        0.925
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "ALLOW": 4,
+         "DEFER": 25,
+         "REJECT": 6
+        },
+        "allowed_tests": 4,
+        "contexts_with_allow": 2,
+        "context_coverage": {
+         "value": 0.002,
+         "ci95": [
+          0.0,
+          0.005
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.004,
+         "ci95": [
+          0.0,
+          0.011
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 335,
+         "DEFER": 936,
+         "REJECT": 5547
+        },
+        "allowed_tests": 335,
+        "contexts_with_allow": 206,
+        "context_coverage": {
+         "value": 0.206,
+         "ci95": [
+          0.181,
+          0.231
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.335,
+         "ci95": [
+          0.287,
+          0.385
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 98,
+         "DEFER": 100,
+         "REJECT": 244
+        },
+        "allowed_tests": 98,
+        "contexts_with_allow": 41,
+        "context_coverage": {
+         "value": 0.041,
+         "ci95": [
+          0.029,
+          0.054
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.098,
+         "ci95": [
+          0.067,
+          0.133
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "DEFER": 3,
+         "REJECT": 8
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 379,
+         "DEFER": 253,
+         "REJECT": 637
+        },
+        "allowed_tests": 379,
+        "contexts_with_allow": 139,
+        "context_coverage": {
+         "value": 0.139,
+         "ci95": [
+          0.117,
+          0.161
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.379,
+         "ci95": [
+          0.309,
+          0.455
+         ]
+        }
+       }
+      }
+     },
+     "M2+L": {
+      "questions": 4975,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 746,
+       "DEFER": 1707,
+       "NO_CANDIDATE": 958,
+       "REJECT": 1564
+      },
+      "candidates": 8575,
+      "candidate_states": {
+       "ALLOW": 1105,
+       "DEFER": 1028,
+       "REJECT": 6442
+      },
+      "tests": 8575,
+      "test_states": {
+       "ALLOW": 1105,
+       "DEFER": 1028,
+       "REJECT": 6442
+      },
+      "reason_codes": {
+       "crossed_boundary": 4890,
+       "different_clause": 4056,
+       "reference_group": 1485,
+       "morphology": 1205,
+       "multiple_direct_subjects": 1148,
+       "group_punctuation": 966,
+       "focus_scope": 847,
+       "parser_disagreement": 697,
+       "answer_transfer": 619,
+       "clause_membership": 540,
+       "discourse_marker": 477,
+       "nonfinite_clause": 386,
+       "uncertain_lowercase": 218,
+       "capitalization_conflict": 141,
+       "adjacent_modifier_left_behind": 128,
+       "clause_pronoun": 24,
+       "relative_clause_left_behind": 21,
+       "place_apposition_left_behind": 16,
+       "clause_internal_punctuation": 14,
+       "motion_verb_argument": 12,
+       "output_annotation": 12,
+       "clause_attachment": 4,
+       "sentence_initial_conjunction": 3,
+       "correlative_word": 2,
+       "unsupported_time_from": 2
+      },
+      "unique_allowed_texts": 797,
+      "contexts_with_allow": 411,
+      "questions_with_allow": 746,
+      "context_coverage": {
+       "value": 0.411,
+       "ci95": [
+        0.381,
+        0.442
+       ]
+      },
+      "question_coverage": {
+       "value": 0.1499,
+       "ci95": [
+        0.1366,
+        0.1636
+       ]
+      },
+      "allow_per_context": {
+       "value": 1.105,
+       "ci95": [
+        0.982,
+        1.236
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "ALLOW": 5,
+         "DEFER": 24,
+         "REJECT": 6
+        },
+        "allowed_tests": 5,
+        "contexts_with_allow": 3,
+        "context_coverage": {
+         "value": 0.003,
+         "ci95": [
+          0.0,
+          0.007
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.005,
+         "ci95": [
+          0.0,
+          0.013
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 520,
+         "DEFER": 751,
+         "REJECT": 5547
+        },
+        "allowed_tests": 520,
+        "contexts_with_allow": 300,
+        "context_coverage": {
+         "value": 0.3,
+         "ci95": [
+          0.272,
+          0.328
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.52,
+         "ci95": [
+          0.461,
+          0.582
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 122,
+         "DEFER": 76,
+         "REJECT": 244
+        },
+        "allowed_tests": 122,
+        "contexts_with_allow": 48,
+        "context_coverage": {
+         "value": 0.048,
+         "ci95": [
+          0.036,
+          0.062
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.122,
+         "ci95": [
+          0.081,
+          0.172
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "ALLOW": 2,
+         "DEFER": 1,
+         "REJECT": 8
+        },
+        "allowed_tests": 2,
+        "contexts_with_allow": 2,
+        "context_coverage": {
+         "value": 0.002,
+         "ci95": [
+          0.0,
+          0.005
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.002,
+         "ci95": [
+          0.0,
+          0.005
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 456,
+         "DEFER": 176,
+         "REJECT": 637
+        },
+        "allowed_tests": 456,
+        "contexts_with_allow": 154,
+        "context_coverage": {
+         "value": 0.154,
+         "ci95": [
+          0.131,
+          0.177
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.456,
+         "ci95": [
+          0.374,
+          0.543
+         ]
+        }
+       }
+      }
+     }
+    },
+    "pairs": {
+     "M0->M1": {
+      "allowed_by_both": 405,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 439,
+      "test_transitions": {
+       "ABSENT->ALLOW": 439,
+       "ABSENT->DEFER": 611,
+       "ABSENT->REJECT": 3775,
+       "ALLOW->ALLOW": 405,
+       "DEFER->DEFER": 449,
+       "REJECT->REJECT": 2409
+      },
+      "context_coverage_difference": {
+       "value": 0.125,
+       "ci95": [
+        0.105,
+        0.146
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0492,
+       "ci95": [
+        0.0412,
+        0.0579
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.439,
+       "ci95": [
+        0.373,
+        0.508
+       ]
+      }
+     },
+     "M1->M2": {
+      "allowed_by_both": 844,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 119,
+      "test_transitions": {
+       "ABSENT->ALLOW": 119,
+       "ABSENT->DEFER": 110,
+       "ABSENT->REJECT": 258,
+       "ALLOW->ALLOW": 844,
+       "DEFER->DEFER": 1060,
+       "REJECT->REJECT": 6184
+      },
+      "context_coverage_difference": {
+       "value": 0.016,
+       "ci95": [
+        0.009,
+        0.024
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0072,
+       "ci95": [
+        0.0042,
+        0.0108
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.119,
+       "ci95": [
+        0.079,
+        0.17
+       ]
+      }
+     },
+     "M0->M2": {
+      "allowed_by_both": 405,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 558,
+      "test_transitions": {
+       "ABSENT->ALLOW": 558,
+       "ABSENT->DEFER": 721,
+       "ABSENT->REJECT": 4033,
+       "ALLOW->ALLOW": 405,
+       "DEFER->DEFER": 449,
+       "REJECT->REJECT": 2409
+      },
+      "context_coverage_difference": {
+       "value": 0.141,
+       "ci95": [
+        0.12,
+        0.163
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0565,
+       "ci95": [
+        0.0478,
+        0.0657
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.558,
+       "ci95": [
+        0.472,
+        0.652
+       ]
+      }
+     },
+     "M2->M2+S": {
+      "allowed_by_both": 816,
+      "allowed_only_by_first": 147,
+      "allowed_only_by_second": 0,
+      "test_transitions": {
+       "ALLOW->ALLOW": 816,
+       "ALLOW->DEFER": 147,
+       "DEFER->DEFER": 1170,
+       "REJECT->REJECT": 6442
+      },
+      "context_coverage_difference": {
+       "value": -0.046,
+       "ci95": [
+        -0.059,
+        -0.033
+       ]
+      },
+      "question_coverage_difference": {
+       "value": -0.0185,
+       "ci95": [
+        -0.0237,
+        -0.0137
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": -0.147,
+       "ci95": [
+        -0.189,
+        -0.109
+       ]
+      }
+     },
+     "M2->M2+L": {
+      "allowed_by_both": 963,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 142,
+      "test_transitions": {
+       "ALLOW->ALLOW": 963,
+       "DEFER->ALLOW": 142,
+       "DEFER->DEFER": 1028,
+       "REJECT->REJECT": 6442
+      },
+      "context_coverage_difference": {
+       "value": 0.044,
+       "ci95": [
+        0.032,
+        0.057
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0177,
+       "ci95": [
+        0.0134,
+        0.0222
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.142,
+       "ci95": [
+        0.112,
+        0.175
+       ]
+      }
+     }
+    }
+   },
+   "one_question_per_context": {
+    "methods": {
+     "M0": {
+      "questions": 1000,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 80,
+       "DEFER": 300,
+       "NO_CANDIDATE": 191,
+       "REJECT": 429
+      },
+      "candidates": 687,
+      "candidate_states": {
+       "ALLOW": 90,
+       "DEFER": 94,
+       "REJECT": 503
+      },
+      "tests": 687,
+      "test_states": {
+       "ALLOW": 90,
+       "DEFER": 94,
+       "REJECT": 503
+      },
+      "reason_codes": {
+       "crossed_boundary": 355,
+       "different_clause": 317,
+       "uncertain_lowercase": 269,
+       "reference_group": 115,
+       "group_punctuation": 92,
+       "multiple_direct_subjects": 86,
+       "morphology": 75,
+       "focus_scope": 51,
+       "answer_transfer": 48,
+       "discourse_marker": 33,
+       "parser_disagreement": 27,
+       "capitalization_conflict": 17,
+       "adjacent_modifier_left_behind": 9,
+       "output_annotation": 1
+      },
+      "unique_allowed_texts": 90,
+      "contexts_with_allow": 80,
+      "questions_with_allow": 80,
+      "context_coverage": {
+       "value": 0.08,
+       "ci95": [
+        0.063,
+        0.097
+       ]
+      },
+      "question_coverage": {
+       "value": 0.08,
+       "ci95": [
+        0.063,
+        0.097
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.09,
+       "ci95": [
+        0.071,
+        0.11
+       ]
+      },
+      "families": {
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 59,
+         "DEFER": 77,
+         "REJECT": 419
+        },
+        "allowed_tests": 59,
+        "contexts_with_allow": 59,
+        "context_coverage": {
+         "value": 0.059,
+         "ci95": [
+          0.045,
+          0.074
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.059,
+         "ci95": [
+          0.045,
+          0.074
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 31,
+         "DEFER": 17,
+         "REJECT": 84
+        },
+        "allowed_tests": 31,
+        "contexts_with_allow": 31,
+        "context_coverage": {
+         "value": 0.031,
+         "ci95": [
+          0.021,
+          0.042
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.031,
+         "ci95": [
+          0.021,
+          0.042
+         ]
+        }
+       }
+      }
+     },
+     "M1": {
+      "questions": 1000,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 133,
+       "DEFER": 348,
+       "NO_CANDIDATE": 191,
+       "REJECT": 328
+      },
+      "candidates": 1684,
+      "candidate_states": {
+       "ALLOW": 179,
+       "DEFER": 218,
+       "REJECT": 1287
+      },
+      "tests": 1684,
+      "test_states": {
+       "ALLOW": 179,
+       "DEFER": 218,
+       "REJECT": 1287
+      },
+      "reason_codes": {
+       "crossed_boundary": 995,
+       "different_clause": 832,
+       "uncertain_lowercase": 500,
+       "reference_group": 320,
+       "morphology": 236,
+       "multiple_direct_subjects": 223,
+       "group_punctuation": 202,
+       "focus_scope": 189,
+       "answer_transfer": 123,
+       "parser_disagreement": 116,
+       "clause_membership": 99,
+       "nonfinite_clause": 86,
+       "discourse_marker": 80,
+       "capitalization_conflict": 31,
+       "adjacent_modifier_left_behind": 26,
+       "relative_clause_left_behind": 4,
+       "output_annotation": 3
+      },
+      "unique_allowed_texts": 179,
+      "contexts_with_allow": 133,
+      "questions_with_allow": 133,
+      "context_coverage": {
+       "value": 0.133,
+       "ci95": [
+        0.112,
+        0.155
+       ]
+      },
+      "question_coverage": {
+       "value": 0.133,
+       "ci95": [
+        0.112,
+        0.155
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.179,
+       "ci95": [
+        0.147,
+        0.212
+       ]
+      },
+      "families": {
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 98,
+         "DEFER": 183,
+         "REJECT": 1145
+        },
+        "allowed_tests": 98,
+        "contexts_with_allow": 93,
+        "context_coverage": {
+         "value": 0.093,
+         "ci95": [
+          0.076,
+          0.112
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.098,
+         "ci95": [
+          0.079,
+          0.118
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 81,
+         "DEFER": 35,
+         "REJECT": 142
+        },
+        "allowed_tests": 81,
+        "contexts_with_allow": 56,
+        "context_coverage": {
+         "value": 0.056,
+         "ci95": [
+          0.042,
+          0.071
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.081,
+         "ci95": [
+          0.059,
+          0.104
+         ]
+        }
+       }
+      }
+     },
+     "M2": {
+      "questions": 1000,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 143,
+       "DEFER": 360,
+       "NO_CANDIDATE": 183,
+       "REJECT": 314
+      },
+      "candidates": 1811,
+      "candidate_states": {
+       "ALLOW": 212,
+       "DEFER": 249,
+       "REJECT": 1350
+      },
+      "tests": 1811,
+      "test_states": {
+       "ALLOW": 212,
+       "DEFER": 249,
+       "REJECT": 1350
+      },
+      "reason_codes": {
+       "crossed_boundary": 1044,
+       "different_clause": 868,
+       "uncertain_lowercase": 518,
+       "reference_group": 322,
+       "morphology": 236,
+       "multiple_direct_subjects": 235,
+       "group_punctuation": 208,
+       "focus_scope": 198,
+       "parser_disagreement": 133,
+       "answer_transfer": 128,
+       "clause_membership": 106,
+       "nonfinite_clause": 86,
+       "discourse_marker": 84,
+       "capitalization_conflict": 31,
+       "adjacent_modifier_left_behind": 30,
+       "clause_pronoun": 7,
+       "clause_internal_punctuation": 5,
+       "relative_clause_left_behind": 4,
+       "motion_verb_argument": 3,
+       "output_annotation": 3,
+       "place_apposition_left_behind": 3,
+       "sentence_initial_conjunction": 2,
+       "clause_attachment": 1
+      },
+      "unique_allowed_texts": 212,
+      "contexts_with_allow": 143,
+      "questions_with_allow": 143,
+      "context_coverage": {
+       "value": 0.143,
+       "ci95": [
+        0.122,
+        0.165
+       ]
+      },
+      "question_coverage": {
+       "value": 0.143,
+       "ci95": [
+        0.122,
+        0.165
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.212,
+       "ci95": [
+        0.174,
+        0.252
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "DEFER": 6,
+         "REJECT": 2
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 98,
+         "DEFER": 183,
+         "REJECT": 1145
+        },
+        "allowed_tests": 98,
+        "contexts_with_allow": 93,
+        "context_coverage": {
+         "value": 0.093,
+         "ci95": [
+          0.076,
+          0.112
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.098,
+         "ci95": [
+          0.079,
+          0.118
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 33,
+         "DEFER": 23,
+         "REJECT": 60
+        },
+        "allowed_tests": 33,
+        "contexts_with_allow": 18,
+        "context_coverage": {
+         "value": 0.018,
+         "ci95": [
+          0.01,
+          0.027
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.033,
+         "ci95": [
+          0.018,
+          0.05
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "DEFER": 2,
+         "REJECT": 1
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 81,
+         "DEFER": 35,
+         "REJECT": 142
+        },
+        "allowed_tests": 81,
+        "contexts_with_allow": 56,
+        "context_coverage": {
+         "value": 0.056,
+         "ci95": [
+          0.042,
+          0.071
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.081,
+         "ci95": [
+          0.059,
+          0.104
+         ]
+        }
+       }
+      }
+     },
+     "M2+S": {
+      "questions": 1000,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 121,
+       "DEFER": 382,
+       "NO_CANDIDATE": 183,
+       "REJECT": 314
+      },
+      "candidates": 1811,
+      "candidate_states": {
+       "ALLOW": 182,
+       "DEFER": 279,
+       "REJECT": 1350
+      },
+      "tests": 1811,
+      "test_states": {
+       "ALLOW": 182,
+       "DEFER": 279,
+       "REJECT": 1350
+      },
+      "reason_codes": {
+       "crossed_boundary": 1044,
+       "different_clause": 868,
+       "uncertain_lowercase": 518,
+       "reference_group": 322,
+       "morphology": 236,
+       "multiple_direct_subjects": 235,
+       "group_punctuation": 208,
+       "focus_scope": 198,
+       "parser_disagreement": 133,
+       "answer_transfer": 128,
+       "clause_membership": 106,
+       "nonfinite_clause": 86,
+       "discourse_marker": 84,
+       "capitalization_conflict": 31,
+       "adjacent_modifier_left_behind": 30,
+       "subtree_disagreement": 30,
+       "clause_pronoun": 7,
+       "clause_internal_punctuation": 5,
+       "relative_clause_left_behind": 4,
+       "motion_verb_argument": 3,
+       "output_annotation": 3,
+       "place_apposition_left_behind": 3,
+       "sentence_initial_conjunction": 2,
+       "clause_attachment": 1
+      },
+      "unique_allowed_texts": 182,
+      "contexts_with_allow": 121,
+      "questions_with_allow": 121,
+      "context_coverage": {
+       "value": 0.121,
+       "ci95": [
+        0.101,
+        0.142
+       ]
+      },
+      "question_coverage": {
+       "value": 0.121,
+       "ci95": [
+        0.101,
+        0.142
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.182,
+       "ci95": [
+        0.147,
+        0.22
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "DEFER": 6,
+         "REJECT": 2
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 77,
+         "DEFER": 204,
+         "REJECT": 1145
+        },
+        "allowed_tests": 77,
+        "contexts_with_allow": 72,
+        "context_coverage": {
+         "value": 0.072,
+         "ci95": [
+          0.056,
+          0.089
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.077,
+         "ci95": [
+          0.06,
+          0.096
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 27,
+         "DEFER": 29,
+         "REJECT": 60
+        },
+        "allowed_tests": 27,
+        "contexts_with_allow": 16,
+        "context_coverage": {
+         "value": 0.016,
+         "ci95": [
+          0.009,
+          0.024
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.027,
+         "ci95": [
+          0.014,
+          0.042
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "DEFER": 2,
+         "REJECT": 1
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 78,
+         "DEFER": 38,
+         "REJECT": 142
+        },
+        "allowed_tests": 78,
+        "contexts_with_allow": 53,
+        "context_coverage": {
+         "value": 0.053,
+         "ci95": [
+          0.04,
+          0.067
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.078,
+         "ci95": [
+          0.056,
+          0.101
+         ]
+        }
+       }
+      }
+     },
+     "M2+L": {
+      "questions": 1000,
+      "contexts": 1000,
+      "record_decisions": {
+       "ALLOW": 167,
+       "DEFER": 336,
+       "NO_CANDIDATE": 183,
+       "REJECT": 314
+      },
+      "candidates": 1811,
+      "candidate_states": {
+       "ALLOW": 248,
+       "DEFER": 213,
+       "REJECT": 1350
+      },
+      "tests": 1811,
+      "test_states": {
+       "ALLOW": 248,
+       "DEFER": 213,
+       "REJECT": 1350
+      },
+      "reason_codes": {
+       "crossed_boundary": 1044,
+       "different_clause": 868,
+       "reference_group": 322,
+       "morphology": 236,
+       "multiple_direct_subjects": 235,
+       "group_punctuation": 208,
+       "focus_scope": 198,
+       "parser_disagreement": 133,
+       "answer_transfer": 128,
+       "clause_membership": 106,
+       "nonfinite_clause": 86,
+       "discourse_marker": 84,
+       "uncertain_lowercase": 59,
+       "capitalization_conflict": 31,
+       "adjacent_modifier_left_behind": 30,
+       "clause_pronoun": 7,
+       "clause_internal_punctuation": 5,
+       "relative_clause_left_behind": 4,
+       "motion_verb_argument": 3,
+       "output_annotation": 3,
+       "place_apposition_left_behind": 3,
+       "sentence_initial_conjunction": 2,
+       "clause_attachment": 1
+      },
+      "unique_allowed_texts": 248,
+      "contexts_with_allow": 167,
+      "questions_with_allow": 167,
+      "context_coverage": {
+       "value": 0.167,
+       "ci95": [
+        0.144,
+        0.19
+       ]
+      },
+      "question_coverage": {
+       "value": 0.167,
+       "ci95": [
+        0.144,
+        0.19
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.248,
+       "ci95": [
+        0.207,
+        0.29
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "DEFER": 6,
+         "REJECT": 2
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 125,
+         "DEFER": 156,
+         "REJECT": 1145
+        },
+        "allowed_tests": 125,
+        "contexts_with_allow": 114,
+        "context_coverage": {
+         "value": 0.114,
+         "ci95": [
+          0.095,
+          0.134
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.125,
+         "ci95": [
+          0.103,
+          0.148
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 34,
+         "DEFER": 22,
+         "REJECT": 60
+        },
+        "allowed_tests": 34,
+        "contexts_with_allow": 19,
+        "context_coverage": {
+         "value": 0.019,
+         "ci95": [
+          0.011,
+          0.028
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.034,
+         "ci95": [
+          0.019,
+          0.051
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "ALLOW": 1,
+         "DEFER": 1,
+         "REJECT": 1
+        },
+        "allowed_tests": 1,
+        "contexts_with_allow": 1,
+        "context_coverage": {
+         "value": 0.001,
+         "ci95": [
+          0.0,
+          0.003
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.001,
+         "ci95": [
+          0.0,
+          0.003
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 88,
+         "DEFER": 28,
+         "REJECT": 142
+        },
+        "allowed_tests": 88,
+        "contexts_with_allow": 58,
+        "context_coverage": {
+         "value": 0.058,
+         "ci95": [
+          0.044,
+          0.073
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.088,
+         "ci95": [
+          0.065,
+          0.113
+         ]
+        }
+       }
+      }
+     }
+    },
+    "pairs": {
+     "M0->M1": {
+      "allowed_by_both": 90,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 89,
+      "test_transitions": {
+       "ABSENT->ALLOW": 89,
+       "ABSENT->DEFER": 124,
+       "ABSENT->REJECT": 784,
+       "ALLOW->ALLOW": 90,
+       "DEFER->DEFER": 94,
+       "REJECT->REJECT": 503
+      },
+      "context_coverage_difference": {
+       "value": 0.053,
+       "ci95": [
+        0.04,
+        0.067
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.053,
+       "ci95": [
+        0.04,
+        0.067
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.089,
+       "ci95": [
+        0.069,
+        0.11
+       ]
+      }
+     },
+     "M1->M2": {
+      "allowed_by_both": 179,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 33,
+      "test_transitions": {
+       "ABSENT->ALLOW": 33,
+       "ABSENT->DEFER": 31,
+       "ABSENT->REJECT": 63,
+       "ALLOW->ALLOW": 179,
+       "DEFER->DEFER": 218,
+       "REJECT->REJECT": 1287
+      },
+      "context_coverage_difference": {
+       "value": 0.01,
+       "ci95": [
+        0.004,
+        0.017
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.01,
+       "ci95": [
+        0.004,
+        0.017
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.033,
+       "ci95": [
+        0.018,
+        0.05
+       ]
+      }
+     },
+     "M0->M2": {
+      "allowed_by_both": 90,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 122,
+      "test_transitions": {
+       "ABSENT->ALLOW": 122,
+       "ABSENT->DEFER": 155,
+       "ABSENT->REJECT": 847,
+       "ALLOW->ALLOW": 90,
+       "DEFER->DEFER": 94,
+       "REJECT->REJECT": 503
+      },
+      "context_coverage_difference": {
+       "value": 0.063,
+       "ci95": [
+        0.048,
+        0.078
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.063,
+       "ci95": [
+        0.048,
+        0.078
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.122,
+       "ci95": [
+        0.095,
+        0.15
+       ]
+      }
+     },
+     "M2->M2+S": {
+      "allowed_by_both": 182,
+      "allowed_only_by_first": 30,
+      "allowed_only_by_second": 0,
+      "test_transitions": {
+       "ALLOW->ALLOW": 182,
+       "ALLOW->DEFER": 30,
+       "DEFER->DEFER": 249,
+       "REJECT->REJECT": 1350
+      },
+      "context_coverage_difference": {
+       "value": -0.022,
+       "ci95": [
+        -0.032,
+        -0.013
+       ]
+      },
+      "question_coverage_difference": {
+       "value": -0.022,
+       "ci95": [
+        -0.032,
+        -0.013
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": -0.03,
+       "ci95": [
+        -0.043,
+        -0.018
+       ]
+      }
+     },
+     "M2->M2+L": {
+      "allowed_by_both": 212,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 36,
+      "test_transitions": {
+       "ALLOW->ALLOW": 212,
+       "DEFER->ALLOW": 36,
+       "DEFER->DEFER": 213,
+       "REJECT->REJECT": 1350
+      },
+      "context_coverage_difference": {
+       "value": 0.024,
+       "ci95": [
+        0.015,
+        0.034
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.024,
+       "ci95": [
+        0.015,
+        0.034
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.036,
+       "ci95": [
+        0.024,
+        0.048
+       ]
+      }
+     }
+    }
+   }
+  },
+  "xquad": {
+   "input": {
+    "questions": 1190,
+    "contexts": 240,
+    "input_states": {
+     "DEFER": 14,
+     "ELIGIBLE": 1176
+    },
+    "input_reasons": {
+     "inside_token": 8,
+     "text_mismatch": 5,
+     "not_single_sentence": 1
+    }
+   },
+   "runs": {
+    "M0": {
+     "path": "outputs/main_experiment/xquad/M0/run.jsonl",
+     "results_sha256": "ff6c36083ebed0fdc6e05a210f1f04dfaa0238aa5766d90e69cb9d3ea0f4d85b",
+     "seconds": 14.97,
+     "peak_memory_mb": 213.5,
+     "output_mb": 21.6,
+     "exports": 174,
+     "checker_violations": 0
+    },
+    "M1": {
+     "path": "outputs/main_experiment/xquad/M1/run.jsonl",
+     "results_sha256": "3115c7ee1e0d6bf571e985ceb8bbbeeab2b5cb89d4cf019ab9055572825a8dc0",
+     "seconds": 36.26,
+     "peak_memory_mb": 213.2,
+     "output_mb": 50.7,
+     "exports": 389,
+     "checker_violations": 0
+    },
+    "M2": {
+     "path": "outputs/main_experiment/xquad/M2/run.jsonl",
+     "results_sha256": "1a93ad33feaa3c68a709efe03fe6f6ab651e52ccba10d5325a5f8c394d0e4c1c",
+     "seconds": 20.78,
+     "peak_memory_mb": 214.0,
+     "output_mb": 54.4,
+     "exports": 430,
+     "checker_violations": 0
+    },
+    "M2+S": {
+     "path": "outputs/main_experiment/xquad/M2_S/run.jsonl",
+     "results_sha256": "5029c480d86c749b41385cb01121f7e8b9aa4e8edc395df1c6f010ec5ca47522",
+     "seconds": 27.52,
+     "peak_memory_mb": 428.4,
+     "output_mb": 61.0,
+     "exports": 397,
+     "checker_violations": 0
+    },
+    "M2+L": {
+     "path": "outputs/main_experiment/xquad/M2_L/run.jsonl",
+     "results_sha256": "923da0474787019e13e12a6aa789fcd098578394498bb95951da4c1cba26a600",
+     "seconds": 7.59,
+     "peak_memory_mb": 213.8,
+     "output_mb": 54.8,
+     "exports": 481,
+     "checker_violations": 0
+    }
+   },
+   "all_questions": {
+    "methods": {
+     "M0": {
+      "questions": 1190,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 168,
+       "DEFER": 136,
+       "NO_CANDIDATE": 269,
+       "REJECT": 617
+      },
+      "candidates": 1043,
+      "candidate_states": {
+       "ALLOW": 174,
+       "DEFER": 127,
+       "REJECT": 742
+      },
+      "tests": 1043,
+      "test_states": {
+       "ALLOW": 174,
+       "DEFER": 127,
+       "REJECT": 742
+      },
+      "reason_codes": {
+       "crossed_boundary": 521,
+       "different_clause": 466,
+       "uncertain_lowercase": 413,
+       "reference_group": 159,
+       "group_punctuation": 131,
+       "morphology": 128,
+       "multiple_direct_subjects": 126,
+       "focus_scope": 42,
+       "discourse_marker": 38,
+       "capitalization_conflict": 34,
+       "answer_transfer": 33,
+       "parser_disagreement": 26,
+       "adjacent_modifier_left_behind": 21,
+       "unsupported_time_from": 3,
+       "unusual_spacing": 2,
+       "output_annotation": 1
+      },
+      "unique_allowed_texts": 116,
+      "contexts_with_allow": 89,
+      "questions_with_allow": 168,
+      "context_coverage": {
+       "value": 0.3708,
+       "ci95": [
+        0.3125,
+        0.4333
+       ]
+      },
+      "question_coverage": {
+       "value": 0.1412,
+       "ci95": [
+        0.1125,
+        0.1713
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.725,
+       "ci95": [
+        0.5792,
+        0.8792
+       ]
+      },
+      "families": {
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 105,
+         "DEFER": 99,
+         "REJECT": 622
+        },
+        "allowed_tests": 105,
+        "contexts_with_allow": 61,
+        "context_coverage": {
+         "value": 0.2542,
+         "ci95": [
+          0.2,
+          0.3083
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.4375,
+         "ci95": [
+          0.325,
+          0.5542
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 69,
+         "DEFER": 28,
+         "REJECT": 120
+        },
+        "allowed_tests": 69,
+        "contexts_with_allow": 41,
+        "context_coverage": {
+         "value": 0.1708,
+         "ci95": [
+          0.125,
+          0.2208
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.2875,
+         "ci95": [
+          0.1958,
+          0.3917
+         ]
+        }
+       }
+      }
+     },
+     "M1": {
+      "questions": 1190,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 259,
+       "DEFER": 228,
+       "NO_CANDIDATE": 269,
+       "REJECT": 434
+      },
+      "candidates": 3126,
+      "candidate_states": {
+       "ALLOW": 389,
+       "DEFER": 396,
+       "REJECT": 2341
+      },
+      "tests": 3126,
+      "test_states": {
+       "ALLOW": 389,
+       "DEFER": 396,
+       "REJECT": 2341
+      },
+      "reason_codes": {
+       "crossed_boundary": 1845,
+       "different_clause": 1483,
+       "uncertain_lowercase": 854,
+       "reference_group": 568,
+       "morphology": 436,
+       "multiple_direct_subjects": 361,
+       "group_punctuation": 324,
+       "focus_scope": 277,
+       "parser_disagreement": 255,
+       "nonfinite_clause": 208,
+       "clause_membership": 192,
+       "answer_transfer": 133,
+       "discourse_marker": 110,
+       "capitalization_conflict": 76,
+       "adjacent_modifier_left_behind": 56,
+       "relative_clause_left_behind": 18,
+       "unsupported_time_from": 6,
+       "output_annotation": 2,
+       "unusual_spacing": 2
+      },
+      "unique_allowed_texts": 262,
+      "contexts_with_allow": 123,
+      "questions_with_allow": 259,
+      "context_coverage": {
+       "value": 0.5125,
+       "ci95": [
+        0.45,
+        0.575
+       ]
+      },
+      "question_coverage": {
+       "value": 0.2176,
+       "ci95": [
+        0.182,
+        0.2551
+       ]
+      },
+      "allow_per_context": {
+       "value": 1.6208,
+       "ci95": [
+        1.3208,
+        1.9583
+       ]
+      },
+      "families": {
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 190,
+         "DEFER": 337,
+         "REJECT": 2049
+        },
+        "allowed_tests": 190,
+        "contexts_with_allow": 89,
+        "context_coverage": {
+         "value": 0.3708,
+         "ci95": [
+          0.3125,
+          0.4333
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.7917,
+         "ci95": [
+          0.6083,
+          1.0042
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 199,
+         "DEFER": 59,
+         "REJECT": 292
+        },
+        "allowed_tests": 199,
+        "contexts_with_allow": 60,
+        "context_coverage": {
+         "value": 0.25,
+         "ci95": [
+          0.1958,
+          0.3083
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.8292,
+         "ci95": [
+          0.6,
+          1.1043
+         ]
+        }
+       }
+      }
+     },
+     "M2": {
+      "questions": 1190,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 280,
+       "DEFER": 236,
+       "NO_CANDIDATE": 248,
+       "REJECT": 426
+      },
+      "candidates": 3339,
+      "candidate_states": {
+       "ALLOW": 430,
+       "DEFER": 453,
+       "REJECT": 2456
+      },
+      "tests": 3339,
+      "test_states": {
+       "ALLOW": 430,
+       "DEFER": 453,
+       "REJECT": 2456
+      },
+      "reason_codes": {
+       "crossed_boundary": 1945,
+       "different_clause": 1530,
+       "uncertain_lowercase": 903,
+       "reference_group": 572,
+       "morphology": 436,
+       "multiple_direct_subjects": 368,
+       "group_punctuation": 330,
+       "parser_disagreement": 291,
+       "focus_scope": 279,
+       "clause_membership": 226,
+       "nonfinite_clause": 208,
+       "answer_transfer": 141,
+       "discourse_marker": 119,
+       "capitalization_conflict": 85,
+       "adjacent_modifier_left_behind": 56,
+       "relative_clause_left_behind": 18,
+       "clause_internal_punctuation": 16,
+       "clause_pronoun": 15,
+       "unsupported_time_from": 6,
+       "unusual_spacing": 6,
+       "motion_verb_argument": 5,
+       "clause_attachment": 3,
+       "output_annotation": 2,
+       "place_apposition_left_behind": 1
+      },
+      "unique_allowed_texts": 290,
+      "contexts_with_allow": 129,
+      "questions_with_allow": 280,
+      "context_coverage": {
+       "value": 0.5375,
+       "ci95": [
+        0.475,
+        0.6
+       ]
+      },
+      "question_coverage": {
+       "value": 0.2353,
+       "ci95": [
+        0.1985,
+        0.2729
+       ]
+      },
+      "allow_per_context": {
+       "value": 1.7917,
+       "ci95": [
+        1.475,
+        2.1458
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "ALLOW": 1,
+         "DEFER": 19
+        },
+        "allowed_tests": 1,
+        "contexts_with_allow": 1,
+        "context_coverage": {
+         "value": 0.0042,
+         "ci95": [
+          0.0,
+          0.0125
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0042,
+         "ci95": [
+          0.0,
+          0.0125
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 190,
+         "DEFER": 337,
+         "REJECT": 2049
+        },
+        "allowed_tests": 190,
+        "contexts_with_allow": 89,
+        "context_coverage": {
+         "value": 0.3708,
+         "ci95": [
+          0.3125,
+          0.4333
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.7917,
+         "ci95": [
+          0.6083,
+          1.0042
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 40,
+         "DEFER": 38,
+         "REJECT": 108
+        },
+        "allowed_tests": 40,
+        "contexts_with_allow": 16,
+        "context_coverage": {
+         "value": 0.0667,
+         "ci95": [
+          0.0375,
+          0.1
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.1667,
+         "ci95": [
+          0.0833,
+          0.2625
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "REJECT": 7
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 199,
+         "DEFER": 59,
+         "REJECT": 292
+        },
+        "allowed_tests": 199,
+        "contexts_with_allow": 60,
+        "context_coverage": {
+         "value": 0.25,
+         "ci95": [
+          0.1958,
+          0.3083
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.8292,
+         "ci95": [
+          0.6,
+          1.1043
+         ]
+        }
+       }
+      }
+     },
+     "M2+S": {
+      "questions": 1190,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 259,
+       "DEFER": 257,
+       "NO_CANDIDATE": 248,
+       "REJECT": 426
+      },
+      "candidates": 3339,
+      "candidate_states": {
+       "ALLOW": 397,
+       "DEFER": 486,
+       "REJECT": 2456
+      },
+      "tests": 3339,
+      "test_states": {
+       "ALLOW": 397,
+       "DEFER": 486,
+       "REJECT": 2456
+      },
+      "reason_codes": {
+       "crossed_boundary": 1945,
+       "different_clause": 1530,
+       "uncertain_lowercase": 903,
+       "reference_group": 572,
+       "morphology": 436,
+       "multiple_direct_subjects": 368,
+       "group_punctuation": 330,
+       "parser_disagreement": 291,
+       "focus_scope": 279,
+       "clause_membership": 226,
+       "nonfinite_clause": 208,
+       "answer_transfer": 141,
+       "discourse_marker": 119,
+       "capitalization_conflict": 85,
+       "adjacent_modifier_left_behind": 56,
+       "subtree_disagreement": 33,
+       "relative_clause_left_behind": 18,
+       "clause_internal_punctuation": 16,
+       "clause_pronoun": 15,
+       "unsupported_time_from": 6,
+       "unusual_spacing": 6,
+       "motion_verb_argument": 5,
+       "clause_attachment": 3,
+       "output_annotation": 2,
+       "place_apposition_left_behind": 1
+      },
+      "unique_allowed_texts": 265,
+      "contexts_with_allow": 122,
+      "questions_with_allow": 259,
+      "context_coverage": {
+       "value": 0.5083,
+       "ci95": [
+        0.4458,
+        0.5708
+       ]
+      },
+      "question_coverage": {
+       "value": 0.2176,
+       "ci95": [
+        0.1819,
+        0.2548
+       ]
+      },
+      "allow_per_context": {
+       "value": 1.6542,
+       "ci95": [
+        1.35,
+        1.9958
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "ALLOW": 1,
+         "DEFER": 19
+        },
+        "allowed_tests": 1,
+        "contexts_with_allow": 1,
+        "context_coverage": {
+         "value": 0.0042,
+         "ci95": [
+          0.0,
+          0.0125
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0042,
+         "ci95": [
+          0.0,
+          0.0125
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 164,
+         "DEFER": 363,
+         "REJECT": 2049
+        },
+        "allowed_tests": 164,
+        "contexts_with_allow": 78,
+        "context_coverage": {
+         "value": 0.325,
+         "ci95": [
+          0.2667,
+          0.3833
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.6833,
+         "ci95": [
+          0.5082,
+          0.8917
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 39,
+         "DEFER": 39,
+         "REJECT": 108
+        },
+        "allowed_tests": 39,
+        "contexts_with_allow": 15,
+        "context_coverage": {
+         "value": 0.0625,
+         "ci95": [
+          0.0333,
+          0.0958
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.1625,
+         "ci95": [
+          0.0792,
+          0.2583
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "REJECT": 7
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 193,
+         "DEFER": 65,
+         "REJECT": 292
+        },
+        "allowed_tests": 193,
+        "contexts_with_allow": 59,
+        "context_coverage": {
+         "value": 0.2458,
+         "ci95": [
+          0.1917,
+          0.3
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.8042,
+         "ci95": [
+          0.5792,
+          1.075
+         ]
+        }
+       }
+      }
+     },
+     "M2+L": {
+      "questions": 1190,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 311,
+       "DEFER": 205,
+       "NO_CANDIDATE": 248,
+       "REJECT": 426
+      },
+      "candidates": 3339,
+      "candidate_states": {
+       "ALLOW": 481,
+       "DEFER": 402,
+       "REJECT": 2456
+      },
+      "tests": 3339,
+      "test_states": {
+       "ALLOW": 481,
+       "DEFER": 402,
+       "REJECT": 2456
+      },
+      "reason_codes": {
+       "crossed_boundary": 1945,
+       "different_clause": 1530,
+       "reference_group": 572,
+       "morphology": 436,
+       "multiple_direct_subjects": 368,
+       "group_punctuation": 330,
+       "parser_disagreement": 291,
+       "focus_scope": 279,
+       "clause_membership": 226,
+       "uncertain_lowercase": 219,
+       "nonfinite_clause": 208,
+       "answer_transfer": 141,
+       "discourse_marker": 119,
+       "capitalization_conflict": 85,
+       "adjacent_modifier_left_behind": 56,
+       "relative_clause_left_behind": 18,
+       "clause_internal_punctuation": 16,
+       "clause_pronoun": 15,
+       "unsupported_time_from": 6,
+       "unusual_spacing": 6,
+       "motion_verb_argument": 5,
+       "clause_attachment": 3,
+       "output_annotation": 2,
+       "place_apposition_left_behind": 1
+      },
+      "unique_allowed_texts": 329,
+      "contexts_with_allow": 140,
+      "questions_with_allow": 311,
+      "context_coverage": {
+       "value": 0.5833,
+       "ci95": [
+        0.5208,
+        0.6458
+       ]
+      },
+      "question_coverage": {
+       "value": 0.2613,
+       "ci95": [
+        0.224,
+        0.3
+       ]
+      },
+      "allow_per_context": {
+       "value": 2.0042,
+       "ci95": [
+        1.675,
+        2.3708
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "ALLOW": 2,
+         "DEFER": 18
+        },
+        "allowed_tests": 2,
+        "contexts_with_allow": 2,
+        "context_coverage": {
+         "value": 0.0083,
+         "ci95": [
+          0.0,
+          0.0208
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0083,
+         "ci95": [
+          0.0,
+          0.0208
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 217,
+         "DEFER": 310,
+         "REJECT": 2049
+        },
+        "allowed_tests": 217,
+        "contexts_with_allow": 100,
+        "context_coverage": {
+         "value": 0.4167,
+         "ci95": [
+          0.3542,
+          0.4792
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.9042,
+         "ci95": [
+          0.7167,
+          1.1208
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 49,
+         "DEFER": 29,
+         "REJECT": 108
+        },
+        "allowed_tests": 49,
+        "contexts_with_allow": 19,
+        "context_coverage": {
+         "value": 0.0792,
+         "ci95": [
+          0.0458,
+          0.1126
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.2042,
+         "ci95": [
+          0.1042,
+          0.3125
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "REJECT": 7
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 213,
+         "DEFER": 45,
+         "REJECT": 292
+        },
+        "allowed_tests": 213,
+        "contexts_with_allow": 62,
+        "context_coverage": {
+         "value": 0.2583,
+         "ci95": [
+          0.2042,
+          0.3167
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.8875,
+         "ci95": [
+          0.6458,
+          1.1708
+         ]
+        }
+       }
+      }
+     }
+    },
+    "pairs": {
+     "M0->M1": {
+      "allowed_by_both": 174,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 215,
+      "test_transitions": {
+       "ABSENT->ALLOW": 215,
+       "ABSENT->DEFER": 269,
+       "ABSENT->REJECT": 1599,
+       "ALLOW->ALLOW": 174,
+       "DEFER->DEFER": 127,
+       "REJECT->REJECT": 742
+      },
+      "context_coverage_difference": {
+       "value": 0.1417,
+       "ci95": [
+        0.1,
+        0.1875
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0765,
+       "ci95": [
+        0.0542,
+        0.1015
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.8958,
+       "ci95": [
+        0.6792,
+        1.1458
+       ]
+      }
+     },
+     "M1->M2": {
+      "allowed_by_both": 389,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 41,
+      "test_transitions": {
+       "ABSENT->ALLOW": 41,
+       "ABSENT->DEFER": 57,
+       "ABSENT->REJECT": 115,
+       "ALLOW->ALLOW": 389,
+       "DEFER->DEFER": 396,
+       "REJECT->REJECT": 2341
+      },
+      "context_coverage_difference": {
+       "value": 0.025,
+       "ci95": [
+        0.0083,
+        0.0458
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0176,
+       "ci95": [
+        0.0078,
+        0.0287
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.1708,
+       "ci95": [
+        0.0875,
+        0.2667
+       ]
+      }
+     },
+     "M0->M2": {
+      "allowed_by_both": 174,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 256,
+      "test_transitions": {
+       "ABSENT->ALLOW": 256,
+       "ABSENT->DEFER": 326,
+       "ABSENT->REJECT": 1714,
+       "ALLOW->ALLOW": 174,
+       "DEFER->DEFER": 127,
+       "REJECT->REJECT": 742
+      },
+      "context_coverage_difference": {
+       "value": 0.1667,
+       "ci95": [
+        0.1208,
+        0.2167
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0941,
+       "ci95": [
+        0.0694,
+        0.1208
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 1.0667,
+       "ci95": [
+        0.8292,
+        1.3292
+       ]
+      }
+     },
+     "M2->M2+S": {
+      "allowed_by_both": 397,
+      "allowed_only_by_first": 33,
+      "allowed_only_by_second": 0,
+      "test_transitions": {
+       "ALLOW->ALLOW": 397,
+       "ALLOW->DEFER": 33,
+       "DEFER->DEFER": 453,
+       "REJECT->REJECT": 2456
+      },
+      "context_coverage_difference": {
+       "value": -0.0292,
+       "ci95": [
+        -0.0542,
+        -0.0083
+       ]
+      },
+      "question_coverage_difference": {
+       "value": -0.0176,
+       "ci95": [
+        -0.0277,
+        -0.0092
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": -0.1375,
+       "ci95": [
+        -0.2042,
+        -0.0792
+       ]
+      }
+     },
+     "M2->M2+L": {
+      "allowed_by_both": 430,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 51,
+      "test_transitions": {
+       "ALLOW->ALLOW": 430,
+       "DEFER->ALLOW": 51,
+       "DEFER->DEFER": 402,
+       "REJECT->REJECT": 2456
+      },
+      "context_coverage_difference": {
+       "value": 0.0458,
+       "ci95": [
+        0.0208,
+        0.075
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0261,
+       "ci95": [
+        0.015,
+        0.039
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.2125,
+       "ci95": [
+        0.1375,
+        0.3
+       ]
+      }
+     }
+    }
+   },
+   "one_question_per_context": {
+    "methods": {
+     "M0": {
+      "questions": 240,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 46,
+       "DEFER": 18,
+       "NO_CANDIDATE": 58,
+       "REJECT": 118
+      },
+      "candidates": 208,
+      "candidate_states": {
+       "ALLOW": 48,
+       "DEFER": 17,
+       "REJECT": 143
+      },
+      "tests": 208,
+      "test_states": {
+       "ALLOW": 48,
+       "DEFER": 17,
+       "REJECT": 143
+      },
+      "reason_codes": {
+       "crossed_boundary": 98,
+       "different_clause": 85,
+       "uncertain_lowercase": 66,
+       "morphology": 28,
+       "group_punctuation": 27,
+       "reference_group": 26,
+       "multiple_direct_subjects": 25,
+       "discourse_marker": 9,
+       "capitalization_conflict": 8,
+       "focus_scope": 8,
+       "answer_transfer": 5,
+       "adjacent_modifier_left_behind": 3,
+       "parser_disagreement": 3,
+       "output_annotation": 1,
+       "unusual_spacing": 1
+      },
+      "unique_allowed_texts": 48,
+      "contexts_with_allow": 46,
+      "questions_with_allow": 46,
+      "context_coverage": {
+       "value": 0.1917,
+       "ci95": [
+        0.1458,
+        0.2417
+       ]
+      },
+      "question_coverage": {
+       "value": 0.1917,
+       "ci95": [
+        0.1458,
+        0.2417
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.2,
+       "ci95": [
+        0.15,
+        0.2542
+       ]
+      },
+      "families": {
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 25,
+         "DEFER": 12,
+         "REJECT": 117
+        },
+        "allowed_tests": 25,
+        "contexts_with_allow": 25,
+        "context_coverage": {
+         "value": 0.1042,
+         "ci95": [
+          0.0667,
+          0.1458
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.1042,
+         "ci95": [
+          0.0667,
+          0.1458
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 23,
+         "DEFER": 5,
+         "REJECT": 26
+        },
+        "allowed_tests": 23,
+        "contexts_with_allow": 23,
+        "context_coverage": {
+         "value": 0.0958,
+         "ci95": [
+          0.0625,
+          0.1333
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0958,
+         "ci95": [
+          0.0625,
+          0.1333
+         ]
+        }
+       }
+      }
+     },
+     "M1": {
+      "questions": 240,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 66,
+       "DEFER": 35,
+       "NO_CANDIDATE": 58,
+       "REJECT": 81
+      },
+      "candidates": 613,
+      "candidate_states": {
+       "ALLOW": 103,
+       "DEFER": 72,
+       "REJECT": 438
+      },
+      "tests": 613,
+      "test_states": {
+       "ALLOW": 103,
+       "DEFER": 72,
+       "REJECT": 438
+      },
+      "reason_codes": {
+       "crossed_boundary": 335,
+       "different_clause": 255,
+       "uncertain_lowercase": 128,
+       "reference_group": 108,
+       "multiple_direct_subjects": 79,
+       "morphology": 72,
+       "group_punctuation": 69,
+       "clause_membership": 49,
+       "parser_disagreement": 48,
+       "focus_scope": 45,
+       "nonfinite_clause": 42,
+       "discourse_marker": 24,
+       "answer_transfer": 17,
+       "capitalization_conflict": 14,
+       "adjacent_modifier_left_behind": 6,
+       "relative_clause_left_behind": 3,
+       "output_annotation": 1,
+       "unusual_spacing": 1
+      },
+      "unique_allowed_texts": 103,
+      "contexts_with_allow": 66,
+      "questions_with_allow": 66,
+      "context_coverage": {
+       "value": 0.275,
+       "ci95": [
+        0.2208,
+        0.3333
+       ]
+      },
+      "question_coverage": {
+       "value": 0.275,
+       "ci95": [
+        0.2208,
+        0.3333
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.4292,
+       "ci95": [
+        0.3333,
+        0.5333
+       ]
+      },
+      "families": {
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 41,
+         "DEFER": 55,
+         "REJECT": 369
+        },
+        "allowed_tests": 41,
+        "contexts_with_allow": 36,
+        "context_coverage": {
+         "value": 0.15,
+         "ci95": [
+          0.1083,
+          0.1958
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.1708,
+         "ci95": [
+          0.1167,
+          0.2292
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 62,
+         "DEFER": 17,
+         "REJECT": 69
+        },
+        "allowed_tests": 62,
+        "contexts_with_allow": 35,
+        "context_coverage": {
+         "value": 0.1458,
+         "ci95": [
+          0.1042,
+          0.1917
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.2583,
+         "ci95": [
+          0.175,
+          0.35
+         ]
+        }
+       }
+      }
+     },
+     "M2": {
+      "questions": 240,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 69,
+       "DEFER": 38,
+       "NO_CANDIDATE": 54,
+       "REJECT": 79
+      },
+      "candidates": 663,
+      "candidate_states": {
+       "ALLOW": 112,
+       "DEFER": 86,
+       "REJECT": 465
+      },
+      "tests": 663,
+      "test_states": {
+       "ALLOW": 112,
+       "DEFER": 86,
+       "REJECT": 465
+      },
+      "reason_codes": {
+       "crossed_boundary": 359,
+       "different_clause": 262,
+       "uncertain_lowercase": 137,
+       "reference_group": 108,
+       "multiple_direct_subjects": 81,
+       "morphology": 72,
+       "group_punctuation": 69,
+       "clause_membership": 60,
+       "parser_disagreement": 53,
+       "focus_scope": 45,
+       "nonfinite_clause": 42,
+       "discourse_marker": 24,
+       "answer_transfer": 18,
+       "capitalization_conflict": 17,
+       "adjacent_modifier_left_behind": 6,
+       "clause_internal_punctuation": 6,
+       "clause_pronoun": 4,
+       "relative_clause_left_behind": 3,
+       "unusual_spacing": 3,
+       "motion_verb_argument": 2,
+       "clause_attachment": 1,
+       "output_annotation": 1
+      },
+      "unique_allowed_texts": 112,
+      "contexts_with_allow": 69,
+      "questions_with_allow": 69,
+      "context_coverage": {
+       "value": 0.2875,
+       "ci95": [
+        0.2333,
+        0.3458
+       ]
+      },
+      "question_coverage": {
+       "value": 0.2875,
+       "ci95": [
+        0.2333,
+        0.3458
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.4667,
+       "ci95": [
+        0.3625,
+        0.5792
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "DEFER": 6
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 41,
+         "DEFER": 55,
+         "REJECT": 369
+        },
+        "allowed_tests": 41,
+        "contexts_with_allow": 36,
+        "context_coverage": {
+         "value": 0.15,
+         "ci95": [
+          0.1083,
+          0.1958
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.1708,
+         "ci95": [
+          0.1167,
+          0.2292
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 9,
+         "DEFER": 8,
+         "REJECT": 26
+        },
+        "allowed_tests": 9,
+        "contexts_with_allow": 5,
+        "context_coverage": {
+         "value": 0.0208,
+         "ci95": [
+          0.0042,
+          0.0417
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0375,
+         "ci95": [
+          0.0083,
+          0.075
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "REJECT": 1
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 62,
+         "DEFER": 17,
+         "REJECT": 69
+        },
+        "allowed_tests": 62,
+        "contexts_with_allow": 35,
+        "context_coverage": {
+         "value": 0.1458,
+         "ci95": [
+          0.1042,
+          0.1917
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.2583,
+         "ci95": [
+          0.175,
+          0.35
+         ]
+        }
+       }
+      }
+     },
+     "M2+S": {
+      "questions": 240,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 64,
+       "DEFER": 43,
+       "NO_CANDIDATE": 54,
+       "REJECT": 79
+      },
+      "candidates": 663,
+      "candidate_states": {
+       "ALLOW": 101,
+       "DEFER": 97,
+       "REJECT": 465
+      },
+      "tests": 663,
+      "test_states": {
+       "ALLOW": 101,
+       "DEFER": 97,
+       "REJECT": 465
+      },
+      "reason_codes": {
+       "crossed_boundary": 359,
+       "different_clause": 262,
+       "uncertain_lowercase": 137,
+       "reference_group": 108,
+       "multiple_direct_subjects": 81,
+       "morphology": 72,
+       "group_punctuation": 69,
+       "clause_membership": 60,
+       "parser_disagreement": 53,
+       "focus_scope": 45,
+       "nonfinite_clause": 42,
+       "discourse_marker": 24,
+       "answer_transfer": 18,
+       "capitalization_conflict": 17,
+       "subtree_disagreement": 11,
+       "adjacent_modifier_left_behind": 6,
+       "clause_internal_punctuation": 6,
+       "clause_pronoun": 4,
+       "relative_clause_left_behind": 3,
+       "unusual_spacing": 3,
+       "motion_verb_argument": 2,
+       "clause_attachment": 1,
+       "output_annotation": 1
+      },
+      "unique_allowed_texts": 101,
+      "contexts_with_allow": 64,
+      "questions_with_allow": 64,
+      "context_coverage": {
+       "value": 0.2667,
+       "ci95": [
+        0.2125,
+        0.325
+       ]
+      },
+      "question_coverage": {
+       "value": 0.2667,
+       "ci95": [
+        0.2125,
+        0.325
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.4208,
+       "ci95": [
+        0.325,
+        0.525
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "DEFER": 6
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 34,
+         "DEFER": 62,
+         "REJECT": 369
+        },
+        "allowed_tests": 34,
+        "contexts_with_allow": 30,
+        "context_coverage": {
+         "value": 0.125,
+         "ci95": [
+          0.0833,
+          0.1708
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.1417,
+         "ci95": [
+          0.0958,
+          0.1958
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 9,
+         "DEFER": 8,
+         "REJECT": 26
+        },
+        "allowed_tests": 9,
+        "contexts_with_allow": 5,
+        "context_coverage": {
+         "value": 0.0208,
+         "ci95": [
+          0.0042,
+          0.0417
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0375,
+         "ci95": [
+          0.0083,
+          0.075
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "REJECT": 1
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 58,
+         "DEFER": 21,
+         "REJECT": 69
+        },
+        "allowed_tests": 58,
+        "contexts_with_allow": 34,
+        "context_coverage": {
+         "value": 0.1417,
+         "ci95": [
+          0.1,
+          0.1875
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.2417,
+         "ci95": [
+          0.1667,
+          0.325
+         ]
+        }
+       }
+      }
+     },
+     "M2+L": {
+      "questions": 240,
+      "contexts": 240,
+      "record_decisions": {
+       "ALLOW": 74,
+       "DEFER": 33,
+       "NO_CANDIDATE": 54,
+       "REJECT": 79
+      },
+      "candidates": 663,
+      "candidate_states": {
+       "ALLOW": 120,
+       "DEFER": 78,
+       "REJECT": 465
+      },
+      "tests": 663,
+      "test_states": {
+       "ALLOW": 120,
+       "DEFER": 78,
+       "REJECT": 465
+      },
+      "reason_codes": {
+       "crossed_boundary": 359,
+       "different_clause": 262,
+       "reference_group": 108,
+       "multiple_direct_subjects": 81,
+       "morphology": 72,
+       "group_punctuation": 69,
+       "clause_membership": 60,
+       "parser_disagreement": 53,
+       "focus_scope": 45,
+       "nonfinite_clause": 42,
+       "uncertain_lowercase": 30,
+       "discourse_marker": 24,
+       "answer_transfer": 18,
+       "capitalization_conflict": 17,
+       "adjacent_modifier_left_behind": 6,
+       "clause_internal_punctuation": 6,
+       "clause_pronoun": 4,
+       "relative_clause_left_behind": 3,
+       "unusual_spacing": 3,
+       "motion_verb_argument": 2,
+       "clause_attachment": 1,
+       "output_annotation": 1
+      },
+      "unique_allowed_texts": 120,
+      "contexts_with_allow": 74,
+      "questions_with_allow": 74,
+      "context_coverage": {
+       "value": 0.3083,
+       "ci95": [
+        0.2542,
+        0.3667
+       ]
+      },
+      "question_coverage": {
+       "value": 0.3083,
+       "ci95": [
+        0.2542,
+        0.3667
+       ]
+      },
+      "allow_per_context": {
+       "value": 0.5,
+       "ci95": [
+        0.3958,
+        0.6125
+       ]
+      },
+      "families": {
+       "adverbial_clause_swap": {
+        "candidate_states": {
+         "DEFER": 6
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "argument_group_move": {
+        "candidate_states": {
+         "ALLOW": 47,
+         "DEFER": 49,
+         "REJECT": 369
+        },
+        "allowed_tests": 47,
+        "contexts_with_allow": 40,
+        "context_coverage": {
+         "value": 0.1667,
+         "ci95": [
+          0.1208,
+          0.2167
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.1958,
+         "ci95": [
+          0.1375,
+          0.2583
+         ]
+        }
+       },
+       "place_group_move": {
+        "candidate_states": {
+         "ALLOW": 11,
+         "DEFER": 6,
+         "REJECT": 26
+        },
+        "allowed_tests": 11,
+        "contexts_with_allow": 6,
+        "context_coverage": {
+         "value": 0.025,
+         "ci95": [
+          0.0083,
+          0.0458
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0458,
+         "ci95": [
+          0.0125,
+          0.0875
+         ]
+        }
+       },
+       "source_group_move": {
+        "candidate_states": {
+         "REJECT": 1
+        },
+        "allowed_tests": 0,
+        "contexts_with_allow": 0,
+        "context_coverage": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "time_group_move": {
+        "candidate_states": {
+         "ALLOW": 62,
+         "DEFER": 17,
+         "REJECT": 69
+        },
+        "allowed_tests": 62,
+        "contexts_with_allow": 35,
+        "context_coverage": {
+         "value": 0.1458,
+         "ci95": [
+          0.1042,
+          0.1917
+         ]
+        },
+        "allow_per_context": {
+         "value": 0.2583,
+         "ci95": [
+          0.175,
+          0.35
+         ]
+        }
+       }
+      }
+     }
+    },
+    "pairs": {
+     "M0->M1": {
+      "allowed_by_both": 48,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 55,
+      "test_transitions": {
+       "ABSENT->ALLOW": 55,
+       "ABSENT->DEFER": 55,
+       "ABSENT->REJECT": 295,
+       "ALLOW->ALLOW": 48,
+       "DEFER->DEFER": 17,
+       "REJECT->REJECT": 143
+      },
+      "context_coverage_difference": {
+       "value": 0.0833,
+       "ci95": [
+        0.05,
+        0.1208
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0833,
+       "ci95": [
+        0.05,
+        0.1208
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.2292,
+       "ci95": [
+        0.1625,
+        0.3083
+       ]
+      }
+     },
+     "M1->M2": {
+      "allowed_by_both": 103,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 9,
+      "test_transitions": {
+       "ABSENT->ALLOW": 9,
+       "ABSENT->DEFER": 14,
+       "ABSENT->REJECT": 27,
+       "ALLOW->ALLOW": 103,
+       "DEFER->DEFER": 72,
+       "REJECT->REJECT": 438
+      },
+      "context_coverage_difference": {
+       "value": 0.0125,
+       "ci95": [
+        0.0,
+        0.0292
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0125,
+       "ci95": [
+        0.0,
+        0.0292
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.0375,
+       "ci95": [
+        0.0083,
+        0.075
+       ]
+      }
+     },
+     "M0->M2": {
+      "allowed_by_both": 48,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 64,
+      "test_transitions": {
+       "ABSENT->ALLOW": 64,
+       "ABSENT->DEFER": 69,
+       "ABSENT->REJECT": 322,
+       "ALLOW->ALLOW": 48,
+       "DEFER->DEFER": 17,
+       "REJECT->REJECT": 143
+      },
+      "context_coverage_difference": {
+       "value": 0.0958,
+       "ci95": [
+        0.0625,
+        0.1333
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0958,
+       "ci95": [
+        0.0625,
+        0.1333
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.2667,
+       "ci95": [
+        0.1917,
+        0.35
+       ]
+      }
+     },
+     "M2->M2+S": {
+      "allowed_by_both": 101,
+      "allowed_only_by_first": 11,
+      "allowed_only_by_second": 0,
+      "test_transitions": {
+       "ALLOW->ALLOW": 101,
+       "ALLOW->DEFER": 11,
+       "DEFER->DEFER": 86,
+       "REJECT->REJECT": 465
+      },
+      "context_coverage_difference": {
+       "value": -0.0208,
+       "ci95": [
+        -0.0417,
+        -0.0042
+       ]
+      },
+      "question_coverage_difference": {
+       "value": -0.0208,
+       "ci95": [
+        -0.0417,
+        -0.0042
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": -0.0458,
+       "ci95": [
+        -0.0917,
+        -0.0125
+       ]
+      }
+     },
+     "M2->M2+L": {
+      "allowed_by_both": 112,
+      "allowed_only_by_first": 0,
+      "allowed_only_by_second": 8,
+      "test_transitions": {
+       "ALLOW->ALLOW": 112,
+       "DEFER->ALLOW": 8,
+       "DEFER->DEFER": 78,
+       "REJECT->REJECT": 465
+      },
+      "context_coverage_difference": {
+       "value": 0.0208,
+       "ci95": [
+        0.0042,
+        0.0417
+       ]
+      },
+      "question_coverage_difference": {
+       "value": 0.0208,
+       "ci95": [
+        0.0042,
+        0.0417
+       ]
+      },
+      "allow_per_context_difference": {
+       "value": 0.0333,
+       "ci95": [
+        0.0125,
+        0.0625
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

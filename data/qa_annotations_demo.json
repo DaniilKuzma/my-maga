@@ -1,0 +1,62 @@
+{
+  "data": [
+    {
+      "title": "Искусственная проверка интерфейса, не корпусная оценка",
+      "paragraphs": [
+        {
+          "context": "Карл Линней родился в 1707 году. Карл Линней жил в Швеции.",
+          "qas": [
+            {
+              "id": "person",
+              "question": "Кто родился в 1707 году?",
+              "answers": [
+                {
+                  "text": "Карл Линней",
+                  "answer_start": 0
+                },
+                {
+                  "text": "Карл Линней",
+                  "answer_start": 33
+                },
+                {
+                  "text": "Линней",
+                  "answer_start": 5
+                },
+                {
+                  "text": "Карл Линней",
+                  "answer_start": 0
+                }
+              ]
+            },
+            {
+              "id": "year",
+              "question": "В каком году родился Карл Линней?",
+              "answers": [
+                {
+                  "text": "1707",
+                  "answer_start": 22
+                }
+              ]
+            },
+            {
+              "id": "unanswerable",
+              "question": "Где родился Ньютон?",
+              "is_impossible": true,
+              "answers": []
+            },
+            {
+              "id": "invalid-offset",
+              "question": "Кто родился в 1707 году?",
+              "answers": [
+                {
+                  "text": "Карл",
+                  "answer_start": -1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

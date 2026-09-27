@@ -1,0 +1,36 @@
+{
+  "input_records": 50,
+  "processed_records": 50,
+  "complete": true,
+  "source_states": {
+    "NO_CANDIDATE": 12,
+    "REJECT": 19,
+    "DEFER": 15,
+    "ALLOW": 4
+  },
+  "candidate_states": {
+    "REJECT": 24,
+    "DEFER": 4,
+    "ALLOW": 4
+  },
+  "candidate_reasons": {
+    "different_clause": 12,
+    "crossed_boundary": 15,
+    "reference_group": 3,
+    "uncertain_lowercase": 15,
+    "multiple_direct_subjects": 5,
+    "group_punctuation": 6,
+    "morphology": 5,
+    "discourse_marker": 1,
+    "parser_disagreement": 2,
+    "adjacent_modifier_left_behind": 1,
+    "answer_transfer": 5,
+    "focus_scope": 4
+  },
+  "independent_semantic_validation": false,
+  "before_quality_checks": {
+    "REJECT": 24,
+    "DEFER": 4,
+    "ALLOW": 4
+  }
+}

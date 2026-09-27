@@ -1,0 +1,195 @@
+{
+ "task": "З28",
+ "data": "SberQuAD ranks 1-500, all questions (development data of the main experiment)",
+ "input": {
+  "path": ".cache/main_dev_final/ranks_1_500.jsonl",
+  "sha256": "8badb444494efcc039d16ac475470e548a382c9b33098565239ece098db0a550"
+ },
+ "reference_run": {
+  "path": ".cache/main_dev_final/M2/run.jsonl",
+  "sha256": "5cdb22c4f27752b7601a5d2778b23a846d667c5b01406e1b0592bd1a71b3552e"
+ },
+ "method": "M2 (all candidates, clause positions, five families) vs M2+B (M2 + --locality boundary)",
+ "code_sha256": {
+  "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+  "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+  "scripts/generate_ext.py": "8ee6f1b8a15053340fbf49d741a61acfdd488059faa00523279e05a24d1d4702",
+  "scripts/locality_experiment.py": "e8fee0c051fef781f05861ad2ace695677b39a8d4b6dbbef11f892db5c33f22d"
+ },
+ "cli_equals_condition_on_reference_run": true,
+ "mismatches": [],
+ "candidates": 4326,
+ "M2": {
+  "allow": 481,
+  "contexts": 500,
+  "questions": 2564,
+  "contexts_with_allow": 179,
+  "questions_with_allow": 319,
+  "unique_allowed_texts": 355
+ },
+ "M2+B": {
+  "allow": 474,
+  "contexts": 500,
+  "questions": 2564,
+  "contexts_with_allow": 178,
+  "questions_with_allow": 314,
+  "unique_allowed_texts": 351
+ },
+ "loss": {
+  "allow": 7,
+  "contexts_with_allow": 1,
+  "questions_with_allow": 5,
+  "unique_allowed_texts": 4
+ },
+ "changed_candidates": 8,
+ "changed_by_previous_status": {
+  "ALLOW": 7,
+  "DEFER": 1
+ },
+ "flagged_by_previous_status": {
+  "REJECT": 45,
+  "ALLOW": 7,
+  "DEFER": 1
+ },
+ "flagged_by_constituent": {
+  "subtree": 47,
+  "agreement": 10
+ },
+ "removed_allow_by_family": {
+  "argument_group_move": 5,
+  "time_group_move": 2
+ },
+ "removed_allow_by_position": {
+  "clause_start": 5,
+  "after_predicate_block": 2
+ },
+ "not_applicable_candidates": 15,
+ "removed_allow": [
+  {
+   "input_index": 1044,
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "group": "мощность экспозиционной дозы γ-излучения",
+   "before": "ALLOW",
+   "context_sha256": "dc2f6ddd8d881c36b57611fc368e288920d2f83c1022906eab5bcb14cf229de7",
+   "constituents": [
+    "subtree:38"
+   ]
+  },
+  {
+   "input_index": 1361,
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "group": "первые трамваи и метрополитены",
+   "before": "ALLOW",
+   "context_sha256": "fe6b9a27415c60e746f83a55506dcb079e457d995921c68389c9440be1c0080b",
+   "constituents": [
+    "subtree:а"
+   ]
+  },
+  {
+   "input_index": 1364,
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "group": "первые трамваи и метрополитены",
+   "before": "ALLOW",
+   "context_sha256": "fe6b9a27415c60e746f83a55506dcb079e457d995921c68389c9440be1c0080b",
+   "constituents": [
+    "subtree:а"
+   ]
+  },
+  {
+   "input_index": 1373,
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "group": "первые трамваи и метрополитены",
+   "before": "ALLOW",
+   "context_sha256": "fe6b9a27415c60e746f83a55506dcb079e457d995921c68389c9440be1c0080b",
+   "constituents": [
+    "subtree:а"
+   ]
+  },
+  {
+   "input_index": 2148,
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "group": "ранее",
+   "before": "ALLOW",
+   "context_sha256": "da321e9224979e174947374f8e82f03d11518ae3faa19250e0fed34b9553d374",
+   "constituents": [
+    "agreement:модерных наций"
+   ]
+  },
+  {
+   "input_index": 2149,
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "group": "ранее",
+   "before": "ALLOW",
+   "context_sha256": "da321e9224979e174947374f8e82f03d11518ae3faa19250e0fed34b9553d374",
+   "constituents": [
+    "agreement:модерных наций"
+   ]
+  },
+  {
+   "input_index": 2322,
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "group": "обвинения в адрес Бориса Ефимова",
+   "before": "ALLOW",
+   "context_sha256": "724996348f4a5c6ce478cfd6a1e812db295313e0ad478bb60f6ce094289aed66",
+   "constituents": [
+    "subtree:13"
+   ]
+  }
+ ],
+ "development_view": {
+  "reviewer": "assistant",
+  "independent": false,
+  "note": "просмотр при разработке, не измерение качества",
+  "items": [
+   {
+    "input_index": 1044,
+    "verdict": "defect",
+    "note": "группа вставлена внутрь сноски: «Росгидромета[мощность … γ-излучения 38]»",
+    "independent": false
+   },
+   {
+    "input_index": 1361,
+    "verdict": "acceptable",
+    "note": "«а первые трамваи и метрополитены также появились»: разбито «а также», смысл сохранён",
+    "independent": false
+   },
+   {
+    "input_index": 1364,
+    "verdict": "acceptable",
+    "note": "тот же текст, другой вопрос",
+    "independent": false
+   },
+   {
+    "input_index": 1373,
+    "verdict": "acceptable",
+    "note": "тот же текст, другой вопрос",
+    "independent": false
+   },
+   {
+    "input_index": 2148,
+    "verdict": "defect",
+    "note": "«формированием модерных ранее наций»: наречие при прилагательном вставлено внутрь именной группы",
+    "independent": false
+   },
+   {
+    "input_index": 2149,
+    "verdict": "defect",
+    "note": "тот же текст, другой вопрос",
+    "independent": false
+   },
+   {
+    "input_index": 2322,
+    "verdict": "defect",
+    "note": "группа вставлена внутрь сноски: «[обвинения в адрес Бориса Ефимова 13]»",
+    "independent": false
+   }
+  ]
+ }
+}

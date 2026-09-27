@@ -1,0 +1,67 @@
+{
+  "processed": 50,
+  "total": 50,
+  "complete": true,
+  "independent_semantic_validation": false,
+  "methods": {
+    "natasha": {
+      "candidate_states": {
+        "REJECT": 27,
+        "ALLOW": 7,
+        "DEFER": 3
+      },
+      "allowed_contexts": 6,
+      "accepted_judgments": {
+        "PLAUSIBLE": 5,
+        "REVIEW": 2
+      },
+      "plausible_contexts": 5
+    },
+    "subtree": {
+      "candidate_states": {
+        "REJECT": 27,
+        "ALLOW": 7,
+        "DEFER": 3
+      },
+      "allowed_contexts": 6,
+      "accepted_judgments": {
+        "PLAUSIBLE": 5,
+        "REVIEW": 2
+      },
+      "plausible_contexts": 5
+    },
+    "subtree_and_attachment": {
+      "candidate_states": {
+        "REJECT": 27,
+        "DEFER": 6,
+        "ALLOW": 4
+      },
+      "allowed_contexts": 4,
+      "accepted_judgments": {
+        "PLAUSIBLE": 4
+      },
+      "plausible_contexts": 4
+    },
+    "udpipe": {
+      "candidate_states": {
+        "REJECT": 31,
+        "ALLOW": 4,
+        "DEFER": 5
+      },
+      "allowed_contexts": 4,
+      "accepted_judgments": {
+        "REVIEW": 1,
+        "PLAUSIBLE": 3
+      },
+      "plausible_contexts": 3
+    }
+  },
+  "natasha_input_states": {
+    "ELIGIBLE": 39,
+    "DEFER": 11
+  },
+  "udpipe_input_states": {
+    "ELIGIBLE": 39,
+    "DEFER": 11
+  }
+}

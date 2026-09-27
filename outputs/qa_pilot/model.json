@@ -1,0 +1,41 @@
+{
+ "model": "salti/bert-base-multilingual-cased-finetuned-squad",
+ "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+ "files": {
+  "config.json": {
+   "sha256": "4b43b1fbd9c272ac0b00fc67f7d34104211280c20ad1e69009385b367fcce4cf",
+   "bytes": 822
+  },
+  "model.safetensors": {
+   "sha256": "4eb83ac2d061c639ad5f9e1b09e9b663230e419ce85da5288effc5798c814982",
+   "bytes": 709085090
+  },
+  "vocab.txt": {
+   "sha256": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+   "bytes": 995526
+  },
+  "tokenizer_config.json": {
+   "sha256": "91ac1b72b75113bf4d6ea69cf70932484fc4bc28394a6be4069f10f123293398",
+   "bytes": 264
+  },
+  "special_tokens_map.json": {
+   "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+   "bytes": 112
+  }
+ },
+ "settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "threads": 4,
+  "batch_windows": 16
+ },
+ "packages": {
+  "torch": "2.14.0+cpu",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2",
+  "safetensors": "0.8.0"
+ },
+ "parameters": 177264898
+}

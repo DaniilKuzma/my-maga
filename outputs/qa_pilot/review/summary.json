@@ -1,0 +1,274 @@
+{
+ "task": "З32",
+ "protocol_sha256": "cb77709de505af9e96f7f75c108478b2ee77996279eff01b66d76e73bebd388d",
+ "reviewer": "assistant",
+ "independent": false,
+ "groups": {
+  "sberquad": {
+   "classes": {
+    "ALLOW": {
+     "violations": 26,
+     "labels": {
+      "model_error": 23,
+      "transformation_defect": 2,
+      "ambiguous": 1
+     },
+     "from_prior_reviews": 4,
+     "false_alarm_share": {
+      "value": 0.0769,
+      "ci95": [
+       0.0,
+       0.2424
+      ],
+      "resamples_without_items": 0
+     },
+     "model_error_share": 0.8846
+    },
+    "DEFER": {
+     "violations": 10,
+     "labels": {
+      "model_error": 8,
+      "transformation_defect": 2
+     },
+     "from_prior_reviews": 0,
+     "false_alarm_share": {
+      "value": 0.2,
+      "ci95": [
+       0.0,
+       0.5
+      ],
+      "resamples_without_items": 0
+     },
+     "model_error_share": 0.8
+    },
+    "REJECT": {
+     "violations": 27,
+     "labels": {
+      "transformation_defect": 23,
+      "model_error": 3,
+      "ambiguous": 1
+     },
+     "from_prior_reviews": 0,
+     "false_alarm_share": {
+      "value": 0.8519,
+      "ci95": [
+       0.7,
+       0.9655
+      ],
+      "resamples_without_items": 0
+     },
+     "model_error_share": 0.1111
+    }
+   },
+   "differences": {
+    "DEFER - ALLOW": {
+     "value": 0.1231,
+     "ci95": [
+      -0.1538,
+      0.4394
+     ]
+    },
+    "REJECT - ALLOW": {
+     "value": 0.775,
+     "ci95": [
+      0.561,
+      0.9524
+     ]
+    },
+    "REJECT - DEFER": {
+     "value": 0.6519,
+     "ci95": [
+      0.3232,
+      0.913
+     ]
+    }
+   },
+   "H2": "insufficient data"
+  },
+  "xquad": {
+   "classes": {
+    "ALLOW": {
+     "violations": 17,
+     "labels": {
+      "model_error": 13,
+      "ambiguous": 1,
+      "transformation_defect": 3
+     },
+     "from_prior_reviews": 5,
+     "false_alarm_share": {
+      "value": 0.1765,
+      "ci95": [
+       0.0,
+       0.4444
+      ],
+      "resamples_without_items": 0
+     },
+     "model_error_share": 0.7647
+    },
+    "DEFER": {
+     "violations": 11,
+     "labels": {
+      "model_error": 8,
+      "transformation_defect": 3
+     },
+     "from_prior_reviews": 0,
+     "false_alarm_share": {
+      "value": 0.2727,
+      "ci95": [
+       0.0,
+       0.5833
+      ],
+      "resamples_without_items": 0
+     },
+     "model_error_share": 0.7273
+    },
+    "REJECT": {
+     "violations": 17,
+     "labels": {
+      "transformation_defect": 15,
+      "ambiguous": 2
+     },
+     "from_prior_reviews": 0,
+     "false_alarm_share": {
+      "value": 0.8824,
+      "ci95": [
+       0.7222,
+       1.0
+      ],
+      "resamples_without_items": 0
+     },
+     "model_error_share": 0.0
+    }
+   },
+   "differences": {
+    "DEFER - ALLOW": {
+     "value": 0.0962,
+     "ci95": [
+      -0.2174,
+      0.4035
+     ]
+    },
+    "REJECT - ALLOW": {
+     "value": 0.7059,
+     "ci95": [
+      0.4121,
+      0.9259
+     ]
+    },
+    "REJECT - DEFER": {
+     "value": 0.6097,
+     "ci95": [
+      0.2696,
+      0.9048
+     ]
+    }
+   },
+   "H2": "insufficient data"
+  },
+  "both": {
+   "classes": {
+    "ALLOW": {
+     "violations": 43,
+     "labels": {
+      "model_error": 36,
+      "ambiguous": 2,
+      "transformation_defect": 5
+     },
+     "from_prior_reviews": 9,
+     "false_alarm_share": {
+      "value": 0.1163,
+      "ci95": [
+       0.0213,
+       0.2432
+      ],
+      "resamples_without_items": 0
+     },
+     "model_error_share": 0.8372
+    },
+    "DEFER": {
+     "violations": 21,
+     "labels": {
+      "model_error": 16,
+      "transformation_defect": 5
+     },
+     "from_prior_reviews": 0,
+     "false_alarm_share": {
+      "value": 0.2381,
+      "ci95": [
+       0.0625,
+       0.4444
+      ],
+      "resamples_without_items": 0
+     },
+     "model_error_share": 0.7619
+    },
+    "REJECT": {
+     "violations": 44,
+     "labels": {
+      "transformation_defect": 38,
+      "ambiguous": 3,
+      "model_error": 3
+     },
+     "from_prior_reviews": 0,
+     "false_alarm_share": {
+      "value": 0.8636,
+      "ci95": [
+       0.7556,
+       0.9565
+      ],
+      "resamples_without_items": 0
+     },
+     "model_error_share": 0.0682
+    }
+   },
+   "differences": {
+    "DEFER - ALLOW": {
+     "value": 0.1218,
+     "ci95": [
+      -0.0769,
+      0.3358
+     ]
+    },
+    "REJECT - ALLOW": {
+     "value": 0.7473,
+     "ci95": [
+      0.5848,
+      0.8889
+     ]
+    },
+    "REJECT - DEFER": {
+     "value": 0.6255,
+     "ci95": [
+      0.3903,
+      0.8275
+     ]
+    }
+   },
+   "H2": "insufficient data"
+  }
+ },
+ "abstention_reduces_false_alarms": false,
+ "descriptive_after_results": {
+  "ALLOW": {
+   "false_alarms": 5,
+   "tests_with_correct_source": 824,
+   "model_errors_new_reviews": 28,
+   "of_them_answer_boundary": 16,
+   "false_alarms_per_100_tests": 0.61
+  },
+  "DEFER": {
+   "false_alarms": 5,
+   "tests_with_correct_source": 369,
+   "model_errors_new_reviews": 16,
+   "of_them_answer_boundary": 8,
+   "false_alarms_per_100_tests": 1.36
+  },
+  "REJECT": {
+   "false_alarms": 38,
+   "tests_with_correct_source": 353,
+   "model_errors_new_reviews": 3,
+   "of_them_answer_boundary": 3,
+   "false_alarms_per_100_tests": 10.76
+  }
+ }
+}

@@ -1,0 +1,179 @@
+{
+  "reviewer": "assistant",
+  "independent": false,
+  "blind": false,
+  "coverage": "All 7 unique texts allowed by any of four methods, all 6 associated full source contexts, questions and answers. Other rejected/deferred candidates not comprehensively semantically reviewed.",
+  "reviews": {
+    "708a9581254a7d312c6c8428ffb3896c3889ee39f0d1c22473f85e3802f4ace2:04645f5c93a13e3def641ca9ee5b0e3b61e9146b59f67cbc9221ad4b9861add8": {
+      "qa_id": 9590,
+      "source_sha256": "708a9581254a7d312c6c8428ffb3896c3889ee39f0d1c22473f85e3802f4ace2",
+      "candidate_sha256": "04645f5c93a13e3def641ca9ee5b0e3b61e9146b59f67cbc9221ad4b9861add8",
+      "source_status": "PLAUSIBLE",
+      "transformation_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "transformed_answer": {
+        "end": 1809,
+        "start": 1792,
+        "status": "MAPPED",
+        "text": "у покрытосеменных"
+      },
+      "origins": [
+        {
+          "method": "natasha",
+          "family": "argument_group_move"
+        }
+      ],
+      "note": "Подлежащее «цветок» перемещено перед «у покрытосеменных растений»; та же группа растений, последовательность событий и конкретный ответ сохранены. Ошибка UDPipe: «цветок» прочитан как Gen Plur и зависимое от «растений»; из-за этого строгая проверка теряет приемлемый текст.",
+      "independent": false
+    },
+    "3ffd4ea6754ef615afcaf2420f75f9c940d57afadb23af07fe82bf496e39f308:9d5f2a6195d4bcfac6f47d1511f9b1145843d73499a07c669b9837ace873a6fd": {
+      "qa_id": 8716,
+      "source_sha256": "3ffd4ea6754ef615afcaf2420f75f9c940d57afadb23af07fe82bf496e39f308",
+      "candidate_sha256": "9d5f2a6195d4bcfac6f47d1511f9b1145843d73499a07c669b9837ace873a6fd",
+      "source_status": "REVIEW",
+      "transformation_status": "PLAUSIBLE",
+      "status": "REVIEW",
+      "transformed_answer": {
+        "end": 343,
+        "start": 333,
+        "status": "MAPPED",
+        "text": "28 февраля"
+      },
+      "origins": [
+        {
+          "method": "natasha",
+          "family": "time_group_move"
+        },
+        {
+          "method": "udpipe",
+          "family": "argument_group_move"
+        }
+      ],
+      "note": "Перестановка сохраняет событие и дату «28 февраля». Однако вопрос содержит 1985, а исходный контекст — 1895: QA-пару откладываем без исправления. Общий REVIEW вызван входом, не перестановкой. Тот же текст получен Natasha переносом времени, а UDPipe переносом подлежащего.",
+      "independent": false
+    },
+    "1bdefe337ccf1d21c3e37749218118835086d81c04151dadc65a0bcbfcb03b51:e8a5d108ba60b17b0f694c1a458bdfd718dc4e70211a7e7378dbaa2994fe708a": {
+      "qa_id": 25711,
+      "source_sha256": "1bdefe337ccf1d21c3e37749218118835086d81c04151dadc65a0bcbfcb03b51",
+      "candidate_sha256": "e8a5d108ba60b17b0f694c1a458bdfd718dc4e70211a7e7378dbaa2994fe708a",
+      "source_status": "PLAUSIBLE",
+      "transformation_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "transformed_answer": {
+        "end": 356,
+        "start": 345,
+        "status": "MAPPED",
+        "text": "В 1921 году"
+      },
+      "origins": [
+        {
+          "method": "natasha",
+          "family": "time_group_move"
+        },
+        {
+          "method": "udpipe",
+          "family": "time_group_move"
+        }
+      ],
+      "note": "Перенос года перед именем сохраняет дату смерти Юлия Алексеевича; ответ перенесён целиком с позиционной прописной буквой.",
+      "independent": false
+    },
+    "fe38797d309b867587a1e8c1f051f1449ac978e7d8a9a3c2c52c5d810b57c8c9:567367ed18a7e3ece4a5d2f3abbba005b51be2abf9d24cbaafdc0917a22837b9": {
+      "qa_id": 20560,
+      "source_sha256": "fe38797d309b867587a1e8c1f051f1449ac978e7d8a9a3c2c52c5d810b57c8c9",
+      "candidate_sha256": "567367ed18a7e3ece4a5d2f3abbba005b51be2abf9d24cbaafdc0917a22837b9",
+      "source_status": "PLAUSIBLE",
+      "transformation_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "transformed_answer": {
+        "end": 209,
+        "start": 182,
+        "status": "MAPPED",
+        "text": "ряд логических инструментов"
+      },
+      "origins": [
+        {
+          "method": "natasha",
+          "family": "argument_group_move"
+        },
+        {
+          "method": "udpipe",
+          "family": "argument_group_move"
+        }
+      ],
+      "note": "Подлежащее «теория ограничений» перенесено перед «методологически»; описание логических инструментов и ответ остаются прежними.",
+      "independent": false
+    },
+    "91ae5bc981ccbcba0368336247e5a9cc29e83ca512cec0f307543a0461fb89fe:b3207e8c7a5ff48bae334a1341bf1815dd8e21575d9705c036f4ff12485d1572": {
+      "qa_id": 56544,
+      "source_sha256": "91ae5bc981ccbcba0368336247e5a9cc29e83ca512cec0f307543a0461fb89fe",
+      "candidate_sha256": "b3207e8c7a5ff48bae334a1341bf1815dd8e21575d9705c036f4ff12485d1572",
+      "source_status": "PLAUSIBLE",
+      "transformation_status": "REVIEW",
+      "status": "REVIEW",
+      "transformed_answer": {
+        "end": 496,
+        "start": 481,
+        "status": "MAPPED",
+        "text": "28 октября 2003"
+      },
+      "origins": [
+        {
+          "method": "natasha",
+          "family": "time_group_move"
+        }
+      ],
+      "note": "«28 октября 2003 года тогда Марк Цукерберг…» сохраняет дату, но расположение «тогда» после полной даты стилистически тяжёлое и ослабляет исходную связь с предшествующим отказом. Приемлемость не считаем подтверждённой. Это не установленная фактическая ошибка.",
+      "independent": false
+    },
+    "91ae5bc981ccbcba0368336247e5a9cc29e83ca512cec0f307543a0461fb89fe:3d775b6e02784ef4fc01da98c1be63e1c3b22b1d240a9cbcd16a883bf5c44bf4": {
+      "qa_id": 56544,
+      "source_sha256": "91ae5bc981ccbcba0368336247e5a9cc29e83ca512cec0f307543a0461fb89fe",
+      "candidate_sha256": "3d775b6e02784ef4fc01da98c1be63e1c3b22b1d240a9cbcd16a883bf5c44bf4",
+      "source_status": "PLAUSIBLE",
+      "transformation_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "transformed_answer": {
+        "end": 517,
+        "start": 502,
+        "status": "MAPPED",
+        "text": "28 октября 2003"
+      },
+      "origins": [
+        {
+          "method": "natasha",
+          "family": "argument_group_move"
+        }
+      ],
+      "note": "«Марк Цукерберг тогда 28 октября 2003 года, будучи студентом-второкурсником, написал…»: субъект, дата и связь «тогда» с предшествующим контекстом сохраняются; деепричастный оборот остаётся связан с тем же субъектом.",
+      "independent": false
+    },
+    "cf49685360d7cac15b31f0ec089603da7b64e1220504ce9e1b1b425dc0f51fc5:01bad4d2a0daa82b5745420b2aaae7fc6a12cb19c631b6277b49eaffab3254bf": {
+      "qa_id": 8052,
+      "source_sha256": "cf49685360d7cac15b31f0ec089603da7b64e1220504ce9e1b1b425dc0f51fc5",
+      "candidate_sha256": "01bad4d2a0daa82b5745420b2aaae7fc6a12cb19c631b6277b49eaffab3254bf",
+      "source_status": "PLAUSIBLE",
+      "transformation_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "transformed_answer": {
+        "end": 78,
+        "start": 61,
+        "status": "MAPPED",
+        "text": "междисциплинарную"
+      },
+      "origins": [
+        {
+          "method": "natasha",
+          "family": "argument_group_move"
+        },
+        {
+          "method": "udpipe",
+          "family": "argument_group_move"
+        }
+      ],
+      "note": "Подлежащее «политология» перемещено перед «в представлении многих учёных»; утверждение по-прежнему ограничено этой точкой зрения, характеристика «междисциплинарную» сохранена.",
+      "independent": false
+    }
+  },
+  "interpretation": "Subtree agreement adds no filtering on this fresh sample. Additional attachment agreement removes one plausible transformation, one questionable transformation and one source-QA inconsistency. The last is an incidental exclusion, not detection of question-year inconsistency. UDPipe produces no new allowed text; one shared output comes from a different transformation family. No demonstrated advantage of subtree consensus, no confirmed scientific novelty; do not integrate the second parser as a mandatory filter."
+}

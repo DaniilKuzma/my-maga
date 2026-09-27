@@ -1,0 +1,108 @@
+{
+  "input_records": 1190,
+  "processed_records": 1190,
+  "complete": true,
+  "source_states": {
+    "ALLOW": 259,
+    "REJECT": 434,
+    "DEFER": 228,
+    "NO_CANDIDATE": 269
+  },
+  "candidate_states": {
+    "ALLOW": 389,
+    "REJECT": 2341,
+    "DEFER": 396
+  },
+  "candidate_reasons": {
+    "morphology": 436,
+    "different_clause": 1483,
+    "crossed_boundary": 1845,
+    "parser_disagreement": 255,
+    "nonfinite_clause": 208,
+    "uncertain_lowercase": 854,
+    "group_punctuation": 324,
+    "reference_group": 568,
+    "answer_transfer": 133,
+    "output_annotation": 2,
+    "adjacent_modifier_left_behind": 56,
+    "multiple_direct_subjects": 361,
+    "clause_membership": 192,
+    "focus_scope": 277,
+    "discourse_marker": 110,
+    "capitalization_conflict": 76,
+    "relative_clause_left_behind": 18,
+    "unsupported_time_from": 6,
+    "unusual_spacing": 2
+  },
+  "independent_semantic_validation": false,
+  "before_quality_checks": {
+    "ALLOW": 395,
+    "REJECT": 2341,
+    "DEFER": 390
+  },
+  "before_parser_check": {
+    "ALLOW": 389,
+    "REJECT": 2341,
+    "DEFER": 396
+  },
+  "parser_check": {
+    "checked_candidates": 0,
+    "disagreements": 0,
+    "newly_deferred": 0
+  },
+  "candidate_mode": "all",
+  "family_candidate_states": {
+    "argument_group_move": {
+      "ALLOW": 190,
+      "REJECT": 2049,
+      "DEFER": 337
+    },
+    "time_group_move": {
+      "REJECT": 292,
+      "ALLOW": 199,
+      "DEFER": 59
+    }
+  },
+  "sources_with_allow": 259,
+  "allowed_per_source": {
+    "0": 931,
+    "1": 165,
+    "2": 66,
+    "3": 20,
+    "4": 8
+  },
+  "within_source_duplicates": 35,
+  "positions_mode": "clause",
+  "position_candidate_states": {
+    "after_predicate_block": {
+      "REJECT": 53,
+      "ALLOW": 75,
+      "DEFER": 9
+    },
+    "before_head": {
+      "REJECT": 27,
+      "ALLOW": 45
+    },
+    "before_predicate_block": {
+      "REJECT": 50,
+      "ALLOW": 43,
+      "DEFER": 11
+    },
+    "clause_start": {
+      "REJECT": 281,
+      "DEFER": 238,
+      "ALLOW": 66
+    },
+    "sentence_start": {
+      "ALLOW": 160,
+      "REJECT": 1930,
+      "DEFER": 138
+    }
+  },
+  "position_duplicates": 1,
+  "parse_cache": {
+    "hits": 917,
+    "misses": 1228,
+    "rejected_entries": 0
+  }
+}

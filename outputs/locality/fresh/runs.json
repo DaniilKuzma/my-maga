@@ -1,0 +1,32 @@
+{
+ "task": "З29б",
+ "data_sha256": "00aed7a9d0455bac5c74793d629c8c34501dbb7e69d2519137aa34489f23876d",
+ "mismatches": [],
+ "cli_equals_condition_on_M2_run": true,
+ "runs": {
+  "M2": {
+   "path": "outputs/locality/fresh/M2/run.jsonl",
+   "sha256": "b74882ca77b5310fda19bcdaed92b2a0e48db90459459e3c7540c699ebdfcd8b",
+   "allowed_sha256": "77bdc1f2200190a470c90f3cdf1a0e9f3e281631360ffc090c0872305fea1d64",
+   "checker": {
+    "records": 555,
+    "annotations": 555,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   }
+  },
+  "M2+B": {
+   "path": "outputs/locality/fresh/M2_B/run.jsonl",
+   "sha256": "a19ff5fef049e0ead44b68b840c1a6589957c318da2809bdf1d10731498fd13d",
+   "allowed_sha256": "922a55a60d72cf6f636fbc16646ce6c59f421c256d902a69753509863ccdea8f",
+   "checker": {
+    "records": 549,
+    "annotations": 549,
+    "violations": 0,
+    "violation_messages": {},
+    "cli_exit_code": 0
+   }
+  }
+ }
+}

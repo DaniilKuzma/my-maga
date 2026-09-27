@@ -1,0 +1,110 @@
+{
+  "sources": 50,
+  "structurally_eligible": 35,
+  "source_states": {
+    "REJECT": 20,
+    "NO_CANDIDATE": 8,
+    "DEFER": 18,
+    "ALLOW": 4
+  },
+  "candidate_states": {
+    "REJECT": 28,
+    "ALLOW": 5,
+    "DEFER": 3
+  },
+  "candidate_reasons": {
+    "group_punctuation": 6,
+    "reference_group": 8,
+    "different_clause": 16,
+    "crossed_boundary": 17,
+    "uncertain_lowercase": 12,
+    "multiple_direct_subjects": 5,
+    "morphology": 5,
+    "answer_transfer": 3,
+    "parser_disagreement": 1,
+    "focus_scope": 1
+  },
+  "reviewed_sources": 50,
+  "independent_semantic_evaluation": false,
+  "modes": {
+    "blanket": {
+      "accepted": 3,
+      "assistant_judgments": {
+        "REVIEW": 1,
+        "PLAUSIBLE": 2
+      },
+      "plausible_contexts": 2
+    },
+    "local": {
+      "accepted": 7,
+      "assistant_judgments": {
+        "PLAUSIBLE": 5,
+        "REVIEW": 2
+      },
+      "plausible_contexts": 5
+    },
+    "generator": {
+      "accepted": 5,
+      "assistant_judgments": {
+        "PLAUSIBLE": 3,
+        "REVIEW": 2
+      },
+      "plausible_contexts": 3
+    }
+  },
+  "plausible_candidates_not_allowed": [
+    {
+      "qa_id": 8584,
+      "family": "time_group_move",
+      "automatic_status": "REJECT",
+      "reason_codes": [
+        "group_punctuation"
+      ]
+    },
+    {
+      "qa_id": 8584,
+      "family": "argument_group_move",
+      "automatic_status": "REJECT",
+      "reason_codes": [
+        "group_punctuation",
+        "different_clause"
+      ]
+    },
+    {
+      "qa_id": 21455,
+      "family": "argument_group_move",
+      "automatic_status": "DEFER",
+      "reason_codes": [
+        "reference_group"
+      ]
+    },
+    {
+      "qa_id": 11914,
+      "family": "argument_group_move",
+      "automatic_status": "REJECT",
+      "reason_codes": [
+        "different_clause",
+        "crossed_boundary",
+        "uncertain_lowercase"
+      ]
+    },
+    {
+      "qa_id": 1774,
+      "family": "argument_group_move",
+      "automatic_status": "REJECT",
+      "reason_codes": [
+        "different_clause",
+        "uncertain_lowercase"
+      ]
+    },
+    {
+      "qa_id": 18739,
+      "family": "time_group_move",
+      "automatic_status": "DEFER",
+      "reason_codes": [
+        "multiple_direct_subjects",
+        "uncertain_lowercase"
+      ]
+    }
+  ]
+}

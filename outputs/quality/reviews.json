@@ -1,0 +1,64 @@
+{
+  "reviewer": "assistant",
+  "independent": false,
+  "blind": false,
+  "coverage": "All original automatic ALLOW candidates and all quality-check triggers; other rejected/deferred candidates not comprehensively annotated",
+  "reviews": {
+    "36b9237096c5930749e3ad3af705c549a271e9a8d9794e868e9fb1ac3f3b7792": {
+      "qa_id": 3025,
+      "source_sha256": "86238101a5b5e4f669f7fb786eeceab658fb3116250099cfe625217cde0513ce",
+      "source_status": "PLAUSIBLE",
+      "status": "REJECT",
+      "note": "Группа «многих писателей» оторвана от оборота «в чьих произведениях…». Новая проверка отмечает проблему, но ранее кандидат уже был DEFER из-за повторного разбора.",
+      "independent": false
+    },
+    "ea714d25d063571cc1bcc885a321e7d8cfcd5faa8a76967bffe769ba3da7c5df": {
+      "qa_id": 2571,
+      "source_sha256": "99e4ecfa8a2e6b11189ee42f3c1658c3ef9cd64f83ded0f0afcbbda8ae64c16d",
+      "source_status": "PLAUSIBLE",
+      "status": "REJECT",
+      "note": "После переноса названия шкалы относительный оборот «что предоставляет собой…» остаётся после «является» без нормальной связи с существительным. Исходное «предоставляет собой» также содержит оговорку, но перестановка добавляет новый дефект. Маркер «что» не покрыт текущей проверкой.",
+      "independent": false
+    },
+    "6886ed63690e3423a98e0956426ee1b5728aa605d3aa0c86409bc7767702d457": {
+      "qa_id": 64978,
+      "source_sha256": "bdfc143f64d572716c992c7b9d088ff01d2c67ffcae063e55b8ddd79c5a1bd5e",
+      "source_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "note": "Группа «ширина русла» перемещена перед обстоятельством места; место относится к той же ширине, правильный ответ перенесён с допустимой сменой регистра.",
+      "independent": false
+    },
+    "e706ef81d16c999730fa8d462185fdd410f1148d4ecf6ad3d9a3324327902b7d": {
+      "qa_id": 9349,
+      "source_sha256": "0d9fb60e37ac7620857ef3e38b825465e5f580b968088a1a81280128c9f78899",
+      "source_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "note": "Подлежащее Кью перенесено перед обстоятельством цели, число созданных станций и цель не изменены.",
+      "independent": false
+    },
+    "190dfafe28ed618502cf5ead96a82a23315dd31ff325eb0f866689b45607dcaf": {
+      "qa_id": 1060,
+      "source_sha256": "f30fe2eb7f79814f8d142a079cdd389ac517ac41f015ab195efb732785814921",
+      "source_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "note": "Дата перемещена между именем автора и сказуемым; имя, событие и год сохранены.",
+      "independent": false
+    }
+  },
+  "summary": {
+    "source_count": 50,
+    "structurally_eligible": 39,
+    "candidates": 32,
+    "quality_triggers": 1,
+    "changed_decisions": 0,
+    "before": {
+      "REJECT": 1,
+      "PLAUSIBLE": 3
+    },
+    "after": {
+      "REJECT": 1,
+      "PLAUSIBLE": 3
+    }
+  },
+  "decision": "Keep as ordinary conservative checks, not a novel method. No additional benefit demonstrated on this fresh sample; missing relative marker case remains a documented limitation."
+}

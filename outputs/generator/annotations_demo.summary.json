@@ -1,0 +1,25 @@
+{
+  "input_records": 4,
+  "processed_records": 4,
+  "complete": true,
+  "source_states": {
+    "ALLOW": 2,
+    "DEFER": 2
+  },
+  "candidate_states": {
+    "ALLOW": 2
+  },
+  "candidate_reasons": {},
+  "independent_semantic_validation": false,
+  "before_quality_checks": {
+    "ALLOW": 2
+  },
+  "before_parser_check": {
+    "ALLOW": 2
+  },
+  "parser_check": {
+    "checked_candidates": 0,
+    "disagreements": 0,
+    "newly_deferred": 0
+  }
+}

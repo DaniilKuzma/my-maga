@@ -1,0 +1,458 @@
+{
+  "sample": {
+    "revision": "deb870ee29b280657470f2c3851e9b23899fdbc3",
+    "seed": "nir1-pilot-2026-09-20",
+    "sort_key": "SHA256(seed + newline + exact context), then context",
+    "question_selection": "minimum numeric ID per exact context",
+    "ranks": [
+      1,
+      300
+    ],
+    "input_checks": {
+      "contexts": 300,
+      "eligible": 230,
+      "deferred": 70,
+      "exact_substring": 233,
+      "negative_offset": 25,
+      "repeated_answer": 15,
+      "edge_whitespace": 21,
+      "reason_counts_nonexclusive": {
+        "text_mismatch": 67,
+        "inside_token": 3,
+        "invalid_bounds": 25
+      }
+    }
+  },
+  "blocks": [
+    {
+      "ranks": [
+        1,
+        50
+      ],
+      "source": "data/sberquad_pilot.jsonl",
+      "input": {
+        "contexts": 50,
+        "eligible": 41,
+        "deferred": 9,
+        "exact_substring": 42,
+        "negative_offset": 2,
+        "repeated_answer": 5,
+        "edge_whitespace": 3,
+        "reason_counts_nonexclusive": {
+          "text_mismatch": 8,
+          "inside_token": 1,
+          "invalid_bounds": 2
+        }
+      },
+      "methods": {
+        "local_exploratory": {
+          "candidates": 35,
+          "automatic_states": {
+            "REJECT": 28,
+            "ELIGIBLE": 7
+          },
+          "allowed_unique_texts": 7,
+          "accepted_recorded_judgments": {
+            "PLAUSIBLE": 5,
+            "REVIEW": 1,
+            "REJECT": 1
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 7
+          },
+          "contexts_with_plausible_allowed_text": 5,
+          "source_denominator": 50
+        }
+      }
+    },
+    {
+      "ranks": [
+        51,
+        100
+      ],
+      "source": "data/sberquad_validation.jsonl",
+      "input": {
+        "contexts": 50,
+        "eligible": 37,
+        "deferred": 13,
+        "exact_substring": 37,
+        "negative_offset": 4,
+        "repeated_answer": 2,
+        "edge_whitespace": 5,
+        "reason_counts_nonexclusive": {
+          "text_mismatch": 13,
+          "invalid_bounds": 4
+        }
+      },
+      "methods": {
+        "W": {
+          "candidates": 24,
+          "automatic_states": {
+            "REVIEW": 2,
+            "REJECT": 21,
+            "ELIGIBLE": 1
+          },
+          "allowed_unique_texts": 1,
+          "accepted_recorded_judgments": {
+            "REJECT": 1
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 1
+          },
+          "contexts_with_plausible_allowed_text": 0,
+          "source_denominator": 50
+        },
+        "L0": {
+          "candidates": 24,
+          "automatic_states": {
+            "REVIEW": 2,
+            "ELIGIBLE": 7,
+            "REJECT": 15
+          },
+          "allowed_unique_texts": 7,
+          "accepted_recorded_judgments": {
+            "PLAUSIBLE": 4,
+            "REVIEW": 2,
+            "REJECT": 1
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 7
+          },
+          "contexts_with_plausible_allowed_text": 4,
+          "source_denominator": 50
+        },
+        "O": {
+          "candidates": 24,
+          "automatic_states": {
+            "REVIEW": 2,
+            "ELIGIBLE": 6,
+            "REJECT": 16
+          },
+          "allowed_unique_texts": 6,
+          "accepted_recorded_judgments": {
+            "PLAUSIBLE": 4,
+            "REVIEW": 2
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 6
+          },
+          "contexts_with_plausible_allowed_text": 4,
+          "source_denominator": 50
+        },
+        "S": {
+          "candidates": 24,
+          "automatic_states": {
+            "REVIEW": 2,
+            "ELIGIBLE": 6,
+            "REJECT": 16
+          },
+          "allowed_unique_texts": 6,
+          "accepted_recorded_judgments": {
+            "PLAUSIBLE": 4,
+            "REVIEW": 2
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 6
+          },
+          "contexts_with_plausible_allowed_text": 4,
+          "source_denominator": 50
+        },
+        "F": {
+          "candidates": 24,
+          "automatic_states": {
+            "REVIEW": 5,
+            "REJECT": 16,
+            "ELIGIBLE": 3
+          },
+          "allowed_unique_texts": 3,
+          "accepted_recorded_judgments": {
+            "PLAUSIBLE": 2,
+            "REVIEW": 1
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 3
+          },
+          "contexts_with_plausible_allowed_text": 2,
+          "source_denominator": 50
+        }
+      }
+    },
+    {
+      "ranks": [
+        101,
+        150
+      ],
+      "source": "outputs/generator/holdout.jsonl",
+      "input": {
+        "contexts": 50,
+        "eligible": 35,
+        "deferred": 15,
+        "exact_substring": 35,
+        "negative_offset": 4,
+        "repeated_answer": 0,
+        "edge_whitespace": 3,
+        "reason_counts_nonexclusive": {
+          "invalid_bounds": 4,
+          "text_mismatch": 15
+        }
+      },
+      "methods": {
+        "generator": {
+          "candidates": 36,
+          "automatic_states": {
+            "REJECT": 28,
+            "ALLOW": 5,
+            "DEFER": 3
+          },
+          "allowed_unique_texts": 5,
+          "accepted_recorded_judgments": {
+            "PLAUSIBLE": 3,
+            "REVIEW": 2
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 5
+          },
+          "contexts_with_plausible_allowed_text": 3,
+          "source_denominator": 50
+        }
+      }
+    },
+    {
+      "ranks": [
+        151,
+        200
+      ],
+      "source": "outputs/placement/comparison.jsonl",
+      "input": {
+        "contexts": 50,
+        "eligible": 39,
+        "deferred": 11,
+        "exact_substring": 39,
+        "negative_offset": 6,
+        "repeated_answer": 3,
+        "edge_whitespace": 3,
+        "reason_counts_nonexclusive": {
+          "invalid_bounds": 6,
+          "text_mismatch": 11
+        }
+      },
+      "methods": {
+        "fixed": {
+          "candidates": 27,
+          "automatic_states": {
+            "REJECT": 21,
+            "ALLOW": 5,
+            "DEFER": 1
+          },
+          "allowed_unique_texts": 5,
+          "accepted_recorded_judgments": {
+            "REJECT": 2,
+            "PLAUSIBLE": 3
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 5
+          },
+          "contexts_with_plausible_allowed_text": 3,
+          "source_denominator": 50
+        },
+        "placement": {
+          "candidates": 27,
+          "automatic_states": {
+            "REJECT": 15,
+            "DEFER": 8,
+            "ALLOW": 4
+          },
+          "allowed_unique_texts": 4,
+          "accepted_recorded_judgments": {
+            "REJECT": 1,
+            "PLAUSIBLE": 2,
+            "REVIEW": 1
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 4
+          },
+          "contexts_with_plausible_allowed_text": 2,
+          "source_denominator": 50
+        }
+      }
+    },
+    {
+      "ranks": [
+        201,
+        250
+      ],
+      "source": "outputs/quality/run.jsonl",
+      "input": {
+        "contexts": 50,
+        "eligible": 39,
+        "deferred": 11,
+        "exact_substring": 40,
+        "negative_offset": 3,
+        "repeated_answer": 3,
+        "edge_whitespace": 3,
+        "reason_counts_nonexclusive": {
+          "invalid_bounds": 3,
+          "text_mismatch": 10,
+          "inside_token": 1
+        }
+      },
+      "methods": {
+        "before_quality": {
+          "candidates": 32,
+          "automatic_states": {
+            "REJECT": 24,
+            "DEFER": 4,
+            "ALLOW": 4
+          },
+          "allowed_unique_texts": 4,
+          "accepted_recorded_judgments": {
+            "REJECT": 1,
+            "PLAUSIBLE": 3
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 4
+          },
+          "contexts_with_plausible_allowed_text": 3,
+          "source_denominator": 50
+        },
+        "after_quality": {
+          "candidates": 32,
+          "automatic_states": {
+            "REJECT": 24,
+            "DEFER": 4,
+            "ALLOW": 4
+          },
+          "allowed_unique_texts": 4,
+          "accepted_recorded_judgments": {
+            "REJECT": 1,
+            "PLAUSIBLE": 3
+          },
+          "accepted_transformation_judgments": {
+            "NOT_SEPARATELY_REVIEWED": 4
+          },
+          "contexts_with_plausible_allowed_text": 3,
+          "source_denominator": 50
+        }
+      }
+    },
+    {
+      "ranks": [
+        251,
+        300
+      ],
+      "source": "outputs/parser_evaluation/run.jsonl",
+      "input": {
+        "contexts": 50,
+        "eligible": 39,
+        "deferred": 11,
+        "exact_substring": 40,
+        "negative_offset": 6,
+        "repeated_answer": 2,
+        "edge_whitespace": 4,
+        "reason_counts_nonexclusive": {
+          "text_mismatch": 10,
+          "invalid_bounds": 6,
+          "inside_token": 1
+        }
+      },
+      "methods": {
+        "natasha": {
+          "candidates": 37,
+          "automatic_states": {
+            "REJECT": 27,
+            "ALLOW": 7,
+            "DEFER": 3
+          },
+          "allowed_unique_texts": 7,
+          "accepted_recorded_judgments": {
+            "PLAUSIBLE": 5,
+            "REVIEW": 2
+          },
+          "accepted_transformation_judgments": {
+            "PLAUSIBLE": 6,
+            "REVIEW": 1
+          },
+          "contexts_with_plausible_allowed_text": 5,
+          "source_denominator": 50
+        },
+        "subtree": {
+          "candidates": 37,
+          "automatic_states": {
+            "REJECT": 27,
+            "ALLOW": 7,
+            "DEFER": 3
+          },
+          "allowed_unique_texts": 7,
+          "accepted_recorded_judgments": {
+            "PLAUSIBLE": 5,
+            "REVIEW": 2
+          },
+          "accepted_transformation_judgments": {
+            "PLAUSIBLE": 6,
+            "REVIEW": 1
+          },
+          "contexts_with_plausible_allowed_text": 5,
+          "source_denominator": 50
+        },
+        "subtree_and_attachment": {
+          "candidates": 37,
+          "automatic_states": {
+            "REJECT": 27,
+            "DEFER": 6,
+            "ALLOW": 4
+          },
+          "allowed_unique_texts": 4,
+          "accepted_recorded_judgments": {
+            "PLAUSIBLE": 4
+          },
+          "accepted_transformation_judgments": {
+            "PLAUSIBLE": 4
+          },
+          "contexts_with_plausible_allowed_text": 4,
+          "source_denominator": 50
+        },
+        "udpipe": {
+          "candidates": 40,
+          "automatic_states": {
+            "REJECT": 31,
+            "ALLOW": 4,
+            "DEFER": 5
+          },
+          "allowed_unique_texts": 4,
+          "accepted_recorded_judgments": {
+            "REVIEW": 1,
+            "PLAUSIBLE": 3
+          },
+          "accepted_transformation_judgments": {
+            "PLAUSIBLE": 4
+          },
+          "contexts_with_plausible_allowed_text": 3,
+          "source_denominator": 50
+        }
+      }
+    }
+  ],
+  "evidence_sha256": {
+    "data/sberquad_pilot.jsonl": "6b6f5c1136f64e7b238a7286ea28405288d83e686439dcb0f308cd3a567cb4a2",
+    "data/sberquad_validation.jsonl": "8fe6158d7f804cf9c3b35b9a81948936f9176c6bc2093ea85dcb7e0ec162e277",
+    "outputs/generator/holdout.jsonl": "4b7283d3741b2ddc23c5a912f381d10487acf7dba54e5eeb783c5f6d905bc493",
+    "research/generator_holdout_reviews.json": "5bfcce7a8aa4456dfed8e9d2a37db12bcd199ff5dfc7fab69f56dee4f883c320",
+    "outputs/placement/comparison.jsonl": "5269243345fa723c0b6b146cbd6681c8915aa6d4a4f99da6b5a30237965b8104",
+    "outputs/placement/reviews.json": "12fa5630c933874dfdfbf4d5ef90dd7a6a548538ae215c5c40bea803c2e328c7",
+    "outputs/quality/run.jsonl": "82325ab03aa8a688180a595b0421ec82124ffca249a941648b27f7041b41002d",
+    "outputs/quality/reviews.json": "df9de17a72af53cc86398c8af4784361fac31d0d5b0dbb028d58e8f0ee4301ea",
+    "outputs/parser_evaluation/run.jsonl": "fa00ed9db39fbb593b6f00189df7db43d3234a0227a18dc224f07922925455c6",
+    "outputs/parser_evaluation/reviews.json": "a1ea6f040c94e97cd3f366ea75148df6e01ff0190b5a666b1856ce7aefdd7cf6"
+  },
+  "independent_semantic_validation": false,
+  "pooled_generator_precision": null,
+  "limitations": [
+    "Generators and inclusion rules changed between blocks; no pooled model-quality estimate or across-block causal comparison",
+    "These are 300 context groups with minimum-ID questions, not 300 random QA rows",
+    "Counts of formal input issues concern this pinned distribution; input validity does not establish semantic correctness",
+    "Historical judgments are retained, not retrospectively re-labelled; source versus transformation quality was separated explicitly only in the latest block",
+    "All admitted outputs covered, but rejected pools not comprehensively reviewed in later blocks; recall unavailable",
+    "No target-QA inference has run: observed invalid transformations are not measured false-positive bug reports"
+  ],
+  "scientific_novelty_confirmed": false
+}

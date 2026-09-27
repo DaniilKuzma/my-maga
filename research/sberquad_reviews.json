@@ -1,0 +1,783 @@
+{
+  "schema_version": "1.0",
+  "review_kind": "assistant_preliminary_not_independent_expert_annotation",
+  "source_semantics_policy": "REVIEW, REJECT and DEFER are excluded from future validated tests; automatic audit proposals are retained as evidence, not repaired.",
+  "reviews": {
+    "16411": {
+      "source_sha256": "9454e3924522a4f9503d5730dd632b89d8ef0961b9911fef72ff11d9642cd296",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Искомое выражение «дать козла» прямо связано в контексте с жаргоном авиаторов; пробелы ответа сохранены.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "065ae25f576592cbfbba37fbcc834fa0cb2f73f58f5fa500f77bd3ab872ce2d9",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Перенесено разросшееся поддерево внутри выражения «дать козла», а не самостоятельный аргумент главного предиката. Разрываются цитируемое выражение и его пояснение; обычных запретов на пунктуацию и чужую клаузу достаточно."
+        }
+      },
+      "parser_note": "Поддерево obj при «дать» захватывает предшествующее «из профессионального жаргона авиаторов» и последующее пояснение; границы семантического аргумента не совпадают с поддеревом."
+    },
+    "5291": {
+      "source_sha256": "fbae67655dda9c19e56c273d7f279bbb5f12bc93908cc40fe0f51c880bcf3759",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Контейнерные перевозки названы причиной роста конкурентоспособности грузовых поездов; соседние предложения описывают изменения на железных дорогах.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "d0528280da94b02626c6467d1a5f54769ecfe5b095b28dbd9a1ad9e7f606f7b5",
+          "status": "PLAUSIBLE",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Подлежащее «контейнерные перевозки» остаётся при «позволили». «В то же время» сохраняет связь с противопоставлением в полном контексте; зависимая часть о потоках не меняется. Общий запрет срабатывает на xcomp/acl, локального препятствия в изменяемом участке не видно."
+        }
+      },
+      "parser_note": "Связь перевозки → позволили (nsubj) выглядит верной; xcomp/acl находятся за пределами перемещения."
+    },
+    "18021": {
+      "source_sha256": "9412698bec13f24cee119bfa054ab360d4cd9b0ee2ed23dfcbf763a1ddc71fd7",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Ответ 3000 р указан как возможная цена редких кассет Sony Super Metal Master типа IV на вторичном рынке. Указание на 2010 год задаёт время описания; повтор слова в вопросе не меняет запрос о цене.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "4d7886a7da2c0aaa99676704c2b48196f3cf6fc5d047b24d9515ec6f1ead3511",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "После выноса дополнения запятая оказывается между «по состоянию на 2010 год» и «можно купить» без исходного оформления. Выход из зависимой конструкции и пунктуация уже дают основания отказать."
+        }
+      }
+    },
+    "6103": {
+      "source_sha256": "ef1d84eee3adb1d421e49a150d3232c0ce4cd9a86a04de8898dfa406c78ac572",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "REJECT",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Вопрос приписывает «Пана» Васнецову, тогда как контекст противопоставляет картину Васнецова работе Врубеля. Координаты верны, но ложная предпосылка не позволяет считать пару надёжной.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "1e2ca9108864f2e3e410165f7de34a03098d4199cc97e26f7d128d0f31e90751",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Название «Пан» вынесено из части с «тогда как», в результате её субъект оторван. Дополнительно исходная QA-пара содержит неверного автора картины; кандидат не годится для теста."
+        }
+      }
+    },
+    "15196": {
+      "source_sha256": "673e2474cadff701b80c42ae7fb982d79244a85ac1073de938785499d6e00eb8",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Название терапии прямо отвечает вопросу по данному контексту. Медицинские утверждения источника не проверялись и не подтверждаются аудитом.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "b4c74725e6ded1086950073637b5c0046620506158cb11114795214d23392aad",
+          "status": "REVIEW",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Роли терапии и эффектов, вероятно, сохраняются, но вынесено длинное дополнение с перечислением, а «Бишофитотерапия» осталась с прописной буквой посреди фразы. Пригодность такого текста без редакторской правки не подтверждена; обычный запрет на пунктуацию уже останавливает его."
+        }
+      }
+    },
+    "17892": {
+      "source_sha256": "d2e4f187e09e9eeb2ef4d03b8ca264f596adb214f644a56ee147f8720011f805",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "«Средние и большие» дополняет запрошенные расстояния; контекст непосредственно описывает назначение самолётов.",
+      "candidates": {}
+    },
+    "38883": {
+      "source_sha256": "31371676402757b5d8fd69abfc51dea3b179252d4b2adbf7adfc93dbc77e300e",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Пумпянский указан как основатель компании в перечислении членов совета директоров.",
+      "candidates": {}
+    },
+    "7035": {
+      "source_sha256": "80df7fe30adec3594e65b1b5e017bb9bcf9f103d79020dfe9a224b9e95862ece",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Фродом названы операции с поддельными картами. Вопрос грамматически неудачен («Что являются»), но его предмет и ответ восстанавливаются однозначно.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "64b26c04740ac614fc445ff39ceae16df3995ad575aef692d2294921d014ae89",
+          "status": "REVIEW",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Смысл о мошенничестве, вероятно, узнаваем, но «Фродом» ошибочно оставлено как имя собственное, а порядок «Также и операции ... Фродом являются» стилистически тяжёл. Оба режима пропускают пример: совпадение связи выбранной группы не проверяет весь разбор и качество текста."
+        }
+      },
+      "parser_note": "«Фродом» ошибочно размечено PROPN, Gen, nsubj (как имя), а не творительным падежом нарицательного «фрод». У «являются» два nsubj. Проверка лишь перемещаемой группы эту ошибку не замечает."
+    },
+    "1912": {
+      "source_sha256": "9fe596c7d66b268b934abe8bf74dc32ad6ef523ad4078f4b94afed974f37e95a",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "55 млрд руб. относится к массовой раздаче необеспеченных кредитов, а не к общей стоимости оздоровления банка.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "d457c2d76ae8225b0f1bda7422c66d505d33658b5aec7e2f7af001c42716b2e2",
+          "status": "PLAUSIBLE",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Подлежащее остаётся при «образовалась», сумма относится к тем же кредитам. Перемещено через вводное «по сведениям газеты», которое остаётся выделенным запятыми. Оба режима отклоняют из-за пунктуационной границы; это возможный избыточный отказ общего ограничения, не выигрыш локального режима."
+        }
+      }
+    },
+    "4861": {
+      "source_sha256": "9dedb6302916b1bbb1b073f6b1cb20071988b4ae615363f5f81bc0aee325aa7b",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Лавуазье назван субъектом «дал первые примеры органического анализа». Ответ встречается повторно, используется именно указанное второе вхождение.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "0ae39d0f5aeefb217889211346e28e361723feb6ef3de4c4e5e9f395cdd75b14",
+          "status": "PLAUSIBLE",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Вынос Лавуазье перед «вместе с тем» не меняет исполнителя анализа и не затрагивает деепричастные обороты. Переносится именно размеченное второе вхождение фамилии. Запрет срабатывает на осложнение advcl, а не на отдельное придаточное с личным глаголом."
+        }
+      },
+      "parser_note": "Связь Лавуазье → дал верна. В дальнейшей части «определяя» привязано к «спирта», «объём» имеет obl вместо ожидаемого объекта; это локальные ошибки вне перемещения, а не подтверждение качества всего дерева."
+    },
+    "41435": {
+      "source_sha256": "b6dfd1fb58e9131e8373c18f67b1e8d8d26f9e2a09da021cd8106787cc7d526b",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Образование кочующих стад, стай или кланов прямо названо характерным свойством крупных подвижных животных.",
+      "candidates": {}
+    },
+    "4451": {
+      "source_sha256": "a6af5e14b9eeb22c31f47bc1bdde54515c19b032892b691ade4c747f39394495",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "DEFER",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Причина остановки строительства в тексте есть, но указанный ответ не совпадает по координатам и регистру. Отложено без поиска замены.",
+      "candidates": {}
+    },
+    "10945": {
+      "source_sha256": "22f14cc00edbc6bbc377f4e5c211563c557fd29ba8f4974aaaf4976e1a8192ee",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Место воспитания после смерти отца прямо названо в заключительной части длинного предложения; этническая дискуссия не меняет ответ на этот вопрос.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "12fa1980ad82be441c7a971cefc6a302b947d4d4e696730e23a0664829135246",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Местоимение из части после точки с запятой переносится перед другую часть с уже имеющимся «он». Получается «Он Писал он...»: границы частей и субъектная структура нарушены."
+        }
+      },
+      "parser_note": "В одном сегменте разбора встречаются несколько root: «Писал» и «воспитывался»; «Писал» ошибочно распознано как имя. Начало сегмента не равно началу собственной клаузы."
+    },
+    "3186": {
+      "source_sha256": "11ad5e92145122ea5df781af10fad08b184f95f2e45e2a11167fcca2f36b7bf1",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Дата выпуска нового альбома указана в первом предложении. Ответ не включает слово «года», но заканчивается на границе токена.",
+      "candidates": {
+        "time_group_move": {
+          "context_sha256": "e22b72025d212e38c33a5f88cf52b3bac1e28d38e560944d2fdd119008460e34",
+          "status": "PLAUSIBLE",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Дата выпуска остаётся при «был издан»; изменение позиции не смешивает её с датой выпуска заглавной композиции в другом предложении. Весь ответ «8 января 2016» перемещён внутрь переносимой группы. Обычных ограничений достаточно."
+        }
+      }
+    },
+    "1233": {
+      "source_sha256": "a2db66d155a94b820a27bbe7fad2fbd70171fa7d973a437d9cce895d0e1f58d9",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Интервал 1496—1506 годов относится к строительству Замковой церкви; даты последующих повреждений и восстановления имеют другие роли.",
+      "candidates": {
+        "time_group_move": {
+          "context_sha256": "7ca93b4a62afff213996e9a7e7222a1d33736337cfca4430bea4a426c2c4d775",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Дата строительства отрывается от «построенная» и начинает читаться как время отнесения церкви к достопримечательностям. Сохранение координат ответа не сохраняет связь вопроса и ответа; оба режима обоснованно отклоняют."
+        }
+      },
+      "parser_note": "Обстоятельство при «построенная» выделено верно. Есть отдельная подозрительная связь «святых» с «достопримечательностей»; она не оправдывает вынос даты из причастного оборота."
+    },
+    "2287": {
+      "source_sha256": "21c3613d8b8f74ce1d10cb67ca78421af1216264886fe6d0c9f2f7cac459f3f3",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Открытие празднования приписано королю Георгу V с супругой; последующее участие герцога в соревнованиях — другое событие.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "68cfa51c1f4863979b0088b13e48c611fffcbe9802133ad5ea8dddd22c06ea7c",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Офицер из части про партнёра по корту попадает перед «празднование открывали», конкурируя с королём как исполнитель. Отрыв через несколько частей и пунктуацию недопустим; исходная привязка офицера к «участвовал» также подозрительна."
+        }
+      },
+      "parser_note": "«Ещё один офицер ВВС» связано с «участвовал», хотя в тексте это именная часть сообщения «его партнёром ... был». Дерево длинного предложения ненадёжно."
+    },
+    "7651": {
+      "source_sha256": "52d419485112f3dae17e069cf08bc197bfb855d5efef81c19a8be3f22f6913ce",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "DEFER",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Координаты выделяют «Воронеж» внутри «Воронежа». Несмотря на понятный смысл, частичный токен отложен без исправления.",
+      "candidates": {}
+    },
+    "7282": {
+      "source_sha256": "85ea575a2495e8ddc1f91c7bb9b3934d05576876dae08548c24e45f3ca1dd595",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Год окончания института дан в первом предложении с опущенным субъектом; следующее предложение называет Валерия Леонтьева.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "da4a7739fb961b994cff2c6242daccef0953753a542f96ba4e252563dc627ed2",
+          "status": "REVIEW",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Год окончания, вероятно, сохраняется, но субъект опущен и восстанавливается из контекста, порядок сильно маркирован, ссылка [9] перемещается с дополнением. Повторный разбор не сохраняет связь. Для чистого теста не принимать; запрет на пунктуацию уже достаточен."
+        }
+      }
+    },
+    "10450": {
+      "source_sha256": "70a1ece30dbec912e162d9d9c5d54ce4c697ba127dbd5f57ef03c2bb3c5aaef9",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Размер и темп прямо описывают структуру классического House; числовой диапазон BPM за пределами ответа не обязателен для его понимания.",
+      "candidates": {}
+    },
+    "36258": {
+      "source_sha256": "0a7e068ddc9ccdebffb2b753ed9f14b259a54a662271ab79c679822c44e20acd",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Фон Нейман прямо назван автором указанного признания.",
+      "candidates": {}
+    },
+    "10283": {
+      "source_sha256": "baf57ecc4d5a002fc5abc13ccecb5130d61ca3b83ecc5a2e96c4eefb40ed6e02",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "DEFER",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Ответ 461 есть в контексте, но по указанным координатам находится другая подстрока. Вхождение не переназначалось.",
+      "candidates": {}
+    },
+    "551": {
+      "source_sha256": "f37fd8c0c0e89a604b4ddff79eea075e8ceb8ab136191d3978e734a1c4c0fe05",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Созданная Пуассоном модель названа первой успешной моделью магнитного поля; вопрос и ответ согласованы по контексту.",
+      "candidates": {
+        "time_group_move": {
+          "context_sha256": "a436fc15f5019fd14e27a5086ce403cc2737be067bc6a8f01ee70a7759f2d2a0",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "1824 год в источнике относится к представлению модели; начало всего предложения делает его датой создания. Перенос через границу относительного придаточного меняет временную привязку."
+        },
+        "argument_group_move": {
+          "context_sha256": "8087e6738357015ce6578d30ce54b4eb8226ff1dc99b424bb078ef7c21fb090e",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "После выноса имени и дат остаётся «(1781—1840) основываясь ...»: граница деепричастного оборота не оформлена. Полная группа содержит пунктуацию; оба режима уже отклоняют без специального нового правила."
+        }
+      }
+    },
+    "14204": {
+      "source_sha256": "c9f29ac63ca00043a097a9ff7360fed964a19cbbe16555db0877c9517314c8b0",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Ответ называет новый орган, в который преобразован прежний комитет. Дата указа является атрибутом документа, а не самостоятельным ответом.",
+      "candidates": {
+        "time_group_move": {
+          "context_sha256": "b9ba20e0332a5b26d28f22f2adb453ea47d2428c2818daf048bd7c304a4e6e23",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "«От 17 марта 1997 года» — атрибут указа, а не обстоятельство преобразования комитета. Вынос лишает документ даты и даёт неестественное «От ... преобразован». Оба режима и повторный парсер пропускают ошибочную привязку; нужен контроль исходного разбора/типа временной группы."
+        }
+      },
+      "parser_note": "Natasha ошибочно связывает «17» (дату указа) с «преобразован» как obl. Та же связь сохраняется после перестановки: согласие двух разборов не является независимой проверкой."
+    },
+    "25543": {
+      "source_sha256": "de7c8945561b6e5aa5ef09b084d0372c15345eeb4d945e8d93e5c1eb879352c3",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "1403 год относится к выкупу Западного Подолья обратно, а не к более ранней передаче Свидригайло; это соответствует вопросу о возвращении.",
+      "candidates": {
+        "time_group_move": {
+          "context_sha256": "47d14cc04dfc31e453505863690ab8d00196baf823ede208a14ae13761fe74c8",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "1403 год относится к последующему выкупу, а вынос в начало связывает его также с исчезновением Спитко/передачей владений. Изменяется хронология; достаточно запрета выхода из своей части."
+        },
+        "argument_group_move": {
+          "context_sha256": "5e98924f8b0edaf5eff7affc52c80fdf16e4035d104a0d2363082f940c545d7c",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Спитко извлечён из конструкции «После того, как Спитко пропал» и оказывается перед ней; после «как» субъект исчезает. Нарушена структура зависимой части."
+        }
+      }
+    },
+    "4043": {
+      "source_sha256": "2c63f9aca87247ac02a9b53df061e01be0a1b66fc3ba252abe74ea7404035489",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Организатор церемонии прямо назван в последнем предложении. Первая фраза контекста неполна, но нужное утверждение отдельно закончено.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "b8c056507f2b23062b4c761675429bcd9e7666678c1f419be657c9169f9b8a23",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Вынесенное дополнение включает причастный оборот: перед оставшимся подлежащим не появляется необходимая закрывающая запятая. Дополнительно меняется прописная буква названия организации. Перенос ответа формально возможен, но корректного текста не получилось."
+        }
+      }
+    },
+    "31329": {
+      "source_sha256": "57684a7755e18854541b1927292a9cb8d6f558bc00b71c85d2df140e47b73293",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "DEFER",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Смысл ответа соответствует позиции Гезелля в тексте, однако начало −1 и изменённый регистр исключают использование исходной разметки.",
+      "candidates": {}
+    },
+    "9931": {
+      "source_sha256": "c4f93338df95cec53008a5aa87a1b0ea1dea2489046824a171baa8502167b6b3",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Шестая симфония включена в перечень сочинений, подвергшихся критике в докладе на съезде; последующее признание не противоречит этому.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "7be4a18592d8b2271a9b6dbcb3580e9db9034ae7559ae85c55cd4ffbf45f67ea",
+          "status": "REVIEW",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Основной факт критики сочинений узнаваем, однако длинное перечисление с «в том числе» вынесено без проверки его закрытия и с тяжёлым порядком слов. Не принимать как готовый тест; общий запрет сложной группы с пунктуацией уже действует."
+        }
+      }
+    },
+    "12934": {
+      "source_sha256": "9966f756094a4dac787812ce0eb4bd279c3b437eef6b4ea14448adcf41c397e0",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "DEFER",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Перечень типов ингибиторов есть в тексте, но начало −1 и регистр ответа некорректны. Исходник сохранён.",
+      "candidates": {}
+    },
+    "10597": {
+      "source_sha256": "426fbfdfa78c19d91329b3ea852afd40bc17fafcc0d54121cae301efcc6c331c",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "REVIEW",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Вопрос о преимуществе недостаточно конкретен: размечено оснащение вторым гироскопом, тогда как следствие — возможность двукратной установки поворотов. Для надёжного теста пару пока отложить.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "da7c068fe78fef4e7ae7486d9933cea7275a02bcafaf1aa5a8371987a9271d8c",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Следствие «возможность...» вынесено из части «в результате чего появилась» перед причину. Предложение теряет нормальную синтаксическую структуру; сама исходная QA-пара также спорна."
+        }
+      }
+    },
+    "28625": {
+      "source_sha256": "40e8a5abc5d2a675f36ac5f82a17eb55f842c8c1504d97986dd4cab26ff7bfaf",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "DEFER",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Вопрос по смыслу относится к 1900-м, однако координаты указывают не на этот фрагмент и регистр отличается. Автоматического исправления нет.",
+      "candidates": {}
+    },
+    "17477": {
+      "source_sha256": "46bf49881193c7d88948031afa708ca6b3e353c0ab8ffcaabaf236c9d619bbac",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "REVIEW",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Источник говорит о благоприятной температуре, вопрос — о необходимой; выражение «не менее 12—20» само неоднозначно. Структурно точную пару пока отложить.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "3cc7150258752c38ccc5d8558b0080b1fab4368dbc5fb1bc9d01e10f54beefc5",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Числовая группа оторвана от «не менее», которое остаётся в конце. Исходный ответ разорван и не переносится непрерывно; ограничения области действия и переноса уже достаточны."
+        }
+      },
+      "parser_note": "Обозначение °С получило POS=PUNCT и связь nsubj. Такая группа не даёт надёжного аргумента даже до анализа смысла."
+    },
+    "31508": {
+      "source_sha256": "5aa6e6b25e9382f6b8e4063fd2529e2cf9c46cea26d99a3c41142ab8cf510aef",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Ответ воспроизводит непосредственно указанное объяснение стеклования. Научная истинность физического утверждения отдельно не проверялась.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "cc8d017938b0fc75579588120aa45d86dbae9f49f77defcb9bfecd68ac55f1fe",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "«Твердотельные свойства» извлечены из причастного оборота «придающего веществу ...». Перенос к началу меняет структуру и оставляет запятую после незавершённого оборота."
+        }
+      },
+      "parser_note": "Группа «свойства» помечена obj, но Case=Nom; для «придающего» ожидается винительный падеж. Морфологическое противоречие уже достаточно для осторожного отказа."
+    },
+    "19758": {
+      "source_sha256": "e790e41fb85cab8c633754634bc3a5480d3c58df6f94463d5fd1e07c1408ac5b",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Целевая аппаратура выделена словами «прежде всего», что соответствует вопросу о главной части аппарата.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "634f3149f98f59c74536214a8868a193f1b6a187ae96abbdd0afb1a1332cfdf0",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Относительное «которая» вынесено из придаточного и больше не соединяет его с «целевой аппаратурой». Базовые ограничения на границу клаузы достаточны."
+        }
+      }
+    },
+    "177": {
+      "source_sha256": "614fcf59268bc452845b2e6ec78f8124d2362d73780402244e96a3f9b8914332",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Ответ называет тип переноса генетического материала, важность которого отмечают упомянутые исследователи.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "35953dfe846b687e8ab547177317b5933ebc4f9f004589d6382faf2219928daa",
+          "status": "REVIEW",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Топикализация дополнения при инфинитиве иногда возможна, но здесь перенос через деепричастный оборот разносит «связи» и «между ними», увеличивая неоднозначность отсылки. Пример не принимать без отдельной проверки; оба режима уже отклоняют."
+        }
+      }
+    },
+    "6338": {
+      "source_sha256": "60789d23e8ffcba8636d585a52a86f5220d0c21eb7abdc3daa1e4b4845a2ca98",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Ответ прямо следует из излагаемого в контексте взгляда Локка; это проверка согласованности с источником, а не оценка религиозных групп.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "78446d588d8fef7fb3c1b7057b38607d778d58112490a52452b22509cb0dc6a6",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "«Большего труда» отрывается от «стоить» внутри уступительной части и её сравнительного продолжения «чем...». Нормальная структура высказывания нарушена."
+        }
+      }
+    },
+    "18770": {
+      "source_sha256": "353601ffe7b5c58e5e3d60346769fca89f975c4bf1d6e5d6018b2a5d167829ff",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Ответ буквально соответствует описанному в контексте началу движения крови. Корректность самого физиологического описания не подтверждается; запятая ответа сохранена.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "fae1273e813b90f9d9becc5765ad8010cad84f18be492e03111ed271506e0752",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Субъект следующего действия «кровь поступает» вынесен перед «движение ... начинается». Получается конкурирующая субъектная конструкция; обычная граница клаузы достаточна."
+        }
+      }
+    },
+    "2724": {
+      "source_sha256": "e54db64edbdc7f751f385968c5944f50b756e53d5872fe65bb62c1e50b20f6ef",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Запрет на распространение за пределами университета прямо противопоставлен разрешению изменять исходные тексты.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "e5bfd8201a1ad7ac41c617f1d864adffa6756a4bafb6ec0f36d55522933ed677",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Местоимение «их» от «право их изменять» перенесено перед «Подобные договоры», где возникает другое чтение притяжательности. Связь местоимения с программами не сохранена."
+        }
+      }
+    },
+    "8523": {
+      "source_sha256": "13627ec71ac6104e0bbe1c99731eb9b994d9ed5d8d8ca9a67833330fdc815fd7",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "REJECT",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "На вопрос «Где стоит монумент?» размечено название монумента вместо места. Точное совпадение координат не делает ответ смыслово подходящим.",
+      "candidates": {}
+    },
+    "5349": {
+      "source_sha256": "386a959da0b4be70b5f5cef1c77a8c354dd0954e4674e89ac9c56ab3bc960d74",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Макс Планк назван субъектом установления утверждения именно в 1900 году; соседние даты и учёные относятся к другим действиям.",
+      "candidates": {
+        "time_group_move": {
+          "context_sha256": "649f5a51705f1c89416cac28076c60895eaed64a8e1080b9d182267895c6d997",
+          "status": "PLAUSIBLE",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "1900 год остаётся при «установил», Макс Планк остаётся субъектом; придаточное «что тело может...» и ограничитель «только» внутри него не затронуты. Это наиболее ясный случай настоящего сложноподчинённого предложения, где глобальный запрет избыточен."
+        }
+      },
+      "parser_note": "Дата → установил (obl), Макс → установил (nsubj), может → установил (ccomp) соответствуют читаемой структуре. Частица «только» остаётся в придаточной части."
+    },
+    "36201": {
+      "source_sha256": "c9867f590b9d13e486ba337c17436d00948dc1b39b85186637a298b4eeef28f0",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Кларк назван исполнителем первой оценки состава верхней земной коры.",
+      "candidates": {}
+    },
+    "28268": {
+      "source_sha256": "7fe1f6f1a79c7be6fed8d565ed802bf6167a6f58c110686691d4c4c9167bd6c9",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Ответ по смыслу называет фактор качества записи. В исходнике есть ошибка согласования «Качество ... определяют», что повышает риск синтаксической перестановки.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "4cf84509aa274de96430ac230872bf06712b87cfd4558733e16fbd8cad91c050",
+          "status": "REVIEW",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Одинаковое существительное «качество» в обеих группах и ошибка согласования исходника делают субъект/объект неоднозначными после перестановки; повторный разбор меняется. Формальное отображение ответа, включая регистр, не разрешает эту проблему."
+        }
+      },
+      "parser_note": "В источнике нарушено согласование. Форма «качество» допускает именительный и винительный; выбор парсером Case=Acc не устраняет неоднозначность."
+    },
+    "10590": {
+      "source_sha256": "bdff2d25bb717e7983b0be17c96904ccd584e348f35eeb23209668e50e1a2211",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "В тексте непосредственно указано использование восьми пальцев для закрывания отверстий.",
+      "candidates": {}
+    },
+    "2822": {
+      "source_sha256": "2da020fbd9cbc72e5eccf0be7956ea3fa50e5bfa4653d1c7c1df28b841f0427a",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Рыночные площади прямо названы местом расположения лавок менял; опечатка «мянял» в вопросе не меняет предмет.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "a76fcdb793f8e46381fad55019031fa4e1c931bb889fd1282335f2196fbe4cb8",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Местоимение из части «где ... они вели» вынесено перед лавками. Теперь «они лавки...» нарушает структуру, а зависимая часть лишается своего выраженного субъекта."
+        }
+      }
+    },
+    "8074": {
+      "source_sha256": "f2878d73b9500e700784482058090ea6caa627f9b5eb444191d036a2965bee1b",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "DEFER",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "В тексте есть лекции римского права, но указанные координаты и начальная буква ответа не совпадают. Разметка отложена.",
+      "candidates": {}
+    },
+    "5479": {
+      "source_sha256": "434db58ca4be55696b0e05183e261550944938516607fe4988b0bd35cb120137",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Более высокая цена названа одним из отличий микрокассет; вопрос широкий, но ответ допустим как одно из перечисленных отличий.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "6f9c8d8cebdfdbb9e257e129ae02a6ee1819e000785fb4abdee08be5c191fc49",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Вынос «цена микрокассет» пересекает двоеточие и разрывает исходный ответ вставкой «прежде всего». Непрерывного extractive-ответа с прежним составом больше нет."
+        }
+      }
+    },
+    "21540": {
+      "source_sha256": "2584585d7e983094decc8aa7b548313b2ad21e93c3b92816b2d284aa1e6b242b",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "DEFER",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Название разработчика по смыслу подходит, но добавленная в ответ точка отсутствует на конце указанного фрагмента.",
+      "candidates": {}
+    },
+    "10149": {
+      "source_sha256": "89495c05d3773ccff74cd8a5472944ecec7f166206d5ba961e6dda8ef0fdf538",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Лондон назван местом встреч в первом предложении; Париж далее относится к следующему этапу поездки.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "b1f14bcc7f0eb6ae874cd7b1a767e99710836384f2ec8989bdcbe4829017de9e",
+          "status": "REJECT",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Кордит извлечён из вложенного пояснения «открывший кордит» и вынесен перед встречами Менделеева. Обычные запреты на чужую клаузу/пунктуационную границу достаточны."
+        }
+      }
+    },
+    "4375": {
+      "source_sha256": "662664fea6e8fcd2350550b7ce15ef37a95df2d1f215b61ac70275ad1ce9cff5",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "DEFER",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Переименование в Таллин описано, но координаты не соответствуют ответу и регистр отличается. Ничего не исправлено.",
+      "candidates": {}
+    },
+    "11039": {
+      "source_sha256": "ca203ec3743fd00a938edbeef1d1e63c68192079bdb4032d25406e6b829cf659",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Год 1684 прямо относится к организации новой серии атак; последующие даты описывают другие события.",
+      "candidates": {
+        "time_group_move": {
+          "context_sha256": "d025f42145b38e7ac42e653da0f11a8e6d905c22e9635a13d57dffac55beff84",
+          "status": "PLAUSIBLE",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "Дата атак остаётся при «организовали»; причастная группа об ирокезах сохраняется целиком. Смена регистра ответа отражает новую позицию. Это простое предложение с причастным определением, а не отдельное придаточное: выигрыш относится к широкому синтаксическому фильтру."
+        }
+      },
+      "parser_note": "Связь даты с «организовали» выглядит верной, но «ирокезы» ошибочно помечено Case=Ins при nsubj; это показывает ограниченность морфологии. Перенос даты не использует этот падеж как основание."
+    },
+    "3961": {
+      "source_sha256": "f51d623030be3c97834d2bab81ce02e25ef333fcec5d707885681e1f771736b5",
+      "status": "ASSISTANT_PRELIMINARY",
+      "source_status": "PLAUSIBLE",
+      "assessor": "assistant",
+      "independent": false,
+      "note": "Самцы указаны в скобках как большинство случаев проявления описанных признаков; ответ соответствует сравнительному вопросу.",
+      "candidates": {
+        "argument_group_move": {
+          "context_sha256": "cd2105692823920a00f971e003ddfdf3f00ced044287487572a851349a014b10",
+          "status": "PLAUSIBLE",
+          "assessor": "assistant",
+          "independent": false,
+          "review_scope": "full_context_and_relevant_dependency_links",
+          "note": "«Только» перемещается вместе со всем подлежащим «один пол» и пояснением про самцов, поэтому ограничение по предварительной оценке сохраняется. Оба режима всё равно отклоняют по пунктуации/частице; это отдельный пример избыточной осторожности общих ограничений."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.cache/
+__pycache__/
+*.pyc
+.venv/
+.claude/
+
+# Тяжёлые артефакты прогонов (до 75 МБ на файл), воспроизводятся скриптами
+outputs/**/run.checkpoints/
+outputs/**/run.jsonl
