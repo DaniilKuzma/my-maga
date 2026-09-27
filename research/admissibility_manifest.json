@@ -1,0 +1,39 @@
+{
+  "frozen_at_utc": "2026-09-20T11:47:31.727302+00:00",
+  "files": {
+    "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+    "scripts/validate_admissibility.py": "bd2cf273de66a6eb558a270b4a0aef411118fa7284e6f98840bd4a1fdd305327",
+    "research/admissibility_protocol.md": "62b89f9a128783c9326a24f37be3d3695ff6ca1fd943f8e4d6809ec30a404191"
+  },
+  "pilot_sha256": "6b6f5c1136f64e7b238a7286ea28405288d83e686439dcb0f308cd3a567cb4a2",
+  "parquet_sha256": "9c0ec202bab5e3a0ebfeb9d09943b88777fa2ddce4feb8f43b4c2e766f3dd095",
+  "versions": {
+    "natasha": "1.6.0",
+    "navec": "0.10.0",
+    "numpy": "2.3.5",
+    "pyarrow": "24.0.0",
+    "razdel": "0.5.0",
+    "slovnet": "0.6.0"
+  },
+  "model_sha256": {
+    "navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca",
+    "slovnet_morph_news_v1.tar": "54812762a641c742dbfa9c950c4b53bbb469301983077ed01b9f074643d540d3",
+    "slovnet_syntax_news_v1.tar": "0759ce82eaac4430f5b4ac27b2444aa6e4b6501ca38c2f45d62467265383d85e"
+  },
+  "selection": {
+    "start_rank": 51,
+    "end_rank": 100,
+    "seed": "nir1-pilot-2026-09-20"
+  },
+  "policy": "Retain original experiment identity; current file hashes protect reproduction after filename maintenance.",
+  "original_manifest_sha256": "7565ec2e2c607a7536663732cf32f1698bf4d9724ef3690556fc9c195b02ae3d",
+  "files_at_original_freeze": {
+    "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+    "scripts/validate_admissibility.py": "637b19afe1db6df1ca035fd033e249f7adc17488b8bc9b915aa241368cc4ab7d",
+    "research/admissibility_protocol_v1.md": "22762d1ff51ebb26e7cadf614cc3e7361e4149b1df48556797b75a897b80150e"
+  },
+  "maintenance": {
+    "at_utc": "2026-09-20T16:59:23.875516+00:00",
+    "reason": "Removed version labels from filenames and documentation at user request. Current hashes below were recorded AFTER the comparison; they are not a new preregistration. Transformation rules unchanged."
+  }
+}

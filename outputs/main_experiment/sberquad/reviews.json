@@ -1,0 +1,3009 @@
+{
+ "reviewer": "assistant",
+ "independent": false,
+ "blind": "methods, families, decisions and sample membership hidden in the packet; not blind in the strict sense: the reviewer wrote the rules",
+ "corpus": "sberquad",
+ "packet_sha256": "b3e519dc012dc633c887f485a80ac8e74e6cf473c9e1df83483ab6194d7ebec6",
+ "protocol": "research/main_experiment_protocol.md §7",
+ "rubric": {
+  "source": [
+   "OK",
+   "QUESTIONABLE",
+   "DEFECT"
+  ],
+  "meaning": [
+   "SAME",
+   "UNSURE",
+   "CHANGED"
+  ],
+  "answer": [
+   "CORRECT",
+   "UNSURE",
+   "WRONG"
+  ],
+  "grammar": [
+   "OK",
+   "UNSURE",
+   "BROKEN"
+  ]
+ },
+ "error_types": [
+  "meaning_shift",
+  "scope",
+  "attachment",
+  "answer_boundary",
+  "proper_name_case",
+  "punctuation",
+  "agreement",
+  "discourse",
+  "source_defect",
+  "other"
+ ],
+ "procedure": "Every item read from packet.jsonl only (context, question, answers, new text); selection.json not opened before all reviews were written. 'marked' in a note: unusual but admissible word order (grammar OK).",
+ "reviews": {
+  "R001": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Перенос места к сказуемому, естественно.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R002": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "other"
+   ],
+   "note": "Перестановка внутри ссылки «(см. эффект Штарка)» → «(эффект Штарка см.)»: устойчивая формула разрушена.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R003": {
+   "source": "QUESTIONABLE",
+   "meaning": "UNSURE",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Вопрос «как приняла» лучше отвечается словом «прохладно», размечена цитата. «Диск критика принимает…» — допустимый порядок, но читается как «диск критика» (род. п.).",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R004": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R005": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "UNSURE",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Подлежащее «растения» второй части перенесено в начало первой части: «Растения из всех организмов только растения…», во второй части подлежащего нет.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R006": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Инверсия «действие фармакологическое» в перечне: непривычно, но допустимо (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R007": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Дата закона «10 июля 2002 года» оторвана от «Федеральным законом» и стала обстоятельством при «определяются».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R008": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "WRONG",
+   "grammar": "OK",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«Устаревшая в 1528 году Большая башня»: год прикрепился к «устаревшая», год разрушения из текста исчез.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R009": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Глагол в конце, порядок необычный, но допустимый (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R010": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "«Рекомендательный характер письмо… носит»: допустимый, но маркированный порядок (marked). Регистр ответа изменён по правилу.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R011": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R012": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Перестановка придаточного времени.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R013": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R014": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Группа «в Австрии» вставлена между определением и существительным: «фуникулёрную в Австрии рельсовую дорогу».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R015": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R016": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [
+    "attachment",
+    "scope"
+   ],
+   "note": "«В 1789 году» вынесено из сочинённой группы «во Франции в 1789 году» и отнесено ко всему, включая Англию XVII века.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R017": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R018": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R019": {
+   "source": "OK",
+   "meaning": "UNSURE",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«Райсцуг, в Хоэнзальцбург фуникулёрную рельсовую дорогу»: группа вставлена внутрь приложения.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R020": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "«В основном» переехало вместе с подлежащим, область действия сохранена.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R021": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Вынос дополнения в начало, допустимо (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R022": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Исходное предложение само содержит ошибки согласования, перестановка их не меняет.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R023": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment",
+    "proper_name_case"
+   ],
+   "note": "Дополнение второй однородной части «любит участки…» вынесено в начало всего предложения; «Окунь» остался с прописной в середине.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R024": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«В 2014 году» перенесено из следующего предложения (граница «Lorde.[365] В 2014 году»): предложение-источник осталось без обстоятельства, первое получило чужую дату.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R025": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "«Самого термина … просто до 30-х годов … не существовало»: допустимо (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R026": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R027": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R028": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Дополнение последней придаточной части «денег его по Руси не ходило» вынесено в начало всего предложения.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R029": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R030": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "«В США» перенесено внутрь первой однородной части; смысл практически тот же.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R031": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Подлежащее части после двоеточия «расчистка реки Усмань» вынесено в начало предложения, «ведётся» осталось без подлежащего.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R032": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Сказуемое в конце, порядок тяжеловесный, но допустимый (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R033": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R034": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R035": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Дополнение вынесено вперёд, сказуемое перед запятой (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R036": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R037": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [
+    "attachment",
+    "scope"
+   ],
+   "note": "Тот же дефект, что R016: «В 1789 году» отнесено и к Англии XVII века.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R038": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R039": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "«в РФ» из определения при «амнистии» стало обстоятельством предложения; смысл по сути тот же.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R040": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R041": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R042": {
+   "source": "QUESTIONABLE",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Вопрос испорчен («женщина на среднепольском?»). «Слова» оторвано от приложения «женщина и мужчина».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R043": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R044": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Перестановка разрушила сочинение двух предложений: «…у Второго банка … истёк на протяжении следующих … лет оставались…».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R045": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«В 1989 году» вынуто из причастного оборота «проведённым в 1989 году», причастие осталось без зависимого.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R046": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R047": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Та же перестановка, что R044: сочинение двух предложений разрушено.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R048": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R049": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R050": {
+   "source": "OK",
+   "meaning": "UNSURE",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [
+    "other"
+   ],
+   "note": "«50—60 % цельной крови … объём плазмы достигает»: именительный и винительный совпадают, роли читаются двояко; сказуемое перед «, а…» (marked).",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R051": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R052": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R053": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "«Ещё» переехало вместе с датой, область действия сохранена.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R054": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Дополнение последнего придаточного «желание напечатать её за свой счёт» вынесено в начало всего сложного предложения.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R055": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R056": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R057": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "UNSURE",
+   "error_types": [
+    "discourse"
+   ],
+   "note": "Сказуемое «является» отделило уточнение «как правило в течение 15—20 минут» от «выдачи карты»; конструкция тяжёлая.",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R058": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R059": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Общее дополнение «надводные корабли» двух однородных сказуемых перенесено ко второму: у «таранит» больше нет дополнения.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R060": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R061": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Вставка между «были» и «изгнаны» (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R062": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R063": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R064": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R065": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R066": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R067": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R068": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R069": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "UNSURE",
+   "error_types": [
+    "discourse"
+   ],
+   "note": "«Слабость доллара это отчасти поддержало…» читается сначала как определение «слабость доллара — это…».",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R070": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R071": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Дополнение первого из однородных сказуемых вынесено вперёд (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R072": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment",
+    "proper_name_case"
+   ],
+   "note": "Подлежащее второй части «издательство Знание» вынесено в начало первой; «Горький» стал «горький».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R073": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R074": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R075": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R076": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R077": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R078": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R079": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R080": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "proper_name_case"
+   ],
+   "note": "Нарицательное «Гликокаликс» осталось с прописной в середине предложения.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R081": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R082": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R083": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Противопоставление «в XIX веке … ещё ранее» сохранено.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R084": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "UNSURE",
+   "error_types": [
+    "discourse"
+   ],
+   "note": "«Всего 0,1 % даже при 3000 °C степень … составляет, и лишь…»: очень тяжёлая инверсия перед однородной частью.",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R085": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Опечатка в вопросе («При каком двор») не мешает.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R086": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R087": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R088": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R089": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R090": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Дополнение последнего придаточного «около 10 000 новых рабочих мест[19]» вынесено в начало сложного предложения вместе со сноской.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R091": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R092": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R093": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R094": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R095": {
+   "source": "QUESTIONABLE",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "На вопрос «сколько раз» размечено «дважды наблюдал Нептун» — граница ответа широкая. Перестановка корректна.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R096": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "«немцами» отделено от «осада Меца» обстоятельством (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R097": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R098": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R099": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "UNSURE",
+   "error_types": [
+    "discourse"
+   ],
+   "note": "«Информацию ценнейшую оставил…»: инверсия определения звучит архаично; исходное предложение само с ошибками согласования.",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R100": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R101": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R102": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Название разорвано: «Военно-воздушную академию … окончил Краснознамённую».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R103": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Сказуемое в конце после тяжёлой именной части (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R104": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Разорвано «необходимым, но достаточным условием».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R105": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«Образование связей» оторвано от «с микротрубочками веретена».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R106": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Разорвано однородное «по физике кристаллов и зависимости магнитных свойств».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R107": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R108": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R109": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R110": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R111": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "punctuation"
+   ],
+   "note": "После переноса запятая осталась между «в 26 километрах к северу от Вильнюса» и сказуемым.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R112": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R113": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R114": {
+   "source": "QUESTIONABLE",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment",
+    "punctuation"
+   ],
+   "note": "Вопрос «Куда пойти в Белграде» с одним элементом перечня. Текст начинается с «, Национальный музей…», подлежащее перечня разорвано.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R115": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Неполное второе предложение («а Российскую империю с ХIХ века») читается (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R116": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R117": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R118": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R119": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R120": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R121": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Определительное «в котором…» отделено сказуемым от «реалити-шоу»: «…проводится, в котором…».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R122": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R123": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Изменено соседнее предложение.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R124": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R125": {
+   "source": "QUESTIONABLE",
+   "meaning": "CHANGED",
+   "answer": "WRONG",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment",
+    "answer_boundary"
+   ],
+   "note": "Размеченный ответ разорван переносом, непрерывного ответа в новом тексте нет. Вопрос сформулирован неясно.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R126": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R127": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "«ещё» переехало вместе с датой.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R128": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R129": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Группа вставлена внутрь «сверху и снизу».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R130": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Разорвано однородное «первый концерн в мире и прообраз будущих конгломератов».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R131": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R132": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R133": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«фуникулёрную в Хоэнзальцбург рельсовую дорогу»: группа между определением и существительным.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R134": {
+   "source": "OK",
+   "meaning": "UNSURE",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Общее обстоятельство «в Гомеле» однородных «жил и работал» отнесено только к «работал».",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R135": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R136": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R137": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R138": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R139": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R140": {
+   "source": "QUESTIONABLE",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Ответ «королём в 919 году» на вопрос «кем» захватывает лишнее. Перестановка «престол завещав» допустима (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R141": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«фуникулёрную в Австрии рельсовую дорогу»: группа между определением и существительным.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R142": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R143": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R144": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R145": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Союзное «что» придаточного вынесено в начало всего предложения вместе с группой «к писателям…».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R146": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R147": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Дополнение первого однородного сказуемого вынесено вперёд (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R148": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R149": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R150": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R151": {
+   "source": "OK",
+   "meaning": "UNSURE",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Общие обстоятельства однородных «жил и работал» отнесены только к «работал».",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R152": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R153": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R154": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R155": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R156": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R157": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R158": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R159": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Подлежащее придаточного «деятельность каждого члена института» вынесено в начало главного.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R160": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R161": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "UNSURE",
+   "error_types": [
+    "discourse"
+   ],
+   "note": "«Были в городе построены храмы…» — начало со вспомогательного глагола звучит неестественно.",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R162": {
+   "source": "QUESTIONABLE",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Вопрос искажён («Что пользуется динаковой способность к сбыту»). Перестановка допустима (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R163": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R164": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R165": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R166": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Разорвана дата «с 3 января 1922 года»: «С 3 января 3 декабря 1921 года … 1922 года».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R167": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R168": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R169": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R170": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R171": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Дополнение второго однородного сказуемого «внимание академической среды» вынесено в начало всего предложения.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R172": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«до 1951 года» вставлено внутрь однородного подлежащего и относится теперь только к посёлку.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R173": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Подлежащее вынесено из уступительного придаточного (разговорно, marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R174": {
+   "source": "QUESTIONABLE",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "В вопрос попал ответ. Дополнение второй части «лишь радость наблюдения» вынесено в начало всего предложения.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R175": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Разорвана дата «22 октября 1906 года».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R176": {
+   "source": "OK",
+   "meaning": "UNSURE",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«Идею эксперимента» оторвано от «как источника знания».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R177": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R178": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Перестановка внутри цитаты-молитвы (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R179": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«фуникулёрную в Хоэнзальцбург рельсовую дорогу».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R180": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R181": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Вводный оборот вынесен вперёд; после «ученики» остался двойной пробел.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R182": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Перестановка придаточного времени.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R183": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R184": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«Пример» оторван от «очень маленькой организации».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R185": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R186": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R187": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R188": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R189": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«Трудоёмкость» оторвана от «регламентных работ».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R190": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R191": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R192": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Определение «овальную» оторвано от «200-метровую дорожку».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R193": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R194": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R195": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R196": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R197": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Подлежащее «инди-рок» перенесено из последнего предложения абзаца в первое через границы «.[33]», «.[36]».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R198": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R199": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R200": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R201": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R202": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R203": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R204": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R205": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "UNSURE",
+   "error_types": [
+    "discourse"
+   ],
+   "note": "Дополнение вынесено перед деепричастием «пытаясь»; второй инфинитив «сделать их…» читается с трудом.",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R206": {
+   "source": "OK",
+   "meaning": "UNSURE",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Относительное «которого» перестало быть в начале придаточного: «большие популяции губок в окрестностях которого находились».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R207": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment",
+    "proper_name_case"
+   ],
+   "note": "«Исключение» с прописной в середине; «и особенно IMAX» оторвано от «широкоформатные киносистемы».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R208": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R209": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Приложение «— золотую медаль» отдалилось от «награду» (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R210": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "UNSURE",
+   "error_types": [
+    "discourse"
+   ],
+   "note": "«тренируются глубокое понимание … развивать» — дополнение внутри составного сказуемого, неестественно.",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R211": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R212": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Деепричастие в конце (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R213": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R214": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R215": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Определительное «процесс разработки которого…» отделено сказуемым от «программного обеспечения».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R216": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R217": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Разорвано однородное подлежащее «мутации, естественный отбор, изоляция…, дрейф и поток генов».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R218": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«Которая его концепция, близко подходила…»: относительное слово вынесено в начало.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R219": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R220": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R221": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R222": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R223": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R224": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R225": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "«для хранения сжатого воздуха» теперь читается и как определение к «резервуары»; смысл тот же.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R226": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R227": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R228": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R229": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Скобочный оборот и определительное «на которого…» отделены сказуемым от «Брёггер».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R230": {
+   "source": "QUESTIONABLE",
+   "meaning": "CHANGED",
+   "answer": "WRONG",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment",
+    "answer_boundary"
+   ],
+   "note": "Подлежащее придаточного «работа комитета» вынесено в начало; размеченный ответ разорван, непрерывного ответа нет. Граница исходного ответа широкая.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R231": {
+   "source": "QUESTIONABLE",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Вопрос «сколько человек…» не соответствует ответу «6 миллиардов» (лайков). Перестановка корректна.",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R232": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R233": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R234": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R235": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R236": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R237": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R238": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Как R215: определительное придаточное отделено сказуемым от своего слова.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R239": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R240": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "UNSURE",
+   "error_types": [
+    "discourse"
+   ],
+   "note": "«Была в XIX веке ликвидирована…» — начало со вспомогательного глагола и вставка внутри сказуемого.",
+   "transformation_status": "REVIEW",
+   "overall_status": "REVIEW",
+   "independent": false
+  },
+  "R241": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "«Райсцуг, в Хоэнзальцбург фуникулёрную рельсовую дорогу».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R242": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R243": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R244": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Относительное «что» второго придаточного вынесено в начало предложения.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R245": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Подлежащее вынесено перед союзом «но»: «Ампер но в 1815 году…».",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R246": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R247": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R248": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R249": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Обратный порядок «Была ликвидирована … волость» допустим (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R250": {
+   "source": "OK",
+   "meaning": "CHANGED",
+   "answer": "CORRECT",
+   "grammar": "BROKEN",
+   "error_types": [
+    "attachment"
+   ],
+   "note": "Подлежащее придаточного «обе стороны» вынесено в начало всего предложения.",
+   "transformation_status": "REJECT",
+   "overall_status": "REJECT",
+   "independent": false
+  },
+  "R251": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R252": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R253": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R254": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "(marked)",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R255": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "Сказуемое в конце первой части (marked).",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  },
+  "R256": {
+   "source": "OK",
+   "meaning": "SAME",
+   "answer": "CORRECT",
+   "grammar": "OK",
+   "error_types": [],
+   "note": "",
+   "transformation_status": "PLAUSIBLE",
+   "overall_status": "PLAUSIBLE",
+   "independent": false
+  }
+ }
+}

@@ -1,0 +1,1138 @@
+{
+ "protocol_sha256": "dbde0d8ecffb0ecad62d28f7a45cabef43997a3eed2f296606e8a0b45aeaabcd",
+ "frozen_sha256": "7e2a27dbdf691b1d6a82d2450facb122e66fc8e6e678e0a011a4f9380b52fb63",
+ "reviews_sha256": {
+  "sberquad": "b3de5f9aa290be6f81255e5cb61f2384d986f019d578288cf56804566a1ed5de",
+  "xquad": "c98a31bfedfa8e564b0f8b4af784cea061c05d6a8f4acfc15b5687ddfe18c312"
+ },
+ "reviewer": "assistant",
+ "independent": false,
+ "definitions": {
+  "plausible": "overall status PLAUSIBLE (source and transformation); REVIEW counts as not plausible, bounds give [PLAUSIBLE, PLAUSIBLE+REVIEW]",
+  "methods": "main sample items allowed by the method (protocol §8)",
+  "strata": "all reviewed items of the stratum, main sample and top-up",
+  "families": "family of the test as recorded in selection.json; new families use main sample + new_families stratum",
+  "bootstrap": {
+   "unit": "context",
+   "bootstrap_resamples": 10000,
+   "bootstrap_seed": 20260924,
+   "confidence": 0.95,
+   "interval": "percentile",
+   "noninferiority_margin": 0.1,
+   "units": "contexts containing reviewed items of the compared groups; independent between corpora"
+  }
+ },
+ "checker_violations": 0,
+ "corpora": {
+  "sberquad": {
+   "items": 256,
+   "main_sample": 150,
+   "groups": {
+    "M0": {
+     "n": 51,
+     "contexts": 47,
+     "statuses": {
+      "PLAUSIBLE": 41,
+      "REJECT": 9,
+      "REVIEW": 1
+     },
+     "plausible": 0.8039,
+     "ci95": [
+      0.678,
+      0.9149
+     ],
+     "review": 0.0196,
+     "bounds": [
+      0.8039,
+      0.8235
+     ],
+     "transformation_plausible": 0.8039,
+     "resamples_without_items": 0
+    },
+    "M1": {
+     "n": 110,
+     "contexts": 86,
+     "statuses": {
+      "PLAUSIBLE": 93,
+      "REJECT": 14,
+      "REVIEW": 3
+     },
+     "plausible": 0.8455,
+     "ci95": [
+      0.7686,
+      0.9121
+     ],
+     "review": 0.0273,
+     "bounds": [
+      0.8455,
+      0.8727
+     ],
+     "transformation_plausible": 0.8545,
+     "resamples_without_items": 0
+    },
+    "M2": {
+     "n": 134,
+     "contexts": 95,
+     "statuses": {
+      "PLAUSIBLE": 112,
+      "REJECT": 17,
+      "REVIEW": 5
+     },
+     "plausible": 0.8358,
+     "ci95": [
+      0.7674,
+      0.9023
+     ],
+     "review": 0.0373,
+     "bounds": [
+      0.8358,
+      0.8731
+     ],
+     "transformation_plausible": 0.8433,
+     "resamples_without_items": 0
+    },
+    "M2+S": {
+     "n": 119,
+     "contexts": 83,
+     "statuses": {
+      "PLAUSIBLE": 106,
+      "REJECT": 8,
+      "REVIEW": 5
+     },
+     "plausible": 0.8908,
+     "ci95": [
+      0.8269,
+      0.9483
+     ],
+     "review": 0.042,
+     "bounds": [
+      0.8908,
+      0.9328
+     ],
+     "transformation_plausible": 0.8992,
+     "resamples_without_items": 0
+    },
+    "M2+L": {
+     "n": 150,
+     "contexts": 109,
+     "statuses": {
+      "PLAUSIBLE": 121,
+      "REJECT": 20,
+      "REVIEW": 9
+     },
+     "plausible": 0.8067,
+     "ci95": [
+      0.7376,
+      0.8726
+     ],
+     "review": 0.06,
+     "bounds": [
+      0.8067,
+      0.8667
+     ],
+     "transformation_plausible": 0.82,
+     "resamples_without_items": 0
+    },
+    "gained M0->M1": {
+     "n": 59,
+     "contexts": 47,
+     "statuses": {
+      "PLAUSIBLE": 52,
+      "REJECT": 5,
+      "REVIEW": 2
+     },
+     "plausible": 0.8814,
+     "ci95": [
+      0.7955,
+      0.9583
+     ],
+     "review": 0.0339,
+     "bounds": [
+      0.8814,
+      0.9153
+     ],
+     "transformation_plausible": 0.8983,
+     "resamples_without_items": 0
+    },
+    "gained M1->M2": {
+     "n": 24,
+     "contexts": 17,
+     "statuses": {
+      "PLAUSIBLE": 19,
+      "REJECT": 3,
+      "REVIEW": 2
+     },
+     "plausible": 0.7917,
+     "ci95": [
+      0.5806,
+      1.0
+     ],
+     "review": 0.0833,
+     "bounds": [
+      0.7917,
+      0.875
+     ],
+     "transformation_plausible": 0.7917,
+     "resamples_without_items": 0
+    },
+    "stratum lexicon": {
+     "n": 44,
+     "contexts": 37,
+     "statuses": {
+      "PLAUSIBLE": 31,
+      "REJECT": 7,
+      "REVIEW": 6
+     },
+     "plausible": 0.7045,
+     "ci95": [
+      0.5526,
+      0.85
+     ],
+     "review": 0.1364,
+     "bounds": [
+      0.7045,
+      0.8409
+     ],
+     "transformation_plausible": 0.75,
+     "resamples_without_items": 0
+    },
+    "stratum new_families": {
+     "n": 39,
+     "contexts": 27,
+     "statuses": {
+      "PLAUSIBLE": 32,
+      "REJECT": 5,
+      "REVIEW": 2
+     },
+     "plausible": 0.8205,
+     "ci95": [
+      0.641,
+      0.9744
+     ],
+     "review": 0.0513,
+     "bounds": [
+      0.8205,
+      0.8718
+     ],
+     "transformation_plausible": 0.8205,
+     "resamples_without_items": 0
+    },
+    "stratum subtree": {
+     "n": 29,
+     "contexts": 24,
+     "statuses": {
+      "PLAUSIBLE": 16,
+      "REJECT": 13
+     },
+     "plausible": 0.5517,
+     "ci95": [
+      0.3333,
+      0.7917
+     ],
+     "review": 0.0,
+     "bounds": [
+      0.5517,
+      0.5517
+     ],
+     "transformation_plausible": 0.5517,
+     "resamples_without_items": 0
+    },
+    "controls DEFER": {
+     "n": 25,
+     "contexts": 25,
+     "statuses": {
+      "PLAUSIBLE": 15,
+      "REJECT": 7,
+      "REVIEW": 3
+     },
+     "plausible": 0.6,
+     "ci95": [
+      0.4,
+      0.7917
+     ],
+     "review": 0.12,
+     "bounds": [
+      0.6,
+      0.72
+     ],
+     "transformation_plausible": 0.64,
+     "resamples_without_items": 0
+    },
+    "controls REJECT": {
+     "n": 25,
+     "contexts": 25,
+     "statuses": {
+      "PLAUSIBLE": 2,
+      "REJECT": 21,
+      "REVIEW": 2
+     },
+     "plausible": 0.08,
+     "ci95": [
+      0.0,
+      0.2
+     ],
+     "review": 0.08,
+     "bounds": [
+      0.08,
+      0.16
+     ],
+     "transformation_plausible": 0.08,
+     "resamples_without_items": 0
+    },
+    "family adverbial_clause_swap": {
+     "n": 1,
+     "contexts": 1,
+     "statuses": {
+      "PLAUSIBLE": 1
+     },
+     "plausible": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "review": 0.0,
+     "bounds": [
+      1.0,
+      1.0
+     ],
+     "transformation_plausible": 1.0,
+     "resamples_without_items": 3682
+    },
+    "family argument_group_move": {
+     "n": 64,
+     "contexts": 60,
+     "statuses": {
+      "PLAUSIBLE": 45,
+      "REJECT": 14,
+      "REVIEW": 5
+     },
+     "plausible": 0.7031,
+     "ci95": [
+      0.5797,
+      0.8182
+     ],
+     "review": 0.0781,
+     "bounds": [
+      0.7031,
+      0.7812
+     ],
+     "transformation_plausible": 0.7344,
+     "resamples_without_items": 0
+    },
+    "family place_group_move": {
+     "n": 37,
+     "contexts": 25,
+     "statuses": {
+      "PLAUSIBLE": 30,
+      "REJECT": 5,
+      "REVIEW": 2
+     },
+     "plausible": 0.8108,
+     "ci95": [
+      0.625,
+      0.9722
+     ],
+     "review": 0.0541,
+     "bounds": [
+      0.8108,
+      0.8649
+     ],
+     "transformation_plausible": 0.8108,
+     "resamples_without_items": 0
+    },
+    "family source_group_move": {
+     "n": 1,
+     "contexts": 1,
+     "statuses": {
+      "PLAUSIBLE": 1
+     },
+     "plausible": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "review": 0.0,
+     "bounds": [
+      1.0,
+      1.0
+     ],
+     "transformation_plausible": 1.0,
+     "resamples_without_items": 3729
+    },
+    "family time_group_move": {
+     "n": 61,
+     "contexts": 46,
+     "statuses": {
+      "PLAUSIBLE": 56,
+      "REJECT": 3,
+      "REVIEW": 2
+     },
+     "plausible": 0.918,
+     "ci95": [
+      0.8475,
+      0.9815
+     ],
+     "review": 0.0328,
+     "bounds": [
+      0.918,
+      0.9508
+     ],
+     "transformation_plausible": 0.918,
+     "resamples_without_items": 0
+    }
+   },
+   "differences": {
+    "gained M0->M1 - M0": {
+     "value": 0.0775,
+     "ci95": [
+      -0.0636,
+      0.2253
+     ]
+    },
+    "gained M1->M2 - M1": {
+     "value": -0.0538,
+     "ci95": [
+      -0.2772,
+      0.1667
+     ]
+    },
+    "M1 - M0": {
+     "value": 0.0416,
+     "ci95": [
+      -0.0336,
+      0.1212
+     ]
+    },
+    "M2 - M1": {
+     "value": -0.0097,
+     "ci95": [
+      -0.0539,
+      0.0279
+     ]
+    },
+    "M2 - M0": {
+     "value": 0.0319,
+     "ci95": [
+      -0.0564,
+      0.1239
+     ]
+    },
+    "stratum subtree - M2+S": {
+     "value": -0.3391,
+     "ci95": [
+      -0.5618,
+      -0.0952
+     ]
+    },
+    "stratum lexicon - M2": {
+     "value": -0.1313,
+     "ci95": [
+      -0.2972,
+      0.0287
+     ]
+    },
+    "M2+L - M2": {
+     "value": -0.0291,
+     "ci95": [
+      -0.0646,
+      -0.0017
+     ]
+    },
+    "M2 - controls DEFER": {
+     "value": 0.2358,
+     "ci95": [
+      0.0351,
+      0.4486
+     ]
+    },
+    "M2 - controls REJECT": {
+     "value": 0.7558,
+     "ci95": [
+      0.6093,
+      0.875
+     ]
+    }
+   },
+   "derived": {
+    "M0": {
+     "allowed_tests": 405,
+     "expected_plausible_tests": 325.6,
+     "expected_plausible_tests_ci95": [
+      274.6,
+      370.5
+     ],
+     "expected_plausible_per_context": 0.3256,
+     "contexts_with_allow": 226,
+     "contexts_with_reviewed_plausible_lower_bound": 42
+    },
+    "M1": {
+     "allowed_tests": 844,
+     "expected_plausible_tests": 713.6,
+     "expected_plausible_tests_ci95": [
+      648.7,
+      769.8
+     ],
+     "expected_plausible_per_context": 0.7136,
+     "contexts_with_allow": 351,
+     "contexts_with_reviewed_plausible_lower_bound": 80
+    },
+    "M2": {
+     "allowed_tests": 963,
+     "expected_plausible_tests": 804.9,
+     "expected_plausible_tests_ci95": [
+      739.0,
+      868.9
+     ],
+     "expected_plausible_per_context": 0.8049,
+     "contexts_with_allow": 367,
+     "contexts_with_reviewed_plausible_lower_bound": 93
+    },
+    "M2+S": {
+     "allowed_tests": 816,
+     "expected_plausible_tests": 726.9,
+     "expected_plausible_tests_ci95": [
+      674.8,
+      773.8
+     ],
+     "expected_plausible_per_context": 0.7269,
+     "contexts_with_allow": 321,
+     "contexts_with_reviewed_plausible_lower_bound": 80
+    },
+    "M2+L": {
+     "allowed_tests": 1105,
+     "expected_plausible_tests": 891.4,
+     "expected_plausible_tests_ci95": [
+      815.0,
+      964.2
+     ],
+     "expected_plausible_per_context": 0.8914,
+     "contexts_with_allow": 411,
+     "contexts_with_reviewed_plausible_lower_bound": 117
+    }
+   },
+   "error_types": {
+    "M0": {
+     "attachment": 8,
+     "discourse": 1,
+     "proper_name_case": 1
+    },
+    "M2": {
+     "attachment": 18,
+     "discourse": 2,
+     "proper_name_case": 1
+    },
+    "M2+L": {
+     "attachment": 22,
+     "discourse": 4,
+     "proper_name_case": 1,
+     "scope": 1
+    },
+    "controls DEFER": {
+     "attachment": 6,
+     "discourse": 2,
+     "other": 1,
+     "proper_name_case": 1
+    },
+    "controls REJECT": {
+     "attachment": 21,
+     "answer_boundary": 2,
+     "proper_name_case": 2,
+     "discourse": 1,
+     "other": 1,
+     "punctuation": 1
+    },
+    "stratum lexicon": {
+     "attachment": 8,
+     "discourse": 3,
+     "scope": 2
+    },
+    "stratum subtree": {
+     "attachment": 13
+    },
+    "stratum new_families": {
+     "attachment": 5,
+     "discourse": 1,
+     "punctuation": 1
+    }
+   },
+   "lexicon_case_errors": {
+    "items": 44,
+    "proper_name_case": 0
+   },
+   "criteria": {
+    "К2 M0->M1": "confirmed",
+    "К2 M1->M2": "insufficient data",
+    "К4": "confirmed",
+    "К5": "insufficient data"
+   }
+  },
+  "xquad": {
+   "items": 244,
+   "main_sample": 150,
+   "groups": {
+    "M0": {
+     "n": 61,
+     "contexts": 45,
+     "statuses": {
+      "PLAUSIBLE": 54,
+      "REJECT": 5,
+      "REVIEW": 2
+     },
+     "plausible": 0.8852,
+     "ci95": [
+      0.807,
+      0.9565
+     ],
+     "review": 0.0328,
+     "bounds": [
+      0.8852,
+      0.918
+     ],
+     "transformation_plausible": 0.918,
+     "resamples_without_items": 0
+    },
+    "M1": {
+     "n": 122,
+     "contexts": 78,
+     "statuses": {
+      "PLAUSIBLE": 103,
+      "REJECT": 13,
+      "REVIEW": 6
+     },
+     "plausible": 0.8443,
+     "ci95": [
+      0.7655,
+      0.912
+     ],
+     "review": 0.0492,
+     "bounds": [
+      0.8443,
+      0.8934
+     ],
+     "transformation_plausible": 0.8689,
+     "resamples_without_items": 0
+    },
+    "M2": {
+     "n": 131,
+     "contexts": 81,
+     "statuses": {
+      "PLAUSIBLE": 108,
+      "REJECT": 14,
+      "REVIEW": 9
+     },
+     "plausible": 0.8244,
+     "ci95": [
+      0.7424,
+      0.8986
+     ],
+     "review": 0.0687,
+     "bounds": [
+      0.8244,
+      0.8931
+     ],
+     "transformation_plausible": 0.8473,
+     "resamples_without_items": 0
+    },
+    "M2+S": {
+     "n": 123,
+     "contexts": 76,
+     "statuses": {
+      "PLAUSIBLE": 103,
+      "REJECT": 11,
+      "REVIEW": 9
+     },
+     "plausible": 0.8374,
+     "ci95": [
+      0.75,
+      0.9138
+     ],
+     "review": 0.0732,
+     "bounds": [
+      0.8374,
+      0.9106
+     ],
+     "transformation_plausible": 0.8618,
+     "resamples_without_items": 0
+    },
+    "M2+L": {
+     "n": 150,
+     "contexts": 87,
+     "statuses": {
+      "PLAUSIBLE": 125,
+      "REJECT": 14,
+      "REVIEW": 11
+     },
+     "plausible": 0.8333,
+     "ci95": [
+      0.7546,
+      0.906
+     ],
+     "review": 0.0733,
+     "bounds": [
+      0.8333,
+      0.9067
+     ],
+     "transformation_plausible": 0.86,
+     "resamples_without_items": 0
+    },
+    "gained M0->M1": {
+     "n": 61,
+     "contexts": 40,
+     "statuses": {
+      "PLAUSIBLE": 49,
+      "REJECT": 8,
+      "REVIEW": 4
+     },
+     "plausible": 0.8033,
+     "ci95": [
+      0.6667,
+      0.9194
+     ],
+     "review": 0.0656,
+     "bounds": [
+      0.8033,
+      0.8689
+     ],
+     "transformation_plausible": 0.8197,
+     "resamples_without_items": 0
+    },
+    "gained M1->M2": {
+     "n": 9,
+     "contexts": 7,
+     "statuses": {
+      "PLAUSIBLE": 5,
+      "REJECT": 1,
+      "REVIEW": 3
+     },
+     "plausible": 0.5556,
+     "ci95": [
+      0.1429,
+      1.0
+     ],
+     "review": 0.3333,
+     "bounds": [
+      0.5556,
+      0.8889
+     ],
+     "transformation_plausible": 0.5556,
+     "resamples_without_items": 7
+    },
+    "stratum lexicon": {
+     "n": 40,
+     "contexts": 26,
+     "statuses": {
+      "PLAUSIBLE": 34,
+      "REJECT": 1,
+      "REVIEW": 5
+     },
+     "plausible": 0.85,
+     "ci95": [
+      0.7083,
+      0.9667
+     ],
+     "review": 0.125,
+     "bounds": [
+      0.85,
+      0.975
+     ],
+     "transformation_plausible": 0.9,
+     "resamples_without_items": 0
+    },
+    "stratum new_families": {
+     "n": 23,
+     "contexts": 14,
+     "statuses": {
+      "PLAUSIBLE": 12,
+      "REJECT": 3,
+      "REVIEW": 8
+     },
+     "plausible": 0.5217,
+     "ci95": [
+      0.2667,
+      0.8667
+     ],
+     "review": 0.3478,
+     "bounds": [
+      0.5217,
+      0.8696
+     ],
+     "transformation_plausible": 0.5217,
+     "resamples_without_items": 0
+    },
+    "stratum subtree": {
+     "n": 20,
+     "contexts": 16,
+     "statuses": {
+      "PLAUSIBLE": 14,
+      "REJECT": 6
+     },
+     "plausible": 0.7,
+     "ci95": [
+      0.4375,
+      0.9231
+     ],
+     "review": 0.0,
+     "bounds": [
+      0.7,
+      0.7
+     ],
+     "transformation_plausible": 0.7,
+     "resamples_without_items": 0
+    },
+    "controls DEFER": {
+     "n": 25,
+     "contexts": 25,
+     "statuses": {
+      "PLAUSIBLE": 16,
+      "REJECT": 5,
+      "REVIEW": 4
+     },
+     "plausible": 0.64,
+     "ci95": [
+      0.4444,
+      0.8261
+     ],
+     "review": 0.16,
+     "bounds": [
+      0.64,
+      0.8
+     ],
+     "transformation_plausible": 0.68,
+     "resamples_without_items": 0
+    },
+    "controls REJECT": {
+     "n": 25,
+     "contexts": 25,
+     "statuses": {
+      "PLAUSIBLE": 5,
+      "REJECT": 19,
+      "REVIEW": 1
+     },
+     "plausible": 0.2,
+     "ci95": [
+      0.05,
+      0.375
+     ],
+     "review": 0.04,
+     "bounds": [
+      0.2,
+      0.24
+     ],
+     "transformation_plausible": 0.2,
+     "resamples_without_items": 0
+    },
+    "family argument_group_move": {
+     "n": 69,
+     "contexts": 51,
+     "statuses": {
+      "PLAUSIBLE": 57,
+      "REJECT": 9,
+      "REVIEW": 3
+     },
+     "plausible": 0.8261,
+     "ci95": [
+      0.7143,
+      0.9206
+     ],
+     "review": 0.0435,
+     "bounds": [
+      0.8261,
+      0.8696
+     ],
+     "transformation_plausible": 0.8696,
+     "resamples_without_items": 0
+    },
+    "family place_group_move": {
+     "n": 22,
+     "contexts": 13,
+     "statuses": {
+      "PLAUSIBLE": 12,
+      "REJECT": 3,
+      "REVIEW": 7
+     },
+     "plausible": 0.5455,
+     "ci95": [
+      0.282,
+      0.9231
+     ],
+     "review": 0.3182,
+     "bounds": [
+      0.5455,
+      0.8636
+     ],
+     "transformation_plausible": 0.5455,
+     "resamples_without_items": 0
+    },
+    "family time_group_move": {
+     "n": 70,
+     "contexts": 41,
+     "statuses": {
+      "PLAUSIBLE": 61,
+      "REJECT": 4,
+      "REVIEW": 5
+     },
+     "plausible": 0.8714,
+     "ci95": [
+      0.76,
+      0.9589
+     ],
+     "review": 0.0714,
+     "bounds": [
+      0.8714,
+      0.9429
+     ],
+     "transformation_plausible": 0.8857,
+     "resamples_without_items": 0
+    }
+   },
+   "differences": {
+    "gained M0->M1 - M0": {
+     "value": -0.0819,
+     "ci95": [
+      -0.2411,
+      0.0621
+     ]
+    },
+    "gained M1->M2 - M1": {
+     "value": -0.2887,
+     "ci95": [
+      -0.7134,
+      0.1417
+     ]
+    },
+    "M1 - M0": {
+     "value": -0.0409,
+     "ci95": [
+      -0.1241,
+      0.0309
+     ]
+    },
+    "M2 - M1": {
+     "value": -0.0199,
+     "ci95": [
+      -0.0538,
+      0.0059
+     ]
+    },
+    "M2 - M0": {
+     "value": -0.0608,
+     "ci95": [
+      -0.1494,
+      0.0167
+     ]
+    },
+    "stratum subtree - M2+S": {
+     "value": -0.1374,
+     "ci95": [
+      -0.4135,
+      0.1012
+     ]
+    },
+    "stratum lexicon - M2": {
+     "value": 0.0256,
+     "ci95": [
+      -0.1114,
+      0.1491
+     ]
+    },
+    "M2+L - M2": {
+     "value": 0.0089,
+     "ci95": [
+      -0.0102,
+      0.0296
+     ]
+    },
+    "M2 - controls DEFER": {
+     "value": 0.1844,
+     "ci95": [
+      -0.0139,
+      0.3924
+     ]
+    },
+    "M2 - controls REJECT": {
+     "value": 0.6244,
+     "ci95": [
+      0.4299,
+      0.793
+     ]
+    }
+   },
+   "derived": {
+    "M0": {
+     "allowed_tests": 174,
+     "expected_plausible_tests": 154.0,
+     "expected_plausible_tests_ci95": [
+      140.4,
+      166.4
+     ],
+     "expected_plausible_per_context": 0.6418,
+     "contexts_with_allow": 89,
+     "contexts_with_reviewed_plausible_lower_bound": 43
+    },
+    "M1": {
+     "allowed_tests": 389,
+     "expected_plausible_tests": 328.4,
+     "expected_plausible_tests_ci95": [
+      297.8,
+      354.8
+     ],
+     "expected_plausible_per_context": 1.3685,
+     "contexts_with_allow": 123,
+     "contexts_with_reviewed_plausible_lower_bound": 73
+    },
+    "M2": {
+     "allowed_tests": 430,
+     "expected_plausible_tests": 354.5,
+     "expected_plausible_tests_ci95": [
+      319.2,
+      386.4
+     ],
+     "expected_plausible_per_context": 1.477,
+     "contexts_with_allow": 129,
+     "contexts_with_reviewed_plausible_lower_bound": 77
+    },
+    "M2+S": {
+     "allowed_tests": 397,
+     "expected_plausible_tests": 332.4,
+     "expected_plausible_tests_ci95": [
+      297.8,
+      362.8
+     ],
+     "expected_plausible_per_context": 1.3852,
+     "contexts_with_allow": 122,
+     "contexts_with_reviewed_plausible_lower_bound": 68
+    },
+    "M2+L": {
+     "allowed_tests": 481,
+     "expected_plausible_tests": 400.8,
+     "expected_plausible_tests_ci95": [
+      363.0,
+      435.8
+     ],
+     "expected_plausible_per_context": 1.6701,
+     "contexts_with_allow": 140,
+     "contexts_with_reviewed_plausible_lower_bound": 94
+    }
+   },
+   "error_types": {
+    "M0": {
+     "attachment": 5,
+     "proper_name_case": 1,
+     "scope": 1
+    },
+    "M2": {
+     "attachment": 19,
+     "scope": 2,
+     "discourse": 1,
+     "proper_name_case": 1,
+     "source_defect": 1
+    },
+    "M2+L": {
+     "attachment": 19,
+     "discourse": 2,
+     "scope": 2,
+     "proper_name_case": 1,
+     "source_defect": 1
+    },
+    "controls DEFER": {
+     "attachment": 6,
+     "discourse": 1,
+     "other": 1
+    },
+    "controls REJECT": {
+     "attachment": 19,
+     "punctuation": 3,
+     "meaning_shift": 1
+    },
+    "stratum lexicon": {
+     "attachment": 3,
+     "discourse": 1,
+     "source_defect": 1
+    },
+    "stratum subtree": {
+     "attachment": 6,
+     "scope": 1
+    },
+    "stratum new_families": {
+     "attachment": 10,
+     "scope": 2,
+     "discourse": 1
+    }
+   },
+   "lexicon_case_errors": {
+    "items": 40,
+    "proper_name_case": 0
+   },
+   "criteria": {
+    "К2 M0->M1": "insufficient data",
+    "К2 M1->M2": "insufficient data",
+    "К4": "not shown",
+    "К5": "insufficient data"
+   }
+  }
+ },
+ "transfer": {
+  "M0": {
+   "value": 0.0813,
+   "ci95": [
+    -0.0547,
+    0.2277
+   ]
+  },
+  "M1": {
+   "value": -0.0012,
+   "ci95": [
+    -0.1051,
+    0.1027
+   ]
+  },
+  "M2": {
+   "value": -0.0114,
+   "ci95": [
+    -0.118,
+    0.0912
+   ]
+  },
+  "M2+S": {
+   "value": -0.0534,
+   "ci95": [
+    -0.1588,
+    0.0473
+   ]
+  },
+  "M2+L": {
+   "value": 0.0266,
+   "ci95": [
+    -0.0775,
+    0.1282
+   ]
+  }
+ },
+ "criteria": {
+  "К1": "confirmed",
+  "К3": {
+   "sberquad": "confirmed",
+   "xquad": "confirmed"
+  },
+  "К6": {
+   "M0": "confirmed",
+   "M2": "insufficient data"
+  },
+  "К2 M0->M1": {
+   "sberquad": "confirmed",
+   "xquad": "insufficient data"
+  },
+  "К2 M1->M2": {
+   "sberquad": "insufficient data",
+   "xquad": "insufficient data"
+  },
+  "К4": {
+   "sberquad": "confirmed",
+   "xquad": "not shown"
+  },
+  "К5": {
+   "sberquad": "insufficient data",
+   "xquad": "insufficient data"
+  }
+ }
+}

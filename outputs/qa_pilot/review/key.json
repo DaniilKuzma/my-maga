@@ -1,0 +1,1123 @@
+{
+ "seed": "nir1-qa-pilot-2026-09-24",
+ "cap": 150,
+ "packet_sha256": "1fdda28398cb25757d3b62632c43e8625884e36bf1442911d75842df1942bfd0",
+ "items": [
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "f772caa9df0719a96e43ebc012fbb9811b6a6c7a199984cfa91a0ff2299a7e46:e5cd668a3dd29a2836b05cb6b1301519342ac2b9668a00539c11b88fbaad67c9:8",
+   "family": "time_group_move",
+   "position": "before_head",
+   "context_cluster": "c635e80fdbd8147003f261700e1e555444ea246393a975db6d9032b708b6cbc1",
+   "prior": {
+    "label": "model_error",
+    "from": "outputs/main_experiment/xquad#R088",
+    "overall_status": "PLAUSIBLE"
+   },
+   "review_item": null
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "48958c7017a5b0b5034105948cac59d3943e2fa618dfe1dcbea7a2f4f69b3574:5da9e68ca38a296019d092b891d77360f27d75669ac37ad62e78e6d7f13bade0:66",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "0a09a0b58c5684f1a627186714138168e5da62dc5982721d2d1f15d9dd30dfc5",
+   "prior": null,
+   "review_item": "V001"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "63e6f05c6ee116d1ecdb6459d602a7b962325fdafdc8c7072c477a9fe4f143f7:0811f38e6fafa03b16eef9f5c30d1f2adfe1591bb60004e435b0c8d39bd5ed5f:419",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "c53135966df6ebb6c1f23234f5a7d2979587ab7d09dcf5d95ae80df297f72740",
+   "prior": null,
+   "review_item": "V002"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "3b4e72f1906e5b5cb2d0de8015569c0984c4d13b0ab1c69ca8f7050027077c9f:1b1bd725b258e0954f21eac10e6b4d26569daf182dd9487695533ca5e77d794f:418",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "context_cluster": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "prior": {
+    "label": "ambiguous",
+    "from": "outputs/main_experiment/xquad#R147",
+    "overall_status": "REVIEW"
+   },
+   "review_item": null
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "55134ec7a8d50982811a0ca754e611827fc8482cade7b2d8ac24d88fa6220c15:388af05cb6cf1d48273319a5ad2f96e195e43ef55c92b32446632bab109e14eb:358",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "355e359ab0ad3cce0c0fb08a338c23a11c80110e649b1c3bf6acb0b4b65fa3cb",
+   "prior": null,
+   "review_item": "V003"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "9912869e4de9a34d3666191a338fe072244f057a3001498013cbfeee12dd334f:a5a9c98042a24ad5fc67ef26f81060f849bf729975d9702b24f3d9c916079dfc:295",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "9f2d755951e70c2a42de503bb22a63ab89148f9bad6c2d63ed59b41a6c16e807",
+   "prior": null,
+   "review_item": "V004"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "d593ddd0bc0c757e100854c526485173807bc4ac415eb8de5f6ae83779618f65:e605d34c7c177122ec49a9ae0a388d28227a6db5f198f49ee2bb34ef879b4cd0:184",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "a324cad2e20efd8ede501d7634f91b24f2568ddac03c3ef447760a1445162802",
+   "prior": null,
+   "review_item": "V005"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "ff88ea7ce1b10f5b00859fbb154cfee31904674ae67702f1ce681eebde8741f7:12e33ce2447b95556e634e377fe6ccf66ad1afb73933d4a0500d10dc23134d3c:18",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "72ab81e5f6dedc3d6fbba65dc2c1c254d682a744346dcef323c75db0e9b92627",
+   "prior": null,
+   "review_item": "V006"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "78539c13d55e9b912a27622bacca54fc6ea84a31c2350425f32640518ea5096b:72c55959ed201ca638871c2c4b050ba54e089a4b88bb7da8bf4ccc529b9d52e9:583",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "c0279c2da05264e17c11d39b1558940e847f35943a523b45349cb8a1fdb87514",
+   "prior": null,
+   "review_item": "V007"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "7d500d5ed1a6a84e79514e32c0921490a04fc5d449db13681a91c5fcb84dd88d:8b4fe770005b8cde2d58de88e939c46444e33e58ee56f507559258a61ac04840:118",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "context_cluster": "b9e2d1f72a0c9843d6957bc6586e5747f29daf664db3f51a45a08986abed1ff8",
+   "prior": null,
+   "review_item": "V008"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "753bf325d5c730391c6634d2d045d706a1dbed12763d207fa8b51611e4b3656d:9129a3d08baec6e687f5722202c96947807c2b16002994ddce2b5a166cf4f460:202",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "fe6cce4215f67627db8b8543524021a205a74b7ad10984cbe8bf5254d6ed48ec",
+   "prior": null,
+   "review_item": "V009"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "b561739ac1b696ccb6671ea73baeea5653f7aef39573aee13e83b4af69806f1d:de2b1b21452eb4290f3f1df8f5044a04a4bf1b0fd5eeb1aa9a9cf702ce93f240:48",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "a324cad2e20efd8ede501d7634f91b24f2568ddac03c3ef447760a1445162802",
+   "prior": null,
+   "review_item": "V010"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "5b16ac2d7f9d5d2df64e38d46774d372a295bc06a6aa215ea21c0863c76ffae6:91dbf85e3f203966bb018a20c83b1cfa28309d2092801d0ee0b84b02ec8f512f:292",
+   "family": "adverbial_clause_swap",
+   "position": "clause_swap",
+   "context_cluster": "46d66ab788e9ea999e03012c5e16e6932b68256cee32393022f7bd368d017152",
+   "prior": null,
+   "review_item": "V011"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "fd48e651817f58281e6c62ce34cb4793ed7130539adc0c0722e414f56abe220a:c827e56692bd0f54898e561eccde9d315bd1651236162ec458ff9a3ba8444ca5:478",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "7e94b58e2c0d3e3880246cda9886a7e7a1027b36500f0de4364acaa8304fd016",
+   "prior": null,
+   "review_item": "V012"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "8719c43dcf7908f9e75da98d1e6b74ae9b0d49dffd64fe509854016f61fbe242:f62e99b0e0dfc007971aee8b10ea5516d45fff6fb8e118f579c3f8d5259b2b1f:132",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "1724ccfcf3629c0d148fbe087146c6685748d1a1247cbdaeda6852b1d6820789",
+   "prior": null,
+   "review_item": "V013"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "60b1f6c670b654a004425ba6cd9da46ed522691be877642150e033d12bc13bc3:28fc651a2d575a752751f0d1c0543ab87e083ead2c614d4aaa2d0574c6566de4:359",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "context_cluster": "a19edc0ff55036ab5a0d3bcfca644f90b612a5951d0d61107624c565f450a3a5",
+   "prior": null,
+   "review_item": "V014"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "a94cfe0720b195320d48d21d1f7c8ea3ede5c8f88a90f3d34514406cd6307e22:c52117b746f548c23c2dc96610c78378a7ddfb42c13e8bf82e534924e0b04360:548",
+   "family": "time_group_move",
+   "position": "before_head",
+   "context_cluster": "fc029bfa3a4b4174cad679d6af3d6c3c35ec11afee44c7ed4aae6749778b5c29",
+   "prior": null,
+   "review_item": "V015"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "1f1e438b1cee98b2877ad725688ea94e52036f085955e8c432decc892d6bf127:9a6b8d0ae944c4b9696a91923f09e8243f235b6a440277c05b44e4433fe1080b:124",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "83e34887f95b79bce99ed04c6974db9590a42e07542a90c661c94f006693c004",
+   "prior": null,
+   "review_item": "V016"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "c79fe3edc8f7702a2cd2f06db1316b9c0dc1cb41cb30846b017f23a184d7b5a3:cce839f16142f3d4063af311849c1a570c04cd9e5725440e9d94201b55ad57d5:398",
+   "family": "place_group_move",
+   "position": "clause_start",
+   "context_cluster": "0ee98d4c45d8c87510fa1cbc4e024d07777ea25fbc94e3f40be625359cb0ce9b",
+   "prior": null,
+   "review_item": "V017"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "2598f779f3f2d071c10add8b34aa982004007b8da8f0ade3327afd7ce86e97e7:ff7a41bda149f8c4490e0dda2ac2041c24fb316cf109d3f4161dfe08cca909c2:219",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "8a2e016f483bc3eda62fb2fe49bd11418117cfcaf6df9e3617d000fd43ac590a",
+   "prior": null,
+   "review_item": "V018"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "0afe5ec1f0eda607fb9526a6e18f339b3bcac69277119fb347cb1ff02e8911b4:f47c8cf73241600e688816955608adb87177a889ca41932710d7304b19c073cc:196",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "db4b2d411ae4f7e254ececc3853303f2d19951d4e13468c6cea49364ebd1b9e3",
+   "prior": null,
+   "review_item": "V019"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "6d8bc3d8ce7cae4675f1a8819f5a878f3eb57150f16aa97b908300cd72785f63:cceda5d064b6bafe2984d92e86f0e741c57dd441b1cc8a1d3ebc20ff70f4b0a9:409",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "e3422331016497aa5381fb067e4f3a7ea7f75026fc83c7edaad191509d2155ae",
+   "prior": null,
+   "review_item": "V020"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "6b8338aa90fbc7dcf02ce432901d50247ac3368b375168e029cac70e7e0bf410:6897b518de66f0f929bad4c0f61e5064cad992a3ec47b699cdb84219ab27d0de:729",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "6a2c2d0437043771af460dc8405cb4bc10bd6eab8df4d2023cb48b05a6f2ad86",
+   "prior": null,
+   "review_item": "V021"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "da0e61c75445b270b5d49eff0507677294a326d376448ec27ca26677661f5590:a1cf5821162b0e4f8e58dd261a4eb676815bfa2526dbc6db4a5cd841bf9cc963:21",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "context_cluster": "3c7a31b2f8223391869bf5431eefeb3ddd551fea6d2544ce7498d0ab59f98f57",
+   "prior": null,
+   "review_item": "V022"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "e814c2ba54e002cbea89ea73e4869aaa1e87bbd9f15eb50bb598db96a5868d92:362be8a2abd92951972a7b51ec6af821ce9ad1781cca09180fd1255f70c22e9b:97",
+   "family": "time_group_move",
+   "position": null,
+   "context_cluster": "dc27f4f82cf7ca7de44c17c9cd67d763399167b8294466599f9914b38bfa0e00",
+   "prior": null,
+   "review_item": "V023"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "888fabcadc381a5ce24de7f1adc717d5e078c4fdfbd3b8cf61c40d3a403b59ac:cd14562ac6b5442aa3835b631e76b00017ea8e74c63713f42665dab89c7a1c62:101",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "e43c96a4ff84aa491ef27e40a79b87e1799d8f3a0c86ec6cdfc038c5de799570",
+   "prior": null,
+   "review_item": "V024"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "8a59dd0879f87f91ea6afd33525b156630429971b34d3e1ea66fe75df0831921:816f0224d7704069774f7fef2594c2a2e49cd77338e72da0aeaf5ae74c8fa8d4:141",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "e6966477c4b83eac4fd3c5f606e4fea1b06a4e2ae66e5fdc0770e8cca3e5add0",
+   "prior": null,
+   "review_item": "V025"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "6e823f221b337a6052a3e4709bf1f255adbd1e00e5431cd9795ee8671fdf1bd8:356f656028696e540b3b17262fb9bccbaa848097421e4f1114b41ca2b0eb688a:363",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "context_cluster": "0b1240a50968e82ffff7a8873ae9f06e292b08525eaade546bfbe31e492ebe58",
+   "prior": null,
+   "review_item": "V026"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "e3e92ccdd9c7e8849c3154cf63a55bb21c2238ca75cc21198869b36b6a5adb5b:4ea9b4ef54cef372514bed8f7e1570891148e4355b3658fa9688d2b966dd188f:475",
+   "family": "adverbial_clause_swap",
+   "position": "clause_swap",
+   "context_cluster": "7cc68b7ce95d714c43a3754abb428eba94b249ad0442b68cc706cf8b4501b491",
+   "prior": {
+    "label": "model_error",
+    "from": "outputs/main_experiment/sberquad#R012",
+    "overall_status": "PLAUSIBLE"
+   },
+   "review_item": null
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "5440776ca6f2641fc95ac18a02c0abec1bc5ef04c7cd82de316a31cc9a52a87e:e8643f57ad09104ce2bfbd4c5bd83904e1886f6e9896c078aefde0fdf6184723:65",
+   "family": "time_group_move",
+   "position": null,
+   "context_cluster": "f6a7ff624c10479f9c179baa6fe448f3705a078c7d7ef582576cf0c0d07df89f",
+   "prior": null,
+   "review_item": "V027"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "5a4cb0917ae604012ce2531967b66969cbf69e3e276583afd5218f81535fc46e:99006c57812c85e0948ad3eb536ab86856e04d96a37a9b60b10859c2544a144d:563",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "c6c7457220ee968928482a7ac83acb1c94322ba006dc7a1955f82dfeb149a191",
+   "prior": null,
+   "review_item": "V028"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "504a5452484508045fa0006b73ba9705cf3b88d6ce22cf0e16b798bbd6c85088:6f929f21b4ef2dbef82cb53fb90f52a9d9940fcbbfc299d133f62d77cf014c99:411",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "context_cluster": "6940ac88f1e75490a3985ac9cb36f02d4b4cabfc92040d0f2ee577b4e524d395",
+   "prior": null,
+   "review_item": "V029"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "1ea083d4cb29ed9de0d02e973f000d3cd980b23ef1411f29129ef63cb912ca24:6548b5e2c7ec032ad9235325c3c8090ecfe616a0b844a4e1afc364b5970b3208:82",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "d75abd204da4534589fb4a9ee9591d3de08abdbb343b478b6c25fd3c8b0ac7fe",
+   "prior": null,
+   "review_item": "V030"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "da0e61c75445b270b5d49eff0507677294a326d376448ec27ca26677661f5590:7ea02dd3de4592058330d2b501c73e98e25c3e5876bf65c668734098b1164b03:21",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "context_cluster": "3c7a31b2f8223391869bf5431eefeb3ddd551fea6d2544ce7498d0ab59f98f57",
+   "prior": null,
+   "review_item": "V031"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "97aede8eb33f8930c1897d95264965de987e755c959d1bcdb28ec391e0fc08e5:d6d70cd1de0689183f7f8bf26fddda7e726190e319a8dfb044757978ccd0166f:362",
+   "family": "adverbial_clause_swap",
+   "position": "clause_swap",
+   "context_cluster": "b89145693cb7b073f7e5b8084375f1657a04bab3307eba661d234faa73935198",
+   "prior": null,
+   "review_item": "V032"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "030af3bb37a6f7e11c8f58ef98f76248dd8748a80a140c6ddc47681d2f1037fd:93c7508cc56dd84fcc00e23267eb9c4baa232deec70c9bb3dc2455736730dc77:538",
+   "family": "time_group_move",
+   "position": "before_head",
+   "context_cluster": "c635e80fdbd8147003f261700e1e555444ea246393a975db6d9032b708b6cbc1",
+   "prior": {
+    "label": "model_error",
+    "from": "outputs/main_experiment/xquad#R070",
+    "overall_status": "PLAUSIBLE"
+   },
+   "review_item": null
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "f772caa9df0719a96e43ebc012fbb9811b6a6c7a199984cfa91a0ff2299a7e46:85a5b7b239497e66bc4456134edac9daae36bb72d9ea6476337633d31348eede:17",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "context_cluster": "c635e80fdbd8147003f261700e1e555444ea246393a975db6d9032b708b6cbc1",
+   "prior": null,
+   "review_item": "V033"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "b6b7635c5295118b80d67b0344fde243f4c9c78c3e035229872353bb7298387d:7d685fda45949df4ac4d1b48ef44be30a609f4e6ba18f705a8bcd4b323a4dfc9:577",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "9e8f83b2fd14f312d0e7da50860a323cab0a64ad9c63f437fce5d8587d423a63",
+   "prior": null,
+   "review_item": "V034"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "1abbb4c83c5662c635cbd4f62d167600ae134348e2f95ba2c58d10d3ae438cba:c25a09da88edcb83df50a4edcaea9d404c24745924d33c673325df9e35042dcb:0",
+   "family": "time_group_move",
+   "position": null,
+   "context_cluster": "282663568e888064607f91ae8e01a8d13ce90109bd01d2b3cfa1ecf8a5ad28dc",
+   "prior": null,
+   "review_item": "V035"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "48029b78cc5f89c6e8ddad35662cc7f6e53e5cbfb66b06d998f7dcb2372008a7:f064832b802711449c2ac257362023fe429ea1537df4a315975c4d4f594a8786:23",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "context_cluster": "8de9450fece2fa03d2650b991c8cc9b9df4524f6159477694191014ca93b0231",
+   "prior": null,
+   "review_item": "V036"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "1635aa8a26ccb755951ce3edb405096796f238b7b60ac2a2ffa48fd7fd35c010:addc75972a0d48796234ad425fbb1438b7bc3da5c8b992502a44236648beccdb:867",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "58008731feb162f0f67f001bd326d442e29e4a5da9c8fa0ff4f28d3cbaf8ffa2",
+   "prior": {
+    "label": "model_error",
+    "from": "outputs/main_experiment/xquad#R206",
+    "overall_status": "PLAUSIBLE"
+   },
+   "review_item": null
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "e047aad74ffb940a7645fd50a03e62e93529f55154301f6a3e9f2329cb8016dd:b2f8945523bb20f02ee84e154180f4434c6110946789f9f80fffe46f6e962061:289",
+   "family": "time_group_move",
+   "position": "before_head",
+   "context_cluster": "9494877a6f76df14cae67a734a67aebf27b96735692e1bb5f033dd8abbb6256f",
+   "prior": null,
+   "review_item": "V037"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "e0f407305de09aa0091a7291ce97a6093ade61af214f31f9305c05286ff34600:29f53c93be1723991da51a2dddd622a7bb098d5b3ba0f7a27c302f441fbb9ea4:510",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "02f042bd4795b9798f3bef46df50e971cd46a3586df97c423d16b2d1c58ae016",
+   "prior": null,
+   "review_item": "V038"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "876b5c6f9d1ded0090b21cfeb8ae178ac7855ca8eb48b57ed51a19dfd30434d5:53e520bd3ba5dfd3f48820b40741a9d1758d92abcd08a6792e0eb07401e9898e:219",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "80d66fa713bc602f8ade808657c9cd9654a3f0d96d2dcf4396f664c48e3f03e7",
+   "prior": null,
+   "review_item": "V039"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "ac2a51015feb278caf97203683237956baa6721bbadd6fa1d9bacbc1d1d1c8e5:31fc94663cbb0416975edfa8b64b21072dd97c5cea04bd3340ce28299bd8e24c:49",
+   "family": "time_group_move",
+   "position": "before_head",
+   "context_cluster": "e41a5f106ef71690417ce803f9f9151d8c0c440b7cf7c7dd53e0050d16cb8500",
+   "prior": null,
+   "review_item": "V040"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "0692fcd178bec53ba6d914672a9fa15dd436eddbd3c3121f1f219cbf43695ef0:1278679a385bcb9d5cfd9e6fa9d26eb4ce46d80493c6aef05649ae111fb9a264:360",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "714ca1fc4233afd32a735dfc13c1e79fcc7724f386fbb6f8e6b5d3f8cda1dad8",
+   "prior": null,
+   "review_item": "V041"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "35bdbc7bcbff63ebe33b1316442ad50fcfab1860ba6655827d2e5c52fa3efdd3:811a93d82ae30daa8c9d4627480a71a324028315f976473956f8409dfd7a1e8a:16",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "1122f03183b330e12542221f7cdd50c8b0461d108696a40baa87936523557cd5",
+   "prior": null,
+   "review_item": "V042"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "074a3f3a90cf42ef9ac867808df4ae67f0fd16deb1614b7c4d6a89de4ad80b34:f2a4f1de3a48555974917a3ec9d5188d66b674d540d4ccaa2a466548e8867ae6:539",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "11019105c87672cdc85f3784d93088cbe11a3af9f63de6e9e0e1522b042b4cb7",
+   "prior": null,
+   "review_item": "V043"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "3b4e72f1906e5b5cb2d0de8015569c0984c4d13b0ab1c69ca8f7050027077c9f:5be12e02b666091ba2d7383912447bb570f5ef470cf05e97d0dadbe71e9d9b28:431",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "context_cluster": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "prior": null,
+   "review_item": "V044"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "39be763660d5bf45bd2e506838b8de355ec30b08d41557b6ab0554270e971b2e:bbe886640775134d375b53c6c974579045d37ddd938deeb1e016a40926830772:132",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "c4b2192eae4cc2f07163a33769a6ff4e746d3970d9a69b78033aa73e2d807f9e",
+   "prior": null,
+   "review_item": "V045"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "4935430840d3af9201d52cdcf463e7f20949dbe62abd370c70f86812407a27f4:51f53bb142de56c77b40169ce7b39675e0db6b644cf34259aa870c271c8e1d37:97",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "c3ffe8bdf199f9e1a03840440d5b0a3c3b0175b0bbfed9896794113e183d958b",
+   "prior": null,
+   "review_item": "V046"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "6f430cef4a24eced50d1d1418ee4d9e839f303b4ebe30f6623aada984811ffc7:0676176828d4949d2eff64c2d32a2decedf255071fb09a62800e9d554a530a9d:0",
+   "family": "time_group_move",
+   "position": null,
+   "context_cluster": "efe94069ce3057f5cfab12b7d0b10f0765d49da6f0759c71bb5b5a3a91eeac8f",
+   "prior": null,
+   "review_item": "V047"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "350e0c9209e4e984e859aca15c75e46f6b7e7ba61f419f92be9365914edf6a1e:3fbbd8b7dde096d20928b53a3616da4d2c199b4792c8082463dc93d8618f1f78:24",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "2c9feb3469071d7c615ea0903caa3cf8224c3e8bb8a04bc281f4f98f8ac35c90",
+   "prior": null,
+   "review_item": "V048"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "eec0a9ffaad2f37305c03fa15ff5797c476ef1e67199abcda84ef0e9719f130b:3b6aa0577d67cedcb71463a0d396ba242cc0bad43ff6b56c09ead007f48030cd:363",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "4ccd744e05d6b9f3e79dc7fae33e78458474651f495d333a8ae9e52d591aeb9f",
+   "prior": null,
+   "review_item": "V049"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "5fb3963797f75b545bec89d1a88c2b95f7eb9fd8f5d3e5c70f8cb604dfecc584:0a71913af9f9517584216d18848b1bc78028fa9f51ae8aea2e21a60a89a7dde9:176",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "context_cluster": "2abb4555a9db17c737b85c01b7f83cef68c4973d454692fbe911563422e21364",
+   "prior": null,
+   "review_item": "V050"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "3e4eb3a837e01f3332e2729dcff603f432ab52e29ba8a46ecd2a2763e6e6f541:5f8219709b32738c789aa8560af947d9aa94e6320975a693b164d9a9daac349d:0",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "8a22a24c8695dc40cdf087b93a79d62d77c3cc8e00ea0b7aed48e0ccaa26b060",
+   "prior": null,
+   "review_item": "V051"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "c214e779aa3e2f8a74cd087329963c9f1ca3f9987a201ea0271a47918c3267bf:811d739ec9139b90d286925f9a59e05edb2e9f41f542cd309aec2fff1457098e:358",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "99a4afb7bfbce1a88a8adca2e0fa207bf1be6954319a9fba7e3d0be925b40f58",
+   "prior": null,
+   "review_item": "V052"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "13d59beb7f93abd003e798bf5351116906615bbdd54fd4fd442106b36d72e3b8:4d86f9a85fe37a84f542e288bca0853735047099c834a4ba4d7e5ff8b5ad437d:31",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "e433f220a6540f4d7244247f448cf1b330faed6b7881e0a25c3858d15ebe0e2e",
+   "prior": null,
+   "review_item": "V053"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "48029b78cc5f89c6e8ddad35662cc7f6e53e5cbfb66b06d998f7dcb2372008a7:a00c02c46a41e2fa8efe88ffbd1601c80c5ec64c515719a709816de42a4a2cee:2",
+   "family": "time_group_move",
+   "position": null,
+   "context_cluster": "8de9450fece2fa03d2650b991c8cc9b9df4524f6159477694191014ca93b0231",
+   "prior": null,
+   "review_item": "V054"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "a94cfe0720b195320d48d21d1f7c8ea3ede5c8f88a90f3d34514406cd6307e22:32fbae0479c14d53fb6802e01b41f8973fc1bb57ac67f2255a22d47ba57d4204:555",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "context_cluster": "fc029bfa3a4b4174cad679d6af3d6c3c35ec11afee44c7ed4aae6749778b5c29",
+   "prior": null,
+   "review_item": "V055"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "cd68a6ad0a27d441bd96cf99a440768b1dbb1de93aee000961a9ccf164523110:901f8d4400d714fe30376e8e75a199ccaa0eed88fea667f0f3f1fd1a0cf41dbe:347",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "a7a5c4e4b72445ea318bfb7beab55769692123a7318cc51c14e8c398fffd8046",
+   "prior": null,
+   "review_item": "V056"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "030af3bb37a6f7e11c8f58ef98f76248dd8748a80a140c6ddc47681d2f1037fd:ed0c8ee3977250932ae6fae73dcbf81197ee4fcad413058b591a2ce0c64d08c4:552",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "context_cluster": "c635e80fdbd8147003f261700e1e555444ea246393a975db6d9032b708b6cbc1",
+   "prior": null,
+   "review_item": "V057"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "5fd138abe700b1e5a0558611ee646eeb14a2ff3c38aa7462128d796ad288929b:07afaac231a966c46c106359c9338162d4c15b7dd6d375e5d35e8a7e774881fc:85",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "a9a2aa4a8b5f9e39d5a5f8d34ca29bb5739283c998aff445f1eb586acbdb64c8",
+   "prior": null,
+   "review_item": "V058"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "7d0a36661846c635771ed195754cbb393430f2d159cba2f61b6b5600e8ff0903:e71a699701061430ba099969a397ebecfc11157d25327085f1c7ecc6c079f318:2",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "context_cluster": "c63ad24db31b4bd8e3daef56a11828997f206ee03f3b30344bc09888c18fa0ba",
+   "prior": null,
+   "review_item": "V059"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "e9fdd15264ed0c67f1ad617bf5c1c1ff112d43ac9bc72d82accbaae8c2bb6999:bccf83c81e87c82200032401bafa2061832ba3bf2b2cf7c8a7dd2727640e6e86:81",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "714ca1fc4233afd32a735dfc13c1e79fcc7724f386fbb6f8e6b5d3f8cda1dad8",
+   "prior": null,
+   "review_item": "V060"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "ccc36b7c29e7c70d20543057cb762754e3c621ac3680936eb33980441244cc30:aebf6b80d9604a3bf23e0d5eff84f20d0c05538d8c3382f63da1bb98dd8c09a4:293",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "9da138736bc7b5e476dcf593cbe1d8fac9b6cfceeec958f51a6e110ec31a1118",
+   "prior": null,
+   "review_item": "V061"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "cf1401ed2dbc7a0687022246774c6f74a63b03a2a69b097b06cd36c940b49ade:a7114aad2773113824a6cc221f5714ae4f57eba3159589400241363e579c0886:15",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "0ebdfd1d5bb48c5e62be8bd057d5e2553599cf1ffeea95aedc153545ddbc3f0a",
+   "prior": null,
+   "review_item": "V062"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "60b1f6c670b654a004425ba6cd9da46ed522691be877642150e033d12bc13bc3:28f89969a1a37ebce7a8bde572f002c448a280ff49d544bcc3144b0c4061b7cc:359",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "context_cluster": "a19edc0ff55036ab5a0d3bcfca644f90b612a5951d0d61107624c565f450a3a5",
+   "prior": null,
+   "review_item": "V063"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "0b80be020f0a498afb1f8fed05a6592e0adbe8808240bb81de8b4e1d7f663352:0a1fe360d27d3153e7aedc3b74c7afc2df44e73bc3f7869ae5183fb385d0ba80:43",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "6b8b4515c6bbcf23d8c51f4a2c45ddac91b7e3744fedc6e51101725bca6aa428",
+   "prior": null,
+   "review_item": "V064"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "d7b2167d5d76925171c47def24d6c15c1f4011d8ce16ec465cc641d363c7dc53:e5f54cb030789c7e170c691422b36f05147d039118a20bbf363065594f676b36:585",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "context_cluster": "5c680daefc6830c59590a77c6b02248f6d31a1daa26dc83d9ae4ab7357d00405",
+   "prior": {
+    "label": "model_error",
+    "from": "outputs/main_experiment/xquad#R222",
+    "overall_status": "PLAUSIBLE"
+   },
+   "review_item": null
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "4b0a70d2c3f2283406a4c67f35934e5fe3923825cb0f62bffbe7453a13b781a7:5138031b4cdd3e26579862867ff2106db16f0e8ff6f2ca604d591439f1142c20:332",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "9da138736bc7b5e476dcf593cbe1d8fac9b6cfceeec958f51a6e110ec31a1118",
+   "prior": null,
+   "review_item": "V065"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "a64783d7bfee83c91c56ec2b7067c1d208524f58f1f738ada1ef190e3066d62a:d5d3c80375a7bd535118ac887bd975e4f0528273ee03672ef64ac9b93fba3637:202",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "30350e07eb24d34fe9ffb382e1d66873d1b90eaef1fe980b0271776cef3b1cf1",
+   "prior": null,
+   "review_item": "V066"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "d532ecc4ad7a0eebc1aa4327a1bbfcabd1b00b16f78b57d4ece242bb00592f89:7432526b6c2549e62cb9763cd337610da34e99a0d0cfd181da881c881e4c30c1:2",
+   "family": "time_group_move",
+   "position": null,
+   "context_cluster": "a322eecebbb8fdf335a58a2338a5e4482b0a75db13ce99a02662bff1a21b5942",
+   "prior": null,
+   "review_item": "V067"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "ec9b4092cc2c72471218f8f1291930c14910ee689696bb72e5c12f80c8b0b335:b1c48e02cd4ccb915573dbcb726b69bdc48ad0da3eea5fc7e05b852b4267c76d:75",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "context_cluster": "31eefd2501b36d2255c1145faee8f9d169a8b5159384c57c7d04fd4fd8331c59",
+   "prior": {
+    "label": "model_error",
+    "from": "outputs/main_experiment/sberquad#R001",
+    "overall_status": "PLAUSIBLE"
+   },
+   "review_item": null
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "5440776ca6f2641fc95ac18a02c0abec1bc5ef04c7cd82de316a31cc9a52a87e:58e013afe4bc0fa4e152e5632628de89b26bb1de082af05a4d2261e9d4b85fdf:47",
+   "family": "place_group_move",
+   "position": "clause_start",
+   "context_cluster": "f6a7ff624c10479f9c179baa6fe448f3705a078c7d7ef582576cf0c0d07df89f",
+   "prior": null,
+   "review_item": "V068"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "e3dba01f44c017ab5a82ab951dbbb1b49b8f15db3fb1e119ee040e62a4d5e307:9d8e2bb5981408549b0cb9497d4c3e143ca544d6315724baace87ca18963109e:83",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "15473c761fe7525efb14c39c43df4c44865b80a5bde059f65378beaaac62a3ac",
+   "prior": null,
+   "review_item": "V069"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "a94cfe0720b195320d48d21d1f7c8ea3ede5c8f88a90f3d34514406cd6307e22:e78a2e444efe8443edccf1b4d51e12a7d7155e77db0ec1d25336d6202cfa3bdb:544",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "context_cluster": "fc029bfa3a4b4174cad679d6af3d6c3c35ec11afee44c7ed4aae6749778b5c29",
+   "prior": null,
+   "review_item": "V070"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "c0f164e2a93f5f6b8dbfab002a6d79c0d224dc70fb8393303f12ddbe2ecbecbe:154ead70e1e21de0f2e1aa0c58784c4e997fb77c90c75aa7440baa8cb884e88d:205",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "1f5dbd5f7080a9bdbc9a41f4287fe780f387df9d47236319b020efd6c79418f8",
+   "prior": null,
+   "review_item": "V071"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "40b8191d02c5b9d328addc80fb8dafd4d5d7de816a13a36991ec48e83c38c848:21fe9fa0a86048e4c3e4d9e1f6fc15a2c252e18515af73aed5708d6b73af0729:289",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "c30af66cc2704dfb65ed52f1c041d71f848e7648d4271d5520c191c4d8e59900",
+   "prior": null,
+   "review_item": "V072"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "e002f9dc98a004120379253e6dfb56567a0a678a0b4cf8fd6c618f38d9fbbef4:4ca341f51943dae748e0b04dc7d62857e1f55fceaaeb4f2b3b0e2617a5e01775:239",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "8bf8952b28889cc3e026b3eb6556349ab6f6af295a678b89498e2ee856ddcf92",
+   "prior": null,
+   "review_item": "V073"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "3ac3c305434514acda96c510ce3b76410bf085738fc3a7d9ba8370b7cff813ec:783bfd0abd587c015d30b2428c0c435128f90cc90a335390bfc0bdfd2f504184:172",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "acc4311d7aafe9d9f4ea94eb01c7587944a6332a40f62c5d49bb372ef7854c88",
+   "prior": {
+    "label": "model_error",
+    "from": "outputs/main_experiment/sberquad#R228",
+    "overall_status": "PLAUSIBLE"
+   },
+   "review_item": null
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "e2b83f6b64da457aad32b6b4ae1e88fd51dc8e4fe17a97ad3d80fac3084c1651:6741ba28a072b4eaed6ae8d5e7145110b378fef67e174179af661fb52863fe51:161",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "bc085373079da843c9434133c7bfa0da3e9eb6dbc4921a4bfa991e288adafd5c",
+   "prior": null,
+   "review_item": "V074"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "d7b2167d5d76925171c47def24d6c15c1f4011d8ce16ec465cc641d363c7dc53:d8749d4732c272f29558271bd9e6f0aebd892801d953e6f4894d7c28b77fad03:574",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "context_cluster": "5c680daefc6830c59590a77c6b02248f6d31a1daa26dc83d9ae4ab7357d00405",
+   "prior": null,
+   "review_item": "V075"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "e0d2d21f3e85c0a50f955e796ce54e7353bd1a7ba2d76be0f3d72a9d05534260:80b415be81656c93188db3a01fee08d3cde3f3f237cbf4fb8c76614de43b07cb:102",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "fa5168ca0e6aaaf1cda6cb150893a57619118dcbadfe21749e771b0caa1e70e4",
+   "prior": null,
+   "review_item": "V076"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "2b7faddbd69f2a30451359078cab8ad55eedd2b1e097d74b089f76da4eaabf3a:9546703d2e303e2408f6a14668f771cbab7a3f1fed720f805f448ef573464a51:609",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "f270291aa7c848bf2e85689d8f7801951fb575404499e64a56546dadbd7775ea",
+   "prior": null,
+   "review_item": "V077"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "da5fd5e912b0f501c87fa86e67ca15f268ae4a12c75c98d85195f7206b295b89:a1512b41f76774797402683e7c61a690fda0249e4cf86b508e53437968c8336b:192",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "00b0bb42a61dbcff33f7a8978e51720ccadf90802d5cfd5df30eb262b906a737",
+   "prior": null,
+   "review_item": "V078"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "2616e80022e9734d4f5d6b9e6e48d9cfa6d77eb204b6e9bde86149257f021148:63fd4cf886b70e83b33695c289b70c8f9a534b91ae3b87bf7a03cf36a9953208:37",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "ce1ca84157dcef84a4104c13a7230637ff5126250d65b64ca2e1ab595005196b",
+   "prior": null,
+   "review_item": "V079"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "c36bbb6606e8f17cd4078a9412dd5672d1ced470bb7e26eb9082edf413c7c325:9188b34aaf32f8a25927a1d32cd66de24ecb55a7128c36beb7e7a401e431883d:142",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "7d3800a35b3b4568aa56dcd18ee3442bcd3bbb5c9cc8f491ce21f2949b53c2d0",
+   "prior": null,
+   "review_item": "V080"
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "d532ecc4ad7a0eebc1aa4327a1bbfcabd1b00b16f78b57d4ece242bb00592f89:72c95ad5dc54205388428350a14a48e1d54ea2b24eb8b428891ab8d1e5fa2e15:11",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "context_cluster": "a322eecebbb8fdf335a58a2338a5e4482b0a75db13ce99a02662bff1a21b5942",
+   "prior": null,
+   "review_item": "V081"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "826d0bbcf3b3f169255c74e8431fc90bb050f4f2bf6ecffe2f7157dc79c62820:7e9781fc687413cd49e5a3ad59329fe666b7c340c9cf5ce74399fe31a22f167d:672",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "e3e42c1f9f5f8dd7d2baece0ae10b44f499bdb006568546793bdccfdd9b81dd0",
+   "prior": {
+    "label": "model_error",
+    "from": "outputs/main_experiment/sberquad#R087",
+    "overall_status": "PLAUSIBLE"
+   },
+   "review_item": null
+  },
+  {
+   "corpus": "xquad",
+   "class": "ALLOW",
+   "key": "7d500d5ed1a6a84e79514e32c0921490a04fc5d449db13681a91c5fcb84dd88d:86960518c62e38333528e486831ad9bc69e7a0f521e06cf23279cdb760e48d64:118",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "context_cluster": "b9e2d1f72a0c9843d6957bc6586e5747f29daf664db3f51a45a08986abed1ff8",
+   "prior": null,
+   "review_item": "V082"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "ff88ea7ce1b10f5b00859fbb154cfee31904674ae67702f1ce681eebde8741f7:08676d89ae82c2b247e11fdf8c65449afc4480f48297be238daf4236de16738f:86",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "72ab81e5f6dedc3d6fbba65dc2c1c254d682a744346dcef323c75db0e9b92627",
+   "prior": null,
+   "review_item": "V083"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "4c825b459b189ee066090bec7dfa0f89e6975b81b34a35850a763f7ec0577562:93cf93e7f5c80e7bd320c99a88cd634ec13470d19d22b88428cdc34ec1f0cc26:120",
+   "family": "argument_group_move",
+   "position": null,
+   "context_cluster": "ae488d8a0686c3801d086981b15652a317d67601f58d4e92539382e9e442ebc6",
+   "prior": null,
+   "review_item": "V084"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "ec9b4092cc2c72471218f8f1291930c14910ee689696bb72e5c12f80c8b0b335:ee48558dd4b059d3ed9006b00f1314701a73df44fa837a90ef1dc9f896e41f31:75",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "context_cluster": "31eefd2501b36d2255c1145faee8f9d169a8b5159384c57c7d04fd4fd8331c59",
+   "prior": null,
+   "review_item": "V085"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "ae534505f5fb2100e23d24aff1323699903491f0342c9860d9f95d4b760da022:7de362bf2739d4d407ad62e3f3e95e7a19c4968ff4fc3f629a0611b8271d4423:718",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "6a7daf1ffd1b3508d84d6b82b8e01c579fae29fd2192a88d18e80ffc7d0dd3cc",
+   "prior": null,
+   "review_item": "V086"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "761807132f072dc8f50fea75f8afa3b713dfaec612c138ebe7f45de5eb707db8:cb4209feeb3c6ad83d665968e317a3fa8920923a5f6f97e959346f8d7d99f373:448",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "07633ab9fc5fe3824e20c460a7357ee227077f3f7cdb85e5e2a8a4344915fe96",
+   "prior": null,
+   "review_item": "V087"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "c18eab33537f9e80973ee6cfc566f367d77d7f4fd15c1d441f7d84c34c386ae7:2a6a34ab8a6dd480ff890b50c9d9dff482a015d489d4923b02f51d75ed8aef60:343",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "97a5be45fb6aebcb91d69d91f6cb43a54bda73e38056382e709c6dacce2e1484",
+   "prior": null,
+   "review_item": "V088"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "737ba961d1536beecbd835218aa6bfd3ca4027eb6ad3194962a46a79c4d54680:bcd3f5b49a70afffccc44bdf2379ee212027bfd653ff7706a18dc83a366d73a8:257",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "5bf7edf97c7f7562a1af7a63ee2e4df735ea3b60b9fc0e3faecc4ded3fb010e4",
+   "prior": null,
+   "review_item": "V089"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "1c04f04aac40543283052d24158657a46c8e9cb3ac1f291455ce4e58a501d9a8:12eea73aa2b14552aa1e914846727cf741ca425e889d4835d22b99f401c33b9b:35",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "9b1f928840f99a2285c759beeea525227c44e380f24804d49ebba60c406f4bc6",
+   "prior": null,
+   "review_item": "V090"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "3b4e72f1906e5b5cb2d0de8015569c0984c4d13b0ab1c69ca8f7050027077c9f:8a28a55c13b5196f19b4ed2b62e2409e39e31a559e247d7b8dd94e46516bfbb6:412",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "prior": null,
+   "review_item": "V091"
+  },
+  {
+   "corpus": "xquad",
+   "class": "DEFER",
+   "key": "ca7b59bf4604e773f7ffcde957735b8c419fecd5db890216d35e698375783b0a:2de7267ec763f039fe49d04eadef9c763bed258c2ad979851dacb7d2eaa168b4:449",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "be45e4b73d512c8b941b979873f80c37c48655c536600b5181bf88adccbf2aaa",
+   "prior": null,
+   "review_item": "V092"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "76476e9be717cadb5717a3b755651342a11692e472332f4b5870adc246abe701:86c1e51db4ac52aaa365ef4110009db2adf2f5b409f337bda33a1e439fb953cd:111",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "ec730f0dbd9c334853583fe305fcfacaaa5927c122890425fc9c38058845a686",
+   "prior": null,
+   "review_item": "V093"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "DEFER",
+   "key": "788e4aed20bb483101b7ef74e0c593a6f8012ac06c5af627c47fc19a7c685397:0b8c71eaa94a5e7eceac1517e27d62352d0aa33d51dfbe35ceb8575c60ae0ff7:397",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "context_cluster": "888c98fe1487f305001ba51cdc449323759c9a67a22a868cd1ad522180c29604",
+   "prior": null,
+   "review_item": "V094"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "78face920894531b6427139a70f0c38ecffbeaa3e7480fee67d083c2a1fb13b4:de5c08ec3c64fa64efa79bcccdcf319082515984ed978bc35165fb12f2dca440:408",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "36b878b5ba3102b8b204096d0e77492ce7296e13f2a9742f65a400089f903460",
+   "prior": null,
+   "review_item": "V095"
+  },
+  {
+   "corpus": "xquad",
+   "class": "REJECT",
+   "key": "e0d2d21f3e85c0a50f955e796ce54e7353bd1a7ba2d76be0f3d72a9d05534260:9b930f31c1cb43362c6b0e1605c22f37d937f6eb8a6e2a796ae7fe9fab9b5a3a:73",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "fa5168ca0e6aaaf1cda6cb150893a57619118dcbadfe21749e771b0caa1e70e4",
+   "prior": null,
+   "review_item": "V096"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "60b1f6c670b654a004425ba6cd9da46ed522691be877642150e033d12bc13bc3:59e3fb5d1290395510abb9a04a7a5929e75d14ce83761000fb1ff463cffb7d2c:359",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "context_cluster": "a19edc0ff55036ab5a0d3bcfca644f90b612a5951d0d61107624c565f450a3a5",
+   "prior": null,
+   "review_item": "V097"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "ALLOW",
+   "key": "4a8af5de93bdad8a1cd83b66e0cc80ed0c9e60e19185d2f97632699a126c4bf6:135a824d588cc5702663ba9305844c2fa51737b5cf09441ff8ba6334330bdf6d:376",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "context_cluster": "243f2755fa0620b157e9e66528adca1273bd0f2a968a5b510d0db92588968604",
+   "prior": null,
+   "review_item": "V098"
+  },
+  {
+   "corpus": "sberquad",
+   "class": "REJECT",
+   "key": "b2b5055721ddc0a709f4dad8e2910999574a59aa6242c256e9e86c74d9facefc:9763089101a61aec7fa1ae2c1f77c73e8298e12d3c251ffe646544208ffe1046:215",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "context_cluster": "8b9b87938c61a74ba5d06884920d10d9c3944753ea4aebb21b2d6fafeab9b935",
+   "prior": null,
+   "review_item": "V099"
+  }
+ ]
+}

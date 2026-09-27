@@ -1,0 +1,1294 @@
+{
+  "checked_at_utc": "2026-09-24T15:02:43.486741+00:00",
+  "phase": "A+ completed (PLAN.md З27–З33)",
+  "tests": {
+    "run": 255,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 218.1,
+    "interpreter": ".venv/Scripts/python.exe (Python 3.12.1)"
+  },
+  "progress_estimate_percent": 86,
+  "progress_basis": "Approximate readiness of NIR-1 (program, method, experiment, contribution); phase B (theses, Word report) remains. Not a percentage of passing tests.",
+  "scientific_novelty_confirmed": "partly: B confirmed for the listed defects; C confirmed as ALLOW/REJECT separation; A and the DEFER class not shown to reduce defects or false alarms",
+  "scientific_contribution_status": "research/CONTEXT.md, «Научный вклад» → «Итог фазы A+». Semantic labels are assistant reviews (independent: false); no independent check; the work does not rely on the supervisor.",
+  "default_behaviour_preserved": {
+    "demo": "tests/test_extended_demo.py pins outputs/generator/demo.jsonl",
+    "checked_demo": "reproduced 24.09.2026 with --parser-check subtree --source-reviews ...: records, summary and export equal; manifest differs only in code hashes and python",
+    "candidates_first_equals_frozen_propose": "tests/test_candidates_mode.py",
+    "generate_ext_locality_none_equals_generate_qa": "tests/test_locality.py (CliTest)",
+    "frozen_code_unchanged": "scripts/main_experiment.py verify"
+  },
+  "main_experiment": {
+    "protocol": "research/main_experiment_protocol.md",
+    "frozen_sha256": "7e2a27dbdf691b1d6a82d2450facb122e66fc8e6e678e0a011a4f9380b52fb63",
+    "verify": "intact",
+    "corpora": {
+      "sberquad": {
+        "questions": 4975,
+        "contexts": 1000
+      },
+      "xquad": {
+        "questions": 1190,
+        "contexts": 240
+      }
+    },
+    "checker_violations_among_allow": 0,
+    "allow_tests": {
+      "sberquad": {
+        "M0": 405,
+        "M1": 844,
+        "M2": 963,
+        "M2+S": 816,
+        "M2+L": 1105
+      },
+      "xquad": {
+        "M0": 174,
+        "M1": 389,
+        "M2": 430,
+        "M2+S": 397,
+        "M2+L": 481
+      }
+    },
+    "context_coverage": {
+      "sberquad": {
+        "M0": {
+          "value": 0.226,
+          "ci95": [
+            0.201,
+            0.252
+          ]
+        },
+        "M1": {
+          "value": 0.351,
+          "ci95": [
+            0.322,
+            0.381
+          ]
+        },
+        "M2": {
+          "value": 0.367,
+          "ci95": [
+            0.338,
+            0.398
+          ]
+        },
+        "M2+S": {
+          "value": 0.321,
+          "ci95": [
+            0.292,
+            0.351
+          ]
+        },
+        "M2+L": {
+          "value": 0.411,
+          "ci95": [
+            0.381,
+            0.442
+          ]
+        }
+      },
+      "xquad": {
+        "M0": {
+          "value": 0.3708,
+          "ci95": [
+            0.3125,
+            0.4333
+          ]
+        },
+        "M1": {
+          "value": 0.5125,
+          "ci95": [
+            0.45,
+            0.575
+          ]
+        },
+        "M2": {
+          "value": 0.5375,
+          "ci95": [
+            0.475,
+            0.6
+          ]
+        },
+        "M2+S": {
+          "value": 0.5083,
+          "ci95": [
+            0.4458,
+            0.5708
+          ]
+        },
+        "M2+L": {
+          "value": 0.5833,
+          "ci95": [
+            0.5208,
+            0.6458
+          ]
+        }
+      }
+    },
+    "plausible_among_allow_assistant_reviews": {
+      "sberquad": {
+        "M0": {
+          "share": 0.8039,
+          "ci95": [
+            0.678,
+            0.9149
+          ],
+          "n": 51
+        },
+        "M1": {
+          "share": 0.8455,
+          "ci95": [
+            0.7686,
+            0.9121
+          ],
+          "n": 110
+        },
+        "M2": {
+          "share": 0.8358,
+          "ci95": [
+            0.7674,
+            0.9023
+          ],
+          "n": 134
+        },
+        "M2+S": {
+          "share": 0.8908,
+          "ci95": [
+            0.8269,
+            0.9483
+          ],
+          "n": 119
+        },
+        "M2+L": {
+          "share": 0.8067,
+          "ci95": [
+            0.7376,
+            0.8726
+          ],
+          "n": 150
+        }
+      },
+      "xquad": {
+        "M0": {
+          "share": 0.8852,
+          "ci95": [
+            0.807,
+            0.9565
+          ],
+          "n": 61
+        },
+        "M1": {
+          "share": 0.8443,
+          "ci95": [
+            0.7655,
+            0.912
+          ],
+          "n": 122
+        },
+        "M2": {
+          "share": 0.8244,
+          "ci95": [
+            0.7424,
+            0.8986
+          ],
+          "n": 131
+        },
+        "M2+S": {
+          "share": 0.8374,
+          "ci95": [
+            0.75,
+            0.9138
+          ],
+          "n": 123
+        },
+        "M2+L": {
+          "share": 0.8333,
+          "ci95": [
+            0.7546,
+            0.906
+          ],
+          "n": 150
+        }
+      }
+    },
+    "controls": {
+      "sberquad": {
+        "DEFER": {
+          "share": 0.6,
+          "ci95": [
+            0.4,
+            0.7917
+          ],
+          "n": 25
+        },
+        "REJECT": {
+          "share": 0.08,
+          "ci95": [
+            0.0,
+            0.2
+          ],
+          "n": 25
+        }
+      },
+      "xquad": {
+        "DEFER": {
+          "share": 0.64,
+          "ci95": [
+            0.4444,
+            0.8261
+          ],
+          "n": 25
+        },
+        "REJECT": {
+          "share": 0.2,
+          "ci95": [
+            0.05,
+            0.375
+          ],
+          "n": 25
+        }
+      }
+    },
+    "criteria": {
+      "К1": "confirmed",
+      "К3": {
+        "sberquad": "confirmed",
+        "xquad": "confirmed"
+      },
+      "К6": {
+        "M0": "confirmed",
+        "M2": "insufficient data"
+      },
+      "К2 M0->M1": {
+        "sberquad": "confirmed",
+        "xquad": "insufficient data"
+      },
+      "К2 M1->M2": {
+        "sberquad": "insufficient data",
+        "xquad": "insufficient data"
+      },
+      "К4": {
+        "sberquad": "confirmed",
+        "xquad": "not shown"
+      },
+      "К5": {
+        "sberquad": "insufficient data",
+        "xquad": "insufficient data"
+      }
+    },
+    "reviews_independent": false,
+    "independent_check": "packet prepared (outputs/blind_review), not filled; the user declined on 24.09.2026"
+  },
+  "phase_a_plus": {
+    "mutation": {
+      "records_mutated": 17329,
+      "certificate_checker_detected_share": 1.0,
+      "hypotheses": {
+        "HM1": "confirmed",
+        "HM2": {
+          "sberquad": "confirmed",
+          "xquad": "confirmed"
+        },
+        "HM3": "confirmed"
+      }
+    },
+    "locality": {
+      "fresh": {
+        "allowed_tests": {
+          "M2": 555,
+          "M2+B": 549,
+          "removed": 6
+        },
+        "contexts_with_allow": {
+          "M2": 194,
+          "M2+B": 193
+        }
+      },
+      "removed_reviewed": {
+        "reviewed": 6,
+        "plausible": 0,
+        "review": 0,
+        "reject": 6,
+        "more_defective_than_plausible": true
+      },
+      "readings": {
+        "L1": "confirmed",
+        "L2": true,
+        "L3": true,
+        "L2_part_a": {
+          "all_contexts": true,
+          "without_known_contexts": false
+        },
+        "L2_part_a_variant_used": "without_known_contexts",
+        "variant_choice_made_after_results": true,
+        "decision": "stays an option; trade-off table goes to the report",
+        "decision_if_part_a_all_contexts": "recommend together with M2"
+      }
+    },
+    "qa_pilot": {
+      "model": "salti/bert-base-multilingual-cased-finetuned-squad",
+      "H1": {
+        "sberquad": "confirmed",
+        "xquad": "insufficient data / partial order: DEFER < ALLOW < REJECT"
+      },
+      "H2": {
+        "sberquad": "insufficient data",
+        "xquad": "insufficient data",
+        "both": "insufficient data"
+      },
+      "false_alarm_share_both": {
+        "ALLOW": 0.1163,
+        "DEFER": 0.2381,
+        "REJECT": 0.8636
+      },
+      "false_alarms_per_100_tests": {
+        "ALLOW": 0.61,
+        "DEFER": 1.36,
+        "REJECT": 10.76
+      }
+    }
+  },
+  "files": {
+    "GENERATOR.md": "b926a3bf09940e2f39b77bba0efd2f8fb172a584ca2d6bcde315ce8cb28eed4c",
+    "PLAN.md": "6889283557cdbee818f648e76e1ec94a132a8fcb3cb525a31ba9a11ab6d4d4dd",
+    "README.md": "ae675d543f83d473874232e03fcad1559e2b4f6abb333b259063ae951158ddd9",
+    "data/diagnostic_cases.json": "e389e3640a389c203dde26c1d1b617cac8c07b23219bcab77b932b3f1cdc41f7",
+    "data/sberquad_locality.jsonl": "00aed7a9d0455bac5c74793d629c8c34501dbb7e69d2519137aa34489f23876d",
+    "data/sberquad_main.jsonl": "e7fbc1e8d041baeb44be3c9d8bc1be2965d36ee8b6a94cf83eab5cb9a0917e08",
+    "data/xquad_ru.jsonl": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c",
+    "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+    "nir1/inputs.py": "503ed8c6f75fe22a3df5089e43859440f28a3b8cec714b93c14c4da944bd4906",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "outputs/blind_review/key.json": "79d3b4ca984a166189abb1f98c34ddbecf9af72704474265e4f02e940d4c2671",
+    "outputs/blind_review/packet.md": "f62aef87affb02ca66fb8bb90aa27a4e73fff637d3fcf22f85047d2f7ebe8181",
+    "outputs/locality/development.json": "9948a532d48801cc16c210327904d9a421eda84f7ff69ae3fa1c8d1e1dd33f60",
+    "outputs/locality/fresh/reviews.json": "920fc53bae85bc2b5228a6be39be58c67d525b84d09434ce068c48222dfd82c6",
+    "outputs/locality/summary.json": "33f8ad7cbd0d79b6cd9728af932f0734697b9a1a28b90fc2337735377feefed0",
+    "outputs/main_experiment/review_summary.json": "d826bc75b7b8c6dcb1461d635ccf287167cc79c619a37c2a46c0adebfacb48e9",
+    "outputs/main_experiment/sberquad/reviews.json": "b3de5f9aa290be6f81255e5cb61f2384d986f019d578288cf56804566a1ed5de",
+    "outputs/main_experiment/summary.json": "52fe0452ba5c794fe61b51d8ecadb80add2d08d15e3f8c3d4e8d25ecbfe50791",
+    "outputs/main_experiment/xquad/reviews.json": "c98a31bfedfa8e564b0f8b4af784cea061c05d6a8f4acfc15b5687ddfe18c312",
+    "outputs/mutation/summary.json": "ef8634940c5bd6af8bcda96873036ade069a2a4e5f5d91104295bdbe81266a30",
+    "outputs/qa_pilot/model.json": "db7e101740de3a5c1b0f706cf0bf8a033279c38c8ed06e6e32dedde3a05af85f",
+    "outputs/qa_pilot/originals/summary.json": "e9a38ba9b51001fcab5e8b8d9b7c94b3d4a8f21342aa3a5308bf5ebbc5992730",
+    "outputs/qa_pilot/review/reviews.json": "c1078600faef9e5a8a63435613e2985385df233d822a2ca162330472fcdeb154",
+    "outputs/qa_pilot/review/summary.json": "912d17d98248cf4227f2f6ab2f0ca01e4fc14f570413ed77b813598c5038b502",
+    "outputs/qa_pilot/summary.json": "c5b2e917894886cd0946246622710da77d0a1945d6b522507808fc09a813d2aa",
+    "requirements-audit.txt": "21f59bea817ea348da3f0e51e23a2c1f9388cd7aa253b31bc19a0a5c7381b3c4",
+    "requirements-lock.txt": "284d7ea71907659461a8b1bb7e8db5a3a59982162aa427375990362882178e11",
+    "requirements-qa.txt": "6cfb4b2eceb20c54e20dac333338768446e5cd08a24b220952b722bee90901e5",
+    "research/locality_protocol.md": "a70cafc982eb5034c1b3fad97370e78a6c7df5be2a65768e504f0c1d26973fff",
+    "research/main_experiment_manifest.json": "9b01f38dbd626c6e995423a0ad4e0a63610b6641d3ac8c7b0062b30dc9838c47",
+    "research/main_experiment_protocol.md": "dbde0d8ecffb0ecad62d28f7a45cabef43997a3eed2f296606e8a0b45aeaabcd",
+    "research/method.md": "14dce76287345022d05c96e7341413a377eac512968322b5f8fc480d4466855d",
+    "research/mutation_protocol.md": "a36214180ded15960fd1d5de6278f48a257be9ddaf3dce4ab95af854a113b3a6",
+    "research/qa_pilot_protocol.md": "cb77709de505af9e96f7f75c108478b2ee77996279eff01b66d76e73bebd388d",
+    "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+    "scripts/baseline_answer_check.py": "056e5daf3b931bdd24c1363b9eb6d98c63963022930daf88d9c3bdcdc4937948",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/compare_parsers.py": "dca4ef1c28cbad42763bf491a4f11f875257cec5e7561b088e8d95b7006c6690",
+    "scripts/compare_placement.py": "f59ca495397f5a2e7995f7777354f0a88b5cfa4a2b29e2464437884f52c50ce3",
+    "scripts/confirm_parsers.py": "f00e4ff74b49d6117c80e2d720f3714090a41099b7993f80fca47a8fcd25b1eb",
+    "scripts/evaluate_generator.py": "c17a106aa3fe5b808c00f7c185d7c508f4b6af7ab6203947f45ea581bdfff199",
+    "scripts/evaluate_parsers.py": "1e3afd4c177551b95c0744254d02b0809dafcdcfce737bde658c7f98193bae7f",
+    "scripts/generate_ext.py": "8ee6f1b8a15053340fbf49d741a61acfdd488059faa00523279e05a24d1d4702",
+    "scripts/generate_qa.py": "4b92fdc56056e95651383d2e286aee410e4685eabd7cbcf02c3349f56f8cd79e",
+    "scripts/ingest_blind_review.py": "7d733bcab113c20301bc5dd514c3ed26c824436cb9d54c28822a32ae8cf017c5",
+    "scripts/locality_experiment.py": "e8fee0c051fef781f05861ad2ace695677b39a8d4b6dbbef11f892db5c33f22d",
+    "scripts/main_experiment.py": "972a4f1c0033180af87a8bc91ca7347fbf63363e6722356ed897a332b345e75d",
+    "scripts/measure_resources.py": "100d0778fabdc1399fd1d7c8b789631b55d456a63cc5d48e2afb89db3555caf2",
+    "scripts/mutation_checker.py": "278c8a8b9e011088ab9d042227e8509ecab0914105a3e659802591408c40254c",
+    "scripts/prepare_blind_review.py": "5a5e0f105d5bbec5ae12603f0bd9cdc3125905cd7c9db1597a93dc55ccfbb42d",
+    "scripts/prepare_review.py": "e5d55a8b7b14215949048c6ab594bae3e7447327eaee153eecc72654e192b43d",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52",
+    "scripts/review_selection.py": "492768b9bc38b659280cdbdc9bbb183d80643c3cc04c20af4264dbeef326597d",
+    "scripts/summarize_evidence.py": "82291594c8bd59ed9e47a65a82e1526a19a511dfaa4bbbf819ac9d40b421811f",
+    "scripts/validate_admissibility.py": "bd2cf273de66a6eb558a270b4a0aef411118fa7284e6f98840bd4a1fdd305327",
+    "tests/test_locality.py": "986b2471b7d17841162be9eb9b104a7f90e083053f101eac039888c8e0e62980",
+    "tests/test_mutation.py": "f2665989a1ece0027057b34829a98d619d062e0418b29a0f63c167e57b6d76ba",
+    "tests/test_qa_pilot.py": "2964c816c94e984d582ab54be5fe3dffd6fc177ac9e8b5da0ffdc9a40ff750cb"
+  },
+  "clean_install": {
+    "checked_at_utc": "2026-09-23T21:42:15.997287+00:00",
+    "task": "PLAN.md Z1",
+    "note": "Top-level 'tests', 'files' and 'progress_estimate_percent' are the 2026-09-22 snapshot and are left unchanged; hashes in 'files' predate this check.",
+    "interpreters": {
+      "primary": {
+        "path": "C:/Users/пк/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+        "python": "3.12.14",
+        "tests": {
+          "run": 105,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "seconds": 43.8
+        }
+      },
+      "venv": {
+        "path": ".venv/Scripts/python.exe",
+        "created_with": "python -m venv .venv (system Python 3.12.1)",
+        "python": "3.12.1",
+        "install": "pip install -r requirements-audit.txt ufal.udpipe==1.4.0.1",
+        "pip_check": "no broken requirements",
+        "tests": {
+          "run": 105,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "seconds": 41.1
+        }
+      },
+      "lock_only_throwaway_venv": {
+        "python": "3.12.1",
+        "install": "pip install -r requirements-lock.txt",
+        "pip_check": "no broken requirements",
+        "freeze_equals_lock": true,
+        "tests": {
+          "run": 105,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "seconds": 42.1
+        }
+      }
+    },
+    "readme_demos_from_venv": {
+      "output_dir": ".cache/z1_venv (not kept as evidence; historical outputs untouched)",
+      "compared_with": [
+        "outputs/generator/demo",
+        "outputs/generator/annotations_demo",
+        "outputs/generator/checked_demo"
+      ],
+      "records_equal_except_run_and_record_sha256": true,
+      "summaries_equal": true,
+      "allowed_exports_equal": true,
+      "manifest_differences": [
+        "python (3.12.1 vs 3.12.14), which changes run_sha256/record_sha256 only"
+      ],
+      "code_sha256_equal_to_stored_manifests": true,
+      "check_qa_export": {
+        "demo": {
+          "records": 3,
+          "annotations": 3,
+          "formal_checks_passed": true
+        },
+        "annotations_demo": {
+          "records": 2,
+          "annotations": 5,
+          "formal_checks_passed": true
+        }
+      },
+      "timing_seconds": {
+        "demo": 1.1,
+        "annotations_demo": 0.8,
+        "checked_demo_subtree": 4.6
+      },
+      "caveat": "README command for checked_demo omits --source-reviews; the stored checked_demo was produced with them. With them the result is identical; without them one source changes DEFER->NO_CANDIDATE (source review state, not a generator change)."
+    },
+    "dependency_fixes": {
+      "requirements-audit.txt": {
+        "added": [
+          "ufal.udpipe==1.4.0.1"
+        ],
+        "reason": "UDPipe tests skip only when the model file is absent; with .cache/udpipe/ present they import ufal.udpipe, so the package is needed for a green test run.",
+        "sha256": "21f59bea817ea348da3f0e51e23a2c1f9388cd7aa253b31bc19a0a5c7381b3c4"
+      },
+      "requirements-lock.txt": {
+        "added": "new file: full pinned set incl. transitive (pymorphy2, yargy, ipymarkup, DAWG, intervaltree, docopt, requests deps, setuptools)",
+        "sha256": "284d7ea71907659461a8b1bb7e8db5a3a59982162aa427375990362882178e11"
+      }
+    },
+    "udpipe_model": {
+      "path": ".cache/udpipe/russian-syntagrus-ud-2.5-191206.udpipe",
+      "sha256": "16894d425ee328ace668a9d2f7ea5ff945468247d146333e8688f9200fa114e2"
+    }
+  },
+  "history_2026_09_24_phase_a": {
+    "checked_at_utc": "2026-09-24T11:38:28.276003+00:00",
+    "phase": "A completed (PLAN.md З1–З26)",
+    "tests": {
+      "run": 213,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 95.7,
+      "interpreter": ".venv/Scripts/python.exe (Python 3.12.1)"
+    },
+    "progress_estimate_percent": 85,
+    "progress_basis": "Approximate readiness of NIR-1 (program, method, experiment, contribution); phase B (theses, Word report) remains. Not a percentage of passing tests.",
+    "scientific_novelty_confirmed": false,
+    "scientific_contribution_status": "Formulation in research/CONTEXT.md. Certificate property (К1) confirmed on the main experiment; semantic shares are preliminary assistant reviews (independent: false); no independent check; supervisor approval removed as a condition by the user.",
+    "default_behaviour_preserved": {
+      "demo": "tests/test_extended_demo.py pins outputs/generator/demo.jsonl",
+      "checked_demo": "reproduced 24.09.2026 with --parser-check subtree --source-reviews ...: records, summary and export equal; manifest differs only in code hashes and python",
+      "candidates_first_equals_frozen_propose": "tests/test_candidates_mode.py"
+    },
+    "main_experiment": {
+      "protocol": "research/main_experiment_protocol.md",
+      "frozen_sha256": "7e2a27dbdf691b1d6a82d2450facb122e66fc8e6e678e0a011a4f9380b52fb63",
+      "verify": "intact (scripts/main_experiment.py verify, 24.09.2026)",
+      "corpora": {
+        "sberquad": {
+          "questions": 4975,
+          "contexts": 1000
+        },
+        "xquad": {
+          "questions": 1190,
+          "contexts": 240
+        }
+      },
+      "checker_violations_among_allow": 0,
+      "allow_tests": {
+        "sberquad": {
+          "M0": 405,
+          "M1": 844,
+          "M2": 963,
+          "M2+S": 816,
+          "M2+L": 1105
+        },
+        "xquad": {
+          "M0": 174,
+          "M1": 389,
+          "M2": 430,
+          "M2+S": 397,
+          "M2+L": 481
+        }
+      },
+      "context_coverage": {
+        "sberquad": {
+          "M0": {
+            "value": 0.226,
+            "ci95": [
+              0.201,
+              0.252
+            ]
+          },
+          "M1": {
+            "value": 0.351,
+            "ci95": [
+              0.322,
+              0.381
+            ]
+          },
+          "M2": {
+            "value": 0.367,
+            "ci95": [
+              0.338,
+              0.398
+            ]
+          },
+          "M2+S": {
+            "value": 0.321,
+            "ci95": [
+              0.292,
+              0.351
+            ]
+          },
+          "M2+L": {
+            "value": 0.411,
+            "ci95": [
+              0.381,
+              0.442
+            ]
+          }
+        },
+        "xquad": {
+          "M0": {
+            "value": 0.3708,
+            "ci95": [
+              0.3125,
+              0.4333
+            ]
+          },
+          "M1": {
+            "value": 0.5125,
+            "ci95": [
+              0.45,
+              0.575
+            ]
+          },
+          "M2": {
+            "value": 0.5375,
+            "ci95": [
+              0.475,
+              0.6
+            ]
+          },
+          "M2+S": {
+            "value": 0.5083,
+            "ci95": [
+              0.4458,
+              0.5708
+            ]
+          },
+          "M2+L": {
+            "value": 0.5833,
+            "ci95": [
+              0.5208,
+              0.6458
+            ]
+          }
+        }
+      },
+      "plausible_among_allow_assistant_reviews": {
+        "sberquad": {
+          "M0": {
+            "share": 0.8039,
+            "ci95": [
+              0.678,
+              0.9149
+            ],
+            "n": 51
+          },
+          "M1": {
+            "share": 0.8455,
+            "ci95": [
+              0.7686,
+              0.9121
+            ],
+            "n": 110
+          },
+          "M2": {
+            "share": 0.8358,
+            "ci95": [
+              0.7674,
+              0.9023
+            ],
+            "n": 134
+          },
+          "M2+S": {
+            "share": 0.8908,
+            "ci95": [
+              0.8269,
+              0.9483
+            ],
+            "n": 119
+          },
+          "M2+L": {
+            "share": 0.8067,
+            "ci95": [
+              0.7376,
+              0.8726
+            ],
+            "n": 150
+          }
+        },
+        "xquad": {
+          "M0": {
+            "share": 0.8852,
+            "ci95": [
+              0.807,
+              0.9565
+            ],
+            "n": 61
+          },
+          "M1": {
+            "share": 0.8443,
+            "ci95": [
+              0.7655,
+              0.912
+            ],
+            "n": 122
+          },
+          "M2": {
+            "share": 0.8244,
+            "ci95": [
+              0.7424,
+              0.8986
+            ],
+            "n": 131
+          },
+          "M2+S": {
+            "share": 0.8374,
+            "ci95": [
+              0.75,
+              0.9138
+            ],
+            "n": 123
+          },
+          "M2+L": {
+            "share": 0.8333,
+            "ci95": [
+              0.7546,
+              0.906
+            ],
+            "n": 150
+          }
+        }
+      },
+      "controls": {
+        "sberquad": {
+          "DEFER": {
+            "share": 0.6,
+            "ci95": [
+              0.4,
+              0.7917
+            ],
+            "n": 25
+          },
+          "REJECT": {
+            "share": 0.08,
+            "ci95": [
+              0.0,
+              0.2
+            ],
+            "n": 25
+          }
+        },
+        "xquad": {
+          "DEFER": {
+            "share": 0.64,
+            "ci95": [
+              0.4444,
+              0.8261
+            ],
+            "n": 25
+          },
+          "REJECT": {
+            "share": 0.2,
+            "ci95": [
+              0.05,
+              0.375
+            ],
+            "n": 25
+          }
+        }
+      },
+      "criteria": {
+        "К1": "confirmed",
+        "К3": {
+          "sberquad": "confirmed",
+          "xquad": "confirmed"
+        },
+        "К6": {
+          "M0": "confirmed",
+          "M2": "insufficient data"
+        },
+        "К2 M0->M1": {
+          "sberquad": "confirmed",
+          "xquad": "insufficient data"
+        },
+        "К2 M1->M2": {
+          "sberquad": "insufficient data",
+          "xquad": "insufficient data"
+        },
+        "К4": {
+          "sberquad": "confirmed",
+          "xquad": "not shown"
+        },
+        "К5": {
+          "sberquad": "insufficient data",
+          "xquad": "insufficient data"
+        }
+      },
+      "reviews_independent": false,
+      "independent_check": "packet prepared (outputs/blind_review), not filled; the user declined on 24.09.2026"
+    },
+    "files": {
+      "GENERATOR.md": "decdc3ba7d073818f9267e0282f85b79995c492d513c20e4e908d6a87983794f",
+      "PLAN.md": "aa6ee43060bccf59e2fbcac0435a8c51683b766cc335d3b20ff72e1e129408d0",
+      "README.md": "2ff9553afb17ee00f1e1bad325d3034f4ac6e50fda1b991a2479ca4a72db8e02",
+      "data/sberquad_main.jsonl": "e7fbc1e8d041baeb44be3c9d8bc1be2965d36ee8b6a94cf83eab5cb9a0917e08",
+      "data/xquad_ru.jsonl": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+      "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+      "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+      "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+      "nir1/families.py": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c",
+      "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+      "nir1/inputs.py": "503ed8c6f75fe22a3df5089e43859440f28a3b8cec714b93c14c4da944bd4906",
+      "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+      "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+      "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+      "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+      "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+      "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+      "outputs/blind_review/key.json": "79d3b4ca984a166189abb1f98c34ddbecf9af72704474265e4f02e940d4c2671",
+      "outputs/blind_review/packet.md": "f62aef87affb02ca66fb8bb90aa27a4e73fff637d3fcf22f85047d2f7ebe8181",
+      "outputs/main_experiment/review_summary.json": "d826bc75b7b8c6dcb1461d635ccf287167cc79c619a37c2a46c0adebfacb48e9",
+      "outputs/main_experiment/sberquad/reviews.json": "b3de5f9aa290be6f81255e5cb61f2384d986f019d578288cf56804566a1ed5de",
+      "outputs/main_experiment/summary.json": "52fe0452ba5c794fe61b51d8ecadb80add2d08d15e3f8c3d4e8d25ecbfe50791",
+      "outputs/main_experiment/xquad/reviews.json": "c98a31bfedfa8e564b0f8b4af784cea061c05d6a8f4acfc15b5687ddfe18c312",
+      "requirements-audit.txt": "21f59bea817ea348da3f0e51e23a2c1f9388cd7aa253b31bc19a0a5c7381b3c4",
+      "requirements-lock.txt": "284d7ea71907659461a8b1bb7e8db5a3a59982162aa427375990362882178e11",
+      "research/main_experiment_manifest.json": "9b01f38dbd626c6e995423a0ad4e0a63610b6641d3ac8c7b0062b30dc9838c47",
+      "research/main_experiment_protocol.md": "dbde0d8ecffb0ecad62d28f7a45cabef43997a3eed2f296606e8a0b45aeaabcd",
+      "research/method.md": "926951c6900c63c5b12992ad376e9ec7830ea5753480c4ecae0f18f8c48e59cf",
+      "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+      "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+      "scripts/compare_parsers.py": "dca4ef1c28cbad42763bf491a4f11f875257cec5e7561b088e8d95b7006c6690",
+      "scripts/compare_placement.py": "f59ca495397f5a2e7995f7777354f0a88b5cfa4a2b29e2464437884f52c50ce3",
+      "scripts/confirm_parsers.py": "f00e4ff74b49d6117c80e2d720f3714090a41099b7993f80fca47a8fcd25b1eb",
+      "scripts/evaluate_generator.py": "c17a106aa3fe5b808c00f7c185d7c508f4b6af7ab6203947f45ea581bdfff199",
+      "scripts/evaluate_parsers.py": "1e3afd4c177551b95c0744254d02b0809dafcdcfce737bde658c7f98193bae7f",
+      "scripts/generate_qa.py": "4b92fdc56056e95651383d2e286aee410e4685eabd7cbcf02c3349f56f8cd79e",
+      "scripts/ingest_blind_review.py": "7d733bcab113c20301bc5dd514c3ed26c824436cb9d54c28822a32ae8cf017c5",
+      "scripts/main_experiment.py": "972a4f1c0033180af87a8bc91ca7347fbf63363e6722356ed897a332b345e75d",
+      "scripts/measure_resources.py": "100d0778fabdc1399fd1d7c8b789631b55d456a63cc5d48e2afb89db3555caf2",
+      "scripts/prepare_blind_review.py": "5a5e0f105d5bbec5ae12603f0bd9cdc3125905cd7c9db1597a93dc55ccfbb42d",
+      "scripts/prepare_review.py": "e5d55a8b7b14215949048c6ab594bae3e7447327eaee153eecc72654e192b43d",
+      "scripts/review_selection.py": "492768b9bc38b659280cdbdc9bbb183d80643c3cc04c20af4264dbeef326597d",
+      "scripts/summarize_evidence.py": "82291594c8bd59ed9e47a65a82e1526a19a511dfaa4bbbf819ac9d40b421811f",
+      "scripts/validate_admissibility.py": "bd2cf273de66a6eb558a270b4a0aef411118fa7284e6f98840bd4a1fdd305327"
+    }
+  },
+  "history_2026_09_22": {
+    "checked_at_utc": "2026-09-22T11:59:17.773286+00:00",
+    "tests": {
+      "run": 105,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 63.511
+    },
+    "scientific_novelty_confirmed": false,
+    "progress_estimate_percent": 45,
+    "latest_experiment": {
+      "type": "frozen_parser_confirmation",
+      "ranks": [
+        301,
+        500
+      ],
+      "sources": 200,
+      "structurally_eligible": 153,
+      "unique_allowed_texts_reviewed": 31,
+      "control_texts_reviewed": 20,
+      "summary": {
+        "processed": 200,
+        "total": 200,
+        "complete": true,
+        "independent_semantic_validation": false,
+        "methods": {
+          "natasha": {
+            "candidate_states": {
+              "REJECT": 97,
+              "DEFER": 14,
+              "ALLOW": 23
+            },
+            "allowed_contexts": 23,
+            "accepted_judgments": {
+              "PLAUSIBLE": 15,
+              "REVIEW": 7,
+              "REJECT": 1
+            },
+            "plausible_contexts": 15,
+            "transformation_judgments": {
+              "PLAUSIBLE": 17,
+              "REVIEW": 5,
+              "REJECT": 1
+            },
+            "source_judgments": {
+              "PLAUSIBLE": 20,
+              "REVIEW": 3
+            },
+            "dropped_relative_to_natasha": {},
+            "new_relative_to_natasha": {}
+          },
+          "subtree": {
+            "candidate_states": {
+              "REJECT": 97,
+              "DEFER": 17,
+              "ALLOW": 20
+            },
+            "allowed_contexts": 20,
+            "accepted_judgments": {
+              "PLAUSIBLE": 15,
+              "REVIEW": 5
+            },
+            "plausible_contexts": 15,
+            "transformation_judgments": {
+              "PLAUSIBLE": 16,
+              "REVIEW": 4
+            },
+            "source_judgments": {
+              "PLAUSIBLE": 18,
+              "REVIEW": 2
+            },
+            "dropped_relative_to_natasha": {
+              "REJECT": 1,
+              "REVIEW": 2
+            },
+            "new_relative_to_natasha": {}
+          },
+          "subtree_and_attachment": {
+            "candidate_states": {
+              "REJECT": 97,
+              "DEFER": 22,
+              "ALLOW": 15
+            },
+            "allowed_contexts": 15,
+            "accepted_judgments": {
+              "PLAUSIBLE": 12,
+              "REVIEW": 3
+            },
+            "plausible_contexts": 12,
+            "transformation_judgments": {
+              "PLAUSIBLE": 13,
+              "REVIEW": 2
+            },
+            "source_judgments": {
+              "PLAUSIBLE": 14,
+              "REVIEW": 1
+            },
+            "dropped_relative_to_natasha": {
+              "PLAUSIBLE": 3,
+              "REVIEW": 4,
+              "REJECT": 1
+            },
+            "new_relative_to_natasha": {}
+          },
+          "udpipe": {
+            "candidate_states": {
+              "REJECT": 105,
+              "ALLOW": 21,
+              "DEFER": 18
+            },
+            "allowed_contexts": 20,
+            "accepted_judgments": {
+              "PLAUSIBLE": 17,
+              "REVIEW": 3,
+              "REJECT": 1
+            },
+            "plausible_contexts": 16,
+            "transformation_judgments": {
+              "REVIEW": 3,
+              "PLAUSIBLE": 17,
+              "REJECT": 1
+            },
+            "source_judgments": {
+              "PLAUSIBLE": 21
+            },
+            "dropped_relative_to_natasha": {
+              "PLAUSIBLE": 4,
+              "REVIEW": 5,
+              "REJECT": 1
+            },
+            "new_relative_to_natasha": {
+              "PLAUSIBLE": 6,
+              "REJECT": 1,
+              "REVIEW": 1
+            }
+          }
+        },
+        "natasha_input_states": {
+          "ELIGIBLE": 153,
+          "DEFER": 47
+        },
+        "udpipe_input_states": {
+          "ELIGIBLE": 153,
+          "DEFER": 47
+        },
+        "review": {
+          "coverage": {
+            "admitted": 31,
+            "control": 20
+          },
+          "independent": false,
+          "blind": false,
+          "control_judgments": {
+            "REJECT": 18,
+            "REVIEW": 2
+          },
+          "population_recall": null,
+          "source_denominator": 200
+        },
+        "experiment_sha256": "5e1d187e9dc1a5d53ac43647d0cd9a109a325f3f452954d06795dd02d7ad5952",
+        "reviews_sha256": "166bfc3558a9702961012c2979220d4e0951082de9942b319474bdcbdcfb5604"
+      },
+      "integrated_into_main_generator": false,
+      "resumed_after_records": 95
+    },
+    "files": {
+      "GENERATOR.md": "a8ce7c303067d9fc7d1d583245c1c41ac45bea66ee18ab4c62cda5c9427373da",
+      "README.md": "c01588ef35850fb0cc394e049b4a4b03d92cc72f0e316cf8bdacb333e7a4ded6",
+      "data/generator_demo.jsonl": "4e262b7a613d9574a6027b6b1fb99e9d6e8745ee5dca7c7303eae33281a211bf",
+      "data/qa_annotations_demo.json": "2b3f4f2027161441c7544efecf582b6ed4035a62ba2ec9c227d814ce700588fc",
+      "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+      "nir1/generator.py": "68c17ce67390e06f2dc4dbc06df4eb2f3e45d6e65e28f0d7d3992f8671d8b4ae",
+      "nir1/inputs.py": "eced3acc0dc3817278a93dd47d3a757daffe00393dac15f9970f236b150a7e99",
+      "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+      "nir1/quality.py": "e34d12a3cc41f3bd36754a87e7ef83a250b779424720b72c9bcc24c42cf4fccb",
+      "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+      "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+      "outputs/confirmation/input.jsonl": "daa31fd119c8a8d204ed2795a382b90dc996fa66d960b9786b98075f11ee1723",
+      "outputs/confirmation/manifest.json": "f58e48550c813ae18f49f058e4892004ffdda717fb452d9df27edbcbe8884f80",
+      "outputs/confirmation/review_packet.jsonl": "1e5c8f740c6479f039717eb673877b09c21544500bfb2d09eb131840f3de0f77",
+      "outputs/confirmation/review_selection.json": "9e6e12f1c021d17963af7a673c85a9b1bf4918bdbdbea46711a5a8fcda007469",
+      "outputs/confirmation/reviews.json": "166bfc3558a9702961012c2979220d4e0951082de9942b319474bdcbdcfb5604",
+      "outputs/confirmation/run.jsonl": "3ed35f08202c9f459211187d10c1011fb3a4477cfd3614a15464d7c106683f76",
+      "outputs/confirmation/summary.json": "61386d37e387fda3bb52f94125c80871839187d2d3ba6a2618a03230325cd826",
+      "outputs/evidence/summary.json": "7f121e2580c1fc1c5680fe87e375cfd612dae5fba53bffc3d33a19c3657158a2",
+      "outputs/generator/annotations_demo.allowed.jsonl": "489df0b24af8e0db1db708b186041d2e32534c8e628c86d2c62f0672a20aba16",
+      "outputs/generator/annotations_demo.jsonl": "1f16022bcdcc1e10936be4985da00d0d72438cce32e69fcc9835701f5bf23c0e",
+      "outputs/generator/annotations_demo.manifest.json": "468d6a76fc2297a06930db413cd8f983ad75ed28623e4ae674fd6c4ba843afab",
+      "outputs/generator/annotations_demo.review-template.jsonl": "4fdb3fdbb3afd703497a00fefe703de2ff6ee9118af179876e075bffe77f7daf",
+      "outputs/generator/annotations_demo.summary.json": "d88afe8cd85d2dba5604c53a8361bf8e9e3903c26bc5f806eb58dd07e9c778fa",
+      "outputs/generator/checked_demo.allowed.jsonl": "e2cd815bd0529f119b79283009a315675c82870fcb5ead37856b1f2c798aef62",
+      "outputs/generator/checked_demo.jsonl": "8ecd76cda2f44d1df69cb8fbc0553faaec88c507c9b431b49395018b990329a7",
+      "outputs/generator/checked_demo.manifest.json": "e211999060b72dcf10dd6b4760ee6c434f5de98432325bed6d8504b1ac8f0879",
+      "outputs/generator/checked_demo.review-template.jsonl": "085e9efe91c856b4edbbce085eece56254df77f034427c56395614eea3ec1a48",
+      "outputs/generator/checked_demo.summary.json": "3de8f5484588b7a9ec08de9f7ca3e6e45adccad559e957caced1ef7cf3ba04f3",
+      "outputs/generator/demo.allowed.jsonl": "7ff4fc604fc749ffdb883cc429ea5ff1c17b9c3a925c753d6aab1865a16de43e",
+      "outputs/generator/demo.jsonl": "e8eab02eb859514cfe049cb1810942e10c3cdc86f163a340249e460fda25807a",
+      "outputs/generator/demo.manifest.json": "424fdb5e7e8cd0807cbd984b6b8d9b15e8ad29d31bd942732b1116f3ebef6821",
+      "outputs/generator/demo.review-template.jsonl": "f1e255be69d0c0d0a3ce73253a884685a2cc73f495be0ba4c918950d1ccc8bd8",
+      "outputs/generator/demo.summary.json": "cfe5dca44232186c7f9248ec9e591ad0ac3a2cd5b08bd0c52042c138923d5ca0",
+      "outputs/parser_evaluation/input.jsonl": "f8605208e9881cb9a93e6c2e6b55887b752bb2814a66cf842f46107eefea7874",
+      "outputs/parser_evaluation/manifest.json": "be9596f1d2eb7f59114837080d8e03add160cd6522081591bd6b5226d996ad8d",
+      "outputs/parser_evaluation/reviews.json": "a1ea6f040c94e97cd3f366ea75148df6e01ff0190b5a666b1856ce7aefdd7cf6",
+      "outputs/parser_evaluation/run.jsonl": "fa00ed9db39fbb593b6f00189df7db43d3234a0227a18dc224f07922925455c6",
+      "outputs/parser_evaluation/summary.json": "275a08b4a5030366ec8ab289e805b173cec67e4146289c3a39eb5cdc4c9fd56d",
+      "outputs/quality/input.jsonl": "26989958b887ca555045ca912d1d722870e4a1ca9cc784dd5dd3a22059a728c6",
+      "outputs/quality/reviews.json": "df9de17a72af53cc86398c8af4784361fac31d0d5b0dbb028d58e8f0ee4301ea",
+      "outputs/quality/run.allowed.jsonl": "1c54ada3c048fc01a0f8e7ce61e79425cbd61de468b37e0db91eee347a990c4f",
+      "outputs/quality/run.jsonl": "82325ab03aa8a688180a595b0421ec82124ffca249a941648b27f7041b41002d",
+      "outputs/quality/run.manifest.json": "bfed66f73ff48ecd940b5a9c9349ad3ac2ce2225430e1502a12c4044b4fc79f8",
+      "outputs/quality/run.review-template.jsonl": "75882822229f77d098191ed915e4f83a852e690eb8bce93bc7173430fd06daca",
+      "outputs/quality/run.summary.json": "89c022faa1cbe79cd965f4140c3041ccce3e5504ea4fe27ed9584d9f92180949",
+      "outputs/quality/selection.json": "52e79abff44ca9a17b0743f196e3042a4ec8f7aa33e3bde07f93e636591fb7e9",
+      "outputs/second_parser/diagnostic.input.jsonl": "284a437c3e6ec6e263b6d53ee6b1608b871d91b88e817f8d553c120a32fa22ca",
+      "outputs/second_parser/diagnostic.jsonl": "b4b6b9ff7580105cdc51c5c1461b7457693bdff35b07324787ff3d3ff68dd6c0",
+      "outputs/second_parser/diagnostic.manifest.json": "65e359f3949365cb89bcc8a4faafe5d381043dc7324be76b2f1df8093f1ff376",
+      "outputs/second_parser/diagnostic.summary.json": "175539d6ed5f186b68199c382561bce32ca4c157be5e91659ef7dd3211df51c9",
+      "outputs/second_parser/reviews.json": "0ffe17277d8074f4493c556732c8bfbca6065d6a40f52efa19f5f9057d2c2d3e",
+      "requirements-audit.txt": "e38dfc6cf3e230303912aad2631e22b62b01fdd2110d364c83cc44a8ec4218fa",
+      "research/CONTEXT.md": "17022e798fdef34c4613136ac4077b5a05f4f7742ba75e952c80e2895f517d50",
+      "research/admissibility_manifest.json": "321051519cddae68305ed41a53dbf879b4cba9e5a4384ca84f95c42d79904e24",
+      "research/admissibility_protocol.md": "62b89f9a128783c9326a24f37be3d3695ff6ca1fd943f8e4d6809ec30a404191",
+      "research/admissibility_reviews.json": "8b4a97a8a5d073ee6582ba577131392e123474b450116f7b0a25081dd86e965b",
+      "research/generator_evaluation_manifest.json": "f60662245d687284abc4e550317bcd76be25be20c9bd52be05b8672b5fc08ad3",
+      "research/generator_evaluation_protocol.md": "4067e20283b2b843e35c0e87e0e423b8eb77bc5f7da9a76b6678fe93e83a4e00",
+      "research/generator_holdout_reviews.json": "5bfcce7a8aa4456dfed8e9d2a37db12bcd199ff5dfc7fab69f56dee4f883c320",
+      "research/related_work_admissibility.md": "fa7f4a1b08a5be6204e0fc1eef86141f62605ff04d37190632849588e236190f",
+      "research/sberquad_reviews.json": "7e5d348cd03b85a2f6cd83fd12b3c8660c90658b789e57f9c196e3902458adec",
+      "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+      "scripts/check_qa_export.py": "c3e838daff354ba7a1249a030753cf7f8d4c9de14dc3cd6debd751932b840637",
+      "scripts/compare_parsers.py": "dca4ef1c28cbad42763bf491a4f11f875257cec5e7561b088e8d95b7006c6690",
+      "scripts/compare_placement.py": "f59ca495397f5a2e7995f7777354f0a88b5cfa4a2b29e2464437884f52c50ce3",
+      "scripts/confirm_parsers.py": "f00e4ff74b49d6117c80e2d720f3714090a41099b7993f80fca47a8fcd25b1eb",
+      "scripts/evaluate_generator.py": "c17a106aa3fe5b808c00f7c185d7c508f4b6af7ab6203947f45ea581bdfff199",
+      "scripts/evaluate_parsers.py": "1e3afd4c177551b95c0744254d02b0809dafcdcfce737bde658c7f98193bae7f",
+      "scripts/generate_qa.py": "38a89472dbc036aae94d4e0b068c9848f3f4c1c87771454cda74cf313a54c88d",
+      "scripts/prepare_review.py": "e5d55a8b7b14215949048c6ab594bae3e7447327eaee153eecc72654e192b43d",
+      "scripts/summarize_evidence.py": "82291594c8bd59ed9e47a65a82e1526a19a511dfaa4bbbf819ac9d40b421811f",
+      "scripts/validate_admissibility.py": "bd2cf273de66a6eb558a270b4a0aef411118fa7284e6f98840bd4a1fdd305327",
+      "tests/test_admissibility.py": "bc13bf474a88d3a57f560c97e553f8434bbfb9fbfd7b149cd78aa62eebad811f",
+      "tests/test_annotations.py": "99ca374406284e1bf146c88e314d7147b5459d354d0ac83911c93fc158852ca2",
+      "tests/test_audit_sberquad.py": "dc74e0002d484833b58f67246e6b2f36eea737ce2b9acd52ad856c4478c527a8",
+      "tests/test_confirmation.py": "ae2a637a80018cb8bad13009b2792fb422fdbe47e841660ae8370d77af8a5d37",
+      "tests/test_corpus_integrity.py": "ee6d3d4663b930f334a0ccba14c320dd919457ac153a23abb51b943919ce0293",
+      "tests/test_evaluation.py": "fce25d700f354e4c968b507f97d601bcf369d2dd4e0f8f300c608c0eb443d95a",
+      "tests/test_evidence_summary.py": "1f0d040884e8f311b7d45a721bcfa256db258028a9221a794bd9f116de6f113e",
+      "tests/test_generator.py": "724a56cc62103d94886ae9d27639f69bbfae681a150dfc24befab6bbdaf50952",
+      "tests/test_parser_check.py": "f19523a1574c2e154b0d436e45d7cb521ac7f9a4443ef2b7f866b1cbbd434cb9",
+      "tests/test_parser_evaluation.py": "647c81366fb632d4e79f776c57abd18da8653294144223dd8f39ce6d2bf72879",
+      "tests/test_placement.py": "bf563c89a3f021e125225e256c54185ea0b7a201d53c282a61a7a7dda5140c4a",
+      "tests/test_quality.py": "e35eb98c7e4b616c4e002fff0330e1cee4f8c245ff6a2e713a827911980327bf",
+      "tests/test_second_parser.py": "22a323191ca8f0c7e659c58cd9ef16c04990c3da8b029b156d950f0e03961929"
+    },
+    "latest_fresh_corpus_experiment": {
+      "type": "frozen_parser_confirmation",
+      "ranks": [
+        301,
+        500
+      ],
+      "sources": 200,
+      "structurally_eligible": 153,
+      "unique_allowed_texts_reviewed": 31,
+      "control_texts_reviewed": 20,
+      "summary": {
+        "processed": 200,
+        "total": 200,
+        "complete": true,
+        "independent_semantic_validation": false,
+        "methods": {
+          "natasha": {
+            "candidate_states": {
+              "REJECT": 97,
+              "DEFER": 14,
+              "ALLOW": 23
+            },
+            "allowed_contexts": 23,
+            "accepted_judgments": {
+              "PLAUSIBLE": 15,
+              "REVIEW": 7,
+              "REJECT": 1
+            },
+            "plausible_contexts": 15,
+            "transformation_judgments": {
+              "PLAUSIBLE": 17,
+              "REVIEW": 5,
+              "REJECT": 1
+            },
+            "source_judgments": {
+              "PLAUSIBLE": 20,
+              "REVIEW": 3
+            },
+            "dropped_relative_to_natasha": {},
+            "new_relative_to_natasha": {}
+          },
+          "subtree": {
+            "candidate_states": {
+              "REJECT": 97,
+              "DEFER": 17,
+              "ALLOW": 20
+            },
+            "allowed_contexts": 20,
+            "accepted_judgments": {
+              "PLAUSIBLE": 15,
+              "REVIEW": 5
+            },
+            "plausible_contexts": 15,
+            "transformation_judgments": {
+              "PLAUSIBLE": 16,
+              "REVIEW": 4
+            },
+            "source_judgments": {
+              "PLAUSIBLE": 18,
+              "REVIEW": 2
+            },
+            "dropped_relative_to_natasha": {
+              "REJECT": 1,
+              "REVIEW": 2
+            },
+            "new_relative_to_natasha": {}
+          },
+          "subtree_and_attachment": {
+            "candidate_states": {
+              "REJECT": 97,
+              "DEFER": 22,
+              "ALLOW": 15
+            },
+            "allowed_contexts": 15,
+            "accepted_judgments": {
+              "PLAUSIBLE": 12,
+              "REVIEW": 3
+            },
+            "plausible_contexts": 12,
+            "transformation_judgments": {
+              "PLAUSIBLE": 13,
+              "REVIEW": 2
+            },
+            "source_judgments": {
+              "PLAUSIBLE": 14,
+              "REVIEW": 1
+            },
+            "dropped_relative_to_natasha": {
+              "PLAUSIBLE": 3,
+              "REVIEW": 4,
+              "REJECT": 1
+            },
+            "new_relative_to_natasha": {}
+          },
+          "udpipe": {
+            "candidate_states": {
+              "REJECT": 105,
+              "ALLOW": 21,
+              "DEFER": 18
+            },
+            "allowed_contexts": 20,
+            "accepted_judgments": {
+              "PLAUSIBLE": 17,
+              "REVIEW": 3,
+              "REJECT": 1
+            },
+            "plausible_contexts": 16,
+            "transformation_judgments": {
+              "REVIEW": 3,
+              "PLAUSIBLE": 17,
+              "REJECT": 1
+            },
+            "source_judgments": {
+              "PLAUSIBLE": 21
+            },
+            "dropped_relative_to_natasha": {
+              "PLAUSIBLE": 4,
+              "REVIEW": 5,
+              "REJECT": 1
+            },
+            "new_relative_to_natasha": {
+              "PLAUSIBLE": 6,
+              "REJECT": 1,
+              "REVIEW": 1
+            }
+          }
+        },
+        "natasha_input_states": {
+          "ELIGIBLE": 153,
+          "DEFER": 47
+        },
+        "udpipe_input_states": {
+          "ELIGIBLE": 153,
+          "DEFER": 47
+        },
+        "review": {
+          "coverage": {
+            "admitted": 31,
+            "control": 20
+          },
+          "independent": false,
+          "blind": false,
+          "control_judgments": {
+            "REJECT": 18,
+            "REVIEW": 2
+          },
+          "population_recall": null,
+          "source_denominator": 200
+        },
+        "experiment_sha256": "5e1d187e9dc1a5d53ac43647d0cd9a109a325f3f452954d06795dd02d7ad5952",
+        "reviews_sha256": "166bfc3558a9702961012c2979220d4e0951082de9942b319474bdcbdcfb5604"
+      },
+      "integrated_into_main_generator": false,
+      "resumed_after_records": 95
+    },
+    "latest_stage": {
+      "type": "multiple_annotations_and_standalone_handoff",
+      "new_contexts_used": 0,
+      "all_used_ranks": [
+        1,
+        500
+      ],
+      "scientific_novelty_confirmed": false,
+      "supported_inputs": [
+        "flat_qa_jsonl",
+        "grouped_context_qas_jsonl",
+        "squad_json"
+      ],
+      "all_questions_expanded": true,
+      "all_answer_annotations_preserved_or_explicitly_deferred": true,
+      "proposal_anchor": "first_annotation_sentence_only",
+      "unanswerable_supported": false,
+      "export_schema": "qa_handoff",
+      "stdlib_consumer": "scripts/check_qa_export.py",
+      "isolated_consumer_test": true,
+      "demo": {
+        "input_questions": 4,
+        "allowed": 2,
+        "deferred": 2,
+        "exported_annotations": 5,
+        "resumed_after_records": 1
+      },
+      "historical_experiments_unchanged": true,
+      "remaining": [
+        "bounded_memory_batch_processing",
+        "resource_measurements",
+        "clean_environment_setup",
+        "final_corpus_evaluation",
+        "scientific_contribution_validation"
+      ],
+      "next_step": "Measure resources on 100 previously inspected contexts, then implement bounded-memory batch processing before reserved evaluation data."
+    },
+    "progress_basis": "Approximate assessment of the complete NIR-1 product, empirical validation and scientific contribution; prior 60% estimate overstated prototype readiness. Not a percentage of passing tests."
+  }
+}

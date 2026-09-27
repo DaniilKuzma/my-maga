@@ -1,0 +1,68 @@
+{
+  "reviewer": "assistant",
+  "independent": false,
+  "blind": false,
+  "coverage": "All unique texts automatically allowed by either method; rejected/deferred pool NOT comprehensively semantically annotated",
+  "reviews": {
+    "cda7299106ee470f2a8e413b9ed965c829694b1416d9e37f41041ce0d9b0caeb": {
+      "source_sha256": "60c0d405fec8595df30488b187555ae145e1ec45b04714db095e7dbe1cebfd3a",
+      "qa_id": 22868,
+      "status": "REJECT",
+      "note": "От имени Араго оторвано относительное придаточное: после «работы … относятся» остаётся «который заметил». Ответ сохранён, грамматика нарушена.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "0805efbd4b1b3d187ebdf40628d10b3712c470a22138473c19d252eb53a74960": {
+      "source_sha256": "a868da6888e4527d045a5f9d80c7b8580a525441a0b31e62b91d80e24fabd308",
+      "qa_id": 57412,
+      "status": "REJECT",
+      "note": "Обычное обозначение «Богиня» осталось с прописной буквы внутри предложения; parser POS=PROPN не обеспечил корректный регистр. Для готового текста нужна правка.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "66ecc843e0899c5996882bae391e238d89bbafd615db4b771620c84d3f29e3ae": {
+      "source_sha256": "2f73b78c5ce58f7d391a0f06af66bab817e6e0b296fd5c99605364556bffa4a3",
+      "qa_id": 35286,
+      "status": "PLAUSIBLE",
+      "note": "Перенос подлежащего «суд» перед обстоятельством не меняет условие и предписанное действие; ответ целиком сохранён.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "2683c882879a959507be2d99b0de8c1622309ba705d9d0e4bc7660367f58dc13": {
+      "source_sha256": "23409fa26a3c310e1f9ffbc7c80dc540aa58be6c10de57d737244c16e8046b8a",
+      "qa_id": 16678,
+      "status": "REVIEW",
+      "note": "Факты и ответ сохранены, но препозиция длинного дополнения внутри причастного оборота («Японией, индустриализацию … начавшей») стилистически тяжела. Надёжное улучшение не подтверждено.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "9dbd8b8e4ff4c68e7223c34b437495eec3b779867fc2a86f2089cc58eb6a9b7d": {
+      "source_sha256": "154c4743a3d69846e030cc9ddf231f1c927bdb6ca6f3be171d79505d0c9772e2",
+      "qa_id": 23811,
+      "status": "PLAUSIBLE",
+      "note": "Перенос «следующее» сохраняет ввод перечисления и утверждение о субсидиарности обычая; порядок отмеченный, но приемлемый.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "8dd8121544bfea9f24264279866726bfd8f3162b4ebcd98a92be6974cc7c31a9": {
+      "source_sha256": "d5d60ff96b7602a6bd6bbe7c4356a859d95debb5196cfc64034fe403775276b8",
+      "qa_id": 52394,
+      "status": "PLAUSIBLE",
+      "note": "Дата перемещена после подлежащего перед «попал»; событие, год и конкретный ответ сохранены.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    }
+  },
+  "accepted_judgments": {
+    "fixed": {
+      "REJECT": 2,
+      "PLAUSIBLE": 3
+    },
+    "placement": {
+      "REJECT": 1,
+      "PLAUSIBLE": 2,
+      "REVIEW": 1
+    }
+  },
+  "conclusion": "No demonstrated improvement of insertion-position selection: one new uncertain case, one bad and one plausible baseline acceptance deferred by ordinary tree-validity guard. Scientific novelty unconfirmed."
+}

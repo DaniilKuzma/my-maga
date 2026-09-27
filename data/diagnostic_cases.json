@@ -1,0 +1,1808 @@
+{
+  "schema_version": "0.1",
+  "created_on": "2026-09-20",
+  "purpose": "Диагностические примеры для обсуждения требований к генератору русскоязычных extractive-QA тестов",
+  "provenance": "Все примеры специально составлены ассистентом; не извлечены из корпуса и не сгенерированы работающим преобразователем",
+  "assessment_status": "Предварительные аналитические решения ассистента; проверка пользователем не проводилась",
+  "offset_convention": "Нулевые полуоткрытые символьные интервалы [start, end) в кодовых точках Unicode; не байты и не индексы токенов модели",
+  "protocol": "Вопрос неизменен; переносится конкретный исходный размеченный ответ; альтернативный более короткий ответ автоматически не подставляется",
+  "cases": [
+    {
+      "id": "D01",
+      "title": "Перемещение времени вне ответа",
+      "family": "time_group_move",
+      "question": "Что подписал Иван?",
+      "states": [
+        {
+          "text": "Вчера Иван подписал договор.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 0,
+            "start": 20,
+            "end": 27
+          }
+        },
+        {
+          "text": "Иван вчера подписал договор.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 0,
+            "start": 20,
+            "end": 27
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "В данном изолированном предложении сохраняются событие, участники и время; коммуникативный акцент не входит в проверяемую инвариантность.",
+      "required_checks": [
+        "clause_boundary",
+        "attachment_preservation",
+        "answer_alignment"
+      ],
+      "research_note": "Это контроль исправной реализации. Сам по себе пример не требует нового метода. Позиция ответа здесь может остаться прежней, несмотря на перестановку других слов."
+    },
+    {
+      "id": "D02",
+      "title": "Перенос ответа целиком и изменение регистра",
+      "family": "time_group_move",
+      "question": "Когда компания открыла завод?",
+      "states": [
+        {
+          "text": "В 2010 году компания открыла завод.",
+          "answer": {
+            "text": "В 2010 году",
+            "occurrence": 0,
+            "start": 0,
+            "end": 11
+          }
+        },
+        {
+          "text": "Компания открыла завод в 2010 году.",
+          "answer": {
+            "text": "в 2010 году",
+            "occurrence": 0,
+            "start": 23,
+            "end": 34
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Перемещена целая временная группа при одном событии. Начальная прописная буква стала строчной; текст эталона нужно обновить вместе с координатами.",
+      "required_checks": [
+        "group_integrity",
+        "attachment_preservation",
+        "case_change",
+        "answer_alignment"
+      ],
+      "research_note": "Точный поиск старой строки чувствителен к регистру, но обычный перенос по журналу правок способен решить задачу. Это не доказательство преимущества предлагаемого метода."
+    },
+    {
+      "id": "D03",
+      "title": "Повторяющийся текст ответа",
+      "family": "argument_group_move",
+      "question": "Что проверил Пётр?",
+      "states": [
+        {
+          "text": "Иван подписал договор, а Пётр проверил договор.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 1,
+            "start": 39,
+            "end": 46
+          }
+        },
+        {
+          "text": "Иван договор подписал, а Пётр проверил договор.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 1,
+            "start": 39,
+            "end": 46
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Изменён порядок слов в первой части, тогда как эталон связан со вторым вхождением слова «договор». Перенос должен сохранять соответствующее вхождение.",
+      "required_checks": [
+        "clause_boundary",
+        "entity_occurrence_identity",
+        "answer_alignment"
+      ],
+      "research_note": "При оценке ответа только по строке оба вхождения дают одинаковое значение. Неверный span является дефектом разметки, но не автоматически отдельной ошибкой модели. Координация может не поддерживаться первой версией генератора."
+    },
+    {
+      "id": "D04",
+      "title": "Перестановка дополнения при явных падежах",
+      "family": "argument_group_move",
+      "question": "Кого похвалила Мария?",
+      "states": [
+        {
+          "text": "Мария похвалила Анну.",
+          "answer": {
+            "text": "Анну",
+            "occurrence": 0,
+            "start": 16,
+            "end": 20
+          }
+        },
+        {
+          "text": "Анну похвалила Мария.",
+          "answer": {
+            "text": "Анну",
+            "occurrence": 0,
+            "start": 0,
+            "end": 4
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Субъект и объект сохраняются благодаря неизменным формам и явно различимым падежам. Различия акцента не интерпретируются как смена участников события.",
+      "required_checks": [
+        "role_preservation",
+        "morphology",
+        "answer_alignment"
+      ],
+      "research_note": "Нельзя распространять решение на все имена и существительные: при совпадении форм падежей порядок слов может сильнее влиять на интерпретацию."
+    },
+    {
+      "id": "D05",
+      "title": "Залог и изменённая словоформа ответа",
+      "family": "active_passive",
+      "question": "Кто похвалил Анну?",
+      "states": [
+        {
+          "text": "Мария похвалила Анну.",
+          "answer": {
+            "text": "Мария",
+            "occurrence": 0,
+            "start": 0,
+            "end": 5
+          }
+        },
+        {
+          "text": "Анна была похвалена Марией.",
+          "answer": {
+            "text": "Марией",
+            "occurrence": 0,
+            "start": 20,
+            "end": 26
+          }
+        }
+      ],
+      "provisional_decision": "REVIEW",
+      "reason": "В обычном чтении участники события сохранены, но новая извлечённая форма «Марией» должна быть явно разрешена протоколом ответа на вопрос «Кто?». Нужно проверить условия залогового преобразования и трактовку эталона.",
+      "required_checks": [
+        "voice_role_mapping",
+        "morphology",
+        "tense_aspect",
+        "changed_answer_form_policy",
+        "answer_alignment"
+      ],
+      "research_note": "Ответ нового состояния — кандидат, не независимо подтверждённый эталон. Для первой версии автоматический приём отложить. При одобрении extractive-протокола с такой формой пример может стать допустимым."
+    },
+    {
+      "id": "D06",
+      "title": "Разрыв многословного ответа",
+      "family": "partial_group_move",
+      "question": "Что прочитал Иван?",
+      "states": [
+        {
+          "text": "Иван прочитал интересную книгу.",
+          "answer": {
+            "text": "интересную книгу",
+            "occurrence": 0,
+            "start": 14,
+            "end": 30
+          }
+        },
+        {
+          "text": "Интересную Иван прочитал книгу.",
+          "answer": null,
+          "mapped_answer_fragments": [
+            {
+              "text": "Интересную",
+              "occurrence": 0,
+              "start": 0,
+              "end": 10
+            },
+            {
+              "text": "книгу",
+              "occurrence": 0,
+              "start": 25,
+              "end": 30
+            }
+          ]
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "first_invalid_step": 1,
+      "reason": "Исходный ответ больше не является одним непрерывным фрагментом. Отклонение относится к выбранному протоколу переноса конкретного ответа.",
+      "required_checks": [
+        "group_integrity",
+        "answer_contiguity"
+      ],
+      "research_note": "Возможный короткий ответ «книгу» нельзя молча объявить перенесённой исходной разметкой. Предложение стилистически маркировано, но вопрос не становится автоматически неразрешимым."
+    },
+    {
+      "id": "D07",
+      "title": "Смена области действия слова только",
+      "family": "focus_particle_move",
+      "question": "Кто подписал договор?",
+      "states": [
+        {
+          "text": "Только Иван подписал договор.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 7,
+            "end": 11
+          }
+        },
+        {
+          "text": "Иван подписал только договор.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 0,
+            "end": 4
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "first_invalid_step": 1,
+      "reason": "Ответ на выбранный вопрос сохранился, но ограничение «только» перенесено с участника на объект. Существенное содержание изменилось.",
+      "required_checks": [
+        "focus_scope"
+      ],
+      "research_note": "Доказывает логическую недостаточность одного сохранённого ответа. Не доказывает преимущество сложного метода над разумным базовым запретом на перемещение частицы."
+    },
+    {
+      "id": "D08",
+      "title": "Удаление отрицания",
+      "family": "negation_delete",
+      "question": "Кто не подписал договор?",
+      "states": [
+        {
+          "text": "Иван не подписал договор.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 0,
+            "end": 4
+          }
+        },
+        {
+          "text": "Иван подписал договор.",
+          "answer": null
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "first_invalid_step": 1,
+      "reason": "Изменена полярность утверждения. Наличие имени в итоговом тексте не делает его правильным ответом на прежний вопрос.",
+      "required_checks": [
+        "negation_preservation",
+        "question_answer_relation"
+      ],
+      "research_note": "Негативный контроль. Удаление отрицания не входит в предлагаемые допустимые операции генератора."
+    },
+    {
+      "id": "D09",
+      "title": "Перестановка ролей участников",
+      "family": "role_swap",
+      "question": "Кто похвалил Анну?",
+      "states": [
+        {
+          "text": "Мария похвалила Анну.",
+          "answer": {
+            "text": "Мария",
+            "occurrence": 0,
+            "start": 0,
+            "end": 5
+          }
+        },
+        {
+          "text": "Анна похвалила Марию.",
+          "answer": null
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "first_invalid_step": 1,
+      "reason": "Сохранились леммы участников, но изменились направление отношения и их роли. Это другое утверждение.",
+      "required_checks": [
+        "role_preservation",
+        "morphology",
+        "question_answer_relation"
+      ],
+      "research_note": "Совпадение лемм и наличие взаимно однозначного отображения сущностей недостаточны. Случай намеренно отрицательный и не является естественной ошибкой уже работающего генератора."
+    },
+    {
+      "id": "D10",
+      "title": "Перенос времени между главным и придаточным",
+      "family": "cross_clause_time_move",
+      "question": "Кто сообщил о подписании договора?",
+      "states": [
+        {
+          "text": "Вчера Иван сообщил, что Пётр подписал договор.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 6,
+            "end": 10
+          }
+        },
+        {
+          "text": "Иван сообщил, что вчера Пётр подписал договор.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 0,
+            "end": 4
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "first_invalid_step": 1,
+      "reason": "Время сообщения заменено временем подписания. Эти утверждения не эквивалентны, хотя ответ на вопрос о сообщившем лице сохраняется.",
+      "required_checks": [
+        "clause_boundary",
+        "attachment_preservation"
+      ],
+      "research_note": "Для первой версии достаточно запрещать перенос через границу клаузы. Более сложный контроль оправдан только если он позволяет обоснованно расширить охват."
+    },
+    {
+      "id": "D11",
+      "title": "Неоднозначное присоединение предложной группы",
+      "family": "prepositional_group_move",
+      "question": "Кого видел Иван?",
+      "states": [
+        {
+          "text": "Иван видел Петра с биноклем.",
+          "answer": {
+            "text": "Петра",
+            "occurrence": 0,
+            "start": 11,
+            "end": 16
+          }
+        },
+        {
+          "text": "С биноклем Иван видел Петра.",
+          "answer": {
+            "text": "Петра",
+            "occurrence": 0,
+            "start": 22,
+            "end": 27
+          }
+        }
+      ],
+      "provisional_decision": "REVIEW",
+      "reason": "Исходный текст допускает разные присоединения группы «с биноклем». Перестановка может изменить предпочтительную интерпретацию; без дополнительного контекста нельзя уверенно признать инвариантность.",
+      "required_checks": [
+        "attachment_ambiguity",
+        "scope_support"
+      ],
+      "research_note": "REVIEW означает отказ от автоматического приёма в первой версии. Единственный разбор одного парсера не доказывает отсутствия неоднозначности."
+    },
+    {
+      "id": "D12",
+      "title": "Перенос времени между сочинёнными частями",
+      "family": "cross_clause_time_move",
+      "question": "Кто приехал?",
+      "states": [
+        {
+          "text": "Иван вчера приехал, а Пётр уехал.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 0,
+            "end": 4
+          }
+        },
+        {
+          "text": "Иван приехал, а Пётр вчера уехал.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 0,
+            "end": 4
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "first_invalid_step": 1,
+      "reason": "Обстоятельство времени перепривязано с приезда Ивана к отъезду Петра. Сохранение ответа «Иван» не сохраняет всё существенное содержание.",
+      "required_checks": [
+        "clause_boundary",
+        "attachment_preservation",
+        "coordination"
+      ],
+      "research_note": "Проверяет другую форму границы клаузы по сравнению с D10. Это не отдельное статистически независимое доказательство пользы того же ограничения."
+    },
+    {
+      "id": "D13",
+      "title": "Допустимая двухшаговая цепочка",
+      "family": "composition",
+      "question": "Кто похвалил Анну?",
+      "states": [
+        {
+          "text": "Вчера Мария похвалила Анну.",
+          "answer": {
+            "text": "Мария",
+            "occurrence": 0,
+            "start": 6,
+            "end": 11
+          }
+        },
+        {
+          "text": "Мария вчера похвалила Анну.",
+          "answer": {
+            "text": "Мария",
+            "occurrence": 0,
+            "start": 0,
+            "end": 5
+          }
+        },
+        {
+          "text": "Анну Мария вчера похвалила.",
+          "answer": {
+            "text": "Мария",
+            "occurrence": 0,
+            "start": 5,
+            "end": 10
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Сначала перемещена временная группа, затем целое дополнение. В изолированном чтении роли и время сохраняются; стилистическая маркированность второго шага отмечается отдельно.",
+      "required_checks": [
+        "per_step_validation",
+        "role_preservation",
+        "attachment_preservation",
+        "answer_alignment"
+      ],
+      "research_note": "Проверяет сопровождение эталона после каждого шага. Отсутствие ошибки на такой цепочке не подтверждает новый способ композиции."
+    },
+    {
+      "id": "D14",
+      "title": "Цепочка с допустимым первым и недопустимым вторым шагом",
+      "family": "composition",
+      "question": "Кто подписал договор?",
+      "states": [
+        {
+          "text": "Вчера только Иван подписал договор.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 13,
+            "end": 17
+          }
+        },
+        {
+          "text": "Только Иван вчера подписал договор.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 7,
+            "end": 11
+          }
+        },
+        {
+          "text": "Иван вчера подписал только договор.",
+          "answer": {
+            "text": "Иван",
+            "occurrence": 0,
+            "start": 0,
+            "end": 4
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "first_invalid_step": 2,
+      "reason": "Первый шаг сохраняет временную привязку и ограничение участника. Второй меняет область действия «только». Ответ одинаков во всех состояниях, но вся цепочка недопустима.",
+      "required_checks": [
+        "per_step_validation",
+        "focus_scope",
+        "first_failure_record"
+      ],
+      "research_note": "Нельзя объявить цепочку корректной по одному конечному совпадению ответа. Проверка простого базового запрета на изменение частицы также должна обнаруживать этот случай."
+    },
+    {
+      "id": "D15",
+      "title": "Обратимость не гарантирует корректность промежуточного шага",
+      "family": "round_trip_negative_control",
+      "question": "Кто похвалил Анну?",
+      "states": [
+        {
+          "text": "Мария похвалила Анну.",
+          "answer": {
+            "text": "Мария",
+            "occurrence": 0,
+            "start": 0,
+            "end": 5
+          }
+        },
+        {
+          "text": "Анна похвалила Марию.",
+          "answer": null
+        },
+        {
+          "text": "Мария похвалила Анну.",
+          "answer": {
+            "text": "Мария",
+            "occurrence": 0,
+            "start": 0,
+            "end": 5
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "first_invalid_step": 1,
+      "reason": "Конечный текст совпал с исходным, однако первый шаг менял роли. Для поэтапно допустимых цепочек это нарушение. Корректный генератор должен остановиться на первом шаге.",
+      "required_checks": [
+        "per_step_validation",
+        "role_preservation",
+        "first_failure_record"
+      ],
+      "research_note": "Искусственная полная трасса нужна для диагностики. Обратимость полезна как проверка реализации, но не доказывает семантическую инвариантность. Одинаковый конечный текст сам по себе не даёт нового воздействия на детерминированную модель."
+    },
+    {
+      "id": "D16",
+      "title": "Источник между запятыми",
+      "family": "source_group_move",
+      "question": "Каким было население города?",
+      "states": [
+        {
+          "text": "Население города, по данным переписи, составляло 5000 человек.",
+          "answer": {
+            "text": "5000 человек",
+            "occurrence": 0,
+            "start": 49,
+            "end": 61
+          }
+        },
+        {
+          "text": "По данным переписи, население города составляло 5000 человек.",
+          "answer": {
+            "text": "5000 человек",
+            "occurrence": 0,
+            "start": 48,
+            "end": 60
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Удаляется одна запятая (перед группой); запятая после группы переходит вместе с ней. Аналитически перестановка допустима, но генератор откладывает понижение регистра нарицательного «Население»: общее консервативное правило всех семей.",
+      "required_checks": [
+        "source_marker",
+        "punctuation_layout",
+        "answer_alignment",
+        "punctuation_certificate"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З9). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_source_family.py.",
+      "generator_expectation": {
+        "status": "DEFER",
+        "reason_codes": [
+          "uncertain_lowercase"
+        ]
+      }
+    },
+    {
+      "id": "D17",
+      "title": "Источник в конце без запятой",
+      "family": "source_group_move",
+      "question": "Каким было население города?",
+      "states": [
+        {
+          "text": "Население города составляло 5000 человек по данным переписи.",
+          "answer": {
+            "text": "5000 человек",
+            "occurrence": 0,
+            "start": 28,
+            "end": 40
+          }
+        },
+        {
+          "text": "По данным переписи, население города составляло 5000 человек.",
+          "answer": {
+            "text": "5000 человек",
+            "occurrence": 0,
+            "start": 48,
+            "end": 60
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Вставляется одна запятая после группы; она перечислена в punctuation_changes.",
+      "required_checks": [
+        "source_marker",
+        "punctuation_layout",
+        "answer_alignment",
+        "punctuation_certificate"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З9). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_source_family.py.",
+      "generator_expectation": {
+        "status": "DEFER",
+        "reason_codes": [
+          "uncertain_lowercase"
+        ]
+      }
+    },
+    {
+      "id": "D18",
+      "title": "«Согласно» в конце после запятой",
+      "family": "source_group_move",
+      "question": "Каким было население города?",
+      "states": [
+        {
+          "text": "Население города составляло 5000 человек, согласно переписи.",
+          "answer": {
+            "text": "5000 человек",
+            "occurrence": 0,
+            "start": 28,
+            "end": 40
+          }
+        },
+        {
+          "text": "Согласно переписи, население города составляло 5000 человек.",
+          "answer": {
+            "text": "5000 человек",
+            "occurrence": 0,
+            "start": 47,
+            "end": 59
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Запятая перед группой переходит после неё; изменений пунктуации нет.",
+      "required_checks": [
+        "source_marker",
+        "punctuation_layout",
+        "answer_alignment",
+        "punctuation_certificate"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З9). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_source_family.py.",
+      "generator_expectation": {
+        "status": "DEFER",
+        "reason_codes": [
+          "uncertain_lowercase"
+        ]
+      }
+    },
+    {
+      "id": "D19",
+      "title": "Перед источником временная группа",
+      "family": "source_group_move",
+      "question": "Сколько человек проживало в городе?",
+      "states": [
+        {
+          "text": "В 2010 году, по данным переписи, в городе проживало 5000 человек.",
+          "answer": {
+            "text": "5000 человек",
+            "occurrence": 0,
+            "start": 52,
+            "end": 64
+          }
+        },
+        {
+          "text": "По данным переписи, в 2010 году в городе проживало 5000 человек.",
+          "answer": {
+            "text": "5000 человек",
+            "occurrence": 0,
+            "start": 51,
+            "end": 63
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Первое слово — предлог, его строчная буква безопасна; контроль исправной работы.",
+      "required_checks": [
+        "source_marker",
+        "punctuation_layout",
+        "answer_alignment",
+        "punctuation_certificate"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З9). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_source_family.py.",
+      "generator_expectation": {
+        "status": "ALLOW",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D20",
+      "title": "Ответ внутри группы источника",
+      "family": "source_group_move",
+      "question": "По данным чего в городе проживало 5000 человек?",
+      "states": [
+        {
+          "text": "В 2010 году, по данным переписи, в городе проживало 5000 человек.",
+          "answer": {
+            "text": "переписи",
+            "occurrence": 0,
+            "start": 23,
+            "end": 31
+          }
+        },
+        {
+          "text": "По данным переписи, в 2010 году в городе проживало 5000 человек.",
+          "answer": {
+            "text": "переписи",
+            "occurrence": 0,
+            "start": 10,
+            "end": 18
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Ответ переносится вместе с группой по карте символов, а не поиском подстроки.",
+      "required_checks": [
+        "source_marker",
+        "punctuation_layout",
+        "answer_alignment",
+        "punctuation_certificate"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З9). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_source_family.py.",
+      "generator_expectation": {
+        "status": "ALLOW",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D21",
+      "title": "Местоимение в группе источника",
+      "family": "source_group_move",
+      "question": "Во сколько обошёлся проект?",
+      "states": [
+        {
+          "text": "Проект, по его словам, обошёлся в 2 миллиона рублей.",
+          "answer": {
+            "text": "в 2 миллиона рублей",
+            "occurrence": 0,
+            "start": 32,
+            "end": 51
+          }
+        },
+        {
+          "text": "По его словам, проект обошёлся в 2 миллиона рублей.",
+          "answer": {
+            "text": "в 2 миллиона рублей",
+            "occurrence": 0,
+            "start": 31,
+            "end": 50
+          }
+        }
+      ],
+      "provisional_decision": "REVIEW",
+      "reason": "«Его» в начале предложения может потерять антецедент из предыдущего контекста; нужна проверка человеком.",
+      "required_checks": [
+        "source_marker",
+        "punctuation_layout",
+        "answer_alignment",
+        "punctuation_certificate"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З9). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_source_family.py.",
+      "generator_expectation": {
+        "status": "DEFER",
+        "reason_codes": [
+          "reference_group",
+          "uncertain_lowercase"
+        ]
+      }
+    },
+    {
+      "id": "D22",
+      "title": "Предложение начинается с союза",
+      "family": "source_group_move",
+      "question": "До скольких сократилось население?",
+      "states": [
+        {
+          "text": "Но население, по данным переписи, сократилось до 5000 человек.",
+          "answer": {
+            "text": "до 5000 человек",
+            "occurrence": 0,
+            "start": 46,
+            "end": 61
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "«По данным переписи, но население…» — союз оказался бы внутри предложения.",
+      "required_checks": [
+        "source_marker",
+        "punctuation_layout",
+        "answer_alignment",
+        "punctuation_certificate"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З9). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_source_family.py.",
+      "generator_expectation": {
+        "status": "REJECT",
+        "reason_codes": [
+          "sentence_initial_conjunction"
+        ]
+      }
+    },
+    {
+      "id": "D23",
+      "title": "Перенос через другой обособленный оборот",
+      "family": "source_group_move",
+      "question": "На сколько выросли цены?",
+      "states": [
+        {
+          "text": "В 2015 году, после реформы, по мнению экспертов, цены выросли на 10 %.",
+          "answer": {
+            "text": "на 10 %",
+            "occurrence": 0,
+            "start": 62,
+            "end": 69
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "Группа пересекала бы запятые другого оборота; пунктуацию такого перемещения метод не восстанавливает.",
+      "required_checks": [
+        "source_marker",
+        "punctuation_layout",
+        "answer_alignment",
+        "punctuation_certificate"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З9). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_source_family.py.",
+      "generator_expectation": {
+        "status": "REJECT",
+        "reason_codes": [
+          "crossed_boundary"
+        ]
+      }
+    },
+    {
+      "id": "D24",
+      "title": "Источник в скобках",
+      "family": "source_group_move",
+      "question": "Каким было население?",
+      "states": [
+        {
+          "text": "Население (по данным переписи) составляло 5000 человек.",
+          "answer": {
+            "text": "5000 человек",
+            "occurrence": 0,
+            "start": 42,
+            "end": 54
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "Поддержаны только окружения «A, G, B», «A, G.» и «A G.»; скобки — другое окружение, кандидат не строится.",
+      "required_checks": [
+        "source_marker",
+        "punctuation_layout",
+        "answer_alignment",
+        "punctuation_certificate"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З9). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_source_family.py.",
+      "generator_expectation": {
+        "status": "NO_CANDIDATE",
+        "reason_codes": [
+          "source_context"
+        ]
+      }
+    },
+    {
+      "id": "D25",
+      "title": "Место после времени, ответ — время",
+      "family": "place_group_move",
+      "question": "Когда родился Линней?",
+      "states": [
+        {
+          "text": "Карл Линней родился в 1707 году в Южной Швеции.",
+          "answer": {
+            "text": "в 1707 году",
+            "occurrence": 0,
+            "start": 20,
+            "end": 31
+          }
+        },
+        {
+          "text": "В Южной Швеции Карл Линней родился в 1707 году.",
+          "answer": {
+            "text": "в 1707 году",
+            "occurrence": 0,
+            "start": 35,
+            "end": 46
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Контроль исправной работы: топоним (Geox), предлог «в» + предложный падеж, глагол не движения.",
+      "required_checks": [
+        "place_detector",
+        "motion_verb",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З10). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_place_family.py.",
+      "generator_expectation": {
+        "status": "ALLOW",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D26",
+      "title": "Ответ совпадает с группой места",
+      "family": "place_group_move",
+      "question": "Где родился Линней?",
+      "states": [
+        {
+          "text": "Карл Линней родился в 1707 году в Южной Швеции.",
+          "answer": {
+            "text": "в Южной Швеции",
+            "occurrence": 0,
+            "start": 32,
+            "end": 46
+          }
+        },
+        {
+          "text": "В Южной Швеции Карл Линней родился в 1707 году.",
+          "answer": {
+            "text": "В Южной Швеции",
+            "occurrence": 0,
+            "start": 0,
+            "end": 14
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Ответ переносится вместе с группой по карте символов.",
+      "required_checks": [
+        "place_detector",
+        "motion_verb",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З10). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_place_family.py.",
+      "generator_expectation": {
+        "status": "ALLOW",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D27",
+      "title": "Источник движения",
+      "family": "place_group_move",
+      "question": "Когда вернулась семья?",
+      "states": [
+        {
+          "text": "Семья вернулась из Лондона в 1925 году.",
+          "answer": {
+            "text": "в 1925 году",
+            "occurrence": 0,
+            "start": 27,
+            "end": 38
+          }
+        },
+        {
+          "text": "Из Лондона семья вернулась в 1925 году.",
+          "answer": {
+            "text": "в 1925 году",
+            "occurrence": 0,
+            "start": 27,
+            "end": 38
+          }
+        }
+      ],
+      "provisional_decision": "REVIEW",
+      "reason": "«Из Лондона» при «вернуться» — аргумент направления/источника; перестановка, вероятно, допустима, но метод откладывает её.",
+      "required_checks": [
+        "place_detector",
+        "motion_verb",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З10). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_place_family.py.",
+      "generator_expectation": {
+        "status": "DEFER",
+        "reason_codes": [
+          "uncertain_lowercase",
+          "motion_verb_argument"
+        ]
+      }
+    },
+    {
+      "id": "D28",
+      "title": "Абстрактное «в области»",
+      "family": "place_group_move",
+      "question": "Что он сделал?",
+      "states": [
+        {
+          "text": "В области физики он сделал важное открытие.",
+          "answer": {
+            "text": "важное открытие",
+            "occurrence": 0,
+            "start": 27,
+            "end": 42
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "«Область» без определения с прописной буквы не считается местом; группа не является кандидатом семьи.",
+      "required_checks": [
+        "place_detector",
+        "motion_verb",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З10). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_place_family.py.",
+      "generator_expectation": {
+        "status": "NO_CANDIDATE",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D29",
+      "title": "Имя собственное без прочтения топонима",
+      "family": "place_group_move",
+      "question": "Где об этом говорится?",
+      "states": [
+        {
+          "text": "Об этом подробно говорится в Библии.",
+          "answer": {
+            "text": "в Библии",
+            "occurrence": 0,
+            "start": 27,
+            "end": 35
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "«В Библии» — источник, а не место; у слова нет прочтения Geox.",
+      "required_checks": [
+        "place_detector",
+        "motion_verb",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З10). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_place_family.py.",
+      "generator_expectation": {
+        "status": "NO_CANDIDATE",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D30",
+      "title": "«У» + лицо",
+      "family": "place_group_move",
+      "question": "У кого хранилась картина?",
+      "states": [
+        {
+          "text": "Картина долго хранилась у коллекционера.",
+          "answer": {
+            "text": "у коллекционера",
+            "occurrence": 0,
+            "start": 24,
+            "end": 39
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "«У коллекционера» — обладатель, а не место: слова нет в списке мест.",
+      "required_checks": [
+        "place_detector",
+        "motion_verb",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З10). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_place_family.py.",
+      "generator_expectation": {
+        "status": "NO_CANDIDATE",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D31",
+      "title": "Группа места с придаточным",
+      "family": "place_group_move",
+      "question": "Кто построил дом?",
+      "states": [
+        {
+          "text": "Он жил в доме, который построил в Москве его отец.",
+          "answer": {
+            "text": "его отец",
+            "occurrence": 0,
+            "start": 41,
+            "end": 49
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "Первая группа включает придаточное с запятой; перенос такой группы не поддержан.",
+      "required_checks": [
+        "place_detector",
+        "motion_verb",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З10). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_place_family.py.",
+      "generator_expectation": {
+        "status": "REJECT",
+        "reason_codes": [
+          "group_punctuation",
+          "reference_group",
+          "uncertain_lowercase"
+        ]
+      }
+    },
+    {
+      "id": "D32",
+      "title": "Ложная тревога глагола движения",
+      "family": "place_group_move",
+      "question": "Какие шли бои?",
+      "states": [
+        {
+          "text": "Под Москвой в 1941 году шли тяжёлые бои.",
+          "answer": {
+            "text": "тяжёлые бои",
+            "occurrence": 0,
+            "start": 28,
+            "end": 39
+          }
+        },
+        {
+          "text": "В 1941 году под Москвой шли тяжёлые бои.",
+          "answer": {
+            "text": "тяжёлые бои",
+            "occurrence": 0,
+            "start": 28,
+            "end": 39
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "«Шли бои» — не движение, но словарь глаголов движения этого не различает; известная цена консервативности.",
+      "required_checks": [
+        "place_detector",
+        "motion_verb",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З10). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_place_family.py.",
+      "generator_expectation": {
+        "status": "DEFER",
+        "reason_codes": [
+          "motion_verb_argument"
+        ]
+      }
+    },
+    {
+      "id": "D33",
+      "title": "Уточняющая группа места остаётся",
+      "family": "place_group_move",
+      "question": "Когда родился Линней?",
+      "states": [
+        {
+          "text": "Карл Линней родился в 1707 году в Южной Швеции, в провинции Смоланд.",
+          "answer": {
+            "text": "в 1707 году",
+            "occurrence": 0,
+            "start": 20,
+            "end": 31
+          }
+        }
+      ],
+      "provisional_decision": "REVIEW",
+      "reason": "Приложение «в провинции Смоланд» после переноса могло бы читаться как относящееся к времени. Ожидание генератора пересмотрено после первого прогона: планировался DEFER place_apposition_left_behind, но парсер включил приложение с запятой в группу места, и группа отклонена как содержащая пунктуацию. Детектор приложения проверяется на реальном примере id 9475, где разбор разделяет группы.",
+      "required_checks": [
+        "place_detector",
+        "motion_verb",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З10). Составлено ассистентом, independent: false. generator_expectation закреплено тестом tests/test_place_family.py.",
+      "generator_expectation": {
+        "status": "REJECT",
+        "reason_codes": [
+          "group_punctuation"
+        ]
+      },
+      "expectation_revised": true
+    },
+    {
+      "id": "D34",
+      "title": "Постпозитивное «когда», прочитанное как относительное",
+      "family": "adverbial_clause_swap",
+      "question": "Что подписал Иван?",
+      "states": [
+        {
+          "text": "Иван подписал договор, когда вернулся из командировки.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 0,
+            "start": 14,
+            "end": 21
+          }
+        },
+        {
+          "text": "Когда вернулся из командировки, Иван подписал договор.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 0,
+            "start": 46,
+            "end": 53
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Парсер отнёс придаточное к «договор» (acl:relcl); обстоятельственное прочтение не подтверждено, поэтому DEFER.",
+      "required_checks": [
+        "clause_mark",
+        "clause_layout",
+        "correlative",
+        "pronoun_reference",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З11). Составлено ассистентом, independent: false. Регрессионный пример: предложение проверялось пробным прогоном до записи ожидания; generator_expectation закреплено тестом tests/test_clause_family.py.",
+      "generator_expectation": {
+        "status": "DEFER",
+        "reason_codes": [
+          "parser_disagreement",
+          "clause_attachment"
+        ]
+      }
+    },
+    {
+      "id": "D35",
+      "title": "Условное придаточное впереди",
+      "family": "adverbial_clause_swap",
+      "question": "Когда начнётся экспедиция?",
+      "states": [
+        {
+          "text": "Если погода будет хорошей, экспедиция начнётся в мае.",
+          "answer": {
+            "text": "в мае",
+            "occurrence": 0,
+            "start": 47,
+            "end": 52
+          }
+        },
+        {
+          "text": "Экспедиция начнётся в мае, если погода будет хорошей.",
+          "answer": {
+            "text": "в мае",
+            "occurrence": 0,
+            "start": 20,
+            "end": 25
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Контроль исправной работы: союз становится строчным (SCONJ — безопасно), запятая переносится.",
+      "required_checks": [
+        "clause_mark",
+        "clause_layout",
+        "correlative",
+        "pronoun_reference",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З11). Составлено ассистентом, independent: false. Регрессионный пример: предложение проверялось пробным прогоном до записи ожидания; generator_expectation закреплено тестом tests/test_clause_family.py.",
+      "generator_expectation": {
+        "status": "ALLOW",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D36",
+      "title": "Соотносительное «то»",
+      "family": "adverbial_clause_swap",
+      "question": "Когда начнётся экспедиция?",
+      "states": [
+        {
+          "text": "Если погода будет хорошей, то экспедиция начнётся в мае.",
+          "answer": {
+            "text": "в мае",
+            "occurrence": 0,
+            "start": 50,
+            "end": 55
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "«То экспедиция начнётся в мае, если…» — коррелят пришлось бы удалить; это не поддерживается.",
+      "required_checks": [
+        "clause_mark",
+        "clause_layout",
+        "correlative",
+        "pronoun_reference",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З11). Составлено ассистентом, independent: false. Регрессионный пример: предложение проверялось пробным прогоном до записи ожидания; generator_expectation закреплено тестом tests/test_clause_family.py.",
+      "generator_expectation": {
+        "status": "REJECT",
+        "reason_codes": [
+          "correlative_word"
+        ]
+      }
+    },
+    {
+      "id": "D37",
+      "title": "Нарицательное слово, размеченное как имя собственное",
+      "family": "adverbial_clause_swap",
+      "question": "Какой была погода?",
+      "states": [
+        {
+          "text": "Экспедицию отложили, так как погода была плохой.",
+          "answer": {
+            "text": "плохой",
+            "occurrence": 0,
+            "start": 41,
+            "end": 47
+          }
+        },
+        {
+          "text": "Так как погода была плохой, Экспедицию отложили.",
+          "answer": {
+            "text": "плохой",
+            "occurrence": 0,
+            "start": 20,
+            "end": 26
+          }
+        }
+      ],
+      "provisional_decision": "REVIEW",
+      "reason": "Парсер пометил «Экспедицию» как PROPN, прописная сохранилась внутри предложения; словарная проверка откладывает текст.",
+      "required_checks": [
+        "clause_mark",
+        "clause_layout",
+        "correlative",
+        "pronoun_reference",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З11). Составлено ассистентом, independent: false. Регрессионный пример: предложение проверялось пробным прогоном до записи ожидания; generator_expectation закреплено тестом tests/test_clause_family.py.",
+      "generator_expectation": {
+        "status": "DEFER",
+        "reason_codes": [
+          "capitalization_conflict"
+        ]
+      }
+    },
+    {
+      "id": "D38",
+      "title": "«После того как»",
+      "family": "adverbial_clause_swap",
+      "question": "Что восстановили?",
+      "states": [
+        {
+          "text": "После того как война закончилась, город восстановили.",
+          "answer": {
+            "text": "город",
+            "occurrence": 0,
+            "start": 34,
+            "end": 39
+          }
+        },
+        {
+          "text": "Город восстановили, после того как война закончилась.",
+          "answer": {
+            "text": "Город",
+            "occurrence": 0,
+            "start": 0,
+            "end": 5
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Составной союз разбирается как obl «того» с придаточным; «того» не считается местоимением-отсылкой.",
+      "required_checks": [
+        "clause_mark",
+        "clause_layout",
+        "correlative",
+        "pronoun_reference",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З11). Составлено ассистентом, independent: false. Регрессионный пример: предложение проверялось пробным прогоном до записи ожидания; generator_expectation закреплено тестом tests/test_clause_family.py.",
+      "generator_expectation": {
+        "status": "ALLOW",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D39",
+      "title": "Уступительное «хотя», ответ меняет регистр",
+      "family": "adverbial_clause_swap",
+      "question": "Что состоялось?",
+      "states": [
+        {
+          "text": "Хотя шёл дождь, матч состоялся.",
+          "answer": {
+            "text": "матч",
+            "occurrence": 0,
+            "start": 16,
+            "end": 20
+          }
+        },
+        {
+          "text": "Матч состоялся, хотя шёл дождь.",
+          "answer": {
+            "text": "Матч",
+            "occurrence": 0,
+            "start": 0,
+            "end": 4
+          }
+        }
+      ],
+      "provisional_decision": "ACCEPT",
+      "reason": "Ответ «матч» становится «Матч»: смена регистра перечислена в сертификате.",
+      "required_checks": [
+        "clause_mark",
+        "clause_layout",
+        "correlative",
+        "pronoun_reference",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З11). Составлено ассистентом, independent: false. Регрессионный пример: предложение проверялось пробным прогоном до записи ожидания; generator_expectation закреплено тестом tests/test_clause_family.py.",
+      "generator_expectation": {
+        "status": "ALLOW",
+        "reason_codes": []
+      }
+    },
+    {
+      "id": "D40",
+      "title": "Местоимение: катафора становится анафорой",
+      "family": "adverbial_clause_swap",
+      "question": "Что подписал Иван?",
+      "states": [
+        {
+          "text": "Когда он вернулся, Иван подписал договор.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 0,
+            "start": 33,
+            "end": 40
+          }
+        },
+        {
+          "text": "Иван подписал договор, когда он вернулся.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 0,
+            "start": 14,
+            "end": 21
+          }
+        }
+      ],
+      "provisional_decision": "REVIEW",
+      "reason": "После перестановки «он» естественно читается как «Иван», хотя в исходнике мог относиться к другому лицу.",
+      "required_checks": [
+        "clause_mark",
+        "clause_layout",
+        "correlative",
+        "pronoun_reference",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З11). Составлено ассистентом, independent: false. Регрессионный пример: предложение проверялось пробным прогоном до записи ожидания; generator_expectation закреплено тестом tests/test_clause_family.py.",
+      "generator_expectation": {
+        "status": "DEFER",
+        "reason_codes": [
+          "parser_disagreement",
+          "clause_pronoun"
+        ]
+      }
+    },
+    {
+      "id": "D41",
+      "title": "Предложение начинается с союза",
+      "family": "adverbial_clause_swap",
+      "question": "Что подписал Иван?",
+      "states": [
+        {
+          "text": "Но Иван подписал договор, когда вернулся.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 0,
+            "start": 17,
+            "end": 24
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "«Когда вернулся, но Иван подписал договор» — союз оказался бы внутри.",
+      "required_checks": [
+        "clause_mark",
+        "clause_layout",
+        "correlative",
+        "pronoun_reference",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З11). Составлено ассистентом, independent: false. Регрессионный пример: предложение проверялось пробным прогоном до записи ожидания; generator_expectation закреплено тестом tests/test_clause_family.py.",
+      "generator_expectation": {
+        "status": "REJECT",
+        "reason_codes": [
+          "parser_disagreement",
+          "sentence_initial_conjunction"
+        ]
+      }
+    },
+    {
+      "id": "D42",
+      "title": "Придаточное в середине главного",
+      "family": "adverbial_clause_swap",
+      "question": "Что подписал Иван?",
+      "states": [
+        {
+          "text": "Иван, когда вернулся, подписал договор.",
+          "answer": {
+            "text": "договор",
+            "occurrence": 0,
+            "start": 31,
+            "end": 38
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "Поддержаны только окружения «M, S.» и «S, M.».",
+      "required_checks": [
+        "clause_mark",
+        "clause_layout",
+        "correlative",
+        "pronoun_reference",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З11). Составлено ассистентом, independent: false. Регрессионный пример: предложение проверялось пробным прогоном до записи ожидания; generator_expectation закреплено тестом tests/test_clause_family.py.",
+      "generator_expectation": {
+        "status": "NO_CANDIDATE",
+        "reason_codes": [
+          "clause_layout"
+        ]
+      }
+    },
+    {
+      "id": "D43",
+      "title": "Разрыв «а также» (цена условия)",
+      "family": "locality_boundary",
+      "rule_family": "argument_group_move",
+      "question": "Что появилось в 1880-х?",
+      "states": [
+        {
+          "text": "В 1880-х появились поезда на электричестве, а также появились первые трамваи.",
+          "answer": {
+            "text": "поезда",
+            "occurrence": 0,
+            "start": 19,
+            "end": 25
+          }
+        }
+      ],
+      "provisional_decision": "ALLOW",
+      "reason": "Перестановка «а первые трамваи также появились» грамматична и сохраняет смысл; условие её отсекает, потому что «а также» — одно поддерево. Это известная цена условия.",
+      "required_checks": [
+        "locality_boundary",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З28). Искусственный пример, independent: false. Предложение проверено пробным прогоном до записи ожидания (регрессионный пример); locality_expectation закреплено тестом tests/test_locality.py. Конфигурация: M2 (--candidates all --positions clause, пять семей) + --locality boundary.",
+      "locality_expectation": {
+        "candidate_context": "В 1880-х появились поезда на электричестве, а первые трамваи также появились.",
+        "pre_locality_status": "ALLOW",
+        "status": "REJECT",
+        "applicable": true,
+        "constituents": [
+          "subtree:а"
+        ]
+      }
+    },
+    {
+      "id": "D44",
+      "title": "Вставка внутрь именной группы при ошибке разбора",
+      "family": "locality_boundary",
+      "rule_family": "place_group_move",
+      "question": "Что описал Ланг?",
+      "states": [
+        {
+          "text": "В 1515 году Ланг описал Райсцуг, фуникулёрную рельсовую дорогу в Австрии.",
+          "answer": {
+            "text": "Райсцуг",
+            "occurrence": 0,
+            "start": 24,
+            "end": 31
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "Natasha разбирает «фуникулёрную» как деепричастие-сказуемое; группа места встаёт между определениями и существительным. Поддерево этого не видит, цепочка согласования (pymorphy3) — видит.",
+      "required_checks": [
+        "locality_boundary",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З28). Искусственный пример, independent: false. Предложение проверено пробным прогоном до записи ожидания (регрессионный пример); locality_expectation закреплено тестом tests/test_locality.py. Конфигурация: M2 (--candidates all --positions clause, пять семей) + --locality boundary.",
+      "locality_expectation": {
+        "candidate_context": "В 1515 году Ланг описал Райсцуг, фуникулёрную в Австрии рельсовую дорогу.",
+        "pre_locality_status": "ALLOW",
+        "status": "REJECT",
+        "applicable": true,
+        "constituents": [
+          "agreement:фуникулёрную рельсовую дорогу"
+        ]
+      }
+    },
+    {
+      "id": "D45",
+      "title": "Вставка внутрь сноски",
+      "family": "locality_boundary",
+      "rule_family": "argument_group_move",
+      "question": "Что идёт дальше?",
+      "states": [
+        {
+          "text": "[13] Дальше идут обвинения в адрес Бориса Ефимова во всех грехах.",
+          "answer": {
+            "text": "обвинения в адрес Бориса Ефимова",
+            "occurrence": 0,
+            "start": 17,
+            "end": 49
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "Начало клаузы попадает внутрь скобок сноски «[13]».",
+      "required_checks": [
+        "locality_boundary",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З28). Искусственный пример, independent: false. Предложение проверено пробным прогоном до записи ожидания (регрессионный пример); locality_expectation закреплено тестом tests/test_locality.py. Конфигурация: M2 (--candidates all --positions clause, пять семей) + --locality boundary.",
+      "locality_expectation": {
+        "candidate_context": "[обвинения в адрес Бориса Ефимова 13] Дальше идут во всех грехах.",
+        "pre_locality_status": "DEFER",
+        "status": "REJECT",
+        "applicable": true,
+        "constituents": [
+          "subtree:13"
+        ]
+      }
+    },
+    {
+      "id": "D46",
+      "title": "Наречие при определении вставлено внутрь именной группы",
+      "family": "locality_boundary",
+      "rule_family": "time_group_move",
+      "question": "С чем связывают становление?",
+      "states": [
+        {
+          "text": "Их становление связывают с зарождением буржуазных отношений, формированием ранее модерных наций.",
+          "answer": {
+            "text": "с зарождением буржуазных отношений",
+            "occurrence": 0,
+            "start": 25,
+            "end": 59
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "«ранее» относится к «модерных», а не к сказуемому; после переноса «модерных ранее наций» разрывает согласованную группу.",
+      "required_checks": [
+        "locality_boundary",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З28). Искусственный пример, independent: false. Предложение проверено пробным прогоном до записи ожидания (регрессионный пример); locality_expectation закреплено тестом tests/test_locality.py. Конфигурация: M2 (--candidates all --positions clause, пять семей) + --locality boundary.",
+      "locality_expectation": {
+        "candidate_context": "Их становление связывают с зарождением буржуазных отношений, формированием модерных ранее наций.",
+        "pre_locality_status": "ALLOW",
+        "status": "REJECT",
+        "applicable": true,
+        "constituents": [
+          "agreement:модерных наций"
+        ]
+      }
+    },
+    {
+      "id": "D47",
+      "title": "Вставка на границе именной группы допустима",
+      "family": "locality_boundary",
+      "rule_family": "time_group_move",
+      "question": "Когда завод выпускал станки?",
+      "states": [
+        {
+          "text": "Завод выпускал новые станки в 1990 году.",
+          "answer": {
+            "text": "в 1990 году",
+            "occurrence": 0,
+            "start": 28,
+            "end": 39
+          }
+        }
+      ],
+      "provisional_decision": "ALLOW",
+      "reason": "Позиция после сказуемого совпадает с началом группы «новые станки», а не лежит внутри неё.",
+      "required_checks": [
+        "locality_boundary",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З28). Искусственный пример, independent: false. Предложение проверено пробным прогоном до записи ожидания (регрессионный пример); locality_expectation закреплено тестом tests/test_locality.py. Конфигурация: M2 (--candidates all --positions clause, пять семей) + --locality boundary.",
+      "locality_expectation": {
+        "candidate_context": "Завод выпускал в 1990 году новые станки.",
+        "pre_locality_status": "ALLOW",
+        "status": "ALLOW",
+        "applicable": true,
+        "constituents": []
+      }
+    },
+    {
+      "id": "D48",
+      "title": "Перенос внутри относительного придаточного: исключение для предка сказуемого",
+      "family": "locality_boundary",
+      "rule_family": "time_group_move",
+      "question": "Когда открыли музей?",
+      "states": [
+        {
+          "text": "Музей, который построили в 1990 году, открыли для посетителей в 1995 году.",
+          "answer": {
+            "text": "в 1995 году",
+            "occurrence": 0,
+            "start": 62,
+            "end": 73
+          }
+        }
+      ],
+      "provisional_decision": "ALLOW",
+      "reason": "Позиция лежит внутри поддерева «Музей», но оно содержит сказуемое группы («построили»), поэтому ограничения нет.",
+      "required_checks": [
+        "locality_boundary",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З28). Искусственный пример, independent: false. Предложение проверено пробным прогоном до записи ожидания (регрессионный пример); locality_expectation закреплено тестом tests/test_locality.py. Конфигурация: M2 (--candidates all --positions clause, пять семей) + --locality boundary.",
+      "locality_expectation": {
+        "candidate_context": "Музей, который в 1990 году построили, открыли для посетителей в 1995 году.",
+        "pre_locality_status": "ALLOW",
+        "status": "ALLOW",
+        "applicable": true,
+        "constituents": []
+      }
+    },
+    {
+      "id": "D49",
+      "title": "Вынос группы из её окружения условие не ловит",
+      "family": "locality_boundary",
+      "rule_family": "argument_group_move",
+      "question": "Кто совершил полёт?",
+      "states": [
+        {
+          "text": "В 1961 году советский космонавт Юрий Гагарин совершил первый полёт в космос.",
+          "answer": {
+            "text": "Юрий Гагарин",
+            "occurrence": 0,
+            "start": 32,
+            "end": 44
+          }
+        }
+      ],
+      "provisional_decision": "REJECT",
+      "reason": "Разбор отрывает «в космос» от «полёт», и перенос оставляет его у сказуемого. Дефект в составе группы, а не в позиции вставки (начало предложения), поэтому условие локальности его не ловит — ограничение условия.",
+      "required_checks": [
+        "locality_boundary",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З28). Искусственный пример, independent: false. Предложение проверено пробным прогоном до записи ожидания (регрессионный пример); locality_expectation закреплено тестом tests/test_locality.py. Конфигурация: M2 (--candidates all --positions clause, пять семей) + --locality boundary.",
+      "locality_expectation": {
+        "candidate_context": "Первый полёт в 1961 году советский космонавт Юрий Гагарин совершил в космос.",
+        "pre_locality_status": "ALLOW",
+        "status": "ALLOW",
+        "applicable": true,
+        "constituents": []
+      }
+    },
+    {
+      "id": "D50",
+      "title": "Перестановка придаточного: условие неприменимо",
+      "family": "locality_boundary",
+      "rule_family": "adverbial_clause_swap",
+      "question": "Когда мы вернулись домой?",
+      "states": [
+        {
+          "text": "Когда начался дождь, мы вернулись домой.",
+          "answer": {
+            "text": "Когда начался дождь",
+            "occurrence": 0,
+            "start": 0,
+            "end": 19
+          }
+        }
+      ],
+      "provisional_decision": "ALLOW",
+      "reason": "У перестановки частей нет одной позиции вставки; locality_check помечается как неприменимый.",
+      "required_checks": [
+        "locality_boundary",
+        "answer_alignment"
+      ],
+      "research_note": "Добавлено 24.09.2026 (PLAN.md, З28). Искусственный пример, independent: false. Предложение проверено пробным прогоном до записи ожидания (регрессионный пример); locality_expectation закреплено тестом tests/test_locality.py. Конфигурация: M2 (--candidates all --positions clause, пять семей) + --locality boundary.",
+      "locality_expectation": {
+        "candidate_context": "Мы вернулись домой, когда начался дождь.",
+        "pre_locality_status": "ALLOW",
+        "status": "ALLOW",
+        "applicable": false,
+        "constituents": []
+      }
+    }
+  ]
+}

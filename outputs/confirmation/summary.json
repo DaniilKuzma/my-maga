@@ -1,0 +1,142 @@
+{
+  "processed": 200,
+  "total": 200,
+  "complete": true,
+  "independent_semantic_validation": false,
+  "methods": {
+    "natasha": {
+      "candidate_states": {
+        "REJECT": 97,
+        "DEFER": 14,
+        "ALLOW": 23
+      },
+      "allowed_contexts": 23,
+      "accepted_judgments": {
+        "PLAUSIBLE": 15,
+        "REVIEW": 7,
+        "REJECT": 1
+      },
+      "plausible_contexts": 15,
+      "transformation_judgments": {
+        "PLAUSIBLE": 17,
+        "REVIEW": 5,
+        "REJECT": 1
+      },
+      "source_judgments": {
+        "PLAUSIBLE": 20,
+        "REVIEW": 3
+      },
+      "dropped_relative_to_natasha": {},
+      "new_relative_to_natasha": {}
+    },
+    "subtree": {
+      "candidate_states": {
+        "REJECT": 97,
+        "DEFER": 17,
+        "ALLOW": 20
+      },
+      "allowed_contexts": 20,
+      "accepted_judgments": {
+        "PLAUSIBLE": 15,
+        "REVIEW": 5
+      },
+      "plausible_contexts": 15,
+      "transformation_judgments": {
+        "PLAUSIBLE": 16,
+        "REVIEW": 4
+      },
+      "source_judgments": {
+        "PLAUSIBLE": 18,
+        "REVIEW": 2
+      },
+      "dropped_relative_to_natasha": {
+        "REJECT": 1,
+        "REVIEW": 2
+      },
+      "new_relative_to_natasha": {}
+    },
+    "subtree_and_attachment": {
+      "candidate_states": {
+        "REJECT": 97,
+        "DEFER": 22,
+        "ALLOW": 15
+      },
+      "allowed_contexts": 15,
+      "accepted_judgments": {
+        "PLAUSIBLE": 12,
+        "REVIEW": 3
+      },
+      "plausible_contexts": 12,
+      "transformation_judgments": {
+        "PLAUSIBLE": 13,
+        "REVIEW": 2
+      },
+      "source_judgments": {
+        "PLAUSIBLE": 14,
+        "REVIEW": 1
+      },
+      "dropped_relative_to_natasha": {
+        "PLAUSIBLE": 3,
+        "REVIEW": 4,
+        "REJECT": 1
+      },
+      "new_relative_to_natasha": {}
+    },
+    "udpipe": {
+      "candidate_states": {
+        "REJECT": 105,
+        "ALLOW": 21,
+        "DEFER": 18
+      },
+      "allowed_contexts": 20,
+      "accepted_judgments": {
+        "PLAUSIBLE": 17,
+        "REVIEW": 3,
+        "REJECT": 1
+      },
+      "plausible_contexts": 16,
+      "transformation_judgments": {
+        "REVIEW": 3,
+        "PLAUSIBLE": 17,
+        "REJECT": 1
+      },
+      "source_judgments": {
+        "PLAUSIBLE": 21
+      },
+      "dropped_relative_to_natasha": {
+        "PLAUSIBLE": 4,
+        "REVIEW": 5,
+        "REJECT": 1
+      },
+      "new_relative_to_natasha": {
+        "PLAUSIBLE": 6,
+        "REJECT": 1,
+        "REVIEW": 1
+      }
+    }
+  },
+  "natasha_input_states": {
+    "ELIGIBLE": 153,
+    "DEFER": 47
+  },
+  "udpipe_input_states": {
+    "ELIGIBLE": 153,
+    "DEFER": 47
+  },
+  "review": {
+    "coverage": {
+      "admitted": 31,
+      "control": 20
+    },
+    "independent": false,
+    "blind": false,
+    "control_judgments": {
+      "REJECT": 18,
+      "REVIEW": 2
+    },
+    "population_recall": null,
+    "source_denominator": 200
+  },
+  "experiment_sha256": "5e1d187e9dc1a5d53ac43647d0cd9a109a325f3f452954d06795dd02d7ad5952",
+  "reviews_sha256": "166bfc3558a9702961012c2979220d4e0951082de9942b319474bdcbdcfb5604"
+}

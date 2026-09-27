@@ -1,0 +1,108 @@
+{
+  "reviewer": "assistant",
+  "independent": false,
+  "blind": false,
+  "development_only": true,
+  "reviews": {
+    "ea714d25d063571cc1bcc885a321e7d8cfcd5faa8a76967bffe769ba3da7c5df": {
+      "qa_id": 2571,
+      "source_sha256": "99e4ecfa8a2e6b11189ee42f3c1658c3ef9cd64f83ded0f0afcbbda8ae64c16d",
+      "source_status": "PLAUSIBLE",
+      "status": "REJECT",
+      "note": "После переноса названия шкалы относительный оборот «что предоставляет собой…» остаётся после «является» без нормальной связи с существительным. Исходное «предоставляет собой» также содержит оговорку, но перестановка добавляет новый дефект. Маркер «что» не покрыт текущей проверкой.",
+      "independent": false
+    },
+    "cda7299106ee470f2a8e413b9ed965c829694b1416d9e37f41041ce0d9b0caeb": {
+      "source_sha256": "60c0d405fec8595df30488b187555ae145e1ec45b04714db095e7dbe1cebfd3a",
+      "qa_id": 22868,
+      "status": "REJECT",
+      "note": "От имени Араго оторвано относительное придаточное: после «работы … относятся» остаётся «который заметил». Ответ сохранён, грамматика нарушена.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "0805efbd4b1b3d187ebdf40628d10b3712c470a22138473c19d252eb53a74960": {
+      "source_sha256": "a868da6888e4527d045a5f9d80c7b8580a525441a0b31e62b91d80e24fabd308",
+      "qa_id": 57412,
+      "status": "REJECT",
+      "note": "Обычное обозначение «Богиня» осталось с прописной буквы внутри предложения; parser POS=PROPN не обеспечил корректный регистр. Для готового текста нужна правка.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "66ecc843e0899c5996882bae391e238d89bbafd615db4b771620c84d3f29e3ae": {
+      "source_sha256": "2f73b78c5ce58f7d391a0f06af66bab817e6e0b296fd5c99605364556bffa4a3",
+      "qa_id": 35286,
+      "status": "PLAUSIBLE",
+      "note": "Перенос подлежащего «суд» перед обстоятельством не меняет условие и предписанное действие; ответ целиком сохранён.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "8dd8121544bfea9f24264279866726bfd8f3162b4ebcd98a92be6974cc7c31a9": {
+      "source_sha256": "d5d60ff96b7602a6bd6bbe7c4356a859d95debb5196cfc64034fe403775276b8",
+      "qa_id": 52394,
+      "status": "PLAUSIBLE",
+      "note": "Дата перемещена после подлежащего перед «попал»; событие, год и конкретный ответ сохранены.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "9dbd8b8e4ff4c68e7223c34b437495eec3b779867fc2a86f2089cc58eb6a9b7d": {
+      "source_sha256": "154c4743a3d69846e030cc9ddf231f1c927bdb6ca6f3be171d79505d0c9772e2",
+      "qa_id": 23811,
+      "status": "PLAUSIBLE",
+      "note": "Перенос «следующее» сохраняет ввод перечисления и утверждение о субсидиарности обычая; порядок отмеченный, но приемлемый.",
+      "source_status": "PLAUSIBLE",
+      "independent": false
+    },
+    "6886ed63690e3423a98e0956426ee1b5728aa605d3aa0c86409bc7767702d457": {
+      "qa_id": 64978,
+      "source_sha256": "bdfc143f64d572716c992c7b9d088ff01d2c67ffcae063e55b8ddd79c5a1bd5e",
+      "source_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "note": "Группа «ширина русла» перемещена перед обстоятельством места; место относится к той же ширине, правильный ответ перенесён с допустимой сменой регистра.",
+      "independent": false
+    },
+    "e706ef81d16c999730fa8d462185fdd410f1148d4ecf6ad3d9a3324327902b7d": {
+      "qa_id": 9349,
+      "source_sha256": "0d9fb60e37ac7620857ef3e38b825465e5f580b968088a1a81280128c9f78899",
+      "source_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "note": "Подлежащее Кью перенесено перед обстоятельством цели, число созданных станций и цель не изменены.",
+      "independent": false
+    },
+    "190dfafe28ed618502cf5ead96a82a23315dd31ff325eb0f866689b45607dcaf": {
+      "qa_id": 1060,
+      "source_sha256": "f30fe2eb7f79814f8d142a079cdd389ac517ac41f015ab195efb732785814921",
+      "source_status": "PLAUSIBLE",
+      "status": "PLAUSIBLE",
+      "note": "Дата перемещена между именем автора и сказуемым; имя, событие и год сохранены.",
+      "independent": false
+    },
+    "36b9237096c5930749e3ad3af705c549a271e9a8d9794e868e9fb1ac3f3b7792": {
+      "qa_id": 3025,
+      "source_sha256": "86238101a5b5e4f669f7fb786eeceab658fb3116250099cfe625217cde0513ce",
+      "source_status": "PLAUSIBLE",
+      "status": "REJECT",
+      "note": "Группа «многих писателей» оторвана от оборота «в чьих произведениях…». Новая проверка отмечает проблему, но ранее кандидат уже был DEFER из-за повторного разбора.",
+      "independent": false
+    }
+  },
+  "accepted_judgments": {
+    "ordinary": {
+      "REJECT": 1,
+      "PLAUSIBLE": 6
+    },
+    "subtree": {
+      "PLAUSIBLE": 5
+    },
+    "subtree_and_attachment": {
+      "PLAUSIBLE": 4
+    }
+  },
+  "interpretation": "Subtree agreement would remove 1 remaining bad and 1 of 6 plausible current ALLOW candidates; adding attachment agreement loses another plausible candidate. These selected development cases do not estimate corpus precision. In QA 2571 the missing relative clause was not recovered by UDPipe; disagreement arises from a different choice of group head. Do not integrate yet.",
+  "diagnostic_notes": {
+    "2571": "Natasha selects силы as group head; UDPipe makes it dependent on Шкала. UDPipe labels предоставляет parataxis of является, so no recovery of the relative modifier.",
+    "22868": "UDPipe includes relative clause in subtree работы; catches omission, but current ordinary modifier check already defers it.",
+    "23811": "UDPipe treats следующее as sentence root and absorbs almost entire sentence: strict subtree agreement loses a plausible transformation.",
+    "9349": "UDPipe attaches Кью as iobj of условий, while Natasha links it to создал as nsubj: agreement of attachments loses a plausible transformation.",
+    "3025": "Both lexical subtrees omit the relative modifier; subtree agreement does not detect known omission. Current ordinary rules already defer it."
+  }
+}

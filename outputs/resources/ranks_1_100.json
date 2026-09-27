@@ -1,0 +1,383 @@
+{
+  "measured_at": "2026-09-24T11:47:35",
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 20,
+    "python": "3.12.1",
+    "total_ram_bytes": 34055135232
+  },
+  "input": {
+    "contexts": 100,
+    "ranks": [
+      1,
+      100
+    ],
+    "one_question_per_context_records": 100,
+    "all_questions_records": 523
+  },
+  "note": "Fresh process per run (cold model load); median of repeats for time, max for peak memory; the interpreter reports its own peak working set; no QA model inference.",
+  "repeats": 3,
+  "one_question_per_context": {
+    "M0": {
+      "startup": {
+        "seconds": 0.79,
+        "seconds_all_repeats": [
+          0.78,
+          0.79,
+          0.79
+        ],
+        "peak_memory_mb": 215.7,
+        "records": 1,
+        "candidates": 1,
+        "candidate_states": {
+          "REJECT": 1
+        },
+        "output_mb": 0.01,
+        "checkpoints_mb": 0.01
+      },
+      "full": {
+        "seconds": 2.75,
+        "seconds_all_repeats": [
+          2.8,
+          2.75,
+          2.72
+        ],
+        "peak_memory_mb": 215.4,
+        "records": 100,
+        "candidates": 59,
+        "candidate_states": {
+          "REJECT": 44,
+          "ALLOW": 7,
+          "DEFER": 8
+        },
+        "output_mb": 0.722,
+        "checkpoints_mb": 0.63
+      },
+      "seconds_per_record": 0.0198,
+      "output_mb_per_record": 0.00722,
+      "flags": []
+    },
+    "M1": {
+      "startup": {
+        "seconds": 0.83,
+        "seconds_all_repeats": [
+          0.82,
+          0.83,
+          0.83
+        ],
+        "peak_memory_mb": 213.9,
+        "records": 1,
+        "candidates": 3,
+        "candidate_states": {
+          "REJECT": 3
+        },
+        "output_mb": 0.023,
+        "checkpoints_mb": 0.023
+      },
+      "full": {
+        "seconds": 3.75,
+        "seconds_all_repeats": [
+          3.75,
+          3.72,
+          3.75
+        ],
+        "peak_memory_mb": 215.3,
+        "records": 100,
+        "candidates": 143,
+        "candidate_states": {
+          "REJECT": 107,
+          "ALLOW": 14,
+          "DEFER": 22
+        },
+        "output_mb": 1.344,
+        "checkpoints_mb": 1.136
+      },
+      "seconds_per_record": 0.0295,
+      "output_mb_per_record": 0.01344,
+      "flags": [
+        "--candidates",
+        "all",
+        "--positions",
+        "clause"
+      ]
+    },
+    "M2": {
+      "startup": {
+        "seconds": 0.86,
+        "seconds_all_repeats": [
+          0.86,
+          0.84,
+          0.88
+        ],
+        "peak_memory_mb": 215.1,
+        "records": 1,
+        "candidates": 3,
+        "candidate_states": {
+          "REJECT": 3
+        },
+        "output_mb": 0.023,
+        "checkpoints_mb": 0.023
+      },
+      "full": {
+        "seconds": 3.94,
+        "seconds_all_repeats": [
+          3.96,
+          3.94,
+          3.91
+        ],
+        "peak_memory_mb": 215.7,
+        "records": 100,
+        "candidates": 154,
+        "candidate_states": {
+          "REJECT": 109,
+          "ALLOW": 17,
+          "DEFER": 28
+        },
+        "output_mb": 1.49,
+        "checkpoints_mb": 1.223
+      },
+      "seconds_per_record": 0.0311,
+      "output_mb_per_record": 0.0149,
+      "flags": [
+        "--candidates",
+        "all",
+        "--positions",
+        "clause",
+        "--families",
+        "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap"
+      ]
+    },
+    "M2+S": {
+      "startup": {
+        "seconds": 3.99,
+        "seconds_all_repeats": [
+          4.03,
+          3.98,
+          3.99
+        ],
+        "peak_memory_mb": 399.7,
+        "records": 1,
+        "candidates": 3,
+        "candidate_states": {
+          "REJECT": 3
+        },
+        "output_mb": 0.028,
+        "checkpoints_mb": 0.028
+      },
+      "full": {
+        "seconds": 9.99,
+        "seconds_all_repeats": [
+          9.98,
+          9.99,
+          10.05
+        ],
+        "peak_memory_mb": 417.2,
+        "records": 100,
+        "candidates": 154,
+        "candidate_states": {
+          "REJECT": 109,
+          "ALLOW": 17,
+          "DEFER": 28
+        },
+        "output_mb": 1.646,
+        "checkpoints_mb": 1.362
+      },
+      "seconds_per_record": 0.0606,
+      "output_mb_per_record": 0.01646,
+      "flags": [
+        "--candidates",
+        "all",
+        "--positions",
+        "clause",
+        "--families",
+        "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+        "--parser-check",
+        "subtree"
+      ]
+    },
+    "M2+L": {
+      "startup": {
+        "seconds": 0.87,
+        "seconds_all_repeats": [
+          0.87,
+          0.87,
+          0.86
+        ],
+        "peak_memory_mb": 213.9,
+        "records": 1,
+        "candidates": 3,
+        "candidate_states": {
+          "REJECT": 3
+        },
+        "output_mb": 0.023,
+        "checkpoints_mb": 0.023
+      },
+      "full": {
+        "seconds": 3.89,
+        "seconds_all_repeats": [
+          3.89,
+          4.0,
+          3.89
+        ],
+        "peak_memory_mb": 215.9,
+        "records": 100,
+        "candidates": 154,
+        "candidate_states": {
+          "REJECT": 109,
+          "ALLOW": 21,
+          "DEFER": 24
+        },
+        "output_mb": 1.509,
+        "checkpoints_mb": 1.222
+      },
+      "seconds_per_record": 0.0305,
+      "output_mb_per_record": 0.01509,
+      "flags": [
+        "--candidates",
+        "all",
+        "--positions",
+        "clause",
+        "--families",
+        "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+        "--casing",
+        "lexicon"
+      ]
+    }
+  },
+  "all_questions": {
+    "M0": {
+      "startup": {
+        "seconds": 0.77,
+        "seconds_all_repeats": [
+          0.77,
+          0.78,
+          0.77
+        ],
+        "peak_memory_mb": 215.5,
+        "records": 1,
+        "candidates": 1,
+        "candidate_states": {
+          "REJECT": 1
+        },
+        "output_mb": 0.01,
+        "checkpoints_mb": 0.01
+      },
+      "full": {
+        "seconds": 5.01,
+        "seconds_all_repeats": [
+          5.01,
+          4.96,
+          5.05
+        ],
+        "peak_memory_mb": 217.0,
+        "records": 523,
+        "candidates": 323,
+        "candidate_states": {
+          "REJECT": 257,
+          "ALLOW": 29,
+          "DEFER": 37
+        },
+        "output_mb": 3.766,
+        "checkpoints_mb": 3.38
+      },
+      "seconds_per_record": 0.0081,
+      "output_mb_per_record": 0.0072,
+      "flags": []
+    },
+    "M2": {
+      "startup": {
+        "seconds": 0.87,
+        "seconds_all_repeats": [
+          0.85,
+          0.87,
+          0.87
+        ],
+        "peak_memory_mb": 215.2,
+        "records": 1,
+        "candidates": 3,
+        "candidate_states": {
+          "REJECT": 3
+        },
+        "output_mb": 0.023,
+        "checkpoints_mb": 0.023
+      },
+      "full": {
+        "seconds": 9.21,
+        "seconds_all_repeats": [
+          9.26,
+          9.21,
+          9.15
+        ],
+        "peak_memory_mb": 215.5,
+        "records": 523,
+        "candidates": 866,
+        "candidate_states": {
+          "REJECT": 655,
+          "ALLOW": 88,
+          "DEFER": 123
+        },
+        "output_mb": 8.026,
+        "checkpoints_mb": 6.776
+      },
+      "seconds_per_record": 0.016,
+      "output_mb_per_record": 0.01535,
+      "flags": [
+        "--candidates",
+        "all",
+        "--positions",
+        "clause",
+        "--families",
+        "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap"
+      ]
+    },
+    "M2+S": {
+      "startup": {
+        "seconds": 3.95,
+        "seconds_all_repeats": [
+          3.95,
+          3.99,
+          3.94
+        ],
+        "peak_memory_mb": 399.7,
+        "records": 1,
+        "candidates": 3,
+        "candidate_states": {
+          "REJECT": 3
+        },
+        "output_mb": 0.028,
+        "checkpoints_mb": 0.028
+      },
+      "full": {
+        "seconds": 16.78,
+        "seconds_all_repeats": [
+          16.87,
+          16.78,
+          16.74
+        ],
+        "peak_memory_mb": 454.3,
+        "records": 523,
+        "candidates": 866,
+        "candidate_states": {
+          "REJECT": 655,
+          "ALLOW": 80,
+          "DEFER": 131
+        },
+        "output_mb": 8.904,
+        "checkpoints_mb": 7.585
+      },
+      "seconds_per_record": 0.0246,
+      "output_mb_per_record": 0.01702,
+      "flags": [
+        "--candidates",
+        "all",
+        "--positions",
+        "clause",
+        "--families",
+        "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+        "--parser-check",
+        "subtree"
+      ]
+    }
+  }
+}

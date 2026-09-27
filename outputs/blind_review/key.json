@@ -1,0 +1,1335 @@
+{
+ "meta": {
+  "seed": "nir1-blind-2026-09-24",
+  "plan_per_corpus": {
+   "allow time_group_move": 5,
+   "allow argument_group_move": 5,
+   "allow other": 5,
+   "controls DEFER": 5,
+   "controls REJECT": 5
+  },
+  "strata": {
+   "xquad": {
+    "controls DEFER": 5,
+    "controls REJECT": 5,
+    "allow argument_group_move": 5,
+    "allow other": 5,
+    "allow time_group_move": 5
+   },
+   "sberquad": {
+    "controls REJECT": 5,
+    "allow argument_group_move": 5,
+    "allow other": 5,
+    "allow time_group_move": 5,
+    "controls DEFER": 5
+   }
+  },
+  "items": 50,
+  "estimated_minutes": 69,
+  "estimate": "2799 words at 150 words/min + 4 short decisions per item at ~15 s"
+ },
+ "items": {
+  "B01": {
+   "corpus": "xquad",
+   "packet_item": "R083",
+   "key": "def1d790122b0593b2a63851324d29cdcb8a28d0905f434cf1f6300161f80648:8a8837b1827b91d935b0df7908b3762d82ed010783fba9a561fc7aa407e692eb:2",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": "DEFER",
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "time_group_move",
+   "context_cluster": "a539a107d6abe323b727312074b685c3e1d95ea67a9df787f978f6e153132457",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B02": {
+   "corpus": "xquad",
+   "packet_item": "R211",
+   "key": "ff75b81b8422f4c4f71b82dbd06a8d2ca4aeca13f69197b5d7fe5e36803a6709:d63489a682787a83fecf00045e998f99ae548b4e23684e8ab3e30bc7a24272ac:208",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "time_group_move",
+   "context_cluster": "8ab05998ab3ebd141b4b949c53eb04c9ab66f977168e990855ad3b02638a8ae8",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B03": {
+   "corpus": "sberquad",
+   "packet_item": "R159",
+   "key": "f0d863d2c38346c49f45ef9b26557a88be23c921e91532953ac4d069a186e8db:4d315b42a691f5ee4be3bba8fc1e29f8a3a198d817f0f6a6106da992b6098a35:259",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "cd576a51b0343f0e63f0322de9c1a14c2c02575f31e6541b674dc325adab8350",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B04": {
+   "corpus": "sberquad",
+   "packet_item": "R035",
+   "key": "7472625c1f6673950e84eb62c0165cbc518929ca47332563b897ff29c8b5d96d:75cd8123a07e46a81a7bfcae4dd31eed25e57bf04077e85fa55773c4c78a5ae1:39",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": "REJECT",
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "46593f75043bf3538a093d482ffb9411feada3470b011610687a173b2b83a117",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B05": {
+   "corpus": "xquad",
+   "packet_item": "R225",
+   "key": "b2ef302c942833b1a672338546316c4de293a295935ecf8db29be30256b22dbc:5d2d41e8e71984bd17a48d87e9942fb3898440d2b8c4c367347e000bd32492eb:149",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "c7f3d756cacb26c1379b15bfa259bc806f0dccef76f4f9abcc588d26b499a4d6",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B06": {
+   "corpus": "sberquad",
+   "packet_item": "R121",
+   "key": "d6a634cd9f5f033484a3940265a23d66c4bca5551e0f43c9bb4a45f2e00f774c:0a2be113194626ada2125d19ba95f162711c6ab7694b5aff8179f8e3d292834a:90",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": "REJECT",
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "a5f938ac9a388812ad2cb8b6abc83e71caf7c981e533b95c75172fb6e6d9be08",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B07": {
+   "corpus": "sberquad",
+   "packet_item": "R250",
+   "key": "cfe49bf8647f1174f26e517e657a3b0b14b0b5880328d246b999acecc07c81b7:895d3abbc0bfb89a4e00710af4872afffd0df578b43f1259c6e045c6fb810058:237",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": "REJECT",
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "3f0d54f586ade2113b8763a8dc815b9e0c641c166541120af7e9f781e065b2c5",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B08": {
+   "corpus": "sberquad",
+   "packet_item": "R163",
+   "key": "a01e49a75b48a020563124f3a6dc75cb553a7f43cdf26672824500f49cd87a2e:8feeeb2598b88ce5eba36e51a7cd1bec380ba7ce14541265163da1f1268bf35d:511",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "subtree"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "DEFER",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "d90b230f5629d31e401499152e98167082b689151ecf4bbb66c01d956fb799f3",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B09": {
+   "corpus": "sberquad",
+   "packet_item": "R256",
+   "key": "5e3d9dc2f77703cbdc32c5f3befc96b01de831feddbdcc3620bdee8cbeb83aaa:742b8520b5be6fac4b96ae8880d18b21294200e18098cc52d80035ba39565513:101",
+   "stratum": "allow other",
+   "samples": [
+    "new_families"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "bd166025437e5c62980030dd1345cb4f85685cb32861051f575e6b674e57e6e3",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B10": {
+   "corpus": "xquad",
+   "packet_item": "R025",
+   "key": "2ae91f42ecfd2735f98fa37d2faf5bb1c872b0e8d46346225f4c42b5c0b25226:f12089b400a8e315d018371dadb5b7e902d064e8ee1169f7fea27a9cafa2be1e:284",
+   "stratum": "allow other",
+   "samples": [
+    "new_families"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "234492b940c39b7b4363dca24bce90d10b68d741662c20132ec4da8e98072eac",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B11": {
+   "corpus": "xquad",
+   "packet_item": "R209",
+   "key": "784fbb84e76abd9da3654a7f7119ce9d6e5aa30a6365824a7364ca5af130d374:eba849f22747d21a0e6d7f93996cc438a7c373e98fd1f6f353a832ca2cbf1679:99",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": "ALLOW",
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "c10491fe92557a4ad0e2f994dcfa86820677519a0117f0c2fe1a65cc702d7dca",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B12": {
+   "corpus": "xquad",
+   "packet_item": "R182",
+   "key": "bb68d8d9df6bb40b50865b3330fc3e098b54a74ccbaa2b5a117b591d3b6ddf7c:056a0f161e0c1f809a8c2e965c932497b4adf8bd6afee0e68573694988efc6a6:45",
+   "stratum": "allow other",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "3211b2709ec545f9e79c62ee7ec597a4a7101b318b39948d09e97994e15accc0",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B13": {
+   "corpus": "sberquad",
+   "packet_item": "R170",
+   "key": "e9c5cf22fd3fc09995c65668de9b401b7f6bc96eaa72d6ac07a1de7bebb850d7:660351a87e21846ff366da355cd02effcb79d4ed5f98232113a10feed50e29a5:174",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": "DEFER",
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "1544927ffaba38d20644724c10366bf7b76b2735cd50119093a95fbfeaaeb7ef",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B14": {
+   "corpus": "sberquad",
+   "packet_item": "R204",
+   "key": "d473f887da37b958fb8b2a0dfb6b086c76803e733234b8e3b197bc086953bbf7:1350bb93b6cb05ebeac279081c40f5e60b2987a84d4cab02588ddf900d7aa77d:333",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "time_group_move",
+   "context_cluster": "17de52f95a110d96604aa6cf65c862ee997ce15760871b47f2ce128ee58021c7",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B15": {
+   "corpus": "xquad",
+   "packet_item": "R059",
+   "key": "2de8c07ea450e324c61602f4ca80e4c89d73a6adde6eac12ccbd97abd07a2312:5d68422d70f67191c0ba549e8d87bedc1ee268d32a23496cb51abbd311c35e48:42",
+   "stratum": "allow other",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "ae41c7419803935bac0a8324652c0282cd0bfaf38c0fafec199058d95e74d312",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B16": {
+   "corpus": "xquad",
+   "packet_item": "R155",
+   "key": "24067aef8bfcec51d5ac43aed03bae2e2c42148b8f5d1665e335c50830ca15db:5b0f79f283e77749a5e219890f983661304306d3729b4116c75362a4e500bf33:410",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "e780e223711043989e38bec49476b817cedd13f2e9388742ac29f88d1a8f4d2f",
+   "assistant_review": {
+    "source": "QUESTIONABLE",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "REVIEW",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B17": {
+   "corpus": "sberquad",
+   "packet_item": "R240",
+   "key": "b5c283c6a16202305b8f2d635ca0a78a4d06f751ca897f8dff7a5257fec486eb:2cd772df53037ffad8a68a55d2ac66876ca5dc8a54e0c7fe28d56ea286bbf8cc:489",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": "ALLOW",
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "ca587957e7df72a2f14e69b10a0ccf385cc360b8d8d0ad164c81be1b338950ac",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "UNSURE",
+    "overall_status": "REVIEW",
+    "transformation_status": "REVIEW"
+   }
+  },
+  "B18": {
+   "corpus": "xquad",
+   "packet_item": "R188",
+   "key": "38ee20c4111a45727e30fdc808e3cd1392029642d73e119eccc30369f420c949:d67aa2ca0ee444d2d35e1d2eaa4f657bed64075645424a66bc716bcf79da1dd9:145",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": "ALLOW",
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "4697d753948e4c39a383dc1e810cc1966062676d6c42730e17f567dd2ac83cc0",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B19": {
+   "corpus": "sberquad",
+   "packet_item": "R172",
+   "key": "7b14ccaeca5d492f0f67453be0a97b051e32fecada7b3e19b0ece1df916b64b9:1c80338080a2b1820755ad73e21210995dbda7a411896ea9eafa370de4ba7f0c:557",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": "ALLOW",
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "DEFER",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "dbb18ed9a723d61345532d5ac7d3bb038f0d252271248a7a991475c284bec8f9",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B20": {
+   "corpus": "sberquad",
+   "packet_item": "R108",
+   "key": "cf1401ed2dbc7a0687022246774c6f74a63b03a2a69b097b06cd36c940b49ade:67d5f953692b4083681f63e208e58a5584930aaad1bb86913ee8edc20197bd01:3",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "0ebdfd1d5bb48c5e62be8bd057d5e2553599cf1ffeea95aedc153545ddbc3f0a",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B21": {
+   "corpus": "xquad",
+   "packet_item": "R205",
+   "key": "3593a0298d0ace09f42533ab2b2925aa8431dc3e8af3c26e9ae1ed810f33049b:c83bb71bee87c7891bbe1dde5eafda4930d341d7ef196116211739d3d9cadc0e:1344",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "5e44c6b795a1ec3086326300d1b797f0e51a0e9f389601a42f4cf24ebc63e332",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B22": {
+   "corpus": "sberquad",
+   "packet_item": "R124",
+   "key": "f6f553b382596c7d7a872ce7b995ef833eac76f472ade0239e02aab7e1e04506:79d64f367ed38f3633b258f3f05960ce8b5bae05a3bc5ffdcfd7193cc92872de:55",
+   "stratum": "allow other",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "70d39524f1278c6647fb0bb3baa4a0af00846da44cdb644a5afbd033943a3929",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B23": {
+   "corpus": "xquad",
+   "packet_item": "R204",
+   "key": "a00c5412f1376f3eaf0f8c53fc9a08a52dd47d678d0fd3189663deddc24b24c1:5de7537e8df7a6edf04afd2098283cac2c5835df08534f10b8342b28718b32ac:564",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "lexicon"
+   ],
+   "methods": {
+    "M0": "DEFER",
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "ec18859e2ac43cbf6e03ce6eb11d0d61e25ea17ee03dd7bfcf97d432e80fc023",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B24": {
+   "corpus": "sberquad",
+   "packet_item": "R206",
+   "key": "7ec972308a690ace0d63b8099e320e2b9655a9a8940755bec93513574e38b60c:70bd37903ae944e59901719cf62bda6b37f851d392d5955dd70f75cb7bce4b8b:70",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "85b1bf3d3078a407ac6371a11002b823eaadfbadfa6df31fc10cac4a4f8f5f52",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "UNSURE",
+    "answer": "CORRECT",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B25": {
+   "corpus": "sberquad",
+   "packet_item": "R049",
+   "key": "2dfeb5b8b68f1fa9a99fb0c600847e492a2b99c566362ef8e81632ff4644d604:192c3a3167313070791acb98d75f1f46d2b5e5ce126910db966711298b4a585f:34",
+   "stratum": "allow other",
+   "samples": [
+    "new_families"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "0126eba0c0d641fa90e1d9103cd896c88ad217bf528bcec31817184fecbc38ba",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B26": {
+   "corpus": "xquad",
+   "packet_item": "R135",
+   "key": "a7959a9e231ced2a40d1433a119b0fff29b366eb08df4a0c030f6121b41a1e6b:2fbc154e5ad4d0d7dcf22ea992b0dffb0b3bd783077f51e9ab44423889e62a46:611",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": "ALLOW",
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "cd842a5953f780f991c0fcf5d03b860c6567cee4d5e2e791a99321b838771442",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B27": {
+   "corpus": "sberquad",
+   "packet_item": "R230",
+   "key": "92c5b2cfa26589e5c92accc20f5d0525d284cab2c97edfff6d54a17db402ff06:834959d4a79a14bc5ebaa14ce52ba4bb0bdb95a1a511178dab42e92e404ce1f1:None",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": "REJECT",
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "12d4f0f101a9fe259702f973367bb5dca7b2ada402604c934665eb4537d77483",
+   "assistant_review": {
+    "source": "QUESTIONABLE",
+    "meaning": "CHANGED",
+    "answer": "WRONG",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B28": {
+   "corpus": "sberquad",
+   "packet_item": "R113",
+   "key": "f20074f002c6191d6970d599aa1b2fd34d7ff5cab0f59a4144cb2b62437e3c00:349784bcd16479f72343102f1b9e355517d862dda0d56806a09f79cdc3a0729b:0",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "lexicon"
+   ],
+   "methods": {
+    "M0": "DEFER",
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "50c7ff60afa5a626ed1a9589e73b8413d87f29e6532fee9dcbb6e68587fb5f02",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B29": {
+   "corpus": "xquad",
+   "packet_item": "R194",
+   "key": "e32007d02ed768b9fd933d3cdb82414fe97f13988632c199f20f1637715bab0c:bc88da1603a7a62cfbf7a080156b9e582568e508dfe7d5774734aba082801058:132",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "1a9a99f398228f4a349d03e7d4e00f850dc86d25e25dbc14be008dab8de61c79",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B30": {
+   "corpus": "xquad",
+   "packet_item": "R121",
+   "key": "3fb688006bc25d1315d7e29e59e867e1abb6d08f8f6bf8a20c62b29814dd4b0b:e71a699701061430ba099969a397ebecfc11157d25327085f1c7ecc6c079f318:245",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": "ALLOW",
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "c63ad24db31b4bd8e3daef56a11828997f206ee03f3b30344bc09888c18fa0ba",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B31": {
+   "corpus": "xquad",
+   "packet_item": "R018",
+   "key": "df334c202e7fbafd19da0f5791751cf0ab9e176561734d44afb845460344f164:acab9e986da540783c6bb2728b33f80542daffdd85884734778e51f19fa05ba4:843",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "c4440f9234cadd395b8676961a185d2347e73507c0ccad27c518d814aa40c49c",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B32": {
+   "corpus": "xquad",
+   "packet_item": "R152",
+   "key": "fab4b2e99d70c71412266db2804a2069105a1b1ef47f210464a2465063933fd5:344c396115117f8dd3d1266343a2d449aea50802e807c0fb156d2d766dcc0d60:180",
+   "stratum": "allow other",
+   "samples": [
+    "new_families"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "a7983a4a0792f8a58504396a3dc0097207853f7fbab318bdd3c84ea7a3d98328",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B33": {
+   "corpus": "sberquad",
+   "packet_item": "R074",
+   "key": "645c5315527bf0d9c569177c38390219961fef900ae0582a6566b896e851651b:e684f10915d93f26359b1c1536e957ef0c302dc3a2d3aeedce95bbc8478e57d3:17",
+   "stratum": "allow other",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "d47566fd5fe5694cc54ee41449a3a5ecb238e4eb5671df5f47df5387135a72d6",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B34": {
+   "corpus": "sberquad",
+   "packet_item": "R060",
+   "key": "c5dcd80fcf095440a6cdabbaf75f81d9811f8f3d91d27d4a733411627fd7075d:89b4c1f124e4521575b0f1501bf69d002d36bddb5099a26e5155df0ede2fdebe:185",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": "ALLOW",
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "DEFER",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "6d01857373a34a3cc99b61f477ce8cc31bc09cbae89d7e234a8257d23871ce8e",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B35": {
+   "corpus": "xquad",
+   "packet_item": "R069",
+   "key": "0aef17cf4156516c8507b4cdf5de2290917b2d0becd50ee11c55bc0b85b6b8c7:0e0f1a4e79974791915590f69cce8c2b32b8278b8d976a854ec731410b2c7cb1:238",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "4cf129d9c1211136b3822f7f82acafab7049c68fc675ba47ed6ad811e3620e49",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B36": {
+   "corpus": "sberquad",
+   "packet_item": "R118",
+   "key": "e77af4b0045141d1a285f767a2a2088a4f5a70bff4da841512547657ce590478:8c034b9003204f8f2119b8692b4f866e0a0c37ff680119ff0a7592c516f29f2a:0",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": "ALLOW",
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "f3a39d38eaf915c9b78e48f0be50f54b002f38a9a70b19c9f52ba5ef3c2a5660",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B37": {
+   "corpus": "xquad",
+   "packet_item": "R041",
+   "key": "767f6876c2324f00d350d94309b04a8426e7b443933a65afbc17a9eb946c0ab7:a7563dcd58fce1a87a75598c1eb53826e11e312683b0256657d3f5c13afb952b:677",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "6cb4b07fd8dacaab42429f1885ca83af27b21254693b1c254afde76318872395",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B38": {
+   "corpus": "sberquad",
+   "packet_item": "R151",
+   "key": "d90e8af1d1380da84125e75ff4724168f57f93fcba9cec5f4ce5d87509f2feb7:135a824d588cc5702663ba9305844c2fa51737b5cf09441ff8ba6334330bdf6d:333",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "243f2755fa0620b157e9e66528adca1273bd0f2a968a5b510d0db92588968604",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "UNSURE",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "REVIEW",
+    "transformation_status": "REVIEW"
+   }
+  },
+  "B39": {
+   "corpus": "xquad",
+   "packet_item": "R001",
+   "key": "474dc2897b0679801cd4914cc67bb6d015b3cd400a1c9c94bd9ad2da7d8c662d:3f18ace4ac11bb70b01ff4c90ad83d4911542597a0bc2912dd6535e8094a6339:116",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "place_group_move",
+   "context_cluster": "0876e21026c387918166414a1d115fae00a4e8ca50aa3fad8047992175b89af2",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B40": {
+   "corpus": "xquad",
+   "packet_item": "R221",
+   "key": "dcf462b195d3f8b86f0486f60a9ac4493b1f86920ef7efe9010bf915cc509119:30bfde20e75daef6e29d8c94de70c1fd382e54394588f47fb4b756e84a6b25d8:65",
+   "stratum": "allow argument_group_move",
+   "samples": [
+    "lexicon"
+   ],
+   "methods": {
+    "M0": "DEFER",
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "ALLOW"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "b92fd15d5e6cb9edec8d5b3b6d6e89b1aea5947d1bdbae31ad2650cf416240ff",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B41": {
+   "corpus": "sberquad",
+   "packet_item": "R213",
+   "key": "8f33e39d9b6a98ae7dd8a13066ec3b66ac0f82f844bc39d0fc33b68377c0db40:f71a8e5da6f2e8fbc6cf273d144153612df75aa4fb57890f92e799d40aa7e89f:354",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "lexicon"
+   ],
+   "methods": {
+    "M0": "DEFER",
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "c99a1db13ce9006b76454e592a8dddd951de8b3d0a6a1cfd7e6543afc9f93171",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B42": {
+   "corpus": "xquad",
+   "packet_item": "R024",
+   "key": "5546ec7b6a34ea2ef91864f7178422c8c2a31fbf6ee41b8f5834da0b91331e05:8e4ec1aefd53c7d723097bfed3d85b2897a33ea37db4dbfe601ecb8deb7dda09:96",
+   "stratum": "allow other",
+   "samples": [
+    "main",
+    "new_families"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "d8e54b05cc40330dc8bc8cd3f7ec439515928d831a5abe54236f8e3b8f2bf4d7",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "UNSURE",
+    "overall_status": "REVIEW",
+    "transformation_status": "REVIEW"
+   }
+  },
+  "B43": {
+   "corpus": "sberquad",
+   "packet_item": "R008",
+   "key": "8ba82d127d88e2f11a58c7ae8720e8e790c4a951d2ff801575dcb1e7bd1ccd99:142c582a8cf68d1875a15059df3e88a207a8e97b51660a3a4ba06aed59934817:13",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "time_group_move",
+   "context_cluster": "6b80f574e14d64680c5f4ad1205d347fbf08711abb4a8f61898ffc8639620ff5",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "WRONG",
+    "grammar": "OK",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B44": {
+   "corpus": "xquad",
+   "packet_item": "R086",
+   "key": "b7e3fe11435d61dd5f2a954b0888ca414a214b431b1af1e4dbd962aba62b3753:6a618135b24f320f19f57a8df35e77d58fbd40241bfd278fb150231653127ece:485",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": "REJECT",
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "df35e326dbb0a2005ba997cf8f6b1c4817140db82a7a481232c535e829e0a9c3",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B45": {
+   "corpus": "xquad",
+   "packet_item": "R007",
+   "key": "dd53cfa8bf8b557568fc791a4f3436858b358aebb252f22cdb30261bdf58a3ee:14faea51cf2174b205ab39a3a7ff8879fc9d594a180ba162dc3005b5dc7547b3:648",
+   "stratum": "controls REJECT",
+   "samples": [
+    "controls_reject"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "REJECT",
+    "M2": "REJECT",
+    "M2+S": "REJECT",
+    "M2+L": "REJECT"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "58a68f887d0f796ce9a43f95d8cf67f2ec7d1d2c727d8f1753fa251bbec06aa2",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "CHANGED",
+    "answer": "CORRECT",
+    "grammar": "BROKEN",
+    "overall_status": "REJECT",
+    "transformation_status": "REJECT"
+   }
+  },
+  "B46": {
+   "corpus": "sberquad",
+   "packet_item": "R046",
+   "key": "abc959b49ffa8a13ddacedb0919661969b717c917d21285f5d564420930fc1c3:d63f173c6e6fa94734664329329751006db522ebfe347f9952c7798f5e1fc7c9:221",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "main"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": "ALLOW",
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B47": {
+   "corpus": "sberquad",
+   "packet_item": "R033",
+   "key": "66aaa0b4cd790360b72156e7f6c9a5a658fe5295fb5ecf877ea01264d91369c4:219ed42521f2d61f2789ef225519b77a18e6573fbe14db24fe5df6eab58b3d3e:525",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": "DEFER",
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "time_group_move",
+   "context_cluster": "dacc095a944afaa1b8896557a611f3355d4499a337e6dceab1d29d40f2909e65",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B48": {
+   "corpus": "xquad",
+   "packet_item": "R167",
+   "key": "c6f505a6fd1c0aad8d70e3531f163a4babd1b9227c0205d040fc7bbdeaa5c58b:7e3fcac3f47ed552cf59cb936f47a79a4d11665332488b70423a39b3b2e9f0ed:0",
+   "stratum": "controls DEFER",
+   "samples": [
+    "controls_defer"
+   ],
+   "methods": {
+    "M0": "DEFER",
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "DEFER"
+   },
+   "family": "argument_group_move",
+   "context_cluster": "d700630b7482de2ca86e23383eed3926a467d83ed6593a8419e9beb1122a26ff",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B49": {
+   "corpus": "sberquad",
+   "packet_item": "R164",
+   "key": "37943affc8d90eb8337f2a3647ceeffce596dd4fdef35e4dd76f36007f05402f:56d7ea0bc69ec16e2a674251d1064d8c1ac68d8a37a7452e9f0d12afe3b5152a:87",
+   "stratum": "allow other",
+   "samples": [
+    "new_families"
+   ],
+   "methods": {
+    "M0": null,
+    "M1": null,
+    "M2": "ALLOW",
+    "M2+S": "ALLOW",
+    "M2+L": "ALLOW"
+   },
+   "family": "place_group_move",
+   "context_cluster": "c4737c82ec6d10f4f66a8e391f6435f60c24ec1d82004e96c66e80ef6883a139",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  },
+  "B50": {
+   "corpus": "xquad",
+   "packet_item": "R237",
+   "key": "e91229328775fcf9b09e0ac6046f404060629e2ac3fdd4630d0597f336268178:eee1069712cd3aefa82fcc18c27777c800060f6ba33714a43e561074ba52c81c:223",
+   "stratum": "allow time_group_move",
+   "samples": [
+    "main",
+    "lexicon"
+   ],
+   "methods": {
+    "M0": "DEFER",
+    "M1": "DEFER",
+    "M2": "DEFER",
+    "M2+S": "DEFER",
+    "M2+L": "ALLOW"
+   },
+   "family": "time_group_move",
+   "context_cluster": "fe6cce4215f67627db8b8543524021a205a74b7ad10984cbe8bf5254d6ed48ec",
+   "assistant_review": {
+    "source": "OK",
+    "meaning": "SAME",
+    "answer": "CORRECT",
+    "grammar": "OK",
+    "overall_status": "PLAUSIBLE",
+    "transformation_status": "PLAUSIBLE"
+   }
+  }
+ }
+}

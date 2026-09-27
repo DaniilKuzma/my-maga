@@ -1,0 +1,1030 @@
+{
+ "task": "З31",
+ "protocol_sha256": "cb77709de505af9e96f7f75c108478b2ee77996279eff01b66d76e73bebd388d",
+ "selection": {
+  "seed": "nir1-qa-pilot-2026-09-24",
+  "sample": 300,
+  "sizes": {
+   "sberquad": {
+    "ALLOW": 963,
+    "DEFER_pool": 1028,
+    "DEFER_pool_mapped": 1028,
+    "DEFER": 300,
+    "REJECT_pool": 6442,
+    "REJECT_pool_mapped": 5823,
+    "REJECT": 300
+   },
+   "xquad": {
+    "ALLOW": 430,
+    "DEFER_pool": 402,
+    "DEFER_pool_mapped": 402,
+    "DEFER": 300,
+    "REJECT_pool": 2456,
+    "REJECT_pool_mapped": 2315,
+    "REJECT": 300
+   }
+  },
+  "files": {
+   "sberquad": "e56d1ee526c99d0f107f20b4d3522423d163036b587a8f8f75600f38aaa4d74b",
+   "xquad": "fe94434fa2e5faad7bbef6aa87cfb7abae466eddfe336e58df9a23b005a20544"
+  }
+ },
+ "corpora": {
+  "sberquad": {
+   "tests_sha256": "e56d1ee526c99d0f107f20b4d3522423d163036b587a8f8f75600f38aaa4d74b",
+   "classes": {
+    "ALLOW": {
+     "tests": 963,
+     "contexts": 367,
+     "source_correct": 567,
+     "violations": 26,
+     "violation_rate": {
+      "value": 0.0459,
+      "ci95": [
+       0.0274,
+       0.0667
+      ]
+     },
+     "agreement": {
+      "value": 0.892,
+      "ci95": [
+       0.8664,
+       0.9162
+      ]
+     },
+     "test_em": {
+      "value": 0.4154,
+      "ci95": [
+       0.3719,
+       0.461
+      ]
+     },
+     "test_f1": {
+      "value": 0.7562,
+      "ci95": [
+       0.7333,
+       0.7791
+      ]
+     }
+    },
+    "DEFER": {
+     "tests": 300,
+     "contexts": 203,
+     "source_correct": 189,
+     "violations": 10,
+     "violation_rate": {
+      "value": 0.0529,
+      "ci95": [
+       0.0241,
+       0.086
+      ]
+     },
+     "agreement": {
+      "value": 0.8967,
+      "ci95": [
+       0.8599,
+       0.931
+      ]
+     },
+     "test_em": {
+      "value": 0.4867,
+      "ci95": [
+       0.4221,
+       0.5505
+      ]
+     },
+     "test_f1": {
+      "value": 0.7466,
+      "ci95": [
+       0.7031,
+       0.7882
+      ]
+     }
+    },
+    "REJECT": {
+     "tests": 300,
+     "contexts": 237,
+     "source_correct": 185,
+     "violations": 27,
+     "violation_rate": {
+      "value": 0.1459,
+      "ci95": [
+       0.0968,
+       0.199
+      ]
+     },
+     "agreement": {
+      "value": 0.8067,
+      "ci95": [
+       0.7586,
+       0.852
+      ]
+     },
+     "test_em": {
+      "value": 0.4,
+      "ci95": [
+       0.344,
+       0.4571
+      ]
+     },
+     "test_f1": {
+      "value": 0.7109,
+      "ci95": [
+       0.6717,
+       0.75
+      ]
+     }
+    }
+   },
+   "differences": {
+    "DEFER - ALLOW": {
+     "violation_rate": {
+      "value": 0.007,
+      "ci95": [
+       -0.0295,
+       0.046
+      ]
+     },
+     "agreement": {
+      "value": 0.0047,
+      "ci95": [
+       -0.0369,
+       0.0456
+      ]
+     }
+    },
+    "REJECT - ALLOW": {
+     "violation_rate": {
+      "value": 0.1,
+      "ci95": [
+       0.0459,
+       0.1572
+      ]
+     },
+     "agreement": {
+      "value": -0.0853,
+      "ci95": [
+       -0.1383,
+       -0.0343
+      ]
+     }
+    },
+    "REJECT - DEFER": {
+     "violation_rate": {
+      "value": 0.093,
+      "ci95": [
+       0.0379,
+       0.151
+      ]
+     },
+     "agreement": {
+      "value": -0.09,
+      "ci95": [
+       -0.1455,
+       -0.0358
+      ]
+     }
+    }
+   },
+   "allow_by": {
+    "family": {
+     "adverbial_clause_swap": {
+      "tests": 4,
+      "contexts": 2,
+      "source_correct": 2,
+      "violations": 1,
+      "violation_rate": {
+       "value": 0.5,
+       "ci95": [
+        0.0,
+        1.0
+       ]
+      },
+      "agreement": {
+       "value": 0.25,
+       "ci95": [
+        0.0,
+        1.0
+       ]
+      },
+      "test_em": {
+       "value": 0.5,
+       "ci95": [
+        0.3333,
+        1.0
+       ]
+      },
+      "test_f1": {
+       "value": 0.6385,
+       "ci95": [
+        0.5179,
+        1.0
+       ]
+      }
+     },
+     "argument_group_move": {
+      "tests": 427,
+      "contexts": 253,
+      "source_correct": 281,
+      "violations": 14,
+      "violation_rate": {
+       "value": 0.0498,
+       "ci95": [
+        0.0264,
+        0.0772
+       ]
+      },
+      "agreement": {
+       "value": 0.8993,
+       "ci95": [
+        0.8698,
+        0.9273
+       ]
+      },
+      "test_em": {
+       "value": 0.466,
+       "ci95": [
+        0.4113,
+        0.5206
+       ]
+      },
+      "test_f1": {
+       "value": 0.7761,
+       "ci95": [
+        0.7455,
+        0.8048
+       ]
+      }
+     },
+     "place_group_move": {
+      "tests": 116,
+      "contexts": 44,
+      "source_correct": 58,
+      "violations": 5,
+      "violation_rate": {
+       "value": 0.0862,
+       "ci95": [
+        0.0,
+        0.2167
+       ]
+      },
+      "agreement": {
+       "value": 0.9397,
+       "ci95": [
+        0.8626,
+        0.9925
+       ]
+      },
+      "test_em": {
+       "value": 0.3621,
+       "ci95": [
+        0.2444,
+        0.5
+       ]
+      },
+      "test_f1": {
+       "value": 0.7423,
+       "ci95": [
+        0.6866,
+        0.8049
+       ]
+      }
+     },
+     "time_group_move": {
+      "tests": 416,
+      "contexts": 149,
+      "source_correct": 226,
+      "violations": 6,
+      "violation_rate": {
+       "value": 0.0265,
+       "ci95": [
+        0.005,
+        0.0529
+       ]
+      },
+      "agreement": {
+       "value": 0.8774,
+       "ci95": [
+        0.833,
+        0.9177
+       ]
+      },
+      "test_em": {
+       "value": 0.3774,
+       "ci95": [
+        0.317,
+        0.4408
+       ]
+      },
+      "test_f1": {
+       "value": 0.7407,
+       "ci95": [
+        0.7049,
+        0.7762
+       ]
+      }
+     }
+    },
+    "position": {
+     "after_predicate_block": {
+      "tests": 204,
+      "contexts": 117,
+      "source_correct": 100,
+      "violations": 3,
+      "violation_rate": {
+       "value": 0.03,
+       "ci95": [
+        0.0,
+        0.068
+       ]
+      },
+      "agreement": {
+       "value": 0.8971,
+       "ci95": [
+        0.8511,
+        0.9383
+       ]
+      },
+      "test_em": {
+       "value": 0.3578,
+       "ci95": [
+        0.2874,
+        0.432
+       ]
+      },
+      "test_f1": {
+       "value": 0.732,
+       "ci95": [
+        0.6916,
+        0.7736
+       ]
+      }
+     },
+     "before_head": {
+      "tests": 122,
+      "contexts": 77,
+      "source_correct": 67,
+      "violations": 2,
+      "violation_rate": {
+       "value": 0.0299,
+       "ci95": [
+        0.0,
+        0.0741
+       ]
+      },
+      "agreement": {
+       "value": 0.8852,
+       "ci95": [
+        0.825,
+        0.9391
+       ]
+      },
+      "test_em": {
+       "value": 0.3934,
+       "ci95": [
+        0.3019,
+        0.4832
+       ]
+      },
+      "test_f1": {
+       "value": 0.7531,
+       "ci95": [
+        0.7035,
+        0.7982
+       ]
+      }
+     },
+     "before_predicate_block": {
+      "tests": 95,
+      "contexts": 60,
+      "source_correct": 54,
+      "violations": 3,
+      "violation_rate": {
+       "value": 0.0556,
+       "ci95": [
+        0.0,
+        0.1296
+       ]
+      },
+      "agreement": {
+       "value": 0.8421,
+       "ci95": [
+        0.7589,
+        0.9159
+       ]
+      },
+      "test_em": {
+       "value": 0.3474,
+       "ci95": [
+        0.2461,
+        0.4545
+       ]
+      },
+      "test_f1": {
+       "value": 0.7301,
+       "ci95": [
+        0.6659,
+        0.7921
+       ]
+      }
+     },
+     "clause_start": {
+      "tests": 177,
+      "contexts": 104,
+      "source_correct": 118,
+      "violations": 5,
+      "violation_rate": {
+       "value": 0.0424,
+       "ci95": [
+        0.0096,
+        0.0804
+       ]
+      },
+      "agreement": {
+       "value": 0.9322,
+       "ci95": [
+        0.89,
+        0.9683
+       ]
+      },
+      "test_em": {
+       "value": 0.5085,
+       "ci95": [
+        0.4258,
+        0.5899
+       ]
+      },
+      "test_f1": {
+       "value": 0.7779,
+       "ci95": [
+        0.7328,
+        0.8224
+       ]
+      }
+     },
+     "clause_swap": {
+      "tests": 4,
+      "contexts": 2,
+      "source_correct": 2,
+      "violations": 1,
+      "violation_rate": {
+       "value": 0.5,
+       "ci95": [
+        0.0,
+        1.0
+       ]
+      },
+      "agreement": {
+       "value": 0.25,
+       "ci95": [
+        0.0,
+        1.0
+       ]
+      },
+      "test_em": {
+       "value": 0.5,
+       "ci95": [
+        0.3333,
+        1.0
+       ]
+      },
+      "test_f1": {
+       "value": 0.6385,
+       "ci95": [
+        0.5179,
+        1.0
+       ]
+      }
+     },
+     "sentence_start": {
+      "tests": 361,
+      "contexts": 205,
+      "source_correct": 226,
+      "violations": 12,
+      "violation_rate": {
+       "value": 0.0531,
+       "ci95": [
+        0.0269,
+        0.0853
+       ]
+      },
+      "agreement": {
+       "value": 0.892,
+       "ci95": [
+        0.8567,
+        0.9237
+       ]
+      },
+      "test_em": {
+       "value": 0.4266,
+       "ci95": [
+        0.3691,
+        0.4872
+       ]
+      },
+      "test_f1": {
+       "value": 0.7684,
+       "ci95": [
+        0.7364,
+        0.7994
+       ]
+      }
+     }
+    }
+   },
+   "H1": "confirmed"
+  },
+  "xquad": {
+   "tests_sha256": "fe94434fa2e5faad7bbef6aa87cfb7abae466eddfe336e58df9a23b005a20544",
+   "classes": {
+    "ALLOW": {
+     "tests": 430,
+     "contexts": 129,
+     "source_correct": 257,
+     "violations": 17,
+     "violation_rate": {
+      "value": 0.0661,
+      "ci95": [
+       0.0272,
+       0.112
+      ]
+     },
+     "agreement": {
+      "value": 0.8628,
+      "ci95": [
+       0.8209,
+       0.9027
+      ]
+     },
+     "test_em": {
+      "value": 0.4977,
+      "ci95": [
+       0.4351,
+       0.5595
+      ]
+     },
+     "test_f1": {
+      "value": 0.6952,
+      "ci95": [
+       0.6457,
+       0.7454
+      ]
+     }
+    },
+    "DEFER": {
+     "tests": 300,
+     "contexts": 123,
+     "source_correct": 180,
+     "violations": 11,
+     "violation_rate": {
+      "value": 0.0611,
+      "ci95": [
+       0.0273,
+       0.1028
+      ]
+     },
+     "agreement": {
+      "value": 0.87,
+      "ci95": [
+       0.8297,
+       0.9064
+      ]
+     },
+     "test_em": {
+      "value": 0.5333,
+      "ci95": [
+       0.4523,
+       0.6196
+      ]
+     },
+     "test_f1": {
+      "value": 0.6862,
+      "ci95": [
+       0.6127,
+       0.757
+      ]
+     }
+    },
+    "REJECT": {
+     "tests": 300,
+     "contexts": 156,
+     "source_correct": 168,
+     "violations": 17,
+     "violation_rate": {
+      "value": 0.1012,
+      "ci95": [
+       0.0549,
+       0.1529
+      ]
+     },
+     "agreement": {
+      "value": 0.7733,
+      "ci95": [
+       0.7233,
+       0.8206
+      ]
+     },
+     "test_em": {
+      "value": 0.4667,
+      "ci95": [
+       0.4,
+       0.5356
+      ]
+     },
+     "test_f1": {
+      "value": 0.6388,
+      "ci95": [
+       0.5788,
+       0.6984
+      ]
+     }
+    }
+   },
+   "differences": {
+    "DEFER - ALLOW": {
+     "violation_rate": {
+      "value": -0.005,
+      "ci95": [
+       -0.0597,
+       0.0507
+      ]
+     },
+     "agreement": {
+      "value": 0.0072,
+      "ci95": [
+       -0.0486,
+       0.0627
+      ]
+     }
+    },
+    "REJECT - ALLOW": {
+     "violation_rate": {
+      "value": 0.0351,
+      "ci95": [
+       -0.03,
+       0.1019
+      ]
+     },
+     "agreement": {
+      "value": -0.0895,
+      "ci95": [
+       -0.1504,
+       -0.0318
+      ]
+     }
+    },
+    "REJECT - DEFER": {
+     "violation_rate": {
+      "value": 0.0401,
+      "ci95": [
+       -0.0224,
+       0.1033
+      ]
+     },
+     "agreement": {
+      "value": -0.0967,
+      "ci95": [
+       -0.1538,
+       -0.0396
+      ]
+     }
+    }
+   },
+   "allow_by": {
+    "family": {
+     "adverbial_clause_swap": {
+      "tests": 1,
+      "contexts": 1,
+      "source_correct": 0,
+      "violations": 0,
+      "violation_rate": null,
+      "agreement": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "test_em": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "test_f1": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "argument_group_move": {
+      "tests": 190,
+      "contexts": 89,
+      "source_correct": 118,
+      "violations": 3,
+      "violation_rate": {
+       "value": 0.0254,
+       "ci95": [
+        0.0,
+        0.0526
+       ]
+      },
+      "agreement": {
+       "value": 0.9211,
+       "ci95": [
+        0.8853,
+        0.9568
+       ]
+      },
+      "test_em": {
+       "value": 0.5368,
+       "ci95": [
+        0.4494,
+        0.6224
+       ]
+      },
+      "test_f1": {
+       "value": 0.6967,
+       "ci95": [
+        0.6268,
+        0.7655
+       ]
+      }
+     },
+     "place_group_move": {
+      "tests": 40,
+      "contexts": 16,
+      "source_correct": 24,
+      "violations": 3,
+      "violation_rate": {
+       "value": 0.125,
+       "ci95": [
+        0.0,
+        0.2778
+       ]
+      },
+      "agreement": {
+       "value": 0.725,
+       "ci95": [
+        0.5758,
+        0.8864
+       ]
+      },
+      "test_em": {
+       "value": 0.475,
+       "ci95": [
+        0.2895,
+        0.6957
+       ]
+      },
+      "test_f1": {
+       "value": 0.6788,
+       "ci95": [
+        0.5228,
+        0.8611
+       ]
+      }
+     },
+     "time_group_move": {
+      "tests": 199,
+      "contexts": 60,
+      "source_correct": 115,
+      "violations": 11,
+      "violation_rate": {
+       "value": 0.0957,
+       "ci95": [
+        0.0174,
+        0.1864
+       ]
+      },
+      "agreement": {
+       "value": 0.8342,
+       "ci95": [
+        0.7628,
+        0.9006
+       ]
+      },
+      "test_em": {
+       "value": 0.4673,
+       "ci95": [
+        0.3728,
+        0.5591
+       ]
+      },
+      "test_f1": {
+       "value": 0.7005,
+       "ci95": [
+        0.6364,
+        0.7641
+       ]
+      }
+     }
+    },
+    "position": {
+     "after_predicate_block": {
+      "tests": 91,
+      "contexts": 52,
+      "source_correct": 54,
+      "violations": 4,
+      "violation_rate": {
+       "value": 0.0741,
+       "ci95": [
+        0.0,
+        0.1587
+       ]
+      },
+      "agreement": {
+       "value": 0.8132,
+       "ci95": [
+        0.7347,
+        0.8889
+       ]
+      },
+      "test_em": {
+       "value": 0.4945,
+       "ci95": [
+        0.3902,
+        0.6
+       ]
+      },
+      "test_f1": {
+       "value": 0.7147,
+       "ci95": [
+        0.6349,
+        0.7922
+       ]
+      }
+     },
+     "before_head": {
+      "tests": 48,
+      "contexts": 34,
+      "source_correct": 30,
+      "violations": 3,
+      "violation_rate": {
+       "value": 0.1,
+       "ci95": [
+        0.0,
+        0.24
+       ]
+      },
+      "agreement": {
+       "value": 0.8333,
+       "ci95": [
+        0.7073,
+        0.9487
+       ]
+      },
+      "test_em": {
+       "value": 0.5,
+       "ci95": [
+        0.38,
+        0.625
+       ]
+      },
+      "test_f1": {
+       "value": 0.744,
+       "ci95": [
+        0.6538,
+        0.8306
+       ]
+      }
+     },
+     "before_predicate_block": {
+      "tests": 54,
+      "contexts": 27,
+      "source_correct": 30,
+      "violations": 4,
+      "violation_rate": {
+       "value": 0.1333,
+       "ci95": [
+        0.0286,
+        0.2857
+       ]
+      },
+      "agreement": {
+       "value": 0.8148,
+       "ci95": [
+        0.6875,
+        0.92
+       ]
+      },
+      "test_em": {
+       "value": 0.4074,
+       "ci95": [
+        0.2558,
+        0.5424
+       ]
+      },
+      "test_f1": {
+       "value": 0.6475,
+       "ci95": [
+        0.5557,
+        0.7344
+       ]
+      }
+     },
+     "clause_start": {
+      "tests": 70,
+      "contexts": 43,
+      "source_correct": 37,
+      "violations": 2,
+      "violation_rate": {
+       "value": 0.0541,
+       "ci95": [
+        0.0,
+        0.1364
+       ]
+      },
+      "agreement": {
+       "value": 0.9143,
+       "ci95": [
+        0.8442,
+        0.9714
+       ]
+      },
+      "test_em": {
+       "value": 0.4857,
+       "ci95": [
+        0.358,
+        0.6191
+       ]
+      },
+      "test_f1": {
+       "value": 0.6131,
+       "ci95": [
+        0.4818,
+        0.7336
+       ]
+      }
+     },
+     "clause_swap": {
+      "tests": 1,
+      "contexts": 1,
+      "source_correct": 0,
+      "violations": 0,
+      "violation_rate": null,
+      "agreement": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "test_em": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "test_f1": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "sentence_start": {
+      "tests": 166,
+      "contexts": 73,
+      "source_correct": 106,
+      "violations": 4,
+      "violation_rate": {
+       "value": 0.0377,
+       "ci95": [
+        0.0088,
+        0.0732
+       ]
+      },
+      "agreement": {
+       "value": 0.8916,
+       "ci95": [
+        0.8487,
+        0.9338
+       ]
+      },
+      "test_em": {
+       "value": 0.5361,
+       "ci95": [
+        0.4425,
+        0.625
+       ]
+      },
+      "test_f1": {
+       "value": 0.7246,
+       "ci95": [
+        0.6544,
+        0.7943
+       ]
+      }
+     }
+    }
+   },
+   "H1": "insufficient data / partial order: DEFER < ALLOW < REJECT"
+  }
+ }
+}

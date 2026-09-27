@@ -1,0 +1,103 @@
+{
+  "measured_at": "2026-09-24T12:15:33",
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 20,
+    "python": "3.12.1",
+    "total_ram_bytes": 34055135232
+  },
+  "input": {
+    "contexts": 500,
+    "ranks": [
+      1,
+      500
+    ],
+    "one_question_per_context_records": 500,
+    "all_questions_records": 2564
+  },
+  "note": "Fresh process per run (cold model load); median of repeats for time, max for peak memory; the interpreter reports its own peak working set; no QA model inference.",
+  "repeats": 1,
+  "one_question_per_context": {},
+  "all_questions": {
+    "M0": {
+      "startup": {
+        "seconds": 0.8,
+        "seconds_all_repeats": [
+          0.8
+        ],
+        "peak_memory_mb": 213.6,
+        "records": 1,
+        "candidates": 1,
+        "candidate_states": {
+          "REJECT": 1
+        },
+        "output_mb": 0.01,
+        "checkpoints_mb": 0.01
+      },
+      "full": {
+        "seconds": 21.16,
+        "seconds_all_repeats": [
+          21.16
+        ],
+        "peak_memory_mb": 215.4,
+        "records": 2564,
+        "candidates": 1600,
+        "candidate_states": {
+          "REJECT": 1179,
+          "ALLOW": 195,
+          "DEFER": 226
+        },
+        "output_mb": 18.823,
+        "checkpoints_mb": 16.377
+      },
+      "seconds_per_record": 0.0079,
+      "output_mb_per_record": 0.00734,
+      "flags": []
+    },
+    "M2+S": {
+      "startup": {
+        "seconds": 4.01,
+        "seconds_all_repeats": [
+          4.01
+        ],
+        "peak_memory_mb": 399.7,
+        "records": 1,
+        "candidates": 3,
+        "candidate_states": {
+          "REJECT": 3
+        },
+        "output_mb": 0.028,
+        "checkpoints_mb": 0.028
+      },
+      "full": {
+        "seconds": 66.88,
+        "seconds_all_repeats": [
+          66.88
+        ],
+        "peak_memory_mb": 422.8,
+        "records": 2564,
+        "candidates": 4334,
+        "candidate_states": {
+          "REJECT": 3262,
+          "ALLOW": 427,
+          "DEFER": 645
+        },
+        "output_mb": 44.695,
+        "checkpoints_mb": 37.967
+      },
+      "seconds_per_record": 0.0245,
+      "output_mb_per_record": 0.01743,
+      "flags": [
+        "--candidates",
+        "all",
+        "--positions",
+        "clause",
+        "--families",
+        "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+        "--parser-check",
+        "subtree"
+      ]
+    }
+  }
+}
