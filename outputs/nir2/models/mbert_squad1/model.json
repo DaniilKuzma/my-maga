@@ -1,0 +1,67 @@
+{
+ "schema": "nir2_model",
+ "name": "mbert_squad1",
+ "hf_id": "salti/bert-base-multilingual-cased-finetuned-squad",
+ "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+ "abstains": false,
+ "origin": "multilingual, transfer from English SQuAD v1.1",
+ "license": "лицензия дообученных весов в карточке не указана; базовая bert-base-multilingual-cased — Apache-2.0; веса используются только для исследовательского прогона, не распространяются и не встраиваются в продукт (решение пользователя 27.09.2026)",
+ "finetuning_data": "SQuAD v1.1 train (card: 'Multilingual BERT fine-tuned on SQuADv1.1'; ARCD and XQuAD are listed in the card metadata but reported as zero-shot evaluation)",
+ "sberquad_splits_trained": [],
+ "sberquad_metrics": true,
+ "xquad_metrics": true,
+ "excluded_contexts": {},
+ "sberquad_evidence": {
+  "card_config_script": "SberQuAD is not among the fine-tuning data named in the card",
+  "membership_check": "not applicable (no SberQuAD in fine-tuning)",
+  "decision": "admitted"
+ },
+ "may_have_seen": "Wikipedia of many languages in mBERT pretraining (no QA labels); SQuAD v1.1 train. XQuAD is a translation of SQuAD v1.1 dev, not train. Model of the NIR-1 pilot",
+ "files": {
+  "config.json": {
+   "sha256": "4b43b1fbd9c272ac0b00fc67f7d34104211280c20ad1e69009385b367fcce4cf",
+   "bytes": 822
+  },
+  "model.safetensors": {
+   "sha256": "4eb83ac2d061c639ad5f9e1b09e9b663230e419ce85da5288effc5798c814982",
+   "bytes": 709085090
+  },
+  "vocab.txt": {
+   "sha256": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+   "bytes": 995526
+  },
+  "tokenizer_config.json": {
+   "sha256": "91ac1b72b75113bf4d6ea69cf70932484fc4bc28394a6be4069f10f123293398",
+   "bytes": 264
+  },
+  "special_tokens_map.json": {
+   "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+   "bytes": 112
+  },
+  "README.md": {
+   "sha256": "0312c2f99aa9f34e013881381e4594d8a61138260ba3c812fb50b11e9a74caab",
+   "bytes": 1279
+  }
+ },
+ "diagnostic_only": false,
+ "parameters": 177264898,
+ "settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false
+ },
+ "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+ "url": "https://huggingface.co/salti/bert-base-multilingual-cased-finetuned-squad/tree/67e1c66b2a369772eb14916a958f7094c8c00d06",
+ "packages": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "1.33.0"
+ }
+}

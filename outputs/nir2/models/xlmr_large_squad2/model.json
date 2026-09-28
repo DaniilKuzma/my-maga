@@ -1,0 +1,67 @@
+{
+ "schema": "nir2_model",
+ "name": "xlmr_large_squad2",
+ "hf_id": "deepset/xlm-roberta-large-squad2",
+ "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+ "abstains": true,
+ "origin": "multilingual, English SQuAD 2.0 with no-answer questions",
+ "license": "CC-BY-4.0",
+ "finetuning_data": "SQuAD 2.0 train (card: 'Training data: SQuAD 2.0'; eval: SQuAD dev, German MLQA, German XQuAD)",
+ "sberquad_splits_trained": [],
+ "sberquad_metrics": true,
+ "xquad_metrics": true,
+ "excluded_contexts": {},
+ "sberquad_evidence": {
+  "card_config_script": "SberQuAD is not among the fine-tuning data named in the card",
+  "membership_check": "not applicable (no SberQuAD in fine-tuning)",
+  "decision": "admitted"
+ },
+ "may_have_seen": "CommonCrawl CC-100 in XLM-R pretraining (may contain the Wikipedia texts of SberQuAD and XQuAD, no QA labels); SQuAD 2.0 train. German XQuAD used for evaluation only",
+ "files": {
+  "config.json": {
+   "sha256": "0629d4b60f84aac3789b4651b142e5c84abd34db0a3ca89c9ed9caf76e45fa1c",
+   "bytes": 606
+  },
+  "model.safetensors": {
+   "sha256": "576193300af48c0c1094085190d071fc55e22acf336343ca996d63a3839bb957",
+   "bytes": 2239618648
+  },
+  "sentencepiece.bpe.model": {
+   "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+   "bytes": 5069051
+  },
+  "tokenizer_config.json": {
+   "sha256": "febbd9e84f4eed9070d92a4e619dd8ee7f60a4bf26479bd481137e9eb6e3e462",
+   "bytes": 179
+  },
+  "special_tokens_map.json": {
+   "sha256": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+   "bytes": 150
+  },
+  "README.md": {
+   "sha256": "834a4392f39297e3e7050f098db0131f8da993b215ef0052f5d3027217718ca9",
+   "bytes": 7685
+  }
+ },
+ "diagnostic_only": false,
+ "parameters": 559892482,
+ "settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false
+ },
+ "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+ "url": "https://huggingface.co/deepset/xlm-roberta-large-squad2/tree/dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+ "packages": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "1.33.0"
+ }
+}

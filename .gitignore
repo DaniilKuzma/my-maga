@@ -7,3 +7,6 @@ __pycache__/
 # Тяжёлые артефакты прогонов (до 75 МБ на файл), воспроизводятся скриптами
 outputs/**/run.checkpoints/
 outputs/**/run.jsonl
+
+# НИР-2: кэш предсказаний моделей (воспроизводится scripts/nir2_run.py); веса моделей лежат в .cache/
+outputs/nir2/cache/

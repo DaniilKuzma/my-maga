@@ -1,0 +1,47 @@
+{
+ "source": {
+  "dataset": "google-research-datasets/tydiqa",
+  "revision": "da78f23f9119363459acbaf46bf89426ff26c259",
+  "files": {
+   "train": [
+    "secondary_task/train-00000-of-00001.parquet",
+    "8139944554bcd89f6c4b167b93c9a63ec44a6d97b8caebe049061f78fcc0e786"
+   ],
+   "validation": [
+    "secondary_task/validation-00000-of-00001.parquet",
+    "38760fbfc8fa4d0765026d56cfbb65a39231ad8cf5afef40f9c962a26bd3f94d"
+   ]
+  }
+ },
+ "comparison": "NFC and collapsed whitespace; exact, and one text contained in the other",
+ "russian_passages": {
+  "train": 5743,
+  "validation": 778
+ },
+ "overlap": {
+  "train/sberquad_val": {
+   "contexts": 3085,
+   "exact": 1,
+   "context_inside_passage": 0,
+   "passage_inside_context": 0
+  },
+  "train/xquad_ru": {
+   "contexts": 240,
+   "exact": 0,
+   "context_inside_passage": 0,
+   "passage_inside_context": 0
+  },
+  "validation/sberquad_val": {
+   "contexts": 3085,
+   "exact": 0,
+   "context_inside_passage": 0,
+   "passage_inside_context": 0
+  },
+  "validation/xquad_ru": {
+   "contexts": 240,
+   "exact": 0,
+   "context_inside_passage": 0,
+   "passage_inside_context": 0
+  }
+ }
+}

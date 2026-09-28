@@ -1,0 +1,141 @@
+{
+ "cuda": {
+  "device": {
+   "device": "cuda",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "gpu": "NVIDIA GeForce RTX 4070",
+   "cudnn": 92400,
+   "driver": "610.62"
+  },
+  "questions": 100,
+  "input": "data/sberquad_val_dev.jsonl",
+  "seed": "nir2-timing-2026-09-27",
+  "input_ids_sha256": "0fa67b654c95221b7c81ed660f885bdfb401e9895bb1b0e475284b35382c51ce",
+  "models": {
+   "mbert_squad1": {
+    "load_seconds": 4.41,
+    "seconds_per_question": 0.0064,
+    "peak_vram_mb": 813,
+    "experiment_minutes": {
+     "sberquad_val_eval": 0.9,
+     "xquad_ru": 0.5
+    }
+   },
+   "xlmr_large_squad2": {
+    "load_seconds": 4.62,
+    "seconds_per_question": 0.0182,
+    "peak_vram_mb": 2292,
+    "experiment_minutes": {
+     "sberquad_val_eval": 2.5,
+     "xquad_ru": 1.3
+    }
+   },
+   "mdeberta_squad2": {
+    "load_seconds": 3.42,
+    "seconds_per_question": 0.0124,
+    "peak_vram_mb": 1651,
+    "experiment_minutes": {
+     "sberquad_val_eval": 1.7,
+     "xquad_ru": 0.9
+    }
+   },
+   "mbert_tydiqa": {
+    "load_seconds": 1.36,
+    "seconds_per_question": 0.0064,
+    "peak_vram_mb": 813,
+    "experiment_minutes": {
+     "sberquad_val_eval": 0.9
+    }
+   },
+   "xlmr_large_sberquad": {
+    "load_seconds": 4.93,
+    "seconds_per_question": 0.0183,
+    "peak_vram_mb": 2292,
+    "experiment_minutes": {
+     "xquad_ru": 1.3
+    }
+   }
+  },
+  "extrapolation_basis": {
+   "tests_per_question_nir1_m2": {
+    "sberquad_val_eval": 1.5992,
+    "xquad_ru": 2.6874
+   },
+   "model_calls_per_model": {
+    "sberquad_val_eval": 8159,
+    "xquad_ru": 4388
+   },
+   "note": "calls = questions x (1 + layer-B tests per question); S2, D and S3 texts are subsets of B or cache hits. Contexts of NIR-1 M2 runs stand in for the eval corpora"
+  },
+  "total_experiment_hours": 0.17
+ },
+ "cpu": {
+  "device": {
+   "device": "cpu",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0"
+  },
+  "questions": 100,
+  "input": "data/sberquad_val_dev.jsonl",
+  "seed": "nir2-timing-2026-09-27",
+  "input_ids_sha256": "0fa67b654c95221b7c81ed660f885bdfb401e9895bb1b0e475284b35382c51ce",
+  "models": {
+   "mbert_squad1": {
+    "load_seconds": 4.22,
+    "seconds_per_question": 0.2608,
+    "peak_vram_mb": null,
+    "experiment_minutes": {
+     "sberquad_val_eval": 35.5,
+     "xquad_ru": 19.1
+    }
+   },
+   "xlmr_large_squad2": {
+    "load_seconds": 6.85,
+    "seconds_per_question": 0.8455,
+    "peak_vram_mb": null,
+    "experiment_minutes": {
+     "sberquad_val_eval": 115.0,
+     "xquad_ru": 61.8
+    }
+   },
+   "mdeberta_squad2": {
+    "load_seconds": 3.23,
+    "seconds_per_question": 0.2898,
+    "peak_vram_mb": null,
+    "experiment_minutes": {
+     "sberquad_val_eval": 39.4,
+     "xquad_ru": 21.2
+    }
+   },
+   "mbert_tydiqa": {
+    "load_seconds": 1.27,
+    "seconds_per_question": 0.1802,
+    "peak_vram_mb": null,
+    "experiment_minutes": {
+     "sberquad_val_eval": 24.5
+    }
+   },
+   "xlmr_large_sberquad": {
+    "load_seconds": 3.74,
+    "seconds_per_question": 0.5982,
+    "peak_vram_mb": null,
+    "experiment_minutes": {
+     "xquad_ru": 43.7
+    }
+   }
+  },
+  "extrapolation_basis": {
+   "tests_per_question_nir1_m2": {
+    "sberquad_val_eval": 1.5992,
+    "xquad_ru": 2.6874
+   },
+   "model_calls_per_model": {
+    "sberquad_val_eval": 8159,
+    "xquad_ru": 4388
+   },
+   "note": "calls = questions x (1 + layer-B tests per question); S2, D and S3 texts are subsets of B or cache hits. Contexts of NIR-1 M2 runs stand in for the eval corpora"
+  },
+  "total_experiment_hours": 6.0
+ }
+}

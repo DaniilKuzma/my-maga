@@ -1,0 +1,150 @@
+{
+ "schema": "nir2_data",
+ "task": "Задача 2",
+ "sources": {
+  "train": {
+   "dataset": "kuznetsoffandrey/sberquad",
+   "revision": "deb870ee29b280657470f2c3851e9b23899fdbc3",
+   "file": "sberquad/train-00000-of-00001.parquet",
+   "sha256": "9c0ec202bab5e3a0ebfeb9d09943b88777fa2ddce4feb8f43b4c2e766f3dd095",
+   "url": "https://huggingface.co/datasets/kuznetsoffandrey/sberquad/resolve/deb870ee29b280657470f2c3851e9b23899fdbc3/sberquad/train-00000-of-00001.parquet"
+  },
+  "validation": {
+   "dataset": "kuznetsoffandrey/sberquad",
+   "revision": "deb870ee29b280657470f2c3851e9b23899fdbc3",
+   "file": "sberquad/validation-00000-of-00001.parquet",
+   "sha256": "6a2617d1212cb32e26e5a19f95a3e36a9c89fca8e60f6bcc9fe363ea78610d6f",
+   "url": "https://huggingface.co/datasets/kuznetsoffandrey/sberquad/resolve/deb870ee29b280657470f2c3851e9b23899fdbc3/sberquad/validation-00000-of-00001.parquet"
+  },
+  "test": {
+   "dataset": "kuznetsoffandrey/sberquad",
+   "revision": "deb870ee29b280657470f2c3851e9b23899fdbc3",
+   "file": "sberquad/test-00000-of-00001.parquet",
+   "sha256": "6e92c4d24f2fb2d70d4046237ed8f277b4889b9a424e41eebddf97e3d62f9ac9",
+   "url": "https://huggingface.co/datasets/kuznetsoffandrey/sberquad/resolve/deb870ee29b280657470f2c3851e9b23899fdbc3/sberquad/test-00000-of-00001.parquet"
+  },
+  "xquad": {
+   "dataset": "google/xquad",
+   "revision": "51adfef1c1287aab1d2d91b5bead9bcfb9c68583",
+   "file": "xquad.ru/validation-00000-of-00001.parquet",
+   "sha256": "90034e23fcdf29dbfc589951a160240cbf8e82afcb10995cfaf7e4ea98d10232",
+   "url": "https://huggingface.co/datasets/google/xquad/resolve/51adfef1c1287aab1d2d91b5bead9bcfb9c68583/xquad.ru/validation-00000-of-00001.parquet"
+  }
+ },
+ "order": {
+  "seed": "nir2-val-order-2026-09-27",
+  "rule": "contexts by SHA-256(seed + '\\n' + context), then context; questions by int(id)"
+ },
+ "split": {
+  "seed": "nir2-val-split-2026-09-27",
+  "dev_share": 0.2,
+  "rule": "dev if int(SHA-256(seed + '\\n' + NFC-and-collapsed-whitespace context)[:16], 16) / 2^64 < dev_share, else eval"
+ },
+ "exclusion": "validation contexts equal to a reference context exactly or after NFC and whitespace collapsing (references: sberquad_train_ranks_1_2000, nir1_data_files, xquad_ru); validation questions whose (context, question) pair occurs in SberQuAD train, exactly or after the same normalisation. Contexts shared with the rest of train are kept and counted: SberQuAD is split by question",
+ "nir1_files": {
+  "data/sberquad_pilot.jsonl": "6b6f5c1136f64e7b238a7286ea28405288d83e686439dcb0f308cd3a567cb4a2",
+  "data/sberquad_validation.jsonl": "8fe6158d7f804cf9c3b35b9a81948936f9176c6bc2093ea85dcb7e0ec162e277",
+  "data/sberquad_holdout.jsonl": "d609009235933d021e86bfbe3270a440a834f490a3e9f72c6cec333f127654a1",
+  "data/sberquad_main.jsonl": "e7fbc1e8d041baeb44be3c9d8bc1be2965d36ee8b6a94cf83eab5cb9a0917e08",
+  "data/sberquad_locality.jsonl": "00aed7a9d0455bac5c74793d629c8c34501dbb7e69d2519137aa34489f23876d",
+  "data/xquad_ru.jsonl": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c"
+ },
+ "accounting": {
+  "validation_source": {
+   "questions": 5036,
+   "contexts": 3971,
+   "unique_ids": 5036,
+   "questions_with_answer": 5036,
+   "answers_per_question": {
+    "1": 5036
+   },
+   "questions_with_all_answers_exact": 3928
+  },
+  "test_source": {
+   "questions": 23936,
+   "contexts": 4425,
+   "unique_ids": 23936,
+   "questions_with_answer": 0,
+   "answers_per_question": {
+    "1": 23936
+   },
+   "questions_with_all_answers_exact": 0
+  },
+  "test_has_answers": false,
+  "overlap": {
+   "sberquad_train_ranks_1_2000": {
+    "contexts_exact": 885,
+    "contexts_normalized_only": 0
+   },
+   "nir1_data_files": {
+    "contexts_exact": 731,
+    "contexts_normalized_only": 0
+   },
+   "xquad_ru": {
+    "contexts_exact": 0,
+    "contexts_normalized_only": 0
+   }
+  },
+  "excluded": {
+   "contexts": 885,
+   "questions": 1123,
+   "questions_of_train_pairs_in_other_contexts": 1,
+   "contexts_left_without_questions": 1
+  },
+  "not_excluded_overlap_with_whole_train": {
+   "contexts_exact": 3971,
+   "contexts_normalized_only": 0,
+   "pairs": {
+    "questions_exact": 1,
+    "questions_normalized_only": 0
+   }
+  },
+  "validation_contexts_also_in_test": 8,
+  "normalized_collisions_within_kept": 0
+ },
+ "files": {
+  "all": {
+   "path": "data/sberquad_val.jsonl",
+   "sha256": "aa69dcb0f1802bb450bb92357185f42e889ceefb9910c411e9434f4626a478b3",
+   "checks": {
+    "questions": 3912,
+    "contexts": 3085,
+    "unique_ids": 3912,
+    "questions_with_answer": 3912,
+    "answers_per_question": {
+     "1": 3912
+    },
+    "questions_with_all_answers_exact": 3048
+   }
+  },
+  "dev": {
+   "path": "data/sberquad_val_dev.jsonl",
+   "sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+   "checks": {
+    "questions": 773,
+    "contexts": 617,
+    "unique_ids": 773,
+    "questions_with_answer": 773,
+    "answers_per_question": {
+     "1": 773
+    },
+    "questions_with_all_answers_exact": 587
+   }
+  },
+  "eval": {
+   "path": "data/sberquad_val_eval.jsonl",
+   "sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+   "checks": {
+    "questions": 3139,
+    "contexts": 2468,
+    "unique_ids": 3139,
+    "questions_with_answer": 3139,
+    "answers_per_question": {
+     "1": 3139
+    },
+    "questions_with_all_answers_exact": 2461
+   }
+  }
+ },
+ "code_sha256": "2526fd9f6bc76d90b077779994e44eb0c06e1066e621931451c0cad31c7c13ce"
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "nir2_model",
+ "name": "xlmr_large_sberquad",
+ "hf_id": "AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru",
+ "revision": "6cc14366f0cc95428a695d30594a93dd6935d800",
+ "abstains": false,
+ "origin": "fine-tuned on Russian QA (SberQuAD) and English SQuAD",
+ "license": "Apache-2.0",
+ "finetuning_data": "SQuAD + SberQuAD (card); SberQuAD split not stated. The card reports SberQuAD F1 84.3 / EM 65.3 without naming the split",
+ "sberquad_splits_trained": "unknown",
+ "sberquad_metrics": false,
+ "xquad_metrics": true,
+ "excluded_contexts": {},
+ "sberquad_evidence": {
+  "card_config_script": "card reports SberQuAD F1 84.3 / EM 65.3 as quality evaluation (split not named; the labelled evaluation split of SberQuAD is dev = HF validation) -> passes the card rule по косвенным признакам, разбиение явно не указано",
+  "card_url": "https://huggingface.co/AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru/blob/6cc14366f0cc95428a695d30594a93dd6935d800/README.md",
+  "membership_check": "F1 train - F1 validation minus controls = -0.37 [-2.28; 1.47] < +5: validation questions appear as familiar as train questions (outputs/nir2/models/membership.json)",
+  "decision": "XQuAD only (membership check, research/NIR2.md §9.1)"
+ },
+ "may_have_seen": "SberQuAD validation questions by the membership check; SQuAD. SQuAD version not stated; treated as without abstention",
+ "files": {
+  "config.json": {
+   "sha256": "08ad4b29a7621525d370998cad681c83da7ab53a05f9fdc6f1e590ae80fd5e85",
+   "bytes": 781
+  },
+  "pytorch_model.bin": {
+   "sha256": "154f43c670c33e76b909e3c6c7a9d3d89402579fb6cd1a0414a98d3e165346cd",
+   "bytes": 2235540992
+  },
+  "sentencepiece.bpe.model": {
+   "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+   "bytes": 5069051
+  },
+  "tokenizer.json": {
+   "sha256": "96ef91dd5d1c3b157a0437e85ff1f29d0eb3cf32fd40f863dab45baa5e839fad",
+   "bytes": 9096735
+  },
+  "tokenizer_config.json": {
+   "sha256": "ebbeb6f70d221a0ea635fa4f34298683295023342c2440ae58a19ed2e9a2161a",
+   "bytes": 516
+  },
+  "special_tokens_map.json": {
+   "sha256": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+   "bytes": 150
+  },
+  "README.md": {
+   "sha256": "0178f57d01174ce32b4738117d19869447da98ce575da98df488ffd3f13b33c5",
+   "bytes": 486
+  }
+ },
+ "diagnostic_only": false,
+ "parameters": 558843396,
+ "settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false
+ },
+ "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+ "url": "https://huggingface.co/AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru/tree/6cc14366f0cc95428a695d30594a93dd6935d800",
+ "packages": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "1.33.0"
+ }
+}

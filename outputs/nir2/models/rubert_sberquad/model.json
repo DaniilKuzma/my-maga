@@ -1,0 +1,71 @@
+{
+ "schema": "nir2_model",
+ "name": "rubert_sberquad",
+ "hf_id": "MilyaShams/rubert-russian-qa-sberquad",
+ "revision": "e91859a0f4e34ce2208074dd14b94d7c932614cf",
+ "abstains": false,
+ "origin": "Russian BERT fine-tuned on SberQuAD",
+ "license": "Apache-2.0",
+ "finetuning_data": "SberQuAD (card: 'trained on russian dataset SberQUAD'; base DeepPavlov/rubert-base-cased); split not stated",
+ "sberquad_splits_trained": "unknown",
+ "sberquad_metrics": false,
+ "xquad_metrics": false,
+ "excluded_contexts": {},
+ "sberquad_evidence": {
+  "card_config_script": "no split, no metrics, no config or script in the repository; author's datasets MilyaShams/sberquad_10k and sberquad-ru_50 were created in April 2025, after the model (October 2024), so they are not evidence",
+  "membership_check": "+2.44 [0.10; 4.74] < +5",
+  "decision": "diagnostic only (not in the experiment)"
+ },
+ "may_have_seen": "SberQuAD, split unknown",
+ "files": {
+  "config.json": {
+   "sha256": "cfee5ec82c22a636c3f049847d011ccd971d9f112954f5ed687f603e737cf6f8",
+   "bytes": 896
+  },
+  "model.safetensors": {
+   "sha256": "914ea4c6ed9ad12f0e7483d2568a9e88161a4b42c18ba1b1f3710ba0282bc576",
+   "bytes": 709080904
+  },
+  "tokenizer.json": {
+   "sha256": "aa68ce2535cea6f63667df615622150c10a72aae14e5ec44285edc4d1c88708a",
+   "bytes": 3573554
+  },
+  "tokenizer_config.json": {
+   "sha256": "66a1a94b8a89c49d8fdfb486c0b0d2cd3e237efae4c89ce877d7661ff919e088",
+   "bytes": 1328
+  },
+  "special_tokens_map.json": {
+   "sha256": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+   "bytes": 132
+  },
+  "vocab.txt": {
+   "sha256": "78106a3d3ae8600d1ba573b967b9bb731d2c2282957cbc6e26ab20935c3da02b",
+   "bytes": 1649718
+  },
+  "README.md": {
+   "sha256": "0aea963858c8816af7a3c410fcd86b14c65ea3a7831a385528cf21e3f1e148be",
+   "bytes": 279
+  }
+ },
+ "diagnostic_only": true,
+ "parameters": 177264386,
+ "settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false
+ },
+ "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+ "url": "https://huggingface.co/MilyaShams/rubert-russian-qa-sberquad/tree/e91859a0f4e34ce2208074dd14b94d7c932614cf",
+ "packages": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "1.33.0"
+ }
+}

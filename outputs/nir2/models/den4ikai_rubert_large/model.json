@@ -1,0 +1,77 @@
+{
+ "schema": "nir2_model",
+ "name": "den4ikai_rubert_large",
+ "hf_id": "Den4ikAI/rubert_large_squad_2",
+ "revision": "05c8a6b571ddcc1f9c6c93a3f92f728211edb986",
+ "abstains": false,
+ "origin": "Russian BERT, SberQuAD version with a different dev split (diagnostic)",
+ "license": "MIT",
+ "finetuning_data": "not named in the card; evaluation file predictions_.json (see above)",
+ "sberquad_splits_trained": [
+  "most of HF validation (by predictions_.json)"
+ ],
+ "sberquad_metrics": false,
+ "xquad_metrics": false,
+ "excluded_contexts": {},
+ "sberquad_evidence": {
+  "card_config_script": "card names no data; predictions_.json: evaluation on 4544 HF-train + 492 HF-validation questions",
+  "membership_check": "positive control: -0.64 [-2.69; 1.44] (expected <= 0)",
+  "decision": "diagnostic only"
+ },
+ "may_have_seen": "most HF-validation questions; positive control of the membership check only",
+ "files": {
+  "config.json": {
+   "sha256": "c77cf2676c4947def40fc6021b637a56f887fa0243db9fc91ad0bfefbac0d552",
+   "bytes": 736
+  },
+  "pytorch_model.bin": {
+   "sha256": "70db65821cfbd56ecaa72a99dbb43ba24019a30fc0085174d07baa0ff35b54ac",
+   "bytes": 713315119
+  },
+  "vocab.txt": {
+   "sha256": "bbe5063cc3d7a314effd90e9c5099cf493b81f2b9552c155264e16eeab074237",
+   "bytes": 1780720
+  },
+  "tokenizer_config.json": {
+   "sha256": "5abeb5276424d64097abc25b16c149da7c0fdf0594253c34fd899321db4913ea",
+   "bytes": 43
+  },
+  "special_tokens_map.json": {
+   "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+   "bytes": 112
+  },
+  "added_tokens.json": {
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "bytes": 2
+  },
+  "README.md": {
+   "sha256": "d388c158191cd0ce683578d9213f6e366ec728ec4f868dd6596fa905a4512ce4",
+   "bytes": 792
+  },
+  "predictions_.json": {
+   "sha256": "50ae153b862227f9cae5994022d43e8f7d35e1b783e123527914fd2c1eea8e33",
+   "bytes": 748504
+  }
+ },
+ "diagnostic_only": true,
+ "parameters": 178308866,
+ "settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false
+ },
+ "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+ "url": "https://huggingface.co/Den4ikAI/rubert_large_squad_2/tree/05c8a6b571ddcc1f9c6c93a3f92f728211edb986",
+ "packages": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "1.33.0"
+ }
+}
