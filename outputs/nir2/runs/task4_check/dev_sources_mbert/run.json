@@ -1,0 +1,76 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "mbert_squad1",
+   "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+   "hf_id": "salti/bert-base-multilingual-cased-finetuned-squad",
+   "files_sha256": {
+    "config.json": "4b43b1fbd9c272ac0b00fc67f7d34104211280c20ad1e69009385b367fcce4cf",
+    "model.safetensors": "4eb83ac2d061c639ad5f9e1b09e9b663230e419ce85da5288effc5798c814982",
+    "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+    "tokenizer_config.json": "91ac1b72b75113bf4d6ea69cf70932484fc4bc28394a6be4069f10f123293398",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "README.md": "0312c2f99aa9f34e013881381e4594d8a61138260ba3c812fb50b11e9a74caab"
+   },
+   "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3"
+  },
+  "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+  "input_kind": "sources",
+  "corpus": "sberquad_val_dev",
+  "code": {
+   "nir2/runner.py": "435e26bcb499eb5d3d28b95a58bc24a2b9ffb9f1b08fbf022fab02f48ac887e6",
+   "nir2/models.py": "f52f68a49a3175ecf2494dd8c4a98a9fbfce0d7dd4634abf1c9358433b9dd165",
+   "nir2/oracle.py": "8b2bb4ed1efeb70d9eed912f3563eff9cf6c8b76c21741e24faa1fe3fb94f7ba",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "d5fa5ce88e2a084cd04020ae3a649479c39fc67d866f90428dffacc529ad25d0",
+ "input_path": "data/sberquad_val_dev.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 0,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 256,
+   "stopped_by": {
+    "reason": "time_budget",
+    "limit_seconds": 3.0,
+    "elapsed_seconds": 6.22
+   },
+   "seconds": 6.15,
+   "peak_ram_mb": 1044.4,
+   "peak_vram_mb": 948
+  },
+  {
+   "started_pairs_cached": 256,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 517,
+   "stopped_by": null,
+   "seconds": 7.68,
+   "peak_ram_mb": 1062.1,
+   "peak_vram_mb": 912
+  }
+ ],
+ "pairs": 773,
+ "pairs_cached": 256,
+ "items": 773,
+ "predictions_sha256": "38678d32224bc61b43875d88e8dbb97e0099dc341aea472afd0548e462e37fd2",
+ "answer_devices": [
+  "cuda"
+ ]
+}

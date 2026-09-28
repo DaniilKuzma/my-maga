@@ -2,9 +2,17 @@
 # Проверено 24.09.2026 в .venv (Python 3.12.1). Установка без изменения версий основного окружения:
 #   python -m pip install -c requirements-lock.txt -r requirements-qa.txt
 # Основной генератор и главный эксперимент эти пакеты не используют.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.14.0+cpu
+# НИР-2 (PLAN_NIR2.md, Задача 3, 27.09.2026): инференс на GPU (RTX 4070), CUDA-сборка той же версии torch.
+# Колесо cu130 требует драйвер NVIDIA с поддержкой CUDA 13.0+ (проверено: драйвер 610.62, CUDA UMD 13.3).
+# Проверка: python scripts/nir2_models.py cuda  ->  "available": true
+# Пилот НИР-1 (З30–З32) выполнялся со сборкой torch==2.14.0+cpu; его результаты исторические.
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.0+cu130
 transformers==5.17.0
+# НИР-2: токенизатор deepset/xlm-roberta-large-squad2 хранится только как sentencepiece.bpe.model;
+# для перевода в быстрый токенизатор (символьные смещения) нужны sentencepiece и protobuf.
+sentencepiece==0.2.2
+protobuf==7.36.2
 # Транзитивные зависимости, закреплённые по pip freeze после установки:
 Jinja2==3.1.6
 MarkupSafe==3.0.3
