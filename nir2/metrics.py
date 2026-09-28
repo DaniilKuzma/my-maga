@@ -156,7 +156,7 @@ def hard_tests(records_by_model):
     return sorted(hard, key=lambda e: e["test_id"])
 
 
-def false_alarms(rows, corpus, violations_total, source_correct_total):
+def false_alarms(rows, corpus, violations_total, source_correct_total, draws_out=None):
     """§6.6 with §6.9 p. 2 for one (layer, model): rows = reviewed violations {context_cluster, label}; labels
     model_error / transformation_defect / source_defect / ambiguous. Shares of model error, false alarm (defect of
     the transformation or of the source) and ambiguous sum to 1 over all reviewed violations; bounds [false;
@@ -180,6 +180,8 @@ def false_alarms(rows, corpus, violations_total, source_correct_total):
             draws[name] = (corpus.weights @ num) / (corpus.weights @ base)
         result[name] = {"value": round(float(num.sum() / reviewed), DIGITS), "ci95": interval(draws[name])}
     upper = draws["false_alarm"] + draws["ambiguous"]
+    if draws_out is not None:  # resampled shares for paired differences (same corpus matrix)
+        draws_out.update(draws, false_alarm_upper=upper)
     result["false_alarm_bounds"] = {"lower": result["false_alarm"], "upper": {
         "value": round(result["false_alarm"]["value"] + result["ambiguous"]["value"], DIGITS), "ci95": interval(upper)}}
     scale = violations_total / reviewed
