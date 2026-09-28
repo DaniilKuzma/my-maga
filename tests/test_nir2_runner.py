@@ -85,7 +85,9 @@ def test_record(src, new_context, corpus="smoke_train_1_100", status="ALLOW"):
             "mapped_answers": [{"source_answer_index": 0, "source_text": "Москва", "source_start":
                                 src["answers"]["answer_start"][0], "text": "Москва", "start": start, "end": start + 6}],
             "status": status, "reason_codes": [], "layers": [status, "B"] if status != "REJECT" else ["B"],
-            "primary": {"family": "time_group_move", "position": "sentence_start"}}
+            "primary": {"family": "time_group_move", "position": "sentence_start",
+                        "group": {"text": "", "start": 0, "end": 0}},
+            "certificate": {"character_map": {"runs": []}, "capitalization_changes": []}}
 
 
 def write_jsonl(path, rows):

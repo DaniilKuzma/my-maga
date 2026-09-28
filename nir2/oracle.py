@@ -3,7 +3,7 @@
 norm(s): lower case; every character of a Unicode P* category removed; whitespace collapsed; ё and е are NOT
 identified (a decision recorded in §6.2); no articles are removed. EM and F1 are maxima over the gold answers,
 F1 is the token F1 over whitespace tokens after norm. Empty prediction and non-empty gold -> 0; both empty -> 1.
-The divergence types (§6.5) and the metrics are added in Задача 6.
+divergence() gives the type of a violation or inconsistency (§6.5, Задача 6); the metrics are nir2/metrics.py.
 """
 from __future__ import annotations
 
@@ -39,6 +39,39 @@ def score(prediction, golds):
 
 def correct(em, f1):
     return em == 1.0 or f1 >= CORRECT_F1
+
+
+def mapped_span(character_map, start, end):
+    """[min, max + 1) of the images of source characters [start, end) under the certificate's character map;
+    None when no character of the span is mapped."""
+    targets = [run["target_start"] + i - run["source_start"] for run in character_map["runs"]
+               for i in range(max(start, run["source_start"]), min(end, run["source_end"]))]
+    return (min(targets), max(targets) + 1) if targets else None
+
+
+def overlaps(a_start, a_end, b_start, b_end):
+    return a_start < b_end and b_start < a_end
+
+
+def divergence(test, prediction, events):
+    """§6.5 for a violation or an inconsistency (None otherwise), by the character bounds of the test prediction:
+    empty; boundary_shift (overlaps a transferred gold span, norm text differs); inside_moved_group (no overlap with
+    the gold, overlaps the target span of the moved group of the primary derivation); wrong_span (the rest)."""
+    if not (events["violation"] or not events["consistent"]):
+        return None
+    if prediction["empty"] or prediction["start"] < 0:
+        return "empty"
+    start, end = prediction["start"], prediction["end"]
+    gold = [(a["start"], a["end"]) for a in test["mapped_answers"]]
+    if any(overlaps(start, end, s, e) for s, e in gold):
+        if all(norm(prediction["text"]) != norm(a["text"]) for a in test["mapped_answers"]):
+            return "boundary_shift"
+        return "wrong_span"  # §6.5 read literally: overlaps and equals a gold text (see research/NIR2.md §14, remark to §6.5)
+    group = test["primary"]["group"]
+    span = mapped_span(test["certificate"]["character_map"], group["start"], group["end"])
+    if span and overlaps(start, end, *span):
+        return "inside_moved_group"
+    return "wrong_span"
 
 
 def pair_events(source_text, source_golds, test_text, test_golds):

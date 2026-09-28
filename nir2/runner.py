@@ -36,7 +36,7 @@ class RunError(Exception):
 # ---- inputs ------------------------------------------------------------------------------------------------
 
 TEST_FIELDS = ("test_id", "corpus", "context_cluster", "source", "question", "new_context", "mapped_answers",
-               "status", "layers", "primary")
+               "status", "layers", "primary", "certificate")
 
 
 def read_input(path, kind):
@@ -123,7 +123,8 @@ def record_for(item, kind, model, answers):
     return {"schema": "nir2_prediction", "model": model, "test_id": item["test_id"], "corpus": item["corpus"],
             "context_cluster": item["context_cluster"], "family": item["primary"]["family"],
             "position": item["primary"]["position"], "status": item["status"], "layers": item["layers"],
-            "source_prediction": prediction_view(source), "test_prediction": prediction_view(test), **events}
+            "source_prediction": prediction_view(source), "test_prediction": prediction_view(test), **events,
+            "divergence": oracle.divergence(item, test, events)}
 
 
 # ---- run ---------------------------------------------------------------------------------------------------
