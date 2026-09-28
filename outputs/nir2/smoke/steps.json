@@ -1,0 +1,86 @@
+{
+ "generator S2": {
+  "seconds": 9.39,
+  "stdout_tail": "R\":55,\"REJECT\":82},\"clause_swap\":{\"DEFER\":5},\"sentence_start\":{\"ALLOW\":31,\"DEFER\":42,\"REJECT\":551}},\"position_duplicates\":0,\"positions_mode\":\"clause\",\"processed_records\":523,\"source_states\":{\"ALLOW\":58,\"DEFER\":205,\"NO_CANDIDATE\":104,\"REJECT\":156},\"sources_with_allow\":58,\"within_source_duplicates\":9}"
+ },
+ "generator S3": {
+  "seconds": 4.06,
+  "stdout_tail": "R\":52,\"REJECT\":86},\"clause_swap\":{\"DEFER\":5},\"sentence_start\":{\"ALLOW\":30,\"DEFER\":38,\"REJECT\":556}},\"position_duplicates\":0,\"positions_mode\":\"clause\",\"processed_records\":523,\"source_states\":{\"ALLOW\":55,\"DEFER\":201,\"NO_CANDIDATE\":104,\"REJECT\":163},\"sources_with_allow\":55,\"within_source_duplicates\":9}"
+ },
+ "suite S2": {
+  "seconds": 0.94,
+  "stdout_tail": "{\"suite\": \"S2\", \"tests\": 821, \"joined\": 88, \"layers\": {\"ALLOW\": 88, \"DEFER\": 123, \"B\": 821}, \"build_errors\": 0}"
+ },
+ "suite S3": {
+  "seconds": 0.87,
+  "stdout_tail": "{\"suite\": \"S3\", \"tests\": 821, \"joined\": 85, \"layers\": {\"ALLOW\": 85, \"DEFER\": 112, \"B\": 821}, \"build_errors\": 0}"
+ },
+ "run mbert_squad1 sources": {
+  "seconds": 60.38,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 523, \"model_calls\": 523, \"seconds\": 45.37, \"stopped_by\": null}"
+ },
+ "run mbert_squad1 S2": {
+  "seconds": 35.86,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 821, \"seconds\": 32.16, \"stopped_by\": null}"
+ },
+ "run mbert_squad1 S3": {
+  "seconds": 3.1,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 0, \"seconds\": 0.0, \"stopped_by\": null}"
+ },
+ "run xlmr_large_squad2 sources": {
+  "seconds": 72.26,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 523, \"model_calls\": 523, \"seconds\": 68.22, \"stopped_by\": null}"
+ },
+ "run xlmr_large_squad2 S2": {
+  "seconds": 96.71,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 821, \"seconds\": 92.2, \"stopped_by\": null}"
+ },
+ "run xlmr_large_squad2 S3": {
+  "seconds": 3.78,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 0, \"seconds\": 0.0, \"stopped_by\": null}"
+ },
+ "run mdeberta_squad2 sources": {
+  "seconds": 35.65,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 523, \"model_calls\": 523, \"seconds\": 32.07, \"stopped_by\": null}"
+ },
+ "run mdeberta_squad2 S2": {
+  "seconds": 68.76,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 821, \"seconds\": 64.81, \"stopped_by\": null}"
+ },
+ "run mdeberta_squad2 S3": {
+  "seconds": 2.91,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 0, \"seconds\": 0.0, \"stopped_by\": null}"
+ },
+ "run mbert_tydiqa sources": {
+  "seconds": 26.02,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 523, \"model_calls\": 523, \"seconds\": 22.59, \"stopped_by\": null}"
+ },
+ "run mbert_tydiqa S2": {
+  "seconds": 39.77,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 821, \"seconds\": 36.21, \"stopped_by\": null}"
+ },
+ "run mbert_tydiqa S3": {
+  "seconds": 2.94,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 0, \"seconds\": 0.0, \"stopped_by\": null}"
+ },
+ "run xlmr_large_sberquad sources": {
+  "seconds": 70.41,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 523, \"model_calls\": 523, \"seconds\": 66.74, \"stopped_by\": null}"
+ },
+ "run xlmr_large_sberquad S2": {
+  "seconds": 90.24,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 821, \"seconds\": 86.36, \"stopped_by\": null}"
+ },
+ "run xlmr_large_sberquad S3": {
+  "seconds": 3.08,
+  "stdout_tail": "{\"status\": \"complete\", \"pairs\": 1098, \"model_calls\": 0, \"seconds\": 0.0, \"stopped_by\": null}"
+ },
+ "summary": {
+  "seconds": 17.27,
+  "stdout_tail": "uad2\": 0.0517}, \"DEFER\": {\"mbert_squad1\": 0.029, \"mbert_tydiqa\": 0.0169, \"mdeberta_squad2\": 0.0135, \"xlmr_large_sberquad\": 0.0, \"xlmr_large_squad2\": 0.0405}, \"B\": {\"mbert_squad1\": 0.0972, \"mbert_tydiqa\": 0.0811, \"mdeberta_squad2\": 0.0624, \"xlmr_large_sberquad\": 0.0416, \"xlmr_large_squad2\": 0.071}}}}"
+ },
+ "review packet": {
+  "seconds": 0.82,
+  "stdout_tail": "{\"violations_selected\": 426, \"tests\": 127, \"with_prior_label\": 0, \"to_review\": 127}"
+ }
+}

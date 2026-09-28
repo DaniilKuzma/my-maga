@@ -1,0 +1,165 @@
+{
+ "schema": "nir2_smoke_resources",
+ "input": {
+  "path": "outputs/nir2/smoke/input.jsonl",
+  "questions": 523,
+  "contexts": 100,
+  "sha256": "b43ee7b3a277ec69b3c47626a4ae924e1bdecc20b5c96a60cf96bfa6bc624df6"
+ },
+ "steps_seconds": {
+  "generator S2": 9.39,
+  "generator S3": 4.06,
+  "suite S2": 0.94,
+  "suite S3": 0.87,
+  "run mbert_squad1 sources": 60.38,
+  "run mbert_squad1 S2": 35.86,
+  "run mbert_squad1 S3": 3.1,
+  "run xlmr_large_squad2 sources": 72.26,
+  "run xlmr_large_squad2 S2": 96.71,
+  "run xlmr_large_squad2 S3": 3.78,
+  "run mdeberta_squad2 sources": 35.65,
+  "run mdeberta_squad2 S2": 68.76,
+  "run mdeberta_squad2 S3": 2.91,
+  "run mbert_tydiqa sources": 26.02,
+  "run mbert_tydiqa S2": 39.77,
+  "run mbert_tydiqa S3": 2.94,
+  "run xlmr_large_sberquad sources": 70.41,
+  "run xlmr_large_sberquad S2": 90.24,
+  "run xlmr_large_sberquad S3": 3.08,
+  "summary": 17.27,
+  "review packet": 0.82
+ },
+ "suites": {
+  "S2": {
+   "tests": 821,
+   "layers": {
+    "ALLOW": 88,
+    "DEFER": 123,
+    "B": 821
+   },
+   "build_errors": 0,
+   "joined": 88
+  },
+  "S3": {
+   "tests": 821,
+   "layers": {
+    "ALLOW": 85,
+    "DEFER": 112,
+    "B": 821
+   },
+   "build_errors": 0,
+   "joined": 85
+  }
+ },
+ "models": {
+  "mbert_squad1": {
+   "model_calls": 1344,
+   "seconds": 77.53,
+   "seconds_per_call": 0.05769,
+   "peak_vram_mb": 1012,
+   "peak_ram_mb": 1080.0,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   }
+  },
+  "xlmr_large_squad2": {
+   "model_calls": 1344,
+   "seconds": 160.42,
+   "seconds_per_call": 0.11936,
+   "peak_vram_mb": 2523,
+   "peak_ram_mb": 1421.3,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   }
+  },
+  "mdeberta_squad2": {
+   "model_calls": 1344,
+   "seconds": 96.88,
+   "seconds_per_call": 0.07208,
+   "peak_vram_mb": 2393,
+   "peak_ram_mb": 1494.6,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   }
+  },
+  "mbert_tydiqa": {
+   "model_calls": 1344,
+   "seconds": 58.8,
+   "seconds_per_call": 0.04375,
+   "peak_vram_mb": 1012,
+   "peak_ram_mb": 1081.0,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   }
+  },
+  "xlmr_large_sberquad": {
+   "model_calls": 1344,
+   "seconds": 153.1,
+   "seconds_per_call": 0.11391,
+   "peak_vram_mb": 2523,
+   "peak_ram_mb": 1442.9,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   }
+  }
+ },
+ "extrapolation": {
+  "sberquad_val_eval": {
+   "questions": 3139,
+   "tests_per_question": 1.5019,
+   "model_calls_per_model": 7853,
+   "generator_minutes_S2_and_S3": 1.3,
+   "models_minutes": {
+    "mbert_squad1": 7.6,
+    "xlmr_large_squad2": 15.6,
+    "mdeberta_squad2": 9.4,
+    "mbert_tydiqa": 5.7
+   }
+  },
+  "xquad_ru": {
+   "questions": 1190,
+   "tests_per_question": 2.6857,
+   "model_calls_per_model": 4386,
+   "generator_minutes_S2_and_S3": 0.5,
+   "models_minutes": {
+    "mbert_squad1": 4.2,
+    "xlmr_large_squad2": 8.7,
+    "mdeberta_squad2": 5.3,
+    "xlmr_large_sberquad": 8.3
+   }
+  }
+ },
+ "total_hours_estimate": 1.11,
+ "limit_hours": 6,
+ "sampling_needed": false,
+ "notes": [
+  "seconds_per_call from the first invocation of each run on the smoke input (model load included)",
+  "tests per question: layer B of S2 built from the dev part (SberQuAD) and the NIR-1 M2 run (XQuAD); S3 texts are a subset of S2 texts and come from the cache",
+  "the generator time scales with the questions of the smoke input"
+ ]
+}

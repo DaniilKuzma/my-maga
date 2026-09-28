@@ -1,0 +1,43 @@
+{
+ "schema": "nir2_pilot_check",
+ "note": "system check on NIR-1 data; pilot normalisation is SQuAD v1.1 (ASCII punctuation), NIR-2 uses norm of §6.2",
+ "corpora": {
+  "sberquad": {
+   "pilot_tests": 1563,
+   "our_tests": 7943,
+   "common_tests": 1563,
+   "identical_source_prediction": 1563,
+   "identical_test_prediction": 1563,
+   "violation_pilot_vs_ours": {
+    "False->False": 1500,
+    "True->True": 63
+   },
+   "allow_violation_rate": {
+    "pilot": 0.0459,
+    "nir2": 0.0459,
+    "pilot_tests": 963,
+    "nir2_tests": 963
+   },
+   "run": "e575d37dd2de226fc6fc6b2eae71398de5344189bb9dfcd210fb8a377ebc04c4"
+  },
+  "xquad": {
+   "pilot_tests": 1030,
+   "our_tests": 3196,
+   "common_tests": 1030,
+   "identical_source_prediction": 1030,
+   "identical_test_prediction": 1030,
+   "violation_pilot_vs_ours": {
+    "False->False": 985,
+    "True->False": 1,
+    "True->True": 44
+   },
+   "allow_violation_rate": {
+    "pilot": 0.0661,
+    "nir2": 0.0656,
+    "pilot_tests": 430,
+    "nir2_tests": 430
+   },
+   "run": "8d8d4665c69681e181046b1e4d8fb2ccd5da4bc7ffbb1cae18302f56412daa87"
+  }
+ }
+}

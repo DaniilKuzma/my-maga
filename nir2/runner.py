@@ -26,7 +26,9 @@ CODE = ["nir2/runner.py", "nir2/models.py", "nir2/oracle.py", "scripts/qa_pilot.
 CHUNK = 256          # pairs per cache chunk (checkpoint)
 BATCH = 16           # pairs per call of the reader
 CORPORA = {"sberquad_val_eval": "sberquad_metrics", "sberquad_val_dev": "sberquad_metrics",
-           "xquad_ru": "xquad_metrics", "smoke_train_1_100": None}
+           "xquad_ru": "xquad_metrics", "smoke_train_1_100": None,
+           # checks of the system only (Задача 9): the NIR-1 M2 runs, to compare with the QA pilot
+           "nir1_m2_sberquad": None, "nir1_m2_xquad": None}
 
 
 class RunError(Exception):

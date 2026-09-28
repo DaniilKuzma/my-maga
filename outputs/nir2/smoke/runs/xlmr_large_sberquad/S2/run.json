@@ -1,0 +1,56 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "xlmr_large_sberquad",
+   "revision": "6cc14366f0cc95428a695d30594a93dd6935d800",
+   "hf_id": "AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru",
+   "files_sha256": {
+    "config.json": "08ad4b29a7621525d370998cad681c83da7ab53a05f9fdc6f1e590ae80fd5e85",
+    "pytorch_model.bin": "154f43c670c33e76b909e3c6c7a9d3d89402579fb6cd1a0414a98d3e165346cd",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "tokenizer.json": "96ef91dd5d1c3b157a0437e85ff1f29d0eb3cf32fd40f863dab45baa5e839fad",
+    "tokenizer_config.json": "ebbeb6f70d221a0ea635fa4f34298683295023342c2440ae58a19ed2e9a2161a",
+    "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+    "README.md": "0178f57d01174ce32b4738117d19869447da98ce575da98df488ffd3f13b33c5"
+   },
+   "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3"
+  },
+  "input_sha256": "9133ac652ae98109aa619dc83362aa95c261db864386756fc2794b0767ceafc3",
+  "input_kind": "suite",
+  "corpus": "smoke_train_1_100",
+  "code": {
+   "nir2/runner.py": "acbfa83823e8054d20fcc38579f1547c58812b11122ceb87913a08ebbd2f2e83",
+   "nir2/models.py": "f52f68a49a3175ecf2494dd8c4a98a9fbfce0d7dd4634abf1c9358433b9dd165",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "12253b88b6900c7fbd672f3d3a46eec26086aeacfbee2e756625cf8edbb2a2d3",
+ "input_path": "D:/my-maga/outputs/nir2/smoke/suites/S2/suite.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 277,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 821,
+   "stopped_by": null,
+   "seconds": 86.36,
+   "peak_ram_mb": 1442.9,
+   "peak_vram_mb": 2473
+  }
+ ],
+ "items": 821,
+ "pairs": 1098,
+ "predictions_sha256": "22ee41b99c8d1a7ac826d8622c1ce842ba1879abe212fa39c7543f3ce7be2870",
+ "answer_devices": [
+  "cuda"
+ ]
+}

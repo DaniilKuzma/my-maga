@@ -1,0 +1,184 @@
+{
+ "schema": "nir2_suite",
+ "suite": "S3",
+ "corpus": "smoke_train_1_100",
+ "configuration": {
+  "candidates": "all",
+  "positions": "clause",
+  "families": [
+   "adverbial_clause_swap",
+   "argument_group_move",
+   "place_group_move",
+   "source_group_move",
+   "time_group_move"
+  ],
+  "parser_check": "none",
+  "casing": "strict",
+  "locality": "none",
+  "attachment_guards": "tree"
+ },
+ "generator_manifest_sha256": "87e7a443b3fed715ae36fe0105141f1a251497f4d9e2b4423ee65a36ce51886a",
+ "generator_run_sha256": [
+  "87e7a443b3fed715ae36fe0105141f1a251497f4d9e2b4423ee65a36ce51886a"
+ ],
+ "input_sha256": "b43ee7b3a277ec69b3c47626a4ae924e1bdecc20b5c96a60cf96bfa6bc624df6",
+ "log": {
+  "path": "D:/my-maga/outputs/nir2/smoke/gen/S3/run.jsonl",
+  "sha256": "5c5405cab7af49ec0d0d5691724a758268d5ee15ae5ed1a114acf3440b7c5743"
+ },
+ "export": {
+  "path": "D:/my-maga/outputs/nir2/smoke/gen/S3/run.allowed.jsonl",
+  "sha256": "8f750a88f17c9feec51eb82ff8bb0eaf5b822dc7ae5bf2ceeb1b4c1dcb05e02f",
+  "checker": {
+   "records": 85,
+   "annotations": 85,
+   "formal_checks_passed": true,
+   "independent_semantic_validation": false
+  }
+ },
+ "code_sha256": {
+  "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083"
+ },
+ "records": 523,
+ "candidates": 866,
+ "candidates_without_mapped_answers": 45,
+ "joined_export_log": 85,
+ "tests": 821,
+ "derivations": 821,
+ "tests_with_merged_derivations": 0,
+ "build_errors": [],
+ "layers": {
+  "ALLOW": {
+   "tests": 85,
+   "contexts": 32,
+   "source_questions": 55,
+   "by_status": {
+    "ALLOW": 85
+   },
+   "by_family": {
+    "argument_group_move": 26,
+    "place_group_move": 12,
+    "source_group_move": 2,
+    "time_group_move": 45
+   },
+   "by_position": {
+    "after_predicate_block": 18,
+    "before_head": 13,
+    "before_predicate_block": 12,
+    "clause_start": 12,
+    "sentence_start": 30
+   },
+   "by_reason_code": {},
+   "by_family_any_derivation_overlapping": {
+    "argument_group_move": 26,
+    "place_group_move": 12,
+    "source_group_move": 2,
+    "time_group_move": 45
+   }
+  },
+  "DEFER": {
+   "tests": 112,
+   "contexts": 44,
+   "source_questions": 88,
+   "by_status": {
+    "DEFER": 112
+   },
+   "by_family": {
+    "adverbial_clause_swap": 5,
+    "argument_group_move": 78,
+    "place_group_move": 16,
+    "time_group_move": 13
+   },
+   "by_position": {
+    "after_predicate_block": 5,
+    "before_head": 3,
+    "before_predicate_block": 9,
+    "clause_start": 52,
+    "clause_swap": 5,
+    "sentence_start": 38
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 2,
+    "clause_internal_punctuation": 3,
+    "clause_pronoun": 3,
+    "discourse_marker": 3,
+    "motion_verb_argument": 3,
+    "multiple_direct_subjects": 20,
+    "nonfinite_clause": 31,
+    "parser_disagreement": 68,
+    "place_apposition_left_behind": 6,
+    "reference_group": 12,
+    "uncertain_lowercase": 15
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 5,
+    "argument_group_move": 78,
+    "place_group_move": 16,
+    "time_group_move": 13
+   }
+  },
+  "B": {
+   "tests": 821,
+   "contexts": 85,
+   "source_questions": 277,
+   "by_status": {
+    "REJECT": 624,
+    "ALLOW": 85,
+    "DEFER": 112
+   },
+   "by_family": {
+    "adverbial_clause_swap": 5,
+    "argument_group_move": 634,
+    "place_group_move": 45,
+    "source_group_move": 3,
+    "time_group_move": 134
+   },
+   "by_position": {
+    "after_predicate_block": 34,
+    "before_head": 23,
+    "before_predicate_block": 27,
+    "clause_start": 142,
+    "clause_swap": 5,
+    "sentence_start": 590
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 6,
+    "capitalization_conflict": 6,
+    "clause_internal_punctuation": 3,
+    "clause_membership": 57,
+    "clause_pronoun": 3,
+    "coordination_split": 1,
+    "crossed_boundary": 486,
+    "different_clause": 391,
+    "discourse_marker": 38,
+    "focus_scope": 53,
+    "genitive_noun_before_group": 19,
+    "group_punctuation": 87,
+    "initial_conjunction": 1,
+    "inside_fixed_expression": 3,
+    "modifier_left_behind": 17,
+    "morphology": 102,
+    "motion_verb_argument": 4,
+    "multiple_direct_subjects": 94,
+    "nominal_parent": 14,
+    "nonfinite_clause": 47,
+    "parser_disagreement": 84,
+    "place_apposition_left_behind": 6,
+    "reference_group": 150,
+    "relative_clause_left_behind": 2,
+    "relative_word_after_insertion": 58,
+    "uncertain_lowercase": 229,
+    "unsupported_time_from": 12
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 5,
+    "argument_group_move": 634,
+    "place_group_move": 45,
+    "source_group_move": 3,
+    "time_group_move": 134
+   }
+  }
+ },
+ "suite_sha256": "3c10dddc2e511a222059401b5e935614d644bf192ddd2d795cbf9d8f2cf10a4b"
+}
