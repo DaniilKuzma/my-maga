@@ -1,8 +1,10 @@
 """Metrics of NIR-2 (PLAN_NIR2.md, Задача 6; definitions research/NIR2.md §6.3-6.7, user decisions of 27.09.2026).
 
 - violation_rate = violations / tests with source_correct; consistency_rate = consistent / all tests; mean EM and F1
-  on the test and on the source; mean degradation (F1_test - F1_source); divergence types of violations and of
-  inconsistent tests.
+  on the test and on the source; mean degradation (F1_test - F1_source); divergence types (§6.5, revised
+  28.09.2026) of violations (types 3-6) and of all inconsistent pairs (six types, summing to the inconsistent
+  count); improved_rate = improved / pairs with an incorrect source (descriptive); both_correct_share =
+  both_correct / inconsistent pairs (how much harmless boundary variation inflates inconsistency).
 - Intervals: bootstrap over clusters = source contexts (context_cluster), percentile 2.5-97.5; the same resampling
   matrix of a corpus serves every model, suite, layer, family and position, so differences are paired.
 - A group with fewer than LOW_DATA tests with source_correct is marked "low_data": its interval is not read.
@@ -17,17 +19,25 @@ from itertools import combinations
 import json
 from pathlib import Path
 
-from nir2 import models
+from nir2 import models, oracle
 
 SEED = 20260924        # as in NIR-1; the protocol of Задача 10 fixes it
 RESAMPLES = 10000
 LOW_DATA = 20
 DIGITS = 4
-DIVERGENCES = ("empty", "boundary_shift", "inside_moved_group", "wrong_span")
+DIVERGENCES = oracle.DIVERGENCES  # §6.5, revised 28.09.2026
 MEASURES = {"violation_rate": ("violation", "source_correct"), "consistency_rate": ("consistent", "tests"),
+            "improved_rate": ("improved", "source_incorrect"), "both_correct_share": ("both_correct", "inconsistent"),
             "test_em": ("test_em", "tests"), "test_f1": ("test_f1", "tests"), "source_em": ("source_em", "tests"),
             "source_f1": ("source_f1", "tests"), "degradation": ("degradation", "tests")}
-DENOMINATOR_COUNTS = {"violation_rate": "source_correct"}  # low_data is judged on this count
+DENOMINATOR_COUNTS = {"violation_rate": "source_correct", "improved_rate": "source_incorrect",
+                      "both_correct_share": "inconsistent"}  # low_data is judged on these counts
+# Fields computed from a prediction record (§6.5 revised): improved pairs among pairs with an incorrect source;
+# both_correct pairs among inconsistent pairs.
+DERIVED = {"tests": lambda r: 1.0, "source_incorrect": lambda r: float(not r["source_correct"]),
+           "inconsistent": lambda r: float(not r["consistent"]),
+           "improved": lambda r: float(r["divergence"] == "improved"),
+           "both_correct": lambda r: float(r["divergence"] == "both_correct")}
 
 
 def resamples(contexts, seed=SEED, count=RESAMPLES):
@@ -56,10 +66,8 @@ class Corpus:
     def vector(self, records, field):
         import numpy as np
         index = np.array([self.position[r["context_cluster"]] for r in records], dtype=np.int64)
-        if field == "tests":
-            values = np.ones(len(records))
-        else:
-            values = np.array([float(r[field]) for r in records])
+        get = DERIVED.get(field, lambda r: float(r[field]))
+        values = np.array([get(r) for r in records])
         return np.bincount(index, weights=values, minlength=len(self.contexts)) if len(records) else \
             np.zeros(len(self.contexts))
 
@@ -70,7 +78,10 @@ def group(corpus, records):
     counts = {"tests": len(records), "contexts": len({r["context_cluster"] for r in records}),
               "source_correct": sum(r["source_correct"] for r in records),
               "violations": sum(r["violation"] for r in records),
-              "inconsistent": sum(not r["consistent"] for r in records)}
+              "inconsistent": sum(not r["consistent"] for r in records),
+              "source_incorrect": sum(not r["source_correct"] for r in records),
+              "improved": sum(r["divergence"] == "improved" for r in records),
+              "both_correct": sum(r["divergence"] == "both_correct" for r in records)}
     result, draws = dict(counts), {}
     vectors = {}
     for name, (num, den) in MEASURES.items():
@@ -87,9 +98,12 @@ def group(corpus, records):
         if counts[DENOMINATOR_COUNTS.get(name, "tests")] < LOW_DATA:
             entry["low_data"] = True
         result[name] = entry
-    result["divergence_of_violations"] = dict(sorted(Counter(r["divergence"] for r in records if r["violation"]).items()))
-    result["divergence_of_inconsistent"] = dict(sorted(Counter(r["divergence"] for r in records
-                                                               if not r["consistent"]).items()))
+    violations = Counter(r["divergence"] for r in records if r["violation"])
+    inconsistent = Counter(r["divergence"] for r in records if not r["consistent"])
+    if set(violations) - set(DIVERGENCES[2:]) or set(inconsistent) - set(DIVERGENCES):
+        raise ValueError("a violation or an inconsistent pair without a §6.5 type")
+    result["divergence_of_violations"] = {k: violations[k] for k in DIVERGENCES[2:]}
+    result["divergence_of_inconsistent"] = {k: inconsistent[k] for k in DIVERGENCES}
     return result, draws
 
 

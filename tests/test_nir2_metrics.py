@@ -26,27 +26,46 @@ def prediction(text, start, end=None, empty=False):
             "empty": empty}
 
 
-VIOLATION = {"violation": True, "consistent": False}
+VIOLATION = {"violation": True, "consistent": False, "source_correct": True, "test_correct": False}
+
+
+def events(source_correct, test_correct, consistent=False):
+    return {"source_correct": source_correct, "test_correct": test_correct, "consistent": consistent,
+            "violation": source_correct and not test_correct}
 
 
 class DivergenceTest(unittest.TestCase):
-    def test_types_in_priority_order(self):
+    """§6.5 as revised on 28.09.2026 (before the protocol)."""
+
+    def test_types_of_an_incorrect_test_in_priority_order(self):
         test = fake_test()
         self.assertEqual(oracle.divergence(test, prediction("", -1, empty=True), VIOLATION), "empty")
         self.assertEqual(oracle.divergence(test, prediction("Москва стоит", 10, 22), VIOLATION), "boundary_shift")
         self.assertEqual(oracle.divergence(test, prediction("групп", 21, 24), VIOLATION), "inside_moved_group")
         self.assertEqual(oracle.divergence(test, prediction("иное", 30, 34), VIOLATION), "wrong_span")
+        # the same types when the source was incorrect too (inconsistent, not a violation)
+        self.assertEqual(oracle.divergence(test, prediction("иное", 30, 34), events(False, False)), "wrong_span")
 
-    def test_only_for_violation_or_inconsistency(self):
+    def test_correct_tests_come_first(self):
         test = fake_test()
-        self.assertIsNone(oracle.divergence(test, prediction("x", 30, 31), {"violation": False, "consistent": True}))
-        self.assertEqual(oracle.divergence(test, prediction("x", 30, 31), {"violation": False, "consistent": False}),
-                         "wrong_span")
+        both = oracle.divergence(test, prediction("Москва", 10), events(True, True))
+        self.assertEqual(both, "both_correct")  # e.g. «1983 году» on the source, «в 1983 году» on the test
+        self.assertEqual(oracle.divergence(test, prediction("Москва", 10), events(False, True)), "improved")
+        # a correct test prediction outside the gold span is still both_correct/improved (checked before spans)
+        self.assertEqual(oracle.divergence(test, prediction("Москва", 30), events(False, True)), "improved")
 
-    def test_literal_rule_for_an_inconsistent_correct_answer(self):
-        """§6.5 read literally: overlapping the gold with the same norm text is none of 1-3 (NIR2.md §14, remark to §6.5)."""
-        self.assertEqual(oracle.divergence(fake_test(), prediction("Москва", 10), {"violation": False,
-                                                                                    "consistent": False}), "wrong_span")
+    def test_only_inconsistent_pairs_get_a_type(self):
+        test = fake_test()
+        self.assertIsNone(oracle.divergence(test, prediction("x", 30, 31), events(True, True, consistent=True)))
+        self.assertIsNone(oracle.divergence(test, prediction("x", 30, 31), events(False, False, consistent=True)))
+        with self.assertRaises(ValueError):  # a violation is always inconsistent
+            oracle.divergence(test, prediction("x", 30, 31), events(True, False, consistent=True))
+
+    def test_every_violation_has_a_type_of_group_three(self):
+        test = fake_test()
+        for p in (prediction("", -1, empty=True), prediction("Москва стоит", 10, 22), prediction("групп", 21, 24),
+                  prediction("иное", 30, 34)):
+            self.assertIn(oracle.divergence(test, p, VIOLATION), oracle.DIVERGENCES[2:])
 
     def test_mapped_span_of_a_real_clause_swap(self):
         runs = [{"source_end": 21, "source_start": 0, "target_start": 32},
@@ -96,7 +115,10 @@ class GroupTest(unittest.TestCase):
         self.assertEqual(result["consistency_rate"]["value"], 0.95)
         low, high = result["violation_rate"]["ci95"]
         self.assertTrue(0 <= low <= 0.05 <= high)
-        self.assertEqual(result["divergence_of_violations"], {"wrong_span": 3})
+        self.assertEqual(result["divergence_of_violations"],
+                         {"empty": 0, "boundary_shift": 0, "inside_moved_group": 0, "wrong_span": 3})
+        self.assertEqual(sum(result["divergence_of_inconsistent"].values()), result["inconsistent"])
+        self.assertEqual(list(result["divergence_of_inconsistent"]), list(oracle.DIVERGENCES))
         self.assertNotIn("low_data", result["violation_rate"])
 
     def test_source_incorrect_tests_are_not_in_the_denominator(self):
@@ -108,6 +130,28 @@ class GroupTest(unittest.TestCase):
         self.assertEqual(result["source_correct"], 15)
         self.assertTrue(result["violation_rate"]["low_data"])  # 15 < 20
         self.assertNotIn("low_data", result["consistency_rate"])
+
+    def test_improved_rate_and_both_correct_share(self):
+        rows = records(n_contexts=30)
+        for row in rows[:24]:  # 24 pairs with an incorrect source: 6 improved
+            row["source_correct"] = False
+        for row in rows[:6]:
+            row.update(consistent=False, divergence="improved")
+        for row in rows[40:44]:  # 4 both_correct among 10 inconsistent pairs
+            row.update(consistent=False, divergence="both_correct")
+        result, _ = metrics.group(self.corpus, rows)
+        self.assertEqual((result["improved"], result["source_incorrect"]), (6, 24))
+        self.assertEqual(result["improved_rate"]["value"], 0.25)
+        self.assertEqual(result["both_correct_share"]["value"], 0.4)
+        self.assertTrue(result["both_correct_share"]["low_data"])  # 10 inconsistent pairs < 20
+        self.assertEqual(result["divergence_of_inconsistent"]["improved"], 6)
+        self.assertEqual(result["violations"], 0)  # neither type is a violation
+
+    def test_untyped_inconsistency_is_an_error(self):
+        rows = records(n_contexts=3)
+        rows[0]["consistent"] = False
+        with self.assertRaises(ValueError):
+            metrics.group(self.corpus, rows)
 
     def test_paired_difference_of_identical_groups_is_zero(self):
         rows = records(violating={(0, 0), (5, 1)})
