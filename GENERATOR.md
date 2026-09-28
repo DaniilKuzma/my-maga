@@ -110,6 +110,10 @@ python scripts/generate_qa.py data/generator_demo.jsonl --output outputs/my_casi
 python scripts/generate_ext.py data/generator_demo.jsonl --output outputs/my_locality/run.jsonl --candidates all --positions clause --locality boundary
 ```
 
+### Детекторы привязки: `--attachment-guards none|tree` (НИР-2, Задача 8, только `scripts/generate_ext.py`)
+
+Восемь жёстких условий по дереву зависимостей против выноса группы из её окружения (`research/method.md` §15): `nominal_parent`, `coordination_split`, `relative_word_after_insertion`, `initial_conjunction`, `date_split`, `genitive_noun_before_group`, `modifier_left_behind`, `inside_fixed_expression`. Сработавший детектор переводит кандидата в REJECT со своим кодом. При `none` выходы побайтно равны `generate_qa.py`; при `tree` в манифесте ключ `attachment_guards`. С `--locality` не сочетается. Набор НИР-2 S3 = конфигурация S2 + `--attachment-guards tree`.
+
 ## Семьи правил
 
 Каждая семья — правило (G, P, T, U, V) из `research/method.md`: какие группы ищутся, условия, преобразование, перенос разметки, проверка результата. Коды причин всех семей собраны в `method.md` §10.3 и §10.6–10.8; код условия локальности `inside_foreign_subtree` — §13. Для любой семьи REJECT означает нарушение ограничений или невозможность перенести ответ, DEFER — известный риск, требующий человека. ALLOW не утверждает сохранение смысла.

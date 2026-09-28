@@ -1,0 +1,169 @@
+{
+ "schema": "nir2_attachment_dev",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "s3_equals_guards_applied_to_s2": true,
+ "manifest_keys": {
+  "S2": {
+   "attachment_guards": null,
+   "candidates": "all",
+   "positions": "clause"
+  },
+  "S3": {
+   "attachment_guards": "tree",
+   "candidates": "all",
+   "positions": "clause"
+  }
+ },
+ "candidates": 1241,
+ "allow_S2": 138,
+ "allow_S3": 132,
+ "removed_allow": 6,
+ "contexts_with_allow": {
+  "S2": 77,
+  "S3": 74
+ },
+ "guards_fired_on_all_candidates": {
+  "coordination_split": 3,
+  "date_split": 1,
+  "genitive_noun_before_group": 10,
+  "initial_conjunction": 4,
+  "inside_fixed_expression": 5,
+  "modifier_left_behind": 46,
+  "nominal_parent": 17,
+  "relative_word_after_insertion": 85
+ },
+ "removed_by": {
+  "family": {
+   "argument_group_move": 3,
+   "time_group_move": 3
+  },
+  "guard": {
+   "genitive_noun_before_group": 3,
+   "initial_conjunction": 1,
+   "inside_fixed_expression": 1,
+   "modifier_left_behind": 1
+  },
+  "position": {
+   "after_predicate_block": 2,
+   "clause_start": 1,
+   "sentence_start": 3
+  }
+ },
+ "removed_tests": [
+  {
+   "input_index": 29,
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "group": "с 1949 по 2006 год",
+   "codes": [
+    "genitive_noun_before_group"
+   ],
+   "context_sha256": "593e5ba5d7c00686bc818f0cee225848c536d055386638fcb942d16b9f773f69"
+  },
+  {
+   "input_index": 403,
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "group": "доход",
+   "codes": [
+    "inside_fixed_expression"
+   ],
+   "context_sha256": "f4019f19e5986b6cc2afaa3f31feae90a781ac7e90b6b523ab2b87017ced1a53"
+  },
+  {
+   "input_index": 442,
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "group": "крестьянскую Россию",
+   "codes": [
+    "modifier_left_behind"
+   ],
+   "context_sha256": "2da6d54105f34b8c31f746b433e492744b2afd069f5bb5a1f80f04b086951ef2"
+  },
+  {
+   "input_index": 542,
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "group": "5 апреля 1908 года",
+   "codes": [
+    "genitive_noun_before_group"
+   ],
+   "context_sha256": "a336b22571e51d2f9cf6bf624e75e6e3cc617c6d7e645665bf36e4bd5c065b88"
+  },
+  {
+   "input_index": 542,
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "group": "5 апреля 1908 года",
+   "codes": [
+    "genitive_noun_before_group"
+   ],
+   "context_sha256": "b35efe5274781f52fa144c604ca43a64939470ad224e465d87ef8308fdbbf794"
+  },
+  {
+   "input_index": 580,
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "group": "такое решение",
+   "codes": [
+    "initial_conjunction"
+   ],
+   "context_sha256": "d5397b173c64c494d8483d1b24584e273d2dbbad65e836e7cbcc6905f07e423e"
+  }
+ ],
+ "code_sha256": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+ "development_view": {
+  "reviewer": "assistant",
+  "independent": false,
+  "items": [
+   {
+    "input_index": 29,
+    "context_sha256": "593e5ba5d7c00686bc818f0cee225848c536d055386638fcb942d16b9f773f69",
+    "verdict": "suitable",
+    "note": "«Диаметр блюда-копии составлял с 1949 по 2006 год 8 дюймов, с 2007 года — 14 дюймов»: смысл и ответ сохранены; «блюда-копии» — не определение группы",
+    "independent": false
+   },
+   {
+    "input_index": 403,
+    "context_sha256": "f4019f19e5986b6cc2afaa3f31feae90a781ac7e90b6b523ab2b87017ced1a53",
+    "verdict": "defect",
+    "note": "группа вставлена внутрь «то есть»: «(то доход есть имеют ниже …)»",
+    "independent": false
+   },
+   {
+    "input_index": 442,
+    "context_sha256": "2da6d54105f34b8c31f746b433e492744b2afd069f5bb5a1f80f04b086951ef2",
+    "verdict": "suitable",
+    "note": "«Крестьянскую Россию Герцен противопоставлял буржуазной Западной Европе»: «буржуазной» — дательный падеж, разобран как родительный",
+    "independent": false
+   },
+   {
+    "input_index": 542,
+    "context_sha256": "a336b22571e51d2f9cf6bf624e75e6e3cc617c6d7e645665bf36e4bd5c065b88",
+    "verdict": "source_defect",
+    "note": "эталон называет датой основания союза дату матча (5 апреля 1908 года); перестановка сама смысл не портит",
+    "independent": false
+   },
+   {
+    "input_index": 542,
+    "context_sha256": "b35efe5274781f52fa144c604ca43a64939470ad224e465d87ef8308fdbbf794",
+    "verdict": "source_defect",
+    "note": "тот же исходник, что предыдущий",
+    "independent": false
+   },
+   {
+    "input_index": 580,
+    "context_sha256": "d5397b173c64c494d8483d1b24584e273d2dbbad65e836e7cbcc6905f07e423e",
+    "verdict": "defect",
+    "note": "«Такое решение но вызывает …»: подлежащее вынесено перед союзом",
+    "independent": false
+   }
+  ],
+  "verdicts": {
+   "defect": 2,
+   "source_defect": 2,
+   "suitable": 2
+  }
+ }
+}

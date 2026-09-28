@@ -1,0 +1,4178 @@
+{
+ "schema": "nir2_attachment_development",
+ "note": "in-sample: these reviews were used to design the guards",
+ "rule": "a guard enters mode `tree` if on these data it removes more REJECT than PLAUSIBLE tests",
+ "reviewed_allow": {
+  "tests": 420,
+  "by_overall": {
+   "PLAUSIBLE": 340,
+   "REJECT": 55,
+   "REVIEW": 25
+  },
+  "reject_contexts": 40,
+  "plausible_contexts": 234,
+  "with_attachment_error": 60
+ },
+ "guards": {
+  "nominal_parent": {
+   "included": true,
+   "tests": 4,
+   "by_overall": {
+    "REJECT": 4
+   },
+   "reject_contexts": 1,
+   "plausible_contexts": 0,
+   "with_attachment_error": 4
+  },
+  "coordination_split": {
+   "included": true,
+   "tests": 1,
+   "by_overall": {
+    "REJECT": 1
+   },
+   "reject_contexts": 1,
+   "plausible_contexts": 0,
+   "with_attachment_error": 1
+  },
+  "relative_word_after_insertion": {
+   "included": true,
+   "tests": 2,
+   "by_overall": {
+    "REJECT": 2
+   },
+   "reject_contexts": 2,
+   "plausible_contexts": 0,
+   "with_attachment_error": 0
+  },
+  "initial_conjunction": {
+   "included": true,
+   "tests": 4,
+   "by_overall": {
+    "REJECT": 4
+   },
+   "reject_contexts": 4,
+   "plausible_contexts": 0,
+   "with_attachment_error": 2
+  },
+  "date_split": {
+   "included": true,
+   "tests": 1,
+   "by_overall": {
+    "REJECT": 1
+   },
+   "reject_contexts": 1,
+   "plausible_contexts": 0,
+   "with_attachment_error": 1
+  },
+  "genitive_noun_before_group": {
+   "included": true,
+   "tests": 7,
+   "by_overall": {
+    "PLAUSIBLE": 1,
+    "REJECT": 4,
+    "REVIEW": 2
+   },
+   "reject_contexts": 2,
+   "plausible_contexts": 1,
+   "with_attachment_error": 6
+  },
+  "modifier_left_behind": {
+   "included": true,
+   "tests": 4,
+   "by_overall": {
+    "REJECT": 4
+   },
+   "reject_contexts": 3,
+   "plausible_contexts": 0,
+   "with_attachment_error": 4
+  },
+  "inside_fixed_expression": {
+   "included": true,
+   "tests": 3,
+   "by_overall": {
+    "PLAUSIBLE": 1,
+    "REJECT": 2
+   },
+   "reject_contexts": 2,
+   "plausible_contexts": 1,
+   "with_attachment_error": 2
+  },
+  "embedded_parent": {
+   "included": false,
+   "tests": 82,
+   "by_overall": {
+    "PLAUSIBLE": 54,
+    "REJECT": 18,
+    "REVIEW": 10
+   },
+   "reject_contexts": 11,
+   "plausible_contexts": 39,
+   "with_attachment_error": 23
+  },
+  "noun_before_group": {
+   "included": false,
+   "tests": 25,
+   "by_overall": {
+    "PLAUSIBLE": 13,
+    "REJECT": 5,
+    "REVIEW": 7
+   },
+   "reject_contexts": 3,
+   "plausible_contexts": 11,
+   "with_attachment_error": 12
+  }
+ },
+ "mode_tree_removes": {
+  "tests": 26,
+  "by_overall": {
+   "PLAUSIBLE": 2,
+   "REJECT": 22,
+   "REVIEW": 2
+  },
+  "reject_contexts": 16,
+  "plausible_contexts": 2,
+  "with_attachment_error": 20
+ },
+ "mode_tree_keeps": {
+  "tests": 394,
+  "by_overall": {
+   "PLAUSIBLE": 338,
+   "REJECT": 33,
+   "REVIEW": 23
+  },
+  "reject_contexts": 24,
+  "plausible_contexts": 233,
+  "with_attachment_error": 40
+ },
+ "code_sha256": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+ "tests": [
+  {
+   "from": "locality_fresh#L001",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "cc4cfc1b80707694d4a695ccd8956ff35c8c482ae91c149aa0aa9209ea6b04dd",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L002",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b19bf71b6a0e3ecc643b8bf53b58c1c641e5aeefdf48a2fe47319d580afa6dfe",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L003",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "ad462c3e387643b3486d252b23834b248d86dc7269c762b0657d5b3ad900ecdb",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L004",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8ade9beef97b0946de4d967007b3c30102957d6312ab222d4ca6008a44af6a24",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L005",
+   "overall": "REJECT",
+   "attachment_error": false,
+   "context": "117049b1a294d82121835bb88e0fd5400e88c699a60d44b94ac55bbd4ad5dc11",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L006",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "51294bac62e8b22f9498078585b12a09293222835655081e55bd474e79924937",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "locality_fresh#L007",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "48d343b416c59176552383fd2aa888c8cce64ea8aa0e03527b818decf59a4d26",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L008",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "e4775709f1754c975b8c2e2d72773027eb9bb6e40e58490215d3cee86498d53b",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L009",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "360bd564457a3ea84d1104491cb89e26b31fdfa6a1c651a65ccb859e6882052e",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L010",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "4868a283103126d7dac022f3c7f576f80c523bf73508a13cee7b252dd4020e98",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L011",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c09d5e814f9f0ee9e55f2c204b4d6d3c977ecefaf8713b0cbb3e8c04d2ebc508",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "locality_fresh#L012",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9b70bf1c1cbc8ac3c7a0e62e243a9f6cb518d1fce71f1150f327fccdba865d06",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L013",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d7a0e556964d12bc0bcec4b8274ec113075830ae3d1de5a8a0d083237fe825b4",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L014",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "250fa84d1858a89c4d185b76dc7387dcc2a324e3ddc0b356c4b4da97affc52a0",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L015",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5978995126fb321b687833c956ad9acf2581deb3a9b3ada50ff756dab551670a",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L016",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "a1982a36d1a670ffb338cc6806d7164021f3ee96b9c0422ad006c084565bc5c6",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L017",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "7fd737856494f260daf40c4f658b731f1862ee1f96f27510f0f491b1d8a0a974",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "nominal_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L018",
+   "overall": "REJECT",
+   "attachment_error": false,
+   "context": "b06dfaba9eb4c8754b285e8654b3d916c7ba8bdccc56056f4bd5c1dabbe1ebd8",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "relative_word_after_insertion",
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L019",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "360bd564457a3ea84d1104491cb89e26b31fdfa6a1c651a65ccb859e6882052e",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L020",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9027f4d414835b72c25ce034e05e9640471905315731ed2f3824a6e468c98732",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L021",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a270d767a1e3dce32217b732f42c84fef77ab3c91c28889cafc1d8214b5015a7",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L022",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "360bd564457a3ea84d1104491cb89e26b31fdfa6a1c651a65ccb859e6882052e",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L023",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "75ed01702b7cfb2a9188969a49df6b37afd33bd89f0ff00adfd90693d5cbb819",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L024",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "e4524b55ce7ebe9d854acefb46c841d213fb382bc108d4d62bd576eeb71048f9",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L025",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "e66e32fc96b0d71274557c12b1e298051430ab80ebce22aac8a53e9f2fe1b949",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L026",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "360bd564457a3ea84d1104491cb89e26b31fdfa6a1c651a65ccb859e6882052e",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L027",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f05ce193a0cc206415fb71fbda24a2ff597ce6410b25a85576b84496ea1d2122",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L028",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9db1601cc6b2565dd899e65629ff044fdc4d5a2965afce969430276b00f0f7b4",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L029",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "42c1e6fa056ac6719a021385a35ed77c31e16c1649950003f8b42e3878d1f1e0",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L030",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9027f4d414835b72c25ce034e05e9640471905315731ed2f3824a6e468c98732",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L031",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9d3bbc5869e38b8db880969f37b5894e66c1a58db0f7953cbf43041249633eb2",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L032",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "32a2864f2b9adf56225055f8e0724ed39ea34decbd2a052b31283d00c7ad4e4b",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L033",
+   "overall": "REJECT",
+   "attachment_error": false,
+   "context": "189acf931b90cef08d03e3ce845b025807ef0d941068dc5db6834fe0819bf736",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "initial_conjunction"
+   ]
+  },
+  {
+   "from": "locality_fresh#L034",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "468a7608ecb7b0ce72147173fc02b4ff5e526a55377b93564f997f9dc0c97720",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L035",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "b30c357d8b5856bd7c272024150455936759453cd46ca4deca29ce02f178987f",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L036",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "40f5adf1477fa3f76b282021145253c3478329c4c6dd7193a66ac8cb5fbf3759",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L037",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3368484abe89ee0d4dad15bd0aee8c27098995dfe762de6367cf656752f610c4",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L038",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "677051b298d8cc8908421726dcbf171837f428abe983a39c33404b51f889521a",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L039",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "32a2864f2b9adf56225055f8e0724ed39ea34decbd2a052b31283d00c7ad4e4b",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L040",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "e66e32fc96b0d71274557c12b1e298051430ab80ebce22aac8a53e9f2fe1b949",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "locality_fresh#L041",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "360bd564457a3ea84d1104491cb89e26b31fdfa6a1c651a65ccb859e6882052e",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L042",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "250fa84d1858a89c4d185b76dc7387dcc2a324e3ddc0b356c4b4da97affc52a0",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L043",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "7fd737856494f260daf40c4f658b731f1862ee1f96f27510f0f491b1d8a0a974",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "nominal_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L044",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "7fd737856494f260daf40c4f658b731f1862ee1f96f27510f0f491b1d8a0a974",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "nominal_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L045",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "996a37c4fc55072283220a3a17b0f005f4e07e8085bcde5db1f572b782674134",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L046",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5ee85de25d58bb59510180f7131ae3be5331f4b99919f720285d8b6b8a1dda14",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L047",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "23e384d426d139d75dd65b1ebbc6fb3c63b7ee6fe50c1413ac6a6341f5c692e1",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L048",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "677051b298d8cc8908421726dcbf171837f428abe983a39c33404b51f889521a",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L049",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "cb154e2b42864d120745bcc85ce689775db5429895e123f8db9792d2517475e8",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L050",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7fa42b8bb5c6371a00f154cfbade8df04109316b9c9ab24a8f6e10e57ff46342",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L051",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "677051b298d8cc8908421726dcbf171837f428abe983a39c33404b51f889521a",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L052",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0027d69f084816fe65fd8f902f1fbea112c2d6d94c78d46f1375763a747bac9b",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L053",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "5f8c79ff76676a954298d3e195a9beaa118a4814c8f5dc2d8534dc1d8f5f7288",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L054",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "689486d808fb22fa7e7567fad59718c41e71362afb58a4f9ed4b2a339298456d",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L055",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "250fa84d1858a89c4d185b76dc7387dcc2a324e3ddc0b356c4b4da97affc52a0",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L056",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8f2c749dce05abc8c6b15c6b704aa99f3bb24e98806cdf7666fdaae3a44101f3",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "locality_fresh#L057",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "eeb5eca2622b63142870c0cd35548a523df536df95817b4fcc356bc77f68d5d4",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L058",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b08e985bd25f0681736bc58611c2ee8622e0815f63f044584558fcb1d548d719",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L059",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "ce5a8a808af35c7d40a72eb00c983a7e47789e0666667a877cab99f1097cddbf",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L060",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a65a79a4baf7746d44a7854d70398ebcfb5475c75ab5a7baac77cb82d0d4746c",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L061",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c09d5e814f9f0ee9e55f2c204b4d6d3c977ecefaf8713b0cbb3e8c04d2ebc508",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "locality_fresh#L062",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "6d01880a9703fd38f370f2bb75f5a8b66e2ec4f9da51a8c9432b684d7139cfee",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L063",
+   "overall": "REJECT",
+   "attachment_error": false,
+   "context": "117049b1a294d82121835bb88e0fd5400e88c699a60d44b94ac55bbd4ad5dc11",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L064",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0db24022441deda77201b8f9406ef9af237ac86621859e039f3c24888a66f496",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L065",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "769cf6c2410ca2dd576c3741c626d34d5c7a4ad4c52dead599ff9c210e1b8348",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L066",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b4aae87557c28a88ad25c857af4b67f21e2713145bc5ad694c5f04e478620293",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L067",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "360bd564457a3ea84d1104491cb89e26b31fdfa6a1c651a65ccb859e6882052e",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L068",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "250fa84d1858a89c4d185b76dc7387dcc2a324e3ddc0b356c4b4da97affc52a0",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L069",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "7fd737856494f260daf40c4f658b731f1862ee1f96f27510f0f491b1d8a0a974",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "nominal_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L070",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9db1601cc6b2565dd899e65629ff044fdc4d5a2965afce969430276b00f0f7b4",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L071",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b922ef35177ed0951adfbb8d0fa28cc8c68fdb6e400583714ad528865d110d43",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L072",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "769cf6c2410ca2dd576c3741c626d34d5c7a4ad4c52dead599ff9c210e1b8348",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L073",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a270d767a1e3dce32217b732f42c84fef77ab3c91c28889cafc1d8214b5015a7",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L074",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "189acf931b90cef08d03e3ce845b025807ef0d941068dc5db6834fe0819bf736",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L075",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d96d800ba38e0a875a31512cacee3692573fd5be45b7721d5aa2e14f01fbf19f",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L076",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "121e0c712edb6a0ad613f6723d89d2d2adc3c8a91e7f43540ca906c7ce19f065",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L077",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7e8578b767138188604236c7426c82bf495d328c4f6e8f8d35278a16ec12fb0e",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L078",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "92ea9fcb9263b0e2eb15a1d57d3da96e9d39008ddca7840948ded293d872cd6d",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L079",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "16793fa08a7df5cb9ac8312750377c05bf5f69ea9b0bd7f6a4c57e0608ca394a",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L080",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "02bae5437a6ff2b55c2dee7148c20f0be1c0969631f1b4ac961eba7ed8a6d0cb",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L081",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d7fa23473b54dc49a6460a9569b5694b2e437bf2eeaec4560ac6d0f6ca5910fe",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L082",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1e448af48d1d983412b8bf7f28a4d1ac75a3fdad4fec1c34b88c225bf1697424",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L083",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "407fcb6502ed6713ea051d16a47f65563082c31ffd3fe07c0cc5d3ebabf487b1",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L084",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "134bbec7eccbc65c55a5034d43e84f7c69dcd938ab89828a27e5357214cb9328",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L085",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d5f240d26757b4d36ed872b7a104a1f1f5da6120e2230f16b48a51d75a9c8d0d",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L086",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "bfeefec26c4165ad6e39d0f4a49090bd8222a5448cdf9847b09087d5bd36c278",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L087",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "250fa84d1858a89c4d185b76dc7387dcc2a324e3ddc0b356c4b4da97affc52a0",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L088",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d63a9b782b820131c95d02cc3d6d62125c5493f42f1b029c38a60111f35fdf8b",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L089",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "37078b1f503539a8168a611bb8ddf018f49354b778620bd719bd6d6418ff9884",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L090",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "250fa84d1858a89c4d185b76dc7387dcc2a324e3ddc0b356c4b4da97affc52a0",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L091",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "02bae5437a6ff2b55c2dee7148c20f0be1c0969631f1b4ac961eba7ed8a6d0cb",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L092",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "48d343b416c59176552383fd2aa888c8cce64ea8aa0e03527b818decf59a4d26",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L093",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "987cfbd2f7a2a82b6610bb4499b339bc032f7465112f5c55ddc1b19e972341de",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L094",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0f263cce785a2e73e655d298235c016eef8e272c8e1e6aa2291bc6fb509ddbe1",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L095",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "abad48eeffae046f627759dcbde7a3dc110530743b9476884a0fda334538de4a",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L096",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "2f002639e0c5c00136102485a692f3275c4b50b53b2c7502c8492dc3140a610c",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "inside_fixed_expression",
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L097",
+   "overall": "REJECT",
+   "attachment_error": false,
+   "context": "f32fa5a788883dd44c75016d1e649be31bb913a2ff60fc84702906f45a0be64a",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "relative_word_after_insertion",
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L098",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c12754c8e1cb8868b1d6a38662fd68bb4196034c5a3145336d5f436fab26b2a4",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L099",
+   "overall": "REJECT",
+   "attachment_error": false,
+   "context": "360bd564457a3ea84d1104491cb89e26b31fdfa6a1c651a65ccb859e6882052e",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "initial_conjunction"
+   ]
+  },
+  {
+   "from": "locality_fresh#L100",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a197d8b5f9ffe788219c01e776c493329e3ab1e0a774053ec918fc6b60f52382",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L101",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "ff67ad0461981648d647ddb7fbc83c44a2ce42d14cd94845910a741271151676",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L102",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "55d19fd79123b438ffc0de72c63aae7f5c0bbfc55af624f742e6cd82832ee762",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L103",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1e448af48d1d983412b8bf7f28a4d1ac75a3fdad4fec1c34b88c225bf1697424",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L104",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "250fa84d1858a89c4d185b76dc7387dcc2a324e3ddc0b356c4b4da97affc52a0",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "locality_fresh#L105",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c91ba2f204fb77abc42cc2e784d5f651bdcab8770347032bb628c5866fd6516e",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "locality_fresh#L106",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "73e69b5ff3f13f92c0590f0a97008d1d0a6a047ea807a16f51749493ac26480f",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R001",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "31eefd2501b36d2255c1145faee8f9d169a8b5159384c57c7d04fd4fd8331c59",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R004",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3b81ac0a62cf75698f023e7542530ad6cbc0d057409b12f766bdd4683fc85995",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "sberquad#R007",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "d2df6a14f20415af3ce8a6e34905be2f3a0526b63ebefb4cdbbee8260b264c0b",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R009",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "76bd35a71804f3f55e765efe18a8cdd2f6128460c438a9a3bb1c192f4a853950",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R012",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7cc68b7ce95d714c43a3754abb428eba94b249ad0442b68cc706cf8b4501b491",
+   "family": "adverbial_clause_swap",
+   "position": "clause_swap",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R014",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R015",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "2c006977dd6881da25b4ea0730c1f58a468ce8f80ab488b8fd6870c3d1c90d91",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R017",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "db4b2d411ae4f7e254ececc3853303f2d19951d4e13468c6cea49364ebd1b9e3",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R018",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "deccc0f6338a65052fe92f3e5383f57a4912f46e7b590063987b9c9de7e79017",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R019",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "place_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R020",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "6efdc801e5d941955bd1ff3c77ab4d7f7d8da0a9d222c60aafec22f0f6a45e3a",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R022",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1612f07cbaa7d39dda8041cac8b6ca7ee00e133584bbaea4798d972d4780e0f4",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R025",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a073e02f6e5a137560b46cf724db2f3e5c471a3d85f06398b71c87dc011b029b",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R026",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "dc0a694a73ceba84d17993c6f884f88c9602060a195fb429346579d9c4012aae",
+   "family": "place_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R027",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f9c30abade890ee7c25a618a4ff43f8dbf1fe552fa85ca88bbc935a96945501f",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R029",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d47566fd5fe5694cc54ee41449a3a5ecb238e4eb5671df5f47df5387135a72d6",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R030",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "06552de4350ba5b7372a95e32bc64f2f8fcf20931f77f6ab5759c29591229c0a",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R034",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "2d2ca017dc014ed3aa7ce315e81f607de3d3687679f8a4ac4df8246bfb437f7a",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R038",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "31eefd2501b36d2255c1145faee8f9d169a8b5159384c57c7d04fd4fd8331c59",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R040",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "2c006977dd6881da25b4ea0730c1f58a468ce8f80ab488b8fd6870c3d1c90d91",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R041",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7ad379206b832c869f648fab149ee406314f48acb95bbc45f666ba9c2e97cbce",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R043",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0126eba0c0d641fa90e1d9103cd896c88ad217bf528bcec31817184fecbc38ba",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R044",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "8b9b87938c61a74ba5d06884920d10d9c3944753ea4aebb21b2d6fafeab9b935",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R046",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R047",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "8b9b87938c61a74ba5d06884920d10d9c3944753ea4aebb21b2d6fafeab9b935",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R048",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "10edfe85f75c8b94b1e26bf8966c2934719055b9b372fa859057516de454df97",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R049",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0126eba0c0d641fa90e1d9103cd896c88ad217bf528bcec31817184fecbc38ba",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R051",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "260b76288b637b9488aea256bb34714c1f76f8626cd98540c4af2d21235a16ad",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R055",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b9868ea0148e75692d684c6a70be64588d223fe8a316c0c9ff30d6d923dfd7dd",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R056",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "260b76288b637b9488aea256bb34714c1f76f8626cd98540c4af2d21235a16ad",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R058",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "place_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R059",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "1724ccfcf3629c0d148fbe087146c6685748d1a1247cbdaeda6852b1d6820789",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R060",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "6d01857373a34a3cc99b61f477ce8cc31bc09cbae89d7e234a8257d23871ce8e",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R061",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "87ac0c041e6dd52bb76f5759ad34f6e5bbe9c5c41b770f10efed7c34950c5012",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R062",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "87ac0c041e6dd52bb76f5759ad34f6e5bbe9c5c41b770f10efed7c34950c5012",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R063",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7ac5f401ac607cf920aac9443ec6ee2b3be9d83a299f650bc75ba24ed33ea858",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R064",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "6b80f574e14d64680c5f4ad1205d347fbf08711abb4a8f61898ffc8639620ff5",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R066",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3ccd7ade5f0e02a7f589d65ee2476649690eb69adeb496b94a723c51122818ac",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R067",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3cca00eaccf54c27cf45051385821cc265624837ed36cfe0a52fd249c48b49da",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R068",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b0a85d129429e5b723602ddbf53265816258a7cf9515e1b4327444b715f8a56e",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R070",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5f0dbead4b2e7e9c924e9556b16dff6b04eb139267d252b9ef2879d43e4b294a",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R073",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a12ba1f9812a8c2d4835d5e7d6f1909e060b5db3dee919224ab0c0ca6dfbdb27",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R074",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d47566fd5fe5694cc54ee41449a3a5ecb238e4eb5671df5f47df5387135a72d6",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R075",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7303c9cb7d686884722bdd924c919c1b852704007299182f318d65f13a77277c",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R076",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "453eaa344b14e53e55f7a74b63526b21921d5c486f973a074fbbcc490431b1a2",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R077",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "795107845c1930ac9adde1c26eeba8c9ea4c369a987f1cb613f130e89c668e07",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R079",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "db4b2d411ae4f7e254ececc3853303f2d19951d4e13468c6cea49364ebd1b9e3",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R080",
+   "overall": "REJECT",
+   "attachment_error": false,
+   "context": "a2bc65b3087d135b955146068964aa722aa7ae8fb05ea4845eb8c68c70563004",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R082",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f80d4e51b9aaa54889e314dc809aa6f34bdcf466687d2dbda12b26b9dccf57e7",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R083",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f6a7ff624c10479f9c179baa6fe448f3705a078c7d7ef582576cf0c0d07df89f",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R085",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "2b07836198ca1a2bf4549cf676cb5f469f6b557b487c1208cecd5a5896da9109",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R086",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "dc0a694a73ceba84d17993c6f884f88c9602060a195fb429346579d9c4012aae",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R087",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "e3e42c1f9f5f8dd7d2baece0ae10b44f499bdb006568546793bdccfdd9b81dd0",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R088",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "243f2755fa0620b157e9e66528adca1273bd0f2a968a5b510d0db92588968604",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R089",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R091",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "28b14e09b9025033287a75eff16d1456952f503f0c0e99484e09d60a1ad5cd7d",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R092",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7e0de90d3dc9913c1eadc70e55910f7a2213241e30cb93340e65f979f93d573f",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R093",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "440ff977a83dfd0c37f7da3cb3062f1f81cb89f9b6a3477c50700126b1d29989",
+   "family": "place_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R094",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9a2df77f3c811b8cd8500d281d35961fd5277df452c4215e727bda3af23fdce8",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R095",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "46593f75043bf3538a093d482ffb9411feada3470b011610687a173b2b83a117",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R096",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "65a8695e676ac43ff40400a88920df2e573b998093df80adef8f6f18f7f97294",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R097",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b0a85d129429e5b723602ddbf53265816258a7cf9515e1b4327444b715f8a56e",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R100",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R101",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5251ca54d308a653957bbef1faa45f8cf616d2c19d7a1b87a6a515a0168a5841",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R102",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "011b2e39c091e536cc68c01d879c0ee2ae8e1a3d1fff20b06325621ddd078a3b",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R103",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "17827ee1af5ab1aa5641a24950b1cf4b94210f966527d66b8423cb9acc549ca5",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R105",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "fd7cfc39ec2847cc4ed0f55b3621db7daa937f56a66a31c2224547a24157744a",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "modifier_left_behind"
+   ]
+  },
+  {
+   "from": "sberquad#R106",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "31eefd2501b36d2255c1145faee8f9d169a8b5159384c57c7d04fd4fd8331c59",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R107",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3cca00eaccf54c27cf45051385821cc265624837ed36cfe0a52fd249c48b49da",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R109",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8d274fb269ac1511ce425a53dfefb88a2ceb96a989e1da931e99a05faf8d8db2",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "sberquad#R110",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f3a39d38eaf915c9b78e48f0be50f54b002f38a9a70b19c9f52ba5ef3c2a5660",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R111",
+   "overall": "REJECT",
+   "attachment_error": false,
+   "context": "6f4db8b5881211b9130d9cc76863507f7b0f392b780797e692a24c02c8906277",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R112",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7a20c1dc3751bfcf45e75ea98a3a61ef2e11834602d2d4b3bc447d869d2a58e0",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R115",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f36bebf8de3351dc2cec7fb94579a9f5f4ac87572e6f729b10a5f239d93eacb9",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R116",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b51a78ec36c79f2ab520f77f84593031047732e83e53755747045d0cec29fac7",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R117",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7c8368a89eec77e95f4d569c732a6030137770e99627b77ce022e4cc563abaa5",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R118",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f3a39d38eaf915c9b78e48f0be50f54b002f38a9a70b19c9f52ba5ef3c2a5660",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R119",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1724ccfcf3629c0d148fbe087146c6685748d1a1247cbdaeda6852b1d6820789",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R120",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f02ef1bc4daf25518a5c8488c4e83b30978a878ff240cd5b18ab70d8153e08f7",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R124",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "70d39524f1278c6647fb0bb3baa4a0af00846da44cdb644a5afbd033943a3929",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R126",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "2abb4555a9db17c737b85c01b7f83cef68c4973d454692fbe911563422e21364",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R127",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "e136df5d43e8eabbf29cae0516e8f573bf515154752e4bed55f93a49d0393b6f",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "sberquad#R130",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "9f4ece7fc0adfa8c8b10ee0a8a162496440e3986733df2c3c1393a3a81db5daa",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "coordination_split"
+   ]
+  },
+  {
+   "from": "sberquad#R131",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d2469f6cd58e29056479f1e2a893a4bd2a6265235fa1245fa31bf46ecc40365e",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R132",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1277baeeddc3ed40bece65c270da6b9735f0cde9246482657685da8ff636fe7d",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R133",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R134",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "243f2755fa0620b157e9e66528adca1273bd0f2a968a5b510d0db92588968604",
+   "family": "place_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R135",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "19c6f950baafe71f77c41bb43a82feb45c496a036a87bf215866d52b6ee3fde7",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R137",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3f0d54f586ade2113b8763a8dc815b9e0c641c166541120af7e9f781e065b2c5",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R139",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7303c9cb7d686884722bdd924c919c1b852704007299182f318d65f13a77277c",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R141",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R142",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "440ff977a83dfd0c37f7da3cb3062f1f81cb89f9b6a3477c50700126b1d29989",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R143",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b51a78ec36c79f2ab520f77f84593031047732e83e53755747045d0cec29fac7",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R146",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "743b8a84507203b6adea747993c931ebcec12fc049b3109fb91137f54ae0bfb8",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R148",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "e0171ab2df299ca856579a8961c0f899c07bcec95e555e2742623444109f41c3",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R149",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "2537ec31b55c57eb8c07bc51c3f4cc525c6fcc61d7188a1cc572af0e50003fbf",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R151",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "243f2755fa0620b157e9e66528adca1273bd0f2a968a5b510d0db92588968604",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R152",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b51a78ec36c79f2ab520f77f84593031047732e83e53755747045d0cec29fac7",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R153",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3ef04cc0ba37a6e47870cb369676b1ff5a6470119ccfe36c20a02c3de076f5cf",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R154",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7ac5f401ac607cf920aac9443ec6ee2b3be9d83a299f650bc75ba24ed33ea858",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R155",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d4837befd962b1fce9b6186de3ff2807220c3be28888b380d2f22ac2408b89cd",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R156",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8a075bfa8ba9b07c4185ad3b56798793de0c57f0c850ab39b1fd02710b48350f",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R158",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b51a78ec36c79f2ab520f77f84593031047732e83e53755747045d0cec29fac7",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R160",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8ab9ee6c8da5355250e9e4ad39529d891aadb5dfb92174d678ba4d8577e0744e",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R161",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "5427f94f4ecab40bd59099b504259d0907a6c5e6d43190a349c8d62671cea1ed",
+   "family": "place_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R163",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d90b230f5629d31e401499152e98167082b689151ecf4bbb66c01d956fb799f3",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R164",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c4737c82ec6d10f4f66a8e391f6435f60c24ec1d82004e96c66e80ef6883a139",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "sberquad#R166",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "db236e3a0667cce3b94b5d00e8d7d346d27e46f6eed48df8f37546cdeca86b95",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "date_split"
+   ]
+  },
+  {
+   "from": "sberquad#R168",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "38d624656b75cc2b2b4526c3a9bac7b2888c4e7340e7b5a8f6f5e4579b5cd905",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R169",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "2b07836198ca1a2bf4549cf676cb5f469f6b557b487c1208cecd5a5896da9109",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R172",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "dbb18ed9a723d61345532d5ac7d3bb038f0d252271248a7a991475c284bec8f9",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R176",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "3757d4e88805560cd0a104136b7de5b6e251b59599fb48be9c944bb6e68f3f3e",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R177",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "4f118f86c4364697a374130862385c7241376747241db77184a4ca981566f114",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R179",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R180",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "737243b1db74f8004f50a7dda66003632762d0d95b9ec7f2c5038db8d9f83255",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R183",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "db6f069efbfbf775af46f24f35fd6bb364335f409a0837e7338422e9ae1320be",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R187",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f36bebf8de3351dc2cec7fb94579a9f5f4ac87572e6f729b10a5f239d93eacb9",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R189",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "36b878b5ba3102b8b204096d0e77492ce7296e13f2a9742f65a400089f903460",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "modifier_left_behind"
+   ]
+  },
+  {
+   "from": "sberquad#R190",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "05dc12b6c3adf5e8a1df01ea32724b2e8ebb50f211fc070349c221e855fd8aa1",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R193",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "15473c761fe7525efb14c39c43df4c44865b80a5bde059f65378beaaac62a3ac",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R194",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "35fdb4f7d8b9078b310a4dafd393b7cf1d041cba2cc156cd155d3396ca5c404b",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R195",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "46d66ab788e9ea999e03012c5e16e6932b68256cee32393022f7bd368d017152",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R196",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3b81ac0a62cf75698f023e7542530ad6cbc0d057409b12f766bdd4683fc85995",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "sberquad#R198",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f02ef1bc4daf25518a5c8488c4e83b30978a878ff240cd5b18ab70d8153e08f7",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "genitive_noun_before_group",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "sberquad#R199",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "62c9cfa465b62ac3c23814aa78742a721e6769304b768f4718555d68349da9b9",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R200",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "243f2755fa0620b157e9e66528adca1273bd0f2a968a5b510d0db92588968604",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R201",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "bd166025437e5c62980030dd1345cb4f85685cb32861051f575e6b674e57e6e3",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R202",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0126eba0c0d641fa90e1d9103cd896c88ad217bf528bcec31817184fecbc38ba",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R203",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5ad28e27acbed8672f55d01fda3415908ddcbdf260af5bd8af528e204da0c48e",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R208",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "260b76288b637b9488aea256bb34714c1f76f8626cd98540c4af2d21235a16ad",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R209",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "013830e522edcb08c858cb9e9f2da115e6ce90fb76133013dbe40baf826a56fd",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R211",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5f0dbead4b2e7e9c924e9556b16dff6b04eb139267d252b9ef2879d43e4b294a",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R214",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8cb1971903b4891634b1c8595de6e378819db1754200473ec342984b56c67ea1",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R216",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "05dc12b6c3adf5e8a1df01ea32724b2e8ebb50f211fc070349c221e855fd8aa1",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R217",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "acc4311d7aafe9d9f4ea94eb01c7587944a6332a40f62c5d49bb372ef7854c88",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R220",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8649979adb030611ed82ba6e4b28b98bad5433249081518f74cdc37fed0f25ab",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R222",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "453eaa344b14e53e55f7a74b63526b21921d5c486f973a074fbbcc490431b1a2",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R223",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "db6f069efbfbf775af46f24f35fd6bb364335f409a0837e7338422e9ae1320be",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R224",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7ac5f401ac607cf920aac9443ec6ee2b3be9d83a299f650bc75ba24ed33ea858",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R225",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1bb5fde97bc5197af09f0ad76e5b6336b51297a10bf1057af105bc9a90ccda85",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R226",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "2b07836198ca1a2bf4549cf676cb5f469f6b557b487c1208cecd5a5896da9109",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R228",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "acc4311d7aafe9d9f4ea94eb01c7587944a6332a40f62c5d49bb372ef7854c88",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R229",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "bec5e831541bdb1930a013b12f67327cb2845b48da3da699572e5a0de118db9d",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R232",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "49574e0bb65f29d8e4235221d09a97cb632d798fcc6ea4958d780c631679ecee",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R234",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f3a39d38eaf915c9b78e48f0be50f54b002f38a9a70b19c9f52ba5ef3c2a5660",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R235",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "19c6f950baafe71f77c41bb43a82feb45c496a036a87bf215866d52b6ee3fde7",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R236",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5f0dbead4b2e7e9c924e9556b16dff6b04eb139267d252b9ef2879d43e4b294a",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R237",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "6acafabfc96b0d230a5d0743031780b68cb139080f8ad5cc47c4305619d871b3",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R239",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R240",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "ca587957e7df72a2f14e69b10a0ccf385cc360b8d8d0ad164c81be1b338950ac",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R241",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "f38578b7225396e0f5f02550366b6bd6e07d12d1e2c80fd8f9271344201d801f",
+   "family": "place_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R242",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1480f58d75e9b4ba981e1b51ddea15785954359cd9588b1415a47f72aa2573b3",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R245",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "09859243e967d6c7c29644f5a3e4713af7e6350d2ab61143cae7b92863b5e50d",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "initial_conjunction"
+   ]
+  },
+  {
+   "from": "sberquad#R247",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1b0e8c1f5ef90142ece481509674f4c3f5f14c3fb1b13faa7dab1c24eb094204",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "sberquad#R248",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f3a39d38eaf915c9b78e48f0be50f54b002f38a9a70b19c9f52ba5ef3c2a5660",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R249",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "ca587957e7df72a2f14e69b10a0ccf385cc360b8d8d0ad164c81be1b338950ac",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R252",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "6b8b4515c6bbcf23d8c51f4a2c45ddac91b7e3744fedc6e51101725bca6aa428",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R254",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "fd1a01a6a7cae66926935f99b0776f626813f23ab185665b95b54fc88bd2df4f",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R255",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8b0b9db5c7fe5b1f00c1fd21e5eb41dc2439b5de0c27cda6b9db6dfb087d0d00",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "sberquad#R256",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "bd166025437e5c62980030dd1345cb4f85685cb32861051f575e6b674e57e6e3",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R003",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "77536470950dff93ca9c22444d5af10f316a93c409d72effb170681f98448eca",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R004",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0cf5a66252a27aabf841ed8fbf6d8584eb356602f54de1df2ce7910cda74a303",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R006",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "af2de1b5d787a326be0466ec67f1f5d5030d7602ccba63ab4b06c9c959ffbf70",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R008",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "68abf0bcb418d371cbc66e19a083dfd210d1261f32dca042d5aa2f797b9ded67",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R009",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "fc029bfa3a4b4174cad679d6af3d6c3c35ec11afee44c7ed4aae6749778b5c29",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R010",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0876e8c01d4515499395a9439582f88adcd4f56cff41b9ae33d98cd33a678002",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R012",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "aa5062b1af7e372872c2f47a063346ab50e8a5667a5dcf3feec036562fd7557b",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R013",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "769d5c145e25b219882099fb8971038b6daeecc8f3d7535bcf41e9e64ec33455",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R014",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a0931f3cff433d15c7ee6e8b5526e30065d31e05c75e7122bface79f3bd6a157",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R015",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f4c5be76bb6bd5e2c0f6108ab5daab34394a2dc909058f2dcfba42fa56d7dc73",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R016",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "7d3800a35b3b4568aa56dcd18ee3442bcd3bbb5c9cc8f491ce21f2949b53c2d0",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R017",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "51c1abe13323be22bab519d1746baf448b81899b1bdd41f60204b76b5b0eef99",
+   "family": "time_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R019",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d700630b7482de2ca86e23383eed3926a467d83ed6593a8419e9beb1122a26ff",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R020",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f4c5be76bb6bd5e2c0f6108ab5daab34394a2dc909058f2dcfba42fa56d7dc73",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R022",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "13658f4177cbf07f3da86c6de7507a48f0da9488d013e66de04fceb6617b2fc1",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R024",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "d8e54b05cc40330dc8bc8cd3f7ec439515928d831a5abe54236f8e3b8f2bf4d7",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "genitive_noun_before_group",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R025",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "234492b940c39b7b4363dca24bce90d10b68d741662c20132ec4da8e98072eac",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "genitive_noun_before_group",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R027",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "49fd4b1d977dd1967635d5a27b99e67cc0770649c8570113ec66f656fc1f61f8",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R028",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5e44c6b795a1ec3086326300d1b797f0e51a0e9f389601a42f4cf24ebc63e332",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R029",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "a7d622064fac0c8c0de60097781f36d6836cd46e0e0805386f182b15b574ec26",
+   "family": "adverbial_clause_swap",
+   "position": "clause_swap",
+   "codes": []
+  },
+  {
+   "from": "xquad#R030",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "3db6061785d12858cc950bf2299a6873f48261d6ec2d1353731f727897febc14",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R031",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1f4e7edc95f0675ba1407f44d2231b4b58a0253601c56cff1d4e9e1cdb26c761",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R032",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "fa5168ca0e6aaaf1cda6cb150893a57619118dcbadfe21749e771b0caa1e70e4",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R033",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "4b47be2354adcae1098bad37a3e7dee84f9659248613741a28f30d222533f98f",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R034",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "30350e07eb24d34fe9ffb382e1d66873d1b90eaef1fe980b0271776cef3b1cf1",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R036",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c53135966df6ebb6c1f23234f5a7d2979587ab7d09dcf5d95ae80df297f72740",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R038",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5e44c6b795a1ec3086326300d1b797f0e51a0e9f389601a42f4cf24ebc63e332",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R042",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3211b2709ec545f9e79c62ee7ec597a4a7101b318b39948d09e97994e15accc0",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R043",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "df35e326dbb0a2005ba997cf8f6b1c4817140db82a7a481232c535e829e0a9c3",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R044",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "358e7ad15174d5e595f5f20441fbaaf5bd733f7f14cd870bac61a827c9fbaf2c",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R045",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1f4e7edc95f0675ba1407f44d2231b4b58a0253601c56cff1d4e9e1cdb26c761",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R048",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d77830ab36544c2c4d9937bf8ae584ffae20aa9b861a0f88f1e7d0c10f9bf96e",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R049",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "317a8b3951933dd452d93e60890edd67658bdd89e9810a6383b4bea473b047f9",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R050",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f4c5be76bb6bd5e2c0f6108ab5daab34394a2dc909058f2dcfba42fa56d7dc73",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R052",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d77830ab36544c2c4d9937bf8ae584ffae20aa9b861a0f88f1e7d0c10f9bf96e",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R054",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "000fcb3ed03b0f52e95491c942b896ab78460e5359e69e9b62bb8e0bd0aba8ad",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R058",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "fd24a88e0211000d34f8e18e034abb50c29abb66c8c90bffdac6ab30d4ffa9f1",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R059",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "ae41c7419803935bac0a8324652c0282cd0bfaf38c0fafec199058d95e74d312",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R062",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "6107e307fcb04ac5677eefd94dd69286e0cb1a5dd40817c7c0a0d03998519719",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R063",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1019a96dddfe6c24d8529775a4fe69f0058399ece0613998a58cee07df51bd11",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R064",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "78528aa1357e88cb956a5019ced9edbd0ea414af71fe71512d42a25e5a728377",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "inside_fixed_expression",
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R065",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "0876e8c01d4515499395a9439582f88adcd4f56cff41b9ae33d98cd33a678002",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R066",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "1daf04b7822c316a01e880b7a5bb3d79f0090bcbc3dc988f98832f76f7858e6c",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R067",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "8a22a24c8695dc40cdf087b93a79d62d77c3cc8e00ea0b7aed48e0ccaa26b060",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R068",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "88ba78a97eaaa3f994f242475d744c6552de0e455f84836642f77dafd401a53a",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "genitive_noun_before_group",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R070",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c635e80fdbd8147003f261700e1e555444ea246393a975db6d9032b708b6cbc1",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R072",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "641782fab89a8aa625465f40ec7f07536b329bf03bd581b6ccf91bd4b1bd06b5",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R073",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9853c529cba9c18c58537cafb4fe4949ed2d9c96b57c020d32e33f4e46ad7932",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R074",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "671718835234b23ce0b03a5b5ec9a4e1ad0e28e88880f640b54273e68cae8b4e",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R075",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9db97844aab446bd129966388b89b72e2a1fb8734a8eaf57220f30ab0ca89a05",
+   "family": "place_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R076",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5b6b86b01c916163b42bed4f2826a2e1ba49b52b0a6e18ea80a29a7cd80c373f",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R077",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b17316e245c2fbcdf808d50279d32b7c5ce9a0def1a04b9c11c13440bf5e601b",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R079",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "e780e223711043989e38bec49476b817cedd13f2e9388742ac29f88d1a8f4d2f",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R080",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "ae41c7419803935bac0a8324652c0282cd0bfaf38c0fafec199058d95e74d312",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R082",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f4c5be76bb6bd5e2c0f6108ab5daab34394a2dc909058f2dcfba42fa56d7dc73",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R085",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0a511328b3e44e6b3e717d3854921025d1546c951f76dd2ca76732981360afcf",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R088",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c635e80fdbd8147003f261700e1e555444ea246393a975db6d9032b708b6cbc1",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R090",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "embedded_parent",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R091",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "070039f813605cc65caf79dad5f7b3e52b4669993be9567abad144886ea80e19",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R092",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5508d784b3dff8c60c6ea27f419749d9c08c90297135fc46c6ea153b6c71697c",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R093",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "769d5c145e25b219882099fb8971038b6daeecc8f3d7535bcf41e9e64ec33455",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R095",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "embedded_parent",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R096",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "000fcb3ed03b0f52e95491c942b896ab78460e5359e69e9b62bb8e0bd0aba8ad",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R097",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R098",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "58008731feb162f0f67f001bd326d442e29e4a5da9c8fa0ff4f28d3cbaf8ffa2",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R101",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "4574dba953b31093bd0e35f0be32e30912c2850af31c61955e4017d2a0715ea7",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R102",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "769d5c145e25b219882099fb8971038b6daeecc8f3d7535bcf41e9e64ec33455",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R104",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "fd24a88e0211000d34f8e18e034abb50c29abb66c8c90bffdac6ab30d4ffa9f1",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R105",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8707cdb3bfa3c3aa2fbd82fae5b03794d0d1c5741f903f42a94a43ca708422bb",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R106",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "000fcb3ed03b0f52e95491c942b896ab78460e5359e69e9b62bb8e0bd0aba8ad",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R108",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "497280e950c2c4d609c02b9d1064a99dc5cc22a2e69299b85c788bfedeb7c6e5",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R111",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "1f4e7edc95f0675ba1407f44d2231b4b58a0253601c56cff1d4e9e1cdb26c761",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R112",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "342563e9f635fc3bea9a3cda64afb495e81496b69d50ab18bdda8ad10884bcf2",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "initial_conjunction"
+   ]
+  },
+  {
+   "from": "xquad#R113",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "56bf1de88dde5888b6828321524fc32090b138eb0c652fa9f2ce58d40478f661",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R114",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d153ed3a8823da528645c2b8a9a24b8ee224e9a8bae5ce160884c9ee81a4ee11",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R116",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R118",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "070039f813605cc65caf79dad5f7b3e52b4669993be9567abad144886ea80e19",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R119",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5e44c6b795a1ec3086326300d1b797f0e51a0e9f389601a42f4cf24ebc63e332",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R120",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "671718835234b23ce0b03a5b5ec9a4e1ad0e28e88880f640b54273e68cae8b4e",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R121",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "c63ad24db31b4bd8e3daef56a11828997f206ee03f3b30344bc09888c18fa0ba",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R124",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "d8e54b05cc40330dc8bc8cd3f7ec439515928d831a5abe54236f8e3b8f2bf4d7",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R125",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "8a22a24c8695dc40cdf087b93a79d62d77c3cc8e00ea0b7aed48e0ccaa26b060",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R127",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "ca29d2c84d4f9a070ed80950216a27ce9089ac6527e750e1c0a700357afb0663",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R129",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "769d5c145e25b219882099fb8971038b6daeecc8f3d7535bcf41e9e64ec33455",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R130",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "f4c5be76bb6bd5e2c0f6108ab5daab34394a2dc909058f2dcfba42fa56d7dc73",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R131",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "1f5dbd5f7080a9bdbc9a41f4287fe780f387df9d47236319b020efd6c79418f8",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R133",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8608914509bca7cc4103167dc7ab923ef443cdab37a56fe9c6b4781962b4f967",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R134",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0876e8c01d4515499395a9439582f88adcd4f56cff41b9ae33d98cd33a678002",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R135",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "cd842a5953f780f991c0fcf5d03b860c6567cee4d5e2e791a99321b838771442",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R137",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f2120c01a58dbde9a4b9c9af1b7fe4a90212da113647634e8988d21aa3c6b58e",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R138",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "f0dda7f2720aac9b9ca1cf771aea34df57e8c3c84c87b100a5138866dab832ee",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R140",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5e44c6b795a1ec3086326300d1b797f0e51a0e9f389601a42f4cf24ebc63e332",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R142",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "aa5062b1af7e372872c2f47a063346ab50e8a5667a5dcf3feec036562fd7557b",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R144",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c7f3d756cacb26c1379b15bfa259bc806f0dccef76f4f9abcc588d26b499a4d6",
+   "family": "place_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R145",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0876e8c01d4515499395a9439582f88adcd4f56cff41b9ae33d98cd33a678002",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R147",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "embedded_parent",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R149",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "5164f056c629845d90d7e3a10792c5cbd4749786339552b8aa04bf2b72d98e85",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "modifier_left_behind",
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R151",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "8707cdb3bfa3c3aa2fbd82fae5b03794d0d1c5741f903f42a94a43ca708422bb",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R152",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a7983a4a0792f8a58504396a3dc0097207853f7fbab318bdd3c84ea7a3d98328",
+   "family": "place_group_move",
+   "position": "clause_start",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R154",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c3ffe8bdf199f9e1a03840440d5b0a3c3b0175b0bbfed9896794113e183d958b",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R155",
+   "overall": "REVIEW",
+   "attachment_error": false,
+   "context": "e780e223711043989e38bec49476b817cedd13f2e9388742ac29f88d1a8f4d2f",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R156",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c3ffe8bdf199f9e1a03840440d5b0a3c3b0175b0bbfed9896794113e183d958b",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R157",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5e44c6b795a1ec3086326300d1b797f0e51a0e9f389601a42f4cf24ebc63e332",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R161",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5c680daefc6830c59590a77c6b02248f6d31a1daa26dc83d9ae4ab7357d00405",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R163",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a7a5c4e4b72445ea318bfb7beab55769692123a7318cc51c14e8c398fffd8046",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R165",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "ab6db3fb32a71cb8327a26710ef1e3496fb9653b46bb6e0ce22d2da1a267188e",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R166",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0876e8c01d4515499395a9439582f88adcd4f56cff41b9ae33d98cd33a678002",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R168",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3211b2709ec545f9e79c62ee7ec597a4a7101b318b39948d09e97994e15accc0",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R169",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d8e54b05cc40330dc8bc8cd3f7ec439515928d831a5abe54236f8e3b8f2bf4d7",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R170",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "4574dba953b31093bd0e35f0be32e30912c2850af31c61955e4017d2a0715ea7",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R171",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "88ba78a97eaaa3f994f242475d744c6552de0e455f84836642f77dafd401a53a",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "genitive_noun_before_group",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R172",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "fb8c0ae1e80ea9f20d51d677a3873f0dcfdb7414e97f27b732e55fceb6d8f035",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R173",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a0931f3cff433d15c7ee6e8b5526e30065d31e05c75e7122bface79f3bd6a157",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R174",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b7bf961203b3fabf9dce79a9da205d99e1d8f0b0f10019fbcd19898355ecb443",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R176",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "d8e54b05cc40330dc8bc8cd3f7ec439515928d831a5abe54236f8e3b8f2bf4d7",
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "genitive_noun_before_group",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R177",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "af2de1b5d787a326be0466ec67f1f5d5030d7602ccba63ab4b06c9c959ffbf70",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R178",
+   "overall": "REVIEW",
+   "attachment_error": true,
+   "context": "a322eecebbb8fdf335a58a2338a5e4482b0a75db13ce99a02662bff1a21b5942",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R180",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "56bf1de88dde5888b6828321524fc32090b138eb0c652fa9f2ce58d40478f661",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R182",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3211b2709ec545f9e79c62ee7ec597a4a7101b318b39948d09e97994e15accc0",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R183",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5c680daefc6830c59590a77c6b02248f6d31a1daa26dc83d9ae4ab7357d00405",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R186",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3ebc5c5ebc0a831bd727f894af0b86d92be9925d5b520c681e4059bf2d88a7df",
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R187",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "be45e4b73d512c8b941b979873f80c37c48655c536600b5181bf88adccbf2aaa",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R188",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "4697d753948e4c39a383dc1e810cc1966062676d6c42730e17f567dd2ac83cc0",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R189",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "7a527f6196b2c97640734571b2e64ec9604f0d8c78f9dc2cbf7148644ff005d0",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R190",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c635e80fdbd8147003f261700e1e555444ea246393a975db6d9032b708b6cbc1",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R191",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "497280e950c2c4d609c02b9d1064a99dc5cc22a2e69299b85c788bfedeb7c6e5",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R195",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0ee98d4c45d8c87510fa1cbc4e024d07777ea25fbc94e3f40be625359cb0ce9b",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R197",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "5164f056c629845d90d7e3a10792c5cbd4749786339552b8aa04bf2b72d98e85",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "modifier_left_behind",
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R199",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "af2de1b5d787a326be0466ec67f1f5d5030d7602ccba63ab4b06c9c959ffbf70",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R200",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "777001d46f694363e53f7a5b4282dbbaf9f6a4213c244b3146440f0573425834",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R201",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "613c980e052ebe6c9a6404c7c4a30aff4f210809a8852bdd2d6dbc018679edfe",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R205",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5e44c6b795a1ec3086326300d1b797f0e51a0e9f389601a42f4cf24ebc63e332",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R206",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "58008731feb162f0f67f001bd326d442e29e4a5da9c8fa0ff4f28d3cbaf8ffa2",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R207",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "000fcb3ed03b0f52e95491c942b896ab78460e5359e69e9b62bb8e0bd0aba8ad",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R209",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c10491fe92557a4ad0e2f994dcfa86820677519a0117f0c2fe1a65cc702d7dca",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R213",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "88ba78a97eaaa3f994f242475d744c6552de0e455f84836642f77dafd401a53a",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": [
+    "genitive_noun_before_group",
+    "noun_before_group"
+   ]
+  },
+  {
+   "from": "xquad#R214",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a57f236ea54de807f8efc7a199ab4d0c83cb91d5213e831ba0a92ffd29ba90cb",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R215",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "a539a107d6abe323b727312074b685c3e1d95ea67a9df787f978f6e153132457",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R217",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "d700630b7482de2ca86e23383eed3926a467d83ed6593a8419e9beb1122a26ff",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R218",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "6a2c2d0437043771af460dc8405cb4bc10bd6eab8df4d2023cb48b05a6f2ad86",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R220",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "671718835234b23ce0b03a5b5ec9a4e1ad0e28e88880f640b54273e68cae8b4e",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R222",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "5c680daefc6830c59590a77c6b02248f6d31a1daa26dc83d9ae4ab7357d00405",
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R223",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "d8e54b05cc40330dc8bc8cd3f7ec439515928d831a5abe54236f8e3b8f2bf4d7",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R225",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c7f3d756cacb26c1379b15bfa259bc806f0dccef76f4f9abcc588d26b499a4d6",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "embedded_parent"
+   ]
+  },
+  {
+   "from": "xquad#R226",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c3abb828a427e887828f803e4fdeaa6314bdb10d1311a1bbdbf8a10456e4ff2f",
+   "family": "time_group_move",
+   "position": "before_head",
+   "codes": []
+  },
+  {
+   "from": "xquad#R227",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9b7759a5e2c76a12e3850069e2d94a40f963b5d2607ed39e1e078a3783bef059",
+   "family": "place_group_move",
+   "position": "clause_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R230",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "0876e8c01d4515499395a9439582f88adcd4f56cff41b9ae33d98cd33a678002",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R232",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "c635e80fdbd8147003f261700e1e555444ea246393a975db6d9032b708b6cbc1",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R233",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "9853c529cba9c18c58537cafb4fe4949ed2d9c96b57c020d32e33f4e46ad7932",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R234",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "94a5e7d02854c5ed356ec6a88bb316299247ed3805598ef90d6ca53feae4b0bc",
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R238",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "3fc0c700a694e5f0ddbb5715a0b0341eead853185c305d4390a8681688896490",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R240",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "e780e223711043989e38bec49476b817cedd13f2e9388742ac29f88d1a8f4d2f",
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "codes": []
+  },
+  {
+   "from": "xquad#R243",
+   "overall": "PLAUSIBLE",
+   "attachment_error": false,
+   "context": "b511aa6604019d710369554154dab96f324af17303b94398407f3f558f76588b",
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "codes": []
+  },
+  {
+   "from": "xquad#R244",
+   "overall": "REJECT",
+   "attachment_error": true,
+   "context": "fb8c0ae1e80ea9f20d51d677a3873f0dcfdb7414e97f27b732e55fceb6d8f035",
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "codes": [
+    "inside_fixed_expression",
+    "embedded_parent"
+   ]
+  }
+ ]
+}
