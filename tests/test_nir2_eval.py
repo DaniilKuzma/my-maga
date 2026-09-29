@@ -250,5 +250,38 @@ class SuiteRunsTest(unittest.TestCase):
         self.assertEqual(registered[0]["sha256"], digest(RUNS.read_bytes()))
 
 
+READING = evaluation.OUTPUT / "reading.json"
+HARD = evaluation.ROOT / "outputs/nir2/hard_tests.json"
+
+
+@unittest.skipUnless(READING.exists() and HARD.exists(), "analysis not done (python scripts/nir2_eval.py analysis)")
+class AnalysisTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.reading = json.loads(READING.read_text(encoding="utf8"))
+        cls.hard = json.loads(HARD.read_text(encoding="utf8"))
+        cls.summary = json.loads((evaluation.OUTPUT / "summary.json").read_text(encoding="utf8"))
+        cls.addenda = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))["addenda"]
+
+    def test_registered(self):
+        entries = {e["key"]: e["sha256"] for e in self.addenda if e.get("kind") == "analysis"}
+        for path in ("outputs/nir2/eval/summary.json", "outputs/nir2/eval/reading.json", "outputs/nir2/hard_tests.json"):
+            self.assertEqual(entries[path], digest((evaluation.ROOT / path).read_bytes()))
+
+    def test_reading_agrees_with_the_summary(self):
+        for corpus, data in self.reading["corpora"].items():
+            layers = self.summary["corpora"][corpus]["suites"]["S2"]["layers"]
+            self.assertEqual(data["models"], sorted(evaluation.admitted_models(corpus)))
+            for model, group in data["B1"]["models"].items():
+                self.assertEqual(group["violation_rate"], layers["ALLOW"]["models"][model]["violation_rate"])
+                self.assertEqual(group["consistency_rate"], layers["ALLOW"]["models"][model]["consistency_rate"])
+            for layer, name in (("S2", "ALLOW"), ("B", "B")):
+                self.assertEqual(self.hard["corpora"][corpus][layer]["list"], layers[name]["hard_tests"]["tests"])
+                self.assertEqual(data["B6"][layer]["count"], layers[name]["hard_tests"]["count"])
+            self.assertEqual(data["B2"]["read"], corpus == "xquad_ru")
+        self.assertIn("main", self.reading["corpora"]["xquad_ru"]["B2"])
+        self.assertNotIn("main", self.reading["corpora"]["sberquad_val_eval"]["B2"])
+
+
 if __name__ == "__main__":
     unittest.main()

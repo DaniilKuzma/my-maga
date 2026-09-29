@@ -18,6 +18,10 @@ runs    — Задача 13 (protocol §6): every admitted model on the suites S
          with a correct source per layer (the denominators, no violation counts) and the GPU time of all
          registered runs against the budget of the protocol -> outputs/nir2/eval/runs.json and a "gpu_budget"
          entry in the addenda.
+analysis — Задача 14 (protocol §8): the summary of all suite runs (nir2_summary.py) -> outputs/nir2/eval/
+         summary.json; the reading rules for В1, В2, В4, В6 (nir2/reading.py) -> outputs/nir2/eval/reading.json;
+         the hard tests of layers S2 and B -> outputs/nir2/hard_tests.json; the hashes -> "analysis" entries in the
+         addenda.
 Only counts are printed and written: the texts of the eval part are not looked at before Задача 15.
 Steps with finished outputs are not repeated; suites are built once into a new directory.
 """
@@ -382,10 +386,48 @@ def suite_runs():
     return document
 
 
+def named_runs():
+    """[(suite, run directory)] of every admitted model on both suites of both corpora; all must be complete."""
+    result = []
+    for corpus in INPUTS:
+        for model in admitted_models(corpus):
+            for name in SUITES:
+                directory = run_dir(corpus, model, name)
+                if run_status(directory) != "complete":
+                    raise SystemExit(f"{directory} is not complete; run `nir2_eval.py runs` first")
+                result.append((name, directory))
+    return result
+
+
+def analysis():
+    from nir2 import reading
+    frozen_intact()
+    runs = named_runs()
+    summary = OUTPUT / "summary.json"
+    if not summary.exists():
+        call(["scripts/nir2_summary.py", *sum((["--run", str(d.relative_to(ROOT))] for _, d in runs), []),
+              "--output", str(summary.relative_to(ROOT))])
+    document = reading.read(runs)
+    paths = {"reading": OUTPUT / "reading.json", "hard_tests": ROOT / "outputs/nir2/hard_tests.json"}
+    write_atomic(paths["reading"], metrics.dumps(reading.strip_lists(document)))
+    write_atomic(paths["hard_tests"], metrics.dumps(reading.hard_tests_document(document)))
+    add_addenda([{"kind": "analysis", "key": p.relative_to(ROOT).as_posix(), "sha256": digest(p.read_bytes())}
+                 for p in (summary, *paths.values())], "Задача 14")
+    return document
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["suites", "sources", "runs"])
+    cli.add_argument("command", choices=["suites", "sources", "runs", "analysis"])
     command = cli.parse_args().command
+    if command == "analysis":
+        document = analysis()
+        print(json.dumps({c: {"B1_family": d["B1"]["family"]["critical"], "B1_position": d["B1"]["position"]["critical"],
+                              "B2": d["B2"].get("main", {}).get("reading"),
+                              "B4": {m: v["most_frequent"]["reading"] for m, v in d["B4"]["models"].items()},
+                              "B6": {layer: v["count"] for layer, v in d["B6"].items()}}
+                          for c, d in document["corpora"].items()}, ensure_ascii=False, indent=1))
+        return
     if command == "runs":
         document = suite_runs()
         print(json.dumps({"gpu_budget": document["gpu_budget"],

@@ -1422,6 +1422,45 @@
    "sha256": "852f29ec3d69ec4e4868309b82d37ead84487e851a2adcc4f38e3be26669fcd3",
    "task": "Задача 13",
    "recorded_at_utc": "2026-09-29T15:18:15.680812+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 14",
+   "recorded_at_utc": "2026-09-29T15:30:42.392386+00:00",
+   "path": "nir2/reading.py",
+   "frozen_sha256": null,
+   "revised_sha256": "cdcc008125a402b6d80d0ccceda34b72f1d1d0316844efcb1278ddd607b70819",
+   "reason": "Новый файл: механическое применение правил чтения протокола §8 к В1, В2, В4, В6 (правило большинства моделей, основное сравнение В2, интервалы долей типов, трудные тесты); матрица перевыборок та же, что в metrics.summarize. Определения и правила чтения не меняет."
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 14",
+   "recorded_at_utc": "2026-09-29T15:30:42.545841+00:00",
+   "path": "scripts/nir2_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "a4a6a27a84820baef386d62f64c0d5ef49174c6521040d35a97d25b5bd05a42b",
+   "reason": "Команда analysis: сводка nir2_summary по всем прогонам наборов, чтение nir2/reading.py, hard_tests.json, регистрация хешей в addenda. Определения и правила чтения не меняет."
+  },
+  {
+   "kind": "analysis",
+   "key": "outputs/nir2/eval/summary.json",
+   "sha256": "4ccb6283683fb8c7041f97f35ddff674d28f84afd20f151407a3490e48721cb4",
+   "task": "Задача 14",
+   "recorded_at_utc": "2026-09-29T15:34:01.974147+00:00"
+  },
+  {
+   "kind": "analysis",
+   "key": "outputs/nir2/eval/reading.json",
+   "sha256": "dcbc33b4359453520f5fd22fdb7d4e85a9e86fd129631fc58ee6ea9ef84090b3",
+   "task": "Задача 14",
+   "recorded_at_utc": "2026-09-29T15:34:01.974147+00:00"
+  },
+  {
+   "kind": "analysis",
+   "key": "outputs/nir2/hard_tests.json",
+   "sha256": "5b41b5df9a9aa6bb9c8ae845a68f2f32fccf91c3bf5431f305bbe17781173b1b",
+   "task": "Задача 14",
+   "recorded_at_utc": "2026-09-29T15:34:01.974147+00:00"
   }
  ]
 }

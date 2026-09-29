@@ -1299,3 +1299,33 @@
 Тесты: 389 OK; `main_experiment.py verify`, `nir2_data.py verify`, `nir2_protocol.py verify` — intact.
 Вопросы пользователю: нет.
 До завершения НИР-2 осталось ≈27%
+
+## Задача 14. Автоматический анализ — 29.09.2026
+Статус: закрыта
+Сделано: код правил чтения протокола §8 для В1, В2, В4, В6 — `nir2/reading.py`, новый файл. Код записан в `addenda` как `code_revision`, как и было предусмотрено при заморозке.
+- Разности семейств и позиций по каждой модели и правило большинства (≥ 3 из 4 моделей).
+- Основное сравнение В2 `xlmr_large_sberquad` − `xlmr_large_squad2` на XQuAD и доли пустых ответов на тестах.
+- Доли типов нарушений с интервалами и правило «наиболее частого типа».
+- Трудные тесты слоёв S2 и B.
+
+Матрица перевыборок та же, что у `metrics.summarize`. Команда `scripts/nir2_eval.py analysis` строит:
+- `outputs/nir2/eval/summary.json` — сводку по 16 прогонам;
+- `outputs/nir2/eval/reading.json` — чтение;
+- `outputs/nir2/hard_tests.json` — трудные тесты.
+
+Хеши записаны в `addenda`. Таблицы — `research/NIR2.md` §23 (§24 — состояние), команда — в `TESTING.md`. Тесты: `tests/test_nir2_reading.py` (7, на синтетических прогонах: правило большинства, ориентация разностей, основное сравнение В2, тип, трудные тесты, совпадение со сводкой) и `tests/test_nir2_eval.py` (+2 на реальных результатах).
+Не сделано и почему: В3 и В5 (ложные тревоги) требуют разбора — это Задача 15.
+Файлы: `nir2/reading.py`, `scripts/nir2_eval.py`, `tests/test_nir2_reading.py`, `tests/test_nir2_eval.py`, `outputs/nir2/eval/summary.json`, `outputs/nir2/eval/reading.json`, `outputs/nir2/hard_tests.json`, `research/nir2_manifest.json` (`addenda`), `research/NIR2.md`, `TESTING.md`, `PLAN_NIR2.md`.
+Ключевые числа:
+- Доля нарушений на S2:
+  - SberQuAD eval: 0,035 / 0,059 / 0,033 / 0,085 (`mbert_squad1` / `mbert_tydiqa` / `mdeberta_squad2` / `xlmr_large_squad2`);
+  - XQuAD: 0,066 / 0,027 / 0,039 / 0,041 (`mbert_squad1` / `mdeberta_squad2` / `xlmr_large_sberquad` / `xlmr_large_squad2`).
+- **В1:** на SberQuAD eval ни одно семейство и ни одна позиция не показаны критичнее по правилу большинства. На XQuAD — «`sentence_start` критичнее `before_head`» (3 из 4 моделей). Замечание исполнителя: у этих трёх моделей группа `before_head` без нарушений, и бутстреп даёт ей интервал нулевой ширины.
+- **В2:** `xlmr_large_sberquad` − `xlmr_large_squad2` на XQuAD — доля нарушений −0,003 [−0,044; 0,036], различие не показано.
+- **В4:** наиболее частый тип не показан ни у одной модели: у 7 из 8 меньше 20 нарушений. В сумме по моделям чаще всего встречается `boundary_shift` — 55 из 80 и 22 из 44.
+- **В6:** трудные тесты есть — S2: 16 (SberQuAD eval) и 4 (XQuAD); B: 235 и 142.
+- `mbert_squad1` на XQuAD S2 — 17 из 259 нарушений, ровно как при сверке с пилотом НИР-1.
+
+Тесты: 398 OK; `main_experiment.py verify`, `nir2_data.py verify`, `nir2_protocol.py verify` — intact.
+Вопросы пользователю: нет. Замечание о группах с нулём нарушений записано в §23.1 и не меняет чтения.
+До завершения НИР-2 осталось ≈20%
