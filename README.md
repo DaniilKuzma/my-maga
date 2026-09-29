@@ -1,6 +1,8 @@
 # НИР-1: метаморфные тесты для русскоязычных QA-моделей
 
-**Состояние на 24.09.2026.**
+**НИР-2 завершена 29.09.2026:** система тестирования QA-моделей и главный эксперимент с моделями — раздел «НИР-2» ниже, [research/NIR2.md](research/NIR2.md), [TESTING.md](TESTING.md).
+
+**Состояние НИР-1 на 24.09.2026.**
 - Фаза A (программа, метод, главный эксперимент) и фаза A+ (три эксперимента, измеряющие признаки новизны) завершены. До конца НИР-1 осталось около 14%.
 - Фаза B: тезисы и отчёт.
 - Формулировка научного вклада с измеренными признаками — [research/CONTEXT.md](research/CONTEXT.md), раздел «Научный вклад», подраздел «Итог фазы A+».
@@ -130,8 +132,62 @@ python scripts/qa_pilot.py review-summary                 # З32: outputs/qa_pil
 | Условие локальности (признак A) | `research/locality_protocol.md` | На свежих рангах 1501–2000 убраны 6 из 555 ALLOW, все непригодны; охват −0,2 п. п. Снижение брака не доказано, условие — опция |
 | Пилот с QA-моделью (признак C) | `research/qa_pilot_protocol.md` | Ложные тревоги среди расхождений: ALLOW 0,12, DEFER 0,24, REJECT 0,86; на 100 тестов — 0,6 против 10,8. Польза DEFER не показана |
 
+## НИР-2: система тестирования и устойчивость QA-моделей (PLAN_NIR2.md)
+
+Состояние на 29.09.2026: задачи 1–19 выполнены, включая необязательные 17–18 (NER).
+- [research/NIR2.md](research/NIR2.md) — контракты, определения, данные, модели, результаты по задачам; «Итоги» — §25.
+- [research/nir2_protocol.md](research/nir2_protocol.md) — протокол главного эксперимента, записан до данных. [research/nir2_manifest.json](research/nir2_manifest.json) — заморозка и `addenda`: ревизии кода, прогоны, дополнения.
+- [TESTING.md](TESTING.md) — установка, команды, форматы, продолжение.
+- [research/PROGRESS_REPORT.md](research/PROGRESS_REPORT.md) — ход работ и «Итог НИР-2».
+
+Для НИР-2 нужен GPU NVIDIA с драйвером CUDA 13 и пакеты `requirements-qa.txt` (torch 2.14.0+cu130). Веса моделей загружает `python scripts/nir2_models.py download`. Каждый шаг ниже воспроизводится, готовые шаги не повторяются:
+
+```powershell
+python scripts/nir2_data.py build              # данные: SberQuAD validation (dev / eval), XQuAD ru
+python scripts/nir2_protocol.py verify         # заморозка протокола, кода, моделей, данных: intact
+python scripts/nir2_eval.py suites             # наборы S2 и S3 (слои D и B) на обоих корпусах
+python scripts/nir2_eval.py sources            # модели на исходных вопросах (GPU)
+python scripts/nir2_eval.py runs               # модели на наборах (GPU)
+python scripts/nir2_eval.py analysis           # В1, В2, В4, В6; трудные тесты
+python scripts/nir2_eval.py packet             # пакет разбора нарушений
+python scripts/nir2_eval.py review             # В3, В5 по меткам разбора
+python scripts/nir2_eval.py conclusions        # вердикты В1–В6
+python scripts/nir2_ner.py run                 # NER: перенос сущностей генератором (FactRuEval-2016)
+python scripts/nir2_ner.py pilot               # NER: пилот модели Natasha
+python scripts/nir2_snapshot.py                # тесты, проверки и хеши -> research/verification.json
+```
+
+Главные результаты. Основной корпус — SberQuAD validation (eval-часть), перенос проверяется на XQuAD ru; по четыре модели на корпус.
+
+| Вопрос | Вердикт | Число |
+|---|---|---|
+| В1. Какие семейства и позиции критичнее | не подтверждено | доля нарушений на S2: 0,033–0,085 (SberQuAD eval), 0,027–0,066 (XQuAD) |
+| В2. Зависит ли чувствительность от происхождения модели | не подтверждено | −0,003 [−0,044; 0,036] |
+| В3. Снижает ли отбор ALLOW ложные тревоги против «без фильтров» | подтверждено | 0,06 против 0,83 |
+| В3. Снижают ли их детекторы привязки | не подтверждено | S3 как фильтр не рекомендуется |
+| В4. Наиболее частый тип ошибки модели | данных недостаточно | в сумме чаще всего сдвиг границы: 55 из 80 |
+| В5. Больше ли ложных тревог в DEFER, чем в ALLOW | подтверждено (SberQuAD eval) | 0,30 [0,13; 0,46] |
+| В6. Есть ли тесты, ломающие несколько моделей | подтверждено | 32 исправных трудных теста передаются в НИР-3 |
+
+Смысловые оценки — ассистента (`independent: false`). ALLOW — не гарантия смысла. Контексты SberQuAD validation есть в train: для моделей, дообученных на SberQuAD, незнакомы только вопросы.
+
 ## Где что находится
 
+- `nir2/` — система тестирования НИР-2:
+  - `data.py` — данные;
+  - `models.py` — модели и адаптер ответа;
+  - `runner.py` — прогон с кэшем и продолжением;
+  - `suite.py` — наборы из журнала генератора;
+  - `oracle.py`, `metrics.py` — события, доли, интервалы;
+  - `triage.py` — пакеты разбора;
+  - `reading.py` — правила чтения протокола;
+  - `ner.py` — адаптер NER.
+- `nir1/ext/attachment.py` — детекторы привязки (набор S3, `generate_ext.py --attachment-guards tree`).
+- `scripts/nir2_*.py` — CLI НИР-2.
+- `outputs/nir2/` — результаты НИР-2:
+  - `eval/` — главный эксперимент;
+  - `ner/` — NER;
+  - `smoke/`, `attachment/`, `models/`, `data/`, `patch/` — подготовительные задачи.
 - `nir1/` — библиотека генератора:
   - `generator.py` — решения;
   - `candidates.py` — режимы `all` / `clause`;
@@ -149,12 +205,13 @@ python scripts/qa_pilot.py review-summary                 # З32: outputs/qa_pil
   - демонстрации;
   - `diagnostic_cases.json` — D01–D50;
   - входы главного эксперимента `sberquad_main.jsonl` и `xquad_ru.jsonl`;
-  - свежие ранги 1501–2000 для проверки локальности — `sberquad_locality.jsonl`.
+  - свежие ранги 1501–2000 для проверки локальности — `sberquad_locality.jsonl`;
+  - НИР-2: `sberquad_val_dev.jsonl` (разработка) и `sberquad_val_eval.jsonl` (главный эксперимент).
 - `outputs/` — результаты. Исторические не переписываются, новые — в новых директориях:
   - `main_experiment/`, `blind_review/`, `resources/` — фаза A;
   - `mutation/`, `locality/`, `qa_pilot/` — фаза A+;
   - остальные — прежние этапы.
-- `research/` — контекст, метод, обзор аналогов, протоколы, манифесты и оценки, отчёт о ходе, `verification.json`.
+- `research/` — контекст, метод, обзор аналогов, протоколы, манифесты и оценки, отчёт о ходе, `verification.json`. Для НИР-2 — `NIR2.md`, `nir2_protocol.md`, `nir2_manifest.json`.
 
 ## История исследования до главного эксперимента
 

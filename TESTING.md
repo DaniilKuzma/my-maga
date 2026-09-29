@@ -93,6 +93,13 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 | `run.json` | `nir2_run` | Отпечаток прогона (модель, revision, хеши файлов, настройки, вход, код), статус, устройство, время, пик RAM/VRAM, вызовы модели |
 | `summary.json` | `nir2_summary` | Корпус → набор → слой → модель: доли с бутстреп-интервалами, «мало данных», по семействам и позициям, парные разности, трудные тесты (`NIR2.md` §14) |
 | `packet.jsonl`, `key.json`, `summary.json` в каталоге разбора | `nir2_review_key`, `nir2_review_summary` | Пакет со скрытыми моделью, слоем и корпусом; скрытая часть; доли ложных тревог (`NIR2.md` §15) |
+| `outputs/nir2/eval/suites/counts.json` | `nir2_eval_suites` | Наборы S2 и S3 обоих корпусов: слои, семейства, позиции, проверщик, пересечение S2 и S3 (`NIR2.md` §20) |
+| `outputs/nir2/eval/sources.json`, `runs.json` | `nir2_eval_sources`, `nir2_eval_runs` | EM, F1, доля верных исходников; знаменатели слоёв и время GPU (`NIR2.md` §21–22) |
+| `outputs/nir2/eval/reading.json` | `nir2_reading` | Чтение В1, В2, В4, В6 по правилам протокола §8 (`NIR2.md` §23) |
+| `outputs/nir2/hard_tests.json` | `nir2_hard_tests` | Трудные тесты слоёв S2 и B с моделями, нарушившими тест |
+| `outputs/nir2/eval/false_alarms.json` | `nir2_false_alarms` | В3 и В5: доли ложных тревог, объединённые по моделям, разности и чтение (`NIR2.md` §24) |
+| `outputs/nir2/eval/conclusions.json` | `nir2_conclusions` | Вердикты В1–В6 («подтверждено / не подтверждено / данных недостаточно») и правило перевода (`NIR2.md` §25) |
+| `outputs/nir2/ner/transfer.json`, `pilot/summary.json` | `nir2_ner_transfer`, `nir2_ner_pilot` | NER: перенос сущностей генератором; пилот модели Natasha (`NIR2.md` §26–27) |
 
 Все индексы — кодовые точки Python, конец исключён. JSONL пишется каноническим JSON (ключи отсортированы, UTF-8).
 
@@ -108,6 +115,8 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe -m unittest discover -s tests -v    # весь набор тестов
 .venv\Scripts\python.exe scripts/main_experiment.py verify   # замороженное ядро НИР-1 (тег nir1-frozen + документированные патчи Задачи 9а): intact
 .venv\Scripts\python.exe scripts/nir2_data.py verify         # данные НИР-2: intact
+.venv\Scripts\python.exe scripts/nir2_protocol.py verify --weights   # заморозка главного эксперимента (с весами моделей): intact
+.venv\Scripts\python.exe scripts/nir2_snapshot.py            # всё вместе + хеши файлов -> research/verification.json
 .venv\Scripts\python.exe scripts/nir2_smoke.py run           # сквозной прогон на train-рангах 1–100, ресурсы
 .venv\Scripts\python.exe scripts/nir2_smoke.py pilot         # сверка с пилотом НИР-1 (mbert_squad1)
 .venv\Scripts\python.exe scripts/nir2_attachment.py dev      # детекторы привязки на dev-части
