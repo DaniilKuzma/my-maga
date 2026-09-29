@@ -1,0 +1,107 @@
+{
+ "schema": "nir2_ner_pilot",
+ "model": {
+  "name": "Natasha NewsNERTagger",
+  "natasha": "1.6.0",
+  "slovnet": "0.6.0",
+  "navec": "0.10.0",
+  "weights": [
+   "slovnet_ner_news_v1.tar",
+   "navec_news_v1_1B_250K_300d_100q.tar"
+  ],
+  "device": "cpu"
+ },
+ "definitions": "nir2/ner.py (pilot block)",
+ "sources": 300,
+ "tests": 108,
+ "quality_on_sources": {
+  "true_positive": 691,
+  "false_positive": 117,
+  "false_negative": 281,
+  "precision": 0.8552,
+  "recall": 0.7109,
+  "f1": 0.7764
+ },
+ "recall_by_position_on_sources": {
+  "LOC": {
+   "inside": {
+    "found": 254,
+    "of": 320,
+    "recall": 0.7937
+   },
+   "sentence_start": {
+    "found": 9,
+    "of": 11,
+    "recall": 0.8182
+   }
+  },
+  "ORG": {
+   "inside": {
+    "found": 172,
+    "of": 349,
+    "recall": 0.4928
+   },
+   "sentence_start": {
+    "found": 18,
+    "of": 28,
+    "recall": 0.6429
+   }
+  },
+  "PER": {
+   "inside": {
+    "found": 224,
+    "of": 244,
+    "recall": 0.918
+   },
+   "sentence_start": {
+    "found": 14,
+    "of": 20,
+    "recall": 0.7
+   }
+  }
+ },
+ "diverged": {
+  "count": 11,
+  "of": 108,
+  "value": 0.1019,
+  "ci95": [
+   0.0396,
+   0.1636
+  ]
+ },
+ "divergence_kinds": {
+  "gained": 2,
+  "lost": 9
+ },
+ "diverged_by_family": {
+  "adverbial_clause_swap": {
+   "tests": 1,
+   "diverged": 0
+  },
+  "argument_group_move": {
+   "tests": 55,
+   "diverged": 6
+  },
+  "place_group_move": {
+   "tests": 13,
+   "diverged": 2
+  },
+  "time_group_move": {
+   "tests": 39,
+   "diverged": 3
+  }
+ },
+ "gold_found_on_source": 267,
+ "violations": 8,
+ "violation_rate": 0.03,
+ "tests_with_violation": {
+  "count": 8,
+  "of": 108,
+  "value": 0.0741,
+  "ci95": [
+   0.0273,
+   0.1287
+  ]
+ },
+ "predictions_sha256": "0545c18d992bbca163c08c2a6d82fedcf5d3dc56cc1fd0ffa1228391bc52e506"
+}

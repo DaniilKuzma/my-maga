@@ -1,0 +1,24 @@
+{
+ "schema": "nir2_ner_pilot_review",
+ "reviewer": "assistant",
+ "independent": false,
+ "reviewed": 11,
+ "labels": {
+  "ambiguous": 1,
+  "model_error": 8,
+  "transformation_defect": 2
+ },
+ "false_alarm_share": 0.1818,
+ "false_alarm_upper": 0.2727,
+ "by_divergence_kind": {
+  "gained": {
+   "ambiguous": 1,
+   "transformation_defect": 1
+  },
+  "lost": {
+   "model_error": 8,
+   "transformation_defect": 1
+  }
+ },
+ "reviews_sha256": "fc21c023a74ed3a341cd03e857526e34ad009e3116999356f413a8400f73306f"
+}

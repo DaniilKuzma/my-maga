@@ -1879,6 +1879,33 @@
    "frozen_sha256": null,
    "revised_sha256": "bd0b614aa5f6a4c5cfdec521e61cbdf4b58d4c3a5865742e9ff5ce1d0dffd825",
    "reason": "Новый файл: вход NER (300 предложений), прогон генератора в конфигурации S2, проверщик и инвариант. Вне главного эксперимента."
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-09-29T16:39:39.393838+00:00",
+   "path": "nir2/ner.py",
+   "frozen_sha256": null,
+   "revised_sha256": "d9738aa4c07fd422b5b15fdc5423d0c422d0faa7f06af7f992f4432100fba13d",
+   "reason": "Пилот NER-модели: обёртка Natasha NewsNERTagger, определения расхождения и нарушения для сущностей, сопоставление с эталоном. Вне главного эксперимента."
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-09-29T16:39:39.547049+00:00",
+   "path": "scripts/nir2_ner.py",
+   "frozen_sha256": null,
+   "revised_sha256": "b3fe97957cda0fc0795cd7efbdd098d9eab25326bea2b8a995efd8a2ffbe2133",
+   "reason": "Команды pilot и pilot-review: прогон Natasha на исходниках и тестах ALLOW, доли, пакет до 50 расхождений, подсчёт меток. Вне главного эксперимента."
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-09-29T16:40:39.992690+00:00",
+   "path": "scripts/nir2_ner.py",
+   "frozen_sha256": null,
+   "revised_sha256": "599c59f41df83c5d317aed42786d8f34ba280c6d611f832a9c51552a472ae3f5",
+   "reason": "Описательно: полнота по эталонным сущностям в начале предложения и внутри (закономерность замечена при разборе расхождений). Определения пилота не меняются."
   }
  ]
 }

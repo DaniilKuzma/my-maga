@@ -69,6 +69,30 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual(ner.transfer_check(row, swapped)["status"], "lost")
 
 
+class PilotDefinitionsTest(unittest.TestCase):
+    @staticmethod
+    def p(kind, text, start=0):
+        return {"type": kind, "text": text, "start": start, "stop": start + len(text)}
+
+    def test_divergence_kinds(self):
+        p = self.p
+        base = [p("PER", "Юрий Лужков"), p("LOC", "Москвы")]
+        self.assertIsNone(ner.divergence(base, [p("LOC", "москвы"), p("PER", "Юрий  Лужков")]))
+        self.assertEqual(ner.divergence(base, base[:1]), "lost")
+        self.assertEqual(ner.divergence(base[:1], base), "gained")
+        self.assertEqual(ner.divergence(base, [base[0], p("ORG", "Москвы")]), "type_change")
+        self.assertEqual(ner.divergence(base, [base[0], p("LOC", "мэрии Москвы")]), "boundary_change")
+        self.assertEqual(ner.divergence(base, [p("ORG", "Газпром")]), "mixed")
+
+    def test_gold_mapping_and_found(self):
+        entities = [{"type": "LocOrg", "start": 4, "text": "Москвы"}, {"type": "Project", "start": 0, "text": "Мэр"},
+                    {"type": "Person", "start": 11, "text": "Юрий Лужков"}]
+        gold = ner.gold_spans(entities)
+        self.assertEqual(gold, [("LOC", 4, 10), ("PER", 11, 22)])
+        predicted = [self.p("LOC", "Москвы", 4), self.p("PER", "Юрий", 11)]
+        self.assertEqual(ner.found(gold, predicted), [True, False])
+
+
 INPUT = ner.Path(__file__).resolve().parents[1] / "outputs/nir2/ner/input.jsonl"
 
 
@@ -106,6 +130,26 @@ class TransferTest(unittest.TestCase):
             for before, after in exception["changed"]:
                 self.assertEqual(before[1:], after[1:])      # only the first letter, by the position
         self.assertEqual(document["records"], 300)
+
+
+PILOT = INPUT.parent / "pilot"
+
+
+@unittest.skipUnless((PILOT / "review/summary.json").exists(), "NER pilot not done (scripts/nir2_ner.py pilot)")
+class PilotTest(unittest.TestCase):
+    def test_pilot_numbers_and_review(self):
+        summary = json.loads((PILOT / "summary.json").read_text(encoding="utf8"))
+        review = json.loads((PILOT / "review/summary.json").read_text(encoding="utf8"))
+        records = ner.load_jsonl(PILOT / "predictions.jsonl")
+        self.assertEqual(summary["predictions_sha256"], ner.digest((PILOT / "predictions.jsonl").read_bytes()))
+        self.assertEqual(len(records), summary["tests"])
+        divergent = [r for r in records if r["divergence"]]
+        self.assertEqual(summary["diverged"]["count"], len(divergent))
+        self.assertEqual(sum(summary["divergence_kinds"].values()), len(divergent))
+        self.assertEqual(review["reviewed"], min(len(divergent), 50))
+        self.assertIs(review["independent"], False)
+        self.assertEqual(sum(review["labels"].values()), review["reviewed"])
+        self.assertLessEqual(summary["violations"], summary["gold_found_on_source"])
 
 
 if __name__ == "__main__":

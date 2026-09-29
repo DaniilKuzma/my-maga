@@ -129,3 +129,69 @@ def transfer_check(row, answers):
 def load_jsonl(path):
     with Path(path).open(encoding="utf-8") as stream:
         return [json.loads(line) for line in stream if line.strip()]
+
+
+# ---- pilot of a NER model (Задача 18) --------------------------------------------------------------------------
+#
+# Definitions, fixed before the run:
+# - the model is the Natasha NewsNERTagger (slovnet_ner_news_v1, navec_news_v1 embeddings; types PER, LOC, ORG);
+# - a prediction is a multiset of (type, key(text)), key = lower case with collapsed spaces, so a capital letter
+#   that only follows the position of a moved entity is not a change;
+# - a test diverges when the prediction on the test differs from the prediction on its source;
+# - gold types map Person -> PER, Org -> ORG, Location -> LOC, LocOrg -> LOC; Project is left out;
+# - a gold entity is found when a prediction has its type and exact character span; a violation is a gold entity
+#   found on the source and not found on the test (the analogue of §6.3 for entities).
+
+GOLD_TYPES = {"Person": "PER", "Org": "ORG", "Location": "LOC", "LocOrg": "LOC"}
+
+
+class NatashaNER:
+    """The Natasha news NER tagger on raw texts (CPU)."""
+
+    def __init__(self):
+        from natasha import Doc, NewsEmbedding, NewsNERTagger, Segmenter
+        self.doc, self.segmenter = Doc, Segmenter()
+        self.tagger = NewsNERTagger(NewsEmbedding())
+
+    def __call__(self, text):
+        doc = self.doc(text)
+        doc.segment(self.segmenter)
+        doc.tag_ner(self.tagger)
+        return [{"type": s.type, "start": s.start, "stop": s.stop, "text": text[s.start:s.stop]} for s in doc.spans]
+
+
+def key(text):
+    return " ".join(text.lower().split())
+
+
+def prediction_set(predicted):
+    return Counter((p["type"], key(p["text"])) for p in predicted)
+
+
+def gold_spans(entities):
+    """Gold entities of a sentence or a test as (type, start, stop) with the mapped types; Project is dropped."""
+    return [(GOLD_TYPES[e["type"]], e["start"], e["start"] + len(e["text"])) for e in entities
+            if e["type"] in GOLD_TYPES]
+
+
+def found(gold, predicted):
+    spans = {(p["type"], p["start"], p["stop"]) for p in predicted}
+    return [g in spans for g in gold]
+
+
+def divergence(source_predicted, test_predicted):
+    """None when the predictions agree, otherwise the kind: lost / gained / type_change / boundary_change / mixed."""
+    before, after = prediction_set(source_predicted), prediction_set(test_predicted)
+    if before == after:
+        return None
+    lost, gained = before - after, after - before
+    lost_texts, gained_texts = {t for _, t in lost}, {t for _, t in gained}
+    if lost and gained and lost_texts == gained_texts:
+        return "type_change"
+    if lost and gained and all(any(a in b or b in a for b in gained_texts) for a in lost_texts):
+        return "boundary_change"
+    if lost and not gained:
+        return "lost"
+    if gained and not lost:
+        return "gained"
+    return "mixed"

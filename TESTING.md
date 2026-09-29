@@ -71,6 +71,9 @@ git clone https://github.com/dialogue-evaluation/factRuEval-2016 .cache/ner/fact
 git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea3042e
 .venv\Scripts\python.exe scripts/nir2_ner.py input   # 300 предложений с ≥ 2 сущностями -> outputs/nir2/ner/input.jsonl, manifest.json
 .venv\Scripts\python.exe scripts/nir2_ner.py run     # генератор S2, проверщик, инвариант «множество сущностей» -> outputs/nir2/ner/transfer.json
+.venv\Scripts\python.exe scripts/nir2_ner.py pilot   # Natasha NER на исходниках и тестах ALLOW -> outputs/nir2/ner/pilot/ (пакет до 50 расхождений)
+#   заполнить outputs/nir2/ner/pilot/review/reviews.json, читая packet.jsonl
+.venv\Scripts\python.exe scripts/nir2_ner.py pilot-review   # подсчёт меток -> outputs/nir2/ner/pilot/review/summary.json
 ```
 
 Прогоны и сводки регистрируются в `addenda` манифеста НИР-2 один раз. При повторном запуске готовые шаги не повторяются, а остановленный прогон продолжается.
