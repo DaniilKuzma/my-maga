@@ -283,5 +283,52 @@ class AnalysisTest(unittest.TestCase):
         self.assertNotIn("main", self.reading["corpora"]["sberquad_val_eval"]["B2"])
 
 
+FALSE_ALARMS = evaluation.OUTPUT / "false_alarms.json"
+
+
+@unittest.skipUnless(FALSE_ALARMS.exists(), "review not ingested (python scripts/nir2_eval.py review)")
+class ReviewTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.document = json.loads(FALSE_ALARMS.read_text(encoding="utf8"))
+        cls.key = json.loads((evaluation.REVIEW / "key.json").read_text(encoding="utf8"))
+        cls.reviews = json.loads((evaluation.REVIEW / "reviews.json").read_text(encoding="utf8"))
+        cls.addenda = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))["addenda"]
+
+    def test_packet_by_the_protocol_rule(self):
+        packet = [e for e in self.addenda if e.get("kind") == "review_packet"]
+        self.assertEqual(len(packet), 1)
+        self.assertEqual(packet[0]["cap"], self.key["cap"])
+        by_cap = {int(c): n for c, n in packet[0]["tests_to_review_by_cap"].items()}
+        self.assertLessEqual(by_cap[self.key["cap"]], protocol.PROTOCOL_SETTINGS["review_new_items_limit"])
+        if self.key["cap"] < protocol.PROTOCOL_SETTINGS["review_cap_per_group"]:
+            self.assertGreater(by_cap[self.key["cap"] + 1], protocol.PROTOCOL_SETTINGS["review_new_items_limit"])
+        for group in self.key["groups"].values():
+            self.assertEqual(group["selected"], min(group["violations"], self.key["cap"]))
+
+    def test_labels_of_the_assistant(self):
+        self.assertEqual(self.reviews["reviewer"], "assistant")
+        self.assertIs(self.reviews["independent"], False)
+        self.assertEqual(self.reviews["packet_sha256"], self.key["packet_sha256"])
+        self.assertEqual(len(self.reviews["reviews"]), self.key["counts"]["to_review"])
+        entries = {e["key"]: e["sha256"] for e in self.addenda if e.get("kind") == "review"}
+        for path in ("outputs/nir2/eval/review/reviews.json", "outputs/nir2/eval/review/summary.json",
+                     "outputs/nir2/eval/false_alarms.json"):
+            self.assertEqual(entries[path], digest((evaluation.ROOT / path).read_bytes()))
+
+    def test_pooled_layers_and_readings(self):
+        for corpus, data in self.document["corpora"].items():
+            b = data["layers"]["B"]
+            self.assertAlmostEqual(b["weighted_violations"], b["violations"], places=1)
+            for layer in ("S2", "S3", "D"):
+                self.assertEqual(data["layers"][layer]["reviewed"], data["layers"][layer]["violations"])
+            reading = data["reading"]
+            self.assertEqual(reading["S3_recommended"]["recommended"],
+                             corpus == "sberquad_val_eval" and reading["B3_guards"]["verdict"] == "above_0"
+                             and reading["S3_recommended"]["coverage"] >= 0.9)
+            types = data["model_error_types_S2"]["automatic"]
+            self.assertEqual(sum(types.values()), data["layers"]["S2"]["labels"].get("model_error", 0))
+
+
 if __name__ == "__main__":
     unittest.main()

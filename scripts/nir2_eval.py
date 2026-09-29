@@ -22,6 +22,13 @@ analysis — Задача 14 (protocol §8): the summary of all suite runs (nir2
          summary.json; the reading rules for В1, В2, В4, В6 (nir2/reading.py) -> outputs/nir2/eval/reading.json;
          the hard tests of layers S2 and B -> outputs/nir2/hard_tests.json; the hashes -> "analysis" entries in the
          addenda.
+packet  — Задача 15 (protocol §7): the cap per (corpus, suite, layer, model) group is the largest c <= 100 with at
+         most 600 tests without a NIR-1 label to review (it depends on the violations only); the review packet of
+         all suite runs (nir2/triage.py) -> outputs/nir2/eval/review/; the cap, the inclusion probabilities and the
+         pooling rule -> a "review_packet" entry in the addenda, before any label.
+review  — Задача 15 after the labels (reviews.json): the false-alarm shares per group (triage ingest) ->
+         outputs/nir2/eval/review/summary.json; В3, В5 and the addendum to В3 pooled over the models
+         (nir2/reading.py) -> outputs/nir2/eval/false_alarms.json; the hashes -> "review" entries in the addenda.
 Only counts are printed and written: the texts of the eval part are not looked at before Задача 15.
 Steps with finished outputs are not repeated; suites are built once into a new directory.
 """
@@ -416,10 +423,117 @@ def analysis():
     return document
 
 
+# ---- review (Задача 15) ----------------------------------------------------------------------------------------
+
+REVIEW = OUTPUT / "review"
+POOLING = ("В3 and В5 pool the reviewed (test, model) pairs of all admitted models of a corpus per layer; each pair "
+           "is weighted by 1 / inclusion probability of its group (= 1 where every violation of the group is "
+           "reviewed); bootstrap over the contexts; recorded before any label")
+
+
+def ranked_violations(groups, seed):
+    """{group: [test_id in the hash order of nir2/triage.build_packet]}."""
+    from nir2 import triage
+    return {key: [r["test_id"] for r in sorted(group["violations"], key=lambda r: (
+        triage.order("violations", f"{r['test_id']}\n{r['model']}", seed), r["test_id"], r["model"]))]
+        for key, group in groups.items()}
+
+
+def review_cap(run_dirs, seed=None):
+    """Protocol §7: the largest cap c <= 100 with at most 600 tests without a NIR-1 label to review; {c: tests}."""
+    from nir2 import triage
+    seed = seed or triage.SEED
+    groups, _ = triage.violations(run_dirs)
+    tests, prior = triage.suite_tests(run_dirs), triage.prior_labels()
+    ranked = ranked_violations(groups, seed)
+    top = protocol.PROTOCOL_SETTINGS["review_cap_per_group"]
+    limit = protocol.PROTOCOL_SETTINGS["review_new_items_limit"]
+    new = {}
+    for cap in range(top, 0, -1):
+        chosen = {t for ids in ranked.values() for t in ids[:cap]}
+        new[cap] = sum(tests[t]["test_key"] not in prior for t in chosen)
+        if new[cap] <= limit:
+            return cap, new
+    raise SystemExit("no cap keeps the tests to review within the limit")
+
+
+def review_packet():
+    from nir2 import triage
+    frozen_intact()
+    runs = [d.relative_to(ROOT) for _, d in named_runs()]
+    if not (REVIEW / "key.json").exists():
+        cap, new = review_cap(runs)
+        counts = triage.build_packet(runs, REVIEW, cap=cap)
+        if counts["to_review"] != new[cap]:
+            raise SystemExit(f"the packet has {counts['to_review']} tests to review, the cap rule {new[cap]}")
+    else:
+        cap, new = None, None
+    key = json.loads((REVIEW / "key.json").read_text(encoding="utf8"))
+    entry = {"kind": "review_packet", "key": "outputs/nir2/eval/review", "seed": key["seed"], "cap": key["cap"],
+             "cap_rule": "research/nir2_protocol.md §7: the largest c <= 100 with at most 600 tests to review",
+             "packet_sha256": key["packet_sha256"], "key_sha256": digest((REVIEW / "key.json").read_bytes()),
+             "counts": key["counts"], "pooling": POOLING,
+             "groups": {name: {k: g[k] for k in ("violations", "selected", "inclusion_probability", "source_correct")}
+                        for name, g in sorted(key["groups"].items())}}
+    if new is not None:
+        entry["tests_to_review_by_cap"] = {str(c): n for c, n in sorted(new.items(), reverse=True)}
+    manifest = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))
+    if not any(e.get("kind") == "review_packet" for e in manifest["addenda"]):
+        add_addenda([entry], "Задача 15")
+    return key["cap"], key["counts"]
+
+
+def review_reading():
+    from nir2 import reading, triage
+    frozen_intact()
+    summary = triage.write_summary(REVIEW)
+    key, reviews, labels = triage.read_reviews(REVIEW)
+    counts = json.loads((OUTPUT / "suites/counts.json").read_text(encoding="utf8"))
+    allow_sets, guard_codes, coverage = {}, {}, {}
+    for corpus in INPUTS:
+        allow_sets[corpus] = {n: set(layer_ids(suite_dir(corpus, n), "ALLOW")) for n in SUITES}
+        removed = allow_sets[corpus]["S2"] - allow_sets[corpus]["S3"]
+        with (suite_dir(corpus, "S3") / "suite.jsonl").open(encoding="utf8") as stream:
+            guard_codes[corpus] = {t["test_id"]: [c for c in t["reason_codes"] if c in attachment.GUARDS]
+                                   for t in map(json.loads, stream) if t["test_id"] in removed}
+        overlap = counts["corpora"][corpus]["S2_S3"]
+        coverage[corpus] = round(overlap["both"] / overlap["S2_allow"], metrics.DIGITS)
+    document = reading.false_alarm_reading(key, labels, allow_sets, guard_codes, coverage)
+    document["review"] = {"cap": key["cap"], "counts": key["counts"], "reviewer": reviews.get("reviewer"),
+                          "independent": reviews.get("independent"), "procedure": reviews.get("procedure"),
+                          "labels_by_origin": dict(sorted(Counter(v["origin"] for v in labels.values()).items()))}
+    for corpus, data in document["corpora"].items():
+        groups = summary["corpora"][corpus]["groups"]
+        data["per_model"] = {name: {k: groups[name].get(k) for k in ("reviewed", "violations", "labels", "false_alarm",
+                                                                      "false_alarm_bounds", "per_100_tests")}
+                             for name in sorted(groups)}
+        s2 = [g for name, g in groups.items() if "/S2/ALLOW/" in f"/{name}/"]
+        data["model_error_types_S2"] = {
+            kind: {t: sum(g[field][t] for g in s2) for t in reading.VIOLATION_TYPES}
+            for kind, field in (("automatic", "model_error_types_automatic"),
+                                ("reviewed", "model_error_types_reviewed"))}
+    path = OUTPUT / "false_alarms.json"
+    write_atomic(path, metrics.dumps(document))
+    add_addenda([{"kind": "review", "key": p.relative_to(ROOT).as_posix(), "sha256": digest(p.read_bytes())}
+                 for p in (REVIEW / "reviews.json", REVIEW / "summary.json", path)], "Задача 15")
+    return document
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["suites", "sources", "runs", "analysis"])
+    cli.add_argument("command", choices=["suites", "sources", "runs", "analysis", "packet", "review"])
     command = cli.parse_args().command
+    if command == "packet":
+        cap, counts = review_packet()
+        print(json.dumps({"cap": cap, **counts}, ensure_ascii=False))
+        return
+    if command == "review":
+        document = review_reading()
+        print(json.dumps({c: {"reading": {k: v.get("reading") for k, v in d["reading"].items()},
+                              "false_alarm": {layer: (v.get("false_alarm") or {}).get("value")
+                                              for layer, v in d["layers"].items()}}
+                          for c, d in document["corpora"].items()}, ensure_ascii=False, indent=1))
+        return
     if command == "analysis":
         document = analysis()
         print(json.dumps({c: {"B1_family": d["B1"]["family"]["critical"], "B1_position": d["B1"]["position"]["critical"],

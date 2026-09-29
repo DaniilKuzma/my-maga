@@ -1461,6 +1461,390 @@
    "sha256": "5b41b5df9a9aa6bb9c8ae845a68f2f32fccf91c3bf5431f305bbe17781173b1b",
    "task": "Задача 14",
    "recorded_at_utc": "2026-09-29T15:34:01.974147+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 15",
+   "recorded_at_utc": "2026-09-29T15:48:35.815447+00:00",
+   "path": "nir2/reading.py",
+   "frozen_sha256": null,
+   "revised_sha256": "d2b143049e2b27f81b4b297d2284081e979ae61dbb9e1ad9b17d0013e07d6892",
+   "reason": "В3 и В5: объединённые по моделям доли ложных тревог (веса 1/вероятность включения группы), разности B − S2, S2 − S3, D − S2, чтение по протоколу §8, доли B∖S2 и S2∖S3 по дополнению, разложение S2∖S3 по детекторам. Записано до первой метки. Определения и правила чтения не меняет."
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 15",
+   "recorded_at_utc": "2026-09-29T15:48:35.971152+00:00",
+   "path": "scripts/nir2_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "1c891a60740eb92f3cf23e9b8d8a7d54a777e9804fd68f5fffb5468378dd4f41",
+   "reason": "Команды packet (предел по правилу протокола §7, пакет, запись в addenda до меток) и review (ingest, чтение В3 и В5). Определения и правила чтения не меняет."
+  },
+  {
+   "kind": "review_packet",
+   "key": "outputs/nir2/eval/review",
+   "seed": "nir2-review-2026-09-28",
+   "cap": 75,
+   "cap_rule": "research/nir2_protocol.md §7: the largest c <= 100 with at most 600 tests to review",
+   "packet_sha256": "c39ec85381d2efd7527bb2f3633faab5ed48a3d6b852ca08657f046f807f67f2",
+   "key_sha256": "7c846bd12a9675a54a4950cd73b479e8dc0be92994962e5285188d7ab0ddc298",
+   "counts": {
+    "violations_selected": 1692,
+    "tests": 651,
+    "with_prior_label": 53,
+    "to_review": 598
+   },
+   "pooling": "В3 and В5 pool the reviewed (test, model) pairs of all admitted models of a corpus per layer; each pair is weighted by 1 / inclusion probability of its group (= 1 where every violation of the group is reviewed); bootstrap over the contexts; recorded before any label",
+   "groups": {
+    "sberquad_val_eval/S2/ALLOW/mbert_squad1": {
+     "violations": 13,
+     "selected": 13,
+     "inclusion_probability": 1.0,
+     "source_correct": 370
+    },
+    "sberquad_val_eval/S2/ALLOW/mbert_tydiqa": {
+     "violations": 19,
+     "selected": 19,
+     "inclusion_probability": 1.0,
+     "source_correct": 321
+    },
+    "sberquad_val_eval/S2/ALLOW/mdeberta_squad2": {
+     "violations": 13,
+     "selected": 13,
+     "inclusion_probability": 1.0,
+     "source_correct": 392
+    },
+    "sberquad_val_eval/S2/ALLOW/xlmr_large_squad2": {
+     "violations": 35,
+     "selected": 35,
+     "inclusion_probability": 1.0,
+     "source_correct": 412
+    },
+    "sberquad_val_eval/S2/B/mbert_squad1": {
+     "violations": 282,
+     "selected": 75,
+     "inclusion_probability": 0.265957,
+     "source_correct": 3082
+    },
+    "sberquad_val_eval/S2/B/mbert_tydiqa": {
+     "violations": 277,
+     "selected": 75,
+     "inclusion_probability": 0.270758,
+     "source_correct": 2624
+    },
+    "sberquad_val_eval/S2/B/mdeberta_squad2": {
+     "violations": 210,
+     "selected": 75,
+     "inclusion_probability": 0.357143,
+     "source_correct": 3233
+    },
+    "sberquad_val_eval/S2/B/xlmr_large_squad2": {
+     "violations": 294,
+     "selected": 75,
+     "inclusion_probability": 0.255102,
+     "source_correct": 3226
+    },
+    "sberquad_val_eval/S2/DEFER/mbert_squad1": {
+     "violations": 16,
+     "selected": 16,
+     "inclusion_probability": 1.0,
+     "source_correct": 402
+    },
+    "sberquad_val_eval/S2/DEFER/mbert_tydiqa": {
+     "violations": 25,
+     "selected": 25,
+     "inclusion_probability": 1.0,
+     "source_correct": 344
+    },
+    "sberquad_val_eval/S2/DEFER/mdeberta_squad2": {
+     "violations": 17,
+     "selected": 17,
+     "inclusion_probability": 1.0,
+     "source_correct": 407
+    },
+    "sberquad_val_eval/S2/DEFER/xlmr_large_squad2": {
+     "violations": 22,
+     "selected": 22,
+     "inclusion_probability": 1.0,
+     "source_correct": 403
+    },
+    "sberquad_val_eval/S3/ALLOW/mbert_squad1": {
+     "violations": 13,
+     "selected": 13,
+     "inclusion_probability": 1.0,
+     "source_correct": 346
+    },
+    "sberquad_val_eval/S3/ALLOW/mbert_tydiqa": {
+     "violations": 19,
+     "selected": 19,
+     "inclusion_probability": 1.0,
+     "source_correct": 296
+    },
+    "sberquad_val_eval/S3/ALLOW/mdeberta_squad2": {
+     "violations": 13,
+     "selected": 13,
+     "inclusion_probability": 1.0,
+     "source_correct": 365
+    },
+    "sberquad_val_eval/S3/ALLOW/xlmr_large_squad2": {
+     "violations": 32,
+     "selected": 32,
+     "inclusion_probability": 1.0,
+     "source_correct": 383
+    },
+    "sberquad_val_eval/S3/B/mbert_squad1": {
+     "violations": 282,
+     "selected": 75,
+     "inclusion_probability": 0.265957,
+     "source_correct": 3082
+    },
+    "sberquad_val_eval/S3/B/mbert_tydiqa": {
+     "violations": 277,
+     "selected": 75,
+     "inclusion_probability": 0.270758,
+     "source_correct": 2624
+    },
+    "sberquad_val_eval/S3/B/mdeberta_squad2": {
+     "violations": 210,
+     "selected": 75,
+     "inclusion_probability": 0.357143,
+     "source_correct": 3233
+    },
+    "sberquad_val_eval/S3/B/xlmr_large_squad2": {
+     "violations": 294,
+     "selected": 75,
+     "inclusion_probability": 0.255102,
+     "source_correct": 3226
+    },
+    "sberquad_val_eval/S3/DEFER/mbert_squad1": {
+     "violations": 15,
+     "selected": 15,
+     "inclusion_probability": 1.0,
+     "source_correct": 357
+    },
+    "sberquad_val_eval/S3/DEFER/mbert_tydiqa": {
+     "violations": 20,
+     "selected": 20,
+     "inclusion_probability": 1.0,
+     "source_correct": 305
+    },
+    "sberquad_val_eval/S3/DEFER/mdeberta_squad2": {
+     "violations": 16,
+     "selected": 16,
+     "inclusion_probability": 1.0,
+     "source_correct": 361
+    },
+    "sberquad_val_eval/S3/DEFER/xlmr_large_squad2": {
+     "violations": 21,
+     "selected": 21,
+     "inclusion_probability": 1.0,
+     "source_correct": 360
+    },
+    "xquad_ru/S2/ALLOW/mbert_squad1": {
+     "violations": 17,
+     "selected": 17,
+     "inclusion_probability": 1.0,
+     "source_correct": 259
+    },
+    "xquad_ru/S2/ALLOW/mdeberta_squad2": {
+     "violations": 7,
+     "selected": 7,
+     "inclusion_probability": 1.0,
+     "source_correct": 262
+    },
+    "xquad_ru/S2/ALLOW/xlmr_large_sberquad": {
+     "violations": 9,
+     "selected": 9,
+     "inclusion_probability": 1.0,
+     "source_correct": 233
+    },
+    "xquad_ru/S2/ALLOW/xlmr_large_squad2": {
+     "violations": 11,
+     "selected": 11,
+     "inclusion_probability": 1.0,
+     "source_correct": 266
+    },
+    "xquad_ru/S2/B/mbert_squad1": {
+     "violations": 214,
+     "selected": 75,
+     "inclusion_probability": 0.350467,
+     "source_correct": 2001
+    },
+    "xquad_ru/S2/B/mdeberta_squad2": {
+     "violations": 180,
+     "selected": 75,
+     "inclusion_probability": 0.416667,
+     "source_correct": 1943
+    },
+    "xquad_ru/S2/B/xlmr_large_sberquad": {
+     "violations": 149,
+     "selected": 75,
+     "inclusion_probability": 0.503356,
+     "source_correct": 1874
+    },
+    "xquad_ru/S2/B/xlmr_large_squad2": {
+     "violations": 213,
+     "selected": 75,
+     "inclusion_probability": 0.352113,
+     "source_correct": 2069
+    },
+    "xquad_ru/S2/DEFER/mbert_squad1": {
+     "violations": 14,
+     "selected": 14,
+     "inclusion_probability": 1.0,
+     "source_correct": 270
+    },
+    "xquad_ru/S2/DEFER/mdeberta_squad2": {
+     "violations": 13,
+     "selected": 13,
+     "inclusion_probability": 1.0,
+     "source_correct": 266
+    },
+    "xquad_ru/S2/DEFER/xlmr_large_sberquad": {
+     "violations": 12,
+     "selected": 12,
+     "inclusion_probability": 1.0,
+     "source_correct": 266
+    },
+    "xquad_ru/S2/DEFER/xlmr_large_squad2": {
+     "violations": 12,
+     "selected": 12,
+     "inclusion_probability": 1.0,
+     "source_correct": 281
+    },
+    "xquad_ru/S3/ALLOW/mbert_squad1": {
+     "violations": 17,
+     "selected": 17,
+     "inclusion_probability": 1.0,
+     "source_correct": 237
+    },
+    "xquad_ru/S3/ALLOW/mdeberta_squad2": {
+     "violations": 6,
+     "selected": 6,
+     "inclusion_probability": 1.0,
+     "source_correct": 241
+    },
+    "xquad_ru/S3/ALLOW/xlmr_large_sberquad": {
+     "violations": 9,
+     "selected": 9,
+     "inclusion_probability": 1.0,
+     "source_correct": 219
+    },
+    "xquad_ru/S3/ALLOW/xlmr_large_squad2": {
+     "violations": 11,
+     "selected": 11,
+     "inclusion_probability": 1.0,
+     "source_correct": 245
+    },
+    "xquad_ru/S3/B/mbert_squad1": {
+     "violations": 214,
+     "selected": 75,
+     "inclusion_probability": 0.350467,
+     "source_correct": 2001
+    },
+    "xquad_ru/S3/B/mdeberta_squad2": {
+     "violations": 180,
+     "selected": 75,
+     "inclusion_probability": 0.416667,
+     "source_correct": 1943
+    },
+    "xquad_ru/S3/B/xlmr_large_sberquad": {
+     "violations": 149,
+     "selected": 75,
+     "inclusion_probability": 0.503356,
+     "source_correct": 1874
+    },
+    "xquad_ru/S3/B/xlmr_large_squad2": {
+     "violations": 213,
+     "selected": 75,
+     "inclusion_probability": 0.352113,
+     "source_correct": 2069
+    },
+    "xquad_ru/S3/DEFER/mbert_squad1": {
+     "violations": 13,
+     "selected": 13,
+     "inclusion_probability": 1.0,
+     "source_correct": 237
+    },
+    "xquad_ru/S3/DEFER/mdeberta_squad2": {
+     "violations": 11,
+     "selected": 11,
+     "inclusion_probability": 1.0,
+     "source_correct": 233
+    },
+    "xquad_ru/S3/DEFER/xlmr_large_sberquad": {
+     "violations": 11,
+     "selected": 11,
+     "inclusion_probability": 1.0,
+     "source_correct": 240
+    },
+    "xquad_ru/S3/DEFER/xlmr_large_squad2": {
+     "violations": 10,
+     "selected": 10,
+     "inclusion_probability": 1.0,
+     "source_correct": 247
+    }
+   },
+   "tests_to_review_by_cap": {
+    "100": 720,
+    "99": 714,
+    "98": 710,
+    "97": 706,
+    "96": 701,
+    "95": 699,
+    "94": 694,
+    "93": 688,
+    "92": 683,
+    "91": 676,
+    "90": 670,
+    "89": 664,
+    "88": 658,
+    "87": 652,
+    "86": 646,
+    "85": 642,
+    "84": 637,
+    "83": 632,
+    "82": 630,
+    "81": 626,
+    "80": 621,
+    "79": 615,
+    "78": 614,
+    "77": 608,
+    "76": 601,
+    "75": 598
+   },
+   "task": "Задача 15",
+   "recorded_at_utc": "2026-09-29T15:48:45.231618+00:00"
+  },
+  {
+   "kind": "review",
+   "key": "outputs/nir2/eval/review/reviews.json",
+   "sha256": "8a6124ac56b9937f6f57e876513b452b45b778e54135970d7f36eac2955636b4",
+   "task": "Задача 15",
+   "recorded_at_utc": "2026-09-29T16:02:01.362551+00:00"
+  },
+  {
+   "kind": "review",
+   "key": "outputs/nir2/eval/review/summary.json",
+   "sha256": "3a1555643f029087b4dd389379459560cd7f0b89583f618ba4e2fc991bcca092",
+   "task": "Задача 15",
+   "recorded_at_utc": "2026-09-29T16:02:01.362551+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 15",
+   "recorded_at_utc": "2026-09-29T16:02:46.078673+00:00",
+   "path": "scripts/nir2_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "4737f01c00dea7a669b3015f49db99765de66b0e54062b1af3f39e8648c4a5d7",
+   "reason": "Исправление до коммита: разбивка типов ошибок модели по слою S2 в false_alarms.json собиралась с ключом имени поля вместо типа. Неверная версия false_alarms.json не коммитилась, её запись в addenda удалена до коммита. Метки и summary.json разбора не менялись."
+  },
+  {
+   "kind": "review",
+   "key": "outputs/nir2/eval/false_alarms.json",
+   "sha256": "a8a3545f6720318a3ae42c141f76a964a910305b4584a7f994ece5f62ec021b0",
+   "task": "Задача 15",
+   "recorded_at_utc": "2026-09-29T16:02:50.472484+00:00"
   }
  ]
 }

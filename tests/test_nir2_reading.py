@@ -127,5 +127,75 @@ class ReadTest(unittest.TestCase):
         self.assertEqual(hard["corpora"]["xquad_ru"]["S2"]["count"], 40)
 
 
+def group(corpus, suite, layer, model, items, violations=None):
+    violations = len(items) if violations is None else violations
+    return {"corpus": corpus, "suite": suite, "layer": layer, "model": model, "violations": violations,
+            "selected": len(items), "inclusion_probability": len(items) / violations if violations else None,
+            "source_correct": 100, "items": [{"test_id": t, "context_cluster": f"c{int(t[1:]) % 40}",
+                                              "divergence": "boundary_shift"} for t in items]}
+
+
+class FalseAlarmTest(unittest.TestCase):
+    def test_pooled_share_weights_groups_by_inclusion(self):
+        corpus = metrics.Corpus({f"c{i}" for i in range(40)}, count=300)
+        rows = [{"context_cluster": f"c{i}", "label": "transformation_defect" if i < 2 else "model_error",
+                 "weight": 1.0} for i in range(10)]
+        rows += [{"context_cluster": f"c{i}", "label": "source_defect" if i < 25 else "ambiguous" if i < 27 else
+                  "model_error", "weight": 2.0} for i in range(20, 30)]
+        result, draws = reading.pooled(corpus, rows, source_correct=100)
+        self.assertEqual(result["false_alarm"]["value"], 0.4)           # (2 + 5 * 2) / (10 + 10 * 2)
+        self.assertEqual(result["ambiguous"]["value"], round(4 / 30, 4))
+        self.assertEqual(result["false_alarm_upper"]["value"], round(16 / 30, 4))
+        self.assertEqual(result["per_100_tests"], {"lower": 12.0, "upper": 16.0, "source_correct": 100})
+        self.assertNotIn("low_data", result["false_alarm"])
+        small, _ = reading.pooled(corpus, rows[:5])
+        self.assertTrue(small["false_alarm"]["low_data"])
+
+    def test_readings_of_b3_and_b5(self):
+        s2 = [f"t{i}" for i in range(40)]
+        s3 = s2[10:]
+        b = s2 + [f"t{i}" for i in range(100, 140)]
+        defer = [f"t{i}" for i in range(200, 240)]
+        corpus = "sberquad_val_eval"
+        key = {"groups": {"a": group(corpus, "S2", "ALLOW", "m", s2), "b": group(corpus, "S3", "ALLOW", "m", s3),
+                          "c": group(corpus, "S2", "B", "m", b, violations=160),
+                          "d": group(corpus, "S2", "DEFER", "m", defer)}}
+        labels = {t: {"label": "transformation_defect" if t in s2[:10] or int(t[1:]) >= 100 else "model_error"}
+                  for t in set(s2) | set(b) | set(defer)}
+        document = reading.false_alarm_reading(key, labels, {corpus: {"S2": set(s2), "S3": set(s3)}},
+                                               {corpus: {t: ["date_split"] for t in s2[:10]}}, {corpus: 0.94},
+                                               count=300)
+        data = document["corpora"][corpus]
+        self.assertEqual(data["layers"]["S2"]["false_alarm"]["value"], 0.25)
+        self.assertEqual(data["layers"]["S3"]["false_alarm"]["value"], 0.0)
+        self.assertEqual(data["layers"]["B∖S2"]["false_alarm"]["value"], 1.0)
+        self.assertEqual(data["layers"]["S2∖S3"]["reviewed"], 10)
+        self.assertEqual(data["layers"]["B"]["weighted_violations"], 160.0)
+        self.assertEqual(data["reading"]["B3_allow_vs_B"]["verdict"], "above_0")
+        self.assertEqual(data["reading"]["B3_guards"]["verdict"], "above_0")
+        self.assertTrue(data["reading"]["S3_recommended"]["recommended"])
+        self.assertEqual(data["reading"]["B5_defer_vs_allow"]["reading"], "confirmed")
+        self.assertEqual(data["S2∖S3_by_guard"], {"date_split": {"transformation_defect": 10}})
+
+    def test_review_cap_rule(self):
+        from unittest import mock
+        from nir2 import triage
+        from scripts import nir2_eval as evaluation
+        groups = {(f"c", "S2", "B", f"m{g}"): {"violations": [{"test_id": f"t{g}-{i}", "model": f"m{g}"}
+                                                              for i in range(100)], "source_correct": 500}
+                  for g in range(8)}
+        tests = {f"t{g}-{i}": {"test_key": f"k{g}-{i}"} for g in range(8) for i in range(100)}
+        with mock.patch.object(triage, "violations", lambda runs: (groups, [])), \
+                mock.patch.object(triage, "suite_tests", lambda runs: tests), \
+                mock.patch.object(triage, "prior_labels", lambda: {}):
+            cap, new = evaluation.review_cap([])
+        self.assertEqual((cap, new[100], new[76], new[75]), (75, 800, 608, 600))
+        with mock.patch.object(triage, "violations", lambda runs: (groups, [])), \
+                mock.patch.object(triage, "suite_tests", lambda runs: tests), \
+                mock.patch.object(triage, "prior_labels", lambda: {f"k{g}-{i}": {} for g in range(4) for i in range(100)}):
+            cap, new = evaluation.review_cap([])
+        self.assertEqual((cap, new[100]), (100, 400))
+
+
 if __name__ == "__main__":
     unittest.main()

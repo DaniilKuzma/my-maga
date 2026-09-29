@@ -200,6 +200,134 @@ def read(named_runs, seed=metrics.SEED, count=metrics.RESAMPLES):
     return result
 
 
+# ---- В3 and В5: false alarms among the reviewed violations (Задача 15) ------------------------------------------
+
+FALSE_LABELS = ("transformation_defect", "source_defect")
+SHARES = {"model_error": ("model_error",), "false_alarm": FALSE_LABELS, "ambiguous": ("ambiguous",)}
+COVERAGE_S3 = 0.90   # S3 keeps at least 90% of the S2 tests (protocol §8, В3; threshold 0.10 as in NIR-1)
+
+
+def review_rows(key, labels, corpus_name, layer, keep=None):
+    """Reviewed (test, model) pairs of one layer pooled over the models of a corpus; each pair has the weight
+    1 / inclusion probability of its group (the pooled share of protocol §8 and of the addendum to В3)."""
+    suite, status = LAYERS[layer]
+    rows, violations, source_correct = [], 0, 0
+    for name, group in sorted(key["groups"].items()):
+        if (group["corpus"], group["suite"], group["layer"]) != (corpus_name, suite, status):
+            continue
+        items = [i for i in group["items"] if keep is None or keep(i["test_id"])]
+        violations += group["violations"]
+        source_correct += group["source_correct"]
+        for item in items:
+            rows.append({"context_cluster": item["context_cluster"], "test_id": item["test_id"],
+                         "model": group["model"], "label": labels[item["test_id"]]["label"],
+                         "weight": 1 / group["inclusion_probability"]})
+    return rows, violations, source_correct
+
+
+def pooled(corpus, rows, source_correct=None):
+    """Weighted shares of model error, false alarm (lower bound) and ambiguous among the reviewed violations, the
+    upper bound [false + ambiguous], draws for paired differences; the rate per 100 tests with a correct source."""
+    import numpy as np
+    result = {"reviewed": len(rows), "labels": dict(sorted(Counter(r["label"] for r in rows).items()))}
+    if not rows:
+        return result, {}
+    denominator = corpus.vector(rows, "weight")
+    numerators, draws = {}, {}
+    for name, members in SHARES.items():
+        numerators[name] = corpus.vector([dict(r, hit=r["weight"] * (r["label"] in members)) for r in rows], "hit")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            draws[name] = (corpus.weights @ numerators[name]) / (corpus.weights @ denominator)
+    draws["false_alarm_upper"] = draws["false_alarm"] + draws["ambiguous"]
+    numerators["false_alarm_upper"] = numerators["false_alarm"] + numerators["ambiguous"]
+    total = float(denominator.sum())
+    result["weighted_violations"] = round(total, 2)
+    for name in (*SHARES, "false_alarm_upper"):
+        result[name] = {"value": round(float(numerators[name].sum()) / total, metrics.DIGITS),
+                        "ci95": metrics.interval(draws[name])}
+        if len(rows) < metrics.LOW_DATA:
+            result[name]["low_data"] = True
+    if source_correct:
+        result["per_100_tests"] = {"lower": round(100 * float(numerators["false_alarm"].sum()) / source_correct, 2),
+                                   "upper": round(100 * float(numerators["false_alarm_upper"].sum()) / source_correct, 2),
+                                   "source_correct": source_correct}
+    return result, draws
+
+
+def fa_difference(a, b, draws_a, draws_b, bound):
+    """a - b of the false-alarm share (bound "false_alarm" = lower, "false_alarm_upper" = upper)."""
+    if bound not in draws_a or bound not in draws_b:
+        return None
+    entry = {"value": round(a[bound]["value"] - b[bound]["value"], metrics.DIGITS),
+             "ci95": metrics.interval(draws_a[bound] - draws_b[bound])}
+    if a[bound].get("low_data") or b[bound].get("low_data"):
+        entry["low_data"] = True
+    return entry
+
+
+def false_alarm_reading(key, labels, allow_sets, guard_codes, coverage, seed=metrics.SEED, count=metrics.RESAMPLES):
+    """В3 and В5 by the rules of protocol §8 and the addendum to В3; key = key.json of the review packet, labels =
+    {test_id: {label, ...}} (triage.read_reviews), allow_sets = {corpus: {"S2": ids, "S3": ids}} of the ALLOW
+    layers, guard_codes = {corpus: {test_id: [attachment codes]}} of the tests of S2 absent from S3, coverage =
+    {corpus: share of the S2 tests kept by S3}."""
+    result = {"schema": "nir2_false_alarms", "protocol": "research/nir2_protocol.md §8 (В3, В5) and its addendum",
+              "pooling": "reviewed (test, model) pairs of all admitted models of the corpus, each weighted by 1 / "
+                         "inclusion probability of its (corpus, suite, layer, model) group; bootstrap over contexts",
+              "labels": {"false_alarm": list(FALSE_LABELS), "ambiguous": ["ambiguous"], "model_error": ["model_error"]},
+              "corpora": {}}
+    by_corpus = sorted({g["corpus"] for g in key["groups"].values()})
+    for corpus_name in by_corpus:
+        groups = [g for g in key["groups"].values() if g["corpus"] == corpus_name]
+        corpus = metrics.Corpus({i["context_cluster"] for g in groups for i in g["items"]} or {"-"}, seed, count)
+        sets = allow_sets[corpus_name]
+        layers, draws = {}, {}
+        for layer in LAYERS:
+            rows, violations, source_correct = review_rows(key, labels, corpus_name, layer)
+            layers[layer], draws[layer] = pooled(corpus, rows, source_correct)
+            layers[layer]["violations"] = violations
+        subsets = {"B∖S2": ("B", lambda t: t not in sets["S2"]), "S2∖S3": ("S2", lambda t: t not in sets["S3"])}
+        for name, (layer, keep) in subsets.items():
+            rows, _, _ = review_rows(key, labels, corpus_name, layer, keep)
+            layers[name], draws[name] = pooled(corpus, rows)
+        differences = {}
+        for a, b in (("B", "S2"), ("S2", "S3"), ("D", "S2")):
+            differences[f"{a} - {b}"] = {bound: fa_difference(layers[a], layers[b], draws[a], draws[b], bound)
+                                         for bound in ("false_alarm", "false_alarm_upper")}
+        main = corpus_name == "sberquad_val_eval"
+        allow = verdict(differences["B - S2"]["false_alarm"])
+        guards = verdict(differences["S2 - S3"]["false_alarm"])
+        defer = verdict(differences["D - S2"]["false_alarm"])
+        reading = {
+            "B3_allow_vs_B": {"difference": "B - S2", "verdict": allow, "role": "main" if main else "transfer check",
+                              "reading": {"above_0": "shown: ALLOW selection lowers the false-alarm share against B",
+                                          "below_0": "refuted: the false-alarm share of S2 is higher than of B",
+                                          "not_shown": "difference not shown",
+                                          "insufficient_data": "insufficient data", "no_data": "no data"}[allow]},
+            "B3_guards": {"difference": "S2 - S3", "verdict": guards,
+                          "role": "main" if main else "descriptive (the guards saw XQuAD reviews in development)",
+                          "reading": ({"above_0": "shown: the attachment guards lower the false-alarm share",
+                                       "below_0": "refuted: the false-alarm share of S3 is higher than of S2",
+                                       "not_shown": "difference not shown",
+                                       "insufficient_data": "insufficient data", "no_data": "no data"}[guards]
+                                      if main else "descriptive only")},
+            "B5_defer_vs_allow": {"difference": "D - S2", "verdict": defer, "role": "main" if main else "transfer check",
+                                  "reading": {"above_0": "confirmed", "below_0": "refuted"}.get(defer,
+                                                                                               "insufficient data")}}
+        reading["S3_recommended"] = {"coverage": coverage[corpus_name], "threshold": COVERAGE_S3,
+                                     "reduction_shown": guards == "above_0" and main,
+                                     "recommended": main and guards == "above_0" and coverage[corpus_name] >= COVERAGE_S3,
+                                     "role": "main" if main else "not read on this corpus"}
+        removed = [r for r in review_rows(key, labels, corpus_name, "S2", lambda t: t not in sets["S3"])[0]]
+        by_guard = {}
+        for row in removed:
+            for code in guard_codes[corpus_name].get(row["test_id"], []):
+                by_guard.setdefault(code, Counter())[row["label"]] += 1
+        result["corpora"][corpus_name] = {
+            "role": "main" if main else "transfer check", "layers": layers, "differences": differences,
+            "reading": reading, "S2∖S3_by_guard": {c: dict(sorted(v.items())) for c, v in sorted(by_guard.items())}}
+    return result
+
+
 def hard_tests_document(reading):
     """outputs/nir2/hard_tests.json: the hard tests of layers S2 and B per corpus (a basis for NIR-3)."""
     return {"schema": "nir2_hard_tests", "definition": "research/NIR2.md §6.7: a violation for at least two models "

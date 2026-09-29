@@ -1,0 +1,3837 @@
+{
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20260924
+ },
+ "corpora": {
+  "sberquad_val_eval": {
+   "differences": {
+    "S2 B - ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       0.5962,
+       0.9265
+      ],
+      "value": 0.7898
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.4692,
+       0.9043
+      ],
+      "value": 0.7129
+     }
+    },
+    "S2 B - ALLOW / mbert_tydiqa": {
+     "false_alarm": {
+      "ci95": [
+       0.61,
+       0.8657
+      ],
+      "value": 0.7474
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.6273,
+       0.8765
+      ],
+      "value": 0.7607
+     }
+    },
+    "S2 B - ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.5449,
+       0.8824
+      ],
+      "value": 0.7364
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.4405,
+       0.8675
+      ],
+      "value": 0.6728
+     }
+    },
+    "S2 B - ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.6652,
+       0.8889
+      ],
+      "value": 0.7829
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.6261,
+       0.8706
+      ],
+      "value": 0.7543
+     }
+    },
+    "S2 DEFER - ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       0.0055,
+       0.5789
+      ],
+      "value": 0.2981
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.1023,
+       0.5294
+      ],
+      "value": 0.2212
+     }
+    },
+    "S2 DEFER - ALLOW / mbert_tydiqa": {
+     "false_alarm": {
+      "ci95": [
+       0.0474,
+       0.4899
+      ],
+      "value": 0.2674
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0474,
+       0.4899
+      ],
+      "value": 0.2674
+     }
+    },
+    "S2 DEFER - ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       -0.014,
+       0.5524
+      ],
+      "value": 0.276
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.1234,
+       0.5
+      ],
+      "value": 0.1991
+     }
+    },
+    "S2 DEFER - ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.131,
+       0.5771
+      ],
+      "value": 0.352
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.1366,
+       0.6
+      ],
+      "value": 0.3689
+     }
+    },
+    "S3 - S2 ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     }
+    },
+    "S3 - S2 ALLOW / mbert_tydiqa": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     }
+    },
+    "S3 - S2 ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     }
+    },
+    "S3 - S2 ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.0205
+      ],
+      "value": 0.0054
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.028
+      ],
+      "value": 0.008
+     }
+    },
+    "S3 B - ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       0.5962,
+       0.9265
+      ],
+      "value": 0.7898
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.4692,
+       0.9043
+      ],
+      "value": 0.7129
+     }
+    },
+    "S3 B - ALLOW / mbert_tydiqa": {
+     "false_alarm": {
+      "ci95": [
+       0.61,
+       0.8657
+      ],
+      "value": 0.7474
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.6273,
+       0.8765
+      ],
+      "value": 0.7607
+     }
+    },
+    "S3 B - ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.5449,
+       0.8824
+      ],
+      "value": 0.7364
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.4405,
+       0.8675
+      ],
+      "value": 0.6728
+     }
+    },
+    "S3 B - ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.6542,
+       0.8873
+      ],
+      "value": 0.7775
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.611,
+       0.8678
+      ],
+      "value": 0.7463
+     }
+    },
+    "S3 DEFER - ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       -0.0348,
+       0.5455
+      ],
+      "value": 0.2564
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.1444,
+       0.4905
+      ],
+      "value": 0.1795
+     }
+    },
+    "S3 DEFER - ALLOW / mbert_tydiqa": {
+     "false_alarm": {
+      "ci95": [
+       -0.049,
+       0.3545
+      ],
+      "value": 0.1474
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.049,
+       0.3545
+      ],
+      "value": 0.1474
+     }
+    },
+    "S3 DEFER - ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       -0.0539,
+       0.5167
+      ],
+      "value": 0.2356
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.1667,
+       0.4667
+      ],
+      "value": 0.1587
+     }
+    },
+    "S3 DEFER - ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.1341,
+       0.5983
+      ],
+      "value": 0.3661
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.1376,
+       0.6207
+      ],
+      "value": 0.3825
+     }
+    }
+   },
+   "groups": {
+    "sberquad_val_eval/S2/ALLOW/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.2727
+      ],
+      "value": 0.0769
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.2727
+      ],
+      "value": 0.0769
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.2727
+       ],
+       "value": 0.0769
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.4
+       ],
+       "value": 0.1538
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 11,
+      "transformation_defect": 1
+     },
+     "model_error": {
+      "ci95": [
+       0.6,
+       1.0
+      ],
+      "value": 0.8462
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 7,
+      "empty": 0,
+      "inside_moved_group": 1,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 7,
+      "empty": 0,
+      "inside_moved_group": 1,
+      "wrong_span": 3
+     },
+     "origin": {
+      "new": 13
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.27,
+      "upper": 0.54
+     },
+     "reviewed": 13,
+     "violations": 13
+    },
+    "sberquad_val_eval/S2/ALLOW/mbert_tydiqa": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.1667
+      ],
+      "value": 0.0526
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.1667
+       ],
+       "value": 0.0526
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.1667
+       ],
+       "value": 0.0526
+      }
+     },
+     "labels": {
+      "model_error": 18,
+      "transformation_defect": 1
+     },
+     "model_error": {
+      "ci95": [
+       0.8333,
+       1.0
+      ],
+      "value": 0.9474
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 15,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 15,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "origin": {
+      "new": 19
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.31,
+      "upper": 0.31
+     },
+     "reviewed": 19,
+     "violations": 19
+    },
+    "sberquad_val_eval/S2/ALLOW/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.25
+      ],
+      "value": 0.0769
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.2667
+      ],
+      "value": 0.0769
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.2667
+       ],
+       "value": 0.0769
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.4
+       ],
+       "value": 0.1538
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 11,
+      "transformation_defect": 1
+     },
+     "model_error": {
+      "ci95": [
+       0.6,
+       1.0
+      ],
+      "value": 0.8462
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 13
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.26,
+      "upper": 0.51
+     },
+     "reviewed": 13,
+     "violations": 13
+    },
+    "sberquad_val_eval/S2/ALLOW/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.1
+      ],
+      "value": 0.0286
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.1471
+      ],
+      "value": 0.0571
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.1471
+       ],
+       "value": 0.0571
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.1935
+       ],
+       "value": 0.0857
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 32,
+      "transformation_defect": 2
+     },
+     "model_error": {
+      "ci95": [
+       0.8065,
+       1.0
+      ],
+      "value": 0.9143
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 17,
+      "empty": 15,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 17,
+      "empty": 15,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "origin": {
+      "new": 35
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.49,
+      "upper": 0.73
+     },
+     "reviewed": 35,
+     "violations": 35
+    },
+    "sberquad_val_eval/S2/B/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.779,
+       0.9437
+      ],
+      "value": 0.8667
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.779,
+        0.9437
+       ],
+       "value": 0.8667
+      },
+      "upper": {
+       "ci95": [
+        0.779,
+        0.9437
+       ],
+       "value": 0.8667
+      }
+     },
+     "labels": {
+      "model_error": 10,
+      "transformation_defect": 65
+     },
+     "model_error": {
+      "ci95": [
+       0.0563,
+       0.221
+      ],
+      "value": 0.1333
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 6,
+      "empty": 0,
+      "inside_moved_group": 2,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 6,
+      "empty": 0,
+      "inside_moved_group": 2,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 75
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.266,
+      "lower": 7.93,
+      "upper": 7.93
+     },
+     "reviewed": 75,
+     "violations": 282
+    },
+    "sberquad_val_eval/S2/B/mbert_tydiqa": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0444
+      ],
+      "value": 0.0133
+     },
+     "false_alarm": {
+      "ci95": [
+       0.7037,
+       0.8846
+      ],
+      "value": 0.8
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.7037,
+        0.8846
+       ],
+       "value": 0.8
+      },
+      "upper": {
+       "ci95": [
+        0.72,
+        0.8955
+       ],
+       "value": 0.8133
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 14,
+      "transformation_defect": 60
+     },
+     "model_error": {
+      "ci95": [
+       0.1045,
+       0.28
+      ],
+      "value": 0.1867
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "origin": {
+      "new": 75
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.2708,
+      "lower": 8.45,
+      "upper": 8.59
+     },
+     "reviewed": 75,
+     "violations": 277
+    },
+    "sberquad_val_eval/S2/B/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.045
+      ],
+      "value": 0.0133
+     },
+     "false_alarm": {
+      "ci95": [
+       0.7179,
+       0.9014
+      ],
+      "value": 0.8133
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.7179,
+        0.9014
+       ],
+       "value": 0.8133
+      },
+      "upper": {
+       "ci95": [
+        0.7333,
+        0.9125
+       ],
+       "value": 0.8266
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 13,
+      "source_defect": 2,
+      "transformation_defect": 59
+     },
+     "model_error": {
+      "ci95": [
+       0.0875,
+       0.2667
+      ],
+      "value": 0.1733
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 8,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 8,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 75
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.3571,
+      "lower": 5.28,
+      "upper": 5.37
+     },
+     "reviewed": 75,
+     "violations": 210
+    },
+    "sberquad_val_eval/S2/B/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.75,
+       0.9178
+      ],
+      "value": 0.84
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.75,
+        0.9178
+       ],
+       "value": 0.84
+      },
+      "upper": {
+       "ci95": [
+        0.75,
+        0.9178
+       ],
+       "value": 0.84
+      }
+     },
+     "labels": {
+      "model_error": 12,
+      "transformation_defect": 63
+     },
+     "model_error": {
+      "ci95": [
+       0.0822,
+       0.25
+      ],
+      "value": 0.16
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 7,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 7,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "origin": {
+      "new": 75
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.2551,
+      "lower": 7.66,
+      "upper": 7.66
+     },
+     "reviewed": 75,
+     "violations": 294
+    },
+    "sberquad_val_eval/S2/DEFER/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.1429,
+       0.625
+      ],
+      "value": 0.375
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.1429,
+        0.625
+       ],
+       "value": 0.375
+      },
+      "upper": {
+       "ci95": [
+        0.1429,
+        0.625
+       ],
+       "value": 0.375
+      }
+     },
+     "labels": {
+      "model_error": 10,
+      "transformation_defect": 6
+     },
+     "model_error": {
+      "ci95": [
+       0.375,
+       0.8571
+      ],
+      "value": 0.625
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 8,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 8,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 16
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.49,
+      "upper": 1.49
+     },
+     "reviewed": 16,
+     "violations": 16
+    },
+    "sberquad_val_eval/S2/DEFER/mbert_tydiqa": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.125,
+       0.5238
+      ],
+      "value": 0.32
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.125,
+        0.5238
+       ],
+       "value": 0.32
+      },
+      "upper": {
+       "ci95": [
+        0.125,
+        0.5238
+       ],
+       "value": 0.32
+      }
+     },
+     "labels": {
+      "model_error": 17,
+      "transformation_defect": 8
+     },
+     "model_error": {
+      "ci95": [
+       0.4762,
+       0.875
+      ],
+      "value": 0.68
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 12,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 5
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 12,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 5
+     },
+     "origin": {
+      "new": 25
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 2.33,
+      "upper": 2.33
+     },
+     "reviewed": 25,
+     "violations": 25
+    },
+    "sberquad_val_eval/S2/DEFER/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.125,
+       0.6
+      ],
+      "value": 0.3529
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.125,
+        0.6
+       ],
+       "value": 0.3529
+      },
+      "upper": {
+       "ci95": [
+        0.125,
+        0.6
+       ],
+       "value": 0.3529
+      }
+     },
+     "labels": {
+      "model_error": 11,
+      "transformation_defect": 6
+     },
+     "model_error": {
+      "ci95": [
+       0.4,
+       0.875
+      ],
+      "value": 0.6471
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 5,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 5,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 17
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.47,
+      "upper": 1.47
+     },
+     "reviewed": 17,
+     "violations": 17
+    },
+    "sberquad_val_eval/S2/DEFER/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.1538
+      ],
+      "value": 0.0455
+     },
+     "false_alarm": {
+      "ci95": [
+       0.2,
+       0.625
+      ],
+      "value": 0.4091
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.2,
+        0.625
+       ],
+       "value": 0.4091
+      },
+      "upper": {
+       "ci95": [
+        0.25,
+        0.6667
+       ],
+       "value": 0.4546
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 12,
+      "transformation_defect": 9
+     },
+     "model_error": {
+      "ci95": [
+       0.3333,
+       0.75
+      ],
+      "value": 0.5455
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 7,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 7,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 22
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 2.23,
+      "upper": 2.48
+     },
+     "reviewed": 22,
+     "violations": 22
+    },
+    "sberquad_val_eval/S3/ALLOW/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.2727
+      ],
+      "value": 0.0769
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.2727
+      ],
+      "value": 0.0769
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.2727
+       ],
+       "value": 0.0769
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.4
+       ],
+       "value": 0.1538
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 11,
+      "transformation_defect": 1
+     },
+     "model_error": {
+      "ci95": [
+       0.6,
+       1.0
+      ],
+      "value": 0.8462
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 7,
+      "empty": 0,
+      "inside_moved_group": 1,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 7,
+      "empty": 0,
+      "inside_moved_group": 1,
+      "wrong_span": 3
+     },
+     "origin": {
+      "new": 13
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.29,
+      "upper": 0.58
+     },
+     "reviewed": 13,
+     "violations": 13
+    },
+    "sberquad_val_eval/S3/ALLOW/mbert_tydiqa": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.1667
+      ],
+      "value": 0.0526
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.1667
+       ],
+       "value": 0.0526
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.1667
+       ],
+       "value": 0.0526
+      }
+     },
+     "labels": {
+      "model_error": 18,
+      "transformation_defect": 1
+     },
+     "model_error": {
+      "ci95": [
+       0.8333,
+       1.0
+      ],
+      "value": 0.9474
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 15,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 15,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "origin": {
+      "new": 19
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.34,
+      "upper": 0.34
+     },
+     "reviewed": 19,
+     "violations": 19
+    },
+    "sberquad_val_eval/S3/ALLOW/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.25
+      ],
+      "value": 0.0769
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.2667
+      ],
+      "value": 0.0769
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.2667
+       ],
+       "value": 0.0769
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.4
+       ],
+       "value": 0.1538
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 11,
+      "transformation_defect": 1
+     },
+     "model_error": {
+      "ci95": [
+       0.6,
+       1.0
+      ],
+      "value": 0.8462
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 13
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.27,
+      "upper": 0.55
+     },
+     "reviewed": 13,
+     "violations": 13
+    },
+    "sberquad_val_eval/S3/ALLOW/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.1111
+      ],
+      "value": 0.0312
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.1613
+      ],
+      "value": 0.0625
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.1613
+       ],
+       "value": 0.0625
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.2143
+       ],
+       "value": 0.0937
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 29,
+      "transformation_defect": 2
+     },
+     "model_error": {
+      "ci95": [
+       0.7857,
+       1.0
+      ],
+      "value": 0.9062
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 17,
+      "empty": 12,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 17,
+      "empty": 12,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "origin": {
+      "new": 32
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.52,
+      "upper": 0.78
+     },
+     "reviewed": 32,
+     "violations": 32
+    },
+    "sberquad_val_eval/S3/B/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.779,
+       0.9437
+      ],
+      "value": 0.8667
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.779,
+        0.9437
+       ],
+       "value": 0.8667
+      },
+      "upper": {
+       "ci95": [
+        0.779,
+        0.9437
+       ],
+       "value": 0.8667
+      }
+     },
+     "labels": {
+      "model_error": 10,
+      "transformation_defect": 65
+     },
+     "model_error": {
+      "ci95": [
+       0.0563,
+       0.221
+      ],
+      "value": 0.1333
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 6,
+      "empty": 0,
+      "inside_moved_group": 2,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 6,
+      "empty": 0,
+      "inside_moved_group": 2,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 75
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.266,
+      "lower": 7.93,
+      "upper": 7.93
+     },
+     "reviewed": 75,
+     "violations": 282
+    },
+    "sberquad_val_eval/S3/B/mbert_tydiqa": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0444
+      ],
+      "value": 0.0133
+     },
+     "false_alarm": {
+      "ci95": [
+       0.7037,
+       0.8846
+      ],
+      "value": 0.8
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.7037,
+        0.8846
+       ],
+       "value": 0.8
+      },
+      "upper": {
+       "ci95": [
+        0.72,
+        0.8955
+       ],
+       "value": 0.8133
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 14,
+      "transformation_defect": 60
+     },
+     "model_error": {
+      "ci95": [
+       0.1045,
+       0.28
+      ],
+      "value": 0.1867
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "origin": {
+      "new": 75
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.2708,
+      "lower": 8.45,
+      "upper": 8.59
+     },
+     "reviewed": 75,
+     "violations": 277
+    },
+    "sberquad_val_eval/S3/B/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.045
+      ],
+      "value": 0.0133
+     },
+     "false_alarm": {
+      "ci95": [
+       0.7179,
+       0.9014
+      ],
+      "value": 0.8133
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.7179,
+        0.9014
+       ],
+       "value": 0.8133
+      },
+      "upper": {
+       "ci95": [
+        0.7333,
+        0.9125
+       ],
+       "value": 0.8266
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 13,
+      "source_defect": 2,
+      "transformation_defect": 59
+     },
+     "model_error": {
+      "ci95": [
+       0.0875,
+       0.2667
+      ],
+      "value": 0.1733
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 8,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 8,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 75
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.3571,
+      "lower": 5.28,
+      "upper": 5.37
+     },
+     "reviewed": 75,
+     "violations": 210
+    },
+    "sberquad_val_eval/S3/B/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.75,
+       0.9178
+      ],
+      "value": 0.84
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.75,
+        0.9178
+       ],
+       "value": 0.84
+      },
+      "upper": {
+       "ci95": [
+        0.75,
+        0.9178
+       ],
+       "value": 0.84
+      }
+     },
+     "labels": {
+      "model_error": 12,
+      "transformation_defect": 63
+     },
+     "model_error": {
+      "ci95": [
+       0.0822,
+       0.25
+      ],
+      "value": 0.16
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 7,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 7,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "origin": {
+      "new": 75
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.2551,
+      "lower": 7.66,
+      "upper": 7.66
+     },
+     "reviewed": 75,
+     "violations": 294
+    },
+    "sberquad_val_eval/S3/DEFER/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0909,
+       0.5885
+      ],
+      "value": 0.3333
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0909,
+        0.5885
+       ],
+       "value": 0.3333
+      },
+      "upper": {
+       "ci95": [
+        0.0909,
+        0.5885
+       ],
+       "value": 0.3333
+      }
+     },
+     "labels": {
+      "model_error": 10,
+      "transformation_defect": 5
+     },
+     "model_error": {
+      "ci95": [
+       0.4115,
+       0.9091
+      ],
+      "value": 0.6667
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 8,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 8,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 15
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.4,
+      "upper": 1.4
+     },
+     "reviewed": 15,
+     "violations": 15
+    },
+    "sberquad_val_eval/S3/DEFER/mbert_tydiqa": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0455,
+       0.3889
+      ],
+      "value": 0.2
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0455,
+        0.3889
+       ],
+       "value": 0.2
+      },
+      "upper": {
+       "ci95": [
+        0.0455,
+        0.3889
+       ],
+       "value": 0.2
+      }
+     },
+     "labels": {
+      "model_error": 16,
+      "transformation_defect": 4
+     },
+     "model_error": {
+      "ci95": [
+       0.6111,
+       0.9545
+      ],
+      "value": 0.8
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 11,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 5
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 11,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 5
+     },
+     "origin": {
+      "new": 20
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.31,
+      "upper": 1.31
+     },
+     "reviewed": 20,
+     "violations": 20
+    },
+    "sberquad_val_eval/S3/DEFER/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0833,
+       0.5556
+      ],
+      "value": 0.3125
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0833,
+        0.5556
+       ],
+       "value": 0.3125
+      },
+      "upper": {
+       "ci95": [
+        0.0833,
+        0.5556
+       ],
+       "value": 0.3125
+      }
+     },
+     "labels": {
+      "model_error": 11,
+      "transformation_defect": 5
+     },
+     "model_error": {
+      "ci95": [
+       0.4444,
+       0.9167
+      ],
+      "value": 0.6875
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 5,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 5,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 16
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.39,
+      "upper": 1.39
+     },
+     "reviewed": 16,
+     "violations": 16
+    },
+    "sberquad_val_eval/S3/DEFER/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.1579
+      ],
+      "value": 0.0476
+     },
+     "false_alarm": {
+      "ci95": [
+       0.2174,
+       0.6471
+      ],
+      "value": 0.4286
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.2174,
+        0.6471
+       ],
+       "value": 0.4286
+      },
+      "upper": {
+       "ci95": [
+        0.2632,
+        0.7
+       ],
+       "value": 0.4762
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 11,
+      "transformation_defect": 9
+     },
+     "model_error": {
+      "ci95": [
+       0.3,
+       0.7368
+      ],
+      "value": 0.5238
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 6,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 6,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 21
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 2.5,
+      "upper": 2.78
+     },
+     "reviewed": 21,
+     "violations": 21
+    }
+   }
+  },
+  "xquad_ru": {
+   "differences": {
+    "S2 B - ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       0.4051,
+       0.8554
+      ],
+      "value": 0.6635
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.3249,
+       0.8948
+      ],
+      "value": 0.658
+     }
+    },
+    "S2 B - ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.1991,
+       0.901
+      ],
+      "value": 0.6971
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.2492,
+       0.9341
+      ],
+      "value": 0.7371
+     }
+    },
+    "S2 B - ALLOW / xlmr_large_sberquad": {
+     "false_alarm": {
+      "ci95": [
+       0.725,
+       0.9221
+      ],
+      "value": 0.8267
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.7468,
+       0.9286
+      ],
+      "value": 0.84
+     }
+    },
+    "S2 B - ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.263,
+       0.8451
+      ],
+      "value": 0.5673
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.1389,
+       0.8718
+      ],
+      "value": 0.5164
+     }
+    },
+    "S2 DEFER - ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       -0.2564,
+       0.3296
+      ],
+      "value": 0.0378
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.35,
+       0.3657
+      ],
+      "value": 0.0504
+     }
+    },
+    "S2 DEFER - ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       -0.5,
+       0.4286
+      ],
+      "value": 0.0879
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.16,
+       0.75
+      ],
+      "value": 0.3956
+     }
+    },
+    "S2 DEFER - ALLOW / xlmr_large_sberquad": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.5455
+      ],
+      "value": 0.25
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.5455
+      ],
+      "value": 0.25
+     }
+    },
+    "S2 DEFER - ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       -0.3,
+       0.6078
+      ],
+      "value": 0.144
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.4167,
+       0.6889
+      ],
+      "value": 0.1364
+     }
+    },
+    "S3 - S2 ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     }
+    },
+    "S3 - S2 ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.2667
+      ],
+      "value": 0.0238
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.2667
+      ],
+      "value": 0.0238
+     }
+    },
+    "S3 - S2 ALLOW / xlmr_large_sberquad": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     }
+    },
+    "S3 - S2 ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     }
+    },
+    "S3 B - ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       0.4051,
+       0.8554
+      ],
+      "value": 0.6635
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.3249,
+       0.8948
+      ],
+      "value": 0.658
+     }
+    },
+    "S3 B - ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       -0.1077,
+       0.9
+      ],
+      "value": 0.6733
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.0725,
+       0.9333
+      ],
+      "value": 0.7133
+     }
+    },
+    "S3 B - ALLOW / xlmr_large_sberquad": {
+     "false_alarm": {
+      "ci95": [
+       0.725,
+       0.9221
+      ],
+      "value": 0.8267
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.7468,
+       0.9286
+      ],
+      "value": 0.84
+     }
+    },
+    "S3 B - ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       0.263,
+       0.8451
+      ],
+      "value": 0.5673
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.1389,
+       0.8718
+      ],
+      "value": 0.5164
+     }
+    },
+    "S3 DEFER - ALLOW / mbert_squad1": {
+     "false_alarm": {
+      "ci95": [
+       -0.25,
+       0.3636
+      ],
+      "value": 0.0543
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.3333,
+       0.4
+      ],
+      "value": 0.0724
+     }
+    },
+    "S3 DEFER - ALLOW / mdeberta_squad2": {
+     "false_alarm": {
+      "ci95": [
+       -0.8,
+       0.375
+      ],
+      "value": 0.0151
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.4444,
+       0.6923
+      ],
+      "value": 0.2878
+     }
+    },
+    "S3 DEFER - ALLOW / xlmr_large_sberquad": {
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.6
+      ],
+      "value": 0.2727
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       0.0,
+       0.6
+      ],
+      "value": 0.2727
+     }
+    },
+    "S3 DEFER - ALLOW / xlmr_large_squad2": {
+     "false_alarm": {
+      "ci95": [
+       -0.3846,
+       0.5
+      ],
+      "value": 0.0273
+     },
+     "false_alarm_upper": {
+      "ci95": [
+       -0.5184,
+       0.6339
+      ],
+      "value": 0.0364
+     }
+    }
+   },
+   "groups": {
+    "xquad_ru/S2/ALLOW/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.2
+      ],
+      "value": 0.0588
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.4545
+      ],
+      "value": 0.1765
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.4545
+       ],
+       "value": 0.1765
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.6
+       ],
+       "value": 0.2353
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 13,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.4,
+       1.0
+      ],
+      "value": 0.7647
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "origin": {
+      "prior": 17
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.16,
+      "upper": 1.54
+     },
+     "reviewed": 17,
+     "violations": 17
+    },
+    "xquad_ru/S2/ALLOW/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.6667
+      ],
+      "value": 0.1429
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.6667
+       ],
+       "value": 0.1429
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.6667
+       ],
+       "value": 0.1429
+      }
+     },
+     "labels": {
+      "model_error": 6,
+      "transformation_defect": 1
+     },
+     "model_error": {
+      "ci95": [
+       0.3333,
+       1.0
+      ],
+      "value": 0.8571
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 1,
+      "empty": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 1,
+      "empty": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "origin": {
+      "new": 5,
+      "prior": 2
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.38,
+      "upper": 0.38
+     },
+     "reviewed": 7,
+     "violations": 7
+    },
+    "xquad_ru/S2/ALLOW/xlmr_large_sberquad": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "value": 0.0
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "value": 0.0
+      }
+     },
+     "labels": {
+      "model_error": 9
+     },
+     "model_error": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "value": 1.0
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 7,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 7,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 5,
+      "prior": 4
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "reviewed": 9,
+     "violations": 9
+    },
+    "xquad_ru/S2/ALLOW/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.2727
+      ],
+      "value": 0.0909
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.5833
+      ],
+      "value": 0.2727
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.5833
+       ],
+       "value": 0.2727
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.7692
+       ],
+       "value": 0.3636
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 7,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.2308,
+       1.0
+      ],
+      "value": 0.6364
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 2,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 2,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "origin": {
+      "new": 4,
+      "prior": 7
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.13,
+      "upper": 1.5
+     },
+     "reviewed": 11,
+     "violations": 11
+    },
+    "xquad_ru/S2/B/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0119,
+       0.1111
+      ],
+      "value": 0.0533
+     },
+     "false_alarm": {
+      "ci95": [
+       0.7465,
+       0.9231
+      ],
+      "value": 0.84
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.7465,
+        0.9231
+       ],
+       "value": 0.84
+      },
+      "upper": {
+       "ci95": [
+        0.8111,
+        0.9634
+       ],
+       "value": 0.8933
+      }
+     },
+     "labels": {
+      "ambiguous": 4,
+      "model_error": 8,
+      "transformation_defect": 63
+     },
+     "model_error": {
+      "ci95": [
+       0.0366,
+       0.1889
+      ],
+      "value": 0.1067
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 5,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 5,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "origin": {
+      "new": 57,
+      "prior": 18
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.3505,
+      "lower": 8.98,
+      "upper": 9.55
+     },
+     "reviewed": 75,
+     "violations": 214
+    },
+    "xquad_ru/S2/B/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0909
+      ],
+      "value": 0.04
+     },
+     "false_alarm": {
+      "ci95": [
+       0.75,
+       0.9205
+      ],
+      "value": 0.84
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.75,
+        0.9205
+       ],
+       "value": 0.84
+      },
+      "upper": {
+       "ci95": [
+        0.7975,
+        0.9518
+       ],
+       "value": 0.88
+      }
+     },
+     "labels": {
+      "ambiguous": 3,
+      "model_error": 9,
+      "transformation_defect": 63
+     },
+     "model_error": {
+      "ci95": [
+       0.0482,
+       0.2025
+      ],
+      "value": 0.12
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 5,
+      "empty": 1,
+      "inside_moved_group": 1,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 5,
+      "empty": 1,
+      "inside_moved_group": 1,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 71,
+      "prior": 4
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.4167,
+      "lower": 7.78,
+      "upper": 8.15
+     },
+     "reviewed": 75,
+     "violations": 180
+    },
+    "xquad_ru/S2/B/xlmr_large_sberquad": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0445
+      ],
+      "value": 0.0133
+     },
+     "false_alarm": {
+      "ci95": [
+       0.725,
+       0.9221
+      ],
+      "value": 0.8267
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.725,
+        0.9221
+       ],
+       "value": 0.8267
+      },
+      "upper": {
+       "ci95": [
+        0.7468,
+        0.9286
+       ],
+       "value": 0.84
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 12,
+      "transformation_defect": 62
+     },
+     "model_error": {
+      "ci95": [
+       0.0714,
+       0.2532
+      ],
+      "value": 0.16
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 8,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 8,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "origin": {
+      "new": 70,
+      "prior": 5
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.5034,
+      "lower": 6.57,
+      "upper": 6.68
+     },
+     "reviewed": 75,
+     "violations": 149
+    },
+    "xquad_ru/S2/B/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0897
+      ],
+      "value": 0.04
+     },
+     "false_alarm": {
+      "ci95": [
+       0.7467,
+       0.918
+      ],
+      "value": 0.84
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.7467,
+        0.918
+       ],
+       "value": 0.84
+      },
+      "upper": {
+       "ci95": [
+        0.7969,
+        0.9481
+       ],
+       "value": 0.88
+      }
+     },
+     "labels": {
+      "ambiguous": 3,
+      "model_error": 9,
+      "transformation_defect": 63
+     },
+     "model_error": {
+      "ci95": [
+       0.0519,
+       0.2031
+      ],
+      "value": 0.12
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 3,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 3,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 66,
+      "prior": 9
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.3521,
+      "lower": 8.65,
+      "upper": 9.06
+     },
+     "reviewed": 75,
+     "violations": 213
+    },
+    "xquad_ru/S2/DEFER/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.2105
+      ],
+      "value": 0.0714
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.5
+      ],
+      "value": 0.2143
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.5
+       ],
+       "value": 0.2143
+      },
+      "upper": {
+       "ci95": [
+        0.0667,
+        0.5385
+       ],
+       "value": 0.2857
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 10,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.4615,
+       0.9333
+      ],
+      "value": 0.7143
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 6,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 6,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "origin": {
+      "new": 1,
+      "prior": 13
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.11,
+      "upper": 1.48
+     },
+     "reviewed": 14,
+     "violations": 14
+    },
+    "xquad_ru/S2/DEFER/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0714,
+       0.5833
+      ],
+      "value": 0.3077
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.5
+      ],
+      "value": 0.2308
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.5
+       ],
+       "value": 0.2308
+      },
+      "upper": {
+       "ci95": [
+        0.25,
+        0.8182
+       ],
+       "value": 0.5385
+      }
+     },
+     "labels": {
+      "ambiguous": 4,
+      "model_error": 6,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.1818,
+       0.75
+      ],
+      "value": 0.4615
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 3,
+      "empty": 1,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 3,
+      "empty": 1,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 10,
+      "prior": 3
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.13,
+      "upper": 2.63
+     },
+     "reviewed": 13,
+     "violations": 13
+    },
+    "xquad_ru/S2/DEFER/xlmr_large_sberquad": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.5455
+      ],
+      "value": 0.25
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.5455
+       ],
+       "value": 0.25
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.5455
+       ],
+       "value": 0.25
+      }
+     },
+     "labels": {
+      "model_error": 9,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.4545,
+       1.0
+      ],
+      "value": 0.75
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 3,
+      "empty": 0,
+      "inside_moved_group": 2,
+      "wrong_span": 4
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 3,
+      "empty": 0,
+      "inside_moved_group": 2,
+      "wrong_span": 4
+     },
+     "origin": {
+      "new": 11,
+      "prior": 1
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.13,
+      "upper": 1.13
+     },
+     "reviewed": 12,
+     "violations": 12
+    },
+    "xquad_ru/S2/DEFER/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.3077
+      ],
+      "value": 0.0833
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0833,
+       0.8333
+      ],
+      "value": 0.4167
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0833,
+        0.8333
+       ],
+       "value": 0.4167
+      },
+      "upper": {
+       "ci95": [
+        0.1538,
+        0.9091
+       ],
+       "value": 0.5
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 6,
+      "transformation_defect": 5
+     },
+     "model_error": {
+      "ci95": [
+       0.0909,
+       0.8462
+      ],
+      "value": 0.5
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 1,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 1,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 10,
+      "prior": 2
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.78,
+      "upper": 2.14
+     },
+     "reviewed": 12,
+     "violations": 12
+    },
+    "xquad_ru/S3/ALLOW/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.2
+      ],
+      "value": 0.0588
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.4545
+      ],
+      "value": 0.1765
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.4545
+       ],
+       "value": 0.1765
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.6
+       ],
+       "value": 0.2353
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 13,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.4,
+       1.0
+      ],
+      "value": 0.7647
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 10,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "origin": {
+      "prior": 17
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.27,
+      "upper": 1.69
+     },
+     "reviewed": 17,
+     "violations": 17
+    },
+    "xquad_ru/S3/ALLOW/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "value": 0.1667
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        1.0
+       ],
+       "value": 0.1667
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        1.0
+       ],
+       "value": 0.1667
+      }
+     },
+     "labels": {
+      "model_error": 5,
+      "transformation_defect": 1
+     },
+     "model_error": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "value": 0.8333
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 0,
+      "empty": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 0,
+      "empty": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "origin": {
+      "new": 4,
+      "prior": 2
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.41,
+      "upper": 0.41
+     },
+     "reviewed": 6,
+     "violations": 6
+    },
+    "xquad_ru/S3/ALLOW/xlmr_large_sberquad": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "value": 0.0
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "value": 0.0
+      }
+     },
+     "labels": {
+      "model_error": 9
+     },
+     "model_error": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "value": 1.0
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 7,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 7,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 5,
+      "prior": 4
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "reviewed": 9,
+     "violations": 9
+    },
+    "xquad_ru/S3/ALLOW/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.2727
+      ],
+      "value": 0.0909
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.5833
+      ],
+      "value": 0.2727
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.5833
+       ],
+       "value": 0.2727
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.7692
+       ],
+       "value": 0.3636
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 7,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.2308,
+       1.0
+      ],
+      "value": 0.6364
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 2,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 2,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "origin": {
+      "new": 4,
+      "prior": 7
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.22,
+      "upper": 1.63
+     },
+     "reviewed": 11,
+     "violations": 11
+    },
+    "xquad_ru/S3/B/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0119,
+       0.1111
+      ],
+      "value": 0.0533
+     },
+     "false_alarm": {
+      "ci95": [
+       0.7465,
+       0.9231
+      ],
+      "value": 0.84
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.7465,
+        0.9231
+       ],
+       "value": 0.84
+      },
+      "upper": {
+       "ci95": [
+        0.8111,
+        0.9634
+       ],
+       "value": 0.8933
+      }
+     },
+     "labels": {
+      "ambiguous": 4,
+      "model_error": 8,
+      "transformation_defect": 63
+     },
+     "model_error": {
+      "ci95": [
+       0.0366,
+       0.1889
+      ],
+      "value": 0.1067
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 5,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 5,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 3
+     },
+     "origin": {
+      "new": 57,
+      "prior": 18
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.3505,
+      "lower": 8.98,
+      "upper": 9.55
+     },
+     "reviewed": 75,
+     "violations": 214
+    },
+    "xquad_ru/S3/B/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0909
+      ],
+      "value": 0.04
+     },
+     "false_alarm": {
+      "ci95": [
+       0.75,
+       0.9205
+      ],
+      "value": 0.84
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.75,
+        0.9205
+       ],
+       "value": 0.84
+      },
+      "upper": {
+       "ci95": [
+        0.7975,
+        0.9518
+       ],
+       "value": 0.88
+      }
+     },
+     "labels": {
+      "ambiguous": 3,
+      "model_error": 9,
+      "transformation_defect": 63
+     },
+     "model_error": {
+      "ci95": [
+       0.0482,
+       0.2025
+      ],
+      "value": 0.12
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 5,
+      "empty": 1,
+      "inside_moved_group": 1,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 5,
+      "empty": 1,
+      "inside_moved_group": 1,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 71,
+      "prior": 4
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.4167,
+      "lower": 7.78,
+      "upper": 8.15
+     },
+     "reviewed": 75,
+     "violations": 180
+    },
+    "xquad_ru/S3/B/xlmr_large_sberquad": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0445
+      ],
+      "value": 0.0133
+     },
+     "false_alarm": {
+      "ci95": [
+       0.725,
+       0.9221
+      ],
+      "value": 0.8267
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.725,
+        0.9221
+       ],
+       "value": 0.8267
+      },
+      "upper": {
+       "ci95": [
+        0.7468,
+        0.9286
+       ],
+       "value": 0.84
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 12,
+      "transformation_defect": 62
+     },
+     "model_error": {
+      "ci95": [
+       0.0714,
+       0.2532
+      ],
+      "value": 0.16
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 8,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 8,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "origin": {
+      "new": 70,
+      "prior": 5
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.5034,
+      "lower": 6.57,
+      "upper": 6.68
+     },
+     "reviewed": 75,
+     "violations": 149
+    },
+    "xquad_ru/S3/B/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0897
+      ],
+      "value": 0.04
+     },
+     "false_alarm": {
+      "ci95": [
+       0.7467,
+       0.918
+      ],
+      "value": 0.84
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.7467,
+        0.918
+       ],
+       "value": 0.84
+      },
+      "upper": {
+       "ci95": [
+        0.7969,
+        0.9481
+       ],
+       "value": 0.88
+      }
+     },
+     "labels": {
+      "ambiguous": 3,
+      "model_error": 9,
+      "transformation_defect": 63
+     },
+     "model_error": {
+      "ci95": [
+       0.0519,
+       0.2031
+      ],
+      "value": 0.12
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 3,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 3,
+      "empty": 5,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 66,
+      "prior": 9
+     },
+     "per_100_tests": {
+      "inclusion_probability": 0.3521,
+      "lower": 8.65,
+      "upper": 9.06
+     },
+     "reviewed": 75,
+     "violations": 213
+    },
+    "xquad_ru/S3/DEFER/mbert_squad1": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.2222
+      ],
+      "value": 0.0769
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.5294
+      ],
+      "value": 0.2308
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.5294
+       ],
+       "value": 0.2308
+      },
+      "upper": {
+       "ci95": [
+        0.0714,
+        0.5833
+       ],
+       "value": 0.3077
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 9,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.4167,
+       0.9286
+      ],
+      "value": 0.6923
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 5,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 5,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "origin": {
+      "new": 1,
+      "prior": 12
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.27,
+      "upper": 1.69
+     },
+     "reviewed": 13,
+     "violations": 13
+    },
+    "xquad_ru/S3/DEFER/mdeberta_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.5714
+      ],
+      "value": 0.2727
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.4444
+      ],
+      "value": 0.1818
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.4444
+       ],
+       "value": 0.1818
+      },
+      "upper": {
+       "ci95": [
+        0.1429,
+        0.7692
+       ],
+       "value": 0.4545
+      }
+     },
+     "labels": {
+      "ambiguous": 3,
+      "model_error": 6,
+      "transformation_defect": 2
+     },
+     "model_error": {
+      "ci95": [
+       0.2308,
+       0.8571
+      ],
+      "value": 0.5455
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 3,
+      "empty": 1,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 3,
+      "empty": 1,
+      "inside_moved_group": 0,
+      "wrong_span": 2
+     },
+     "origin": {
+      "new": 8,
+      "prior": 3
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 0.86,
+      "upper": 2.15
+     },
+     "reviewed": 11,
+     "violations": 11
+    },
+    "xquad_ru/S3/DEFER/xlmr_large_sberquad": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.6
+      ],
+      "value": 0.2727
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.6
+       ],
+       "value": 0.2727
+      },
+      "upper": {
+       "ci95": [
+        0.0,
+        0.6
+       ],
+       "value": 0.2727
+      }
+     },
+     "labels": {
+      "model_error": 8,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.4,
+       1.0
+      ],
+      "value": 0.7273
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 3,
+      "empty": 0,
+      "inside_moved_group": 2,
+      "wrong_span": 3
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 3,
+      "empty": 0,
+      "inside_moved_group": 2,
+      "wrong_span": 3
+     },
+     "origin": {
+      "new": 10,
+      "prior": 1
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.25,
+      "upper": 1.25
+     },
+     "reviewed": 11,
+     "violations": 11
+    },
+    "xquad_ru/S3/DEFER/xlmr_large_squad2": {
+     "ambiguous": {
+      "ci95": [
+       0.0,
+       0.375
+      ],
+      "value": 0.1
+     },
+     "false_alarm": {
+      "ci95": [
+       0.0,
+       0.75
+      ],
+      "value": 0.3
+     },
+     "false_alarm_bounds": {
+      "lower": {
+       "ci95": [
+        0.0,
+        0.75
+       ],
+       "value": 0.3
+      },
+      "upper": {
+       "ci95": [
+        0.0909,
+        0.875
+       ],
+       "value": 0.4
+      }
+     },
+     "labels": {
+      "ambiguous": 1,
+      "model_error": 6,
+      "transformation_defect": 3
+     },
+     "model_error": {
+      "ci95": [
+       0.125,
+       0.9091
+      ],
+      "value": 0.6
+     },
+     "model_error_types_automatic": {
+      "boundary_shift": 1,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "model_error_types_reviewed": {
+      "boundary_shift": 1,
+      "empty": 4,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "origin": {
+      "new": 8,
+      "prior": 2
+     },
+     "per_100_tests": {
+      "inclusion_probability": 1.0,
+      "lower": 1.21,
+      "upper": 1.62
+     },
+     "reviewed": 10,
+     "violations": 10
+    }
+   }
+  }
+ },
+ "definitions": "research/NIR2.md §6.6, §6.9 p. 2",
+ "independent": false,
+ "packet_sha256": "c39ec85381d2efd7527bb2f3633faab5ed48a3d6b852ca08657f046f807f67f2",
+ "reviewer": "assistant",
+ "schema": "nir2_review_summary"
+}
