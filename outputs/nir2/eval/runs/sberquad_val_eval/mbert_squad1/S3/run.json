@@ -1,0 +1,55 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "mbert_squad1",
+   "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+   "hf_id": "salti/bert-base-multilingual-cased-finetuned-squad",
+   "files_sha256": {
+    "config.json": "4b43b1fbd9c272ac0b00fc67f7d34104211280c20ad1e69009385b367fcce4cf",
+    "model.safetensors": "4eb83ac2d061c639ad5f9e1b09e9b663230e419ce85da5288effc5798c814982",
+    "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+    "tokenizer_config.json": "91ac1b72b75113bf4d6ea69cf70932484fc4bc28394a6be4069f10f123293398",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "README.md": "0312c2f99aa9f34e013881381e4594d8a61138260ba3c812fb50b11e9a74caab"
+   },
+   "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3"
+  },
+  "input_sha256": "1f572372458262d505ce10003756a0bdf143e5012935e077aaef19bd166bd00a",
+  "input_kind": "suite",
+  "corpus": "sberquad_val_eval",
+  "code": {
+   "nir2/runner.py": "acbfa83823e8054d20fcc38579f1547c58812b11122ceb87913a08ebbd2f2e83",
+   "nir2/models.py": "f52f68a49a3175ecf2494dd8c4a98a9fbfce0d7dd4634abf1c9358433b9dd165",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "24d056f3995b50c429d236f66ed236f804dd15ada9e6a71679f168e45f9915f4",
+ "input_path": "outputs/nir2/eval/suites/sberquad_val_eval/S3/suite.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 6796,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 0,
+   "stopped_by": null,
+   "seconds": 0.0,
+   "peak_ram_mb": 647.6,
+   "peak_vram_mb": 0
+  }
+ ],
+ "items": 5035,
+ "pairs": 6796,
+ "predictions_sha256": "f7ad440a956e8470ab82901837db8666667ca9f785123aa1f7fbb799eb5e9086",
+ "answer_devices": [
+  "cuda"
+ ]
+}

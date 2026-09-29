@@ -95,6 +95,25 @@ class RunsTest(unittest.TestCase):
         self.assertTrue(0 <= low <= 0.6 <= high <= 1)
         self.assertIn("SQuAD v1.1", model["finetuning_data"])
 
+    def test_denominators_by_layer(self):
+        rows = [{"layers": ["ALLOW", "B"], "source_correct": True}, {"layers": ["DEFER", "B"], "source_correct": False},
+                {"layers": ["B"], "source_correct": True}]
+        with tempfile.TemporaryDirectory() as name:
+            (Path(name) / "predictions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf8")
+            self.assertEqual(evaluation.denominators(Path(name)),
+                             {"ALLOW": {"tests": 1, "source_correct": 1}, "DEFER": {"tests": 1, "source_correct": 0},
+                              "B": {"tests": 3, "source_correct": 2}})
+
+    def test_gpu_budget(self):
+        with tempfile.TemporaryDirectory() as name:
+            manifest = Path(name) / "manifest.json"
+            addenda = [{"kind": "run", "seconds": 7200.0}, {"kind": "run", "seconds": 18000.0}, {"kind": "suites"}]
+            manifest.write_text(json.dumps({"addenda": addenda}), encoding="utf8")
+            with mock.patch.object(protocol, "MANIFEST", manifest):
+                budget = evaluation.gpu_budget()
+        self.assertEqual((budget["runs"], budget["hours"], budget["limit_hours"]), (2, 7.0, 6))
+        self.assertEqual((budget["exceeded"], budget["exceeded_twice"]), (True, False))
+
     def test_admitted_models_follow_the_protocol(self):
         self.assertEqual(evaluation.admitted_models("sberquad_val_eval"),
                          ["mbert_squad1", "xlmr_large_squad2", "mdeberta_squad2", "mbert_tydiqa"])
@@ -190,6 +209,45 @@ class SourcesTest(unittest.TestCase):
                     self.assertLessEqual(low, model[measure]["value"])
                     self.assertLessEqual(model[measure]["value"], high)
                 self.assertLessEqual(model["em"]["value"], model["correct_share"]["value"])
+
+
+RUNS = evaluation.OUTPUT / "runs.json"
+
+
+@unittest.skipUnless(RUNS.exists() and COUNTS.exists(), "suite runs not done (python scripts/nir2_eval.py runs)")
+class SuiteRunsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.document = json.loads(RUNS.read_text(encoding="utf8"))
+        cls.counts = json.loads(COUNTS.read_text(encoding="utf8"))
+        cls.addenda = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))["addenda"]
+
+    def test_every_admitted_model_on_both_suites(self):
+        runs = {e["key"]: e for e in self.addenda if e.get("kind") == "run"}
+        for corpus in evaluation.INPUTS:
+            self.assertEqual(set(self.document["corpora"][corpus]), set(evaluation.admitted_models(corpus)))
+            for model in evaluation.admitted_models(corpus):
+                for name in evaluation.SUITES:
+                    entry = runs[f"{corpus}/{model}/{name}"]
+                    directory = evaluation.run_dir(corpus, model, name)
+                    self.assertEqual(entry["input_kind"], "suite")
+                    self.assertEqual(entry["input_sha256"], self.counts["corpora"][corpus][name]["suite_sha256"])
+                    self.assertEqual(entry["predictions_sha256"],
+                                     digest((directory / "predictions.jsonl").read_bytes()))
+                    self.assertEqual(entry["answer_devices"], ["cuda"])
+                    layers = self.document["corpora"][corpus][model][name]["layers"]
+                    for layer, data in layers.items():
+                        self.assertEqual(data["tests"], self.counts["corpora"][corpus][name]["layers"][layer]["tests"])
+                        self.assertLessEqual(data["source_correct"], data["tests"])
+
+    def test_budget_and_registration(self):
+        budget = [e for e in self.addenda if e.get("kind") == "gpu_budget"]
+        self.assertEqual(len(budget), 1)
+        self.assertEqual(budget[0]["runs"], 8 + 16)
+        self.assertEqual(budget[0]["exceeded"], budget[0]["seconds"] > 6 * 3600)
+        self.assertEqual(budget[0]["hours"], self.document["gpu_budget"]["hours"])
+        registered = [e for e in self.addenda if e.get("kind") == "runs"]
+        self.assertEqual(registered[0]["sha256"], digest(RUNS.read_bytes()))
 
 
 if __name__ == "__main__":

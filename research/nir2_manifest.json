@@ -962,6 +962,466 @@
    "frozen_sha256": null,
    "revised_sha256": "41ee2d3add6cbf43d57680c6281cf1b407f09f0d2e21aa396014a222dcd7e98d",
    "reason": "Исправление: в записи прогона тип входа перезаписывал kind записи (run -> sources); тип входа вынесен в input_kind. Метки восьми записей прогонов Задачи 12 исправлены до коммита."
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T14:50:18.944364+00:00",
+   "path": "scripts/nir2_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "de133e0b834c87e2ea39fed75238845e09dcd5cefe3ebb0def9899148035fd5e",
+   "reason": "Команда runs: допущенные модели на наборах S2 и S3 через nir2_run.py (GPU), регистрация каждого прогона в addenda, знаменатели по слоям, время GPU против бюджета протокола. Определения и правила чтения не меняет."
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval/mbert_squad1/S2",
+   "model": "mbert_squad1",
+   "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+   "corpus": "sberquad_val_eval",
+   "input_kind": "suite",
+   "name": "S2",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "input_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+   "path": "outputs/nir2/eval/runs/sberquad_val_eval/mbert_squad1/S2",
+   "fingerprint_sha256": "bc12775bcac43d7f6ba7518f4546d68119897c881fc4a91a6c0765d03a2acb82",
+   "items": 5035,
+   "pairs": 6796,
+   "predictions_sha256": "a3c94de2a97e0dfc7c2ba10baceea738641fecbd9c0aa6be31ccbff203b670d1",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 5035,
+   "seconds": 188.29,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T14:53:46.258827+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval/mbert_squad1/S3",
+   "model": "mbert_squad1",
+   "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+   "corpus": "sberquad_val_eval",
+   "input_kind": "suite",
+   "name": "S3",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S3/suite.jsonl",
+   "input_sha256": "1f572372458262d505ce10003756a0bdf143e5012935e077aaef19bd166bd00a",
+   "path": "outputs/nir2/eval/runs/sberquad_val_eval/mbert_squad1/S3",
+   "fingerprint_sha256": "24d056f3995b50c429d236f66ed236f804dd15ada9e6a71679f168e45f9915f4",
+   "items": 5035,
+   "pairs": 6796,
+   "predictions_sha256": "f7ad440a956e8470ab82901837db8666667ca9f785123aa1f7fbb799eb5e9086",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 0,
+   "seconds": 0.0,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T14:53:49.939879+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval/xlmr_large_squad2/S2",
+   "model": "xlmr_large_squad2",
+   "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+   "corpus": "sberquad_val_eval",
+   "input_kind": "suite",
+   "name": "S2",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "input_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+   "path": "outputs/nir2/eval/runs/sberquad_val_eval/xlmr_large_squad2/S2",
+   "fingerprint_sha256": "b70033d2d91e1b8fa3b4af32824f78dfadcb63e7060a0c67bd90ae5b463a5db2",
+   "items": 5035,
+   "pairs": 6796,
+   "predictions_sha256": "da7b28ea9a7dc2a7a0f2715facb866b6e316dc91838728a84c3e0744a6266d2a",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 5035,
+   "seconds": 588.72,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:03:44.101640+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval/xlmr_large_squad2/S3",
+   "model": "xlmr_large_squad2",
+   "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+   "corpus": "sberquad_val_eval",
+   "input_kind": "suite",
+   "name": "S3",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S3/suite.jsonl",
+   "input_sha256": "1f572372458262d505ce10003756a0bdf143e5012935e077aaef19bd166bd00a",
+   "path": "outputs/nir2/eval/runs/sberquad_val_eval/xlmr_large_squad2/S3",
+   "fingerprint_sha256": "df3ff4433a49bb490d6fca3f076404057967adf0f0eab39955304c8ad4d382d3",
+   "items": 5035,
+   "pairs": 6796,
+   "predictions_sha256": "47c1abfd6830432a15cb1e2aedb8aa6ef42c17463149dcdc6b0432cd1016286a",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 0,
+   "seconds": 0.0,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:03:49.753495+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval/mdeberta_squad2/S2",
+   "model": "mdeberta_squad2",
+   "revision": "08d6e89c7a6557f967db2e1021f7f640483400ed",
+   "corpus": "sberquad_val_eval",
+   "input_kind": "suite",
+   "name": "S2",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "input_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+   "path": "outputs/nir2/eval/runs/sberquad_val_eval/mdeberta_squad2/S2",
+   "fingerprint_sha256": "31bedfb1646a88468e9248ba7267732859af82c98cb24377a2ed7381efbac77c",
+   "items": 5035,
+   "pairs": 6796,
+   "predictions_sha256": "ac0f6a32ce881d8e0ebe423e0ff75827f0f5d7d9c524f434abe7ecdea767068b",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 5035,
+   "seconds": 363.28,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:09:58.974936+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval/mdeberta_squad2/S3",
+   "model": "mdeberta_squad2",
+   "revision": "08d6e89c7a6557f967db2e1021f7f640483400ed",
+   "corpus": "sberquad_val_eval",
+   "input_kind": "suite",
+   "name": "S3",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S3/suite.jsonl",
+   "input_sha256": "1f572372458262d505ce10003756a0bdf143e5012935e077aaef19bd166bd00a",
+   "path": "outputs/nir2/eval/runs/sberquad_val_eval/mdeberta_squad2/S3",
+   "fingerprint_sha256": "85cc0240454f2d1ce1d17848345316ca7337a5f59bd0fefc5feca96fe924a66a",
+   "items": 5035,
+   "pairs": 6796,
+   "predictions_sha256": "0147d2a66980c7c14c0a8598194c50fd6eca3bf0bafb7697b9a57445520b92ab",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 0,
+   "seconds": 0.0,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:10:06.194850+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval/mbert_tydiqa/S2",
+   "model": "mbert_tydiqa",
+   "revision": "6fac158b985c7799ceed04ace0f070ccafd052b1",
+   "corpus": "sberquad_val_eval",
+   "input_kind": "suite",
+   "name": "S2",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "input_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+   "path": "outputs/nir2/eval/runs/sberquad_val_eval/mbert_tydiqa/S2",
+   "fingerprint_sha256": "ecfba75078630dbac31bb977ff8d45b83ed0a1594d09b5011c69f58c274b1886",
+   "items": 5035,
+   "pairs": 6796,
+   "predictions_sha256": "ea404a8a3c3ac7d115a5b52a81b9ed8fc3168376f2edea80c2a62f5aae339683",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 5035,
+   "seconds": 181.13,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:13:14.632113+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval/mbert_tydiqa/S3",
+   "model": "mbert_tydiqa",
+   "revision": "6fac158b985c7799ceed04ace0f070ccafd052b1",
+   "corpus": "sberquad_val_eval",
+   "input_kind": "suite",
+   "name": "S3",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S3/suite.jsonl",
+   "input_sha256": "1f572372458262d505ce10003756a0bdf143e5012935e077aaef19bd166bd00a",
+   "path": "outputs/nir2/eval/runs/sberquad_val_eval/mbert_tydiqa/S3",
+   "fingerprint_sha256": "5659c94209036137ec76c1b03189d5dd28365095fc16a9b02aab47cb391deb76",
+   "items": 5035,
+   "pairs": 6796,
+   "predictions_sha256": "68629283bf7a2136e3fd0c492807b767e4e74da3c336d3a0fca89259fabdab38",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 0,
+   "seconds": 0.0,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:13:20.803958+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru/mbert_squad1/S2",
+   "model": "mbert_squad1",
+   "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+   "corpus": "xquad_ru",
+   "input_kind": "suite",
+   "name": "S2",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+   "path": "outputs/nir2/eval/runs/xquad_ru/mbert_squad1/S2",
+   "fingerprint_sha256": "9e4234427ac01675a9a5d32248784e0a11f48ce44a4bd597bed7cb7e751ed84b",
+   "items": 3196,
+   "pairs": 4093,
+   "predictions_sha256": "89421a8255336313458de3330ab2cd99afd122a483214ffcc5138d494e304f63",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 0,
+   "seconds": 0.0,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:13:25.955910+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru/mbert_squad1/S3",
+   "model": "mbert_squad1",
+   "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+   "corpus": "xquad_ru",
+   "input_kind": "suite",
+   "name": "S3",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S3/suite.jsonl",
+   "input_sha256": "2a6494e8fb6d0401b7fcff44f06ff29fc34bcf814ec12bed73c4a0ec277cef1e",
+   "path": "outputs/nir2/eval/runs/xquad_ru/mbert_squad1/S3",
+   "fingerprint_sha256": "19aec91a393f34baace0043295b51d10a3527770e03f322e6f13c903a3aa2880",
+   "items": 3196,
+   "pairs": 4093,
+   "predictions_sha256": "54137554bf9a060f809d23d2b86d102de5d92bf4c32a057f9ccb2c97ff1cdbb5",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 0,
+   "seconds": 0.0,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:13:30.657609+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru/xlmr_large_squad2/S2",
+   "model": "xlmr_large_squad2",
+   "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+   "corpus": "xquad_ru",
+   "input_kind": "suite",
+   "name": "S2",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+   "path": "outputs/nir2/eval/runs/xquad_ru/xlmr_large_squad2/S2",
+   "fingerprint_sha256": "84b6f87fa61af037b79c35bcba06b9e0a1c75c44a7cf4af6540dbffa01a74571",
+   "items": 3196,
+   "pairs": 4093,
+   "predictions_sha256": "dd78f7b44f1ee9b09a1d565db96d69ec0ef536d73fd597237eecf4287c928d98",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 3186,
+   "seconds": 149.01,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:16:03.732907+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru/xlmr_large_squad2/S3",
+   "model": "xlmr_large_squad2",
+   "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+   "corpus": "xquad_ru",
+   "input_kind": "suite",
+   "name": "S3",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S3/suite.jsonl",
+   "input_sha256": "2a6494e8fb6d0401b7fcff44f06ff29fc34bcf814ec12bed73c4a0ec277cef1e",
+   "path": "outputs/nir2/eval/runs/xquad_ru/xlmr_large_squad2/S3",
+   "fingerprint_sha256": "c93eada095830132c984d7b333a7be1c99f405e01748d6d5e8d8001c302414b6",
+   "items": 3196,
+   "pairs": 4093,
+   "predictions_sha256": "04754b099e3c933200ed03ffcbf1743e461306cdfb71695ac43459f75ada643d",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 0,
+   "seconds": 0.0,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:16:06.624478+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru/mdeberta_squad2/S2",
+   "model": "mdeberta_squad2",
+   "revision": "08d6e89c7a6557f967db2e1021f7f640483400ed",
+   "corpus": "xquad_ru",
+   "input_kind": "suite",
+   "name": "S2",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+   "path": "outputs/nir2/eval/runs/xquad_ru/mdeberta_squad2/S2",
+   "fingerprint_sha256": "e12e09bd85d584f1aa5bde658265c2d35a4541a2de0739964f76af34f06446d3",
+   "items": 3196,
+   "pairs": 4093,
+   "predictions_sha256": "cbe0cd98c34d543db731d43cabafdcadc619fa9529dcc44acccd5c7bb446ac7f",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 3186,
+   "seconds": 45.79,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:16:55.571327+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru/mdeberta_squad2/S3",
+   "model": "mdeberta_squad2",
+   "revision": "08d6e89c7a6557f967db2e1021f7f640483400ed",
+   "corpus": "xquad_ru",
+   "input_kind": "suite",
+   "name": "S3",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S3/suite.jsonl",
+   "input_sha256": "2a6494e8fb6d0401b7fcff44f06ff29fc34bcf814ec12bed73c4a0ec277cef1e",
+   "path": "outputs/nir2/eval/runs/xquad_ru/mdeberta_squad2/S3",
+   "fingerprint_sha256": "8422e74b6b142b88e97b8f2d8e5a3bc3f86570af3931477a877a9a4fa901b67d",
+   "items": 3196,
+   "pairs": 4093,
+   "predictions_sha256": "6370a1e5fc9954609b63ed54cb1351e83be9b79a6610d928c94cc116088a5efb",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 0,
+   "seconds": 0.0,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:16:58.481378+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru/xlmr_large_sberquad/S2",
+   "model": "xlmr_large_sberquad",
+   "revision": "6cc14366f0cc95428a695d30594a93dd6935d800",
+   "corpus": "xquad_ru",
+   "input_kind": "suite",
+   "name": "S2",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+   "path": "outputs/nir2/eval/runs/xquad_ru/xlmr_large_sberquad/S2",
+   "fingerprint_sha256": "3b3425644bce8a165845c9ba7ea03c75f65c5f17e051dbc48102a75cbd603dd4",
+   "items": 3196,
+   "pairs": 4093,
+   "predictions_sha256": "ed4c5ce1b8a8dd7a04d0391f324669ef300051794066d60767f249ff5af06f1a",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 3186,
+   "seconds": 70.93,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:18:12.644685+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru/xlmr_large_sberquad/S3",
+   "model": "xlmr_large_sberquad",
+   "revision": "6cc14366f0cc95428a695d30594a93dd6935d800",
+   "corpus": "xquad_ru",
+   "input_kind": "suite",
+   "name": "S3",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S3/suite.jsonl",
+   "input_sha256": "2a6494e8fb6d0401b7fcff44f06ff29fc34bcf814ec12bed73c4a0ec277cef1e",
+   "path": "outputs/nir2/eval/runs/xquad_ru/xlmr_large_sberquad/S3",
+   "fingerprint_sha256": "d33380476f3f1974b5e317e20f862d951516b67c3fa1a1df3d52062e9f369fc5",
+   "items": 3196,
+   "pairs": 4093,
+   "predictions_sha256": "ef602a78d13911ba34e2ea277911b77ffcb5bd0fb2eb599320491fa1b8d59b1b",
+   "answer_devices": [
+    "cuda"
+   ],
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "invocations": 1,
+   "model_calls": 0,
+   "seconds": 0.0,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:18:15.626775+00:00"
+  },
+  {
+   "kind": "gpu_budget",
+   "key": "Задача 13",
+   "runs": 24,
+   "seconds": 2815.38,
+   "hours": 0.782,
+   "limit_hours": 6,
+   "exceeded": false,
+   "exceeded_twice": false,
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:18:15.680812+00:00"
+  },
+  {
+   "kind": "runs",
+   "key": "outputs/nir2/eval/runs.json",
+   "sha256": "852f29ec3d69ec4e4868309b82d37ead84487e851a2adcc4f38e3be26669fcd3",
+   "task": "Задача 13",
+   "recorded_at_utc": "2026-09-29T15:18:15.680812+00:00"
   }
  ]
 }

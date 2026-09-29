@@ -56,6 +56,7 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 ```powershell
 .venv\Scripts\python.exe scripts/nir2_eval.py suites   # Задача 11: генератор S2/S3 и наборы на обоих корпусах -> outputs/nir2/eval/
 .venv\Scripts\python.exe scripts/nir2_eval.py sources  # Задача 12: допущенные модели на исходных вопросах (GPU) -> outputs/nir2/eval/sources.json
+.venv\Scripts\python.exe scripts/nir2_eval.py runs     # Задача 13: допущенные модели на наборах S2 и S3 (GPU) -> outputs/nir2/eval/runs/, runs.json
 ```
 
 Прогоны и сводки регистрируются в `addenda` манифеста НИР-2 один раз. При повторном запуске готовые шаги не повторяются, а остановленный прогон продолжается.

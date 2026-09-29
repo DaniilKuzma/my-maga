@@ -12,6 +12,12 @@ sources — Задача 12 (protocol §6): every model admitted to a corpus on 
          sources (research/NIR2.md §6.2-6.4) per model with bootstrap intervals over the source contexts of the
          corpus (the settings of nir2/metrics.py), the share of empty answers, what the model may have seen in
          training (its model.json) -> outputs/nir2/eval/sources.json and one "sources" entry in the addenda.
+runs    — Задача 13 (protocol §6): every admitted model on the suites S2 and S3 of its corpus on the GPU
+         (nir2_run.py --kind suite; the layers D and B come from the S2 run) -> outputs/nir2/eval/runs/<corpus>/
+         <model>/<S2|S3>/; each run -> one "run" entry in the addenda as soon as it is complete. Tests and tests
+         with a correct source per layer (the denominators, no violation counts) and the GPU time of all
+         registered runs against the budget of the protocol -> outputs/nir2/eval/runs.json and a "gpu_budget"
+         entry in the addenda.
 Only counts are printed and written: the texts of the eval part are not looked at before Задача 15.
 Steps with finished outputs are not repeated; suites are built once into a new directory.
 """
@@ -324,10 +330,69 @@ def sources():
     return document
 
 
+def denominators(directory):
+    """Tests and tests with a correct source per layer of one suite run (no violation counts)."""
+    result = {}
+    with (directory / "predictions.jsonl").open(encoding="utf8") as stream:
+        for row in map(json.loads, stream):
+            for layer in row["layers"]:
+                counts = result.setdefault(layer, {"tests": 0, "source_correct": 0})
+                counts["tests"] += 1
+                counts["source_correct"] += bool(row["source_correct"])
+    return {layer: result[layer] for layer in ("ALLOW", "DEFER", "B") if layer in result}
+
+
+def gpu_budget():
+    """GPU seconds of every registered run against the budget of the protocol (§6)."""
+    manifest = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))
+    runs = [e for e in manifest["addenda"] if e.get("kind") == "run"]
+    seconds = round(sum(e["seconds"] for e in runs), 2)
+    limit = protocol.PROTOCOL_SETTINGS["gpu_budget_hours"]
+    return {"runs": len(runs), "seconds": seconds, "hours": round(seconds / 3600, 3), "limit_hours": limit,
+            "exceeded": seconds > limit * 3600, "exceeded_twice": seconds > 2 * limit * 3600}
+
+
+def suite_runs():
+    frozen = frozen_intact()
+    counts = json.loads((OUTPUT / "suites/counts.json").read_text(encoding="utf8"))
+    document = {"schema": "nir2_eval_runs", "protocol": "research/nir2_protocol.md §6 (Задача 13)",
+                "frozen_sha256": frozen, "note": "denominators only; the analysis is Задача 14", "corpora": {}}
+    for corpus in INPUTS:
+        paths = {name: suite_dir(corpus, name) / "suite.jsonl" for name in SUITES}
+        for name, path in paths.items():
+            if digest(path.read_bytes()) != counts["corpora"][corpus][name]["suite_sha256"]:
+                raise SystemExit(f"{path} differs from the suite registered in Задача 11")
+        document["corpora"][corpus] = {}
+        for model in admitted_models(corpus):
+            document["corpora"][corpus][model] = {}
+            for name, path in paths.items():
+                directory = run_model(corpus, model, "suite", name, path.relative_to(ROOT))
+                entry = run_entry(directory, name)
+                add_addenda([{"kind": "run", "key": f"{corpus}/{model}/{name}", **entry}], "Задача 13")
+                document["corpora"][corpus][model][name] = {
+                    "path": entry["path"], "predictions_sha256": entry["predictions_sha256"],
+                    "seconds": entry["seconds"], "model_calls": entry["model_calls"],
+                    "layers": denominators(directory)}
+    document["gpu_budget"] = gpu_budget()
+    path = OUTPUT / "runs.json"
+    write_atomic(path, json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+    add_addenda([{"kind": "gpu_budget", "key": "Задача 13", **document["gpu_budget"]},
+                 {"kind": "runs", "key": "outputs/nir2/eval/runs.json", "sha256": digest(path.read_bytes())}],
+                "Задача 13")
+    return document
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["suites", "sources"])
+    cli.add_argument("command", choices=["suites", "sources", "runs"])
     command = cli.parse_args().command
+    if command == "runs":
+        document = suite_runs()
+        print(json.dumps({"gpu_budget": document["gpu_budget"],
+                          **{c: {m: {n: {"seconds": r["seconds"], "S2_layers": r["layers"]} if n == "S2" else
+                                     {"seconds": r["seconds"]} for n, r in v.items()} for m, v in data.items()}
+                             for c, data in document["corpora"].items()}}, ensure_ascii=False, indent=1))
+        return
     if command == "sources":
         document = sources()
         print(json.dumps({c: {m: {k: v[k]["value"] for k in ("em", "f1", "correct_share", "empty_share")}

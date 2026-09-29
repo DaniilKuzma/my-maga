@@ -1,0 +1,356 @@
+{
+ "schema": "nir2_eval_runs",
+ "protocol": "research/nir2_protocol.md §6 (Задача 13)",
+ "frozen_sha256": "821dfd931916c71ccbcc2c1e8f12c37c4fd7136d1b32b3e5360761df171eba98",
+ "note": "denominators only; the analysis is Задача 14",
+ "corpora": {
+  "sberquad_val_eval": {
+   "mbert_squad1": {
+    "S2": {
+     "path": "outputs/nir2/eval/runs/sberquad_val_eval/mbert_squad1/S2",
+     "predictions_sha256": "a3c94de2a97e0dfc7c2ba10baceea738641fecbd9c0aa6be31ccbff203b670d1",
+     "seconds": 188.29,
+     "model_calls": 5035,
+     "layers": {
+      "ALLOW": {
+       "tests": 680,
+       "source_correct": 370
+      },
+      "DEFER": {
+       "tests": 662,
+       "source_correct": 402
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct": 3082
+      }
+     }
+    },
+    "S3": {
+     "path": "outputs/nir2/eval/runs/sberquad_val_eval/mbert_squad1/S3",
+     "predictions_sha256": "f7ad440a956e8470ab82901837db8666667ca9f785123aa1f7fbb799eb5e9086",
+     "seconds": 0.0,
+     "model_calls": 0,
+     "layers": {
+      "ALLOW": {
+       "tests": 642,
+       "source_correct": 346
+      },
+      "DEFER": {
+       "tests": 598,
+       "source_correct": 357
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct": 3082
+      }
+     }
+    }
+   },
+   "xlmr_large_squad2": {
+    "S2": {
+     "path": "outputs/nir2/eval/runs/sberquad_val_eval/xlmr_large_squad2/S2",
+     "predictions_sha256": "da7b28ea9a7dc2a7a0f2715facb866b6e316dc91838728a84c3e0744a6266d2a",
+     "seconds": 588.72,
+     "model_calls": 5035,
+     "layers": {
+      "ALLOW": {
+       "tests": 680,
+       "source_correct": 412
+      },
+      "DEFER": {
+       "tests": 662,
+       "source_correct": 403
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct": 3226
+      }
+     }
+    },
+    "S3": {
+     "path": "outputs/nir2/eval/runs/sberquad_val_eval/xlmr_large_squad2/S3",
+     "predictions_sha256": "47c1abfd6830432a15cb1e2aedb8aa6ef42c17463149dcdc6b0432cd1016286a",
+     "seconds": 0.0,
+     "model_calls": 0,
+     "layers": {
+      "ALLOW": {
+       "tests": 642,
+       "source_correct": 383
+      },
+      "DEFER": {
+       "tests": 598,
+       "source_correct": 360
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct": 3226
+      }
+     }
+    }
+   },
+   "mdeberta_squad2": {
+    "S2": {
+     "path": "outputs/nir2/eval/runs/sberquad_val_eval/mdeberta_squad2/S2",
+     "predictions_sha256": "ac0f6a32ce881d8e0ebe423e0ff75827f0f5d7d9c524f434abe7ecdea767068b",
+     "seconds": 363.28,
+     "model_calls": 5035,
+     "layers": {
+      "ALLOW": {
+       "tests": 680,
+       "source_correct": 392
+      },
+      "DEFER": {
+       "tests": 662,
+       "source_correct": 407
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct": 3233
+      }
+     }
+    },
+    "S3": {
+     "path": "outputs/nir2/eval/runs/sberquad_val_eval/mdeberta_squad2/S3",
+     "predictions_sha256": "0147d2a66980c7c14c0a8598194c50fd6eca3bf0bafb7697b9a57445520b92ab",
+     "seconds": 0.0,
+     "model_calls": 0,
+     "layers": {
+      "ALLOW": {
+       "tests": 642,
+       "source_correct": 365
+      },
+      "DEFER": {
+       "tests": 598,
+       "source_correct": 361
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct": 3233
+      }
+     }
+    }
+   },
+   "mbert_tydiqa": {
+    "S2": {
+     "path": "outputs/nir2/eval/runs/sberquad_val_eval/mbert_tydiqa/S2",
+     "predictions_sha256": "ea404a8a3c3ac7d115a5b52a81b9ed8fc3168376f2edea80c2a62f5aae339683",
+     "seconds": 181.13,
+     "model_calls": 5035,
+     "layers": {
+      "ALLOW": {
+       "tests": 680,
+       "source_correct": 321
+      },
+      "DEFER": {
+       "tests": 662,
+       "source_correct": 344
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct": 2624
+      }
+     }
+    },
+    "S3": {
+     "path": "outputs/nir2/eval/runs/sberquad_val_eval/mbert_tydiqa/S3",
+     "predictions_sha256": "68629283bf7a2136e3fd0c492807b767e4e74da3c336d3a0fca89259fabdab38",
+     "seconds": 0.0,
+     "model_calls": 0,
+     "layers": {
+      "ALLOW": {
+       "tests": 642,
+       "source_correct": 296
+      },
+      "DEFER": {
+       "tests": 598,
+       "source_correct": 305
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct": 2624
+      }
+     }
+    }
+   }
+  },
+  "xquad_ru": {
+   "mbert_squad1": {
+    "S2": {
+     "path": "outputs/nir2/eval/runs/xquad_ru/mbert_squad1/S2",
+     "predictions_sha256": "89421a8255336313458de3330ab2cd99afd122a483214ffcc5138d494e304f63",
+     "seconds": 0.0,
+     "model_calls": 0,
+     "layers": {
+      "ALLOW": {
+       "tests": 430,
+       "source_correct": 259
+      },
+      "DEFER": {
+       "tests": 453,
+       "source_correct": 270
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct": 2001
+      }
+     }
+    },
+    "S3": {
+     "path": "outputs/nir2/eval/runs/xquad_ru/mbert_squad1/S3",
+     "predictions_sha256": "54137554bf9a060f809d23d2b86d102de5d92bf4c32a057f9ccb2c97ff1cdbb5",
+     "seconds": 0.0,
+     "model_calls": 0,
+     "layers": {
+      "ALLOW": {
+       "tests": 404,
+       "source_correct": 237
+      },
+      "DEFER": {
+       "tests": 402,
+       "source_correct": 237
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct": 2001
+      }
+     }
+    }
+   },
+   "xlmr_large_squad2": {
+    "S2": {
+     "path": "outputs/nir2/eval/runs/xquad_ru/xlmr_large_squad2/S2",
+     "predictions_sha256": "dd78f7b44f1ee9b09a1d565db96d69ec0ef536d73fd597237eecf4287c928d98",
+     "seconds": 149.01,
+     "model_calls": 3186,
+     "layers": {
+      "ALLOW": {
+       "tests": 430,
+       "source_correct": 266
+      },
+      "DEFER": {
+       "tests": 453,
+       "source_correct": 281
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct": 2069
+      }
+     }
+    },
+    "S3": {
+     "path": "outputs/nir2/eval/runs/xquad_ru/xlmr_large_squad2/S3",
+     "predictions_sha256": "04754b099e3c933200ed03ffcbf1743e461306cdfb71695ac43459f75ada643d",
+     "seconds": 0.0,
+     "model_calls": 0,
+     "layers": {
+      "ALLOW": {
+       "tests": 404,
+       "source_correct": 245
+      },
+      "DEFER": {
+       "tests": 402,
+       "source_correct": 247
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct": 2069
+      }
+     }
+    }
+   },
+   "mdeberta_squad2": {
+    "S2": {
+     "path": "outputs/nir2/eval/runs/xquad_ru/mdeberta_squad2/S2",
+     "predictions_sha256": "cbe0cd98c34d543db731d43cabafdcadc619fa9529dcc44acccd5c7bb446ac7f",
+     "seconds": 45.79,
+     "model_calls": 3186,
+     "layers": {
+      "ALLOW": {
+       "tests": 430,
+       "source_correct": 262
+      },
+      "DEFER": {
+       "tests": 453,
+       "source_correct": 266
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct": 1943
+      }
+     }
+    },
+    "S3": {
+     "path": "outputs/nir2/eval/runs/xquad_ru/mdeberta_squad2/S3",
+     "predictions_sha256": "6370a1e5fc9954609b63ed54cb1351e83be9b79a6610d928c94cc116088a5efb",
+     "seconds": 0.0,
+     "model_calls": 0,
+     "layers": {
+      "ALLOW": {
+       "tests": 404,
+       "source_correct": 241
+      },
+      "DEFER": {
+       "tests": 402,
+       "source_correct": 233
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct": 1943
+      }
+     }
+    }
+   },
+   "xlmr_large_sberquad": {
+    "S2": {
+     "path": "outputs/nir2/eval/runs/xquad_ru/xlmr_large_sberquad/S2",
+     "predictions_sha256": "ed4c5ce1b8a8dd7a04d0391f324669ef300051794066d60767f249ff5af06f1a",
+     "seconds": 70.93,
+     "model_calls": 3186,
+     "layers": {
+      "ALLOW": {
+       "tests": 430,
+       "source_correct": 233
+      },
+      "DEFER": {
+       "tests": 453,
+       "source_correct": 266
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct": 1874
+      }
+     }
+    },
+    "S3": {
+     "path": "outputs/nir2/eval/runs/xquad_ru/xlmr_large_sberquad/S3",
+     "predictions_sha256": "ef602a78d13911ba34e2ea277911b77ffcb5bd0fb2eb599320491fa1b8d59b1b",
+     "seconds": 0.0,
+     "model_calls": 0,
+     "layers": {
+      "ALLOW": {
+       "tests": 404,
+       "source_correct": 219
+      },
+      "DEFER": {
+       "tests": 402,
+       "source_correct": 240
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct": 1874
+      }
+     }
+    }
+   }
+  }
+ },
+ "gpu_budget": {
+  "runs": 24,
+  "seconds": 2815.38,
+  "hours": 0.782,
+  "limit_hours": 6,
+  "exceeded": false,
+  "exceeded_twice": false
+ }
+}

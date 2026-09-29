@@ -1283,3 +1283,19 @@
 Тесты: 385 OK; `main_experiment.py verify`, `nir2_data.py verify`, `nir2_protocol.py verify` — intact.
 Вопросы пользователю: нет.
 До завершения НИР-2 осталось ≈36%
+
+## Задача 13. Модели на наборах — 29.09.2026
+Статус: закрыта
+Сделано: в `scripts/nir2_eval.py` добавлена команда `runs` (`code_revision` в `addenda`). Каждая допущенная модель прогнана на наборах S2 и S3 своего корпуса на GPU; слои D и B — из прогона на S2, как в протоколе §6. Перед прогоном хеши наборов сверены с Задачей 11. 16 прогонов записаны в `addenda` сразу по завершении, затем записаны время GPU против бюджета (`gpu_budget`) и хеш `outputs/nir2/eval/runs.json`. В `runs.json` — только знаменатели по слоям, доли нарушений не считались (Задача 14). Раздел `research/NIR2.md` §22 (§23 — состояние), команда в `TESTING.md`, тесты `tests/test_nir2_eval.py` (+4).
+Не сделано и почему: анализ (доли нарушений, типы, трудные тесты) — Задача 14 по протоколу.
+Файлы: `scripts/nir2_eval.py`, `tests/test_nir2_eval.py`, `outputs/nir2/eval/runs/*/*/{S2,S3}/{run.json,predictions.jsonl}`, `outputs/nir2/eval/runs.json`, `research/nir2_manifest.json` (`addenda`), `research/NIR2.md`, `TESTING.md`, `PLAN_NIR2.md`.
+Ключевые числа:
+- тестов с верным исходником на слое S2: SberQuAD eval — 370 / 412 / 392 / 321 (`mbert_squad1` / `xlmr_large_squad2` / `mdeberta_squad2` / `mbert_tydiqa`); XQuAD — 259 / 266 / 262 / 233 (`mbert_squad1` / `xlmr_large_squad2` / `mdeberta_squad2` / `xlmr_large_sberquad`); знаменатели всех слоёв ≥ 219;
+- 16 прогонов — 26,5 мин GPU при занятой видеокарте;
+- весь эксперимент — 0,78 ч из 6 ч, бюджет не превышен;
+- S3 и `mbert_squad1` на XQuAD — целиком из кэша (тесты XQuAD совпали с набором сверки с пилотом);
+- исключённый контекст `mbert_tydiqa` тестов не содержит.
+
+Тесты: 389 OK; `main_experiment.py verify`, `nir2_data.py verify`, `nir2_protocol.py verify` — intact.
+Вопросы пользователю: нет.
+До завершения НИР-2 осталось ≈27%
