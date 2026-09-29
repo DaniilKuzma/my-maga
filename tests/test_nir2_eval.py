@@ -52,6 +52,56 @@ class RegisterTest(unittest.TestCase):
         self.assertEqual(evaluation.GENERATOR[evaluation.GENERATOR.index("--positions") + 1], "clause")
 
 
+class RunsTest(unittest.TestCase):
+    def test_addenda_register_once(self):
+        with tempfile.TemporaryDirectory() as name:
+            manifest = Path(name) / "manifest.json"
+            manifest.write_text(json.dumps({"addenda": [{"kind": "suites"}]}), encoding="utf8")
+            entry = {"kind": "run", "key": "xquad_ru/m/sources", "predictions_sha256": "a"}
+            with mock.patch.object(protocol, "MANIFEST", manifest):
+                self.assertEqual(len(evaluation.add_addenda([entry], "Задача 12")), 1)
+                self.assertEqual(evaluation.add_addenda([entry], "Задача 12"), [])
+                with self.assertRaises(SystemExit):
+                    evaluation.add_addenda([{**entry, "predictions_sha256": "b"}], "Задача 12")
+            addenda = json.loads(manifest.read_text(encoding="utf8"))["addenda"]
+            self.assertEqual([(e["kind"], e.get("task")) for e in addenda], [("suites", None), ("run", "Задача 12")])
+
+    def test_source_metrics(self):
+        contexts = ["один", "два", "три"]
+        rows = [{"id": str(i), "context": c, "question": "q", "answers": {"text": ["x"], "answer_start": [0]}}
+                for i, c in enumerate(contexts + ["один"])]
+        scores = [(1, 1.0, True, False), (0, 0.5, False, False), (0, 0.0, False, True), (0, 0.9, True, False)]
+        predictions = [{"id": r["id"], "context_cluster": digest(r["context"]),
+                        "source_prediction": {"empty": empty, "start": -1 if empty else 0},
+                        "source_em": em, "source_f1": f1, "source_correct": correct}
+                       for r, (em, f1, correct, empty) in zip(rows, scores)]
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "in.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
+                                           encoding="utf8")
+            (root / "run").mkdir()
+            (root / "run/predictions.jsonl").write_text("".join(json.dumps(p) + "\n" for p in predictions),
+                                                        encoding="utf8")
+            with mock.patch.dict(evaluation.INPUTS, {"xquad_ru": str(root / "in.jsonl")}):
+                result = evaluation.source_metrics("xquad_ru", {"mbert_squad1": root / "run"}, count=200)
+        self.assertEqual((result["questions_in_corpus"], result["contexts_in_corpus"]), (4, 3))
+        model = result["models"]["mbert_squad1"]
+        self.assertEqual((model["questions"], model["contexts"], model["correct"]), (4, 3, 2))
+        self.assertEqual(model["em"]["value"], 0.25)
+        self.assertEqual(model["f1"]["value"], 0.6)
+        self.assertEqual(model["correct_share"]["value"], 0.5)
+        self.assertEqual(model["empty_share"]["value"], 0.25)
+        low, high = model["f1"]["ci95"]
+        self.assertTrue(0 <= low <= 0.6 <= high <= 1)
+        self.assertIn("SQuAD v1.1", model["finetuning_data"])
+
+    def test_admitted_models_follow_the_protocol(self):
+        self.assertEqual(evaluation.admitted_models("sberquad_val_eval"),
+                         ["mbert_squad1", "xlmr_large_squad2", "mdeberta_squad2", "mbert_tydiqa"])
+        self.assertEqual(evaluation.admitted_models("xquad_ru"),
+                         ["mbert_squad1", "xlmr_large_squad2", "mdeberta_squad2", "xlmr_large_sberquad"])
+
+
 @unittest.skipUnless(COUNTS.exists(), "eval suites not built (python scripts/nir2_eval.py suites)")
 class SuitesTest(unittest.TestCase):
     @classmethod
@@ -100,6 +150,46 @@ class SuitesTest(unittest.TestCase):
             self.assertEqual(overlap["both"] + overlap["S2_not_S3"], overlap["S2_allow"])
             self.assertLessEqual(set(overlap["S2_not_S3_by_guard"]), set(attachment.GUARDS))
             self.assertEqual(data["S2"]["tests"], data["S3"]["tests"])
+
+
+SOURCES = evaluation.OUTPUT / "sources.json"
+
+
+@unittest.skipUnless(SOURCES.exists(), "source runs not done (python scripts/nir2_eval.py sources)")
+class SourcesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.document = json.loads(SOURCES.read_text(encoding="utf8"))
+        cls.addenda = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))["addenda"]
+
+    def test_every_admitted_run_is_registered(self):
+        runs = {e["key"]: e for e in self.addenda if e.get("kind") == "run"}
+        for corpus in evaluation.INPUTS:
+            for model in evaluation.admitted_models(corpus):
+                entry = runs[f"{corpus}/{model}/sources"]
+                directory = evaluation.run_dir(corpus, model, "sources")
+                self.assertEqual(entry["predictions_sha256"], digest((directory / "predictions.jsonl").read_bytes()))
+                self.assertEqual(entry["answer_devices"], ["cuda"])
+                self.assertEqual(entry["items"], self.document["corpora"][corpus]["questions_in_corpus"])
+            self.assertEqual(set(self.document["corpora"][corpus]["models"]), set(evaluation.admitted_models(corpus)))
+        summary = [e for e in self.addenda if e.get("kind") == "sources"]
+        self.assertEqual(len(summary), 1)
+        self.assertEqual(summary[0]["sha256"], digest(SOURCES.read_bytes()))
+
+    def test_admission_and_exclusions(self):
+        sberquad = self.document["corpora"]["sberquad_val_eval"]
+        self.assertEqual((sberquad["questions_in_corpus"], sberquad["contexts_in_corpus"]), (3139, 2468))
+        self.assertEqual(sberquad["models"]["mbert_tydiqa"]["dropped_excluded_contexts"], 2)
+        self.assertEqual(sberquad["models"]["mbert_tydiqa"]["contexts"], 2467)
+        self.assertNotIn("xlmr_large_sberquad", sberquad["models"])
+        self.assertNotIn("mbert_tydiqa", self.document["corpora"]["xquad_ru"]["models"])
+        for data in self.document["corpora"].values():
+            for model in data["models"].values():
+                for measure in ("em", "f1", "correct_share", "empty_share"):
+                    low, high = model[measure]["ci95"]
+                    self.assertLessEqual(low, model[measure]["value"])
+                    self.assertLessEqual(model[measure]["value"], high)
+                self.assertLessEqual(model["em"]["value"], model["correct_share"]["value"])
 
 
 if __name__ == "__main__":

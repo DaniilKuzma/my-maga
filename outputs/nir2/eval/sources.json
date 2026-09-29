@@ -1,0 +1,342 @@
+{
+ "schema": "nir2_eval_sources",
+ "protocol": "research/nir2_protocol.md §6 (Задача 12)",
+ "definitions": "research/NIR2.md §6.2-6.4: norm, EM and F1 over the source answers, correct = EM or F1 >= 0.8; empty = empty answer or abstention",
+ "bootstrap": {
+  "unit": "source context",
+  "resamples": 10000,
+  "seed": 20260924,
+  "interval": "percentile 95%"
+ },
+ "frozen_sha256": "821dfd931916c71ccbcc2c1e8f12c37c4fd7136d1b32b3e5360761df171eba98",
+ "corpora": {
+  "sberquad_val_eval": {
+   "questions_in_corpus": 3139,
+   "contexts_in_corpus": 2468,
+   "models": {
+    "mbert_squad1": {
+     "questions": 3139,
+     "contexts": 2468,
+     "dropped_excluded_contexts": 0,
+     "correct": 1813,
+     "em": {
+      "value": 0.41,
+      "ci95": [
+       0.3921,
+       0.4279
+      ]
+     },
+     "f1": {
+      "value": 0.7285,
+      "ci95": [
+       0.7171,
+       0.74
+      ]
+     },
+     "correct_share": {
+      "value": 0.5776,
+      "ci95": [
+       0.5594,
+       0.5954
+      ]
+     },
+     "empty_share": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "abstains": false,
+     "finetuning_data": "SQuAD v1.1 train (card: 'Multilingual BERT fine-tuned on SQuADv1.1'; ARCD and XQuAD are listed in the card metadata but reported as zero-shot evaluation)",
+     "may_have_seen": "Wikipedia of many languages in mBERT pretraining (no QA labels); SQuAD v1.1 train. XQuAD is a translation of SQuAD v1.1 dev, not train. Model of the NIR-1 pilot",
+     "excluded_contexts": {},
+     "predictions_sha256": "1be5776712120c18c4d7ca9bda8c7d04013d3844f6ebf4fcc409fc32f3a7a0bb"
+    },
+    "xlmr_large_squad2": {
+     "questions": 3139,
+     "contexts": 2468,
+     "dropped_excluded_contexts": 0,
+     "correct": 1936,
+     "em": {
+      "value": 0.4342,
+      "ci95": [
+       0.4167,
+       0.4524
+      ]
+     },
+     "f1": {
+      "value": 0.7487,
+      "ci95": [
+       0.7375,
+       0.7598
+      ]
+     },
+     "correct_share": {
+      "value": 0.6168,
+      "ci95": [
+       0.5994,
+       0.634
+      ]
+     },
+     "empty_share": {
+      "value": 0.0707,
+      "ci95": [
+       0.062,
+       0.0799
+      ]
+     },
+     "abstains": true,
+     "finetuning_data": "SQuAD 2.0 train (card: 'Training data: SQuAD 2.0'; eval: SQuAD dev, German MLQA, German XQuAD)",
+     "may_have_seen": "CommonCrawl CC-100 in XLM-R pretraining (may contain the Wikipedia texts of SberQuAD and XQuAD, no QA labels); SQuAD 2.0 train. German XQuAD used for evaluation only",
+     "excluded_contexts": {},
+     "predictions_sha256": "3138862afc1eccd5cdc19c39d7c453291d1039cc6c6e2fb36a3bf5b134262265"
+    },
+    "mdeberta_squad2": {
+     "questions": 3139,
+     "contexts": 2468,
+     "dropped_excluded_contexts": 0,
+     "correct": 1947,
+     "em": {
+      "value": 0.439,
+      "ci95": [
+       0.421,
+       0.4571
+      ]
+     },
+     "f1": {
+      "value": 0.7606,
+      "ci95": [
+       0.7498,
+       0.7711
+      ]
+     },
+     "correct_share": {
+      "value": 0.6203,
+      "ci95": [
+       0.6028,
+       0.638
+      ]
+     },
+     "empty_share": {
+      "value": 0.0519,
+      "ci95": [
+       0.0444,
+       0.0601
+      ]
+     },
+     "abstains": true,
+     "finetuning_data": "SQuAD 2.0 (card metadata: squad_v2; base microsoft/mdeberta-v3-base)",
+     "may_have_seen": "CC-100 in mDeBERTa pretraining (no QA labels); SQuAD 2.0 train",
+     "excluded_contexts": {},
+     "predictions_sha256": "03e04258bd0fddfb68b836349fb263a81a48945399555d4ee7a6f2efe96dc7c0"
+    },
+    "mbert_tydiqa": {
+     "questions": 3137,
+     "contexts": 2467,
+     "dropped_excluded_contexts": 2,
+     "correct": 1603,
+     "em": {
+      "value": 0.3612,
+      "ci95": [
+       0.3437,
+       0.3786
+      ]
+     },
+     "f1": {
+      "value": 0.6892,
+      "ci95": [
+       0.6775,
+       0.7011
+      ]
+     },
+     "correct_share": {
+      "value": 0.511,
+      "ci95": [
+       0.4925,
+       0.529
+      ]
+     },
+     "empty_share": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "abstains": false,
+     "finetuning_data": "TyDi QA GoldP train, 9 languages including Russian (card: run_squad.py --train_file train.json --predict_file dev.json; dev results incl. Russian 1079 questions, eval_resuts.txt total 5326); base mrm8488/bert-multi-cased-finetuned-xquadv1 was fine-tuned on XQuAD (all languages, incl. Russian)",
+     "may_have_seen": "XQuAD (base model) — excluded from XQuAD metrics; Russian TyDi QA GoldP train (5743 passages): 1 passage equals a context of sberquad_val_eval (2 questions), excluded for this model (outputs/nir2/models/tydiqa_overlap.json); mBERT pretraining Wikipedia",
+     "excluded_contexts": {
+      "sberquad_val_eval": [
+       "8bf7f9628c15df3a669afcda7abf30054add9504be833be8374f271e8963ddde"
+      ]
+     },
+     "predictions_sha256": "db592899867d1b058b37a34635bbbc6195c7cda975f04469388f0c7ee7fbdbd6"
+    }
+   }
+  },
+  "xquad_ru": {
+   "questions_in_corpus": 1190,
+   "contexts_in_corpus": 240,
+   "models": {
+    "mbert_squad1": {
+     "questions": 1190,
+     "contexts": 240,
+     "dropped_excluded_contexts": 0,
+     "correct": 731,
+     "em": {
+      "value": 0.5496,
+      "ci95": [
+       0.5168,
+       0.5823
+      ]
+     },
+     "f1": {
+      "value": 0.7109,
+      "ci95": [
+       0.685,
+       0.7373
+      ]
+     },
+     "correct_share": {
+      "value": 0.6143,
+      "ci95": [
+       0.5816,
+       0.6467
+      ]
+     },
+     "empty_share": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "abstains": false,
+     "finetuning_data": "SQuAD v1.1 train (card: 'Multilingual BERT fine-tuned on SQuADv1.1'; ARCD and XQuAD are listed in the card metadata but reported as zero-shot evaluation)",
+     "may_have_seen": "Wikipedia of many languages in mBERT pretraining (no QA labels); SQuAD v1.1 train. XQuAD is a translation of SQuAD v1.1 dev, not train. Model of the NIR-1 pilot",
+     "excluded_contexts": {},
+     "predictions_sha256": "801c6654ddae9491b897997e9dc5d4050d6144396491a5a1666ced7b0283a85c"
+    },
+    "xlmr_large_squad2": {
+     "questions": 1190,
+     "contexts": 240,
+     "dropped_excluded_contexts": 0,
+     "correct": 740,
+     "em": {
+      "value": 0.5538,
+      "ci95": [
+       0.5225,
+       0.5849
+      ]
+     },
+     "f1": {
+      "value": 0.7054,
+      "ci95": [
+       0.6799,
+       0.7312
+      ]
+     },
+     "correct_share": {
+      "value": 0.6218,
+      "ci95": [
+       0.5926,
+       0.6516
+      ]
+     },
+     "empty_share": {
+      "value": 0.1387,
+      "ci95": [
+       0.1169,
+       0.1603
+      ]
+     },
+     "abstains": true,
+     "finetuning_data": "SQuAD 2.0 train (card: 'Training data: SQuAD 2.0'; eval: SQuAD dev, German MLQA, German XQuAD)",
+     "may_have_seen": "CommonCrawl CC-100 in XLM-R pretraining (may contain the Wikipedia texts of SberQuAD and XQuAD, no QA labels); SQuAD 2.0 train. German XQuAD used for evaluation only",
+     "excluded_contexts": {},
+     "predictions_sha256": "0858d890d115f5d187c1ec7d330ce7544c61087e780bb83fb599ba109aff7a2a"
+    },
+    "mdeberta_squad2": {
+     "questions": 1190,
+     "contexts": 240,
+     "dropped_excluded_contexts": 0,
+     "correct": 707,
+     "em": {
+      "value": 0.5437,
+      "ci95": [
+       0.5106,
+       0.5774
+      ]
+     },
+     "f1": {
+      "value": 0.6857,
+      "ci95": [
+       0.6573,
+       0.7132
+      ]
+     },
+     "correct_share": {
+      "value": 0.5941,
+      "ci95": [
+       0.5615,
+       0.627
+      ]
+     },
+     "empty_share": {
+      "value": 0.1471,
+      "ci95": [
+       0.1261,
+       0.1693
+      ]
+     },
+     "abstains": true,
+     "finetuning_data": "SQuAD 2.0 (card metadata: squad_v2; base microsoft/mdeberta-v3-base)",
+     "may_have_seen": "CC-100 in mDeBERTa pretraining (no QA labels); SQuAD 2.0 train",
+     "excluded_contexts": {},
+     "predictions_sha256": "06b4af0c9398c2e20c66501d86190a9f6a2e205d1a5a46a510466290fad48345"
+    },
+    "xlmr_large_sberquad": {
+     "questions": 1190,
+     "contexts": 240,
+     "dropped_excluded_contexts": 0,
+     "correct": 693,
+     "em": {
+      "value": 0.4479,
+      "ci95": [
+       0.4193,
+       0.4765
+      ]
+     },
+     "f1": {
+      "value": 0.7065,
+      "ci95": [
+       0.6833,
+       0.7296
+      ]
+     },
+     "correct_share": {
+      "value": 0.5824,
+      "ci95": [
+       0.5526,
+       0.6127
+      ]
+     },
+     "empty_share": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "abstains": false,
+     "finetuning_data": "SQuAD + SberQuAD (card); SberQuAD split not stated. The card reports SberQuAD F1 84.3 / EM 65.3 without naming the split",
+     "may_have_seen": "SberQuAD validation questions by the membership check; SQuAD. SQuAD version not stated; treated as without abstention",
+     "excluded_contexts": {},
+     "predictions_sha256": "018e28015eba1eab5e5a00e7547d31c0928f6855eb3615bc0a2537e185b7f088"
+    }
+   }
+  }
+ }
+}

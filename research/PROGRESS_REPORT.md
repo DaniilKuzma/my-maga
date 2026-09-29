@@ -1267,3 +1267,19 @@
 Тесты: 380 OK; `main_experiment.py verify`, `nir2_data.py verify`, `nir2_protocol.py verify` — intact.
 Вопросы пользователю: нет.
 До завершения НИР-2 осталось ≈41%
+
+## Задача 12. Модели на исходниках — 29.09.2026
+Статус: закрыта
+Сделано: в `scripts/nir2_eval.py` добавлена команда `sources` (в `addenda` манифеста НИР-2 — `code_revision`). Каждая допущенная модель прогнана на всех вопросах своего корпуса на GPU (`nir2_run.py --kind sources`); 8 прогонов записаны в `addenda` (записи `run`: модель, revision, вход, хеш предсказаний, устройство, время). EM, F1, доля верных исходников и доля пустых ответов с бутстреп-интервалами по контекстам (настройки `nir2/metrics.py`) → `outputs/nir2/eval/sources.json` (запись `sources` в `addenda`). Для каждой модели записано, что она могла видеть при обучении (поле `may_have_seen` её `model.json`). Раздел `research/NIR2.md` §21 (§22 — состояние), команда в `TESTING.md`, тесты `tests/test_nir2_eval.py` (+6). Ошибка по ходу: в первой версии скрипта тип входа прогона перезаписывал метку записи (`kind: sources` вместо `run`). Исправлено до коммита: код — новой `code_revision`, метки восьми записей — на месте, тип входа — в поле `input_kind`. Повторный запуск прошёл без новых прогонов и записей, сводка побайтно та же.
+Не сделано и почему: разности между моделями на исходниках не считались — в правила чтения протокола они не входят. С опубликованными метриками значения не сверялись: нормализация §6.2 отличается от официального скрипта SQuAD.
+Файлы: `scripts/nir2_eval.py`, `tests/test_nir2_eval.py`, `outputs/nir2/eval/runs/*/*/sources/{run.json,predictions.jsonl}`, `outputs/nir2/eval/sources.json`, `research/nir2_manifest.json` (`addenda`), `research/NIR2.md`, `TESTING.md`, `PLAN_NIR2.md`.
+Ключевые числа:
+- SberQuAD eval (3139 вопросов): доля верных 0,578 / 0,617 / 0,620 / 0,511, F1 0,729 / 0,749 / 0,761 / 0,689 (`mbert_squad1` / `xlmr_large_squad2` / `mdeberta_squad2` / `mbert_tydiqa`);
+- XQuAD (1190 вопросов): доля верных 0,614 / 0,622 / 0,594 / 0,582, F1 0,711 / 0,705 / 0,686 / 0,707 (`mbert_squad1` / `xlmr_large_squad2` / `mdeberta_squad2` / `xlmr_large_sberquad`);
+- SQuAD2-модели отвечают пусто на 5–7 % (SberQuAD eval) и 14–15 % (XQuAD) вопросов;
+- `mbert_tydiqa` — без 1 контекста (2 вопроса);
+- GPU при занятой игрой видеокарте — 20,5 мин.
+
+Тесты: 385 OK; `main_experiment.py verify`, `nir2_data.py verify`, `nir2_protocol.py verify` — intact.
+Вопросы пользователю: нет.
+До завершения НИР-2 осталось ≈36%

@@ -6,6 +6,12 @@ suites — Задача 11 (protocol §3): on each eval corpus the generator S2 
          scripts/check_qa_export.py; the suites (nir2_suite.py) -> outputs/nir2/eval/suites/<corpus>/<S2|S3>/.
          Counters by layer, family, position and reason code, the S2 and S3 overlap, hashes and build errors
          -> outputs/nir2/eval/suites/counts.json and one "suites" entry in the addenda of research/nir2_manifest.json.
+sources — Задача 12 (protocol §6): every model admitted to a corpus on its source questions on the GPU
+         (nir2_run.py --kind sources) -> outputs/nir2/eval/runs/<corpus>/<model>/sources/ (a stopped run is
+         continued with --resume); each run -> one "run" entry in the addenda. EM, F1 and the share of correct
+         sources (research/NIR2.md §6.2-6.4) per model with bootstrap intervals over the source contexts of the
+         corpus (the settings of nir2/metrics.py), the share of empty answers, what the model may have seen in
+         training (its model.json) -> outputs/nir2/eval/sources.json and one "sources" entry in the addenda.
 Only counts are printed and written: the texts of the eval part are not looked at before Задача 15.
 Steps with finished outputs are not repeated; suites are built once into a new directory.
 """
@@ -24,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from nir1.ext import attachment
+from nir2 import metrics, models, runner
 from scripts import nir2_protocol as protocol
 from scripts.audit_sberquad import digest, write_atomic
 
@@ -166,10 +173,15 @@ def register(document_counts):
     return entry
 
 
-def suites():
+def frozen_intact():
     problems = protocol.verify()
     if problems:
         raise SystemExit("the NIR-2 freeze is not intact:\n" + "\n".join(problems))
+    return json.loads(protocol.MANIFEST.read_text(encoding="utf8"))["frozen_sha256"]
+
+
+def suites():
+    frozen_intact()
     steps = OUTPUT / "suites/steps.json"
     log = json.loads(steps.read_text(encoding="utf8")) if steps.exists() else {}
     document = {"schema": "nir2_eval_suites", "protocol": "research/nir2_protocol.md §3",
@@ -189,10 +201,139 @@ def suites():
     return document
 
 
+# ---- model runs (Задача 12, 13) ------------------------------------------------------------------------------
+
+def admitted_models(corpus):
+    return [m for m in models.MODELS if runner.admitted(m, corpus)]
+
+
+def run_dir(corpus, model, name):
+    return OUTPUT / f"runs/{corpus}/{model}/{name}"
+
+
+def run_status(directory):
+    manifest = directory / "run.json"
+    return json.loads(manifest.read_text(encoding="utf8"))["status"] if manifest.exists() else None
+
+
+def run_model(corpus, model, kind, name, source):
+    """One model on one input through nir2_run.py (GPU); a stopped run is continued with --resume."""
+    directory = run_dir(corpus, model, name)
+    status = run_status(directory)
+    if status != "complete":
+        call(["scripts/nir2_run.py", "--model", model, "--corpus", corpus, "--kind", kind, "--input", str(source),
+              "--output", str(directory.relative_to(ROOT)), *(["--resume"] if status else [])])
+        if run_status(directory) != "complete":
+            raise SystemExit(f"{model} on {corpus} {name} stopped before the end; repeat the command to continue")
+    return directory
+
+
+def run_entry(directory, name):
+    """The addenda record of a complete run (protocol §6): model, corpus, input, predictions hash, device, time."""
+    manifest = json.loads((directory / "run.json").read_text(encoding="utf8"))
+    fingerprint, invocations = manifest["fingerprint"], manifest["invocations"]
+    return {"model": fingerprint["model"]["model"], "revision": fingerprint["model"]["revision"],
+            "corpus": fingerprint["corpus"], "input_kind": fingerprint["input_kind"], "name": name,
+            "input": manifest["input_path"], "input_sha256": fingerprint["input_sha256"],
+            "path": directory.relative_to(ROOT).as_posix(), "fingerprint_sha256": manifest["fingerprint_sha256"],
+            "items": manifest["items"], "pairs": manifest["pairs"],
+            "predictions_sha256": manifest["predictions_sha256"], "answer_devices": manifest["answer_devices"],
+            "gpu": sorted({(i["device"] or {}).get("gpu") or "none" for i in invocations}),
+            "invocations": len(invocations), "model_calls": sum(i["model_calls"] for i in invocations),
+            "seconds": round(sum(i["seconds"] for i in invocations), 2)}
+
+
+def add_addenda(entries, task):
+    """Append entries (each with "kind" and "key") unless an entry with that kind and key exists; an existing entry
+    with other content stops the step: a result is registered once."""
+    manifest = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))
+    index = {(e.get("kind"), e.get("key")): e for e in manifest["addenda"]}
+    added = []
+    for entry in entries:
+        old = index.get((entry["kind"], entry["key"]))
+        if old is not None:
+            if {k: old.get(k) for k in entry} != entry:
+                raise SystemExit(f"the addenda already hold a different {entry['kind']} entry {entry['key']}")
+            continue
+        added.append({**entry, "task": task, "recorded_at_utc": datetime.now(timezone.utc).isoformat()})
+    if added:
+        manifest["addenda"].extend(added)
+        write_atomic(protocol.MANIFEST, json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    return added
+
+
+def share(corpus, records, field, base="tests"):
+    """Ratio of two fields over the records with its bootstrap interval over the contexts of the corpus."""
+    import numpy as np
+    numerator, denominator = corpus.vector(records, field), corpus.vector(records, base)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        draws = (corpus.weights @ numerator) / (corpus.weights @ denominator)
+    return {"value": round(float(numerator.sum() / denominator.sum()), metrics.DIGITS),
+            "ci95": metrics.interval(draws)}
+
+
+def source_metrics(corpus_name, directories, seed=metrics.SEED, count=metrics.RESAMPLES):
+    """EM, F1, share of correct sources and of empty answers per admitted model on one corpus."""
+    contexts, questions = set(), 0
+    with (ROOT / INPUTS[corpus_name]).open(encoding="utf8") as stream:
+        for line in stream:
+            if line.strip():
+                contexts.add(digest(json.loads(line)["context"]))
+                questions += 1
+    corpus = metrics.Corpus(contexts, seed, count)
+    result = {"questions_in_corpus": questions, "contexts_in_corpus": len(contexts), "models": {}}
+    for model, directory in directories.items():
+        rows = [json.loads(l) for l in (directory / "predictions.jsonl").read_text(encoding="utf8").splitlines()]
+        if len(rows) != questions:
+            raise SystemExit(f"{model} on {corpus_name}: {len(rows)} predictions for {questions} questions")
+        kept, dropped = metrics.admitted(rows, model, corpus_name)
+        for row in kept:
+            row["empty"] = float(row["source_prediction"]["empty"] or row["source_prediction"]["start"] < 0)
+        record = json.loads(models.record_path(model).read_text(encoding="utf8"))
+        result["models"][model] = {
+            "questions": len(kept), "contexts": len({r["context_cluster"] for r in kept}),
+            "dropped_excluded_contexts": dropped, "correct": sum(r["source_correct"] for r in kept),
+            "em": share(corpus, kept, "source_em"), "f1": share(corpus, kept, "source_f1"),
+            "correct_share": share(corpus, kept, "source_correct"), "empty_share": share(corpus, kept, "empty"),
+            "abstains": record["abstains"], "finetuning_data": record["finetuning_data"],
+            "may_have_seen": record["may_have_seen"], "excluded_contexts": record["excluded_contexts"],
+            "predictions_sha256": digest((directory / "predictions.jsonl").read_bytes())}
+    return result
+
+
+def sources():
+    frozen = frozen_intact()
+    directories, entries = {}, []
+    for corpus, path in INPUTS.items():
+        directories[corpus] = {}
+        for model in admitted_models(corpus):
+            directory = run_model(corpus, model, "sources", "sources", path)
+            directories[corpus][model] = directory
+            entries.append({"kind": "run", "key": f"{corpus}/{model}/sources", **run_entry(directory, "sources")})
+    add_addenda(entries, "Задача 12")
+    document = {"schema": "nir2_eval_sources", "protocol": "research/nir2_protocol.md §6 (Задача 12)",
+                "definitions": "research/NIR2.md §6.2-6.4: norm, EM and F1 over the source answers, correct = EM "
+                               "or F1 >= 0.8; empty = empty answer or abstention",
+                "bootstrap": {"unit": "source context", "resamples": metrics.RESAMPLES, "seed": metrics.SEED,
+                              "interval": "percentile 95%"},
+                "frozen_sha256": frozen, "corpora": {c: source_metrics(c, d) for c, d in directories.items()}}
+    path = OUTPUT / "sources.json"
+    write_atomic(path, json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+    add_addenda([{"kind": "sources", "key": "outputs/nir2/eval/sources.json", "sha256": digest(path.read_bytes())}],
+                "Задача 12")
+    return document
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["suites"])
-    cli.parse_args()
+    cli.add_argument("command", choices=["suites", "sources"])
+    command = cli.parse_args().command
+    if command == "sources":
+        document = sources()
+        print(json.dumps({c: {m: {k: v[k]["value"] for k in ("em", "f1", "correct_share", "empty_share")}
+                              for m, v in data["models"].items()} for c, data in document["corpora"].items()},
+                         ensure_ascii=False, indent=1))
+        return
     document = suites()
     print(json.dumps({c: {"S2": {layer: v["S2"]["layers"][layer]["tests"] for layer in ("ALLOW", "DEFER", "B")},
                           "S3_allow": v["S3"]["layers"]["ALLOW"]["tests"], "S2_not_S3": v["S2_S3"]["S2_not_S3"],

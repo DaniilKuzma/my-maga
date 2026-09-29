@@ -1,0 +1,55 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "xlmr_large_squad2",
+   "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+   "hf_id": "deepset/xlm-roberta-large-squad2",
+   "files_sha256": {
+    "config.json": "0629d4b60f84aac3789b4651b142e5c84abd34db0a3ca89c9ed9caf76e45fa1c",
+    "model.safetensors": "576193300af48c0c1094085190d071fc55e22acf336343ca996d63a3839bb957",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "tokenizer_config.json": "febbd9e84f4eed9070d92a4e619dd8ee7f60a4bf26479bd481137e9eb6e3e462",
+    "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+    "README.md": "834a4392f39297e3e7050f098db0131f8da993b215ef0052f5d3027217718ca9"
+   },
+   "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3"
+  },
+  "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+  "input_kind": "sources",
+  "corpus": "sberquad_val_eval",
+  "code": {
+   "nir2/runner.py": "acbfa83823e8054d20fcc38579f1547c58812b11122ceb87913a08ebbd2f2e83",
+   "nir2/models.py": "f52f68a49a3175ecf2494dd8c4a98a9fbfce0d7dd4634abf1c9358433b9dd165",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "503fa36f91bb3731554c1dd37bd689ddb2032aa0ac9abbd34bf5b7a6ae9a08f5",
+ "input_path": "data/sberquad_val_eval.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 0,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 3139,
+   "stopped_by": null,
+   "seconds": 383.36,
+   "peak_ram_mb": 1427.6,
+   "peak_vram_mb": 2456
+  }
+ ],
+ "items": 3139,
+ "pairs": 3139,
+ "predictions_sha256": "3138862afc1eccd5cdc19c39d7c453291d1039cc6c6e2fb36a3bf5b134262265",
+ "answer_devices": [
+  "cuda"
+ ]
+}

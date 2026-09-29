@@ -55,7 +55,10 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 
 ```powershell
 .venv\Scripts\python.exe scripts/nir2_eval.py suites   # Задача 11: генератор S2/S3 и наборы на обоих корпусах -> outputs/nir2/eval/
+.venv\Scripts\python.exe scripts/nir2_eval.py sources  # Задача 12: допущенные модели на исходных вопросах (GPU) -> outputs/nir2/eval/sources.json
 ```
+
+Прогоны и сводки регистрируются в `addenda` манифеста НИР-2 один раз. При повторном запуске готовые шаги не повторяются, а остановленный прогон продолжается.
 
 - Генератор пишет `run.jsonl` (все кандидаты), `run.allowed.jsonl` (экспорт ALLOW с сертификатом), `run.manifest.json`, `run.summary.json`. Его продолжение, бюджеты и контрольные точки описаны в `GENERATOR.md`.
 - Сборщик набора проверяет весь экспорт независимым проверщиком `scripts/check_qa_export.py`, соединяет экспорт с журналом строго 1:1, проверяет сертификат каждого вывода и сливает выводы одного теста. Любой сбой соединения или сертификата у ALLOW останавливает сборку. Набор пишется один раз в новый каталог.
