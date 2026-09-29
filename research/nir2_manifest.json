@@ -1,0 +1,275 @@
+{
+ "schema": "nir2_manifest",
+ "task": "Задача 10",
+ "frozen_at_utc": "2026-09-29T12:08:38.789290+00:00",
+ "frozen": {
+  "protocol_sha256": "f733b17ee8a363c6452656114fdb2207f17616506d8195d9cbf29884ce71d0bf",
+  "code_sha256": {
+   "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+   "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+   "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+   "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+   "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+   "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+   "nir1/families.py": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c",
+   "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+   "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+   "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+   "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+   "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+   "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+   "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+   "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+   "nir2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "nir2/data.py": "2526fd9f6bc76d90b077779994e44eb0c06e1066e621931451c0cad31c7c13ce",
+   "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+   "nir2/models.py": "f52f68a49a3175ecf2494dd8c4a98a9fbfce0d7dd4634abf1c9358433b9dd165",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "nir2/runner.py": "acbfa83823e8054d20fcc38579f1547c58812b11122ceb87913a08ebbd2f2e83",
+   "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+   "nir2/triage.py": "81471ef5a659f8a63c60affa58d727e5edec26c32f27c1f4122e8cfd0134daab",
+   "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+   "scripts/baseline_answer_check.py": "056e5daf3b931bdd24c1363b9eb6d98c63963022930daf88d9c3bdcdc4937948",
+   "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+   "scripts/generate_ext.py": "6f4efadfd213d0baf42d5a2d74b1d2e13d69a747740181ca1f922b9222cb09b7",
+   "scripts/generate_qa.py": "f33979693ccde3dd991fd58adc2af199fba9e1909e5ddd00794ab70d1194d302",
+   "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
+   "scripts/nir2_attachment.py": "826d55b9768cd4d29e91a76f94f6a36318e57c5509bacef76544fb58eb3be0e3",
+   "scripts/nir2_data.py": "81f93a67c94bb12067233900a753b4b5df131d2f8acadf715cd1bc64428d8170",
+   "scripts/nir2_models.py": "938c09a1175cc3e66b86759d07c8c392e1080aea1f7335977a251bc4b3939eca",
+   "scripts/nir2_patch.py": "0fb206eb04dc56d4caf0d56a35d1e3f5ed3d1b8e2636f51a6b8de8099cde9450",
+   "scripts/nir2_protocol.py": "c8c18887145585cc7186dad379ad694df31e1ba5dfa541a36e3a9aa15e05cfab",
+   "scripts/nir2_review.py": "fe099d4ee2b1723a2114ad2f1af7831f0db81224eb20e9b95f8638bb091a6199",
+   "scripts/nir2_run.py": "61a7012b107a40d79de62bf0dfb53a225c0642ed96968de2d55ce609800b0fae",
+   "scripts/nir2_smoke.py": "93da23cd541fc7f44a34db13bb8bfde8c5d7775650af7626d03a44672ad1cc2f",
+   "scripts/nir2_suite.py": "a93d311e4949fe9fd5dcc3585a11dd320e42c3bba49383e2e2dd24001676aef5",
+   "scripts/nir2_summary.py": "194c02581ed498eb85d93c735b744b575859f2a92be320384d8e14485360b935",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52",
+   "scripts/review_selection.py": "492768b9bc38b659280cdbdc9bbb183d80643c3cc04c20af4264dbeef326597d"
+  },
+  "models": {
+   "den4ikai_rubert_large": {
+    "record": "outputs/nir2/models/den4ikai_rubert_large/model.json",
+    "record_sha256": "6b3c69cdc3d655461b14c35905a591e48f66d590f4d59622dbb4b96274895f94",
+    "hf_id": "Den4ikAI/rubert_large_squad_2",
+    "revision": "05c8a6b571ddcc1f9c6c93a3f92f728211edb986",
+    "files_sha256": {
+     "config.json": "c77cf2676c4947def40fc6021b637a56f887fa0243db9fc91ad0bfefbac0d552",
+     "pytorch_model.bin": "70db65821cfbd56ecaa72a99dbb43ba24019a30fc0085174d07baa0ff35b54ac",
+     "vocab.txt": "bbe5063cc3d7a314effd90e9c5099cf493b81f2b9552c155264e16eeab074237",
+     "tokenizer_config.json": "5abeb5276424d64097abc25b16c149da7c0fdf0594253c34fd899321db4913ea",
+     "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+     "added_tokens.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+     "README.md": "d388c158191cd0ce683578d9213f6e366ec728ec4f868dd6596fa905a4512ce4",
+     "predictions_.json": "50ae153b862227f9cae5994022d43e8f7d35e1b783e123527914fd2c1eea8e33"
+    },
+    "sberquad_metrics": false,
+    "xquad_metrics": false,
+    "excluded_contexts": {},
+    "diagnostic_only": true
+   },
+   "mbert_squad1": {
+    "record": "outputs/nir2/models/mbert_squad1/model.json",
+    "record_sha256": "61714cfd253c6e5182073a89fafbeac797d4255cb2a9be3d6ff39e3e28eb57c7",
+    "hf_id": "salti/bert-base-multilingual-cased-finetuned-squad",
+    "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+    "files_sha256": {
+     "config.json": "4b43b1fbd9c272ac0b00fc67f7d34104211280c20ad1e69009385b367fcce4cf",
+     "model.safetensors": "4eb83ac2d061c639ad5f9e1b09e9b663230e419ce85da5288effc5798c814982",
+     "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+     "tokenizer_config.json": "91ac1b72b75113bf4d6ea69cf70932484fc4bc28394a6be4069f10f123293398",
+     "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+     "README.md": "0312c2f99aa9f34e013881381e4594d8a61138260ba3c812fb50b11e9a74caab"
+    },
+    "sberquad_metrics": true,
+    "xquad_metrics": true,
+    "excluded_contexts": {},
+    "diagnostic_only": false
+   },
+   "mbert_tydiqa": {
+    "record": "outputs/nir2/models/mbert_tydiqa/model.json",
+    "record_sha256": "7ed29e1f726e0f808f88b17b8f5417ca613e8b643450bf12bc8fa2874764dcac",
+    "hf_id": "mrm8488/bert-multi-cased-finedtuned-xquad-tydiqa-goldp",
+    "revision": "6fac158b985c7799ceed04ace0f070ccafd052b1",
+    "files_sha256": {
+     "config.json": "5795cb76e4ca18c6f13eb52173283c29db00b332d4da2ef1c9982e815ba2cd67",
+     "model.safetensors": "d885b2af5e2be3581d973508c38a5440d2b6f5cec8b7d041c6950a0e4689df9c",
+     "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+     "tokenizer_config.json": "02a5a98f45f2e22b37b8157d9b427f7216248c401fecd51f4bd2672c00a5f35d",
+     "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+     "README.md": "e100eea66a765d5ca14cfdcd83e31dc67344674d4e1221e1f2b00c218670d6d4",
+     "eval_resuts.txt": "67fd012341656a8cc125d088126b54404939f27726a300f0b5a8cbd3c5910673",
+     "predictions_.json": "3cdd1949e8bd7eeaa4fc3e1759ede062f74124c400d2679282308c268c1f4493"
+    },
+    "sberquad_metrics": true,
+    "xquad_metrics": false,
+    "excluded_contexts": {
+     "sberquad_val_eval": [
+      "8bf7f9628c15df3a669afcda7abf30054add9504be833be8374f271e8963ddde"
+     ]
+    },
+    "diagnostic_only": false
+   },
+   "mdeberta_squad2": {
+    "record": "outputs/nir2/models/mdeberta_squad2/model.json",
+    "record_sha256": "077bc247f683c8048fee9205362a3dd8d8efb616dfb7a2f5a7040cdfc38d90d3",
+    "hf_id": "timpal0l/mdeberta-v3-base-squad2",
+    "revision": "08d6e89c7a6557f967db2e1021f7f640483400ed",
+    "files_sha256": {
+     "config.json": "37a58cdb26f26ee9ec2ecd037159669c0aec28a015395c91f99736d5498174ee",
+     "model.safetensors": "16675f4d0b1dcaa8ae44b9d8cd395c7c539de1d5ae06a7242389b195502ef3c2",
+     "tokenizer.json": "c6b52ff7043b8e7c0712d94ffa3c8a9c9522538157a11f5b59dd9051105497b7",
+     "tokenizer_config.json": "2bd085c40afa18e83c287df793b3a294ab3e6d5b27521aaed86b86658989aa5c",
+     "special_tokens_map.json": "311de3f4eed9d76a43bf0d71f10e62e086ca65ccce9f15d5da0d2098bf519ecc",
+     "added_tokens.json": "fb697283833d25e2c711f1bc37730ecd8b20f4bd5f015db1d84aefe0adc9155a",
+     "README.md": "b0b789f48d01e1fe5dad7007973ac3b2082af1eaaf2417446e822bfa39409f13"
+    },
+    "sberquad_metrics": true,
+    "xquad_metrics": true,
+    "excluded_contexts": {},
+    "diagnostic_only": false
+   },
+   "rubert_sberquad": {
+    "record": "outputs/nir2/models/rubert_sberquad/model.json",
+    "record_sha256": "06039b824d3d61c7b810469db630ace4279eb4a74d1e5f908a54f95af112a672",
+    "hf_id": "MilyaShams/rubert-russian-qa-sberquad",
+    "revision": "e91859a0f4e34ce2208074dd14b94d7c932614cf",
+    "files_sha256": {
+     "config.json": "cfee5ec82c22a636c3f049847d011ccd971d9f112954f5ed687f603e737cf6f8",
+     "model.safetensors": "914ea4c6ed9ad12f0e7483d2568a9e88161a4b42c18ba1b1f3710ba0282bc576",
+     "tokenizer.json": "aa68ce2535cea6f63667df615622150c10a72aae14e5ec44285edc4d1c88708a",
+     "tokenizer_config.json": "66a1a94b8a89c49d8fdfb486c0b0d2cd3e237efae4c89ce877d7661ff919e088",
+     "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+     "vocab.txt": "78106a3d3ae8600d1ba573b967b9bb731d2c2282957cbc6e26ab20935c3da02b",
+     "README.md": "0aea963858c8816af7a3c410fcd86b14c65ea3a7831a385528cf21e3f1e148be"
+    },
+    "sberquad_metrics": false,
+    "xquad_metrics": false,
+    "excluded_contexts": {},
+    "diagnostic_only": true
+   },
+   "xlmr_large_sberquad": {
+    "record": "outputs/nir2/models/xlmr_large_sberquad/model.json",
+    "record_sha256": "78b5087adfc8fb96be1812eccd6fe87af9101ac081b0afd6dd1ab34f4eb0a830",
+    "hf_id": "AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru",
+    "revision": "6cc14366f0cc95428a695d30594a93dd6935d800",
+    "files_sha256": {
+     "config.json": "08ad4b29a7621525d370998cad681c83da7ab53a05f9fdc6f1e590ae80fd5e85",
+     "pytorch_model.bin": "154f43c670c33e76b909e3c6c7a9d3d89402579fb6cd1a0414a98d3e165346cd",
+     "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+     "tokenizer.json": "96ef91dd5d1c3b157a0437e85ff1f29d0eb3cf32fd40f863dab45baa5e839fad",
+     "tokenizer_config.json": "ebbeb6f70d221a0ea635fa4f34298683295023342c2440ae58a19ed2e9a2161a",
+     "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+     "README.md": "0178f57d01174ce32b4738117d19869447da98ce575da98df488ffd3f13b33c5"
+    },
+    "sberquad_metrics": false,
+    "xquad_metrics": true,
+    "excluded_contexts": {},
+    "diagnostic_only": false
+   },
+   "xlmr_large_squad2": {
+    "record": "outputs/nir2/models/xlmr_large_squad2/model.json",
+    "record_sha256": "81c26ab4eea25e1e5f735b821940f9b90958f5d2ba3690b371ac3a40b4fc2a2c",
+    "hf_id": "deepset/xlm-roberta-large-squad2",
+    "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+    "files_sha256": {
+     "config.json": "0629d4b60f84aac3789b4651b142e5c84abd34db0a3ca89c9ed9caf76e45fa1c",
+     "model.safetensors": "576193300af48c0c1094085190d071fc55e22acf336343ca996d63a3839bb957",
+     "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+     "tokenizer_config.json": "febbd9e84f4eed9070d92a4e619dd8ee7f60a4bf26479bd481137e9eb6e3e462",
+     "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+     "README.md": "834a4392f39297e3e7050f098db0131f8da993b215ef0052f5d3027217718ca9"
+    },
+    "sberquad_metrics": true,
+    "xquad_metrics": true,
+    "excluded_contexts": {},
+    "diagnostic_only": false
+   }
+  },
+  "data_sha256": {
+   "data/sberquad_val_eval.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+   "data/xquad_ru.jsonl": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+   "data/sberquad_val_dev.jsonl": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+   "outputs/nir2/data/manifest.json": "adfec3917baa3e33207f7363313c5cd3887527bd564e9d9feb3c49ea17a2ce0a"
+  },
+  "settings": {
+   "extraction": {
+    "max_length": 384,
+    "stride": 128,
+    "n_best": 20,
+    "max_answer_tokens": 64,
+    "padding": "max_length",
+    "null_threshold": 0.0,
+    "dtype": "float32",
+    "tf32": false
+   },
+   "extraction_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+   "generator": {
+    "candidates": "all",
+    "positions": "clause",
+    "families": [
+     "adverbial_clause_swap",
+     "argument_group_move",
+     "place_group_move",
+     "source_group_move",
+     "time_group_move"
+    ],
+    "parser_check": "none",
+    "casing": "strict",
+    "locality": "none"
+   },
+   "attachment_guards": "tree",
+   "correct_f1": 0.8,
+   "bootstrap": {
+    "seed": 20260924,
+    "resamples": 10000,
+    "low_data": 20
+   },
+   "review_seed": "nir2-review-2026-09-28",
+   "cache_chunk": 256,
+   "protocol": {
+    "layer_B_sample_threshold": 50000,
+    "layer_B_sample_seed": "nir2-protocol-B",
+    "review_cap_per_group": 100,
+    "review_new_items_limit": 600,
+    "gpu_budget_hours": 6,
+    "coverage_margin_S3": 0.1,
+    "reading_family_majority": "at least 3 of 4 admitted models",
+    "corpora": [
+     "sberquad_val_eval",
+     "xquad_ru"
+    ]
+   }
+  },
+  "environment": {
+   "python": "3.12.1",
+   "packages": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "tokenizers": "0.23.2",
+    "safetensors": "0.8.0",
+    "sentencepiece": "0.2.2",
+    "protobuf": "7.36.2",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.3.5",
+    "natasha": "1.6.0",
+    "razdel": "0.5.0",
+    "navec": "0.10.0",
+    "slovnet": "0.6.0",
+    "pymorphy3": "2.0.6",
+    "pyarrow": "24.0.0"
+   },
+   "requirements_lock_sha256": "284d7ea71907659461a8b1bb7e8db5a3a59982162aa427375990362882178e11",
+   "requirements_qa_sha256": "c40e872b87c39e2246478b281ef0a003a2a978af687d7ad8074de936f5bf7dcf",
+   "generator_models": {
+    "navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca",
+    "slovnet_morph_news_v1.tar": "54812762a641c742dbfa9c950c4b53bbb469301983077ed01b9f074643d540d3",
+    "slovnet_syntax_news_v1.tar": "0759ce82eaac4430f5b4ac27b2444aa6e4b6501ca38c2f45d62467265383d85e",
+    "russian-syntagrus-ud-2.5-191206.udpipe": "16894d425ee328ace668a9d2f7ea5ff945468247d146333e8688f9200fa114e2"
+   }
+  },
+  "nir1_manifest_sha256": "401aa240c8baf20c8c1da727980e82973976b31e594983104bd0fa2b3cdde632"
+ },
+ "frozen_sha256": "821dfd931916c71ccbcc2c1e8f12c37c4fd7136d1b32b3e5360761df171eba98",
+ "addenda": []
+}
