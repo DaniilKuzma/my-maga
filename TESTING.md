@@ -64,6 +64,15 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 .venv\Scripts\python.exe scripts/nir2_eval.py conclusions  # Задача 16: вердикты В1–В6 по правилам протокола -> outputs/nir2/eval/conclusions.json
 ```
 
+Пригодность метода для NER (задачи 17–18, вне главного эксперимента). Корпус FactRuEval-2016 (MIT) клонируется в `.cache/ner/factRuEval-2016` на коммите `dfe96237fce79fde13b2021d1938587e4ea3042e`:
+
+```powershell
+git clone https://github.com/dialogue-evaluation/factRuEval-2016 .cache/ner/factRuEval-2016
+git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea3042e
+.venv\Scripts\python.exe scripts/nir2_ner.py input   # 300 предложений с ≥ 2 сущностями -> outputs/nir2/ner/input.jsonl, manifest.json
+.venv\Scripts\python.exe scripts/nir2_ner.py run     # генератор S2, проверщик, инвариант «множество сущностей» -> outputs/nir2/ner/transfer.json
+```
+
 Прогоны и сводки регистрируются в `addenda` манифеста НИР-2 один раз. При повторном запуске готовые шаги не повторяются, а остановленный прогон продолжается.
 
 - Генератор пишет `run.jsonl` (все кандидаты), `run.allowed.jsonl` (экспорт ALLOW с сертификатом), `run.manifest.json`, `run.summary.json`. Его продолжение, бюджеты и контрольные точки описаны в `GENERATOR.md`.

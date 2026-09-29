@@ -1,0 +1,111 @@
+{
+ "schema": "nir2_ner_transfer",
+ "input": {
+  "path": "outputs/nir2/ner/input.jsonl",
+  "sha256": "3f1edc48302f4e7cba09e3cf255d1c9fc5d534c765d3d662442bdacd7dc8b470",
+  "sentences": 300
+ },
+ "generator": {
+  "configuration": "S2 (research/NIR2.md §12)",
+  "log_sha256": "9693d0a75ad0a5b89aad4f61804734b9f1b43c472e10413a73b8a109cb264d3c",
+  "export_sha256": "ac5bd5854b238296911224e896c5035fd05079240ec17094b2cb425f765c95fb"
+ },
+ "records": 300,
+ "records_by_decision": {
+  "ALLOW": 72,
+  "DEFER": 56,
+  "NO_CANDIDATE": 60,
+  "REJECT": 112
+ },
+ "candidates": 752,
+ "candidates_by_status": {
+  "ALLOW": 108,
+  "DEFER": 95,
+  "REJECT": 549
+ },
+ "candidates_with_an_entity_not_mapped": 6,
+ "allow_share_of_candidates": 0.1436,
+ "sentences_with_allow": 72,
+ "allow_share_of_sentences": 0.24,
+ "checker": {
+  "records": 108,
+  "annotations": 347,
+  "formal_checks_passed": true,
+  "independent_semantic_validation": false
+ },
+ "allow_tests": 108,
+ "entity_invariant": {
+  "case": 2,
+  "kept": 106
+ },
+ "invariant_exceptions": [
+  {
+   "id": "54:argument_group_move:e9faebd684c44495e689816237b29dca180ea06c034c1d44a4e76d16d502ad4b",
+   "status": "case",
+   "changed": [
+    [
+     "компания Retrophin",
+     "Компания Retrophin"
+    ]
+   ]
+  },
+  {
+   "id": "137:argument_group_move:693cad64fdd4e1196ec904a770e0abbb1ae7856dbe90f43fca91edd1113ae946",
+   "status": "case",
+   "changed": [
+    [
+     "пресс-служба президента Украины",
+     "Пресс-служба президента Украины"
+    ]
+   ]
+  }
+ ],
+ "entities_per_allow_test": {
+  "2": 49,
+  "3": 29,
+  "4": 10,
+  "5": 8,
+  "6": 6,
+  "7": 3,
+  "8": 2,
+  "9": 1
+ },
+ "by_family": {
+  "adverbial_clause_swap": {
+   "ALLOW": 1,
+   "DEFER": 3
+  },
+  "argument_group_move": {
+   "ALLOW": 55,
+   "DEFER": 66,
+   "REJECT": 485
+  },
+  "place_group_move": {
+   "ALLOW": 13,
+   "DEFER": 15,
+   "REJECT": 23
+  },
+  "source_group_move": {
+   "REJECT": 1
+  },
+  "time_group_move": {
+   "ALLOW": 39,
+   "DEFER": 11,
+   "REJECT": 40
+  }
+ },
+ "non_allow_reasons_top": {
+  "crossed_boundary": 429,
+  "different_clause": 296,
+  "uncertain_lowercase": 177,
+  "reference_group": 125,
+  "group_punctuation": 114,
+  "morphology": 111,
+  "focus_scope": 90,
+  "multiple_direct_subjects": 76,
+  "parser_disagreement": 52,
+  "clause_membership": 35,
+  "nonfinite_clause": 33,
+  "discourse_marker": 17
+ }
+}

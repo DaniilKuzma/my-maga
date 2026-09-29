@@ -1,0 +1,134 @@
+{
+  "input_records": 300,
+  "processed_records": 300,
+  "complete": true,
+  "source_states": {
+    "REJECT": 112,
+    "DEFER": 56,
+    "ALLOW": 72,
+    "NO_CANDIDATE": 60
+  },
+  "candidate_states": {
+    "REJECT": 549,
+    "DEFER": 95,
+    "ALLOW": 108
+  },
+  "candidate_reasons": {
+    "crossed_boundary": 429,
+    "multiple_direct_subjects": 76,
+    "uncertain_lowercase": 177,
+    "group_punctuation": 114,
+    "different_clause": 296,
+    "reference_group": 125,
+    "clause_membership": 35,
+    "nonfinite_clause": 33,
+    "parser_disagreement": 52,
+    "discourse_marker": 17,
+    "focus_scope": 90,
+    "morphology": 111,
+    "alternative_answer_unmappable": 6,
+    "place_apposition_left_behind": 3,
+    "clause_internal_punctuation": 3,
+    "motion_verb_argument": 5,
+    "adjacent_modifier_left_behind": 4,
+    "clause_pronoun": 1,
+    "output_annotation": 1,
+    "clause_attachment": 1
+  },
+  "independent_semantic_validation": false,
+  "before_quality_checks": {
+    "REJECT": 549,
+    "DEFER": 93,
+    "ALLOW": 110
+  },
+  "before_parser_check": {
+    "REJECT": 549,
+    "DEFER": 95,
+    "ALLOW": 108
+  },
+  "parser_check": {
+    "checked_candidates": 0,
+    "disagreements": 0,
+    "newly_deferred": 0
+  },
+  "families": [
+    "time_group_move",
+    "argument_group_move",
+    "source_group_move",
+    "place_group_move",
+    "adverbial_clause_swap"
+  ],
+  "family_candidate_states": {
+    "time_group_move": {
+      "REJECT": 40,
+      "DEFER": 11,
+      "ALLOW": 39
+    },
+    "argument_group_move": {
+      "REJECT": 485,
+      "DEFER": 66,
+      "ALLOW": 55
+    },
+    "source_group_move": {
+      "REJECT": 1
+    },
+    "place_group_move": {
+      "REJECT": 23,
+      "DEFER": 15,
+      "ALLOW": 13
+    },
+    "adverbial_clause_swap": {
+      "DEFER": 3,
+      "ALLOW": 1
+    }
+  },
+  "sources_with_allow": 72,
+  "candidate_mode": "all",
+  "allowed_per_source": {
+    "0": 228,
+    "1": 50,
+    "2": 12,
+    "3": 7,
+    "4": 2,
+    "5": 1
+  },
+  "within_source_duplicates": 4,
+  "positions_mode": "clause",
+  "position_candidate_states": {
+    "after_predicate_block": {
+      "REJECT": 6,
+      "ALLOW": 24,
+      "DEFER": 2
+    },
+    "before_head": {
+      "REJECT": 4,
+      "ALLOW": 8,
+      "DEFER": 1
+    },
+    "before_predicate_block": {
+      "ALLOW": 9,
+      "DEFER": 8,
+      "REJECT": 3
+    },
+    "clause_start": {
+      "REJECT": 82,
+      "ALLOW": 28,
+      "DEFER": 43
+    },
+    "clause_swap": {
+      "DEFER": 3,
+      "ALLOW": 1
+    },
+    "sentence_start": {
+      "REJECT": 454,
+      "DEFER": 38,
+      "ALLOW": 38
+    }
+  },
+  "position_duplicates": 2,
+  "parse_cache": {
+    "hits": 0,
+    "misses": 1052,
+    "rejected_entries": 0
+  }
+}
