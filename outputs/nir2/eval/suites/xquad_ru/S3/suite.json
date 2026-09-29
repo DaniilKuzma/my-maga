@@ -1,0 +1,210 @@
+{
+ "schema": "nir2_suite",
+ "suite": "S3",
+ "corpus": "xquad_ru",
+ "configuration": {
+  "candidates": "all",
+  "positions": "clause",
+  "families": [
+   "adverbial_clause_swap",
+   "argument_group_move",
+   "place_group_move",
+   "source_group_move",
+   "time_group_move"
+  ],
+  "parser_check": "none",
+  "casing": "strict",
+  "locality": "none",
+  "attachment_guards": "tree"
+ },
+ "generator_manifest_sha256": "6cdf9a5bb745a4db767b90b8bd8ae9d016f82e3af62b78e3a271852dce0d4b92",
+ "generator_run_sha256": [
+  "6cdf9a5bb745a4db767b90b8bd8ae9d016f82e3af62b78e3a271852dce0d4b92"
+ ],
+ "input_sha256": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+ "log": {
+  "path": "outputs/nir2/eval/gen/xquad_ru/S3/run.jsonl",
+  "sha256": "cb0c37abd59b4b4afee89559b1b7932a4341c0ecd731a1b44272e6756b98b03e"
+ },
+ "export": {
+  "path": "outputs/nir2/eval/gen/xquad_ru/S3/run.allowed.jsonl",
+  "sha256": "d62511560fbbbb00043841c6c46b32930917103bb214c45b1824b9ea1ad1e92c",
+  "checker": {
+   "records": 404,
+   "annotations": 404,
+   "formal_checks_passed": true,
+   "independent_semantic_validation": false
+  }
+ },
+ "code_sha256": {
+  "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083"
+ },
+ "records": 1190,
+ "candidates": 3339,
+ "candidates_without_mapped_answers": 141,
+ "joined_export_log": 404,
+ "tests": 3196,
+ "derivations": 3196,
+ "tests_with_merged_derivations": 0,
+ "build_errors": [
+  {
+   "test_key": "3aff1ba4130470d2ce34b3a255b42af92603624d12a3fb65945cca6a4da11cea:16227c30756aa9bbe6181c09f0a333bcbfbc5e775be551aa85b67c0b298eb79f:122",
+   "candidate_ids": [
+    "225:argument_group_move:16227c30756aa9bbe6181c09f0a333bcbfbc5e775be551aa85b67c0b298eb79f"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "f12c7bc491516ae3c4ab375bd8d1a7b62cf34a3c1d0a28632bf42ade125611f6:76c959e7beb7866cd8c6b27eee630a3c3e73973c3441839cb49075f7fa5820e4:119",
+   "candidate_ids": [
+    "545:argument_group_move:76c959e7beb7866cd8c6b27eee630a3c3e73973c3441839cb49075f7fa5820e4"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  }
+ ],
+ "layers": {
+  "ALLOW": {
+   "tests": 404,
+   "contexts": 125,
+   "source_questions": 262,
+   "by_status": {
+    "ALLOW": 404
+   },
+   "by_family": {
+    "adverbial_clause_swap": 1,
+    "argument_group_move": 180,
+    "place_group_move": 37,
+    "time_group_move": 186
+   },
+   "by_position": {
+    "after_predicate_block": 83,
+    "before_head": 48,
+    "before_predicate_block": 49,
+    "clause_start": 63,
+    "clause_swap": 1,
+    "sentence_start": 160
+   },
+   "by_reason_code": {},
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 1,
+    "argument_group_move": 180,
+    "place_group_move": 37,
+    "time_group_move": 186
+   }
+  },
+  "DEFER": {
+   "tests": 402,
+   "contexts": 139,
+   "source_questions": 316,
+   "by_status": {
+    "DEFER": 402
+   },
+   "by_family": {
+    "adverbial_clause_swap": 19,
+    "argument_group_move": 298,
+    "place_group_move": 31,
+    "time_group_move": 54
+   },
+   "by_position": {
+    "after_predicate_block": 9,
+    "before_head": 1,
+    "before_predicate_block": 22,
+    "clause_start": 208,
+    "clause_swap": 19,
+    "sentence_start": 143
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 10,
+    "capitalization_conflict": 8,
+    "clause_attachment": 3,
+    "clause_internal_punctuation": 16,
+    "clause_pronoun": 15,
+    "discourse_marker": 12,
+    "motion_verb_argument": 4,
+    "multiple_direct_subjects": 19,
+    "nonfinite_clause": 123,
+    "parser_disagreement": 245,
+    "reference_group": 41,
+    "relative_clause_left_behind": 10,
+    "uncertain_lowercase": 94,
+    "unusual_spacing": 2
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 19,
+    "argument_group_move": 298,
+    "place_group_move": 31,
+    "time_group_move": 54
+   }
+  },
+  "B": {
+   "tests": 3196,
+   "contexts": 233,
+   "source_questions": 910,
+   "by_status": {
+    "ALLOW": 404,
+    "DEFER": 402,
+    "REJECT": 2390
+   },
+   "by_family": {
+    "adverbial_clause_swap": 20,
+    "argument_group_move": 2458,
+    "place_group_move": 179,
+    "source_group_move": 6,
+    "time_group_move": 533
+   },
+   "by_position": {
+    "after_predicate_block": 165,
+    "before_head": 76,
+    "before_predicate_block": 142,
+    "clause_start": 566,
+    "clause_swap": 20,
+    "sentence_start": 2227
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 52,
+    "capitalization_conflict": 82,
+    "clause_attachment": 3,
+    "clause_internal_punctuation": 16,
+    "clause_membership": 212,
+    "clause_pronoun": 15,
+    "coordination_split": 15,
+    "crossed_boundary": 1862,
+    "different_clause": 1463,
+    "discourse_marker": 116,
+    "focus_scope": 265,
+    "genitive_noun_before_group": 75,
+    "group_punctuation": 318,
+    "initial_conjunction": 5,
+    "inside_fixed_expression": 23,
+    "modifier_left_behind": 87,
+    "morphology": 405,
+    "motion_verb_argument": 5,
+    "multiple_direct_subjects": 359,
+    "nominal_parent": 62,
+    "nonfinite_clause": 190,
+    "output_annotation": 1,
+    "parser_disagreement": 291,
+    "place_apposition_left_behind": 1,
+    "reference_group": 562,
+    "relative_clause_left_behind": 16,
+    "relative_word_after_insertion": 328,
+    "uncertain_lowercase": 860,
+    "unsupported_time_from": 6,
+    "unusual_spacing": 6
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 20,
+    "argument_group_move": 2458,
+    "place_group_move": 179,
+    "source_group_move": 6,
+    "time_group_move": 533
+   }
+  }
+ },
+ "suite_sha256": "2a6494e8fb6d0401b7fcff44f06ff29fc34bcf814ec12bed73c4a0ec277cef1e"
+}

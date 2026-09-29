@@ -1,0 +1,242 @@
+{
+ "schema": "nir2_suite",
+ "suite": "S3",
+ "corpus": "sberquad_val_eval",
+ "configuration": {
+  "candidates": "all",
+  "positions": "clause",
+  "families": [
+   "adverbial_clause_swap",
+   "argument_group_move",
+   "place_group_move",
+   "source_group_move",
+   "time_group_move"
+  ],
+  "parser_check": "none",
+  "casing": "strict",
+  "locality": "none",
+  "attachment_guards": "tree"
+ },
+ "generator_manifest_sha256": "5e72d152fbf8611097be008b845fb420d7e61fb59bbc3c99012b42b976a8618d",
+ "generator_run_sha256": [
+  "5e72d152fbf8611097be008b845fb420d7e61fb59bbc3c99012b42b976a8618d"
+ ],
+ "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+ "log": {
+  "path": "outputs/nir2/eval/gen/sberquad_val_eval/S3/run.jsonl",
+  "sha256": "4e53018c0ed15c037e250bf365a190ae75aba75e7a7f3200c85c4b696ec34d0a"
+ },
+ "export": {
+  "path": "outputs/nir2/eval/gen/sberquad_val_eval/S3/run.allowed.jsonl",
+  "sha256": "f575f5d57a8149cda9c7bca541e4539f3dc8f80a3744a3e9cc837ef340862788",
+  "checker": {
+   "records": 642,
+   "annotations": 642,
+   "formal_checks_passed": true,
+   "independent_semantic_validation": false
+  }
+ },
+ "code_sha256": {
+  "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083"
+ },
+ "records": 3139,
+ "candidates": 5416,
+ "candidates_without_mapped_answers": 376,
+ "joined_export_log": 642,
+ "tests": 5035,
+ "derivations": 5035,
+ "tests_with_merged_derivations": 0,
+ "build_errors": [
+  {
+   "test_key": "8e813af8caf7ab643d78b26c9f388af5a001376bcad6145b0a061ef856b40252:b814ce1471a8f02fc25d62a8d1c0e8b19532402acfc7bc2c86b3f24a4251e7b4:296",
+   "candidate_ids": [
+    "508:argument_group_move:b814ce1471a8f02fc25d62a8d1c0e8b19532402acfc7bc2c86b3f24a4251e7b4"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "e30ff222058603908ae7fc4ae3243ca2cbd5f1f77eb5b3f39494015cc664f806:4a575941451870b3a5b797f744669b6f5423e586870128b20faaaebd0a522da3:86",
+   "candidate_ids": [
+    "604:argument_group_move:4a575941451870b3a5b797f744669b6f5423e586870128b20faaaebd0a522da3"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "1eadf7f2c001777c19a810d0c0456374c0ea3356f262fe06fcdc00e0993e0ff1:5ba79bb3bc7e46b8532938b0d763bb75f24032e7ac74d4aedfab213eb72947b6:136",
+   "candidate_ids": [
+    "1266:argument_group_move:5ba79bb3bc7e46b8532938b0d763bb75f24032e7ac74d4aedfab213eb72947b6"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "7da0f4bc67c0e513c041d66bcd05618378e27569c0af67dac81e3af420aaa784:3273b38ea7b25bbcb09842813775fd47a32b4b516dc650862759f4eb5fe6bbce:78",
+   "candidate_ids": [
+    "1791:argument_group_move:3273b38ea7b25bbcb09842813775fd47a32b4b516dc650862759f4eb5fe6bbce"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "a59562e26c1b3ca4289f2efe90890a1c961ef12ec5cdbb17f545fb2079b595c1:c47d2796544bfdbf5b7ee676cc4398cdd88c0dfce8db75a6c6f7cf242a046927:306",
+   "candidate_ids": [
+    "2698:argument_group_move:c47d2796544bfdbf5b7ee676cc4398cdd88c0dfce8db75a6c6f7cf242a046927"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  }
+ ],
+ "layers": {
+  "ALLOW": {
+   "tests": 642,
+   "contexts": 384,
+   "source_questions": 413,
+   "by_status": {
+    "ALLOW": 642
+   },
+   "by_family": {
+    "adverbial_clause_swap": 3,
+    "argument_group_move": 267,
+    "place_group_move": 72,
+    "source_group_move": 1,
+    "time_group_move": 299
+   },
+   "by_position": {
+    "after_predicate_block": 136,
+    "before_head": 111,
+    "before_predicate_block": 62,
+    "clause_start": 95,
+    "clause_swap": 3,
+    "sentence_start": 235
+   },
+   "by_reason_code": {},
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 3,
+    "argument_group_move": 267,
+    "place_group_move": 72,
+    "source_group_move": 1,
+    "time_group_move": 299
+   }
+  },
+  "DEFER": {
+   "tests": 598,
+   "contexts": 443,
+   "source_questions": 483,
+   "by_status": {
+    "DEFER": 598
+   },
+   "by_family": {
+    "adverbial_clause_swap": 14,
+    "argument_group_move": 428,
+    "place_group_move": 51,
+    "source_group_move": 1,
+    "time_group_move": 104
+   },
+   "by_position": {
+    "after_predicate_block": 26,
+    "before_head": 24,
+    "before_predicate_block": 33,
+    "clause_start": 231,
+    "clause_swap": 14,
+    "sentence_start": 270
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 22,
+    "capitalization_conflict": 7,
+    "clause_attachment": 2,
+    "clause_internal_punctuation": 11,
+    "clause_pronoun": 8,
+    "discourse_marker": 15,
+    "motion_verb_argument": 8,
+    "multiple_adverbial_clauses": 1,
+    "multiple_direct_subjects": 90,
+    "nonfinite_clause": 112,
+    "parser_disagreement": 320,
+    "reference_group": 79,
+    "relative_clause_left_behind": 6,
+    "uncertain_lowercase": 149
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 14,
+    "argument_group_move": 428,
+    "place_group_move": 51,
+    "source_group_move": 1,
+    "time_group_move": 104
+   }
+  },
+  "B": {
+   "tests": 5035,
+   "contexts": 1497,
+   "source_questions": 1761,
+   "by_status": {
+    "REJECT": 3795,
+    "ALLOW": 642,
+    "DEFER": 598
+   },
+   "by_family": {
+    "adverbial_clause_swap": 20,
+    "argument_group_move": 4008,
+    "place_group_move": 256,
+    "source_group_move": 7,
+    "time_group_move": 744
+   },
+   "by_position": {
+    "after_predicate_block": 227,
+    "before_head": 177,
+    "before_predicate_block": 138,
+    "clause_start": 750,
+    "clause_swap": 20,
+    "sentence_start": 3723
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 64,
+    "capitalization_conflict": 60,
+    "clause_attachment": 2,
+    "clause_internal_punctuation": 13,
+    "clause_membership": 272,
+    "clause_pronoun": 8,
+    "coordination_split": 22,
+    "correlative_word": 2,
+    "crossed_boundary": 2893,
+    "date_split": 2,
+    "different_clause": 2438,
+    "discourse_marker": 245,
+    "focus_scope": 555,
+    "genitive_noun_before_group": 32,
+    "group_punctuation": 561,
+    "initial_conjunction": 43,
+    "inside_fixed_expression": 29,
+    "modifier_left_behind": 191,
+    "morphology": 764,
+    "motion_verb_argument": 12,
+    "multiple_adverbial_clauses": 2,
+    "multiple_direct_subjects": 665,
+    "nominal_parent": 68,
+    "nonfinite_clause": 234,
+    "parser_disagreement": 385,
+    "reference_group": 922,
+    "relative_clause_left_behind": 11,
+    "relative_word_after_insertion": 443,
+    "sentence_initial_conjunction": 2,
+    "uncertain_lowercase": 1467,
+    "unsupported_time_from": 4
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 20,
+    "argument_group_move": 4008,
+    "place_group_move": 256,
+    "source_group_move": 7,
+    "time_group_move": 744
+   }
+  }
+ },
+ "suite_sha256": "1f572372458262d505ce10003756a0bdf143e5012935e077aaef19bd166bd00a"
+}

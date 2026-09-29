@@ -280,6 +280,447 @@
    "section": "research/nir2_protocol.md §8, В3",
    "text": "Описательно, без правила чтения: доли ложных тревог на разностях слоёв B∖S2 (тесты слоя B, которых нет в слое S2) и S2∖S3 (тесты слоя S2, которых нет в слое S3) — по корпусу, объединённо по допущенным моделям и по каждой модели; три доли §6.9 п. 2, нижняя граница [ложные] и верхняя [ложные + неоднозначные]. Считаются по нарушениям, уже отобранным для разбора в группах слоёв B и S2 (§7), которые попали в разность; дополнительного отбора и новых меток ради этих долей нет. Объединение по моделям — с весами обратной вероятности включения своей группы, интервал — бутстреп по контекстам (§5). Меньше 20 разобранных нарушений в разности — «мало данных», приводятся только числа.",
    "changes_definitions_or_reading_rules": false
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 11",
+   "recorded_at_utc": "2026-09-29T13:35:34.702797+00:00",
+   "path": "scripts/nir2_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "bdd8d700242b7fe92db59fef2c8e66d12449cebc4cb28b595f1feca13f995762",
+   "reason": "Новый файл: запуск генератора S2/S3, проверщика и сборщика наборов на eval-корпусах по протоколу §3, счётчики в addenda. Определения и правила чтения не меняет."
+  },
+  {
+   "kind": "suites",
+   "task": "Задача 11",
+   "recorded_at_utc": "2026-09-29T13:40:49.729218+00:00",
+   "corpora": {
+    "sberquad_val_eval": {
+     "input": {
+      "path": "data/sberquad_val_eval.jsonl",
+      "sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf"
+     },
+     "layer_B": {
+      "tests": 5035,
+      "threshold": 50000,
+      "sampled": false
+     },
+     "S2_S3": {
+      "S2_allow": 680,
+      "S3_allow": 642,
+      "both": 642,
+      "S2_not_S3": 38,
+      "S3_not_S2": 0,
+      "S2_not_S3_absent_from_S3_suite": 0,
+      "S2_not_S3_by_status_in_S3": {
+       "REJECT": 38
+      },
+      "S2_not_S3_by_guard": {
+       "coordination_split": 2,
+       "genitive_noun_before_group": 12,
+       "initial_conjunction": 6,
+       "inside_fixed_expression": 8,
+       "modifier_left_behind": 9,
+       "relative_word_after_insertion": 1
+      },
+      "S2_not_S3_by_family": {
+       "argument_group_move": 17,
+       "place_group_move": 2,
+       "time_group_move": 19
+      },
+      "S2_not_S3_by_position": {
+       "after_predicate_block": 7,
+       "before_head": 2,
+       "before_predicate_block": 4,
+       "clause_start": 7,
+       "sentence_start": 18
+      }
+     },
+     "S2": {
+      "generator": {
+       "records": 3139,
+       "candidates": 5416,
+       "complete": true,
+       "run_sha256": [
+        "3fe0217f7e6d9e9a2db6c0ea7834d0c16162b038bbcd8af1201499796f4bfd8b"
+       ],
+       "manifest_sha256": "3fe0217f7e6d9e9a2db6c0ea7834d0c16162b038bbcd8af1201499796f4bfd8b",
+       "log_sha256": "f10779f2cd5ec43f4c7bd078fd8795b9e7a56cbc11934f042065922f5aa9f3c9",
+       "export_sha256": "2b4a148ff400547c9728fdb3e8fdd676f525ab36d3a5ea10bd32513410e829b3"
+      },
+      "checker": {
+       "records": 680,
+       "annotations": 680,
+       "formal_checks_passed": true,
+       "independent_semantic_validation": false,
+       "failures": 0
+      },
+      "joined_export_log": 680,
+      "tests": 5035,
+      "build_errors": 5,
+      "suite_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+      "layers": {
+       "ALLOW": {
+        "tests": 680,
+        "contexts": 400,
+        "source_questions": 430,
+        "by_family": {
+         "adverbial_clause_swap": 3,
+         "argument_group_move": 284,
+         "place_group_move": 74,
+         "source_group_move": 1,
+         "time_group_move": 318
+        },
+        "by_position": {
+         "after_predicate_block": 143,
+         "before_head": 113,
+         "before_predicate_block": 66,
+         "clause_start": 102,
+         "clause_swap": 3,
+         "sentence_start": 253
+        }
+       },
+       "DEFER": {
+        "tests": 662,
+        "contexts": 477,
+        "source_questions": 525,
+        "by_family": {
+         "adverbial_clause_swap": 14,
+         "argument_group_move": 480,
+         "place_group_move": 54,
+         "source_group_move": 1,
+         "time_group_move": 113
+        },
+        "by_position": {
+         "after_predicate_block": 27,
+         "before_head": 24,
+         "before_predicate_block": 36,
+         "clause_start": 274,
+         "clause_swap": 14,
+         "sentence_start": 287
+        }
+       },
+       "B": {
+        "tests": 5035,
+        "contexts": 1497,
+        "source_questions": 1761,
+        "by_family": {
+         "adverbial_clause_swap": 20,
+         "argument_group_move": 4008,
+         "place_group_move": 256,
+         "source_group_move": 7,
+         "time_group_move": 744
+        },
+        "by_position": {
+         "after_predicate_block": 227,
+         "before_head": 177,
+         "before_predicate_block": 138,
+         "clause_start": 750,
+         "clause_swap": 20,
+         "sentence_start": 3723
+        }
+       }
+      }
+     },
+     "S3": {
+      "generator": {
+       "records": 3139,
+       "candidates": 5416,
+       "complete": true,
+       "run_sha256": [
+        "5e72d152fbf8611097be008b845fb420d7e61fb59bbc3c99012b42b976a8618d"
+       ],
+       "manifest_sha256": "5e72d152fbf8611097be008b845fb420d7e61fb59bbc3c99012b42b976a8618d",
+       "log_sha256": "4e53018c0ed15c037e250bf365a190ae75aba75e7a7f3200c85c4b696ec34d0a",
+       "export_sha256": "f575f5d57a8149cda9c7bca541e4539f3dc8f80a3744a3e9cc837ef340862788"
+      },
+      "checker": {
+       "records": 642,
+       "annotations": 642,
+       "formal_checks_passed": true,
+       "independent_semantic_validation": false,
+       "failures": 0
+      },
+      "joined_export_log": 642,
+      "tests": 5035,
+      "build_errors": 5,
+      "suite_sha256": "1f572372458262d505ce10003756a0bdf143e5012935e077aaef19bd166bd00a",
+      "layers": {
+       "ALLOW": {
+        "tests": 642,
+        "contexts": 384,
+        "source_questions": 413,
+        "by_family": {
+         "adverbial_clause_swap": 3,
+         "argument_group_move": 267,
+         "place_group_move": 72,
+         "source_group_move": 1,
+         "time_group_move": 299
+        },
+        "by_position": {
+         "after_predicate_block": 136,
+         "before_head": 111,
+         "before_predicate_block": 62,
+         "clause_start": 95,
+         "clause_swap": 3,
+         "sentence_start": 235
+        }
+       },
+       "DEFER": {
+        "tests": 598,
+        "contexts": 443,
+        "source_questions": 483,
+        "by_family": {
+         "adverbial_clause_swap": 14,
+         "argument_group_move": 428,
+         "place_group_move": 51,
+         "source_group_move": 1,
+         "time_group_move": 104
+        },
+        "by_position": {
+         "after_predicate_block": 26,
+         "before_head": 24,
+         "before_predicate_block": 33,
+         "clause_start": 231,
+         "clause_swap": 14,
+         "sentence_start": 270
+        }
+       },
+       "B": {
+        "tests": 5035,
+        "contexts": 1497,
+        "source_questions": 1761,
+        "by_family": {
+         "adverbial_clause_swap": 20,
+         "argument_group_move": 4008,
+         "place_group_move": 256,
+         "source_group_move": 7,
+         "time_group_move": 744
+        },
+        "by_position": {
+         "after_predicate_block": 227,
+         "before_head": 177,
+         "before_predicate_block": 138,
+         "clause_start": 750,
+         "clause_swap": 20,
+         "sentence_start": 3723
+        }
+       }
+      }
+     }
+    },
+    "xquad_ru": {
+     "input": {
+      "path": "data/xquad_ru.jsonl",
+      "sha256": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c"
+     },
+     "layer_B": {
+      "tests": 3196,
+      "threshold": 50000,
+      "sampled": false
+     },
+     "S2_S3": {
+      "S2_allow": 430,
+      "S3_allow": 404,
+      "both": 404,
+      "S2_not_S3": 26,
+      "S3_not_S2": 0,
+      "S2_not_S3_absent_from_S3_suite": 0,
+      "S2_not_S3_by_status_in_S3": {
+       "REJECT": 26
+      },
+      "S2_not_S3_by_guard": {
+       "genitive_noun_before_group": 16,
+       "initial_conjunction": 1,
+       "inside_fixed_expression": 3,
+       "modifier_left_behind": 6
+      },
+      "S2_not_S3_by_family": {
+       "argument_group_move": 10,
+       "place_group_move": 3,
+       "time_group_move": 13
+      },
+      "S2_not_S3_by_position": {
+       "after_predicate_block": 8,
+       "before_predicate_block": 5,
+       "clause_start": 7,
+       "sentence_start": 6
+      }
+     },
+     "S2": {
+      "generator": {
+       "records": 1190,
+       "candidates": 3339,
+       "complete": true,
+       "run_sha256": [
+        "0b9a663ada71235b9c732e8f4a2702c803b8db489f6bd1ed73ecf65a0cde5de2"
+       ],
+       "manifest_sha256": "0b9a663ada71235b9c732e8f4a2702c803b8db489f6bd1ed73ecf65a0cde5de2",
+       "log_sha256": "d6a7320392478bb49bdb2ac3a0e4a87446d4e7ebd264acb1bde02ba26e6cf0e1",
+       "export_sha256": "9acbc4d4003617cff24d6dfd315ce92b1bc707d41b44b3af56e6786bf74f32f6"
+      },
+      "checker": {
+       "records": 430,
+       "annotations": 430,
+       "formal_checks_passed": true,
+       "independent_semantic_validation": false,
+       "failures": 0
+      },
+      "joined_export_log": 430,
+      "tests": 3196,
+      "build_errors": 2,
+      "suite_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+      "layers": {
+       "ALLOW": {
+        "tests": 430,
+        "contexts": 129,
+        "source_questions": 280,
+        "by_family": {
+         "adverbial_clause_swap": 1,
+         "argument_group_move": 190,
+         "place_group_move": 40,
+         "time_group_move": 199
+        },
+        "by_position": {
+         "after_predicate_block": 91,
+         "before_head": 48,
+         "before_predicate_block": 54,
+         "clause_start": 70,
+         "clause_swap": 1,
+         "sentence_start": 166
+        }
+       },
+       "DEFER": {
+        "tests": 453,
+        "contexts": 150,
+        "source_questions": 346,
+        "by_family": {
+         "adverbial_clause_swap": 19,
+         "argument_group_move": 337,
+         "place_group_move": 38,
+         "time_group_move": 59
+        },
+        "by_position": {
+         "after_predicate_block": 11,
+         "before_head": 1,
+         "before_predicate_block": 25,
+         "clause_start": 245,
+         "clause_swap": 19,
+         "sentence_start": 152
+        }
+       },
+       "B": {
+        "tests": 3196,
+        "contexts": 233,
+        "source_questions": 910,
+        "by_family": {
+         "adverbial_clause_swap": 20,
+         "argument_group_move": 2458,
+         "place_group_move": 179,
+         "source_group_move": 6,
+         "time_group_move": 533
+        },
+        "by_position": {
+         "after_predicate_block": 165,
+         "before_head": 76,
+         "before_predicate_block": 142,
+         "clause_start": 566,
+         "clause_swap": 20,
+         "sentence_start": 2227
+        }
+       }
+      }
+     },
+     "S3": {
+      "generator": {
+       "records": 1190,
+       "candidates": 3339,
+       "complete": true,
+       "run_sha256": [
+        "6cdf9a5bb745a4db767b90b8bd8ae9d016f82e3af62b78e3a271852dce0d4b92"
+       ],
+       "manifest_sha256": "6cdf9a5bb745a4db767b90b8bd8ae9d016f82e3af62b78e3a271852dce0d4b92",
+       "log_sha256": "cb0c37abd59b4b4afee89559b1b7932a4341c0ecd731a1b44272e6756b98b03e",
+       "export_sha256": "d62511560fbbbb00043841c6c46b32930917103bb214c45b1824b9ea1ad1e92c"
+      },
+      "checker": {
+       "records": 404,
+       "annotations": 404,
+       "formal_checks_passed": true,
+       "independent_semantic_validation": false,
+       "failures": 0
+      },
+      "joined_export_log": 404,
+      "tests": 3196,
+      "build_errors": 2,
+      "suite_sha256": "2a6494e8fb6d0401b7fcff44f06ff29fc34bcf814ec12bed73c4a0ec277cef1e",
+      "layers": {
+       "ALLOW": {
+        "tests": 404,
+        "contexts": 125,
+        "source_questions": 262,
+        "by_family": {
+         "adverbial_clause_swap": 1,
+         "argument_group_move": 180,
+         "place_group_move": 37,
+         "time_group_move": 186
+        },
+        "by_position": {
+         "after_predicate_block": 83,
+         "before_head": 48,
+         "before_predicate_block": 49,
+         "clause_start": 63,
+         "clause_swap": 1,
+         "sentence_start": 160
+        }
+       },
+       "DEFER": {
+        "tests": 402,
+        "contexts": 139,
+        "source_questions": 316,
+        "by_family": {
+         "adverbial_clause_swap": 19,
+         "argument_group_move": 298,
+         "place_group_move": 31,
+         "time_group_move": 54
+        },
+        "by_position": {
+         "after_predicate_block": 9,
+         "before_head": 1,
+         "before_predicate_block": 22,
+         "clause_start": 208,
+         "clause_swap": 19,
+         "sentence_start": 143
+        }
+       },
+       "B": {
+        "tests": 3196,
+        "contexts": 233,
+        "source_questions": 910,
+        "by_family": {
+         "adverbial_clause_swap": 20,
+         "argument_group_move": 2458,
+         "place_group_move": 179,
+         "source_group_move": 6,
+         "time_group_move": 533
+        },
+        "by_position": {
+         "after_predicate_block": 165,
+         "before_head": 76,
+         "before_predicate_block": 142,
+         "clause_start": 566,
+         "clause_swap": 20,
+         "sentence_start": 2227
+        }
+       }
+      }
+     }
+    }
+   },
+   "counts": {
+    "path": "outputs/nir2/eval/suites/counts.json",
+    "sha256": "693f9aea48ada21bece18837d856039d3a7c932c45f35dde7cb1dea98cf6c962"
+   }
   }
  ]
 }

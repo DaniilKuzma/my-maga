@@ -1,0 +1,206 @@
+"""Main experiment of NIR-2 on the eval corpora (research/nir2_protocol.md; PLAN_NIR2.md, задачи 11–13).
+
+suites — Задача 11 (protocol §3): on each eval corpus the generator S2 (generate_qa.py, NIR-2 configuration) and
+         S3 (generate_ext.py --attachment-guards tree) -> outputs/nir2/eval/gen/<corpus>/<S2|S3>/run.jsonl
+         (a stopped run is continued with --resume); the whole ALLOW export through the standalone checker
+         scripts/check_qa_export.py; the suites (nir2_suite.py) -> outputs/nir2/eval/suites/<corpus>/<S2|S3>/.
+         Counters by layer, family, position and reason code, the S2 and S3 overlap, hashes and build errors
+         -> outputs/nir2/eval/suites/counts.json and one "suites" entry in the addenda of research/nir2_manifest.json.
+Only counts are printed and written: the texts of the eval part are not looked at before Задача 15.
+Steps with finished outputs are not repeated; suites are built once into a new directory.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from nir1.ext import attachment
+from scripts import nir2_protocol as protocol
+from scripts.audit_sberquad import digest, write_atomic
+
+OUTPUT = ROOT / "outputs/nir2/eval"
+INPUTS = {"sberquad_val_eval": "data/sberquad_val_eval.jsonl", "xquad_ru": "data/xquad_ru.jsonl"}
+FIVE = "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap"
+GENERATOR = ["--candidates", "all", "--positions", "clause", "--families", FIVE, "--parse-cache", ".cache/parses"]
+SUITES = {"S2": ("scripts/generate_qa.py", []),
+          "S3": ("scripts/generate_ext.py", ["--attachment-guards", "tree"])}
+PYTHON = sys.executable
+
+
+def call(command):
+    """Run a command-line step from the project root; only the tail of stderr is shown on failure."""
+    started = time.perf_counter()
+    result = subprocess.run([PYTHON, *command], capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
+    if result.returncode:
+        raise SystemExit(f"{command[0]} failed (exit {result.returncode}):\n{result.stderr[-2000:]}")
+    return result.stdout, round(time.perf_counter() - started, 2)
+
+
+def generated(corpus, name):
+    return OUTPUT / f"gen/{corpus}/{name}/run.jsonl"
+
+
+def suite_dir(corpus, name):
+    return OUTPUT / f"suites/{corpus}/{name}"
+
+
+def generator_complete(run):
+    summary = run.with_suffix(".summary.json")
+    return summary.exists() and json.loads(summary.read_text(encoding="utf8"))["complete"]
+
+
+def generate(corpus, name, log):
+    run = generated(corpus, name)
+    if generator_complete(run):
+        return
+    script, extra = SUITES[name]
+    resume = ["--resume"] if run.with_suffix(".manifest.json").exists() else []
+    _, seconds = call([script, INPUTS[corpus], "--output", str(run.relative_to(ROOT)), *GENERATOR, *extra, *resume])
+    log.setdefault(f"generator {corpus} {name}", []).append(seconds)
+    if not generator_complete(run):
+        raise SystemExit(f"generator {corpus} {name} stopped before the end; repeat the command to continue")
+
+
+def check_export(corpus, name):
+    """The standalone checker on the whole ALLOW export: 0 failures are required, else the step stops."""
+    stdout, _ = call(["scripts/check_qa_export.py", str(generated(corpus, name).with_suffix(".allowed.jsonl"))])
+    return json.loads(stdout)
+
+
+def build_suite(corpus, name, log):
+    directory = suite_dir(corpus, name)
+    if (directory / "suite.json").exists():
+        return
+    _, seconds = call(["scripts/nir2_suite.py", "--run", str(generated(corpus, name).relative_to(ROOT)),
+                       "--corpus", corpus, "--output", str(directory.relative_to(ROOT))])
+    log[f"suite {corpus} {name}"] = seconds
+
+
+def layer_ids(directory, layer):
+    with (directory / "suite.jsonl").open(encoding="utf8") as stream:
+        return {t["test_id"]: t for t in map(json.loads, stream) if layer in t["layers"]}
+
+
+def counts(corpus, checker):
+    """Counters of both suites of a corpus (no texts)."""
+    result = {"input": {"path": INPUTS[corpus], "sha256": digest((ROOT / INPUTS[corpus]).read_bytes())}}
+    for name in SUITES:
+        summary = json.loads((suite_dir(corpus, name) / "suite.json").read_text(encoding="utf8"))
+        generator = json.loads(generated(corpus, name).with_suffix(".summary.json").read_text(encoding="utf8"))
+        if summary["suite"] != name:
+            raise SystemExit(f"{corpus}: the suite built from the {name} run is {summary['suite']}")
+        if checker[name]["records"] != summary["joined_export_log"]:
+            raise SystemExit(f"{corpus} {name}: checker records {checker[name]['records']} != joined "
+                             f"{summary['joined_export_log']}")
+        result[name] = {
+            "generator": {"records": summary["records"], "candidates": summary["candidates"],
+                          "complete": generator["complete"], "run_sha256": summary["generator_run_sha256"],
+                          "manifest_sha256": summary["generator_manifest_sha256"],
+                          "log_sha256": summary["log"]["sha256"], "export_sha256": summary["export"]["sha256"]},
+            "checker": {**checker[name], "failures": 0},
+            "joined_export_log": summary["joined_export_log"], "tests": summary["tests"],
+            "derivations": summary["derivations"],
+            "tests_with_merged_derivations": summary["tests_with_merged_derivations"],
+            "candidates_without_mapped_answers": summary["candidates_without_mapped_answers"],
+            "build_errors": len(summary["build_errors"]),
+            "build_errors_by_check": dict(sorted(Counter(m for e in summary["build_errors"]
+                                                         for m in e["errors"]).items())),
+            "suite_sha256": summary["suite_sha256"],
+            "layers": {layer: {k: v for k, v in data.items() if k != "by_family_any_derivation_overlapping"}
+                       for layer, data in summary["layers"].items()}}
+    b = result["S2"]["layers"]["B"]["tests"]
+    limit = protocol.PROTOCOL_SETTINGS["layer_B_sample_threshold"]
+    result["layer_B"] = {"tests": b, "threshold": limit, "sampled": b > limit}
+    if b > limit:
+        raise SystemExit(f"{corpus}: layer B has {b} tests > {limit}; the sample of protocol §3 is not implemented")
+    s2, s3 = layer_ids(suite_dir(corpus, "S2"), "ALLOW"), layer_ids(suite_dir(corpus, "S3"), "ALLOW")
+    s3_all = {}
+    with (suite_dir(corpus, "S3") / "suite.jsonl").open(encoding="utf8") as stream:
+        for test in map(json.loads, stream):
+            s3_all[test["test_id"]] = test
+    removed = [s3_all.get(t) for t in set(s2) - set(s3)]
+    result["S2_S3"] = {
+        "S2_allow": len(s2), "S3_allow": len(s3), "both": len(set(s2) & set(s3)),
+        "S2_not_S3": len(set(s2) - set(s3)), "S3_not_S2": len(set(s3) - set(s2)),
+        "S2_not_S3_absent_from_S3_suite": sum(t is None for t in removed),
+        "S2_not_S3_by_status_in_S3": dict(Counter(t["status"] for t in removed if t)),
+        "S2_not_S3_by_guard": dict(sorted(Counter(c for t in removed if t for c in t["reason_codes"]
+                                                  if c in attachment.GUARDS).items())),
+        "S2_not_S3_by_family": dict(sorted(Counter(s2[t]["primary"]["family"] for t in set(s2) - set(s3)).items())),
+        "S2_not_S3_by_position": dict(sorted(Counter(s2[t]["primary"]["position"]
+                                                     for t in set(s2) - set(s3)).items()))}
+    return result
+
+
+def register(document_counts):
+    """One "suites" entry in the addenda of the NIR-2 manifest; an existing entry must be identical."""
+    manifest = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))
+    body = {"corpora": {c: {k: document_counts["corpora"][c][k] for k in ("input", "layer_B", "S2_S3")} |
+                        {n: {k: document_counts["corpora"][c][n][k]
+                             for k in ("generator", "checker", "joined_export_log", "tests", "build_errors",
+                                       "suite_sha256")} |
+                         {"layers": {layer: {k: v[k] for k in ("tests", "contexts", "source_questions",
+                                                                "by_family", "by_position")}
+                                     for layer, v in document_counts["corpora"][c][n]["layers"].items()}}
+                         for n in SUITES}
+                        for c in INPUTS},
+            "counts": {"path": "outputs/nir2/eval/suites/counts.json",
+                       "sha256": digest((OUTPUT / "suites/counts.json").read_bytes())}}
+    existing = [e for e in manifest["addenda"] if e.get("kind") == "suites"]
+    if existing:
+        if {k: existing[0][k] for k in body} != body:
+            raise SystemExit("the addenda already hold a different \"suites\" entry")
+        return existing[0]
+    entry = {"kind": "suites", "task": "Задача 11", "recorded_at_utc": datetime.now(timezone.utc).isoformat(), **body}
+    manifest["addenda"].append(entry)
+    write_atomic(protocol.MANIFEST, json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    return entry
+
+
+def suites():
+    problems = protocol.verify()
+    if problems:
+        raise SystemExit("the NIR-2 freeze is not intact:\n" + "\n".join(problems))
+    steps = OUTPUT / "suites/steps.json"
+    log = json.loads(steps.read_text(encoding="utf8")) if steps.exists() else {}
+    document = {"schema": "nir2_eval_suites", "protocol": "research/nir2_protocol.md §3",
+                "frozen_sha256": json.loads(protocol.MANIFEST.read_text(encoding="utf8"))["frozen_sha256"],
+                "corpora": {}}
+    for corpus in INPUTS:
+        checker = {}
+        for name in SUITES:
+            generate(corpus, name, log)
+            checker[name] = check_export(corpus, name)
+            build_suite(corpus, name, log)
+            write_atomic(steps, json.dumps(log, ensure_ascii=False, indent=1) + "\n")
+        document["corpora"][corpus] = counts(corpus, checker)
+    document["steps_seconds"] = log
+    write_atomic(OUTPUT / "suites/counts.json", json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+    register(document)
+    return document
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    cli.add_argument("command", choices=["suites"])
+    cli.parse_args()
+    document = suites()
+    print(json.dumps({c: {"S2": {layer: v["S2"]["layers"][layer]["tests"] for layer in ("ALLOW", "DEFER", "B")},
+                          "S3_allow": v["S3"]["layers"]["ALLOW"]["tests"], "S2_not_S3": v["S2_S3"]["S2_not_S3"],
+                          "checker_records": {n: v[n]["checker"]["records"] for n in SUITES},
+                          "build_errors": {n: v[n]["build_errors"] for n in SUITES}}
+                      for c, v in document["corpora"].items()}, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf8")
+    main()
