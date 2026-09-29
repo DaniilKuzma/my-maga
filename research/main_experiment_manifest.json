@@ -1226,6 +1226,38 @@
     }
    },
    "estimated_minutes": 69
+  },
+  {
+   "kind": "post_freeze_patches",
+   "task": "НИР-2, Задача 9а",
+   "written_at_utc": "2026-09-29T11:58:18.861501+00:00",
+   "tag": "nir1-frozen",
+   "tag_commit": "d01487d914fb8ebfd5398618a06da584606648ad",
+   "patches": [
+    {
+     "path": "scripts/generate_qa.py",
+     "frozen_sha256": "4b92fdc56056e95651383d2e286aee410e4685eabd7cbcf02c3349f56f8cd79e",
+     "patched_sha256": "f33979693ccde3dd991fd58adc2af199fba9e1909e5ddd00794ab70d1194d302",
+     "reason": "load_checkpoints used None both as a record and as the end of the input: after a JSONL line `null` (kept as a DEFER record) --resume failed; a separate end-of-input sentinel"
+    },
+    {
+     "path": "nir1/inputs.py",
+     "frozen_sha256": "503ed8c6f75fe22a3df5089e43859440f28a3b8cec714b93c14c4da944bd4906",
+     "patched_sha256": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+     "reason": "jsonl_lines split records at every str.splitlines() boundary: a raw U+2028, U+2029 or U+0085 inside a JSON string broke the record; lines are split only at \\n (\\r\\n)"
+    }
+   ],
+   "verifier": {
+    "path": "scripts/main_experiment.py",
+    "frozen_sha256": "972a4f1c0033180af87a8bc91ca7347fbf63363e6722356ed897a332b345e75d",
+    "patched_sha256": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
+    "reason": "verify() accepts the documented post-freeze patches of the addenda (code hashes and the expected run identities of the methods)"
+   },
+   "regression": {
+    "path": "outputs/nir2/patch/regression.json",
+    "sha256": "5a893c954383f67fdcfb4c814a4368b964fcfc9bab7756dd03a138b877a2f07c"
+   },
+   "effect": "no data file of NIR-1 or NIR-2 holds such lines or characters (checked 28.09.2026); the demos and train ranks 1-100 are regenerated equal except the code hashes"
   }
  ]
 }

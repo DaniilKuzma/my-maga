@@ -172,6 +172,17 @@ def frozen_part(development):
             "development_reference": development}
 
 
+def documented_patches(document):
+    """{path: patch} of the post-freeze patches registered in the addenda (NIR-2, Задача 9а): each patch names
+    the frozen and the patched SHA-256 of one file; verify() accepts exactly these replacements."""
+    patches = {}
+    for entry in document["addenda"]:
+        if entry.get("kind") == "post_freeze_patches":
+            for patch in entry["patches"]:
+                patches[patch["path"]] = patch
+    return patches
+
+
 def verify(manifest=MANIFEST):
     """List of differences between the frozen manifest and the current project (empty when intact)."""
     document = json.loads(Path(manifest).read_text(encoding="utf8"))
@@ -182,8 +193,11 @@ def verify(manifest=MANIFEST):
     if digest(PROTOCOL.read_bytes()) != frozen["protocol_sha256"]:
         problems.append("protocol changed")
     current = code_hashes()
+    patches = documented_patches(document)
+    patched = {path: p["frozen_sha256"] for path, p in patches.items()
+               if current.get(path) == p["patched_sha256"] and frozen["code_sha256"].get(path) == p["frozen_sha256"]}
     for path in sorted(set(current) | set(frozen["code_sha256"])):
-        if current.get(path) != frozen["code_sha256"].get(path):
+        if current.get(path) != frozen["code_sha256"].get(path) and path not in patched:
             problems.append(f"code changed: {path}")
     now = environment()
     for key in ("python", "requirements_lock_sha256"):
@@ -194,7 +208,9 @@ def verify(manifest=MANIFEST):
             if now[group].get(name) != value:
                 problems.append(f"{group} changed: {name}")
     for method, spec in frozen["methods"].items():
-        if expected_identity(spec["arguments"]) != spec["expected_identity"]:
+        identity = expected_identity(spec["arguments"])
+        identity["code_sha256"].update({path: old for path, old in patched.items() if path in identity["code_sha256"]})
+        if identity != spec["expected_identity"]:
             problems.append(f"run identity changed: {method}")
     return problems
 

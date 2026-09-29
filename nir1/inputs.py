@@ -29,14 +29,17 @@ def read_sources(path, input_format="auto"):
 
 
 def jsonl_lines(path):
-    """Yield (number, line) exactly as enumerate(text.splitlines(), 1) would, without loading the file."""
+    """Yield (number, line) for the lines of a JSONL file, split at \\n (a preceding \\r is dropped), without
+    loading the file. Post-freeze patch (NIR-2, Задача 9а): the other str.splitlines() boundaries no longer split
+    a record. U+2028, U+2029 and U+0085 are legal raw inside JSON strings and are now read; \\x0b, \\x0c and
+    \\x1c-\\x1e are control characters that JSON allows only escaped. Numbers are 1-based line numbers; for files
+    without such characters they are the numbers of the frozen version."""
     number = 0
-    with path.open(encoding="utf-8-sig", newline="") as stream:
+    with path.open(encoding="utf-8-sig", newline="\n") as stream:
         for physical in stream:
-            # A physical line may hold other splitlines() boundaries (e.g. U+2028); keep them as separate lines.
-            for line in physical.splitlines():
-                number += 1
-                yield number, line
+            number += 1
+            line = physical[:-1] if physical.endswith("\n") else physical
+            yield number, line[:-1] if line.endswith("\r") else line
 
 
 def iter_sources(path, input_format="auto"):

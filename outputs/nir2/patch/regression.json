@@ -1,0 +1,113 @@
+{
+ "schema": "nir2_patch_regression",
+ "tag": "nir1-frozen",
+ "tag_commit": "d01487d914fb8ebfd5398618a06da584606648ad",
+ "patched_files": {
+  "scripts/generate_qa.py": "f33979693ccde3dd991fd58adc2af199fba9e1909e5ddd00794ab70d1194d302",
+  "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e"
+ },
+ "compared_without": [
+  "record_sha256",
+  "run_sha256"
+ ],
+ "cases": {
+  "demo": {
+   "source": "data/generator_demo.jsonl",
+   "reference": "outputs/generator/demo.jsonl",
+   "options": [
+    "--source-reviews",
+    "research/sberquad_reviews.json",
+    "research/admissibility_reviews.json"
+   ],
+   "records": 9,
+   "records_equal_except_code_hashes": true,
+   "differing_records": [],
+   "allowed.jsonl_byte_identical": true,
+   "review-template.jsonl_byte_identical": true,
+   "manifest_keys_changed": [
+    "code_sha256",
+    "python"
+   ],
+   "manifest_code_files_changed": [
+    "nir1/generator.py",
+    "nir1/inputs.py",
+    "nir1/quality.py",
+    "scripts/generate_qa.py"
+   ]
+  },
+  "checked_demo": {
+   "source": "data/generator_demo.jsonl",
+   "reference": "outputs/generator/checked_demo.jsonl",
+   "options": [
+    "--source-reviews",
+    "research/sberquad_reviews.json",
+    "research/admissibility_reviews.json",
+    "--parser-check",
+    "subtree"
+   ],
+   "records": 9,
+   "records_equal_except_code_hashes": true,
+   "differing_records": [],
+   "allowed.jsonl_byte_identical": true,
+   "review-template.jsonl_byte_identical": true,
+   "manifest_keys_changed": [
+    "code_sha256",
+    "python"
+   ],
+   "manifest_code_files_changed": [
+    "nir1/generator.py",
+    "nir1/inputs.py",
+    "nir1/quality.py",
+    "scripts/generate_qa.py"
+   ]
+  },
+  "annotations_demo": {
+   "source": "data/qa_annotations_demo.json",
+   "reference": "outputs/generator/annotations_demo.jsonl",
+   "options": [],
+   "records": 4,
+   "records_equal_except_code_hashes": true,
+   "differing_records": [],
+   "allowed.jsonl_byte_identical": true,
+   "review-template.jsonl_byte_identical": true,
+   "manifest_keys_changed": [
+    "code_sha256",
+    "python"
+   ],
+   "manifest_code_files_changed": [
+    "nir1/generator.py",
+    "nir1/inputs.py",
+    "nir1/quality.py",
+    "scripts/generate_qa.py"
+   ]
+  },
+  "train_ranks_1_100_S2": {
+   "source": "outputs/nir2/smoke/input.jsonl",
+   "reference": "outputs/nir2/smoke/gen/S2/run.jsonl",
+   "options": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--families",
+    "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap"
+   ],
+   "records": 523,
+   "records_equal_except_code_hashes": true,
+   "differing_records": [],
+   "allowed.jsonl_byte_identical": true,
+   "review-template.jsonl_byte_identical": true,
+   "manifest_keys_changed": [
+    "code_sha256"
+   ],
+   "manifest_code_files_changed": [
+    "nir1/inputs.py",
+    "scripts/generate_qa.py"
+   ]
+  }
+ },
+ "all_records_equal": true,
+ "all_exports_equal": true,
+ "ranks_1_100_manifest_differs_only_in_patched_code": true,
+ "note": "the demos were made in NIR-1 by an earlier code version and Python 3.12.14, so their manifests differ in more keys; their records and exports are compared. Train ranks 1-100 were generated on 28.09.2026 with the frozen core and the same interpreter, so their manifest must differ only in the hashes of the patched files."
+}

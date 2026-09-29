@@ -79,7 +79,7 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests -v    # весь набор тестов
-.venv\Scripts\python.exe scripts/main_experiment.py verify   # замороженное ядро НИР-1: intact
+.venv\Scripts\python.exe scripts/main_experiment.py verify   # замороженное ядро НИР-1 (тег nir1-frozen + документированные патчи Задачи 9а): intact
 .venv\Scripts\python.exe scripts/nir2_data.py verify         # данные НИР-2: intact
 .venv\Scripts\python.exe scripts/nir2_smoke.py run           # сквозной прогон на train-рангах 1–100, ресурсы
 .venv\Scripts\python.exe scripts/nir2_smoke.py pilot         # сверка с пилотом НИР-1 (mbert_squad1)

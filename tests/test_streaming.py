@@ -60,9 +60,6 @@ class StreamingInputTest(unittest.TestCase):
             "crlf_bom_blank.jsonl": ("\ufeff" + json.dumps(qa, ensure_ascii=False) + "\r\n\r\n"
                                      + json.dumps({"source": qa}, ensure_ascii=False) + "\r\n").encode("utf8"),
             "grouped.jsonl": (json.dumps(group, ensure_ascii=False) + "\n" + json.dumps(qa, ensure_ascii=False)).encode("utf8"),
-            # U+2028 inside a JSON string: splitlines() splits there, so both readers must fail at the same line.
-            "separator.jsonl": (json.dumps(qa, ensure_ascii=False) + "\n"
-                                + json.dumps(dict(qa, context="Первая\u2028вторая."), ensure_ascii=False) + "\n").encode("utf8"),
             "bad.jsonl": b'{"context": 1}\n{broken\n',
             "squad.json": json.dumps({"data": [{"title": "T", "paragraphs": [group]}]}, ensure_ascii=False).encode("utf8"),
         }
@@ -72,6 +69,21 @@ class StreamingInputTest(unittest.TestCase):
                 path.write_bytes(content)
                 self.assertEqual(outcome(read_sources, path), outcome(legacy_read_sources, path), filename)
                 self.assertEqual(outcome(lambda p: list(iter_sources(p)), path), outcome(legacy_read_sources, path), filename)
+
+    def test_line_separators_inside_json_strings_are_read(self):
+        """Post-freeze patch (NIR-2, Задача 9а): U+2028 and the other splitlines() boundaries inside a JSON string
+        no longer split the record; the frozen whole-file reader (legacy) still fails on such a file. The other
+        boundaries (VT, FF, FS, GS, RS) are control characters that JSON allows only escaped."""
+        qa = {"context": "Текст ответа.", "question": "Что?", "answers": {"text": ["Текст"], "answer_start": [0]}}
+        separators = [chr(c) for c in (0x2028, 0x2029, 0x85)]  # the splitlines() boundaries JSON allows raw in strings
+        with tempfile.TemporaryDirectory(dir=ROOT / ".cache") as name:
+            for separator in separators:
+                separated = dict(qa, context="Первая" + separator + "вторая.")
+                path = Path(name) / "separator.jsonl"
+                lines = [json.dumps(qa, ensure_ascii=False), json.dumps(separated, ensure_ascii=False)]
+                path.write_bytes((lines[0] + chr(10) + lines[1] + chr(13) + chr(10)).encode("utf8"))
+                self.assertEqual(list(iter_sources(path)), [qa, separated], repr(separator))
+                self.assertEqual(outcome(legacy_read_sources, path)[0], "error", repr(separator))
 
     def test_real_inputs_are_unchanged(self):
         for name in ["generator_demo.jsonl", "extended_demo.jsonl", "sberquad_pilot.jsonl", "qa_annotations_demo.json"]:

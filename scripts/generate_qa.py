@@ -82,13 +82,16 @@ def fingerprint(input_path, review_paths, parser_check="none", input_format="aut
     return identity
 
 
+END_OF_INPUT = object()  # post-freeze patch (NIR-2, Задача 9а): a JSONL line `null` is a source, not the end
+
+
 def load_checkpoints(directory, sources, run_hash):
     """Verify the checkpoint prefix against the (streamed) sources; return how many records are done."""
     sources = iter(sources)
     done = 0
     for index, path in enumerate(sorted(directory.glob("*.json"))):
-        source = next(sources, None)
-        if path.name != f"{index:06d}.json" or source is None:
+        source = next(sources, END_OF_INPUT)
+        if path.name != f"{index:06d}.json" or source is END_OF_INPUT:
             raise ValueError("Checkpoint sequence is not a valid input prefix")
         record = json.loads(path.read_text(encoding="utf8"))
         checksum = digest(canonical({k: v for k, v in record.items() if k != "record_sha256"}))

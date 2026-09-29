@@ -22,6 +22,7 @@ python -m venv .venv
 - `requirements-lock.txt` — полный закреплённый набор; `requirements-audit.txt` — прямые зависимости.
 - Модель UDPipe для режима `--parser-check subtree` лежит в `.cache/udpipe/`. На другой машине загрузите `MODEL_URL` из `nir1/second_parser.py` в путь `DEFAULT_MODEL`; SHA-256 проверяется при открытии. Модель 45,9 МБ, [условия CC BY-NC-SA](https://ufal.mff.cuni.cz/udpipe/1/models).
 - Проверка чистой установки — `research/verification.json`, раздел `clean_install`.
+- Замороженное ядро НИР-1 — тег git `nir1-frozen`. После него в НИР-2 (Задача 9а) исправлены две краевые ошибки ядра (`load_checkpoints` при строке `null`, `jsonl_lines` при U+2028 внутри JSON-строки); патчи записаны в `post_freeze_patches` манифеста главного эксперимента, `main_experiment.py verify` их принимает, демонстрации и ранги 1–100 перегенерированы без изменений записей (`scripts/nir2_patch.py`).
 - Пилот с QA-моделью (З30–З32) требует torch (CPU) и transformers. Они ставятся отдельно и не меняют основное окружение: `.venv/Scripts/python.exe -m pip install -c requirements-lock.txt -r requirements-qa.txt`. Модель загружается командой `python scripts/qa_pilot.py model` (709 МБ, в `.cache/qa_model/`). Без этих пакетов тесты с моделью пропускаются.
 
 ## Генератор
