@@ -61,6 +61,7 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 .venv\Scripts\python.exe scripts/nir2_eval.py packet   # Задача 15: пакет разбора (предел по правилу протокола §7) -> outputs/nir2/eval/review/
 #   заполнить outputs/nir2/eval/review/reviews.json по reviews.template.json, читая только packet.jsonl
 .venv\Scripts\python.exe scripts/nir2_eval.py review   # Задача 15: подсчёт и чтение В3, В5 -> outputs/nir2/eval/review/summary.json, false_alarms.json
+.venv\Scripts\python.exe scripts/nir2_eval.py conclusions  # Задача 16: вердикты В1–В6 по правилам протокола -> outputs/nir2/eval/conclusions.json
 ```
 
 Прогоны и сводки регистрируются в `addenda` манифеста НИР-2 один раз. При повторном запуске готовые шаги не повторяются, а остановленный прогон продолжается.

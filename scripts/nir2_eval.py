@@ -29,6 +29,10 @@ packet  — Задача 15 (protocol §7): the cap per (corpus, suite, layer, m
 review  — Задача 15 after the labels (reviews.json): the false-alarm shares per group (triage ingest) ->
          outputs/nir2/eval/review/summary.json; В3, В5 and the addendum to В3 pooled over the models
          (nir2/reading.py) -> outputs/nir2/eval/false_alarms.json; the hashes -> "review" entries in the addenda.
+conclusions — Задача 16: the verdicts of protocol §8 mapped mechanically to "подтверждено / не подтверждено /
+         данных недостаточно" per question В1–В6 with their numbers (reading.json, false_alarms.json,
+         hard_tests.json); the review labels of the hard tests and of the S2 violations per family ->
+         outputs/nir2/eval/conclusions.json and a "conclusions" entry in the addenda.
 Only counts are printed and written: the texts of the eval part are not looked at before Задача 15.
 Steps with finished outputs are not repeated; suites are built once into a new directory.
 """
@@ -519,10 +523,174 @@ def review_reading():
     return document
 
 
+# ---- conclusions (Задача 16) -----------------------------------------------------------------------------------
+
+MAIN, TRANSFER = "sberquad_val_eval", "xquad_ru"
+CONFIRMED, NOT_CONFIRMED, INSUFFICIENT = "подтверждено", "не подтверждено", "данных недостаточно"
+
+
+def one_sided(verdict):
+    """A claim "the difference is above 0" (protocol §8, general rule): shown -> confirmed; interval below 0 or
+    containing 0 -> not confirmed; low data -> insufficient."""
+    if verdict in ("insufficient_data", "no_data"):
+        return INSUFFICIENT
+    return CONFIRMED if verdict == "above_0" else NOT_CONFIRMED
+
+
+def two_sided(verdict):
+    """A claim "the values differ" (В2): an interval on either side of 0 confirms it."""
+    if verdict in ("insufficient_data", "no_data"):
+        return INSUFFICIENT
+    return CONFIRMED if verdict in ("above_0", "below_0") else NOT_CONFIRMED
+
+
+def defer_rule(verdict):
+    """В5 as worded in protocol §8: above 0 -> confirmed, below 0 -> refuted, otherwise insufficient data."""
+    return {"above_0": CONFIRMED, "below_0": NOT_CONFIRMED}.get(verdict, INSUFFICIENT)
+
+
+def summary_of(verdicts):
+    """One word for per-model verdicts (В4): confirmed when the majority of models of protocol §8 (В1) confirms;
+    otherwise insufficient when most models lack data, else not confirmed."""
+    from nir2 import reading
+    counts = Counter(verdicts)
+    if counts[CONFIRMED] >= reading.MAJORITY:
+        return CONFIRMED
+    return INSUFFICIENT if counts[INSUFFICIENT] * 2 >= len(verdicts) else NOT_CONFIRMED
+
+
+def value(entry):
+    return None if entry is None else {k: entry[k] for k in ("value", "ci95", "low_data") if k in entry}
+
+
+def conclusions():
+    from nir2 import triage
+    frozen_intact()
+    read = json.loads((OUTPUT / "reading.json").read_text(encoding="utf8"))["corpora"]
+    fa = json.loads((OUTPUT / "false_alarms.json").read_text(encoding="utf8"))["corpora"]
+    hard = json.loads((ROOT / "outputs/nir2/hard_tests.json").read_text(encoding="utf8"))["corpora"]
+    key, _, labels = triage.read_reviews(REVIEW)
+    questions = {}
+
+    b1 = {"layer": "S2"}
+    for corpus, data in read.items():
+        b1[corpus] = {"role": data["role"],
+                      "models": {m: {k: value(g[k]) for k in ("violation_rate", "consistency_rate",
+                                                              "both_correct_share", "improved_rate")}
+                                 for m, g in data["B1"]["models"].items()},
+                      "critical": {f: data["B1"][f]["critical"] for f in ("family", "position")},
+                      "low_data": {f: sorted({v for vs in data["B1"][f]["low_data"].values() for v in vs})
+                                   for f in ("family", "position")}}
+    critical = read[MAIN]["B1"]["family"]["critical"] + read[MAIN]["B1"]["position"]["critical"]
+    b1["verdict"] = CONFIRMED if critical else NOT_CONFIRMED
+    b1["verdict_of"] = "a family or position more critical by the majority rule on the main corpus"
+    questions["B1"] = b1
+
+    main = read[TRANSFER]["B2"]["main"]
+    questions["B2"] = {"comparison": main["comparison"], "corpus": TRANSFER,
+                       "violation_rate": value(main["violation_rate"]["difference"]),
+                       "consistency_rate": value(main["consistency_rate"]["difference"]),
+                       "verdict": two_sided(main["violation_rate"]["verdict"]),
+                       "verdict_of": "the violation rates of the two origins differ (XQuAD only)",
+                       "descriptive_sberquad": {k: value(v["violation_rate"])
+                                                for k, v in read[MAIN]["B2"]["model_differences"].items()}}
+
+    b3 = {}
+    for corpus, data in fa.items():
+        b3[corpus] = {"role": data["role"],
+                      "false_alarm": {layer: value(data["layers"][layer].get("false_alarm"))
+                                      for layer in ("S2", "S3", "D", "B", "B∖S2", "S2∖S3")},
+                      "false_alarm_upper": {layer: value(data["layers"][layer].get("false_alarm_upper"))
+                                            for layer in ("S2", "S3", "D", "B")},
+                      "model_error": {layer: value(data["layers"][layer].get("model_error"))
+                                      for layer in ("S2", "S3", "D", "B")},
+                      "B - S2": value(data["differences"]["B - S2"]["false_alarm"]),
+                      "S2 - S3": value(data["differences"]["S2 - S3"]["false_alarm"]),
+                      "allow_vs_B": one_sided(data["reading"]["B3_allow_vs_B"]["verdict"]),
+                      "guards": one_sided(data["reading"]["B3_guards"]["verdict"]),
+                      "S3_recommended": data["reading"]["S3_recommended"]["recommended"]}
+    b3["verdict"] = {"allow_vs_B": b3[MAIN]["allow_vs_B"], "guards": b3[MAIN]["guards"]}
+    b3["verdict_of"] = {"allow_vs_B": "ALLOW lowers the false-alarm share against B (main corpus)",
+                        "guards": "the attachment guards lower it (main corpus only)"}
+    questions["B3"] = b3
+
+    from nir2 import reading
+    b4 = {}
+    for corpus, data in read.items():
+        models_b4 = data["B4"]["models"]
+        b4[corpus] = {
+            "models": {m: {"violations": t["violations"], "most_frequent": t["most_frequent"]["type"],
+                           "difference": value(t["most_frequent"]["difference"]),
+                           "verdict": one_sided(t["most_frequent"]["verdict"]),
+                           "counts": {k: s["count"] for k, s in t["shares"].items()}}
+                       for m, t in models_b4.items()},
+            "pooled_counts": {k: sum(t["shares"][k]["count"] for t in models_b4.values())
+                              for k in reading.VIOLATION_TYPES}}
+    b4["verdict"] = summary_of([v["verdict"] for v in b4[MAIN]["models"].values()])
+    b4["verdict_of"] = "a most frequent automatic type per model (summary over the models of the main corpus)"
+    questions["B4"] = b4
+
+    questions["B5"] = {c: {"D - S2": value(fa[c]["differences"]["D - S2"]["false_alarm"]),
+                           "false_alarm": {layer: value(fa[c]["layers"][layer].get("false_alarm"))
+                                           for layer in ("S2", "D")},
+                           "verdict": defer_rule(fa[c]["reading"]["B5_defer_vs_allow"]["verdict"])}
+                       for c in fa}
+    questions["B5"]["verdict"] = questions["B5"][MAIN]["verdict"]
+    questions["B5"]["verdict_of"] = "DEFER carries a higher false-alarm share than ALLOW (main corpus)"
+
+    b6 = {}
+    for corpus, data in read.items():
+        b6[corpus] = {}
+        for layer in ("S2", "B"):
+            listed = hard[corpus][layer]["list"]
+            reviewed = [labels[h["test_id"]]["label"] for h in listed if h["test_id"] in labels]
+            b6[corpus][layer] = {k: data["B6"][layer][k] for k in ("tests", "count", "share", "by_family",
+                                                                    "by_position", "by_models_violated")}
+            b6[corpus][layer]["reviewed"] = {"tests": len(reviewed), "labels": dict(sorted(Counter(reviewed).items()))}
+    b6["verdict"] = CONFIRMED if any(b6[MAIN][layer]["count"] for layer in ("S2", "B")) else NOT_CONFIRMED
+    b6["verdict_of"] = "tests violated by at least two models exist (main corpus)"
+    questions["B6"] = b6
+
+    families = {}
+    for corpus in INPUTS:
+        with (suite_dir(corpus, "S2") / "suite.jsonl").open(encoding="utf8") as stream:
+            family = {t["test_id"]: t["primary"]["family"] for t in map(json.loads, stream)}
+        counts = {}
+        for group in key["groups"].values():
+            if (group["corpus"], group["suite"], group["layer"]) == (corpus, "S2", "ALLOW"):
+                for item in group["items"]:
+                    counts.setdefault(family[item["test_id"]], Counter())[labels[item["test_id"]]["label"]] += 1
+        families[corpus] = {f: dict(sorted(c.items())) for f, c in sorted(counts.items())}
+    document = {"schema": "nir2_conclusions", "protocol": "research/nir2_protocol.md §8",
+                "mapping": {"one_sided": "above_0 -> подтверждено; below_0 or not shown -> не подтверждено; "
+                                         "low data -> данных недостаточно",
+                            "two_sided (В2)": "above_0 or below_0 -> подтверждено; not shown -> не подтверждено",
+                            "В5": "above_0 -> подтверждено; below_0 -> не подтверждено; otherwise -> данных "
+                                  "недостаточно (as worded in the protocol)",
+                            "В1": "подтверждено when a pair passes the majority rule on the main corpus",
+                            "В4": "per model one_sided; the question: подтверждено when at least 3 models confirm, "
+                                  "данных недостаточно when at least half lack data, else не подтверждено",
+                            "В6": "подтверждено when there are hard tests on the main corpus"},
+                "main_corpus": MAIN, "transfer_corpus": TRANSFER, "independent_labels": False,
+                "questions": questions, "S2_reviewed_violations_by_family": families}
+    path = OUTPUT / "conclusions.json"
+    write_atomic(path, metrics.dumps(document))
+    add_addenda([{"kind": "conclusions", "key": "outputs/nir2/eval/conclusions.json",
+                  "sha256": digest(path.read_bytes())}], "Задача 16")
+    return document
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["suites", "sources", "runs", "analysis", "packet", "review"])
+    cli.add_argument("command", choices=["suites", "sources", "runs", "analysis", "packet", "review", "conclusions"])
     command = cli.parse_args().command
+    if command == "conclusions":
+        document = conclusions()
+        q = document["questions"]
+        print(json.dumps({"B1": q["B1"]["verdict"], "B2": q["B2"]["verdict"], "B3": q["B3"]["verdict"],
+                          "B4": q["B4"]["verdict"], "B5": q["B5"]["verdict"], "B6": q["B6"]["verdict"]},
+                         ensure_ascii=False, indent=1))
+        return
     if command == "packet":
         cap, counts = review_packet()
         print(json.dumps({"cap": cap, **counts}, ensure_ascii=False))

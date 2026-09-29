@@ -1845,6 +1845,22 @@
    "sha256": "a8a3545f6720318a3ae42c141f76a964a910305b4584a7f994ece5f62ec021b0",
    "task": "Задача 15",
    "recorded_at_utc": "2026-09-29T16:02:50.472484+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 16",
+   "recorded_at_utc": "2026-09-29T16:12:55.156768+00:00",
+   "path": "scripts/nir2_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "d0e5b47afde6786b49008bd205a0a35f44d622ba5c2587878c37343bc55456af",
+   "reason": "Команда conclusions: механический перевод вердиктов протокола §8 в «подтверждено / не подтверждено / данных недостаточно» по В1–В6, числа из reading.json, false_alarms.json, hard_tests.json; метки разбора у трудных тестов и у нарушений S2 по семействам. Определения и правила чтения не меняет."
+  },
+  {
+   "kind": "conclusions",
+   "key": "outputs/nir2/eval/conclusions.json",
+   "sha256": "6916728c7c86fdfa3c8085639bead23e62d9136b58cae8a1dacc00e9baab5cd3",
+   "task": "Задача 16",
+   "recorded_at_utc": "2026-09-29T16:12:56.337221+00:00"
   }
  ]
 }

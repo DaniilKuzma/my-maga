@@ -1,0 +1,1011 @@
+{
+ "S2_reviewed_violations_by_family": {
+  "sberquad_val_eval": {
+   "argument_group_move": {
+    "ambiguous": 3,
+    "model_error": 36,
+    "transformation_defect": 5
+   },
+   "place_group_move": {
+    "model_error": 7
+   },
+   "time_group_move": {
+    "model_error": 29
+   }
+  },
+  "xquad_ru": {
+   "argument_group_move": {
+    "model_error": 15,
+    "transformation_defect": 1
+   },
+   "place_group_move": {
+    "ambiguous": 2,
+    "model_error": 2,
+    "transformation_defect": 3
+   },
+   "time_group_move": {
+    "model_error": 18,
+    "transformation_defect": 3
+   }
+  }
+ },
+ "independent_labels": false,
+ "main_corpus": "sberquad_val_eval",
+ "mapping": {
+  "one_sided": "above_0 -> подтверждено; below_0 or not shown -> не подтверждено; low data -> данных недостаточно",
+  "two_sided (В2)": "above_0 or below_0 -> подтверждено; not shown -> не подтверждено",
+  "В1": "подтверждено when a pair passes the majority rule on the main corpus",
+  "В4": "per model one_sided; the question: подтверждено when at least 3 models confirm, данных недостаточно when at least half lack data, else не подтверждено",
+  "В5": "above_0 -> подтверждено; below_0 -> не подтверждено; otherwise -> данных недостаточно (as worded in the protocol)",
+  "В6": "подтверждено when there are hard tests on the main corpus"
+ },
+ "protocol": "research/nir2_protocol.md §8",
+ "questions": {
+  "B1": {
+   "layer": "S2",
+   "sberquad_val_eval": {
+    "critical": {
+     "family": [],
+     "position": []
+    },
+    "low_data": {
+     "family": [
+      "adverbial_clause_swap",
+      "source_group_move"
+     ],
+     "position": [
+      "clause_swap"
+     ]
+    },
+    "models": {
+     "mbert_squad1": {
+      "both_correct_share": {
+       "ci95": [
+        0.1687,
+        0.4416
+       ],
+       "value": 0.3014
+      },
+      "consistency_rate": {
+       "ci95": [
+        0.8616,
+        0.9206
+       ],
+       "value": 0.8926
+      },
+      "improved_rate": {
+       "ci95": [
+        0.0231,
+        0.0852
+       ],
+       "value": 0.0516
+      },
+      "violation_rate": {
+       "ci95": [
+        0.0169,
+        0.0569
+       ],
+       "value": 0.0351
+      }
+     },
+     "mbert_tydiqa": {
+      "both_correct_share": {
+       "ci95": [
+        0.0417,
+        0.2931
+       ],
+       "value": 0.1579
+      },
+      "consistency_rate": {
+       "ci95": [
+        0.8894,
+        0.9401
+       ],
+       "value": 0.9162
+      },
+      "improved_rate": {
+       "ci95": [
+        0.0,
+        0.0192
+       ],
+       "value": 0.0084
+      },
+      "violation_rate": {
+       "ci95": [
+        0.0297,
+        0.0943
+       ],
+       "value": 0.0592
+      }
+     },
+     "mdeberta_squad2": {
+      "both_correct_share": {
+       "ci95": [
+        0.0,
+        0.1724
+       ],
+       "value": 0.0645
+      },
+      "consistency_rate": {
+       "ci95": [
+        0.9347,
+        0.9721
+       ],
+       "value": 0.9544
+      },
+      "improved_rate": {
+       "ci95": [
+        0.0,
+        0.0328
+       ],
+       "value": 0.0139
+      },
+      "violation_rate": {
+       "ci95": [
+        0.0155,
+        0.0535
+       ],
+       "value": 0.0332
+      }
+     },
+     "xlmr_large_squad2": {
+      "both_correct_share": {
+       "ci95": [
+        0.0345,
+        0.2289
+       ],
+       "value": 0.1212
+      },
+      "consistency_rate": {
+       "ci95": [
+        0.8746,
+        0.9291
+       ],
+       "value": 0.9029
+      },
+      "improved_rate": {
+       "ci95": [
+        0.0252,
+        0.0947
+       ],
+       "value": 0.056
+      },
+      "violation_rate": {
+       "ci95": [
+        0.0541,
+        0.1199
+       ],
+       "value": 0.085
+      }
+     }
+    },
+    "role": "main"
+   },
+   "verdict": "не подтверждено",
+   "verdict_of": "a family or position more critical by the majority rule on the main corpus",
+   "xquad_ru": {
+    "critical": {
+     "family": [],
+     "position": [
+      "sentence_start more critical than before_head"
+     ]
+    },
+    "low_data": {
+     "family": [
+      "adverbial_clause_swap",
+      "place_group_move"
+     ],
+     "position": [
+      "clause_swap"
+     ]
+    },
+    "models": {
+     "mbert_squad1": {
+      "both_correct_share": {
+       "ci95": [
+        0.05,
+        0.2881
+       ],
+       "value": 0.1525
+      },
+      "consistency_rate": {
+       "ci95": [
+        0.8217,
+        0.9021
+       ],
+       "value": 0.8628
+      },
+      "improved_rate": {
+       "ci95": [
+        0.0321,
+        0.1126
+       ],
+       "value": 0.0702
+      },
+      "violation_rate": {
+       "ci95": [
+        0.0263,
+        0.1111
+       ],
+       "value": 0.0656
+      }
+     },
+     "mdeberta_squad2": {
+      "both_correct_share": {
+       "ci95": [
+        0.0435,
+        0.3636
+       ],
+       "value": 0.1786
+      },
+      "consistency_rate": {
+       "ci95": [
+        0.9067,
+        0.961
+       ],
+       "value": 0.9349
+      },
+      "improved_rate": {
+       "ci95": [
+        0.0222,
+        0.1125
+       ],
+       "value": 0.0655
+      },
+      "violation_rate": {
+       "ci95": [
+        0.0044,
+        0.0524
+       ],
+       "value": 0.0267
+      }
+     },
+     "xlmr_large_sberquad": {
+      "both_correct_share": {
+       "ci95": [
+        0.0,
+        0.0952
+       ],
+       "value": 0.027
+      },
+      "consistency_rate": {
+       "ci95": [
+        0.8822,
+        0.9424
+       ],
+       "value": 0.914
+      },
+      "improved_rate": {
+       "ci95": [
+        0.0227,
+        0.0969
+       ],
+       "value": 0.0558
+      },
+      "violation_rate": {
+       "ci95": [
+        0.0149,
+        0.0649
+       ],
+       "value": 0.0386
+      }
+     },
+     "xlmr_large_squad2": {
+      "both_correct_share": {
+       "ci95": [
+        0.0455,
+        0.4054
+       ],
+       "value": 0.225
+      },
+      "consistency_rate": {
+       "ci95": [
+        0.8635,
+        0.9438
+       ],
+       "value": 0.907
+      },
+      "improved_rate": {
+       "ci95": [
+        0.0155,
+        0.1056
+       ],
+       "value": 0.0549
+      },
+      "violation_rate": {
+       "ci95": [
+        0.0151,
+        0.0725
+       ],
+       "value": 0.0414
+      }
+     }
+    },
+    "role": "transfer check"
+   }
+  },
+  "B2": {
+   "comparison": "xlmr_large_sberquad - xlmr_large_squad2",
+   "consistency_rate": {
+    "ci95": [
+     -0.0363,
+     0.0541
+    ],
+    "value": 0.007
+   },
+   "corpus": "xquad_ru",
+   "descriptive_sberquad": {
+    "mbert_squad1 - mbert_tydiqa": {
+     "ci95": [
+      -0.0611,
+      0.0099
+     ],
+     "value": -0.0241
+    },
+    "mbert_squad1 - mdeberta_squad2": {
+     "ci95": [
+      -0.0232,
+      0.0273
+     ],
+     "value": 0.0019
+    },
+    "mbert_squad1 - xlmr_large_squad2": {
+     "ci95": [
+      -0.0828,
+      -0.0188
+     ],
+     "value": -0.0499
+    },
+    "mbert_tydiqa - mdeberta_squad2": {
+     "ci95": [
+      -0.0092,
+      0.0642
+     ],
+     "value": 0.026
+    },
+    "mbert_tydiqa - xlmr_large_squad2": {
+     "ci95": [
+      -0.0637,
+      0.0118
+     ],
+     "value": -0.0258
+    },
+    "mdeberta_squad2 - xlmr_large_squad2": {
+     "ci95": [
+      -0.0864,
+      -0.0196
+     ],
+     "value": -0.0518
+    }
+   },
+   "verdict": "не подтверждено",
+   "verdict_of": "the violation rates of the two origins differ (XQuAD only)",
+   "violation_rate": {
+    "ci95": [
+     -0.0436,
+     0.0358
+    ],
+    "value": -0.0028
+   }
+  },
+  "B3": {
+   "sberquad_val_eval": {
+    "B - S2": {
+     "ci95": [
+      0.6753,
+      0.847
+     ],
+     "value": 0.7689
+    },
+    "S2 - S3": {
+     "ci95": [
+      -0.0085,
+      0.0
+     ],
+     "value": -0.0024
+    },
+    "S3_recommended": false,
+    "allow_vs_B": "подтверждено",
+    "false_alarm": {
+     "B": {
+      "ci95": [
+       0.7815,
+       0.8772
+      ],
+      "value": 0.8314
+     },
+     "B∖S2": {
+      "ci95": [
+       0.8395,
+       0.9232
+      ],
+      "value": 0.8826
+     },
+     "D": {
+      "ci95": [
+       0.2188,
+       0.506
+      ],
+      "value": 0.3625
+     },
+     "S2": {
+      "ci95": [
+       0.0,
+       0.1528
+      ],
+      "value": 0.0625
+     },
+     "S2∖S3": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "S3": {
+      "ci95": [
+       0.0,
+       0.1585
+      ],
+      "value": 0.0649
+     }
+    },
+    "false_alarm_upper": {
+     "B": {
+      "ci95": [
+       0.7889,
+       0.8823
+      ],
+      "value": 0.8375
+     },
+     "D": {
+      "ci95": [
+       0.2308,
+       0.5169
+      ],
+      "value": 0.375
+     },
+     "S2": {
+      "ci95": [
+       0.0122,
+       0.213
+      ],
+      "value": 0.1
+     },
+     "S3": {
+      "ci95": [
+       0.0125,
+       0.2209
+      ],
+      "value": 0.1039
+     }
+    },
+    "guards": "не подтверждено",
+    "model_error": {
+     "B": {
+      "ci95": [
+       0.1177,
+       0.2111
+      ],
+      "value": 0.1625
+     },
+     "D": {
+      "ci95": [
+       0.4831,
+       0.7692
+      ],
+      "value": 0.625
+     },
+     "S2": {
+      "ci95": [
+       0.787,
+       0.9878
+      ],
+      "value": 0.9
+     },
+     "S3": {
+      "ci95": [
+       0.7791,
+       0.9875
+      ],
+      "value": 0.8961
+     }
+    },
+    "role": "main"
+   },
+   "verdict": {
+    "allow_vs_B": "подтверждено",
+    "guards": "не подтверждено"
+   },
+   "verdict_of": {
+    "allow_vs_B": "ALLOW lowers the false-alarm share against B (main corpus)",
+    "guards": "the attachment guards lower it (main corpus only)"
+   },
+   "xquad_ru": {
+    "B - S2": {
+     "ci95": [
+      0.5143,
+      0.8271
+     ],
+     "value": 0.6783
+    },
+    "S2 - S3": {
+     "ci95": [
+      -0.0165,
+      0.0
+     ],
+     "value": -0.0037
+    },
+    "S3_recommended": false,
+    "allow_vs_B": "подтверждено",
+    "false_alarm": {
+     "B": {
+      "ci95": [
+       0.7798,
+       0.8894
+      ],
+      "value": 0.8374
+     },
+     "B∖S2": {
+      "ci95": [
+       0.837,
+       0.9341
+      ],
+      "value": 0.8892
+     },
+     "D": {
+      "ci95": [
+       0.119,
+       0.45
+      ],
+      "value": 0.2745
+     },
+     "S2": {
+      "ci95": [
+       0.0222,
+       0.3208
+      ],
+      "value": 0.1591
+     },
+     "S2∖S3": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "S3": {
+      "ci95": [
+       0.0227,
+       0.3269
+      ],
+      "value": 0.1628
+     }
+    },
+    "false_alarm_upper": {
+     "B": {
+      "ci95": [
+       0.8254,
+       0.9203
+      ],
+      "value": 0.8759
+     },
+     "D": {
+      "ci95": [
+       0.225,
+       0.5769
+      ],
+      "value": 0.3922
+     },
+     "S2": {
+      "ci95": [
+       0.0222,
+       0.4359
+      ],
+      "value": 0.2045
+     },
+     "S3": {
+      "ci95": [
+       0.0227,
+       0.4464
+      ],
+      "value": 0.2093
+     }
+    },
+    "guards": "не подтверждено",
+    "model_error": {
+     "B": {
+      "ci95": [
+       0.0797,
+       0.1746
+      ],
+      "value": 0.1241
+     },
+     "D": {
+      "ci95": [
+       0.4231,
+       0.775
+      ],
+      "value": 0.6078
+     },
+     "S2": {
+      "ci95": [
+       0.5641,
+       0.9778
+      ],
+      "value": 0.7955
+     },
+     "S3": {
+      "ci95": [
+       0.5536,
+       0.9773
+      ],
+      "value": 0.7907
+     }
+    },
+    "role": "transfer check"
+   }
+  },
+  "B4": {
+   "sberquad_val_eval": {
+    "models": {
+     "mbert_squad1": {
+      "counts": {
+       "boundary_shift": 8,
+       "empty": 0,
+       "inside_moved_group": 1,
+       "wrong_span": 4
+      },
+      "difference": {
+       "ci95": [
+        -0.1766,
+        0.7778
+       ],
+       "low_data": true,
+       "value": 0.3077
+      },
+      "most_frequent": "boundary_shift",
+      "verdict": "данных недостаточно",
+      "violations": 13
+     },
+     "mbert_tydiqa": {
+      "counts": {
+       "boundary_shift": 16,
+       "empty": 0,
+       "inside_moved_group": 0,
+       "wrong_span": 3
+      },
+      "difference": {
+       "ci95": [
+        0.25,
+        1.0
+       ],
+       "low_data": true,
+       "value": 0.6842
+      },
+      "most_frequent": "boundary_shift",
+      "verdict": "данных недостаточно",
+      "violations": 19
+     },
+     "mdeberta_squad2": {
+      "counts": {
+       "boundary_shift": 12,
+       "empty": 0,
+       "inside_moved_group": 0,
+       "wrong_span": 1
+      },
+      "difference": {
+       "ci95": [
+        0.4667,
+        1.0
+       ],
+       "low_data": true,
+       "value": 0.8462
+      },
+      "most_frequent": "boundary_shift",
+      "verdict": "данных недостаточно",
+      "violations": 13
+     },
+     "xlmr_large_squad2": {
+      "counts": {
+       "boundary_shift": 19,
+       "empty": 15,
+       "inside_moved_group": 0,
+       "wrong_span": 1
+      },
+      "difference": {
+       "ci95": [
+        -0.3125,
+        0.4783
+       ],
+       "value": 0.1143
+      },
+      "most_frequent": "boundary_shift",
+      "verdict": "не подтверждено",
+      "violations": 35
+     }
+    },
+    "pooled_counts": {
+     "boundary_shift": 55,
+     "empty": 15,
+     "inside_moved_group": 1,
+     "wrong_span": 9
+    }
+   },
+   "verdict": "данных недостаточно",
+   "verdict_of": "a most frequent automatic type per model (summary over the models of the main corpus)",
+   "xquad_ru": {
+    "models": {
+     "mbert_squad1": {
+      "counts": {
+       "boundary_shift": 12,
+       "empty": 0,
+       "inside_moved_group": 0,
+       "wrong_span": 5
+      },
+      "difference": {
+       "ci95": [
+        -0.4,
+        0.9
+       ],
+       "low_data": true,
+       "value": 0.4118
+      },
+      "most_frequent": "boundary_shift",
+      "verdict": "данных недостаточно",
+      "violations": 17
+     },
+     "mdeberta_squad2": {
+      "counts": {
+       "boundary_shift": 1,
+       "empty": 3,
+       "inside_moved_group": 0,
+       "wrong_span": 3
+      },
+      "difference": {
+       "ci95": [
+        -0.75,
+        1.0
+       ],
+       "low_data": true,
+       "value": 0.0
+      },
+      "most_frequent": "empty",
+      "verdict": "данных недостаточно",
+      "violations": 7
+     },
+     "xlmr_large_sberquad": {
+      "counts": {
+       "boundary_shift": 7,
+       "empty": 0,
+       "inside_moved_group": 0,
+       "wrong_span": 2
+      },
+      "difference": {
+       "ci95": [
+        -0.1708,
+        1.0
+       ],
+       "low_data": true,
+       "value": 0.5556
+      },
+      "most_frequent": "boundary_shift",
+      "verdict": "данных недостаточно",
+      "violations": 9
+     },
+     "xlmr_large_squad2": {
+      "counts": {
+       "boundary_shift": 2,
+       "empty": 8,
+       "inside_moved_group": 0,
+       "wrong_span": 1
+      },
+      "difference": {
+       "ci95": [
+        -0.1434,
+        1.0
+       ],
+       "low_data": true,
+       "value": 0.5455
+      },
+      "most_frequent": "empty",
+      "verdict": "данных недостаточно",
+      "violations": 11
+     }
+    },
+    "pooled_counts": {
+     "boundary_shift": 22,
+     "empty": 11,
+     "inside_moved_group": 0,
+     "wrong_span": 11
+    }
+   }
+  },
+  "B5": {
+   "sberquad_val_eval": {
+    "D - S2": {
+     "ci95": [
+      0.1328,
+      0.4566
+     ],
+     "value": 0.3
+    },
+    "false_alarm": {
+     "D": {
+      "ci95": [
+       0.2188,
+       0.506
+      ],
+      "value": 0.3625
+     },
+     "S2": {
+      "ci95": [
+       0.0,
+       0.1528
+      ],
+      "value": 0.0625
+     }
+    },
+    "verdict": "подтверждено"
+   },
+   "verdict": "подтверждено",
+   "verdict_of": "DEFER carries a higher false-alarm share than ALLOW (main corpus)",
+   "xquad_ru": {
+    "D - S2": {
+     "ci95": [
+      -0.1057,
+      0.3322
+     ],
+     "value": 0.1154
+    },
+    "false_alarm": {
+     "D": {
+      "ci95": [
+       0.119,
+       0.45
+      ],
+      "value": 0.2745
+     },
+     "S2": {
+      "ci95": [
+       0.0222,
+       0.3208
+      ],
+      "value": 0.1591
+     }
+    },
+    "verdict": "данных недостаточно"
+   }
+  },
+  "B6": {
+   "sberquad_val_eval": {
+    "B": {
+     "by_family": {
+      "adverbial_clause_swap": 2,
+      "argument_group_move": 205,
+      "place_group_move": 4,
+      "time_group_move": 24
+     },
+     "by_models_violated": {
+      "2": 173,
+      "3": 45,
+      "4": 17
+     },
+     "by_position": {
+      "after_predicate_block": 4,
+      "before_head": 4,
+      "before_predicate_block": 2,
+      "clause_start": 21,
+      "clause_swap": 2,
+      "sentence_start": 202
+     },
+     "count": 235,
+     "reviewed": {
+      "labels": {
+       "ambiguous": 1,
+       "model_error": 27,
+       "transformation_defect": 109
+      },
+      "tests": 137
+     },
+     "share": 0.0467,
+     "tests": 5035
+    },
+    "S2": {
+     "by_family": {
+      "argument_group_move": 9,
+      "place_group_move": 1,
+      "time_group_move": 6
+     },
+     "by_models_violated": {
+      "2": 14,
+      "3": 2
+     },
+     "by_position": {
+      "after_predicate_block": 1,
+      "before_head": 3,
+      "before_predicate_block": 1,
+      "clause_start": 1,
+      "sentence_start": 10
+     },
+     "count": 16,
+     "reviewed": {
+      "labels": {
+       "ambiguous": 1,
+       "model_error": 14,
+       "transformation_defect": 1
+      },
+      "tests": 16
+     },
+     "share": 0.0235,
+     "tests": 680
+    }
+   },
+   "verdict": "подтверждено",
+   "verdict_of": "tests violated by at least two models exist (main corpus)",
+   "xquad_ru": {
+    "B": {
+     "by_family": {
+      "argument_group_move": 102,
+      "place_group_move": 11,
+      "time_group_move": 29
+     },
+     "by_models_violated": {
+      "2": 80,
+      "3": 47,
+      "4": 15
+     },
+     "by_position": {
+      "after_predicate_block": 8,
+      "before_head": 2,
+      "before_predicate_block": 7,
+      "clause_start": 14,
+      "sentence_start": 111
+     },
+     "count": 142,
+     "reviewed": {
+      "labels": {
+       "ambiguous": 3,
+       "model_error": 5,
+       "transformation_defect": 94
+      },
+      "tests": 102
+     },
+     "share": 0.0444,
+     "tests": 3196
+    },
+    "S2": {
+     "by_family": {
+      "argument_group_move": 1,
+      "place_group_move": 2,
+      "time_group_move": 1
+     },
+     "by_models_violated": {
+      "2": 3,
+      "3": 1
+     },
+     "by_position": {
+      "after_predicate_block": 1,
+      "before_predicate_block": 1,
+      "sentence_start": 2
+     },
+     "count": 4,
+     "reviewed": {
+      "labels": {
+       "ambiguous": 1,
+       "model_error": 1,
+       "transformation_defect": 2
+      },
+      "tests": 4
+     },
+     "share": 0.0093,
+     "tests": 430
+    }
+   }
+  }
+ },
+ "schema": "nir2_conclusions",
+ "transfer_corpus": "xquad_ru"
+}

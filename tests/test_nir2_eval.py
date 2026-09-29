@@ -330,5 +330,59 @@ class ReviewTest(unittest.TestCase):
             self.assertEqual(sum(types.values()), data["layers"]["S2"]["labels"].get("model_error", 0))
 
 
+class VerdictWordsTest(unittest.TestCase):
+    def test_mapping_of_protocol_verdicts(self):
+        c, n, i = evaluation.CONFIRMED, evaluation.NOT_CONFIRMED, evaluation.INSUFFICIENT
+        self.assertEqual([evaluation.one_sided(v) for v in ("above_0", "below_0", "not_shown", "insufficient_data",
+                                                            "no_data")], [c, n, n, i, i])
+        self.assertEqual([evaluation.two_sided(v) for v in ("above_0", "below_0", "not_shown", "insufficient_data")],
+                         [c, c, n, i])
+        self.assertEqual([evaluation.defer_rule(v) for v in ("above_0", "below_0", "not_shown", "insufficient_data")],
+                         [c, n, i, i])
+        self.assertEqual(evaluation.summary_of([c, c, c, i]), c)
+        self.assertEqual(evaluation.summary_of([i, i, i, n]), i)
+        self.assertEqual(evaluation.summary_of([i, n, n, c]), n)
+        self.assertEqual(evaluation.summary_of([i, i, n, n]), i)
+
+
+CONCLUSIONS = evaluation.OUTPUT / "conclusions.json"
+
+
+@unittest.skipUnless(CONCLUSIONS.exists(), "conclusions not written (python scripts/nir2_eval.py conclusions)")
+class ConclusionsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.document = json.loads(CONCLUSIONS.read_text(encoding="utf8"))
+        cls.reading = json.loads(READING.read_text(encoding="utf8"))["corpora"]
+        cls.fa = json.loads(FALSE_ALARMS.read_text(encoding="utf8"))["corpora"]
+
+    def test_registered(self):
+        addenda = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))["addenda"]
+        entry = [e for e in addenda if e.get("kind") == "conclusions"]
+        self.assertEqual(len(entry), 1)
+        self.assertEqual(entry[0]["sha256"], digest(CONCLUSIONS.read_bytes()))
+
+    def test_verdicts_follow_the_readings(self):
+        q = self.document["questions"]
+        main = self.reading["xquad_ru"]["B2"]["main"]["violation_rate"]["verdict"]
+        self.assertEqual(q["B2"]["verdict"], evaluation.two_sided(main))
+        self.assertEqual(q["B3"]["verdict"]["allow_vs_B"],
+                         evaluation.one_sided(self.fa["sberquad_val_eval"]["reading"]["B3_allow_vs_B"]["verdict"]))
+        self.assertEqual(q["B3"]["verdict"]["guards"],
+                         evaluation.one_sided(self.fa["sberquad_val_eval"]["reading"]["B3_guards"]["verdict"]))
+        self.assertEqual(q["B5"]["verdict"],
+                         evaluation.defer_rule(self.fa["sberquad_val_eval"]["reading"]["B5_defer_vs_allow"]["verdict"]))
+        critical = self.reading["sberquad_val_eval"]["B1"]["family"]["critical"] + \
+            self.reading["sberquad_val_eval"]["B1"]["position"]["critical"]
+        self.assertEqual(q["B1"]["verdict"], evaluation.CONFIRMED if critical else evaluation.NOT_CONFIRMED)
+
+    def test_hard_tests_of_s2_are_all_reviewed(self):
+        for corpus in evaluation.INPUTS:
+            s2 = self.document["questions"]["B6"][corpus]["S2"]
+            self.assertEqual(s2["reviewed"]["tests"], s2["count"])
+            b = self.document["questions"]["B6"][corpus]["B"]
+            self.assertLessEqual(b["reviewed"]["tests"], b["count"])
+
+
 if __name__ == "__main__":
     unittest.main()
