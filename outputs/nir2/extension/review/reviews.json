@@ -1,0 +1,2983 @@
+{
+ "packet_sha256": "54faa4fe0add6b214f6bb4a53cb2f61bb45275ccf1e17c20be0d9ebfdac1e321",
+ "reviewer": "assistant",
+ "independent": false,
+ "procedure": "Ассистент читал только packet.jsonl (вопрос, эталон до и после, изменённое предложение до и после, анонимные ответы моделей; модель, слой, корпус, набор, статус и семейство скрыты; key.json не открывался до записи всех меток). Критерии — поля оценки НИР-1 (research/main_experiment_protocol.md §7) и их перевод в рубрику (research/qa_pilot_protocol.md §7): источник DEFECT -> source_defect; смысл CHANGED, ответ WRONG или грамматика BROKEN -> transformation_defect; все три положительны -> model_error; иначе (UNSURE, источник сомнителен) -> ambiguous. Непривычный, но допустимый порядок слов — норма. Как в НИР-1, ошибки пунктуации на стыке переноса (запятая между группой и сказуемым, нет закрывающей запятой или тире, вводное слово без запятых) — грамматика нарушена. Смена прописной и строчной без иных ошибок, местоимение до антецедента и омонимия падежей, делающая чтение двояким, — ambiguous. Типы ошибок model_error не уточнялись: используются автоматические типы.",
+ "reviews": {
+  "R0001": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного вынесено перед «поскольку», с повтором «она» — грамматика нарушена"
+  },
+  "R0002": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение «Проклятие Далеков» вынесено из второго предложения: «написал, пьесу» — смысл и грамматика нарушены"
+  },
+  "R0003": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение инфинитива вынесено в начало предложения — грамматика нарушена"
+  },
+  "R0004": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«стал доказательства теории интенсивно искать» — маркированный, но допустимый порядок"
+  },
+  "R0005": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство места в начале, смысл сохранён"
+  },
+  "R0006": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS с однозначным винительным «характеристику», ответ сохранён"
+  },
+  "R0007": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0008": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение «увидело» вынесено к «почувствовало» — смысл изменён"
+  },
+  "R0009": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, грамматика и смысл сохранены"
+  },
+  "R0010": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён; ответ модели сузился"
+  },
+  "R0011": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«гуру» вынесено из следующей части, повтор и «так что имеют» без подлежащего"
+  },
+  "R0012": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "группа «концепцию автономии» вставлена внутрь «метафоры программы» — грамматика нарушена"
+  },
+  "R0013": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее «дамка» перенесено в первую часть — смысл изменён"
+  },
+  "R0014": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «до того, как…» вынесено в начало предложения"
+  },
+  "R0015": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«месса» вынесена из придаточного, остаётся «что означает жертву» без подлежащего"
+  },
+  "R0016": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«бухта Фалсбай» вынесена из придаточного «за которым открывается»"
+  },
+  "R0017": {
+   "label": "source_defect",
+   "model_error_types": {},
+   "note": "вопрос о Дюкене и Сен-Пьере не соответствует тексту (Динвидди, отряд Трента)"
+  },
+  "R0018": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«всех уровней» оторвано от «Советов» — грамматика нарушена"
+  },
+  "R0019": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«как его биограф Гримо показал» — допустимый порядок"
+  },
+  "R0020": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее «осада Вей» в начале, смысл сохранён"
+  },
+  "R0021": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«членение» оторвано от «определенное … речи»"
+  },
+  "R0022": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«учение о сделке» вынесено из придаточного «которая и выработала»"
+  },
+  "R0023": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "первый член сочинения вынесен: «является и, строго говоря, отсутствие» — грамматика нарушена"
+  },
+  "R0024": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед причастием внутри оборота — маркированно, но допустимо"
+  },
+  "R0025": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств внутри придаточного, смысл сохранён"
+  },
+  "R0026": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение «РНК» из последней части вынесено в начало"
+  },
+  "R0027": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«около 70 %» перенесено к «потребляет» — смысл изменён"
+  },
+  "R0028": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«он при этом» — допустимая перестановка"
+  },
+  "R0029": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение с предложной группой, допустимо"
+  },
+  "R0030": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее последующей части «влияние Декарта» вынесено в начало предложения"
+  },
+  "R0031": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«с 1970 год по 1990 год» разорвано — грамматика нарушена"
+  },
+  "R0032": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«в Манитобе» перенесено к сказуемому, утверждение по существу то же; ответ не затронут"
+  },
+  "R0033": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство времени после сказуемого, допустимо"
+  },
+  "R0034": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS в первой части допустим, ответ во второй части не затронут"
+  },
+  "R0035": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее второй части вынесено в начало — грамматика нарушена"
+  },
+  "R0036": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дата второй части вынесена в начало предложения"
+  },
+  "R0037": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS с однозначным винительным, ответ сохранён"
+  },
+  "R0038": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1987 году» вынесено из «чемпионат СССР в 1987 году» — смысл изменён"
+  },
+  "R0039": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«солемеров для проверки» — разрыв предложной группы"
+  },
+  "R0040": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство в начале, смысл сохранён"
+  },
+  "R0041": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "обстоятельство второго однородного сказуемого перенесено к первому — смысл изменён"
+  },
+  "R0042": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее последней части вынесено в начало предложения"
+  },
+  "R0043": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение придаточного «за которые…» вынесено в начало"
+  },
+  "R0044": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед деепричастием в конце — маркированно, но допустимо"
+  },
+  "R0045": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«информация» вынесена из скобок — грамматика нарушена"
+  },
+  "R0046": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение вынесено перед «имели ли» — частица «ли» не на втором месте"
+  },
+  "R0047": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение инфинитива «зингшпиль» вынесено в начало предложения"
+  },
+  "R0048": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство места в начале, смысл сохранён"
+  },
+  "R0049": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0050": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«я» из цитаты вынесено в начало предложения"
+  },
+  "R0051": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«который» вынесено из придаточного в начало предложения"
+  },
+  "R0052": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS в первой части допустим, ответ сохранён"
+  },
+  "R0053": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее из цитаты вынесено в начало предложения"
+  },
+  "R0054": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0055": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение инфинитива вынесено перед «неспособность провести»"
+  },
+  "R0056": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«кредит деньгами или товарами» вынесено из оборота, «которые» без антецедента"
+  },
+  "R0057": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, смысл сохранён"
+  },
+  "R0058": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "местоимение «его» оказалось раньше антецедента «кредита»"
+  },
+  "R0059": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0060": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0061": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение вынесено, причастный оборот «прикрытую водою» оторван от «дорогу»"
+  },
+  "R0062": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного вынесено в начало предложения"
+  },
+  "R0063": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "название «Энергичные люди» оторвано от «постановка пьесы»"
+  },
+  "R0064": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«такая организация» разорвана"
+  },
+  "R0065": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, однозначный винительный, ответ сохранён"
+  },
+  "R0066": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом — маркированно, но допустимо"
+  },
+  "R0067": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "сказуемое в конце, допустимо"
+  },
+  "R0068": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение в первой части, ответ во второй части не затронут"
+  },
+  "R0069": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0070": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "название без кавычек сливается с «в Денвере»: граница названия читается двояко"
+  },
+  "R0071": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой после придаточного перед «кардиналам» — пунктуация на стыке"
+  },
+  "R0072": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«участие … могут принимать» — допустимо"
+  },
+  "R0073": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "порядок без сказуемого, смысл сохранён"
+  },
+  "R0074": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в Неаполе» перенесено из второй части в первую — смысл изменён"
+  },
+  "R0075": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, частица «же» на месте"
+  },
+  "R0076": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного вынесено в начало предложения"
+  },
+  "R0077": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "запятая и тире на стыке перенесены, текст испорчен"
+  },
+  "R0078": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед причастием в обороте, допустимо"
+  },
+  "R0079": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "SOV, первое имя читается как подлежащее — смысл сохранён"
+  },
+  "R0080": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "придаточное отделено от «отросток» сказуемым — допустимо"
+  },
+  "R0081": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после вспомогательного глагола, допустимо"
+  },
+  "R0082": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«большое село … Тамбов напоминал»: оба имени в форме им.=вин., оба чтения возможны"
+  },
+  "R0083": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед причастием в обособленном обороте, допустимо"
+  },
+  "R0084": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дательный субъект в начале, смысл сохранён"
+  },
+  "R0085": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, однозначный винительный «-ую», ответ сохранён"
+  },
+  "R0086": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«правило максимизации благосостояния Пигу» разорвано"
+  },
+  "R0087": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "сказуемое отделено, нет запятой перед «следовательно» — грамматика нарушена"
+  },
+  "R0088": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "имя «джоаккино» стало строчным, других ошибок нет"
+  },
+  "R0089": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0090": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, подлежащее «система» однозначно в именительном"
+  },
+  "R0091": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«17 секунд» вынесено из придаточного «когда…»"
+  },
+  "R0092": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "запятая перенесена, «законодательстваимеют» — текст испорчен"
+  },
+  "R0093": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой после придаточного перед сказуемым — пунктуация на стыке"
+  },
+  "R0094": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «выполняющими» вынесено в начало предложения"
+  },
+  "R0095": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "местоимение-дополнение в начале, смысл сохранён"
+  },
+  "R0096": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0097": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0098": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, смысл сохранён"
+  },
+  "R0099": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«оборотные кольца конечные пункты … имеют»: оба имени им.=вин., чтение двоякое"
+  },
+  "R0100": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой после придаточного; «в 1957 году» примыкает к «полюбил»"
+  },
+  "R0101": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0102": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение «обеспечивает» вынесено в начало предложения"
+  },
+  "R0103": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение с инфинитивом, по смыслу одно чтение"
+  },
+  "R0104": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«9 тыс.» оторвано от «м²»"
+  },
+  "R0105": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «что…» вынесено в начало предложения"
+  },
+  "R0106": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0107": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, однородные сказуемые сохранены"
+  },
+  "R0108": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«около 26 млн тонн» оторвано от «цинка» — смысл изменён"
+  },
+  "R0109": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«с 1975 по 1980 годы» перенесено от «записей» к сказуемому — смысл изменён"
+  },
+  "R0110": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее второй части вынесено в первую"
+  },
+  "R0111": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельства и сказуемого, допустимо"
+  },
+  "R0112": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство времени в начале, смысл сохранён"
+  },
+  "R0113": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, смысл сохранён"
+  },
+  "R0114": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«если … бы» разорвано дополнением — грамматика нарушена"
+  },
+  "R0115": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой после «ускорение» перед обстоятельством — пунктуация на стыке"
+  },
+  "R0116": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«его нагрузку» вынесено из причастного оборота"
+  },
+  "R0117": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение второго сказуемого вынесено в начало"
+  },
+  "R0118": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0119": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед сказуемым, смысл сохранён"
+  },
+  "R0120": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, однозначный винительный"
+  },
+  "R0121": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0122": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«банк также является» — допустимо"
+  },
+  "R0123": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство времени после сказуемого, допустимо"
+  },
+  "R0124": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "сказуемое в конце, допустимо"
+  },
+  "R0125": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой после придаточного перед «всего» — пунктуация на стыке"
+  },
+  "R0126": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «в котором плавают» вынесено в начало"
+  },
+  "R0127": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1998 году» перенесено от «32 %» к сказуемому — смысл изменён"
+  },
+  "R0128": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее последней части вынесено в начало предложения"
+  },
+  "R0129": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«тактика энтризма» оторвана от «принятая …» — грамматика нарушена"
+  },
+  "R0130": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство времени после сказуемого, допустимо"
+  },
+  "R0131": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0132": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата в начале, смысл сохранён (несогласование «получил» есть и в источнике)"
+  },
+  "R0133": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "приложение «тогдашний проповедник» оторвано от имени"
+  },
+  "R0134": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, однозначный винительный"
+  },
+  "R0135": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, смысл сохранён"
+  },
+  "R0136": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0137": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "инфинитивная группа вынесена, нет запятой перед «с развитием»"
+  },
+  "R0138": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0139": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "сказуемое перед тире, приложение по-прежнему относится к «признак»"
+  },
+  "R0140": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка внутри деепричастного оборота, допустимо"
+  },
+  "R0141": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0142": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «предприятия» вынесено в главное"
+  },
+  "R0143": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом — маркированно, но допустимо"
+  },
+  "R0144": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«позднее семи часов утра» оторвано от «не», текст испорчен"
+  },
+  "R0145": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "сказуемое в конце, смысл сохранён"
+  },
+  "R0146": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "последняя часть перенесена в начало, текст испорчен"
+  },
+  "R0147": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0148": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка внутри второго оборота, ответ не затронут"
+  },
+  "R0149": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее второй части «супруги» вынесено, повтор с «они»"
+  },
+  "R0150": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее второй части вынесено в начало предложения"
+  },
+  "R0151": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OSV в придаточном, подлежащее «струна» однозначно"
+  },
+  "R0152": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0153": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«женщина» оторвана от «понятие»"
+  },
+  "R0154": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, смысл сохранён"
+  },
+  "R0155": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее цитаты вынесено в начало предложения"
+  },
+  "R0156": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее с определением в начале, смысл сохранён"
+  },
+  "R0157": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«обычно один год» вынесено из скобок — текст испорчен"
+  },
+  "R0158": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, смысл сохранён"
+  },
+  "R0159": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата в начале, смысл сохранён"
+  },
+  "R0160": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение второго сказуемого вынесено в начало"
+  },
+  "R0161": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата перед сказуемым, смысл сохранён"
+  },
+  "R0162": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного вынесено в начало, оборот разорван"
+  },
+  "R0163": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OV во втором однородном сказуемом, допустимо"
+  },
+  "R0164": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OV во втором однородном сказуемом, допустимо"
+  },
+  "R0165": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство в начале, смысл сохранён"
+  },
+  "R0166": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "даты перемешаны — смысл изменён"
+  },
+  "R0167": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, сказуемое в конце части, смысл сохранён"
+  },
+  "R0168": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "вводное «так» оказалось в середине без запятой"
+  },
+  "R0169": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0170": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "сказуемое в конце, смысл сохранён"
+  },
+  "R0171": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«Йохансен» вынесен из следующего предложения, повтор"
+  },
+  "R0172": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«подъёмной силы» оторвано от «коэффициент»"
+  },
+  "R0173": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом во втором однородном — допустимо"
+  },
+  "R0174": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«бывшее податное сословие» вынесено и оторвано, текст испорчен"
+  },
+  "R0175": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, сказуемое в конце, смысл сохранён"
+  },
+  "R0176": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, смысл сохранён"
+  },
+  "R0177": {
+   "label": "source_defect",
+   "model_error_types": {},
+   "note": "вопрос о «части населения, представляющей большинство» не соответствует тексту"
+  },
+  "R0178": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0179": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед сказуемым, смысл сохранён"
+  },
+  "R0180": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0181": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "одушевлённое дополнение «Тиля» в начале, смысл сохранён"
+  },
+  "R0182": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«тевтонский орден» стал строчным, других ошибок нет"
+  },
+  "R0183": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0184": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0185": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата перед сказуемым, смысл сохранён"
+  },
+  "R0186": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«св.» оторвано от имени"
+  },
+  "R0187": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«изделие» вынесено из перечня «как штучка, хит, изделие»"
+  },
+  "R0188": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0189": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0190": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата в начале придаточного, смысл сохранён"
+  },
+  "R0191": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«и церковь …» вынесено из второй части — согласование нарушено"
+  },
+  "R0192": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0193": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и вводного обстоятельства, допустимо"
+  },
+  "R0194": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом — маркированно, но допустимо"
+  },
+  "R0195": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0196": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, однозначный винительный"
+  },
+  "R0197": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение из придаточного «которая … удешевляет» вынесено в начало"
+  },
+  "R0198": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «вызвавшее» вынесено, оборот разорван"
+  },
+  "R0199": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «частным случаем которого является» вынесено"
+  },
+  "R0200": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0201": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «что Кинг…» вынесено в начало"
+  },
+  "R0202": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее второй части вынесено, скобка разорвана"
+  },
+  "R0203": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«возможности остановиться» вынесено из причастного оборота"
+  },
+  "R0204": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "неполное условное предложение перенесено раньше полного — эллипсис не восстанавливается"
+  },
+  "R0205": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«которое» вынесено в начало предложения"
+  },
+  "R0206": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS с вынесенными дополнениями, смысл сохранён"
+  },
+  "R0207": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«угольную кислоту» вынесено из другого однородного сказуемого"
+  },
+  "R0208": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«правило максимизации благосостояния Пигу» разорвано"
+  },
+  "R0209": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«которые» вынесено в начало предложения"
+  },
+  "R0210": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение деепричастия вынесено в начало предложения"
+  },
+  "R0211": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее перед дополнением, сказуемое в конце — допустимо"
+  },
+  "R0212": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«однако» в середине без запятых — пунктуация"
+  },
+  "R0213": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство в начале, смысл сохранён"
+  },
+  "R0214": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, подлежащее «один из …» однозначно"
+  },
+  "R0215": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, подлежащее «Змей» однозначно в именительном"
+  },
+  "R0216": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1998 году» перенесено от «32 %» к сказуемому — смысл изменён"
+  },
+  "R0217": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее перед сказуемым во второй части, смысл сохранён"
+  },
+  "R0218": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«значительная часть которых» вынесено в начало предложения"
+  },
+  "R0219": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0220": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«Эдисон» вынесен из скобок в начало предложения"
+  },
+  "R0221": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0222": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0223": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«позднее» вынесено из придаточного в начало — смысл и грамматика нарушены"
+  },
+  "R0224": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0225": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0226": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале первой части, ответ не затронут"
+  },
+  "R0227": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«0,2—3,5 мг» вынесено из второй части"
+  },
+  "R0228": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1846 году» вынесено из последней части"
+  },
+  "R0229": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«аналоги нуклеозидов противовирусные препараты … представляют собой»: оба им.=вин., чтение двоякое"
+  },
+  "R0230": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«Икрометание» осталось с прописной в середине предложения, других ошибок нет"
+  },
+  "R0231": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0232": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, однородные сказуемые сохранены"
+  },
+  "R0233": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«Богом поставленного попечителя» оторвано от «положение»"
+  },
+  "R0234": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед сказуемым, смысл сохранён"
+  },
+  "R0235": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«риск заблудиться» перенесён в сравнительный оборот — смысл и грамматика нарушены"
+  },
+  "R0236": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, подлежащее «ребёнок» однозначно"
+  },
+  "R0237": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0238": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«военную технику» оторвано от «за уничтоженную»"
+  },
+  "R0239": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка внутри придаточного, смысл сохранён"
+  },
+  "R0240": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "деепричастный оборот оторван от своего подлежащего «жители»"
+  },
+  "R0241": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед причастием в обороте, допустимо"
+  },
+  "R0242": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0243": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «основавших» вынесено в начало"
+  },
+  "R0244": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«Страны СЭВ» осталось с прописной в середине предложения"
+  },
+  "R0245": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, однозначное чтение"
+  },
+  "R0246": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«что» вынесено в начало предложения"
+  },
+  "R0247": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0248": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«… есть» в конце читается как «существует» — смысл изменён"
+  },
+  "R0249": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее «склероциты» вставлено внутрь причастного оборота"
+  },
+  "R0250": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0251": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0252": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство между сказуемым и инфинитивом, допустимо"
+  },
+  "R0253": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0254": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение внутри придаточного, смысл сохранён"
+  },
+  "R0255": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«он» вынесено из придаточного «когда он высказал»"
+  },
+  "R0256": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата внутри «принял … участие» — маркированно, но допустимо"
+  },
+  "R0257": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0258": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, ответ не затронут"
+  },
+  "R0259": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«с 14 июля по 14 октября» разорвано — смысл изменён"
+  },
+  "R0260": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0261": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1765 году» перенесено из придаточного в главное — смысл изменён"
+  },
+  "R0262": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «содержащий» вынесено в начало"
+  },
+  "R0263": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«футажные номера» разорвано"
+  },
+  "R0264": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«94 чемпионата … выиграли из 114» — разрыв количественной группы, допустимость спорна"
+  },
+  "R0265": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «оказывающими» вынесено в начало"
+  },
+  "R0266": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "части разных сравнений перемешаны — текст испорчен"
+  },
+  "R0267": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«игр на Черч-роуд» оторвано от «в первый год»"
+  },
+  "R0268": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата после сказуемого, смысл сохранён"
+  },
+  "R0269": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "причастие в конце обособленного оборота — допустимо"
+  },
+  "R0270": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дата первой части перенесена во вторую — смысл изменён"
+  },
+  "R0271": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0272": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение второго сказуемого вставлено в первую часть"
+  },
+  "R0273": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «снабженных» вынесено в начало"
+  },
+  "R0274": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0275": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0276": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0277": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение второй части вынесено в начало предложения"
+  },
+  "R0278": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«данные» оторвано от определений"
+  },
+  "R0279": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "причастный оборот «содержащие …» оторван от «среды»"
+  },
+  "R0280": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0281": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение из придаточного вынесено в начало предложения"
+  },
+  "R0282": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«которые» вынесено в начало предложения"
+  },
+  "R0283": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0284": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OSV в главном, по смыслу возможно одно чтение"
+  },
+  "R0285": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«Курени» осталось с прописной в середине предложения"
+  },
+  "R0286": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "часть дополнения второй части вынесена в начало"
+  },
+  "R0287": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0288": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0289": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«в Манитобе» перенесено к сказуемому, утверждение по существу то же"
+  },
+  "R0290": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство времени после сказуемого, допустимо"
+  },
+  "R0291": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0292": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного вынесено в начало предложения"
+  },
+  "R0293": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед сказуемым в придаточном, допустимо"
+  },
+  "R0294": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение вставлено между «стало» и «возможным»"
+  },
+  "R0295": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой после причастного оборота перед подлежащим"
+  },
+  "R0296": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в здании» оторвано от «называемом», прописная в середине"
+  },
+  "R0297": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0298": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "части перечня перемешаны — текст испорчен"
+  },
+  "R0299": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«время» вынесено из придаточного «под которую … провести»"
+  },
+  "R0300": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее главного вынесено перед «поскольку» — грамматика нарушена"
+  },
+  "R0301": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, связка в конце — допустимо"
+  },
+  "R0302": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«население Джэксонвилля» вставлено в кавычки — текст испорчен"
+  },
+  "R0303": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "вводное «по мнению Гезелля» без запятой"
+  },
+  "R0304": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«которое» вынесено в начало предложения"
+  },
+  "R0305": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "причастный оборот оторван от «рефлексы»"
+  },
+  "R0306": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«которое» вынесено перед «покрытие» — грамматика нарушена"
+  },
+  "R0307": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«а куба» оторвано от «не шара» — текст испорчен"
+  },
+  "R0308": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "препозитивный родительный «змея убийство» — грамматика нарушена, «змея» читается как именительный"
+  },
+  "R0309": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0310": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "вводное «в частности» без запятой, дополнение вынесено"
+  },
+  "R0311": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«начало в … кризисе постмодерн берет» — маркированный, но допустимый порядок"
+  },
+  "R0312": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед причастием в обособленном обороте, допустимо"
+  },
+  "R0313": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «занимающий» вынесено в начало предложения"
+  },
+  "R0314": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "после двоеточия строчная, «Бытовое» с прописной в середине — только регистр"
+  },
+  "R0315": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, подлежащее «система» однозначно в именительном"
+  },
+  "R0316": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«менее чем» оторвано и переставлено — текст испорчен"
+  },
+  "R0317": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, сказуемое в конце — допустимо"
+  },
+  "R0318": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0319": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0320": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение из сочинения вынесено; «храм … и на комиции» без второго члена"
+  },
+  "R0321": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее второй части вынесено в начало предложения"
+  },
+  "R0322": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "первый член сочинения вынесен: «является и, строго говоря, отсутствие»"
+  },
+  "R0323": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "сочинение «Центральную Америку и Панамский перешеек» разорвано деепричастием"
+  },
+  "R0324": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, смысл сохранён"
+  },
+  "R0325": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0326": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0327": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0328": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед кратким причастием, допустимо"
+  },
+  "R0329": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельства и сказуемого, смысл сохранён"
+  },
+  "R0330": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале первой части, ответ не затронут"
+  },
+  "R0331": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное возвратное «себя» — допустимо"
+  },
+  "R0332": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее последнего придаточного вынесено в начало"
+  },
+  "R0333": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "причастный оборот «называемом» оторван от «здании» сказуемым"
+  },
+  "R0334": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, связка в конце — допустимо"
+  },
+  "R0335": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, однородные сказуемые сохранены"
+  },
+  "R0336": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, однозначное чтение"
+  },
+  "R0337": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство в начале, смысл сохранён"
+  },
+  "R0338": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0339": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение придаточного «при котором…» вынесено в начало"
+  },
+  "R0340": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, сказуемое в конце — допустимо"
+  },
+  "R0341": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом — маркированно, но допустимо"
+  },
+  "R0342": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0343": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "инициал «У.» оторван от фамилии — текст испорчен"
+  },
+  "R0344": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«могут участие принимать» — маркированно, но допустимо"
+  },
+  "R0345": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение деепричастия вынесено в начало предложения"
+  },
+  "R0346": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, ответ не затронут"
+  },
+  "R0347": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0348": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и «также», смысл сохранён"
+  },
+  "R0349": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение придаточного «что … не отражает» вынесено в начало"
+  },
+  "R0350": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«Рейн» вынесено из деепричастного оборота"
+  },
+  "R0351": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0352": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OV в последнем однородном сказуемом, допустимо"
+  },
+  "R0353": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное подлежащее, смысл сохранён"
+  },
+  "R0354": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее вынесено перед «чем» — нарушена сравнительная конструкция"
+  },
+  "R0355": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство места в начале, смысл сохранён"
+  },
+  "R0356": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OV во втором однородном сказуемом, допустимо"
+  },
+  "R0357": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0358": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "условные придаточные переставлены, оба условия сохранены"
+  },
+  "R0359": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«завод» вынесен из названия «ликёро-водочный завод»"
+  },
+  "R0360": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0361": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«лошадиное ржание» вынесено из деепричастного оборота"
+  },
+  "R0362": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в VIII веке … до н.» разорвано"
+  },
+  "R0363": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«имеет место» разорвано — «то место есть имеет»"
+  },
+  "R0364": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, смысл сохранён"
+  },
+  "R0365": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«разрыв между …» в начале, смысл сохранён"
+  },
+  "R0366": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0367": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «чтобы могло пройти» вынесено в начало"
+  },
+  "R0368": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "причастный оборот «выдвинутая …» оторван от «идея»"
+  },
+  "R0369": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0370": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение придаточного вынесено перед «хотя»"
+  },
+  "R0371": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«её» вынесено из причастного оборота в начало"
+  },
+  "R0372": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка внутри причастного оборота — маркированно, но допустимо"
+  },
+  "R0373": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенные дополнения, подлежащее однозначно"
+  },
+  "R0374": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "фамилия «Гершель» оторвана от «У.»"
+  },
+  "R0375": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«вирусы» вынесены из скобок в начало"
+  },
+  "R0376": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0377": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "придаточное с «он … ее» перенесено раньше антецедентов"
+  },
+  "R0378": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед сказуемым в придаточном, допустимо"
+  },
+  "R0379": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, смысл сохранён"
+  },
+  "R0380": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0381": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед причастием внутри оборота — маркированно, но допустимо"
+  },
+  "R0382": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0383": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, «против готов и сарматов» по-прежнему относится к войне"
+  },
+  "R0384": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее второй части вынесено в начало предложения"
+  },
+  "R0385": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«щупалец» вынесено из причастного оборота «лишенных …»"
+  },
+  "R0386": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1762 году» перенесено от «отмена» к сказуемому — смысл изменён"
+  },
+  "R0387": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее перед обстоятельством, смысл сохранён"
+  },
+  "R0388": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом во втором однородном — допустимо"
+  },
+  "R0389": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "первое слово названия «Художник» вынесено в начало предложения"
+  },
+  "R0390": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее вынесено перед «но» — грамматика нарушена"
+  },
+  "R0391": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«многих» оторвано от «на Западе» — смысл изменён"
+  },
+  "R0392": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0393": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед кратким причастием, допустимо"
+  },
+  "R0394": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "союз «но» оказался после подлежащего"
+  },
+  "R0395": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение последней части вынесено в начало предложения"
+  },
+  "R0396": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка внутри причастного оборота — допустимо"
+  },
+  "R0397": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом — маркированно, но допустимо"
+  },
+  "R0398": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «пророк» вынесено перед «считается»"
+  },
+  "R0399": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0400": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой после придаточного перед «благодаря» — пунктуация на стыке"
+  },
+  "R0401": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, связка в конце — допустимо"
+  },
+  "R0402": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение в придаточном, смысл сохранён"
+  },
+  "R0403": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«он с тех пор» — допустимая перестановка, ответ не затронут"
+  },
+  "R0404": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка подлежащего и обстоятельства, смысл сохранён"
+  },
+  "R0405": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата в начале, смысл сохранён"
+  },
+  "R0406": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0407": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «если …» вынесено в начало предложения"
+  },
+  "R0408": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "часть сказуемого придаточного «что … сделало» вынесена в начало"
+  },
+  "R0409": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, однозначное чтение"
+  },
+  "R0410": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0411": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, смысл сохранён"
+  },
+  "R0412": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«жильё» вынесено из придаточного «т. к. … получала»"
+  },
+  "R0413": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "вводное «словом» без открывающей запятой"
+  },
+  "R0414": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«которые» вынесено в начало предложения"
+  },
+  "R0415": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка дополнения и даты, смысл сохранён"
+  },
+  "R0416": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0417": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1992 году» перенесено из оборота в главное — смысл изменён"
+  },
+  "R0418": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, сказуемое в конце — допустимо"
+  },
+  "R0419": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«роль двигателей» вынесено из причастного оборота «играющих»"
+  },
+  "R0420": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0421": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0422": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее последней части вынесено в начало предложения"
+  },
+  "R0423": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, «млекопитающих» не может быть подлежащим — чтение однозначно"
+  },
+  "R0424": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение последнего сказуемого вынесено в начало предложения"
+  },
+  "R0425": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «где расположены» вынесено в начало"
+  },
+  "R0426": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после обособленного оборота, смысл сохранён"
+  },
+  "R0427": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0428": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«храм Фелицитас и на комиции» вынесено, сочинение разорвано"
+  },
+  "R0429": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, смысл сохранён"
+  },
+  "R0430": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«острова из архипелага» оторвано от «Подветренных островов»"
+  },
+  "R0431": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«3,6 %» оторвано от «занимают собственный дом»"
+  },
+  "R0432": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата в начале, смысл сохранён"
+  },
+  "R0433": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «защищавших» вынесено в начало"
+  },
+  "R0434": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«языки» вынесено из цитаты"
+  },
+  "R0435": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0436": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0437": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«много» вынесено из последнего придаточного"
+  },
+  "R0438": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«50 тысяч» вынесено из последней части"
+  },
+  "R0439": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0440": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, однозначное чтение"
+  },
+  "R0441": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«на организм … уже болеющего человека» разорвано"
+  },
+  "R0442": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение деепричастия вынесено в начало предложения"
+  },
+  "R0443": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0444": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, термины с прописной как в источнике"
+  },
+  "R0445": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0446": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "придаточное «на которой …» оторвано от «река Ока»"
+  },
+  "R0447": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OV в последнем однородном сказуемом, допустимо"
+  },
+  "R0448": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед деепричастием — допустимо"
+  },
+  "R0449": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0450": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом — маркированно, но допустимо"
+  },
+  "R0451": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство времени первого сказуемого в начале, смысл сохранён"
+  },
+  "R0452": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«с 1975 по 1980 годы» перенесено от «записей» в начало — смысл изменён"
+  },
+  "R0453": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«что» вынесено в начало предложения"
+  },
+  "R0454": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, связка в конце — допустимо"
+  },
+  "R0455": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед сказуемым, смысл сохранён"
+  },
+  "R0456": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«полная иллюзия» вынесено из последней части"
+  },
+  "R0457": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "причастие в конце обособленного оборота — допустимо"
+  },
+  "R0458": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«температура имеет» разорвало «системы растворяемое вещество — растворитель»"
+  },
+  "R0459": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение из цитаты вынесено в начало предложения"
+  },
+  "R0460": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1489 году» вынесено из скобок — смысл изменён"
+  },
+  "R0461": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, неполная вторая часть по-прежнему восстанавливается"
+  },
+  "R0462": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение вынесено перед «хотя»"
+  },
+  "R0463": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед причастием в обособленном обороте, допустимо"
+  },
+  "R0464": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«Булла» осталась с прописной в середине предложения"
+  },
+  "R0465": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0466": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "местоимение-дополнение перед отрицанием, допустимо"
+  },
+  "R0467": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "часть дополнения вставлена в придаточное «когда …»"
+  },
+  "R0468": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее последней части вынесено в начало предложения"
+  },
+  "R0469": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "член перечня вынесен в начало, текст испорчен"
+  },
+  "R0470": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«преемственность» оторвано от «между …», прописная в середине"
+  },
+  "R0471": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«развитие … строительство … обусловило»: оба им.=вин., чтение двоякое"
+  },
+  "R0472": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой после причастного оборота перед обстоятельством — пунктуация на стыке"
+  },
+  "R0473": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«с 1975 по 1980 годы» перенесено от «записей» к сказуемому — смысл изменён"
+  },
+  "R0474": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«один гол» вынесено из другого предложения"
+  },
+  "R0475": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед причастием в обособленном обороте, допустимо"
+  },
+  "R0476": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "одушевлённое дополнение «Бунина» в начале, смысл сохранён"
+  },
+  "R0477": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«этот пробел» оторван от «между … процессами»"
+  },
+  "R0478": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«в Манитобе» между сказуемым и дополнением, утверждение по существу то же"
+  },
+  "R0479": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0480": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой между подлежащим и деепричастным оборотом"
+  },
+  "R0481": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«Ковалевским» вынесено из причастного оборота"
+  },
+  "R0482": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0483": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«более 70 %» оторвано от «с пропусканием»"
+  },
+  "R0484": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка внутри придаточного, смысл сохранён"
+  },
+  "R0485": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед сказуемым, смысл сохранён"
+  },
+  "R0486": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "слова автора после цитаты с прямым порядком — допустимо"
+  },
+  "R0487": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед причастием в обособленном обороте, допустимо"
+  },
+  "R0488": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство времени в начале, смысл сохранён"
+  },
+  "R0489": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "придаточное с «она» перенесено раньше антецедента «компания»"
+  },
+  "R0490": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0491": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "условное придаточное в начале, смысл сохранён"
+  },
+  "R0492": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0493": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата в начале, смысл сохранён"
+  },
+  "R0494": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "придаточное вынесено, «земля» стала строчной — текст испорчен"
+  },
+  "R0495": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, смысл сохранён"
+  },
+  "R0496": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«её» вынесено из придаточного «так как он открыл её»"
+  },
+  "R0497": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, подлежащее «Бунин» однозначно"
+  },
+  "R0498": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед отрицанием и сказуемым — допустимо"
+  },
+  "R0499": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«П. В. Анненкову» вынесено из «как писал он …»"
+  },
+  "R0500": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "причастие в конце обособленного оборота — допустимо"
+  },
+  "R0501": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«послушание Богу» оторвано от «соверше́нное»"
+  },
+  "R0502": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«индо-Австралийский» — только смена регистра"
+  },
+  "R0503": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "причастный оборот после имени без запятых"
+  },
+  "R0504": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в течение 1530-х годов» перенесено к «пишут» — смысл изменён"
+  },
+  "R0505": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство внутри «был … издан» — допустимо"
+  },
+  "R0506": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OV в первом однородном сказуемом, допустимо"
+  },
+  "R0507": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«клубы, лиги и права … получившие»: «права» читается как член перечня"
+  },
+  "R0508": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0509": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение из последней части вставлено в первую"
+  },
+  "R0510": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "приложение после имени без запятых"
+  },
+  "R0511": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0512": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0513": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«старый» вынесено из второй части"
+  },
+  "R0514": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«его мира» оторвано от «окружающего»"
+  },
+  "R0515": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0516": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «выполняющие» вынесено в начало"
+  },
+  "R0517": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0518": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 396 году» оторвано от «до н.» и вынесено в начало — смысл изменён"
+  },
+  "R0519": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«32,1 года» вынесено из второй части"
+  },
+  "R0520": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0521": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«признаков» оторвано от «подделки»"
+  },
+  "R0522": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0523": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«которой» не в начале придаточного — грамматика нарушена"
+  },
+  "R0524": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "название «Железные ворота» оторвано от «по ущелью»"
+  },
+  "R0525": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«до тех пор, пока» разорвано: «пока …» в начале, «до тех пор» в конце"
+  },
+  "R0526": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка обстоятельств, смысл сохранён"
+  },
+  "R0527": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом — маркированно, но допустимо"
+  },
+  "R0528": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "одушевлённое дополнение в начале, смысл сохранён"
+  },
+  "R0529": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "одушевлённое дополнение в начале, смысл сохранён"
+  },
+  "R0530": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, подлежащее «Гильберт» по смыслу однозначно"
+  },
+  "R0531": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, подлежащее «Прокофьев» однозначно"
+  },
+  "R0532": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, связка в конце — допустимо"
+  },
+  "R0533": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, связка в конце — допустимо"
+  },
+  "R0534": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее перед обстоятельством во второй части, смысл сохранён"
+  },
+  "R0535": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«как вторая степень расстояния» вынесено из последней части"
+  },
+  "R0536": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее вынесено перед «если»"
+  },
+  "R0537": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«в Туре» после сказуемого, смысл тот же"
+  },
+  "R0538": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "части разных предложений перемешаны — текст испорчен"
+  },
+  "R0539": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«сурикаты» вынесено из последней части"
+  },
+  "R0540": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "местоимение «его» оказалось раньше антецедента «Пипина»"
+  },
+  "R0541": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0542": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«вышел в 1895 году в свет» — допустимо"
+  },
+  "R0543": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«новые ветви каналов» вынесено из последней части"
+  },
+  "R0544": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "перестановка внутри причастного оборота — маркированно, но допустимо"
+  },
+  "R0545": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "«Конвенцией» осталось с прописной в середине предложения"
+  },
+  "R0546": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство перед сказуемым, смысл сохранён"
+  },
+  "R0547": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«жёсткое соответствие» оторвано от «приписанного … пола»"
+  },
+  "R0548": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение причастия «изучающий» вынесено в начало"
+  },
+  "R0549": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0550": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, неполная вторая часть восстанавливается"
+  },
+  "R0551": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "связка в конце — допустимо"
+  },
+  "R0552": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«соответствующие органеллы» вынесено из последнего однородного сказуемого"
+  },
+  "R0553": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "связка «есть» в конце при явном подлежащем — допустимо"
+  },
+  "R0554": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«23 мая» перенесено к отставке кабинета — смысл изменён"
+  },
+  "R0555": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "части примера из скобок вынесены — текст испорчен"
+  },
+  "R0556": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее из цитаты вынесено в начало предложения"
+  },
+  "R0557": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1927 году» вынесено из последнего предложения"
+  },
+  "R0558": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«каждый из которых» не в начале придаточного"
+  },
+  "R0559": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«церемония» вынесено из скобок в начало"
+  },
+  "R0560": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0561": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«которая» вынесено в начало предложения"
+  },
+  "R0562": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«мэтр для отличия от метра» вынесено из последней части"
+  },
+  "R0563": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет знака после приложения перед обстоятельством — пунктуация на стыке"
+  },
+  "R0564": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0565": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «в то время как …» вынесено в начало"
+  },
+  "R0566": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«получить с них» оторвано от «не могут» — грамматика нарушена"
+  },
+  "R0567": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в Париже» вынесено из придаточного о Диане — смысл изменён"
+  },
+  "R0568": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "дополнение придаточного «к которым можно применять» вынесено"
+  },
+  "R0569": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, смысл сохранён"
+  },
+  "R0570": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«по 1901 год» оторвано от «с 1892»"
+  },
+  "R0571": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0572": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, сказуемое в конце — допустимо"
+  },
+  "R0573": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, однородные сказуемые сохранены"
+  },
+  "R0574": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "вынесенное дополнение, подлежащее «тот» однозначно"
+  },
+  "R0575": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0576": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "приложение без запятых, годы жизни оторваны от имени"
+  },
+  "R0577": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "обстоятельство после сказуемого, допустимо"
+  },
+  "R0578": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«в 1854 году» вынесено из следующего предложения"
+  },
+  "R0579": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "причастие в конце обособленного оборота — допустимо"
+  },
+  "R0580": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее придаточного «следствием чего является» вынесено"
+  },
+  "R0581": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«несколько разновидностей» перенесено к «были меньше»"
+  },
+  "R0582": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом в придаточном — допустимо"
+  },
+  "R0583": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом — маркированно, но допустимо"
+  },
+  "R0584": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0585": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом — маркированно, но допустимо"
+  },
+  "R0586": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дата в начале, смысл сохранён"
+  },
+  "R0587": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "нет запятой после придаточного перед подлежащим"
+  },
+  "R0588": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "«имя» оторвано от «винили»"
+  },
+  "R0589": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "подлежащее второй части вынесено в начало предложения"
+  },
+  "R0590": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "OVS, по смыслу возможно одно чтение"
+  },
+  "R0591": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "вводное «согласно её воспоминаниям» без запятой после оборота"
+  },
+  "R0592": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "дополнение перед инфинитивом в придаточном — допустимо"
+  },
+  "R0593": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перечень перенесён в начало, подлежащее в конце — текст испорчен"
+  },
+  "R0594": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "подлежащее в начале, смысл сохранён"
+  },
+  "R0595": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "«Стаффорд У.» — допустимая запись имени"
+  }
+ }
+}

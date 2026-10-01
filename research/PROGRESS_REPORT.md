@@ -1606,3 +1606,36 @@
 Вопросы пользователю: нет.
 
 До завершения дополнения НИР-2 осталось ≈40%
+
+## Задача 23. Анализ и разбор расширения — 01.10.2026
+Статус: закрыта
+Сделано:
+- **Код.** `nir2/extension_reading.py` и команды `analysis`, `packet`, `review`, `conclusions` в `scripts/nir2_extension.py`. Код записан как `code_revision` до анализа и до первой метки.
+  - Правило малого числа событий (граница Уилсона), В1, В4, В6 на E, В2′.
+  - Пакет разбора по пределу §9 с прежними метками НИР-1 и главного разбора.
+  - В3 и В5 на E с объединением четырёх моделей.
+  - Описательные доли контрольной модели и `rubert_sberquad`, объединённые числа eval + E.
+  - Механическое чтение.
+- **Анализ** — `outputs/nir2/extension/reading.json`, трудные тесты — `outputs/nir2/hard_tests_extension.json`.
+- **Разбор.** Пакет (предел 40, 595 новых тестов, 52 прежние метки) записан в `addenda` до первой метки. Ассистент поставил 595 меток, читая только `packet.jsonl`; критерии §24, `independent: false`. Подсчёт — `review/summary.json`, `false_alarms.json`.
+- **Вердикты** — `outputs/nir2/extension/conclusions.json`. Записи `analysis`, `review_packet`, `review`, `conclusions` — в `addenda` манифеста дополнения.
+- **Тесты** `tests/test_nir2_extension_reading.py`. Раздел `research/NIR2.md` §29.4 и строка в §28, команды в `TESTING.md`.
+
+Не сделано и почему: нет. Группы ALLOW `rubert_sberquad` в разбор не вошли по правилу `protocol_addendum`: с ними новых тестов было бы 608 при пределе 600. Для неё — только автоматические метрики.
+
+Файлы: `nir2/extension_reading.py`, `scripts/nir2_extension.py`, `tests/test_nir2_extension_reading.py`, `outputs/nir2/extension/reading.json`, `outputs/nir2/hard_tests_extension.json`, `outputs/nir2/extension/review/` (`packet.jsonl`, `key.json`, `reviews.template.json`, `reviews.json`, `summary.json`), `outputs/nir2/extension/false_alarms.json`, `outputs/nir2/extension/conclusions.json`, `research/nir2_manifest.json` и `research/nir2_extension_manifest.json` (`addenda`), `research/NIR2.md`, `TESTING.md`, `PLAN_NIR2.md`.
+
+Ключевые числа:
+- **Доля нарушений на ALLOW E:** `mbert_squad1` 91 / 2402, `xlmr_large_squad2` 171 / 2593, `mdeberta_squad2` 95 / 2516, `mbert_tydiqa` 68 / 1988 (0,034–0,066).
+- **Вердикты на E:** В1 — не подтверждено (ни одна разность не у 3 из 4 моделей); В3 — подтверждено; В4 — подтверждено (`boundary_shift` у 3 из 4 моделей); В5 — подтверждено; В6 — подтверждено.
+- **В6:** 34 трудных теста на ALLOW, из 19 разобранных исправных 15; на B 1325 трудных, из 149 разобранных исправных 42.
+- **В2′ — подтверждено.** Разность контрольной модели и пары: SberQuAD eval −0,020 [−0,040; −0,001], E_A −0,023 [−0,037; −0,011], XQuAD +0,003 [−0,019; +0,025] (не показано).
+- **В3:** ложные тревоги на ALLOW — 0,086 [0,045; 0,133], на B — 0,826, B − ALLOW = 0,740 [0,666; 0,810].
+- **В5:** на DEFER — 0,204, DEFER − ALLOW = 0,117 [0,037; 0,202].
+- **Разбор:** предел 40, 708 пар, 647 тестов, 595 новых меток (`model_error` 311, `transformation_defect` 262, `ambiguous` 20, `source_defect` 2).
+
+Тесты: 464 OK; `main_experiment.py verify`, `nir2_data.py verify`, `nir2_protocol.py verify`, `verify --extension`, `nir2_extension.py verify-data` — intact.
+
+Вопросы пользователю: нет.
+
+До завершения дополнения НИР-2 осталось ≈15%

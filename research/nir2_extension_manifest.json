@@ -1051,6 +1051,301 @@
    "sha256": "3e2dc42f42a7a3d154109b183a7da702b778acaa879c01128c577d14d99dc957",
    "task": "Задача 22",
    "recorded_at_utc": "2026-10-01T07:40:11.318193+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T08:55:28.816068+00:00",
+   "path": "nir2/extension_reading.py",
+   "frozen_sha256": null,
+   "revised_sha256": "1170d63348672b4a10635f176793840453415e7ccb18b20e09632c5d894f8baf",
+   "reason": "new: reading rules of the extension (small-events rule, В1/В4/В6 on E, В2′, review packet with the cap of §9 and prior labels, В3/В5 on E, mechanical conclusions); before the analysis and any label"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T08:55:29.003378+00:00",
+   "path": "scripts/nir2_extension.py",
+   "frozen_sha256": "bd5bc85cf957863de8018bea8df966671289e16cc9562ad3a2cad7da85ad1340",
+   "revised_sha256": "4083294b5107893aa103a524a2e5cd7fe8122cf87c3299dc29b2d4d99c28b053",
+   "reason": "commands analysis, packet, review, conclusions; before the analysis and any label"
+  },
+  {
+   "kind": "analysis",
+   "key": "outputs/nir2/extension/reading.json",
+   "sha256": "0ea08db3dc4745530300e2ee5c669530e65c8025f2c09ffe0a50779a1e9f992f",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T08:57:16.549105+00:00"
+  },
+  {
+   "kind": "analysis",
+   "key": "outputs/nir2/hard_tests_extension.json",
+   "sha256": "3934330661109bd333b8816c7bda77f347a621137a76ec4874a8fa2860ec0279",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T08:57:16.549105+00:00"
+  },
+  {
+   "kind": "review_packet",
+   "key": "outputs/nir2/extension/review",
+   "seed": "nir2-review-2026-09-28",
+   "cap": 40,
+   "cap_rule": "research/nir2_extension_protocol.md §9 (protocol НИР-2 §7): the largest c <= 100 with at most 600 new tests over the protocol groups",
+   "new_tests_by_cap": {
+    "100": 1271,
+    "99": 1262,
+    "98": 1253,
+    "97": 1243,
+    "96": 1232,
+    "95": 1222,
+    "94": 1216,
+    "93": 1205,
+    "92": 1196,
+    "91": 1188,
+    "90": 1176,
+    "89": 1164,
+    "88": 1155,
+    "87": 1144,
+    "86": 1130,
+    "85": 1118,
+    "84": 1111,
+    "83": 1100,
+    "82": 1089,
+    "81": 1081,
+    "80": 1070,
+    "79": 1061,
+    "78": 1052,
+    "77": 1042,
+    "76": 1033,
+    "75": 1022,
+    "74": 1011,
+    "73": 998,
+    "72": 990,
+    "71": 977,
+    "70": 965,
+    "69": 952,
+    "68": 939,
+    "67": 929,
+    "66": 918,
+    "65": 905,
+    "64": 892,
+    "63": 881,
+    "62": 871,
+    "61": 859,
+    "60": 847,
+    "59": 834,
+    "58": 822,
+    "57": 812,
+    "56": 799,
+    "55": 787,
+    "54": 773,
+    "53": 760,
+    "52": 751,
+    "51": 738,
+    "50": 723,
+    "49": 710,
+    "48": 698,
+    "47": 685,
+    "46": 675,
+    "45": 662,
+    "44": 649,
+    "43": 637,
+    "42": 623,
+    "41": 609,
+    "40": 595
+   },
+   "descriptive_groups": {
+    "included": false,
+    "new_tests_with_them": 608,
+    "rule": "protocol_addendum rubert_sberquad_descriptive: ALLOW violations of rubert_sberquad join only if the 600 new tests are not exceeded"
+   },
+   "packet_sha256": "54faa4fe0add6b214f6bb4a53cb2f61bb45275ccf1e17c20be0d9ebfdac1e321",
+   "key_sha256": "efbd5621f6ad00cad8a6433efbdf04194782127b7853cf178e815c493afdec44",
+   "counts": {
+    "violations_selected": 708,
+    "tests": 647,
+    "with_prior_label": 52,
+    "to_review": 595
+   },
+   "pooling": "В3 and В5 on E pool the reviewed (test, model) pairs of the four models per layer, each weighted by 1 / inclusion probability of its group; the control and descriptive models are read per corpus and layer, descriptively; recorded before any label",
+   "groups": {
+    "sberquad_train_free/S2/ALLOW/mbert_squad1": {
+     "violations": 91,
+     "selected": 40,
+     "inclusion_probability": 0.43956,
+     "source_correct": 2402,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/ALLOW/mbert_tydiqa": {
+     "violations": 68,
+     "selected": 40,
+     "inclusion_probability": 0.588235,
+     "source_correct": 1988,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/ALLOW/mdeberta_squad2": {
+     "violations": 95,
+     "selected": 40,
+     "inclusion_probability": 0.421053,
+     "source_correct": 2516,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/ALLOW/xlmr_large_squad2": {
+     "violations": 171,
+     "selected": 40,
+     "inclusion_probability": 0.233918,
+     "source_correct": 2593,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/B/mbert_squad1": {
+     "violations": 1992,
+     "selected": 40,
+     "inclusion_probability": 0.02008,
+     "source_correct": 20036,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/B/mbert_tydiqa": {
+     "violations": 1726,
+     "selected": 40,
+     "inclusion_probability": 0.023175,
+     "source_correct": 16548,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/B/mdeberta_squad2": {
+     "violations": 1506,
+     "selected": 40,
+     "inclusion_probability": 0.02656,
+     "source_correct": 21135,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/B/xlmr_large_squad2": {
+     "violations": 1858,
+     "selected": 40,
+     "inclusion_probability": 0.021529,
+     "source_correct": 21285,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/DEFER/mbert_squad1": {
+     "violations": 148,
+     "selected": 40,
+     "inclusion_probability": 0.27027,
+     "source_correct": 2809,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/DEFER/mbert_tydiqa": {
+     "violations": 168,
+     "selected": 40,
+     "inclusion_probability": 0.238095,
+     "source_correct": 2323,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/DEFER/mdeberta_squad2": {
+     "violations": 124,
+     "selected": 40,
+     "inclusion_probability": 0.322581,
+     "source_correct": 2954,
+     "descriptive": false
+    },
+    "sberquad_train_free/S2/DEFER/xlmr_large_squad2": {
+     "violations": 177,
+     "selected": 40,
+     "inclusion_probability": 0.225989,
+     "source_correct": 3001,
+     "descriptive": false
+    },
+    "sberquad_train_free_a/S2/ALLOW/mdeberta_ctrl": {
+     "violations": 27,
+     "selected": 27,
+     "inclusion_probability": 1.0,
+     "source_correct": 1765,
+     "descriptive": false
+    },
+    "sberquad_train_free_a/S2/B/mdeberta_ctrl": {
+     "violations": 606,
+     "selected": 40,
+     "inclusion_probability": 0.066007,
+     "source_correct": 13038,
+     "descriptive": false
+    },
+    "sberquad_train_free_a/S2/DEFER/mdeberta_ctrl": {
+     "violations": 42,
+     "selected": 40,
+     "inclusion_probability": 0.952381,
+     "source_correct": 1834,
+     "descriptive": false
+    },
+    "sberquad_val_eval/S2/ALLOW/mdeberta_ctrl": {
+     "violations": 8,
+     "selected": 8,
+     "inclusion_probability": 1.0,
+     "source_correct": 594,
+     "descriptive": false
+    },
+    "sberquad_val_eval/S2/B/mdeberta_ctrl": {
+     "violations": 170,
+     "selected": 40,
+     "inclusion_probability": 0.235294,
+     "source_correct": 4122,
+     "descriptive": false
+    },
+    "sberquad_val_eval/S2/DEFER/mdeberta_ctrl": {
+     "violations": 13,
+     "selected": 13,
+     "inclusion_probability": 1.0,
+     "source_correct": 549,
+     "descriptive": false
+    },
+    "xquad_ru/S2/ALLOW/mdeberta_ctrl": {
+     "violations": 7,
+     "selected": 7,
+     "inclusion_probability": 1.0,
+     "source_correct": 238,
+     "descriptive": false
+    },
+    "xquad_ru/S2/B/mdeberta_ctrl": {
+     "violations": 169,
+     "selected": 40,
+     "inclusion_probability": 0.236686,
+     "source_correct": 1747,
+     "descriptive": false
+    },
+    "xquad_ru/S2/DEFER/mdeberta_ctrl": {
+     "violations": 13,
+     "selected": 13,
+     "inclusion_probability": 1.0,
+     "source_correct": 238,
+     "descriptive": false
+    }
+   },
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T08:57:52.022671+00:00"
+  },
+  {
+   "kind": "review",
+   "key": "outputs/nir2/extension/review/reviews.json",
+   "sha256": "f2a77e36159d3d3d71031773eb243b5608810b23c1416ab7a0c28dc98b657320",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T09:09:18.320964+00:00"
+  },
+  {
+   "kind": "review",
+   "key": "outputs/nir2/extension/review/summary.json",
+   "sha256": "7bdd38c86d2e84486374800c4d451c0f528d05a5d5d8afd5ff08c8e8e3429eee",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T09:09:18.320964+00:00"
+  },
+  {
+   "kind": "review",
+   "key": "outputs/nir2/extension/false_alarms.json",
+   "sha256": "24274bd8b608bf69d397a245c51e5831cb519fd641fab7cbcaa2b60e0b5e032b",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T09:09:18.320964+00:00"
+  },
+  {
+   "kind": "conclusions",
+   "key": "outputs/nir2/extension/conclusions.json",
+   "sha256": "6603fe5a2d1149c5cdcdaa14a5d9ec28fdb46a2454a1432b7af56a22033a803b",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T09:09:51.040956+00:00"
   }
  ]
 }

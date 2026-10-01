@@ -2006,6 +2006,24 @@
    "frozen_sha256": null,
    "revised_sha256": "da78b231992d6613687782af52836fc3aca8a2eafab81c146919961f4c3ffc1b",
    "reason": "commands suites and runs of the extension (protocol §5-6, protocol_addendum rubert_sberquad_descriptive)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T08:55:28.812069+00:00",
+   "path": "nir2/extension_reading.py",
+   "frozen_sha256": null,
+   "revised_sha256": "1170d63348672b4a10635f176793840453415e7ccb18b20e09632c5d894f8baf",
+   "reason": "new: reading rules of the extension (small-events rule, В1/В4/В6 on E, В2′, review packet with the cap of §9 and prior labels, В3/В5 on E, mechanical conclusions); before the analysis and any label"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-01T08:55:28.988245+00:00",
+   "path": "scripts/nir2_extension.py",
+   "frozen_sha256": null,
+   "revised_sha256": "4083294b5107893aa103a524a2e5cd7fe8122cf87c3299dc29b2d4d99c28b053",
+   "reason": "commands analysis, packet, review, conclusions; before the analysis and any label"
   }
  ]
 }

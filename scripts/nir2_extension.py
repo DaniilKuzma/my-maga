@@ -18,6 +18,16 @@ runs        — Задача 22 (protocol §5-6) on the GPU (nir2_run.py; a stop
               -> outputs/nir2/extension/runs/<corpus>/<model>/<sources|S2>/; each run -> one "run" entry in the
               addenda; denominators per layer, source quality and the GPU time against the budget
               -> outputs/nir2/extension/runs.json, "gpu_budget" and "runs" entries in the addenda.
+analysis    — Задача 23 (protocol §8): В1, В4, В6 on E with the small-events rule, В2′, the descriptive numbers of the
+              control model and of rubert_sberquad, pooled eval + E (descriptive) (nir2/extension_reading.py)
+              -> outputs/nir2/extension/reading.json, outputs/nir2/hard_tests_extension.json; "analysis" entries.
+packet      — Задача 23 (protocol §9): the review packet (cap of protocol НИР-2 §7 over the protocol groups, prior labels
+              of NIR-1 and of the main review by test key, the ALLOW groups of rubert_sberquad only within 600 new
+              tests) -> outputs/nir2/extension/review/; a "review_packet" entry before any label.
+review      — Задача 23 after the labels (reviews.json): false-alarm shares per group -> review/summary.json; В3 and В5
+              on E pooled over the four models, the control and descriptive models per corpus and layer
+              -> outputs/nir2/extension/false_alarms.json; "review" entries.
+conclusions — Задача 23: the verdicts mapped mechanically -> outputs/nir2/extension/conclusions.json.
 Only counts are printed and written: the texts of E are not looked at before the review (Задача 23).
 """
 from __future__ import annotations
@@ -281,10 +291,112 @@ def runs():
     return document
 
 
+# ---- analysis and review (Задача 23) ----------------------------------------------------------------------------
+
+READING = OUTPUT / "reading.json"
+HARD = ROOT / "outputs/nir2/hard_tests_extension.json"
+REVIEW = OUTPUT / "review"
+FALSE_ALARMS = OUTPUT / "false_alarms.json"
+CONCLUSIONS = OUTPUT / "conclusions.json"
+
+
+def register(paths, kind):
+    protocol.add_addenda(protocol.EXT_MANIFEST, [{"kind": kind, "key": rel(p), "sha256": digest(p.read_bytes())}
+                                                 for p in paths], "Задача 23")
+
+
+def analysis():
+    from nir2 import extension_reading, metrics
+    intact()
+    document = extension_reading.analyse()
+    write_atomic(READING, metrics.dumps(extension_reading.strip_lists(document)))
+    write_atomic(HARD, metrics.dumps(extension_reading.hard_tests_document(document)))
+    register((READING, HARD), "analysis")
+    return document
+
+
+def packet():
+    from nir2 import extension_reading
+    intact()
+    if not (REVIEW / "key.json").exists():
+        extension_reading.build_packet(REVIEW)
+    key = json.loads((REVIEW / "key.json").read_text(encoding="utf8"))
+    entry = {"kind": "review_packet", "key": rel(REVIEW), "seed": key["seed"], "cap": key["cap"],
+             "cap_rule": key["cap_rule"], "new_tests_by_cap": key["new_tests_by_cap"],
+             "descriptive_groups": key["descriptive_groups"], "packet_sha256": key["packet_sha256"],
+             "key_sha256": digest((REVIEW / "key.json").read_bytes()), "counts": key["counts"],
+             "pooling": "В3 and В5 on E pool the reviewed (test, model) pairs of the four models per layer, each "
+                        "weighted by 1 / inclusion probability of its group; the control and descriptive models are "
+                        "read per corpus and layer, descriptively; recorded before any label",
+             "groups": {name: {k: g[k] for k in ("violations", "selected", "inclusion_probability", "source_correct",
+                                                  "descriptive")} for name, g in sorted(key["groups"].items())}}
+    protocol.add_addenda(protocol.EXT_MANIFEST, [entry], "Задача 23")
+    return {k: key[k] for k in ("cap", "counts", "descriptive_groups")}
+
+
+def review():
+    from collections import Counter
+    from nir2 import extension_reading, metrics, triage
+    intact()
+    summary = triage.write_summary(REVIEW)
+    key, reviews, labels = triage.read_reviews(REVIEW)
+    allow = set()
+    for model in FOUR:
+        rows, _ = extension_reading.records(E, model)
+        allow |= {r["test_id"] for r in rows if "ALLOW" in r["layers"]}
+    document = extension_reading.false_alarm_reading(key, labels, allow)
+    document["review"] = {"cap": key["cap"], "counts": key["counts"], "reviewer": reviews.get("reviewer"),
+                          "independent": reviews.get("independent"), "procedure": reviews.get("procedure"),
+                          "labels_by_origin": dict(sorted(Counter(v["origin"] for v in labels.values()).items()))}
+    document["per_group"] = {c: {name: {k: g.get(k) for k in ("reviewed", "violations", "labels", "false_alarm",
+                                                                "false_alarm_bounds", "per_100_tests")}
+                                 for name, g in sorted(data["groups"].items())}
+                             for c, data in summary["corpora"].items()}
+    write_atomic(FALSE_ALARMS, metrics.dumps(document))
+    register((REVIEW / "reviews.json", REVIEW / "summary.json", FALSE_ALARMS), "review")
+    return document
+
+
+def conclusions():
+    from nir2 import extension_reading, metrics, triage
+    intact()
+    read = json.loads(READING.read_text(encoding="utf8"))
+    fa = json.loads(FALSE_ALARMS.read_text(encoding="utf8"))
+    hard = json.loads(HARD.read_text(encoding="utf8"))
+    _, _, labels = triage.read_reviews(REVIEW)
+    document = extension_reading.conclude(read, fa, hard, labels)
+    write_atomic(CONCLUSIONS, metrics.dumps(document))
+    register((CONCLUSIONS,), "conclusions")
+    return document
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["data", "verify-data", "suites", "runs"])
+    cli.add_argument("command", choices=["data", "verify-data", "suites", "runs", "analysis", "packet", "review",
+                                         "conclusions"])
     command = cli.parse_args().command
+    if command == "analysis":
+        document = analysis()
+        e = document["sberquad_train_free"]
+        print(json.dumps({"S2": {m: {k: v["S2"][k] for k in ("tests", "source_correct", "violations")}
+                                 for m, v in e["layers"].items()},
+                          "critical": {f: e["B1"][f]["critical"] for f in ("family", "position")},
+                          "hard": {l: e["B6"][l]["count"] for l in ("S2", "B")},
+                          "B2_prime": {c: d["violation_rate"]["verdict"]
+                                       for c, d in document["B2_prime"]["corpora"].items()}}, ensure_ascii=False))
+        return
+    if command == "packet":
+        print(json.dumps(packet(), ensure_ascii=False))
+        return
+    if command == "review":
+        document = review()
+        print(json.dumps({k: v["reading"] for k, v in document.items() if k == "sberquad_train_free"},
+                         ensure_ascii=False))
+        return
+    if command == "conclusions":
+        document = conclusions()
+        print(json.dumps({q: d["verdict"] for q, d in document["questions"].items()}, ensure_ascii=False))
+        return
     if command == "data":
         document = extension.build()
         print(json.dumps({"corpus_E": {k: document["corpus_E"][k] for k in ("contexts", "questions",

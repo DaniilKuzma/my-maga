@@ -80,6 +80,11 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 #   запасной вариант протокола §4 — те же команды с --fallback (xlm-roberta-base)
 .venv\Scripts\python.exe scripts/nir2_extension.py suites   # Задача 22: генератор S2 на E, проверщик, набор, подмножество E_A -> outputs/nir2/extension/suites/
 .venv\Scripts\python.exe scripts/nir2_extension.py runs     # Задача 22 (GPU): четыре модели на E, контрольная на eval / E_A / XQuAD, rubert_sberquad описательно -> outputs/nir2/extension/runs/, runs.json
+.venv\Scripts\python.exe scripts/nir2_extension.py analysis # Задача 23: В1, В4, В6 на E (правило малого числа событий), В2′, описательные числа -> outputs/nir2/extension/reading.json, outputs/nir2/hard_tests_extension.json
+.venv\Scripts\python.exe scripts/nir2_extension.py packet   # Задача 23: пакет разбора (предел протокола §9, прежние метки) -> outputs/nir2/extension/review/
+#   заполнить outputs/nir2/extension/review/reviews.json по reviews.template.json, читая только packet.jsonl
+.venv\Scripts\python.exe scripts/nir2_extension.py review   # Задача 23: доли ложных тревог, В3 и В5 на E -> review/summary.json, outputs/nir2/extension/false_alarms.json
+.venv\Scripts\python.exe scripts/nir2_extension.py conclusions  # Задача 23: вердикты дополнения -> outputs/nir2/extension/conclusions.json
 ```
 
 Перед обучением и прогонами на GPU — `nvidia-smi`: если чужие процессы занимают заметную часть памяти видеокарты или загрузка высокая, запуск откладывается.
