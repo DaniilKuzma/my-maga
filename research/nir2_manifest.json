@@ -2024,6 +2024,42 @@
    "frozen_sha256": null,
    "revised_sha256": "4083294b5107893aa103a524a2e5cd7fe8122cf87c3299dc29b2d4d99c28b053",
    "reason": "commands analysis, packet, review, conclusions; before the analysis and any label"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:21:39.195379+00:00",
+   "path": "scripts/nir2_train.py",
+   "frozen_sha256": null,
+   "revised_sha256": "dbd061bcbd881ba4694d03c00159f3fb63ac7813782c517350bc0845b3a16a34",
+   "reason": "coverage takes the corpora, the output file and the models as parameters (defaults unchanged) for the window coverage on E"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:21:39.363349+00:00",
+   "path": "scripts/nir2_extension.py",
+   "frozen_sha256": null,
+   "revised_sha256": "c952fc64dfcc7f164f220c6c5e98dc7d4e2bdc2059d61303a08e7feb23eafe21",
+   "reason": "command handoff: one list of the sound hard tests (main experiment and extension) and the window coverage on E and E_A"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:23:30.178240+00:00",
+   "path": "scripts/nir2_snapshot.py",
+   "frozen_sha256": null,
+   "revised_sha256": "fc9228e9f8c735ffb8dbab4f606b2091e16782a4b06b1209a895c6421396d768",
+   "reason": "snapshot with the extension: documents, data, results and checks of the extension; the snapshot of the main experiment is archived once"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:32:26.422893+00:00",
+   "path": "scripts/nir2_snapshot.py",
+   "frozen_sha256": null,
+   "revised_sha256": "be95e618a32ab3c45b283a54f306008fd47aeb1fbfc9b3f5eb33bea098792817",
+   "reason": "the unit tests of the snapshot run are marked (NIR2_SNAPSHOT_RUNNING), so the test of the stored snapshot does not read the snapshot being replaced"
   }
  ]
 }

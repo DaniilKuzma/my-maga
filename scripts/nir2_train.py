@@ -463,22 +463,27 @@ COVERAGE_CORPORA = {"sberquad_val_eval": "data/sberquad_val_eval.jsonl", "xquad_
                     "ctrl_train": extension.FILES["ctrl_train"], "ctrl_sanity": extension.FILES["ctrl_sanity"]}
 
 
-def coverage():
+def coverage(corpora=None, path=COVERAGE, names=None):
     """Counts only: how much of each context the windows of the adapter cover. The installed tokenizers return a
-    single overflow window, so a context longer than about max_length tokens is cut (found in Задача 21)."""
+    single overflow window, so a context longer than about max_length tokens is cut (found in Задача 21).
+    corpora = {name: file}; names = the models whose tokenizers are measured (by default the five models and the
+    control model)."""
     from importlib.metadata import version
     from transformers import AutoTokenizer
+    corpora = corpora or COVERAGE_CORPORA
     tokenizers = {name: models.model_dir(name) for name in models.MODELS}
     tokenizers[T["name"]] = base_dir(variant())
+    if names is not None:
+        tokenizers = {name: tokenizers[name] for name in names}
     result = {"tokenizers_version": version("tokenizers"), "transformers_version": version("transformers"),
               "settings": {k: models.SETTINGS[k] for k in ("max_length", "stride")},
               "measure": "a question counts as cut if its context ends after the last context character of its "
                          "windows; its answer is beyond the windows if every gold answer ends there",
-              "corpora": {c: digest((ROOT / p).read_bytes()) for c, p in COVERAGE_CORPORA.items()}, "counts": {}}
+              "corpora": {c: digest((ROOT / p).read_bytes()) for c, p in corpora.items()}, "counts": {}}
     for name, directory in tokenizers.items():
         tokenizer = AutoTokenizer.from_pretrained(directory)
-        for corpus, path in COVERAGE_CORPORA.items():
-            rows = extension.file_rows(path)
+        for corpus, source in corpora.items():
+            rows = extension.file_rows(source)
             encoded = tokenizer([r["question"] for r in rows], [r["context"] for r in rows], truncation="only_second",
                                 max_length=models.SETTINGS["max_length"], stride=models.SETTINGS["stride"],
                                 return_overflowing_tokens=True, return_offsets_mapping=True)
@@ -493,7 +498,7 @@ def coverage():
                 "questions": len(rows), "questions_with_cut_context": sum(covered[i] < len(r["context"].rstrip())
                                                                           for i, r in enumerate(rows)),
                 "answers_beyond_the_windows": beyond, "max_windows_per_question": max(windows_per.values())}
-    write_atomic(COVERAGE, json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+    write_atomic(path, json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     return result
 
 

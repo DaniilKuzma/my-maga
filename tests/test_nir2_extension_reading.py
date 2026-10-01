@@ -135,5 +135,31 @@ class ReadingTest(unittest.TestCase):
         self.assertEqual(set(document["B2_prime"]["corpora"]), {er.MAIN, er.E_A, er.TRANSFER})
 
 
+@unittest.skipUnless((extension.ROOT / "outputs/nir2/hard_tests_sound.json").exists(), "handoff not done")
+class HandoffTest(unittest.TestCase):
+    def test_sound_hard_tests_follow_the_labels(self):
+        from nir2 import triage
+        from scripts import nir2_protocol as protocol
+        from scripts.audit_sberquad import digest
+        path = extension.ROOT / "outputs/nir2/hard_tests_sound.json"
+        document = json.loads(path.read_text(encoding="utf8"))
+        labels = {}
+        for directory in ("outputs/nir2/eval/review", "outputs/nir2/extension/review"):
+            labels[directory] = triage.read_reviews(extension.ROOT / directory)[2]
+        for corpus, data in document["corpora"].items():
+            self.assertEqual(data["sound"], len(data["list"]))
+            for entry in data["list"]:
+                self.assertEqual(labels[entry["label_from"]][entry["test_id"]]["label"], "model_error")
+        conclusions = json.loads((extension.OUTPUT / "conclusions.json").read_text(encoding="utf8"))
+        e = conclusions["questions"]["B6"]
+        self.assertEqual({t["test_id"] for t in document["corpora"][er.E]["list"]},
+                         set(e["S2"]["reviewed"]["model_error_tests"]) | set(e["B"]["reviewed"]["model_error_tests"]))
+        self.assertEqual(document["total"], sum(d["sound"] for d in document["corpora"].values()))
+        manifest = json.loads(protocol.EXT_MANIFEST.read_text(encoding="utf8"))
+        registered = {x["key"]: x["sha256"] for x in manifest["addenda"] if x.get("kind") == "handoff"}
+        for name in ("outputs/nir2/hard_tests_sound.json", "outputs/nir2/extension/window_coverage_E.json"):
+            self.assertEqual(registered[name], digest((extension.ROOT / name).read_bytes()))
+
+
 if __name__ == "__main__":
     unittest.main()

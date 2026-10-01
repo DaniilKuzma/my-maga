@@ -1,0 +1,75 @@
+{
+ "tokenizers_version": "0.23.2",
+ "transformers_version": "5.17.0",
+ "settings": {
+  "max_length": 384,
+  "stride": 128
+ },
+ "measure": "a question counts as cut if its context ends after the last context character of its windows; its answer is beyond the windows if every gold answer ends there",
+ "corpora": {
+  "sberquad_train_free": "ed799d280d3700bedf6797f413350d10b08e0ca890ac3472656ec3e46330dd08",
+  "sberquad_train_free_a": "0915b8a8ae02b9f525bcacb7959791236690ae1b8414bdbcee2ec3658417d1c2"
+ },
+ "counts": {
+  "mbert_squad1/sberquad_train_free": {
+   "questions": 21042,
+   "questions_with_cut_context": 587,
+   "answers_beyond_the_windows": 61,
+   "max_windows_per_question": 2
+  },
+  "mbert_squad1/sberquad_train_free_a": {
+   "questions": 10428,
+   "questions_with_cut_context": 322,
+   "answers_beyond_the_windows": 27,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_squad2/sberquad_train_free": {
+   "questions": 21042,
+   "questions_with_cut_context": 239,
+   "answers_beyond_the_windows": 35,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_squad2/sberquad_train_free_a": {
+   "questions": 10428,
+   "questions_with_cut_context": 118,
+   "answers_beyond_the_windows": 14,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_squad2/sberquad_train_free": {
+   "questions": 21042,
+   "questions_with_cut_context": 528,
+   "answers_beyond_the_windows": 57,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_squad2/sberquad_train_free_a": {
+   "questions": 10428,
+   "questions_with_cut_context": 283,
+   "answers_beyond_the_windows": 24,
+   "max_windows_per_question": 2
+  },
+  "mbert_tydiqa/sberquad_train_free": {
+   "questions": 21042,
+   "questions_with_cut_context": 587,
+   "answers_beyond_the_windows": 61,
+   "max_windows_per_question": 2
+  },
+  "mbert_tydiqa/sberquad_train_free_a": {
+   "questions": 10428,
+   "questions_with_cut_context": 322,
+   "answers_beyond_the_windows": 27,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_ctrl/sberquad_train_free": {
+   "questions": 21042,
+   "questions_with_cut_context": 528,
+   "answers_beyond_the_windows": 57,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_ctrl/sberquad_train_free_a": {
+   "questions": 10428,
+   "questions_with_cut_context": 283,
+   "answers_beyond_the_windows": 24,
+   "max_windows_per_question": 2
+  }
+ }
+}

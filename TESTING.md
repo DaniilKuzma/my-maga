@@ -85,6 +85,7 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 #   заполнить outputs/nir2/extension/review/reviews.json по reviews.template.json, читая только packet.jsonl
 .venv\Scripts\python.exe scripts/nir2_extension.py review   # Задача 23: доли ложных тревог, В3 и В5 на E -> review/summary.json, outputs/nir2/extension/false_alarms.json
 .venv\Scripts\python.exe scripts/nir2_extension.py conclusions  # Задача 23: вердикты дополнения -> outputs/nir2/extension/conclusions.json
+.venv\Scripts\python.exe scripts/nir2_extension.py handoff  # Задача 24: исправные трудные тесты главного эксперимента и E -> outputs/nir2/hard_tests_sound.json; покрытие окнами на E -> outputs/nir2/extension/window_coverage_E.json
 ```
 
 Перед обучением и прогонами на GPU — `nvidia-smi`: если чужие процессы занимают заметную часть памяти видеокарты или загрузка высокая, запуск откладывается.
@@ -141,7 +142,9 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/main_experiment.py verify   # замороженное ядро НИР-1 (тег nir1-frozen + документированные патчи Задачи 9а): intact
 .venv\Scripts\python.exe scripts/nir2_data.py verify         # данные НИР-2: intact
 .venv\Scripts\python.exe scripts/nir2_protocol.py verify --weights   # заморозка главного эксперимента (с весами моделей): intact
-.venv\Scripts\python.exe scripts/nir2_snapshot.py            # всё вместе + хеши файлов -> research/verification.json
+.venv\Scripts\python.exe scripts/nir2_protocol.py verify --extension --weights   # заморозка дополнения (с весами, включая mdeberta_ctrl): intact
+.venv\Scripts\python.exe scripts/nir2_extension.py verify-data   # данные дополнения: intact
+.venv\Scripts\python.exe scripts/nir2_snapshot.py            # всё вместе (главный эксперимент и дополнение) + хеши файлов -> research/verification.json
 .venv\Scripts\python.exe scripts/nir2_smoke.py run           # сквозной прогон на train-рангах 1–100, ресурсы
 .venv\Scripts\python.exe scripts/nir2_smoke.py pilot         # сверка с пилотом НИР-1 (mbert_squad1)
 .venv\Scripts\python.exe scripts/nir2_attachment.py dev      # детекторы привязки на dev-части

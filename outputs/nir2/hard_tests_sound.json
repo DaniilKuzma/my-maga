@@ -1,0 +1,1308 @@
+{
+ "corpora": {
+  "sberquad_train_free": {
+   "by_family": {
+    "argument_group_move": 33,
+    "place_group_move": 3,
+    "time_group_move": 6
+   },
+   "by_label_source": {
+    "outputs/nir2/extension/review": 42
+   },
+   "by_position": {
+    "after_predicate_block": 3,
+    "before_predicate_block": 2,
+    "clause_start": 11,
+    "sentence_start": 26
+   },
+   "experiment": "extension",
+   "hard_tests": 1325,
+   "list": [
+    {
+     "family": "place_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "before_predicate_block",
+     "status": "ALLOW",
+     "test_id": "058cf82c899c8e4180feb607fc3518891062fa1a773be8f67bb014aa061169c9",
+     "test_key": "fb397825f45f407bc17b2898c193aea7dd984326ab4bbdfbc8494ff3a509c5d8:e2e24122771765058d6c1da62fb5bb2e03527c623eb48e97a187814ec755552d:9",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "0dba824344514c4bf09e8c23426a3741195bb4b87dca35eb6ccfea500dba61f6",
+     "test_key": "3f58764355676f482a9fea828415429c8cc08717ab87fa892bd982e107330f06:f6f827699a767dba30b6d84cdc9c7d753278f45c5f863d86dd1271749b1b777b:379",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "0e963c4adede62a505189475cc11e60ce6a428c995db54ef958a15cb72d5617b",
+     "test_key": "71d1efc5f6047ca77cabf439768ecc428dbb0fd94756ef62a8841d2d32406f23:e1899bebf68faf0a5c5b55893d3f44907c4caf56f9cb55f1de8d73b3d5f7a911:108",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+     "test_key": "b566519eb772566decfa8dd1041039fa308cfddbd01d805f33e367bf5fbb68cf:7c0993fb283c493b72f35cc17542c157debaafc85c8dd4efbea11333e676738e:43",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "15fa77a17613565ce7ec5291db70272c89d25bc27e246e565f016f18861ab1b3",
+     "test_key": "afe1698dee5b29ab33328d2344050dfa44723330a64277e9fcae39ff0c5f2c50:a48631ee80a416a8249df70011a545ff65f2cd2f2d583196caa0688e9fa0b3fa:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+     "test_key": "4818c00cd8359b919a4a4e9d5a68b106326405fd671805958ce9b3f5f4c9116e:69c4d6af7bf6b8885c5c6bd84c36e20cb929147af211878d52070c5186920be8:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "27248178c997faf8979d5a8ece01a7246be376e5b5d583bf729a27ab661c3e3b",
+     "test_key": "356bd1c0350b9cf434b07a51519354d75c4bfc5df9827040b9dc17876fc84bfe:65e79532e932542b647fa7153a9455dd7e340031cbf4aa2c9e0cda6d8c20764d:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "place_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+     "test_key": "3bcbf7cf679ad1510dea19b5bd3b3054bfe360b17e9c468484c8e77752dbd244:d8325e3c40767bc0d8114d1378878e38c51ff55c6800221d9914fc02e81334c7:0",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "330ef2e15aec03d5d00fd068354b8a13e228818f60699829a8d2657d269e2c35",
+     "test_key": "6d492904fedbb88dbd0ac42a4468be80e2e6064aaefd8a0035ef76e2380fc6ef:84a9d743a6d5ff5228d34a346220d7d7cb4cf83d96ef6eddf71d05806ffb7fb9:772",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "3346a4bc55dd7030dfb02e7718974e065d2cc70608b4decb88b015d78fe9631d",
+     "test_key": "c67dd655a381cf970e0a33d9a259e645e20e13ca739b41160db5a446773bb3b5:20cbe8365d1c2d9c6de7ce5eae4911696bb739620735b69ee40e86269591b13b:508",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "3c7cdc3c88ab5bac4fefbeda0bc585eec1a521c342c168e2bcc1cc19d80fee19",
+     "test_key": "1197acacf896f2705f4a050088d6e5caf827284689d6e035d37834fb1ab2382f:a3eb16620eead694efba174a251628c32975661b844a8fbf7d71316825455022:163",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "424806434716fb199ee667f0d09399064c3ca92c5aa438cd94cd526b6ae71b9b",
+     "test_key": "fb127cecb0e5bd93167b7e6144040e3dd3f5aa690336c70e208e3ac94202d14b:70fa5c2b137a1480e55d4fd4b1d57cdbb1d9e0563d6a5841a14a6d83af6d5937:192",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "44190303ddfbc29928a8424421aa2abbedd890b71993ad6d32d43ff804daba09",
+     "test_key": "b9e640a37e736297487c9b283f77d7db73f787629514d224c9591f886ae0e924:ee2354dcc47e4da2538901ad4a16a2a78d814adf92d77b9d853664b83f738c13:393",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "45be27249807cd665ce3253c1e4e8a7b3f2f3e0866a5651fc9405d9621a51b30",
+     "test_key": "f2bd1e81f641828b2449df464f62aa2fc40bc604686c0ca9b8a99e96b32718c3:a9f2924873c18fac358d9f471ef4116edb6d829db43bee58ffc3a062f358c291:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "48743d99d25623f4be72629712e1f7088ebca89b045ad4168257fd78d4c449c2",
+     "test_key": "2950653319a9bdacca05e7eda6195895fcd8e82468ae8fc2e4125e9f04eb5aef:eca750a505e9ebb5703ee0d43d486493e7f841eb15ba63be901f1210c2f82b01:59",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "592d1fb7229c5519f2d3c8e41ac45b5cbe16ce10c9c1833f1f61c1f49ea2430c",
+     "test_key": "47808767f9b317be1a6cbdbf68e043948cca75284652a642fe87d98d94eec8e4:79892608d67660b350a541e831427eaef81031fc0171431cc8a5a5ddfa24eccd:69",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "5df73f9760aca3d8f3e5899e0c7b8327979bc056042c0a8722061416d1ea6ea7",
+     "test_key": "c3e1df554a636ae70936d52af6117888d06f71b463de71f4d54940b5fc43796e:8875c1c3a98fa68a201331973e3b64b0d10bbe9dd04a15e740fdb0543f14b405:146",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "61e095353c395d810cf3469c43d246d136bdc7216fad68f233e07ce84cbc0ecc",
+     "test_key": "4c147661f15603741ce8dd701d9fd2381598a74c2301f31a0109baa5869b147d:3a8fbbb4ec0bbc643cc88dfebb4c7f8153428d5fb0b1760955b94380f2014f45:463",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "6a65dab7375a09028d08e0a25bd1293203d4dfaa0d66b3d51ff35834c26bd6d1",
+     "test_key": "ba5e193c1d66967a7b76119c21a8bcbfbc6d2621b1a01475c195fbe68ba96b02:1332524c93bb039c7aed8f67f15cc9a34e4044aaaefe67cd9b8b5363d091d0a5:159",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa",
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+     "test_key": "80c40f8d450292860e788fe1f7ce4eec91a1d6d100d0f60bb463c1b0b619d8a7:6a502f4b8446aa003fd2d12cb04b85d2c6d4d5dc7e5c78d3888ff167629f2f6d:52",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "6e8ae00dc1c445d139f04948ebb84740cb1b49a36c3bf5ae2d1ba54e6f603ff4",
+     "test_key": "23800084688561802d84ea2d3e7509029f1d8e9aaffafbe0ac48605eeb707eaa:e9c2d914923c97bfaef54d988be64bca00891d6eadcadd810ad814e92301c3ca:315",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "727a0d3a5ac8dd16472d5952c0d86ad1c89900ee272e45dbeee01f8b03ff011c",
+     "test_key": "55c8cea0b4dadd452261ccd237b90134b4281504820f4ea3628cf8657030291f:ef462811dfa966e2fe625fc3d8f68fd463f62decab6b65e5653ad9c5618aa932:140",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "7ea4cda04f1289ab870f8ae2e4904f43b4f0dae20f5a5d6e367b036c5686ac35",
+     "test_key": "a24242743d0d11fae8d9f7101a1ad0f599558808d621395a9a16a57d5f0143d6:f1917f2111b73520bc6641e4b0630cb9f26732bbe9dec12ced3f36b86a1f19e2:82",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "8f4db3a71d0323fd9725b5f2d69d3160e55ca94cc3c56edd311d8ba6bb63cc8e",
+     "test_key": "683b802a292eb8da4f345a324d2ff78331144cbcfe6b649d6c4a0b44e8cb19c4:a58b157e387d13ffd4cb5e55a0328e0d0ed320cd137fb0df9d4621533cdf28e4:212",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "985d114aa67b427e90ffc4322a6d0fba073dc99344f86cc3dd1f316b7606d757",
+     "test_key": "9aa96a6453b443e63e284a549e1d1ea8d49278ee47bad64a5954b0a17259da03:d748dff615e4ada1151361f0798cc3d88fd8d06e83ee8b66de85502970d97cfb:0",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa",
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "9f30336e82aa479f42a3e597c1dfbe709a32159b1119a5b46465671e7708cec5",
+     "test_key": "482c7b7e047e0c2a10ea6a6103c5ae18a4a131e0dfd15f9249812869d9f8c2f3:d0d6d4f9a4462926a003d572b3ed12e7157f8f1a71e9ae583e8566b2fed1d184:99",
+     "violated_models": [
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "a22f691455359f639dd29b020c916c94d4e22f7b9957042619d9423029b33f5f",
+     "test_key": "fb136d266e289cb288bcf9413092a8fbcb83c5e0f78e58f4c2cdc61b22e80770:f9c883a2e5df60b2c868fd3c72d1c525b064a12fc3f64697583f55afbf8b4531:115",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "a560aa78440d1c5f569a60b360e5525f171ae9def19ddaf908ad243d29230bbc",
+     "test_key": "03e8d93776fa24ec2e05e3531379621e583d106e3a51a08199892c68fef910ea:9a178b874a9fbb2f025fcd8e9efcd60f3e0e98037c924432fcc88242ff27bd4f:0",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "a5ef18994f336e368d31e01c9ebfc311ed7facdac1a5896eb3fcefa6c20cc8da",
+     "test_key": "9f4f1a81dd4d7fd6354576d1e1f5a5aafc75f2745bb79dbcfca83b9d247739f9:6bc35e3c0ebe7c367d88fc79be5abffcef344f3bd45ac995bb0b590782e061c3:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "abe0b9340b63f625e05e491e98daceb5d265a9f47148bc90a809d8ced7c95f89",
+     "test_key": "f7c3ea9082c9abb4743778f5b898b52f8d9d652eb6c8c6eb6bc128d494bfcef1:7449941295439a426ab0065f2bd9c5047e47892b4f097491d34634c04918a9ee:371",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "after_predicate_block",
+     "status": "ALLOW",
+     "test_id": "b57c5b06460cd77b618a1ea787d5f113aa17dbf8383ab168584bf6fbe48b5460",
+     "test_key": "6c53da8860651f3063047ff5ee9ce056a2b916c72167c227b5660c8855a84b32:8def9ad12e82350945c16a12f20660d41f6ae90a6519f45faa9693a9d5d88df3:39",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "b9122f37214dc7dbcf889b1f38cbd8d193b1a26673ef3572f1e80e14b7f33433",
+     "test_key": "ddf81761463c8f188024208e73666e003721c037ee971bc08ed6caca7483d63f:48e9b7012b17ee27269218e3f1b4c02909746324c8a8ae43374127e2863f2e4d:272",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "before_predicate_block",
+     "status": "ALLOW",
+     "test_id": "baab914cfddd5ca1362764407e30ee8c4822e09d251ced4831ce3f3cc279eae2",
+     "test_key": "08202417171788bb61305e56d87d373925f792b2fe50d22e90ba874c3bdd8fe1:29d0d6c7e71ae9dffa0e9e42e2aafdb6139831dfe2a91156fde2ddbfb6dba0a1:217",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "c2881a9c56a38361084a30b30deffc5ee37b43b424f76d14c116dc56aa444f92",
+     "test_key": "57219f391588f754f16ad3e8acf513ce9f8b76beac786162f7710fb38e330d59:44773bc022280653f2706e08042f967aa5b06853392d99de442fa1717723418b:6",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "REJECT",
+     "test_id": "c5f159833691f8668c2417ffd5160a6cd9ed430f265e6599e0c325c0df461fe6",
+     "test_key": "ec4dab646acdaab2d04b2a52c67db901d6e55c6ac91fc0ce0870934efc42d060:625323531e78ed14561e775a0702dab476100fe9697f5ad2e2bc4123188a60d8:0",
+     "violated_models": [
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "place_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "cefe14bf0fd73218ab8d4b864f10a731491ec21b117cf4dadfa6bb3d25daad03",
+     "test_key": "63b44fd19a83f19497522eae52c1acc0387e666264a2a6b043c350ca138cb3aa:a866d9ed01a36f25c445035f90fb7c175583cb437949912b296c1f518d379c94:2",
+     "violated_models": [
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "after_predicate_block",
+     "status": "DEFER",
+     "test_id": "d6fbea2f310dc21f5c3081b775e47b2b5e33a548cb39b4872ce573f28c9fd25f",
+     "test_key": "2950653319a9bdacca05e7eda6195895fcd8e82468ae8fc2e4125e9f04eb5aef:261744fe0c878e591b98d2941154b4e53359dec17cb1b12a6c4d935c3d24268c:39",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "ALLOW",
+     "test_id": "dc6edfd530ea202857d9ad4426af0e2da260ccaf03c149bab9ea1c1a85d70412",
+     "test_key": "44c0a02e34cb385d6b9d8d3a044a00707ce5f9793ce70db5b5f75c0f1bac7ae3:2ea35e8c79b63566bc3e87326a7a8d5444eb02262a1770f1dacd5f3fa267c729:450",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "after_predicate_block",
+     "status": "ALLOW",
+     "test_id": "e058a1776585ba23b3323c3a4503ba167670fb0f631a1561328f7a28bb4ea001",
+     "test_key": "039f7abcf904d70b8049bfd2ce766789bf2e96166da1658285b05af356a8f4fe:5dcdc04f36a681683338416ea10242792a81d3a557e8f50273a14496f23b101d:835",
+     "violated_models": [
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "ALLOW",
+     "test_id": "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941",
+     "test_key": "4818c00cd8359b919a4a4e9d5a68b106326405fd671805958ce9b3f5f4c9116e:df131ba474e8590a955caad71e4c998c9b71095cefa4fda7ca7a3b6082abfe13:33",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "f15dc968b0fb5f6c72c85946b0c975c5353675e51fb653f52e568189f309adeb",
+     "test_key": "faa2e099aee6a88c661f093b6d2ca767ba66b885ed74a093c96c6ea7c500a8b4:7f3c508f642deab2e81efef40068adeeef801321d0641e677700829663b550c7:985",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/extension/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "ffd99614ce30ca641d25a4b6e17b63447ac2ab4788ef48878f2f21f48d2d3e62",
+     "test_key": "6c79df6c5fc7b27b7d1cf3b5d3b1cf996bd3c43fc2069e12f9694bea469d1ac4:33c1928dfc540580290eef069801efea844995ac395f8e54afd593eb9f7a83a4:395",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa"
+     ]
+    }
+   ],
+   "reviewed": 149,
+   "sound": 42,
+   "sound_in_S2": 15
+  },
+  "sberquad_val_eval": {
+   "by_family": {
+    "adverbial_clause_swap": 1,
+    "argument_group_move": 18,
+    "place_group_move": 1,
+    "time_group_move": 7
+   },
+   "by_label_source": {
+    "outputs/nir2/eval/review": 27
+   },
+   "by_position": {
+    "after_predicate_block": 1,
+    "before_head": 3,
+    "before_predicate_block": 1,
+    "clause_start": 3,
+    "clause_swap": 1,
+    "sentence_start": 18
+   },
+   "experiment": "main",
+   "hard_tests": 235,
+   "list": [
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "REJECT",
+     "test_id": "25dd3f66d6367053f360a92a307964a91e974e9e7f02826d065fbc3fb228ce9e",
+     "test_key": "4e6cbb5ae86e3c8dfc7d23653f5ac4b83c1760ef47609ad91dd6cf18d5cb5ce1:dea1c8780ce5b3153a702dd75b6cf9874dbcf2099361512aab965a8d2cef4627:488",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "REJECT",
+     "test_id": "28c6c5bfcc3c63d2c7708148d4434e4a1f7ed1b9873538f6d41f007ea1d9f213",
+     "test_key": "ebee7545b8aafd7c17280eba5e163f143938c36215b029b49001e3fefaf33777:d58631e34ec7acb916e50682f72f522f72459e90915096687e532569ab7f5fb6:125",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "37100f18eb978b8e13802e80f97dc9374cf715d02e0261b84075883052a284c1",
+     "test_key": "b24c2f6d539a5ce0104244c12c59780c9d77ae5a1e23a140170f65016c8bf078:1025a1fca711c5f5b213a5152c3cf793d8581a3ec3a4dc0d1a39517109849c8d:156",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "43034c18849ea26c956517cb6d08c2d200de888f34221b9767c8ddee1a1cef0d",
+     "test_key": "ae2ea70b532db80585d2f310fce0f3d4060045f01c41acd65dfa00602e0e9b09:e323ee7aafcecc69f2dbd38693cd7e3b43db9552a13bbe130e6178d9e006c78f:296",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "before_head",
+     "status": "ALLOW",
+     "test_id": "48bfbc9bd64a959708a3f38b1316ae51bfaab7601f0331e18cc0e809426419d4",
+     "test_key": "2d7a9b669f23ab38714490356bf4700506c947dbf29192c3295948695af53b4f:dc0b9f44e5e8a2100c89af1636c2b1368dafe9688cdb96b48059d9ab501c473f:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "place_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "4ccd1f3f795e56e47735d4f0db24fea71a596d31215e6222b5b1dba2547b22c2",
+     "test_key": "b24c2f6d539a5ce0104244c12c59780c9d77ae5a1e23a140170f65016c8bf078:6c173d4059f35f43f0aac9b9625811a423fe06c1a343ea872b9c00dc06058ff3:156",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "50642288d0c517530575002cf8697e891d791e00a32d945b0dbbca92e3c74924",
+     "test_key": "bac5f51aa18a6b02b7a9d406a35ac4d9bbd6a68978110858624aa64815287d64:48c3d9ee447fe4b1a5923866ccf78c7bd53b526b33228dd3a5d3754d08bbec61:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "61d4559646a5b6c7f13061a0408bfdfb4e5eddcc5275adc9c843d5315dc18ed7",
+     "test_key": "d0c5a6d2fca32e817e4c2a75090b59e1504c3a496716ffbde9cfa047e3d688ec:8b61321c1f908f9fe9afbdf1523b8893bb3e4e09616cfe36cb06df75cf49f5b3:365",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "REJECT",
+     "test_id": "67e0ee1d3f31e62521b1b6b4f3d53da3a6d95055b7fd8ffd659609daabd57b2b",
+     "test_key": "fe7d6fbcf7174f702d40bd88173f21a9732f336dc4b85b88dffa6a32e2212ecf:06cbff2b9be22753ebbbae7010ebd381a81b95fa84063dccf9de793dbc8d224e:1265",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "6a16407a54ef753f48e2c7ee00ad2bcbf6f67d06f152d95ce1e8926b86e99b7c",
+     "test_key": "b894f6dcca1ac0e4c0f43fd3998adf6874c3670f016a2fda2b47de757c92648e:dc92d96334cc64885da0feddc66bb420d6567be6063c4d1bd492a603d795e331:208",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "REJECT",
+     "test_id": "7bf013bfedd66373d11511f193b351e7e66ef24dc9144d742fd430f9e65ccd3e",
+     "test_key": "e2aeb09872bb351421dc567685c2b86058bddd18a184b52c18199211023dc349:6064b75ca0c96cf42d2a18410b5a0417a5488cc188b6de6201c57e4ca0c22183:338",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "before_head",
+     "status": "ALLOW",
+     "test_id": "8c1a49808c1d9585dca962256906600e7e2808e4c202ce6fd1ca3573bdaf3fd0",
+     "test_key": "2560c1b5ab13fdfbcb79821e95c25a53adbd8c0f71b3b54c9e0be8e4a18b2f38:b87edc531a5c38e417ea5b139269c7f8e42bae15df16c5c4b19f0e05a8116baf:8",
+     "violated_models": [
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "8c9724e3d183bed5f71e3956bc26f52fa3a6a45cc289e621eb2ac60413faa9ca",
+     "test_key": "a97781f3856c3aaa4397a95254c58c6aa75e2ff6b2e175ba29eb650e1a7b327e:80fcad96b5f1afc78a4e9fd947431c0197c6ee5532d260649d7a4736c0cfafcd:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "9c6de56e3e2ce8cb57d9b5c4d9044626040551520b5db059abb196ac0485ce83",
+     "test_key": "ed959bb16c282c0b4677b2bd79eb61b9066745466c1cd8755c727b8624515c0b:d2ac51df1a74a3ab1ba03a0b3d0db33c125e1e435314c49df79cc7da704c8cd8:290",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "a231de8f9b3ab0f5d5c7fc9dbc8050d3efe318d75686d9f81df9593d73a2f65d",
+     "test_key": "4ada1575fdc392860af42755f2c771fe466111b878981448780245eb1fe18203:f00d5895c6a3c37bb3ab625e0a4b573e32946eb7f5a1706c677cea767178bd06:359",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "ab07df71830723f615786ac88b49224929e879acbba349653c6774743665d76c",
+     "test_key": "842771feb3b42260c8dfaadcc76ac50bdff7cdcaefe969612f69da88cf05c72e:b6feaecc3ba977b7480655eeb09705d2b5d1f7bd83821f262ddf0bf335ac07a6:152",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "REJECT",
+     "test_id": "ac6b1738438262261bc4d953b6445591d1e7ae04e43f2362736913b86a80b4e5",
+     "test_key": "e71885172d1a94cd3d01a16347d432babfed9e1006eb50521a8113a6731aa17d:6048663d4b33220a0cc821bf0f91b96635a54a8d5079c844d6e51df450c1dff6:304",
+     "violated_models": [
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "ae4a5e27bdc49f2069906dd8278471c8add014d4fef1130457a6318e5f2ffa1d",
+     "test_key": "2ccf85a51d34e47289adc8da0eb8a0f17ad3a0fa87f6a6e0c8b63ee0d777f898:bec84209217add03c54d730813991dabb408b9b0eef136bd28f816a0b27b5278:708",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "b92a562261571a48229e29ad670513aba20975cc84daad608df476664d88c8b7",
+     "test_key": "286b8acf4c98ac0a5654bbab6bc6b9e7d3e8ca14ef20cf229ba1a737c2a437f5:be12df1df8c599780a52a4e15651db1b901d4d0c48ff9da9fa048a6ceb3e37e2:379",
+     "violated_models": [
+      "mbert_squad1",
+      "mbert_tydiqa"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "before_predicate_block",
+     "status": "ALLOW",
+     "test_id": "c695da0c533bf28652cbf0dd5518b172097882b8ebb9596694514d0a3c1cbe3f",
+     "test_key": "e7b9ad6e429826ad7b9f0a9da1fdc6f7a78533ada027eb757d68ad14dcbb433c:4d46bc08c9a9dd18dc1d702bc8a83a980e8d7615fb6f56b0fdad20a5b9842654:159",
+     "violated_models": [
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "before_head",
+     "status": "ALLOW",
+     "test_id": "d38f31ffdf89b3ea5e14093c3b68073b5c8023d2e63e0b3112be604ff62e0701",
+     "test_key": "e7b9ad6e429826ad7b9f0a9da1fdc6f7a78533ada027eb757d68ad14dcbb433c:967be21c4850cd1d4554c54f824a262f83acf133d53a333181cc84cc4d327d7e:163",
+     "violated_models": [
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "after_predicate_block",
+     "status": "ALLOW",
+     "test_id": "def697af73fae7eac1b7f7acd69613c281c88b96b392d45f0e1e5ef750ee23e0",
+     "test_key": "2d7a9b669f23ab38714490356bf4700506c947dbf29192c3295948695af53b4f:1abfdc08fe92879101e52cd9d9b8e2cdd0b232b29346a29d10ed1b3faa1f5ce2:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_start",
+     "status": "DEFER",
+     "test_id": "e7073394695a2f3677e001ad84253c01fb4ffa036af7818e00d8613c6b7a6590",
+     "test_key": "5941927fcac1565b50c784053a4d01f76d23912a71e9ff2ef1f3e65747824d7b:3353947e5223f9a982c26a0e8af38d6aefb89b6376bf87d3f2775062ba868a9b:510",
+     "violated_models": [
+      "mbert_tydiqa",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "f64ba398fa9c0757cf9747d51ff1202fef13e8580615065670422267c7cfba4e",
+     "test_key": "2fff11c81fe19a4829c89319b4d7e88c5c565e94cb0561821775f9a0c2200023:fe69539455748d454f679d68f504d8df315a2102262296bfbeed1921d5c5a398:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "f83323d3be112b13289a4a4fb56b6f81d6b648de89dae1c2d4c971242d4608e6",
+     "test_key": "fb802e103ec52dfecedf5c58da90f282e1146ceb4aca23c23b7dca381843c531:07a3588ea68cf59657754d4e0572078477d91797c4df12cdcd21189031263887:0",
+     "violated_models": [
+      "mbert_tydiqa",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "fceeecbd029d10bb4cab6a3acdada799165b435aeb1721fa00e2398a01f5d332",
+     "test_key": "66a101708957a818b15f2af081f4e9d6772d71799de255433b7d9298fb34bea1:95639157f0f06b25ce4fd466ff496b74013eccca3bba846c3289515a4ec3fd98:0",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "adverbial_clause_swap",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "clause_swap",
+     "status": "DEFER",
+     "test_id": "ffe1c7fe4bc3c7858c5fbd7e46390d48ae2c9d984b800a6b9063dee71a789456",
+     "test_key": "b68a1277b70b78ec0a6b988dcfaadc69f851fef0d5722d5824ae32c3bb3f33f4:3f2dc126c233f079c47f937abce53b34316defd73d81ac8cbee25baf8f387bc5:365",
+     "violated_models": [
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    }
+   ],
+   "reviewed": 143,
+   "sound": 27,
+   "sound_in_S2": 14
+  },
+  "xquad_ru": {
+   "by_family": {
+    "argument_group_move": 4,
+    "time_group_move": 1
+   },
+   "by_label_source": {
+    "outputs/nir2/eval/review": 5
+   },
+   "by_position": {
+    "before_predicate_block": 1,
+    "sentence_start": 4
+   },
+   "experiment": "main",
+   "hard_tests": 142,
+   "list": [
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "REJECT",
+     "test_id": "027ea9f983833853616095a86a6d0b610c86a22ae7f1d0e8d6d9d7629440a57c",
+     "test_key": "ac039f848f6415c6f36e6582fd9772e75c4990efe736be6a72a678b84c4ed51d:4206c6f337442194581c82be142e9b736b4bf70afba266bbe3e5fc38a96da5ed:277",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "DEFER",
+     "test_id": "273c6c3f07dde252b9e24b607f999e8fa86f12eb4bc933697c343a60dc4393d6",
+     "test_key": "84afc6325db143ee6d1898c8ffe909cf5ec9e7a483c65fc493edbd2d34c85dc5:d6d4d1e706c45f49f5ea04e93ede8b0e2764c612a142fb43ff96bdbf56238576:383",
+     "violated_models": [
+      "xlmr_large_sberquad",
+      "xlmr_large_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "prior",
+     "layers": [
+      "S2",
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "ALLOW",
+     "test_id": "5ca431c74dcc0707e8b4cb4b5a0448af73418791c55b7c661a6d52e5dd6ef36a",
+     "test_key": "4935430840d3af9201d52cdcf463e7f20949dbe62abd370c70f86812407a27f4:51f53bb142de56c77b40169ce7b39675e0db6b644cf34259aa870c271c8e1d37:97",
+     "violated_models": [
+      "mbert_squad1",
+      "xlmr_large_sberquad"
+     ]
+    },
+    {
+     "family": "time_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "prior",
+     "layers": [
+      "B"
+     ],
+     "position": "before_predicate_block",
+     "status": "DEFER",
+     "test_id": "d72630d98c56659678b2f5cad6e5a31654f72b38c856fe5e8dd2f002ec8ed24d",
+     "test_key": "48029b78cc5f89c6e8ddad35662cc7f6e53e5cbfb66b06d998f7dcb2372008a7:f064832b802711449c2ac257362023fe429ea1537df4a315975c4d4f594a8786:23",
+     "violated_models": [
+      "mbert_squad1",
+      "mdeberta_squad2"
+     ]
+    },
+    {
+     "family": "argument_group_move",
+     "label_from": "outputs/nir2/eval/review",
+     "label_origin": "new",
+     "layers": [
+      "B"
+     ],
+     "position": "sentence_start",
+     "status": "REJECT",
+     "test_id": "d82c0159c2dc913997c2cb8a9a38d5de11ef80c580e8f16210b9ef591b3ca57d",
+     "test_key": "0aea2f0dc5873378b8ca2737ec344d16ef628d8b59581bba4e887760ba40abd5:52dc54434548ca61c3dabb716cec51c99c53a2a95c405f49c3da363ef9ac5b8d:0",
+     "violated_models": [
+      "xlmr_large_sberquad",
+      "xlmr_large_squad2"
+     ]
+    }
+   ],
+   "reviewed": 108,
+   "sound": 5,
+   "sound_in_S2": 1
+  }
+ },
+ "definition": "a hard test (research/NIR2.md §6.7: a violation for at least two models among those with a correct source) whose review label is model_error (the test is sound); labels of the main review first, then of the extension review; all labels independent: false",
+ "schema": "nir2_hard_tests_sound",
+ "suites": {
+  "sberquad_train_free": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+  "sberquad_val_eval": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+  "xquad_ru": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl"
+ },
+ "total": 74
+}

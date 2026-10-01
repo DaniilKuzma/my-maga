@@ -1346,6 +1346,56 @@
    "sha256": "6603fe5a2d1149c5cdcdaa14a5d9ec28fdb46a2454a1432b7af56a22033a803b",
    "task": "Задача 23",
    "recorded_at_utc": "2026-10-01T09:09:51.040956+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:21:39.199381+00:00",
+   "path": "scripts/nir2_train.py",
+   "frozen_sha256": null,
+   "revised_sha256": "dbd061bcbd881ba4694d03c00159f3fb63ac7813782c517350bc0845b3a16a34",
+   "reason": "coverage takes the corpora, the output file and the models as parameters (defaults unchanged) for the window coverage on E"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:21:39.383077+00:00",
+   "path": "scripts/nir2_extension.py",
+   "frozen_sha256": "bd5bc85cf957863de8018bea8df966671289e16cc9562ad3a2cad7da85ad1340",
+   "revised_sha256": "c952fc64dfcc7f164f220c6c5e98dc7d4e2bdc2059d61303a08e7feb23eafe21",
+   "reason": "command handoff: one list of the sound hard tests (main experiment and extension) and the window coverage on E and E_A"
+  },
+  {
+   "kind": "handoff",
+   "key": "outputs/nir2/hard_tests_sound.json",
+   "sha256": "fe46631d90152e3ac23a6fe109247f655146940218ed4bba1b563b60d87963af",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:22:34.582642+00:00"
+  },
+  {
+   "kind": "handoff",
+   "key": "outputs/nir2/extension/window_coverage_E.json",
+   "sha256": "b3d953b591a993f7f74a22441c031aa546e3fa112b9288f8d6e309e822513ae2",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:22:34.582642+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:23:30.181653+00:00",
+   "path": "scripts/nir2_snapshot.py",
+   "frozen_sha256": "6ef4444b2cb5fe7dc8b2d030be41c7ccd07b9bfecb92600bc816ab7306c1d1cb",
+   "revised_sha256": "fc9228e9f8c735ffb8dbab4f606b2091e16782a4b06b1209a895c6421396d768",
+   "reason": "snapshot with the extension: documents, data, results and checks of the extension; the snapshot of the main experiment is archived once"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-01T09:32:26.444884+00:00",
+   "path": "scripts/nir2_snapshot.py",
+   "frozen_sha256": "6ef4444b2cb5fe7dc8b2d030be41c7ccd07b9bfecb92600bc816ab7306c1d1cb",
+   "revised_sha256": "be95e618a32ab3c45b283a54f306008fd47aeb1fbfc9b3f5eb33bea098792817",
+   "reason": "the unit tests of the snapshot run are marked (NIR2_SNAPSHOT_RUNNING), so the test of the stored snapshot does not read the snapshot being replaced"
   }
  ]
 }

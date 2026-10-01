@@ -28,6 +28,10 @@ review      — Задача 23 after the labels (reviews.json): false-alarm sha
               on E pooled over the four models, the control and descriptive models per corpus and layer
               -> outputs/nir2/extension/false_alarms.json; "review" entries.
 conclusions — Задача 23: the verdicts mapped mechanically -> outputs/nir2/extension/conclusions.json.
+handoff     — Задача 24: the sound hard tests of the main experiment and of the extension in one list (a hard test
+              whose review label is model_error; labels of the main review first, then of the extension review)
+              -> outputs/nir2/hard_tests_sound.json; the window coverage of the adapter on E and E_A (counts only,
+              scripts/nir2_train.py::coverage) -> outputs/nir2/extension/window_coverage_E.json; "handoff" entries.
 Only counts are printed and written: the texts of E are not looked at before the review (Задача 23).
 """
 from __future__ import annotations
@@ -370,11 +374,88 @@ def conclusions():
     return document
 
 
+SOUND = ROOT / "outputs/nir2/hard_tests_sound.json"
+COVERAGE_E = OUTPUT / "window_coverage_E.json"
+SUITES = {"sberquad_val_eval": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+          "xquad_ru": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl", E: rel(SUITE / "suite.jsonl")}
+
+
+def sound_hard_tests():
+    """One list of the hard tests (research/NIR2.md §6.7) whose review label is model_error, per corpus; a test hard
+    in S2 is also hard in B and is listed once with both layers."""
+    from collections import Counter
+    from nir2 import triage
+    reviews = []
+    for directory in (main_eval.REVIEW, REVIEW):
+        key, _, labels = triage.read_reviews(directory)
+        reviews.append((rel(directory), key, labels))
+    sources = (("main", ROOT / "outputs/nir2/hard_tests.json", reviews),
+               ("extension", HARD, reviews[1:]))
+    document = {"schema": "nir2_hard_tests_sound",
+                "definition": "a hard test (research/NIR2.md §6.7: a violation for at least two models among those "
+                              "with a correct source) whose review label is model_error (the test is sound); labels "
+                              "of the main review first, then of the extension review; all labels independent: false",
+                "suites": SUITES, "corpora": {}}
+    for experiment, path, available in sources:
+        for corpus, layers in json.loads(path.read_text(encoding="utf8"))["corpora"].items():
+            tests, reviewed = {}, set()
+            for layer in ("S2", "B"):
+                for hard in layers[layer]["list"]:
+                    found = next(((origin, key, labels[hard["test_id"]]) for origin, key, labels in available
+                                  if hard["test_id"] in labels), None)
+                    if found is None:
+                        continue
+                    reviewed.add(hard["test_id"])
+                    origin, key, label = found
+                    if label["label"] != "model_error":
+                        continue
+                    entry = tests.setdefault(hard["test_id"], {
+                        "test_id": hard["test_id"], "test_key": key["tests"][hard["test_id"]]["test_key"],
+                        "family": hard["family"], "position": hard["position"], "status": hard["status"],
+                        "violated_models": hard["violated_models"], "layers": [], "label_from": origin,
+                        "label_origin": label["origin"]})
+                    entry["layers"].append(layer)
+            listed = sorted(tests.values(), key=lambda e: e["test_id"])
+            document["corpora"][corpus] = {
+                "experiment": experiment,
+                "hard_tests": len({h["test_id"] for layer in ("S2", "B") for h in layers[layer]["list"]}),
+                "reviewed": len(reviewed), "sound": len(listed),
+                "sound_in_S2": sum("S2" in e["layers"] for e in listed),
+                "by_family": dict(sorted(Counter(e["family"] for e in listed).items())),
+                "by_position": dict(sorted(Counter(e["position"] for e in listed).items())),
+                "by_label_source": dict(sorted(Counter(e["label_from"] for e in listed).items())),
+                "list": listed}
+    document["total"] = sum(c["sound"] for c in document["corpora"].values())
+    return document
+
+
+def handoff():
+    from nir2 import metrics
+    from scripts import nir2_train
+    intact()
+    write_atomic(SOUND, metrics.dumps(sound_hard_tests()))
+    if not COVERAGE_E.exists():
+        nir2_train.coverage({E: extension.FILES["E"], E_A: rel(SUBSET / "sources.jsonl")}, COVERAGE_E,
+                            [*FOUR, CONTROL])
+    register_paths = (SOUND, COVERAGE_E)
+    protocol.add_addenda(protocol.EXT_MANIFEST, [{"kind": "handoff", "key": rel(p), "sha256": digest(p.read_bytes())}
+                                                 for p in register_paths], "Задача 24")
+    return json.loads(SOUND.read_text(encoding="utf8")), json.loads(COVERAGE_E.read_text(encoding="utf8"))
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("command", choices=["data", "verify-data", "suites", "runs", "analysis", "packet", "review",
-                                         "conclusions"])
+                                         "conclusions", "handoff"])
     command = cli.parse_args().command
+    if command == "handoff":
+        sound, coverage = handoff()
+        print(json.dumps({"sound": {c: {k: d[k] for k in ("hard_tests", "reviewed", "sound", "sound_in_S2")}
+                                    for c, d in sound["corpora"].items()}, "total": sound["total"],
+                          "coverage_E": {k: {x: v[x] for x in ("questions_with_cut_context",
+                                                                "answers_beyond_the_windows")}
+                                         for k, v in coverage["counts"].items()}}, ensure_ascii=False))
+        return
     if command == "analysis":
         document = analysis()
         e = document["sberquad_train_free"]

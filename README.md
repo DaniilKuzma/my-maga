@@ -134,9 +134,10 @@ python scripts/qa_pilot.py review-summary                 # З32: outputs/qa_pil
 
 ## НИР-2: система тестирования и устойчивость QA-моделей (PLAN_NIR2.md)
 
-Состояние на 29.09.2026: задачи 1–19 выполнены, включая необязательные 17–18 (NER).
+Состояние на 01.10.2026: задачи 1–19 выполнены, включая необязательные 17–18 (NER). Выполнено дополнение (блок 6, задачи 20–24): расширенная выборка и контрольная модель. Вердикты главного эксперимента не пересматривались.
 - [research/NIR2.md](research/NIR2.md) — контракты, определения, данные, модели, результаты по задачам; «Итоги» — §25.
 - [research/nir2_protocol.md](research/nir2_protocol.md) — протокол главного эксперимента, записан до данных. [research/nir2_manifest.json](research/nir2_manifest.json) — заморозка и `addenda`: ревизии кода, прогоны, дополнения.
+- [research/nir2_extension_protocol.md](research/nir2_extension_protocol.md) — протокол дополнения, записан до данных. [research/nir2_extension_manifest.json](research/nir2_extension_manifest.json) — его заморозка и `addenda`. Итоги дополнения — `research/NIR2.md` §29.5.
 - [TESTING.md](TESTING.md) — установка, команды, форматы, продолжение.
 - [research/PROGRESS_REPORT.md](research/PROGRESS_REPORT.md) — ход работ и «Итог НИР-2».
 
@@ -154,6 +155,15 @@ python scripts/nir2_eval.py review             # В3, В5 по меткам ра
 python scripts/nir2_eval.py conclusions        # вердикты В1–В6
 python scripts/nir2_ner.py run                 # NER: перенос сущностей генератором (FactRuEval-2016)
 python scripts/nir2_ner.py pilot               # NER: пилот модели Natasha
+python scripts/nir2_extension.py data          # дополнение: корпус E и данные контрольной модели
+python scripts/nir2_train.py train             # дополнение: контрольная модель mdeberta_ctrl (GPU, ≈35 мин)
+python scripts/nir2_extension.py suites        # дополнение: набор S2 на корпусе E
+python scripts/nir2_extension.py runs          # дополнение: прогоны (GPU)
+python scripts/nir2_extension.py analysis      # дополнение: В1, В4, В6 на E, В2′
+python scripts/nir2_extension.py packet        # дополнение: пакет разбора
+python scripts/nir2_extension.py review        # дополнение: В3, В5 на E
+python scripts/nir2_extension.py conclusions   # дополнение: вердикты
+python scripts/nir2_extension.py handoff       # общий список исправных трудных тестов, покрытие окнами на E
 python scripts/nir2_snapshot.py                # тесты, проверки и хеши -> research/verification.json
 ```
 
@@ -171,6 +181,19 @@ python scripts/nir2_snapshot.py                # тесты, проверки и
 
 Смысловые оценки — ассистента (`independent: false`). ALLOW — не гарантия смысла. Контексты SberQuAD validation есть в train: для моделей, дообученных на SberQuAD, незнакомы только вопросы.
 
+Дополнение (01.10.2026, `research/NIR2.md` §29). Корпус E — 3992 свободных контекста train SberQuAD (21 042 вопроса), на нём четыре модели без SberQuAD. Контрольная модель `mdeberta_ctrl` дообучена на SberQuAD train с известным разбиением.
+
+| Вопрос (дополнение) | Вердикт | Число |
+|---|---|---|
+| В1 на E | не подтверждено | ни одна разность семейств и позиций не у 3 из 4 моделей |
+| В2′. Контрольная модель против `mdeberta_squad2` | подтверждено (SberQuAD eval) | −0,020 [−0,040; −0,001]; на XQuAD не показано |
+| В3 на E. ALLOW против B | подтверждено | 0,086 против 0,826 |
+| В4 на E | подтверждено | `boundary_shift` — самый частый тип у 3 из 4 моделей |
+| В5 на E | подтверждено | 0,117 [0,037; 0,202] |
+| В6 на E | подтверждено | в НИР-3 всего передаются 74 исправных трудных теста (eval, XQuAD, E) |
+
+Ограничение, найденное в дополнении: при длинном контексте установленная `tokenizers` 0.23.2 даёт не больше одного окна, и адаптер видит примерно первые 384 токена. Ответ оказывается за пределами окон у ≤ 0,3 % вопросов SberQuAD и ≤ 1,4 % вопросов XQuAD. Исправление — первая техническая задача НИР-3.
+
 ## Где что находится
 
 - `nir2/` — система тестирования НИР-2:
@@ -181,11 +204,13 @@ python scripts/nir2_snapshot.py                # тесты, проверки и
   - `oracle.py`, `metrics.py` — события, доли, интервалы;
   - `triage.py` — пакеты разбора;
   - `reading.py` — правила чтения протокола;
+  - `extension.py`, `extension_reading.py` — данные и правила чтения дополнения;
   - `ner.py` — адаптер NER.
 - `nir1/ext/attachment.py` — детекторы привязки (набор S3, `generate_ext.py --attachment-guards tree`).
 - `scripts/nir2_*.py` — CLI НИР-2.
 - `outputs/nir2/` — результаты НИР-2:
   - `eval/` — главный эксперимент;
+  - `extension/` — дополнение (корпус E, контрольная модель, прогоны, разбор, вердикты);
   - `ner/` — NER;
   - `smoke/`, `attachment/`, `models/`, `data/`, `patch/` — подготовительные задачи.
 - `nir1/` — библиотека генератора:
