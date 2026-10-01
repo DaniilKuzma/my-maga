@@ -1,0 +1,183 @@
+{
+ "schema": "nir2_extension_suites",
+ "protocol": "research/nir2_extension_protocol.md §6 (Задача 22)",
+ "input": {
+  "path": "data/sberquad_train_free.jsonl",
+  "sha256": "ed799d280d3700bedf6797f413350d10b08e0ca890ac3472656ec3e46330dd08"
+ },
+ "generator": {
+  "records": 21042,
+  "candidates": 36408,
+  "complete": true,
+  "run_sha256": [
+   "20adb686d75f60ba53d30f3da99fe7efa16f2150c6353748210f33e5772a51d4"
+  ],
+  "manifest_sha256": "20adb686d75f60ba53d30f3da99fe7efa16f2150c6353748210f33e5772a51d4",
+  "log_sha256": "978b67f6403613aba40343909d695b927faf79caac3e9fd420fba87758186c2f",
+  "export_sha256": "15229a307763cce06f2699e1b1bc15e3b95d3fb914ffde5e275684dab5bad0ce"
+ },
+ "checker": {
+  "records": 4391,
+  "annotations": 4391,
+  "formal_checks_passed": true,
+  "independent_semantic_validation": false
+ },
+ "joined_export_log": 4391,
+ "tests": 33647,
+ "derivations": 33647,
+ "tests_with_merged_derivations": 0,
+ "candidates_without_mapped_answers": 2731,
+ "build_errors": 30,
+ "suite_sha256": "0d24af3138172ce217cd8a0478c31881ae38bfb74ffa2a875330a75ca3e6bc58",
+ "layer_B": {
+  "tests": 33647,
+  "threshold": 50000,
+  "sampled": false
+ },
+ "layers": {
+  "ALLOW": {
+   "tests": 4391,
+   "contexts": 1490,
+   "source_questions": 2885,
+   "by_status": {
+    "ALLOW": 4391
+   },
+   "by_family": {
+    "adverbial_clause_swap": 4,
+    "argument_group_move": 1846,
+    "place_group_move": 518,
+    "source_group_move": 4,
+    "time_group_move": 2019
+   },
+   "by_position": {
+    "after_predicate_block": 943,
+    "before_head": 702,
+    "before_predicate_block": 462,
+    "clause_start": 644,
+    "clause_swap": 4,
+    "sentence_start": 1636
+   },
+   "by_reason_code": {}
+  },
+  "DEFER": {
+   "tests": 4578,
+   "contexts": 1806,
+   "source_questions": 3564,
+   "by_status": {
+    "DEFER": 4578
+   },
+   "by_family": {
+    "adverbial_clause_swap": 100,
+    "argument_group_move": 3391,
+    "place_group_move": 351,
+    "source_group_move": 10,
+    "time_group_move": 726
+   },
+   "by_position": {
+    "after_predicate_block": 170,
+    "before_head": 151,
+    "before_predicate_block": 192,
+    "clause_start": 1919,
+    "clause_swap": 100,
+    "sentence_start": 2046
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 100,
+    "capitalization_conflict": 91,
+    "clause_attachment": 28,
+    "clause_internal_punctuation": 74,
+    "clause_pronoun": 57,
+    "discourse_marker": 97,
+    "motion_verb_argument": 42,
+    "multiple_adverbial_clauses": 6,
+    "multiple_direct_subjects": 695,
+    "nonfinite_clause": 908,
+    "numeral_adjacency": 8,
+    "parser_disagreement": 2533,
+    "place_apposition_left_behind": 10,
+    "reference_group": 693,
+    "relative_clause_left_behind": 62,
+    "uncertain_lowercase": 1068
+   }
+  },
+  "B": {
+   "tests": 33647,
+   "contexts": 3435,
+   "source_questions": 11790,
+   "by_status": {
+    "REJECT": 24678,
+    "DEFER": 4578,
+    "ALLOW": 4391
+   },
+   "by_family": {
+    "adverbial_clause_swap": 121,
+    "argument_group_move": 26645,
+    "place_group_move": 1866,
+    "source_group_move": 52,
+    "time_group_move": 4963
+   },
+   "by_position": {
+    "after_predicate_block": 1550,
+    "before_head": 1151,
+    "before_predicate_block": 941,
+    "clause_start": 4966,
+    "clause_swap": 121,
+    "sentence_start": 24918
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 413,
+    "capitalization_conflict": 569,
+    "clause_attachment": 28,
+    "clause_internal_punctuation": 87,
+    "clause_membership": 2013,
+    "clause_pronoun": 63,
+    "correlative_word": 11,
+    "crossed_boundary": 19301,
+    "different_clause": 15834,
+    "discourse_marker": 1655,
+    "focus_scope": 3733,
+    "group_punctuation": 3744,
+    "morphology": 4760,
+    "motion_verb_argument": 82,
+    "multiple_adverbial_clauses": 10,
+    "multiple_direct_subjects": 4497,
+    "nonfinite_clause": 1501,
+    "numeral_adjacency": 12,
+    "output_annotation": 4,
+    "parser_disagreement": 2666,
+    "place_apposition_left_behind": 42,
+    "reference_group": 6226,
+    "relative_clause_left_behind": 139,
+    "sentence_initial_conjunction": 8,
+    "uncertain_lowercase": 9051,
+    "unsupported_time_from": 7
+   }
+  }
+ },
+ "E_A": {
+  "rule": "tests and E sources whose source context is in part A (nir2/extension.py::part_of); records unchanged, corpus field of E",
+  "suite_sha256": "1a139a543bd6d8dea7a70b58baaa45b85e9c896f0f38efbdfc5ab5b906bd08ff",
+  "sources_sha256": "0915b8a8ae02b9f525bcacb7959791236690ae1b8414bdbcee2ec3658417d1c2",
+  "sources": 10428,
+  "layers": {
+   "ALLOW": {
+    "tests": 2090,
+    "contexts": 730
+   },
+   "B": {
+    "tests": 16332,
+    "contexts": 1689
+   },
+   "DEFER": {
+    "tests": 2248,
+    "contexts": 867
+   }
+  }
+ },
+ "steps_seconds": {
+  "generator": [
+   366.89
+  ],
+  "suite": 22.13
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "rubert_sberquad",
+   "revision": "e91859a0f4e34ce2208074dd14b94d7c932614cf",
+   "hf_id": "MilyaShams/rubert-russian-qa-sberquad",
+   "files_sha256": {
+    "config.json": "cfee5ec82c22a636c3f049847d011ccd971d9f112954f5ed687f603e737cf6f8",
+    "model.safetensors": "914ea4c6ed9ad12f0e7483d2568a9e88161a4b42c18ba1b1f3710ba0282bc576",
+    "tokenizer.json": "aa68ce2535cea6f63667df615622150c10a72aae14e5ec44285edc4d1c88708a",
+    "tokenizer_config.json": "66a1a94b8a89c49d8fdfb486c0b0d2cd3e237efae4c89ce877d7661ff919e088",
+    "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+    "vocab.txt": "78106a3d3ae8600d1ba573b967b9bb731d2c2282957cbc6e26ab20935c3da02b",
+    "README.md": "0aea963858c8816af7a3c410fcd86b14c65ea3a7831a385528cf21e3f1e148be"
+   },
+   "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3"
+  },
+  "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+  "input_kind": "sources",
+  "corpus": "sberquad_val_eval",
+  "code": {
+   "nir2/runner.py": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+   "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "5811c918375285a83c4b5bec3c824e7d01bf779b59b192d4e10cc9c942403894",
+ "input_path": "data/sberquad_val_eval.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 0,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 3139,
+   "stopped_by": null,
+   "seconds": 22.92,
+   "peak_ram_mb": 1104.0,
+   "peak_vram_mb": 912
+  }
+ ],
+ "items": 3139,
+ "pairs": 3139,
+ "predictions_sha256": "767d20ca001b029bd9fb2a12583f3bf7fcb4a611e0b6c50b7dbb38ac43bbf570",
+ "answer_devices": [
+  "cuda"
+ ]
+}

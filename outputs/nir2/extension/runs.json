@@ -1,0 +1,458 @@
+{
+ "schema": "nir2_extension_runs",
+ "protocol": "research/nir2_extension_protocol.md §5-6 (Задача 22)",
+ "note": "denominators and source quality only; the analysis is Задача 23",
+ "runs": {
+  "sberquad_val_eval/mdeberta_ctrl/sources": {
+   "corpus": "sberquad_val_eval",
+   "run_corpus": "sberquad_val_eval",
+   "model": "mdeberta_ctrl",
+   "input": "data/sberquad_val_eval.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_val_eval/mdeberta_ctrl/sources",
+   "predictions_sha256": "77affe28e3d9275bf8ac9acfb0716bce3b849c29d28e9a472d5d0c4758717a25",
+   "seconds": 42.66,
+   "model_calls": 3139,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "questions": 3139,
+   "dropped_tydiqa_contexts": 0,
+   "em": 0.6751,
+   "f1": 0.8644,
+   "correct_share": 0.7808,
+   "empty_share": 0.0
+  },
+  "sberquad_val_eval/mdeberta_ctrl/S2": {
+   "corpus": "sberquad_val_eval",
+   "run_corpus": "sberquad_val_eval",
+   "model": "mdeberta_ctrl",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_val_eval/mdeberta_ctrl/S2",
+   "predictions_sha256": "7797d8ea9c5989f0a36364d765372707da4419df2e7651ea49c40de7beec5c53",
+   "seconds": 63.66,
+   "model_calls": 5035,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "dropped_tydiqa_contexts": 0,
+   "layers": {
+    "ALLOW": {
+     "tests": 680,
+     "source_correct": 594
+    },
+    "DEFER": {
+     "tests": 662,
+     "source_correct": 549
+    },
+    "B": {
+     "tests": 5035,
+     "source_correct": 4122
+    }
+   }
+  },
+  "xquad_ru/mdeberta_ctrl/sources": {
+   "corpus": "xquad_ru",
+   "run_corpus": "xquad_ru",
+   "model": "mdeberta_ctrl",
+   "input": "data/xquad_ru.jsonl",
+   "path": "outputs/nir2/extension/runs/xquad_ru/mdeberta_ctrl/sources",
+   "predictions_sha256": "25d014e5f76e00c648e9b4432fce2440a439abed768e62e1a081cdc7f3d0bd53",
+   "seconds": 21.15,
+   "model_calls": 1185,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "questions": 1190,
+   "dropped_tydiqa_contexts": 0,
+   "em": 0.4185,
+   "f1": 0.6761,
+   "correct_share": 0.5487,
+   "empty_share": 0.0
+  },
+  "xquad_ru/mdeberta_ctrl/S2": {
+   "corpus": "xquad_ru",
+   "run_corpus": "xquad_ru",
+   "model": "mdeberta_ctrl",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "path": "outputs/nir2/extension/runs/xquad_ru/mdeberta_ctrl/S2",
+   "predictions_sha256": "6abd6fe063487c2af5de279a183487fb2d9f6d6e1176e8ff0b14284d9d2d23a2",
+   "seconds": 45.34,
+   "model_calls": 3186,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "dropped_tydiqa_contexts": 0,
+   "layers": {
+    "ALLOW": {
+     "tests": 430,
+     "source_correct": 238
+    },
+    "DEFER": {
+     "tests": 453,
+     "source_correct": 238
+    },
+    "B": {
+     "tests": 3196,
+     "source_correct": 1747
+    }
+   }
+  },
+  "sberquad_train_free_a/mdeberta_ctrl/sources": {
+   "corpus": "sberquad_train_free_a",
+   "run_corpus": "sberquad_train_free",
+   "model": "mdeberta_ctrl",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free_a/sources.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free_a/mdeberta_ctrl/sources",
+   "predictions_sha256": "c0f10a16def9b42eaf46a595483c897849e7d812f37955d894a9a77ec8d0aa83",
+   "seconds": 124.75,
+   "model_calls": 10428,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "questions": 10428,
+   "dropped_tydiqa_contexts": 0,
+   "em": 0.6692,
+   "f1": 0.8562,
+   "correct_share": 0.7642,
+   "empty_share": 0.0
+  },
+  "sberquad_train_free_a/mdeberta_ctrl/S2": {
+   "corpus": "sberquad_train_free_a",
+   "run_corpus": "sberquad_train_free",
+   "model": "mdeberta_ctrl",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free_a/suite.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free_a/mdeberta_ctrl/S2",
+   "predictions_sha256": "9e5f7efd550f6d83da0205ca58b16935ce0ae7b48a0c202beec3ff62178016eb",
+   "seconds": 188.66,
+   "model_calls": 16332,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "dropped_tydiqa_contexts": 0,
+   "layers": {
+    "ALLOW": {
+     "tests": 2090,
+     "source_correct": 1765
+    },
+    "DEFER": {
+     "tests": 2248,
+     "source_correct": 1834
+    },
+    "B": {
+     "tests": 16332,
+     "source_correct": 13038
+    }
+   }
+  },
+  "sberquad_val_eval/rubert_sberquad/sources": {
+   "corpus": "sberquad_val_eval",
+   "run_corpus": "sberquad_val_eval",
+   "model": "rubert_sberquad",
+   "input": "data/sberquad_val_eval.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_val_eval/rubert_sberquad/sources",
+   "predictions_sha256": "767d20ca001b029bd9fb2a12583f3bf7fcb4a611e0b6c50b7dbb38ac43bbf570",
+   "seconds": 22.92,
+   "model_calls": 3139,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": true,
+   "questions": 3139,
+   "dropped_tydiqa_contexts": 0,
+   "em": 0.6435,
+   "f1": 0.8368,
+   "correct_share": 0.7461,
+   "empty_share": 0.0
+  },
+  "sberquad_val_eval/rubert_sberquad/S2": {
+   "corpus": "sberquad_val_eval",
+   "run_corpus": "sberquad_val_eval",
+   "model": "rubert_sberquad",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_val_eval/rubert_sberquad/S2",
+   "predictions_sha256": "986fe30afe7cd109bb2397482b22f6e7d6b99466852b3c0cb23ce52fabb93478",
+   "seconds": 33.85,
+   "model_calls": 5035,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": true,
+   "dropped_tydiqa_contexts": 0,
+   "layers": {
+    "ALLOW": {
+     "tests": 680,
+     "source_correct": 573
+    },
+    "DEFER": {
+     "tests": 662,
+     "source_correct": 557
+    },
+    "B": {
+     "tests": 5035,
+     "source_correct": 4004
+    }
+   }
+  },
+  "xquad_ru/rubert_sberquad/sources": {
+   "corpus": "xquad_ru",
+   "run_corpus": "xquad_ru",
+   "model": "rubert_sberquad",
+   "input": "data/xquad_ru.jsonl",
+   "path": "outputs/nir2/extension/runs/xquad_ru/rubert_sberquad/sources",
+   "predictions_sha256": "b5e99308003cd3c42d37f170393752a29b5460428df14ed94d94a1116929e61d",
+   "seconds": 11.56,
+   "model_calls": 1185,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": true,
+   "questions": 1190,
+   "dropped_tydiqa_contexts": 0,
+   "em": 0.3924,
+   "f1": 0.6541,
+   "correct_share": 0.5227,
+   "empty_share": 0.0
+  },
+  "xquad_ru/rubert_sberquad/S2": {
+   "corpus": "xquad_ru",
+   "run_corpus": "xquad_ru",
+   "model": "rubert_sberquad",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "path": "outputs/nir2/extension/runs/xquad_ru/rubert_sberquad/S2",
+   "predictions_sha256": "2a0ec575d3777300becbf0d789e6cddfb361cdb56728bbc7053f4d2c1f5d349b",
+   "seconds": 23.44,
+   "model_calls": 3186,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": true,
+   "dropped_tydiqa_contexts": 0,
+   "layers": {
+    "ALLOW": {
+     "tests": 430,
+     "source_correct": 230
+    },
+    "DEFER": {
+     "tests": 453,
+     "source_correct": 236
+    },
+    "B": {
+     "tests": 3196,
+     "source_correct": 1669
+    }
+   }
+  },
+  "sberquad_train_free/mbert_squad1/sources": {
+   "corpus": "sberquad_train_free",
+   "run_corpus": "sberquad_train_free",
+   "model": "mbert_squad1",
+   "input": "data/sberquad_train_free.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free/mbert_squad1/sources",
+   "predictions_sha256": "9c1686e7132907056408eeef281ed35ba96232366986d3c9b432f138c742c1c2",
+   "seconds": 133.23,
+   "model_calls": 21042,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "questions": 21042,
+   "dropped_tydiqa_contexts": 0,
+   "em": 0.4238,
+   "f1": 0.7356,
+   "correct_share": 0.5864,
+   "empty_share": 0.0
+  },
+  "sberquad_train_free/mbert_squad1/S2": {
+   "corpus": "sberquad_train_free",
+   "run_corpus": "sberquad_train_free",
+   "model": "mbert_squad1",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free/mbert_squad1/S2",
+   "predictions_sha256": "668cf3834252109a5405c084b9388540d1184f98245e0d63af8225e0544988d3",
+   "seconds": 210.48,
+   "model_calls": 33647,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "dropped_tydiqa_contexts": 0,
+   "layers": {
+    "ALLOW": {
+     "tests": 4391,
+     "source_correct": 2402
+    },
+    "DEFER": {
+     "tests": 4578,
+     "source_correct": 2809
+    },
+    "B": {
+     "tests": 33647,
+     "source_correct": 20036
+    }
+   }
+  },
+  "sberquad_train_free/xlmr_large_squad2/sources": {
+   "corpus": "sberquad_train_free",
+   "run_corpus": "sberquad_train_free",
+   "model": "xlmr_large_squad2",
+   "input": "data/sberquad_train_free.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free/xlmr_large_squad2/sources",
+   "predictions_sha256": "541f5ef391507511e6ef5edd48bec2725652cda339dbf0f05598c20ca98f0898",
+   "seconds": 386.48,
+   "model_calls": 21042,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "questions": 21042,
+   "dropped_tydiqa_contexts": 0,
+   "em": 0.4508,
+   "f1": 0.7509,
+   "correct_share": 0.6171,
+   "empty_share": 0.0645
+  },
+  "sberquad_train_free/xlmr_large_squad2/S2": {
+   "corpus": "sberquad_train_free",
+   "run_corpus": "sberquad_train_free",
+   "model": "xlmr_large_squad2",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free/xlmr_large_squad2/S2",
+   "predictions_sha256": "0776044da3e9b4f620ed9801bde11fb8e7cfbff06972406b6ecb509123a44366",
+   "seconds": 644.93,
+   "model_calls": 33647,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "dropped_tydiqa_contexts": 0,
+   "layers": {
+    "ALLOW": {
+     "tests": 4391,
+     "source_correct": 2593
+    },
+    "DEFER": {
+     "tests": 4578,
+     "source_correct": 3001
+    },
+    "B": {
+     "tests": 33647,
+     "source_correct": 21285
+    }
+   }
+  },
+  "sberquad_train_free/mdeberta_squad2/sources": {
+   "corpus": "sberquad_train_free",
+   "run_corpus": "sberquad_train_free",
+   "model": "mdeberta_squad2",
+   "input": "data/sberquad_train_free.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free/mdeberta_squad2/sources",
+   "predictions_sha256": "b93de7d1eb7ac8bf7a27bc87168bfb2e701076962f46dc3e3caf5973d103549a",
+   "seconds": 363.96,
+   "model_calls": 21042,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "questions": 21042,
+   "dropped_tydiqa_contexts": 0,
+   "em": 0.4525,
+   "f1": 0.7606,
+   "correct_share": 0.6209,
+   "empty_share": 0.0477
+  },
+  "sberquad_train_free/mdeberta_squad2/S2": {
+   "corpus": "sberquad_train_free",
+   "run_corpus": "sberquad_train_free",
+   "model": "mdeberta_squad2",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free/mdeberta_squad2/S2",
+   "predictions_sha256": "affb51d7b8b8cd27495c3bf43826a17d4b6f65d847831207bb9949de9157fb64",
+   "seconds": 566.95,
+   "model_calls": 33647,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "dropped_tydiqa_contexts": 0,
+   "layers": {
+    "ALLOW": {
+     "tests": 4391,
+     "source_correct": 2516
+    },
+    "DEFER": {
+     "tests": 4578,
+     "source_correct": 2954
+    },
+    "B": {
+     "tests": 33647,
+     "source_correct": 21135
+    }
+   }
+  },
+  "sberquad_train_free/mbert_tydiqa/sources": {
+   "corpus": "sberquad_train_free",
+   "run_corpus": "sberquad_train_free",
+   "model": "mbert_tydiqa",
+   "input": "data/sberquad_train_free.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free/mbert_tydiqa/sources",
+   "predictions_sha256": "353b6567cfdc6a3a47805662fc67b62518db3a2c1ad00dce3590dc640e0b321b",
+   "seconds": 252.91,
+   "model_calls": 21042,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "questions": 21032,
+   "dropped_tydiqa_contexts": 10,
+   "em": 0.3548,
+   "f1": 0.6781,
+   "correct_share": 0.5004,
+   "empty_share": 0.0
+  },
+  "sberquad_train_free/mbert_tydiqa/S2": {
+   "corpus": "sberquad_train_free",
+   "run_corpus": "sberquad_train_free",
+   "model": "mbert_tydiqa",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+   "path": "outputs/nir2/extension/runs/sberquad_train_free/mbert_tydiqa/S2",
+   "predictions_sha256": "6e988948f9692fe72d80bba94f02e05de2c178f97d1808676db0911b27c65eda",
+   "seconds": 411.67,
+   "model_calls": 33647,
+   "gpu": [
+    "NVIDIA GeForce RTX 4070"
+   ],
+   "descriptive": false,
+   "dropped_tydiqa_contexts": 16,
+   "layers": {
+    "ALLOW": {
+     "tests": 4389,
+     "source_correct": 1988
+    },
+    "DEFER": {
+     "tests": 4578,
+     "source_correct": 2323
+    },
+    "B": {
+     "tests": 33631,
+     "source_correct": 16548
+    }
+   }
+  }
+ },
+ "gpu_budget": {
+  "training_seconds": 1986.5,
+  "runs": 18,
+  "runs_seconds": 3548.6,
+  "seconds": 5535.1,
+  "hours": 1.538,
+  "limit_hours": 4,
+  "exceeded": false,
+  "exceeded_twice": false
+ }
+}

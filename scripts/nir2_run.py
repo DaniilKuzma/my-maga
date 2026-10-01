@@ -24,7 +24,7 @@ from nir2 import models, runner
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("--model", required=True, choices=sorted([*models.MODELS, *models.DIAGNOSTIC]))
+    cli.add_argument("--model", required=True, choices=sorted([*models.MODELS, *models.DIAGNOSTIC, *models.TRAINED]))
     cli.add_argument("--input", required=True, type=Path)
     cli.add_argument("--kind", required=True, choices=["suite", "sources"])
     cli.add_argument("--corpus", required=True, choices=sorted(runner.CORPORA))

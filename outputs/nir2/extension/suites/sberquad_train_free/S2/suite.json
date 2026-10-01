@@ -1,0 +1,463 @@
+{
+ "schema": "nir2_suite",
+ "suite": "S2",
+ "corpus": "sberquad_train_free",
+ "configuration": {
+  "candidates": "all",
+  "positions": "clause",
+  "families": [
+   "adverbial_clause_swap",
+   "argument_group_move",
+   "place_group_move",
+   "source_group_move",
+   "time_group_move"
+  ],
+  "parser_check": "none",
+  "casing": "strict",
+  "locality": "none"
+ },
+ "generator_manifest_sha256": "20adb686d75f60ba53d30f3da99fe7efa16f2150c6353748210f33e5772a51d4",
+ "generator_run_sha256": [
+  "20adb686d75f60ba53d30f3da99fe7efa16f2150c6353748210f33e5772a51d4"
+ ],
+ "input_sha256": "ed799d280d3700bedf6797f413350d10b08e0ca890ac3472656ec3e46330dd08",
+ "log": {
+  "path": "outputs/nir2/extension/gen/sberquad_train_free/S2/run.jsonl",
+  "sha256": "978b67f6403613aba40343909d695b927faf79caac3e9fd420fba87758186c2f"
+ },
+ "export": {
+  "path": "outputs/nir2/extension/gen/sberquad_train_free/S2/run.allowed.jsonl",
+  "sha256": "15229a307763cce06f2699e1b1bc15e3b95d3fb914ffde5e275684dab5bad0ce",
+  "checker": {
+   "records": 4391,
+   "annotations": 4391,
+   "formal_checks_passed": true,
+   "independent_semantic_validation": false
+  }
+ },
+ "code_sha256": {
+  "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083"
+ },
+ "records": 21042,
+ "candidates": 36408,
+ "candidates_without_mapped_answers": 2731,
+ "joined_export_log": 4391,
+ "tests": 33647,
+ "derivations": 33647,
+ "tests_with_merged_derivations": 0,
+ "build_errors": [
+  {
+   "test_key": "693ae4d3c79c3ea829105e5c3c24004d494ce1e1059b17640b268742b0944b5e:00bf100d454c714bb18d7668e8a44194d2fa0b922f58d6e8192c66e81de32ce2:839",
+   "candidate_ids": [
+    "821:argument_group_move:00bf100d454c714bb18d7668e8a44194d2fa0b922f58d6e8192c66e81de32ce2"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "f239307a832c726f1496988549a31a34618c0fb24f232148b7bfa318477c7cb4:76109f1086fee902c81f0f3a410d9e7f770e479c680a9229b86ffc1fa8059ad6:604",
+   "candidate_ids": [
+    "984:argument_group_move:76109f1086fee902c81f0f3a410d9e7f770e479c680a9229b86ffc1fa8059ad6"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "afe1698dee5b29ab33328d2344050dfa44723330a64277e9fcae39ff0c5f2c50:b6dffa64c8d3aa168e969768c8dc3e6985c196e9f4834e04d899626ad400f2c8:100",
+   "candidate_ids": [
+    "1462:argument_group_move:b6dffa64c8d3aa168e969768c8dc3e6985c196e9f4834e04d899626ad400f2c8"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "3a1031731ea920bb255f4cc78108ebba41296875bf96ffb5cbbf839abf860882:82e4c39bb5c03f4a8214b3b02f735c0519cd9087991ff19aeb2541328d4e89dd:716",
+   "candidate_ids": [
+    "2537:argument_group_move:82e4c39bb5c03f4a8214b3b02f735c0519cd9087991ff19aeb2541328d4e89dd"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "0a533715cfcfe899a8e89d2c76e20d6919ef2aafc1db5cf97d80d9cb0eb8bf7f:f955efb721cc9222c078be2eb09c18036dedba1a0c1414f22f153ed0395c9196:293",
+   "candidate_ids": [
+    "2947:argument_group_move:f955efb721cc9222c078be2eb09c18036dedba1a0c1414f22f153ed0395c9196"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "20628bb136ebb9c9a98564672578aa96f1e8e9b022cf445e011a04013cd9ff4e:30fc42816f44b13e8ea7b03b431dd9ad24b317a14c4407ebabc308db2f3f465b:51",
+   "candidate_ids": [
+    "3408:argument_group_move:30fc42816f44b13e8ea7b03b431dd9ad24b317a14c4407ebabc308db2f3f465b"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "6e54034cc6efb38936b98a5e6fe27e5cf0be59da65459f49787e69d4d75651b5:1be9ab6d8935c3ded5d97d78c50137950cdf2e0bac998f7cf293ed7d799a120c:432",
+   "candidate_ids": [
+    "5264:argument_group_move:1be9ab6d8935c3ded5d97d78c50137950cdf2e0bac998f7cf293ed7d799a120c"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "9d5e9293351870e0ae864d389ce5824bb7617a2c5d74054bf2b5e1d924b3a18b:a3432465d8a469896e6d7b1ff81ed8ff99d8bea3ac86be72e85ec77c5f1058f4:274",
+   "candidate_ids": [
+    "5317:argument_group_move:a3432465d8a469896e6d7b1ff81ed8ff99d8bea3ac86be72e85ec77c5f1058f4"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "2ab23edb01fe66c4eb9dd4b6e035ebf70a0ca4c4db2af08e55cc9269e1a93ce1:43b8e2c7db23ee29445d3511e3f1cef559b93ee992e4a861e746206a181d4334:768",
+   "candidate_ids": [
+    "5328:argument_group_move:43b8e2c7db23ee29445d3511e3f1cef559b93ee992e4a861e746206a181d4334"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "ed80677308d4c4db0aa0b874d50e158eb0a407f14274fea5707e737453359175:1e68bf7eedfc73c2ed9d521b2a46a6a6127d6794d44b17f7adb0c7af8373f5c9:316",
+   "candidate_ids": [
+    "5618:argument_group_move:1e68bf7eedfc73c2ed9d521b2a46a6a6127d6794d44b17f7adb0c7af8373f5c9"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "ed80677308d4c4db0aa0b874d50e158eb0a407f14274fea5707e737453359175:a0d54550b601459fb2a26780388e2a0eb09e1bb951d839886a0f5534294e03da:316",
+   "candidate_ids": [
+    "5618:argument_group_move:a0d54550b601459fb2a26780388e2a0eb09e1bb951d839886a0f5534294e03da"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "03d3112238ef3628b3c5c266bcf7ebb157c73085049959c2cbec3e3a739c516f:91c799df9feb9a24416033c7622cada61a8b99fc0421fad55fb8150958af242c:186",
+   "candidate_ids": [
+    "5728:argument_group_move:91c799df9feb9a24416033c7622cada61a8b99fc0421fad55fb8150958af242c"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "083f38a0256c6375d537d24e47baebfaaeb7ff9307e2e2b2a30b786a146b5b29:8d38e0c16bedac2f05ebef02b0fd6f4d9e20aa73e0bef44f949aac79258a5d74:113",
+   "candidate_ids": [
+    "5746:argument_group_move:8d38e0c16bedac2f05ebef02b0fd6f4d9e20aa73e0bef44f949aac79258a5d74"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "22c46ebfc48096da79b49bfd29f5e5ce2dac6a5cfcf801f77f89b88f8dc6ae3e:b82017e1b6317355e3eaffa047cf581448c108ed7451e5a0edec82c3189169fa:309",
+   "candidate_ids": [
+    "5922:argument_group_move:b82017e1b6317355e3eaffa047cf581448c108ed7451e5a0edec82c3189169fa"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "48e56fb48658ad9a7d8f555e43d71eef799f0abbd9e7ab280191e7273f7aca4e:1d761a58e172f3ff71b6841f07b8c05a110770b4ef3c1cb90f6ab60bf86a84ff:219",
+   "candidate_ids": [
+    "6100:argument_group_move:1d761a58e172f3ff71b6841f07b8c05a110770b4ef3c1cb90f6ab60bf86a84ff"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "97ff2cd91eb6a1f95fe57d5f684928ca3fa68d38056e34dd3ba801d69b94486c:8df1f61f81bc0f688aa108d9a1edd0ecb7c17480fa2d5754b4032ce4ed5f782d:328",
+   "candidate_ids": [
+    "6489:argument_group_move:8df1f61f81bc0f688aa108d9a1edd0ecb7c17480fa2d5754b4032ce4ed5f782d"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "9f04a0d08a6bd483e2de3f1ddbb5b79b379911668ca0730bb94e56e4474ae3de:8fd27327b02e7576f1833d68f68839a3def21258cfb5ec5442d074d79b718234:13",
+   "candidate_ids": [
+    "7106:argument_group_move:8fd27327b02e7576f1833d68f68839a3def21258cfb5ec5442d074d79b718234"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "107e37cf808844467cac70bad82d59ec5a8b2a9a87ad5fff20c015f089815ef4:ec08ef3abb6c4bbe7886aa4b8eccc1f5631d0e0854deba8e128997468a614cde:524",
+   "candidate_ids": [
+    "7880:argument_group_move:ec08ef3abb6c4bbe7886aa4b8eccc1f5631d0e0854deba8e128997468a614cde"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "8e29e9c19e4a0954ea363804a13d99f3654384d0c28d7b3a4562c955f41a9658:2422651133f54a43e79482c238b8542c8b1716316dd1ae72b32c6c79312ba955:475",
+   "candidate_ids": [
+    "8003:argument_group_move:2422651133f54a43e79482c238b8542c8b1716316dd1ae72b32c6c79312ba955"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "14d5a6bdfffecf21dd351ac5b8773a681c7fd5fe4b6c55671c8561fec002cd92:d07be80e9c2f7b99b1892f1fc7133f726b909e7637e4cc7a1037fc2c277d188f:47",
+   "candidate_ids": [
+    "9419:argument_group_move:d07be80e9c2f7b99b1892f1fc7133f726b909e7637e4cc7a1037fc2c277d188f"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "d9774f4f4b34ccbbe74b8c21bca48b9828afc9bc3f232e06e0dcc225cc67d1ad:621625d9635da79805947f254d231a9f38b6e83187ef83f5e3841635b6787ecd:27",
+   "candidate_ids": [
+    "9915:argument_group_move:621625d9635da79805947f254d231a9f38b6e83187ef83f5e3841635b6787ecd"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "e10892f2b7d51f665dce17897c408259d770b296d5c9794f6cdbb4a93789dd1a:fc217cfda22d53e92bd26aa283b7ed699e9ba0b1fc5208213f34b4dcd44a2917:91",
+   "candidate_ids": [
+    "12611:argument_group_move:fc217cfda22d53e92bd26aa283b7ed699e9ba0b1fc5208213f34b4dcd44a2917"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "fa41176a576965327f1f352bcda55ee218ead3a5b558b59e60db5069cfc5e493:6357cd13396c3551fd57c8321278411038171ebe34f9c0dcc43e68abe035f205:258",
+   "candidate_ids": [
+    "13326:argument_group_move:6357cd13396c3551fd57c8321278411038171ebe34f9c0dcc43e68abe035f205"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "e8d8a7c0cf289bfb382422e5779c2de94f4d90148e7ce14a5f43642291369eb1:bb015ce10d0c9ffd9652cb3ce359bd9374bb8b3208c5da4dc08c74c3fe78e318:259",
+   "candidate_ids": [
+    "14681:argument_group_move:bb015ce10d0c9ffd9652cb3ce359bd9374bb8b3208c5da4dc08c74c3fe78e318"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "1d8ce5261c5ab74f39bb4bb40841b564fa8e0cb66c0fa77881ad7ad7eb5c5af5:2c24eef64c10118e03ddc6f99c752471d5ea79cb24548ab907baa9db2376e8df:374",
+   "candidate_ids": [
+    "16436:argument_group_move:2c24eef64c10118e03ddc6f99c752471d5ea79cb24548ab907baa9db2376e8df"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "c9c6e30a8f3584e6a3cb48b7f61d25b2c26c21c60ae80b3024ec0beb5aec162f:c4f7c575bcaea24885f9e432f19dbcecd7b8e66bfb1405f3bae181b5bb4224ee:221",
+   "candidate_ids": [
+    "16528:argument_group_move:c4f7c575bcaea24885f9e432f19dbcecd7b8e66bfb1405f3bae181b5bb4224ee"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "6b332d401fd78f113a5176279a7cacc552c48eaf7f3f7d742f562d37630a8005:b415f6ae72ad4aeaf6731922b9889d5026df6334700db2c53e07779f750827b2:194",
+   "candidate_ids": [
+    "19616:time_group_move:b415f6ae72ad4aeaf6731922b9889d5026df6334700db2c53e07779f750827b2"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "f6441874b7ec490c9c7f4403cfa0aa5da3b73faea5e545aac31dfe674d8300b3:1357f13e7df01b6ddf7bb576ca4d4cb2d67285dabb9251a1c2b8a2499cda493a:888",
+   "candidate_ids": [
+    "19671:time_group_move:1357f13e7df01b6ddf7bb576ca4d4cb2d67285dabb9251a1c2b8a2499cda493a"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "52c3e2e372bf723877557a8fa33700a6bd7a5afbe871ff6ceb3dad24f68adf42:c54acf534b25a2e93cd753baca2bcfcb55d6d0687661c980e0461096f29b98de:924",
+   "candidate_ids": [
+    "20891:argument_group_move:c54acf534b25a2e93cd753baca2bcfcb55d6d0687661c980e0461096f29b98de"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "52c3e2e372bf723877557a8fa33700a6bd7a5afbe871ff6ceb3dad24f68adf42:539b5fea2732c2989ed838ea8987ba5f65758e55acf4bcecddc0776b15cbbdd2:924",
+   "candidate_ids": [
+    "20891:argument_group_move:539b5fea2732c2989ed838ea8987ba5f65758e55acf4bcecddc0776b15cbbdd2"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  }
+ ],
+ "layers": {
+  "ALLOW": {
+   "tests": 4391,
+   "contexts": 1490,
+   "source_questions": 2885,
+   "by_status": {
+    "ALLOW": 4391
+   },
+   "by_family": {
+    "adverbial_clause_swap": 4,
+    "argument_group_move": 1846,
+    "place_group_move": 518,
+    "source_group_move": 4,
+    "time_group_move": 2019
+   },
+   "by_position": {
+    "after_predicate_block": 943,
+    "before_head": 702,
+    "before_predicate_block": 462,
+    "clause_start": 644,
+    "clause_swap": 4,
+    "sentence_start": 1636
+   },
+   "by_reason_code": {},
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 4,
+    "argument_group_move": 1846,
+    "place_group_move": 518,
+    "source_group_move": 4,
+    "time_group_move": 2019
+   }
+  },
+  "DEFER": {
+   "tests": 4578,
+   "contexts": 1806,
+   "source_questions": 3564,
+   "by_status": {
+    "DEFER": 4578
+   },
+   "by_family": {
+    "adverbial_clause_swap": 100,
+    "argument_group_move": 3391,
+    "place_group_move": 351,
+    "source_group_move": 10,
+    "time_group_move": 726
+   },
+   "by_position": {
+    "after_predicate_block": 170,
+    "before_head": 151,
+    "before_predicate_block": 192,
+    "clause_start": 1919,
+    "clause_swap": 100,
+    "sentence_start": 2046
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 100,
+    "capitalization_conflict": 91,
+    "clause_attachment": 28,
+    "clause_internal_punctuation": 74,
+    "clause_pronoun": 57,
+    "discourse_marker": 97,
+    "motion_verb_argument": 42,
+    "multiple_adverbial_clauses": 6,
+    "multiple_direct_subjects": 695,
+    "nonfinite_clause": 908,
+    "numeral_adjacency": 8,
+    "parser_disagreement": 2533,
+    "place_apposition_left_behind": 10,
+    "reference_group": 693,
+    "relative_clause_left_behind": 62,
+    "uncertain_lowercase": 1068
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 100,
+    "argument_group_move": 3391,
+    "place_group_move": 351,
+    "source_group_move": 10,
+    "time_group_move": 726
+   }
+  },
+  "B": {
+   "tests": 33647,
+   "contexts": 3435,
+   "source_questions": 11790,
+   "by_status": {
+    "REJECT": 24678,
+    "DEFER": 4578,
+    "ALLOW": 4391
+   },
+   "by_family": {
+    "adverbial_clause_swap": 121,
+    "argument_group_move": 26645,
+    "place_group_move": 1866,
+    "source_group_move": 52,
+    "time_group_move": 4963
+   },
+   "by_position": {
+    "after_predicate_block": 1550,
+    "before_head": 1151,
+    "before_predicate_block": 941,
+    "clause_start": 4966,
+    "clause_swap": 121,
+    "sentence_start": 24918
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 413,
+    "capitalization_conflict": 569,
+    "clause_attachment": 28,
+    "clause_internal_punctuation": 87,
+    "clause_membership": 2013,
+    "clause_pronoun": 63,
+    "correlative_word": 11,
+    "crossed_boundary": 19301,
+    "different_clause": 15834,
+    "discourse_marker": 1655,
+    "focus_scope": 3733,
+    "group_punctuation": 3744,
+    "morphology": 4760,
+    "motion_verb_argument": 82,
+    "multiple_adverbial_clauses": 10,
+    "multiple_direct_subjects": 4497,
+    "nonfinite_clause": 1501,
+    "numeral_adjacency": 12,
+    "output_annotation": 4,
+    "parser_disagreement": 2666,
+    "place_apposition_left_behind": 42,
+    "reference_group": 6226,
+    "relative_clause_left_behind": 139,
+    "sentence_initial_conjunction": 8,
+    "uncertain_lowercase": 9051,
+    "unsupported_time_from": 7
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 121,
+    "argument_group_move": 26645,
+    "place_group_move": 1866,
+    "source_group_move": 52,
+    "time_group_move": 4963
+   }
+  }
+ },
+ "suite_sha256": "0d24af3138172ce217cd8a0478c31881ae38bfb74ffa2a875330a75ca3e6bc58"
+}

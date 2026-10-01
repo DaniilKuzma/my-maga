@@ -78,6 +78,8 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 .venv\Scripts\python.exe scripts/nir2_train.py register     # запись trained_model в addenda манифеста дополнения
 .venv\Scripts\python.exe scripts/nir2_train.py coverage     # покрытие контекстов окнами адаптера (счётчики) -> outputs/nir2/extension/window_coverage.json
 #   запасной вариант протокола §4 — те же команды с --fallback (xlm-roberta-base)
+.venv\Scripts\python.exe scripts/nir2_extension.py suites   # Задача 22: генератор S2 на E, проверщик, набор, подмножество E_A -> outputs/nir2/extension/suites/
+.venv\Scripts\python.exe scripts/nir2_extension.py runs     # Задача 22 (GPU): четыре модели на E, контрольная на eval / E_A / XQuAD, rubert_sberquad описательно -> outputs/nir2/extension/runs/, runs.json
 ```
 
 Перед обучением и прогонами на GPU — `nvidia-smi`: если чужие процессы занимают заметную часть памяти видеокарты или загрузка высокая, запуск откладывается.

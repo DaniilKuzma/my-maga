@@ -15,3 +15,6 @@ outputs/nir2/smoke/**/suite.jsonl
 outputs/nir2/smoke/**/predictions.jsonl
 # НИР-2, Задача 11: наборы на eval-корпусах (хеши — в suite.json, counts.json и addenda манифеста НИР-2)
 outputs/nir2/eval/**/suite.jsonl
+# НИР-2, Задача 22: наборы дополнения и производные исходники E_A (хеши — в outputs/nir2/extension/suites/counts.json и addenda манифеста дополнения; воспроизводятся scripts/nir2_extension.py suites)
+outputs/nir2/extension/**/suite.jsonl
+outputs/nir2/extension/suites/sberquad_train_free_a/sources.jsonl

@@ -1560,3 +1560,49 @@
 2. **Правило §9.1.** Модель, не видевшая validation, правило не проходит: +3,35 < +5. Решение по `xlmr_large_sberquad` по правилам не пересматривается. Для НИР-3 предлагаю калибровать порог по контрольной модели — эта модель с известным разбиением и есть недостающая калибровка.
 
 До завершения дополнения НИР-2 осталось ≈60%
+
+## Задача 22. Прогоны расширения — 01.10.2026
+Статус: закрыта
+Сделано:
+- **Перед Задачей 22, по ответу пользователя на вопросы Задачи 21** (коммит `bedca9c`, до прогонов). В `addenda` манифеста дополнения записаны:
+  - `protocol_addendum` `rubert_sberquad_descriptive` — описательный прогон `rubert_sberquad` на eval и XQuAD;
+  - решения `adapter_windows` (адаптер не менять, исправление — в НИР-3, ограничение с числами — в Задаче 24) и `membership_calibration`.
+
+  В `research/NIR2.md` §25.2 записана калиброванная картина §9.1: правило было слишком строгим; `xlmr_large_sberquad` соответствует образцу «видела validation», `rubert_sberquad` — образцу чистой модели. Решения главного эксперимента не пересматриваются.
+- **Код.** `scripts/nir2_extension.py` (`suites`, `runs`), допуск корпуса E в `nir2/runner.py`, модели из `TRAINED` в `scripts/nir2_run.py`. Изменения кода записаны как ревизии в оба манифеста.
+- **Наборы.** Генератор S2 на E с кэшем разбора, проверщик на всём ALLOW (0 нарушений), набор со строгим соединением экспорта и журнала, подмножество E_A. Счётчики по слоям, семействам и позициям — `outputs/nir2/extension/suites/counts.json`, запись `suites` в `addenda`.
+- **Прогоны на GPU** (18, видеокарта перед запуском свободна):
+  - четыре модели на исходниках и наборе E;
+  - `mdeberta_ctrl` на исходниках и наборах S2 SberQuAD eval, E_A и XQuAD;
+  - `rubert_sberquad` описательно на SberQuAD eval и XQuAD.
+
+  Каждый прогон записан в `addenda` (`run`), сводка — `outputs/nir2/extension/runs.json`, бюджет — запись `gpu_budget`.
+- **Тесты** в `tests/test_nir2_extension.py`:
+  - допуск к E;
+  - остановка контрольной модели на E_B;
+  - состав E_A и его непересечение с обучением контрольной модели;
+  - план прогонов по протоколу и addendum;
+  - регистрация наборов и прогонов, хеши предсказаний.
+- `.gitignore`: `suite.jsonl` дополнения и исходники E_A не входят в git — по правилу главного эксперимента, хеши в `counts.json` и `addenda`. Команды — в `TESTING.md`. Раздел `research/NIR2.md` §29.3 и строка в §28.
+
+Не сделано и почему: нет.
+
+Отступление от правила «тексты E не читать до разбора»: при проверке формата строк данных я вывел первые 300 байт файла E — около 150 символов начала одного контекста. Остальная работа велась только по счётчикам. На отбор и разбор это не влияет: правила записаны заранее, пакет строится механически.
+
+Файлы: `scripts/nir2_extension.py`, `nir2/runner.py`, `scripts/nir2_run.py`, `tests/test_nir2_extension.py`, `.gitignore`, `outputs/nir2/extension/gen/`, `outputs/nir2/extension/suites/` (без `suite.jsonl`), `outputs/nir2/extension/runs/`, `outputs/nir2/extension/runs.json`, `research/nir2_manifest.json` и `research/nir2_extension_manifest.json` (`addenda`), `research/NIR2.md`, `TESTING.md`, `PLAN_NIR2.md`.
+
+Ключевые числа:
+- **Набор E:** ALLOW 4391 (1490 контекстов), DEFER 4578, B 33 647 (целиком); проверщик — 4391 запись, 0 нарушений; ошибок сборки 30.
+- **ALLOW по семействам:** `time_group_move` 2019, `argument_group_move` 1846, `place_group_move` 518, `adverbial_clause_swap` 4, `source_group_move` 4.
+- **E_A:** 10 428 исходников; ALLOW 2090, DEFER 2248, B 16 332.
+- **Тестов ALLOW с верным исходником на E:** `mbert_squad1` 2402, `xlmr_large_squad2` 2593, `mdeberta_squad2` 2516, `mbert_tydiqa` 1988 (без 2 контекстов TyDi QA).
+- **F1 исходников на E:** 0,736 / 0,751 / 0,761 / 0,678 — почти как на SberQuAD eval.
+- **`mdeberta_ctrl`, F1 исходников:** SberQuAD eval — 0,864, E_A — 0,856, XQuAD — 0,676. Тестов ALLOW с верным исходником: 594 / 1765 / 238.
+- **`rubert_sberquad` (описательно):** F1 на SberQuAD eval — 0,837, на XQuAD — 0,654.
+- **GPU:** прогоны — 59 мин; всего на дополнение — 1,54 ч из 4.
+
+Тесты: 454 OK; `main_experiment.py verify`, `nir2_data.py verify`, `nir2_protocol.py verify`, `verify --extension`, `nir2_extension.py verify-data` — intact.
+
+Вопросы пользователю: нет.
+
+До завершения дополнения НИР-2 осталось ≈40%

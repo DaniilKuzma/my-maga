@@ -1979,6 +1979,33 @@
    "frozen_sha256": null,
    "revised_sha256": "b525910ba1e93527582077c1ddbfbaf7e0d614e974b4f65c48d24cad555a4729",
    "reason": "new: training of the control model by the frozen protocol settings, quality threshold, negative control of §9.1, registration, window coverage counts"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-01T06:31:26.936292+00:00",
+   "path": "nir2/runner.py",
+   "frozen_sha256": "acbfa83823e8054d20fcc38579f1547c58812b11122ceb87913a08ebbd2f2e83",
+   "revised_sha256": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+   "reason": "corpus E of the extension (sberquad_train_free) with its admission (the four models and the control model; the control only on E_A, checked by scripts/nir2_extension.py); other corpora unchanged"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-01T06:31:27.080280+00:00",
+   "path": "scripts/nir2_run.py",
+   "frozen_sha256": "61a7012b107a40d79de62bf0dfb53a225c0642ed96968de2d55ce609800b0fae",
+   "revised_sha256": "aa5c58725883b0781cb959680fda33fa7a30ffef5684f5798f29e04eb975dbb3",
+   "reason": "models trained here (models.TRAINED) are accepted by --model"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-01T06:31:27.259152+00:00",
+   "path": "scripts/nir2_extension.py",
+   "frozen_sha256": null,
+   "revised_sha256": "da78b231992d6613687782af52836fc3aca8a2eafab81c146919961f4c3ffc1b",
+   "reason": "commands suites and runs of the extension (protocol §5-6, protocol_addendum rubert_sberquad_descriptive)"
   }
  ]
 }

@@ -28,7 +28,12 @@ BATCH = 16           # pairs per call of the reader
 CORPORA = {"sberquad_val_eval": "sberquad_metrics", "sberquad_val_dev": "sberquad_metrics",
            "xquad_ru": "xquad_metrics", "smoke_train_1_100": None,
            # checks of the system only (Задача 9): the NIR-1 M2 runs, to compare with the QA pilot
-           "nir1_m2_sberquad": None, "nir1_m2_xquad": None}
+           "nir1_m2_sberquad": None, "nir1_m2_xquad": None,
+           # extension of PLAN_NIR2.md block 6 (research/nir2_extension_protocol.md §5): corpus E; the control model
+           # is run only on E_A (tests and sources of E_A keep the corpus field of E), checked by
+           # scripts/nir2_extension.py
+           "sberquad_train_free": "extension_E"}
+EXTENSION_E = ("mbert_squad1", "xlmr_large_squad2", "mdeberta_squad2", "mbert_tydiqa", "mdeberta_ctrl")
 
 
 class RunError(Exception):
@@ -144,6 +149,8 @@ def admitted(model, corpus):
     field = CORPORA.get(corpus)
     if corpus not in CORPORA:
         raise RunError(f"unknown corpus {corpus}; expected one of {sorted(CORPORA)}")
+    if field == "extension_E":
+        return model in EXTENSION_E
     return field is None or bool(models.spec_of(model)[field])
 
 
