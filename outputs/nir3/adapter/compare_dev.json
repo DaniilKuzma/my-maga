@@ -1,0 +1,206 @@
+{
+ "schema": "nir3_adapter_compare",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "code_sha256": {
+  "nir3/adapter.py": "9732267f50fbde93c2af80f7ea43d5bb342b7bbd1cf03bdefcfb04b389f3f7ad",
+  "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+  "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+ },
+ "settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false,
+  "windows": "manual_token_slices"
+ },
+ "settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+ "nir2_settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+ "packages": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2"
+ },
+ "fit": "context of at most max_length tokens and at most two windows: seen whole by the NIR-2 adapter, whose installed tokenizer cuts the context at max_length tokens",
+ "pairs_per_call": 16,
+ "models": {
+  "mbert_squad1": {
+   "questions": 773,
+   "fit": 753,
+   "fit_identical_windows": 753,
+   "longer": 20,
+   "max_windows": 4,
+   "windows": 816,
+   "nir2_windows": 808,
+   "fit_identical_answers": 753,
+   "fit_max_score_difference": 0.0,
+   "longer_changed_answers": 3,
+   "source_correct": {
+    "nir2": 463,
+    "nir3": 464
+   },
+   "longer_source_correct": {
+    "nir2": 7,
+    "nir3": 8
+   },
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "seconds": 9.9
+  },
+  "xlmr_large_squad2": {
+   "questions": 773,
+   "fit": 763,
+   "fit_identical_windows": 763,
+   "longer": 10,
+   "max_windows": 3,
+   "windows": 789,
+   "nir2_windows": 785,
+   "fit_identical_answers": 763,
+   "fit_max_score_difference": 0.0001,
+   "longer_changed_answers": 2,
+   "source_correct": {
+    "nir2": 498,
+    "nir3": 498
+   },
+   "longer_source_correct": {
+    "nir2": 4,
+    "nir3": 4
+   },
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "seconds": 28.6
+  },
+  "mdeberta_squad2": {
+   "questions": 773,
+   "fit": 748,
+   "fit_identical_windows": 748,
+   "longer": 25,
+   "max_windows": 4,
+   "windows": 819,
+   "nir2_windows": 811,
+   "fit_identical_answers": 748,
+   "fit_max_score_difference": 0.0001,
+   "longer_changed_answers": 3,
+   "source_correct": {
+    "nir2": 490,
+    "nir3": 491
+   },
+   "longer_source_correct": {
+    "nir2": 11,
+    "nir3": 12
+   },
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "seconds": 18.4
+  },
+  "mbert_tydiqa": {
+   "questions": 773,
+   "fit": 753,
+   "fit_identical_windows": 753,
+   "longer": 20,
+   "max_windows": 4,
+   "windows": 816,
+   "nir2_windows": 808,
+   "fit_identical_answers": 753,
+   "fit_max_score_difference": 0.0,
+   "longer_changed_answers": 3,
+   "source_correct": {
+    "nir2": 401,
+    "nir3": 402
+   },
+   "longer_source_correct": {
+    "nir2": 6,
+    "nir3": 7
+   },
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "seconds": 10.1
+  },
+  "xlmr_large_sberquad": {
+   "questions": 773,
+   "fit": 763,
+   "fit_identical_windows": 763,
+   "longer": 10,
+   "max_windows": 3,
+   "windows": 789,
+   "nir2_windows": 785,
+   "fit_identical_answers": 763,
+   "fit_max_score_difference": 0.0001,
+   "longer_changed_answers": 2,
+   "source_correct": {
+    "nir2": 610,
+    "nir3": 612
+   },
+   "longer_source_correct": {
+    "nir2": 5,
+    "nir3": 7
+   },
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "seconds": 28.7
+  },
+  "mdeberta_ctrl": {
+   "questions": 773,
+   "fit": 748,
+   "fit_identical_windows": 748,
+   "longer": 25,
+   "max_windows": 4,
+   "windows": 819,
+   "nir2_windows": 811,
+   "fit_identical_answers": 748,
+   "fit_max_score_difference": 0.0001,
+   "longer_changed_answers": 3,
+   "source_correct": {
+    "nir2": 604,
+    "nir3": 607
+   },
+   "longer_source_correct": {
+    "nir2": 17,
+    "nir3": 20
+   },
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "seconds": 18.2
+  }
+ }
+}
