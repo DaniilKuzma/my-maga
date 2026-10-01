@@ -170,12 +170,48 @@ DIAGNOSTIC = {
 }
 
 
+# Trained here (PLAN_NIR2.md, block 6, Задача 21; research/nir2_extension_protocol.md §4): the control model of the
+# extension, not one of the five experiment models. scripts/nir2_train.py writes its weights to `directory` and
+# its model.json once; the file hashes of model.json pin the weights (training on the GPU is not deterministic).
+CTRL_DATA = {"train": "data/ctrl_train.jsonl", "sanity": "data/ctrl_sanity.jsonl",
+             "accounting": "outputs/nir2/extension/data_manifest.json"}
+TRAINED = {
+    "mdeberta_ctrl": {
+        "hf_id": None, "base_model": "microsoft/mdeberta-v3-base",
+        "base_revision": "a0484667b22365f84929a935b5e50a51f71f159d",
+        "directory": ".cache/qa_model/ctrl/mdeberta_ctrl", "pair": "mdeberta_squad2",
+        "abstains": False, "origin": "multilingual mDeBERTa-v3-base fine-tuned here on Russian SberQuAD train "
+                                     "questions with a known split (control model of the extension)",
+        "license": "base microsoft/mdeberta-v3-base — MIT; weights trained here for the research run only, not "
+                   "distributed",
+        "finetuning_data": "data/ctrl_train.jsonl: SberQuAD train questions of the contexts of ranks 1–2000, of the "
+                           "dev part of validation and of E_B (research/nir2_extension_protocol.md §3)",
+        "trained_here": True, "training_data": CTRL_DATA,
+        "sberquad_splits_trained": ["train: questions of the contexts of data/ctrl_train.jsonl"],
+        "sberquad_metrics": True, "xquad_metrics": True, "excluded_contexts": {},
+        "sberquad_evidence": {"card_config_script": "trained here on data/ctrl_train.jsonl (known split)",
+                              "membership_check": "negative control, outputs/nir2/extension/membership_ctrl.json",
+                              "decision": "control model of the extension: sberquad_val_eval, E_A, xquad_ru"},
+        "may_have_seen": "CC-100 in mDeBERTa pretraining (no QA labels); SberQuAD train questions (not validation "
+                         "questions) of 4377 contexts: ranks 1–2000, the dev part of validation and E_B "
+                         "(data/ctrl_train.jsonl, 22355 questions; questions without the answer in the context are "
+                         "left out by the alignment rule). Not seen: the contexts of sberquad_val_eval, E_A, XQuAD ru "
+                         "and data/ctrl_sanity.jsonl, exactly and after normalisation (tests/test_nir2_extension.py)",
+    },
+}
+
+
 def spec_of(name):
-    return MODELS[name] if name in MODELS else DIAGNOSTIC[name]
+    for registry in (MODELS, DIAGNOSTIC, TRAINED):
+        if name in registry:
+            return registry[name]
+    raise KeyError(name)
 
 
 def model_dir(name):
     spec = spec_of(name)
+    if name in TRAINED:
+        return ROOT / spec["directory"]
     return CACHE / f"{spec['hf_id'].replace('/', '__')}@{spec['revision'][:12]}"
 
 
@@ -210,6 +246,8 @@ def download(name):
     The descriptive fields of model.json follow the registry (evidence and admission may be refined before
     Задача 10); the file hashes, parameter count and package versions of the first download are kept."""
     from huggingface_hub import hf_hub_download
+    if name in TRAINED:
+        raise SystemExit(f"{name} is trained here (scripts/nir2_train.py), not downloaded")
     spec, directory = spec_of(name), model_dir(name)
     for file in spec["files"]:
         hf_hub_download(spec["hf_id"], file, revision=spec["revision"], local_dir=directory)

@@ -378,5 +378,76 @@
   "nir1_manifest_sha256": "401aa240c8baf20c8c1da727980e82973976b31e594983104bd0fa2b3cdde632"
  },
  "frozen_sha256": "3f3c86f96a50a63ce5e6a465d9f253bf9d7223ef45bb08d2be6e7c4dfa2cfd5b",
- "addenda": []
+ "addenda": [
+  {
+   "kind": "finding",
+   "key": "adapter_windows",
+   "summary": "the installed tokenizers (0.23.2) return at most one overflow window, so the windows of the adapter (nir2/models.py::Reader, max_length 384, stride 128) cover about the first max_length tokens of question + context; answers beyond the windows: sberquad_val_eval 1–10 of 3139, xquad_ru 10–17 of 1190 questions, by tokenizer. Definitions, settings and verdicts are unchanged; the extension uses the same adapter and the control model is trained on the same windows",
+   "evidence": "outputs/nir2/extension/window_coverage.json",
+   "evidence_sha256": "0bf4425eb6a65ce5771f5cdf224bae5d550c8ca2632b7a27e9059d6b5c04639d",
+   "test": "tests/test_nir2_train.py::WindowsTest::test_installed_tokenizer_gives_one_overflow_window",
+   "task": "Задача 21",
+   "recorded_at_utc": "2026-10-01T05:34:04.407810+00:00"
+  },
+  {
+   "kind": "trained_model",
+   "key": "mdeberta_ctrl",
+   "record": "outputs/nir2/models/mdeberta_ctrl/model.json",
+   "record_sha256": "9697d15caa5ac7f98da253c1047f64d30b4abcdba157d797b27edd737f843b6b",
+   "files_sha256": {
+    "config.json": "155cc828f8e47210326c47eefb1b0668421776f473b7162cfb17c30302c90c07",
+    "model.safetensors": "bcc1cc52d0e37ad2e02ec27ad79b4b8aecd5e80385a19ba30a32bf3fb2c8dc3c",
+    "tokenizer.json": "b6feb9250af3396939401534b05c35280394140fcc7256c1357e21e852e062d8",
+    "tokenizer_config.json": "a991fe8071b272c369d36b01e87fdd47159a27254e1ff016594b5a08df6bd069"
+   },
+   "training_manifest": "outputs/nir2/extension/training/mdeberta_ctrl.json",
+   "training_manifest_sha256": "b774bed4fc44d61b2bf93510c1e7ce1fe37dc4795a0f53b34529377d4f147b37",
+   "sanity_mean_f1": 0.8521,
+   "sanity_passed": true,
+   "membership": "outputs/nir2/extension/membership_mdeberta_ctrl.json",
+   "membership_sha256": "2eebc8b1fc0686e6650ad3d85c38b9e772a5e72c32186b91ea9f12b33c3eabe6",
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "gpu_seconds": {
+    "training": 1912.2,
+    "sanity": 23.2,
+    "membership": 51.1
+   },
+   "task": "Задача 21",
+   "recorded_at_utc": "2026-10-01T05:55:10.162965+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 21",
+   "recorded_at_utc": "2026-10-01T05:55:19.561122+00:00",
+   "path": "nir2/models.py",
+   "frozen_sha256": "f52f68a49a3175ecf2494dd8c4a98a9fbfce0d7dd4634abf1c9358433b9dd165",
+   "revised_sha256": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+   "reason": "registry of models trained here (TRAINED: mdeberta_ctrl), spec_of and model_dir for them, download refuses them; the five experiment models and their settings unchanged"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 21",
+   "recorded_at_utc": "2026-10-01T05:55:19.724813+00:00",
+   "path": "scripts/nir2_protocol.py",
+   "frozen_sha256": "51c62e346001516fc2cae6d88c4e59594bc7ac0c42c3f0b580dabcbb00c2f369",
+   "revised_sha256": "b20f773beaa1f61fca45a07671c25d661e2cb67b1b8b26bd9b2280d30a2600a3",
+   "reason": "add_addenda for any manifest; verify checks models trained after the freeze (addenda kind trained_model: model.json hash, weight files with --weights)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 21",
+   "recorded_at_utc": "2026-10-01T05:55:19.891687+00:00",
+   "path": "scripts/nir2_train.py",
+   "frozen_sha256": null,
+   "revised_sha256": "b525910ba1e93527582077c1ddbfbaf7e0d614e974b4f65c48d24cad555a4729",
+   "reason": "new: training of the control model by the frozen protocol settings, quality threshold, negative control of §9.1, registration, window coverage counts"
+  }
+ ]
 }

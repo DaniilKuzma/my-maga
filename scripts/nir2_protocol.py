@@ -9,6 +9,8 @@ revise --path P --task T --reason R — record a code revision of P in both mani
                     Code may change after the freeze only as a documented revision in the addenda
                     (kind "code_revision": path, frozen and revised SHA-256, reason); definitions and reading rules
                     of the protocol do not change. --weights also hashes the model weight files (several GB).
+Models trained after the freeze (addenda kind "trained_model", Задача 21) are verified by their model.json hash
+and, with --weights, by their weight files.
 """
 from __future__ import annotations
 
@@ -143,6 +145,40 @@ def revise(path, task, reason, manifests=None):
     return entries
 
 
+def add_addenda(manifest, entries, task):
+    """Append entries (each with "kind" and "key") to the addenda of `manifest` unless an entry with that kind and
+    key exists; an existing entry with other content stops the step: a result is registered once."""
+    document = json.loads(Path(manifest).read_text(encoding="utf8"))
+    index = {(e.get("kind"), e.get("key")): e for e in document["addenda"]}
+    added = []
+    for entry in entries:
+        old = index.get((entry["kind"], entry["key"]))
+        if old is not None:
+            if {k: old.get(k) for k in entry} != entry:
+                raise SystemExit(f"the addenda already hold a different {entry['kind']} entry {entry['key']}")
+            continue
+        added.append({**entry, "task": task, "recorded_at_utc": datetime.now(timezone.utc).isoformat()})
+    if added:
+        document["addenda"].extend(added)
+        write_atomic(Path(manifest), json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+    return added
+
+
+def trained_models(document, weights=False):
+    """Problems of the models trained after the freeze (addenda kind "trained_model": record and weight hashes)."""
+    from nir2 import models
+    problems = []
+    for entry in document["addenda"]:
+        if entry.get("kind") != "trained_model":
+            continue
+        path = ROOT / entry["record"]
+        if not path.exists() or digest(path.read_bytes()) != entry["record_sha256"]:
+            problems.append(f"trained model record changed: {entry['key']}")
+        elif weights:
+            problems.extend(f"model file changed: {entry['key']}/{f}" for f in models.verify_files(entry["key"]))
+    return problems
+
+
 def revisions(document):
     """{path: revision} of documented code revisions after the freeze (the last one per path counts)."""
     result = {}
@@ -184,6 +220,7 @@ def verify(manifest=MANIFEST, weights=False):
         for name in frozen["models"]:
             for path in models.verify_files(name):
                 problems.append(f"model file changed: {name}/{path}")
+    problems.extend(trained_models(document, weights))
     if (extension_settings() if extension else settings()) != frozen["settings"]:
         problems.append("settings changed")
     now = environment()

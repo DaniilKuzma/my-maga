@@ -1942,6 +1942,43 @@
    "frozen_sha256": null,
    "revised_sha256": "bd5bc85cf957863de8018bea8df966671289e16cc9562ad3a2cad7da85ad1340",
    "reason": "Новый файл: CLI данных дополнения (data, verify-data). Главный эксперимент не затрагивает."
+  },
+  {
+   "kind": "finding",
+   "key": "adapter_windows",
+   "summary": "the installed tokenizers (0.23.2) return at most one overflow window, so the windows of the adapter (nir2/models.py::Reader, max_length 384, stride 128) cover about the first max_length tokens of question + context; answers beyond the windows: sberquad_val_eval 1–10 of 3139, xquad_ru 10–17 of 1190 questions, by tokenizer. Definitions, settings and verdicts are unchanged; the extension uses the same adapter and the control model is trained on the same windows",
+   "evidence": "outputs/nir2/extension/window_coverage.json",
+   "evidence_sha256": "0bf4425eb6a65ce5771f5cdf224bae5d550c8ca2632b7a27e9059d6b5c04639d",
+   "test": "tests/test_nir2_train.py::WindowsTest::test_installed_tokenizer_gives_one_overflow_window",
+   "task": "Задача 21",
+   "recorded_at_utc": "2026-10-01T05:34:04.405810+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 21",
+   "recorded_at_utc": "2026-10-01T05:55:19.558123+00:00",
+   "path": "nir2/models.py",
+   "frozen_sha256": "f52f68a49a3175ecf2494dd8c4a98a9fbfce0d7dd4634abf1c9358433b9dd165",
+   "revised_sha256": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+   "reason": "registry of models trained here (TRAINED: mdeberta_ctrl), spec_of and model_dir for them, download refuses them; the five experiment models and their settings unchanged"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 21",
+   "recorded_at_utc": "2026-10-01T05:55:19.716312+00:00",
+   "path": "scripts/nir2_protocol.py",
+   "frozen_sha256": "c8c18887145585cc7186dad379ad694df31e1ba5dfa541a36e3a9aa15e05cfab",
+   "revised_sha256": "b20f773beaa1f61fca45a07671c25d661e2cb67b1b8b26bd9b2280d30a2600a3",
+   "reason": "add_addenda for any manifest; verify checks models trained after the freeze (addenda kind trained_model: model.json hash, weight files with --weights)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 21",
+   "recorded_at_utc": "2026-10-01T05:55:19.874688+00:00",
+   "path": "scripts/nir2_train.py",
+   "frozen_sha256": null,
+   "revised_sha256": "b525910ba1e93527582077c1ddbfbaf7e0d614e974b4f65c48d24cad555a4729",
+   "reason": "new: training of the control model by the frozen protocol settings, quality threshold, negative control of §9.1, registration, window coverage counts"
   }
  ]
 }

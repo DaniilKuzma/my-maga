@@ -1,0 +1,161 @@
+{
+ "tokenizers_version": "0.23.2",
+ "transformers_version": "5.17.0",
+ "settings": {
+  "max_length": 384,
+  "stride": 128
+ },
+ "measure": "a question counts as cut if its context ends after the last context character of its windows; its answer is beyond the windows if every gold answer ends there",
+ "corpora": {
+  "sberquad_val_eval": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+  "xquad_ru": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+  "ctrl_train": "f5dc69530d208cfdab6f522e1c1f0a030ce07788b71ca140278c78a417782935",
+  "ctrl_sanity": "6ae97686a9a3c7bc7dfead8fcc5af6eef53a1f5166cf1a60a4561a70975fd8b6"
+ },
+ "counts": {
+  "mbert_squad1/sberquad_val_eval": {
+   "questions": 3139,
+   "questions_with_cut_context": 114,
+   "answers_beyond_the_windows": 10,
+   "max_windows_per_question": 2
+  },
+  "mbert_squad1/xquad_ru": {
+   "questions": 1190,
+   "questions_with_cut_context": 121,
+   "answers_beyond_the_windows": 17,
+   "max_windows_per_question": 2
+  },
+  "mbert_squad1/ctrl_train": {
+   "questions": 22355,
+   "questions_with_cut_context": 649,
+   "answers_beyond_the_windows": 66,
+   "max_windows_per_question": 2
+  },
+  "mbert_squad1/ctrl_sanity": {
+   "questions": 1266,
+   "questions_with_cut_context": 40,
+   "answers_beyond_the_windows": 6,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_squad2/sberquad_val_eval": {
+   "questions": 3139,
+   "questions_with_cut_context": 54,
+   "answers_beyond_the_windows": 1,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_squad2/xquad_ru": {
+   "questions": 1190,
+   "questions_with_cut_context": 53,
+   "answers_beyond_the_windows": 10,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_squad2/ctrl_train": {
+   "questions": 22355,
+   "questions_with_cut_context": 302,
+   "answers_beyond_the_windows": 31,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_squad2/ctrl_sanity": {
+   "questions": 1266,
+   "questions_with_cut_context": 30,
+   "answers_beyond_the_windows": 5,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_squad2/sberquad_val_eval": {
+   "questions": 3139,
+   "questions_with_cut_context": 107,
+   "answers_beyond_the_windows": 9,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_squad2/xquad_ru": {
+   "questions": 1190,
+   "questions_with_cut_context": 113,
+   "answers_beyond_the_windows": 17,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_squad2/ctrl_train": {
+   "questions": 22355,
+   "questions_with_cut_context": 624,
+   "answers_beyond_the_windows": 58,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_squad2/ctrl_sanity": {
+   "questions": 1266,
+   "questions_with_cut_context": 40,
+   "answers_beyond_the_windows": 5,
+   "max_windows_per_question": 2
+  },
+  "mbert_tydiqa/sberquad_val_eval": {
+   "questions": 3139,
+   "questions_with_cut_context": 114,
+   "answers_beyond_the_windows": 10,
+   "max_windows_per_question": 2
+  },
+  "mbert_tydiqa/xquad_ru": {
+   "questions": 1190,
+   "questions_with_cut_context": 121,
+   "answers_beyond_the_windows": 17,
+   "max_windows_per_question": 2
+  },
+  "mbert_tydiqa/ctrl_train": {
+   "questions": 22355,
+   "questions_with_cut_context": 649,
+   "answers_beyond_the_windows": 66,
+   "max_windows_per_question": 2
+  },
+  "mbert_tydiqa/ctrl_sanity": {
+   "questions": 1266,
+   "questions_with_cut_context": 40,
+   "answers_beyond_the_windows": 6,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_sberquad/sberquad_val_eval": {
+   "questions": 3139,
+   "questions_with_cut_context": 54,
+   "answers_beyond_the_windows": 1,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_sberquad/xquad_ru": {
+   "questions": 1190,
+   "questions_with_cut_context": 53,
+   "answers_beyond_the_windows": 10,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_sberquad/ctrl_train": {
+   "questions": 22355,
+   "questions_with_cut_context": 302,
+   "answers_beyond_the_windows": 31,
+   "max_windows_per_question": 2
+  },
+  "xlmr_large_sberquad/ctrl_sanity": {
+   "questions": 1266,
+   "questions_with_cut_context": 30,
+   "answers_beyond_the_windows": 5,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_ctrl/sberquad_val_eval": {
+   "questions": 3139,
+   "questions_with_cut_context": 107,
+   "answers_beyond_the_windows": 9,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_ctrl/xquad_ru": {
+   "questions": 1190,
+   "questions_with_cut_context": 113,
+   "answers_beyond_the_windows": 17,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_ctrl/ctrl_train": {
+   "questions": 22355,
+   "questions_with_cut_context": 624,
+   "answers_beyond_the_windows": 58,
+   "max_windows_per_question": 2
+  },
+  "mdeberta_ctrl/ctrl_sanity": {
+   "questions": 1266,
+   "questions_with_cut_context": 40,
+   "answers_beyond_the_windows": 5,
+   "max_windows_per_question": 2
+  }
+ }
+}

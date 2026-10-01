@@ -71,7 +71,16 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 .venv\Scripts\python.exe scripts/nir2_extension.py verify-data   # хеши, правило разбиения, нулевые пересечения: intact
 .venv\Scripts\python.exe scripts/nir2_protocol.py verify --extension [--weights]   # заморозка дополнения: intact
 .venv\Scripts\python.exe scripts/nir2_protocol.py revise --path <файл> --task "Задача N" --reason "..."   # ревизия кода в оба манифеста
+.venv\Scripts\python.exe scripts/nir2_train.py features     # Задача 21: выравнивание ответов и окна обучения (счётчики, без GPU)
+.venv\Scripts\python.exe scripts/nir2_train.py train        # один раз (GPU, ≈35 мин): mdeberta_ctrl -> .cache/qa_model/ctrl/, outputs/nir2/models/mdeberta_ctrl/model.json, outputs/nir2/extension/training/
+.venv\Scripts\python.exe scripts/nir2_train.py sanity       # порог F1 ≥ 0,70 на data/ctrl_sanity.jsonl (GPU)
+.venv\Scripts\python.exe scripts/nir2_train.py membership   # проверка §9.1 как отрицательный контроль (GPU) -> outputs/nir2/extension/membership_mdeberta_ctrl.json
+.venv\Scripts\python.exe scripts/nir2_train.py register     # запись trained_model в addenda манифеста дополнения
+.venv\Scripts\python.exe scripts/nir2_train.py coverage     # покрытие контекстов окнами адаптера (счётчики) -> outputs/nir2/extension/window_coverage.json
+#   запасной вариант протокола §4 — те же команды с --fallback (xlm-roberta-base)
 ```
+
+Перед обучением и прогонами на GPU — `nvidia-smi`: если чужие процессы занимают заметную часть памяти видеокарты или загрузка высокая, запуск откладывается.
 
 Пригодность метода для NER (задачи 17–18, вне главного эксперимента). Корпус FactRuEval-2016 (MIT) клонируется в `.cache/ner/factRuEval-2016` на коммите `dfe96237fce79fde13b2021d1938587e4ea3042e`:
 
