@@ -1,0 +1,55 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "mdeberta_ctrl",
+   "revision": "sha256:bcc1cc52d0e37ad2e02ec27ad79b4b8aecd5e80385a19ba30a32bf3fb2c8dc3c",
+   "hf_id": null,
+   "files_sha256": {
+    "config.json": "155cc828f8e47210326c47eefb1b0668421776f473b7162cfb17c30302c90c07",
+    "model.safetensors": "bcc1cc52d0e37ad2e02ec27ad79b4b8aecd5e80385a19ba30a32bf3fb2c8dc3c",
+    "tokenizer.json": "b6feb9250af3396939401534b05c35280394140fcc7256c1357e21e852e062d8",
+    "tokenizer_config.json": "a991fe8071b272c369d36b01e87fdd47159a27254e1ff016594b5a08df6bd069"
+   },
+   "settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+   "adapter": "nir3/adapter.py",
+   "adapter_sha256": "9732267f50fbde93c2af80f7ea43d5bb342b7bbd1cf03bdefcfb04b389f3f7ad"
+  },
+  "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+  "input_kind": "sources",
+  "corpus": "sberquad_val_eval",
+  "code": {
+   "nir2/runner.py": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+   "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "d38d66effe5586718a8ee5abbaa6be293a42a4b3e874f7978acafc6880bf2119",
+ "input_path": "D:/my-maga/data/sberquad_val_eval.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 0,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 3139,
+   "stopped_by": null,
+   "seconds": 39.08,
+   "peak_ram_mb": 1657.4,
+   "peak_vram_mb": 2618
+  }
+ ],
+ "items": 3139,
+ "pairs": 3139,
+ "predictions_sha256": "bffd965213bd3faea1763c987bbc9ebfeec845e289cfc4426095a49dfb0ca967",
+ "answer_devices": [
+  "cuda"
+ ]
+}

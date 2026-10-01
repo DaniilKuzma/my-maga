@@ -1,0 +1,59 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "mbert_tydiqa",
+   "revision": "6fac158b985c7799ceed04ace0f070ccafd052b1",
+   "hf_id": "mrm8488/bert-multi-cased-finedtuned-xquad-tydiqa-goldp",
+   "files_sha256": {
+    "config.json": "5795cb76e4ca18c6f13eb52173283c29db00b332d4da2ef1c9982e815ba2cd67",
+    "model.safetensors": "d885b2af5e2be3581d973508c38a5440d2b6f5cec8b7d041c6950a0e4689df9c",
+    "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+    "tokenizer_config.json": "02a5a98f45f2e22b37b8157d9b427f7216248c401fecd51f4bd2672c00a5f35d",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "README.md": "e100eea66a765d5ca14cfdcd83e31dc67344674d4e1221e1f2b00c218670d6d4",
+    "eval_resuts.txt": "67fd012341656a8cc125d088126b54404939f27726a300f0b5a8cbd3c5910673",
+    "predictions_.json": "3cdd1949e8bd7eeaa4fc3e1759ede062f74124c400d2679282308c268c1f4493"
+   },
+   "settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+   "adapter": "nir3/adapter.py",
+   "adapter_sha256": "9732267f50fbde93c2af80f7ea43d5bb342b7bbd1cf03bdefcfb04b389f3f7ad"
+  },
+  "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+  "input_kind": "sources",
+  "corpus": "sberquad_val_eval",
+  "code": {
+   "nir2/runner.py": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+   "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "f909da50396a72d3dedb954aa86ec87249ce1ac3dc52d47790483fb6279a3ae5",
+ "input_path": "D:/my-maga/data/sberquad_val_eval.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 0,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 3139,
+   "stopped_by": null,
+   "seconds": 21.03,
+   "peak_ram_mb": 1489.9,
+   "peak_vram_mb": 2618
+  }
+ ],
+ "items": 3139,
+ "pairs": 3139,
+ "predictions_sha256": "9c08ee24e1c82282a66774d2df2d718567a83e2952347468df2e39384a1ae4e4",
+ "answer_devices": [
+  "cuda"
+ ]
+}

@@ -1,7 +1,7 @@
 """Adapter of NIR-3 with its own windows (PLAN_NIR3.md, Задача 2; research/NIR3.md §10).
 
-Window arithmetic; windows of every model's tokenizer against the windows of the NIR-2 adapter (identical where the
-context fits, full coverage of a long context); every model on CPU and GPU: the answer at the end of a long context
+Window arithmetic; windows of every model's tokenizer against the windows of the NIR-2 adapter (identical for pairs
+in one window, full coverage of a long context); every model on CPU and GPU: the answer at the end of a long context
 is found, answers on a short text equal those of the NIR-2 adapter; the saved comparison on the dev part. Model
 tests run only when the pinned files are present (python scripts/nir2_models.py download, scripts/nir2_train.py).
 """
@@ -98,23 +98,28 @@ class TokenizerWindowsTest(unittest.TestCase):
         return [n for n in adapter.NAMES if models.record_path(n).exists() and models.model_dir(n).exists()]
 
     @unittest.skipUnless(HAS_TORCH, "transformers not installed")
-    def test_windows_equal_nir2_where_the_context_fits(self):
+    def test_windows_equal_nir2_without_overflow(self):
+        """The agreement condition (user decision 01.10.2026): pairs in one window, no overflow."""
         for name in self.names():
             with self.subTest(model=name):
                 tokenizer = tokenizer_of(name)
                 short = context_between(tokenizer, 0, 40)[0]
                 window = adapter.encode(tokenizer, [(short, QUESTION)])[0][1]
                 budget = models.SETTINGS["max_length"] - (sum(window["attention_mask"]) - window["context_tokens"])
-                two = context_between(tokenizer, budget + 2, models.SETTINGS["max_length"])[0]
-                pairs = [(short, QUESTION), (two, QUESTION), ("", QUESTION)]
+                full, count = context_between(tokenizer, budget - 8, budget)
+                over = context_between(tokenizer, budget + 2, models.SETTINGS["max_length"])[0]
+                pairs = [(short, QUESTION), (full, QUESTION), ("", QUESTION), (over, QUESTION)]
                 mine = [[] for _ in pairs]
                 for owner, window in adapter.encode(tokenizer, pairs):
                     mine[owner].append(window)
                 theirs = cli.nir2_windows(tokenizer, pairs)
-                self.assertEqual([len(w) for w in mine], [1, 2, 1])
-                for a, b in zip(mine, theirs):
+                self.assertEqual([len(w) for w in mine], [1, 1, 1, 2])
+                self.assertEqual([len(w) for w in theirs], [1, 1, 1, 2])
+                self.assertEqual(mine[1][0]["tokens"], (0, count))
+                for a, b in zip(mine[:3], theirs[:3]):
                     self.assertTrue(cli.fits(a))
                     self.assertTrue(cli.same_windows(a, b))
+                self.assertFalse(cli.fits(mine[3]))
 
     @unittest.skipUnless(HAS_TORCH, "transformers not installed")
     def test_long_context_is_covered_to_the_end(self):
@@ -195,17 +200,17 @@ class ModelTest(unittest.TestCase):
 class DevComparisonTest(unittest.TestCase):
     """The saved comparison on the dev part (scripts/nir3_adapter.py compare)."""
 
-    def test_identical_where_the_context_fits(self):
+    def test_identical_without_overflow(self):
         document = json.loads((cli.OUTPUT / "compare_dev.json").read_text(encoding="utf8"))
         self.assertEqual(list(document["models"]), list(adapter.NAMES))
         self.assertEqual(document["settings_sha256"], adapter.settings_sha256())
         for name, counts in document["models"].items():
             with self.subTest(model=name):
                 self.assertEqual(counts["questions"], 773)
-                self.assertEqual(counts["fit"] + counts["longer"], 773)
-                self.assertEqual(counts["fit_identical_windows"], counts["fit"])
-                self.assertEqual(counts["fit_identical_answers"], counts["fit"])
-                self.assertLessEqual(counts["fit_max_score_difference"], 0.01)
+                self.assertEqual(counts["single_window"] + counts["overflow"], 773)
+                self.assertEqual(counts["single_identical_windows"], counts["single_window"])
+                self.assertEqual(counts["single_identical_answers"], counts["single_window"])
+                self.assertLessEqual(counts["single_max_score_difference"], 0.01)
                 self.assertGreaterEqual(counts["windows"], counts["nir2_windows"])
                 self.assertEqual(counts["device"]["device"], "cuda")
 

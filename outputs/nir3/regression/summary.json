@@ -1,0 +1,1387 @@
+{
+ "schema": "nir3_regression_summary",
+ "adapter_settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+ "nir2_settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+ "runs": "outputs/nir3/regression/runs.json",
+ "runs_sha256": "7d65fa462ed1cf098957cc4c5b494b1a1c6c4719fc6fbd7f5230a182df4d616c",
+ "changed": "an answer differs in text, start, end or emptiness; pairs are distinct (context, question)",
+ "gold_seen": "some gold annotation ends within the part of the context seen by the NIR-2 adapter",
+ "corpora": {
+  "sberquad_val_eval": {
+   "pairs": 8174,
+   "models": {
+    "mbert_squad1": {
+     "answers": {
+      "pairs": {
+       "pairs": 8174,
+       "changed": 30
+      },
+      "single_window": {
+       "pairs": 7793,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 381,
+       "changed": 30
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 362,
+       "changed": 12
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 233,
+       "changed": 12
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 19,
+       "changed": 18
+      },
+      "max_windows": 6
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 680,
+       "source_correct_nir2": 370,
+       "source_correct_nir3": 371,
+       "violations_nir2": 13,
+       "violations_nir3": 13,
+       "violation_kept": 13,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0351,
+       "rate_nir3": 0.035
+      },
+      "DEFER": {
+       "tests": 662,
+       "source_correct_nir2": 402,
+       "source_correct_nir3": 403,
+       "violations_nir2": 16,
+       "violations_nir3": 16,
+       "violation_kept": 16,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0398,
+       "rate_nir3": 0.0397
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct_nir2": 3082,
+       "source_correct_nir3": 3085,
+       "violations_nir2": 282,
+       "violations_nir3": 282,
+       "violation_kept": 281,
+       "violation_removed": 1,
+       "violation_added": 1,
+       "rate_nir2": 0.0915,
+       "rate_nir3": 0.0914
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 13,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 16,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 282,
+       "answer_beyond_nir2_window": 1,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "xlmr_large_squad2": {
+     "answers": {
+      "pairs": {
+       "pairs": 8174,
+       "changed": 3
+      },
+      "single_window": {
+       "pairs": 8008,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 166,
+       "changed": 3
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 165,
+       "changed": 2
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 129,
+       "changed": 2
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 1,
+       "changed": 1
+      },
+      "max_windows": 5
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 680,
+       "source_correct_nir2": 412,
+       "source_correct_nir3": 412,
+       "violations_nir2": 35,
+       "violations_nir3": 35,
+       "violation_kept": 35,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.085,
+       "rate_nir3": 0.085
+      },
+      "DEFER": {
+       "tests": 662,
+       "source_correct_nir2": 403,
+       "source_correct_nir3": 403,
+       "violations_nir2": 22,
+       "violations_nir3": 22,
+       "violation_kept": 22,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0546,
+       "rate_nir3": 0.0546
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct_nir2": 3226,
+       "source_correct_nir3": 3226,
+       "violations_nir2": 294,
+       "violations_nir3": 294,
+       "violation_kept": 294,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0911,
+       "rate_nir3": 0.0911
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 35,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 22,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 294,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "mdeberta_squad2": {
+     "answers": {
+      "pairs": {
+       "pairs": 8174,
+       "changed": 21
+      },
+      "single_window": {
+       "pairs": 7793,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 381,
+       "changed": 21
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 364,
+       "changed": 5
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 217,
+       "changed": 5
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 17,
+       "changed": 16
+      },
+      "max_windows": 5
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 680,
+       "source_correct_nir2": 392,
+       "source_correct_nir3": 393,
+       "violations_nir2": 13,
+       "violations_nir3": 13,
+       "violation_kept": 13,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0332,
+       "rate_nir3": 0.0331
+      },
+      "DEFER": {
+       "tests": 662,
+       "source_correct_nir2": 407,
+       "source_correct_nir3": 408,
+       "violations_nir2": 17,
+       "violations_nir3": 17,
+       "violation_kept": 17,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0418,
+       "rate_nir3": 0.0417
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct_nir2": 3233,
+       "source_correct_nir3": 3238,
+       "violations_nir2": 210,
+       "violations_nir3": 210,
+       "violation_kept": 210,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.065,
+       "rate_nir3": 0.0649
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 13,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 17,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 210,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "mbert_tydiqa": {
+     "answers": {
+      "pairs": {
+       "pairs": 8174,
+       "changed": 31
+      },
+      "single_window": {
+       "pairs": 7793,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 381,
+       "changed": 31
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 362,
+       "changed": 13
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 233,
+       "changed": 13
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 19,
+       "changed": 18
+      },
+      "max_windows": 6
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 680,
+       "source_correct_nir2": 321,
+       "source_correct_nir3": 322,
+       "violations_nir2": 19,
+       "violations_nir3": 19,
+       "violation_kept": 19,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0592,
+       "rate_nir3": 0.059
+      },
+      "DEFER": {
+       "tests": 662,
+       "source_correct_nir2": 344,
+       "source_correct_nir3": 345,
+       "violations_nir2": 25,
+       "violations_nir3": 25,
+       "violation_kept": 25,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0727,
+       "rate_nir3": 0.0725
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct_nir2": 2624,
+       "source_correct_nir3": 2627,
+       "violations_nir2": 277,
+       "violations_nir3": 276,
+       "violation_kept": 274,
+       "violation_removed": 3,
+       "violation_added": 2,
+       "rate_nir2": 0.1056,
+       "rate_nir3": 0.1051
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 19,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 25,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 277,
+       "answer_beyond_nir2_window": 1,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "mdeberta_ctrl": {
+     "answers": {
+      "pairs": {
+       "pairs": 8174,
+       "changed": 23
+      },
+      "single_window": {
+       "pairs": 7793,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 381,
+       "changed": 23
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 364,
+       "changed": 6
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 217,
+       "changed": 6
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 17,
+       "changed": 17
+      },
+      "max_windows": 5
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 680,
+       "source_correct_nir2": 594,
+       "source_correct_nir3": 595,
+       "violations_nir2": 8,
+       "violations_nir3": 8,
+       "violation_kept": 8,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0135,
+       "rate_nir3": 0.0134
+      },
+      "DEFER": {
+       "tests": 662,
+       "source_correct_nir2": 549,
+       "source_correct_nir3": 550,
+       "violations_nir2": 13,
+       "violations_nir3": 13,
+       "violation_kept": 13,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0237,
+       "rate_nir3": 0.0236
+      },
+      "B": {
+       "tests": 5035,
+       "source_correct_nir2": 4122,
+       "source_correct_nir3": 4128,
+       "violations_nir2": 170,
+       "violations_nir3": 170,
+       "violation_kept": 170,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0412,
+       "rate_nir3": 0.0412
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 8,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 13,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 170,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    }
+   }
+  },
+  "xquad_ru": {
+   "pairs": 4371,
+   "models": {
+    "mbert_squad1": {
+     "answers": {
+      "pairs": {
+       "pairs": 4371,
+       "changed": 86
+      },
+      "single_window": {
+       "pairs": 3901,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 470,
+       "changed": 86
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 400,
+       "changed": 24
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 374,
+       "changed": 24
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 70,
+       "changed": 62
+      },
+      "max_windows": 4
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 430,
+       "source_correct_nir2": 259,
+       "source_correct_nir3": 264,
+       "violations_nir2": 17,
+       "violations_nir3": 17,
+       "violation_kept": 17,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0656,
+       "rate_nir3": 0.0644
+      },
+      "DEFER": {
+       "tests": 453,
+       "source_correct_nir2": 270,
+       "source_correct_nir3": 273,
+       "violations_nir2": 14,
+       "violations_nir3": 14,
+       "violation_kept": 14,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0519,
+       "rate_nir3": 0.0513
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct_nir2": 2001,
+       "source_correct_nir3": 2033,
+       "violations_nir2": 214,
+       "violations_nir3": 216,
+       "violation_kept": 214,
+       "violation_removed": 0,
+       "violation_added": 2,
+       "rate_nir2": 0.1069,
+       "rate_nir3": 0.1062
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 17,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 14,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 214,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "xlmr_large_squad2": {
+     "answers": {
+      "pairs": {
+       "pairs": 4371,
+       "changed": 51
+      },
+      "single_window": {
+       "pairs": 4046,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 325,
+       "changed": 51
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 276,
+       "changed": 4
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 147,
+       "changed": 4
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 49,
+       "changed": 47
+      },
+      "max_windows": 3
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 430,
+       "source_correct_nir2": 266,
+       "source_correct_nir3": 270,
+       "violations_nir2": 11,
+       "violations_nir3": 11,
+       "violation_kept": 11,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0414,
+       "rate_nir3": 0.0407
+      },
+      "DEFER": {
+       "tests": 453,
+       "source_correct_nir2": 281,
+       "source_correct_nir3": 284,
+       "violations_nir2": 12,
+       "violations_nir3": 12,
+       "violation_kept": 12,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0427,
+       "rate_nir3": 0.0423
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct_nir2": 2069,
+       "source_correct_nir3": 2096,
+       "violations_nir2": 213,
+       "violations_nir3": 216,
+       "violation_kept": 213,
+       "violation_removed": 0,
+       "violation_added": 3,
+       "rate_nir2": 0.1029,
+       "rate_nir3": 0.1031
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 11,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 12,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 213,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "mdeberta_squad2": {
+     "answers": {
+      "pairs": {
+       "pairs": 4371,
+       "changed": 85
+      },
+      "single_window": {
+       "pairs": 3842,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 529,
+       "changed": 85
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 453,
+       "changed": 17
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 379,
+       "changed": 17
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 76,
+       "changed": 68
+      },
+      "max_windows": 4
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 430,
+       "source_correct_nir2": 262,
+       "source_correct_nir3": 270,
+       "violations_nir2": 7,
+       "violations_nir3": 7,
+       "violation_kept": 7,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0267,
+       "rate_nir3": 0.0259
+      },
+      "DEFER": {
+       "tests": 453,
+       "source_correct_nir2": 266,
+       "source_correct_nir3": 271,
+       "violations_nir2": 13,
+       "violations_nir3": 13,
+       "violation_kept": 13,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0489,
+       "rate_nir3": 0.048
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct_nir2": 1943,
+       "source_correct_nir3": 1978,
+       "violations_nir2": 180,
+       "violations_nir3": 179,
+       "violation_kept": 177,
+       "violation_removed": 3,
+       "violation_added": 2,
+       "rate_nir2": 0.0926,
+       "rate_nir3": 0.0905
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 7,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 13,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 180,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "xlmr_large_sberquad": {
+     "answers": {
+      "pairs": {
+       "pairs": 4371,
+       "changed": 54
+      },
+      "single_window": {
+       "pairs": 4046,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 325,
+       "changed": 54
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 276,
+       "changed": 10
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 147,
+       "changed": 10
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 49,
+       "changed": 44
+      },
+      "max_windows": 3
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 430,
+       "source_correct_nir2": 233,
+       "source_correct_nir3": 234,
+       "violations_nir2": 9,
+       "violations_nir3": 9,
+       "violation_kept": 9,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0386,
+       "rate_nir3": 0.0385
+      },
+      "DEFER": {
+       "tests": 453,
+       "source_correct_nir2": 266,
+       "source_correct_nir3": 267,
+       "violations_nir2": 12,
+       "violations_nir3": 13,
+       "violation_kept": 12,
+       "violation_removed": 0,
+       "violation_added": 1,
+       "rate_nir2": 0.0451,
+       "rate_nir3": 0.0487
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct_nir2": 1874,
+       "source_correct_nir3": 1886,
+       "violations_nir2": 149,
+       "violations_nir3": 151,
+       "violation_kept": 148,
+       "violation_removed": 1,
+       "violation_added": 3,
+       "rate_nir2": 0.0795,
+       "rate_nir3": 0.0801
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 9,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 12,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 149,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "mdeberta_ctrl": {
+     "answers": {
+      "pairs": {
+       "pairs": 4371,
+       "changed": 65
+      },
+      "single_window": {
+       "pairs": 3842,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 529,
+       "changed": 65
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 453,
+       "changed": 13
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 379,
+       "changed": 13
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 76,
+       "changed": 52
+      },
+      "max_windows": 4
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 430,
+       "source_correct_nir2": 238,
+       "source_correct_nir3": 245,
+       "violations_nir2": 7,
+       "violations_nir3": 8,
+       "violation_kept": 7,
+       "violation_removed": 0,
+       "violation_added": 1,
+       "rate_nir2": 0.0294,
+       "rate_nir3": 0.0327
+      },
+      "DEFER": {
+       "tests": 453,
+       "source_correct_nir2": 238,
+       "source_correct_nir3": 240,
+       "violations_nir2": 13,
+       "violations_nir3": 13,
+       "violation_kept": 13,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0546,
+       "rate_nir3": 0.0542
+      },
+      "B": {
+       "tests": 3196,
+       "source_correct_nir2": 1747,
+       "source_correct_nir3": 1776,
+       "violations_nir2": 169,
+       "violations_nir3": 171,
+       "violation_kept": 169,
+       "violation_removed": 0,
+       "violation_added": 2,
+       "rate_nir2": 0.0967,
+       "rate_nir3": 0.0963
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 7,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 13,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 169,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    }
+   }
+  },
+  "E": {
+   "pairs": 54689,
+   "models": {
+    "mbert_squad1": {
+     "answers": {
+      "pairs": {
+       "pairs": 54689,
+       "changed": 198
+      },
+      "single_window": {
+       "pairs": 52329,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 2360,
+       "changed": 198
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 2207,
+       "changed": 54
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 1278,
+       "changed": 54
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 153,
+       "changed": 144
+      },
+      "max_windows": 11
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 4391,
+       "source_correct_nir2": 2402,
+       "source_correct_nir3": 2421,
+       "violations_nir2": 91,
+       "violations_nir3": 91,
+       "violation_kept": 91,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0379,
+       "rate_nir3": 0.0376
+      },
+      "DEFER": {
+       "tests": 4578,
+       "source_correct_nir2": 2809,
+       "source_correct_nir3": 2811,
+       "violations_nir2": 148,
+       "violations_nir3": 147,
+       "violation_kept": 147,
+       "violation_removed": 1,
+       "violation_added": 0,
+       "rate_nir2": 0.0527,
+       "rate_nir3": 0.0523
+      },
+      "B": {
+       "tests": 33647,
+       "source_correct_nir2": 20036,
+       "source_correct_nir3": 20090,
+       "violations_nir2": 1992,
+       "violations_nir3": 1992,
+       "violation_kept": 1987,
+       "violation_removed": 5,
+       "violation_added": 5,
+       "rate_nir2": 0.0994,
+       "rate_nir3": 0.0992
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 91,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 148,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 1992,
+       "answer_beyond_nir2_window": 1,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "xlmr_large_squad2": {
+     "answers": {
+      "pairs": {
+       "pairs": 54689,
+       "changed": 77
+      },
+      "single_window": {
+       "pairs": 53850,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 839,
+       "changed": 77
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 771,
+       "changed": 13
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 501,
+       "changed": 13
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 68,
+       "changed": 64
+      },
+      "max_windows": 10
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 4391,
+       "source_correct_nir2": 2593,
+       "source_correct_nir3": 2601,
+       "violations_nir2": 171,
+       "violations_nir3": 171,
+       "violation_kept": 171,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0659,
+       "rate_nir3": 0.0657
+      },
+      "DEFER": {
+       "tests": 4578,
+       "source_correct_nir2": 3001,
+       "source_correct_nir3": 3003,
+       "violations_nir2": 177,
+       "violations_nir3": 177,
+       "violation_kept": 177,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.059,
+       "rate_nir3": 0.0589
+      },
+      "B": {
+       "tests": 33647,
+       "source_correct_nir2": 21285,
+       "source_correct_nir3": 21304,
+       "violations_nir2": 1858,
+       "violations_nir3": 1863,
+       "violation_kept": 1858,
+       "violation_removed": 0,
+       "violation_added": 5,
+       "rate_nir2": 0.0873,
+       "rate_nir3": 0.0874
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 171,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 177,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 1858,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "mdeberta_squad2": {
+     "answers": {
+      "pairs": {
+       "pairs": 54689,
+       "changed": 146
+      },
+      "single_window": {
+       "pairs": 52307,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 2382,
+       "changed": 146
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 2242,
+       "changed": 19
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 1181,
+       "changed": 19
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 140,
+       "changed": 127
+      },
+      "max_windows": 11
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 4391,
+       "source_correct_nir2": 2516,
+       "source_correct_nir3": 2531,
+       "violations_nir2": 95,
+       "violations_nir3": 95,
+       "violation_kept": 95,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0378,
+       "rate_nir3": 0.0375
+      },
+      "DEFER": {
+       "tests": 4578,
+       "source_correct_nir2": 2954,
+       "source_correct_nir3": 2958,
+       "violations_nir2": 124,
+       "violations_nir3": 124,
+       "violation_kept": 124,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.042,
+       "rate_nir3": 0.0419
+      },
+      "B": {
+       "tests": 33647,
+       "source_correct_nir2": 21135,
+       "source_correct_nir3": 21182,
+       "violations_nir2": 1506,
+       "violations_nir3": 1504,
+       "violation_kept": 1503,
+       "violation_removed": 3,
+       "violation_added": 1,
+       "rate_nir2": 0.0713,
+       "rate_nir3": 0.071
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 95,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 124,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 1506,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    },
+    "mbert_tydiqa": {
+     "answers": {
+      "pairs": {
+       "pairs": 54689,
+       "changed": 191
+      },
+      "single_window": {
+       "pairs": 52329,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 2360,
+       "changed": 191
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 2207,
+       "changed": 45
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 1278,
+       "changed": 45
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 153,
+       "changed": 146
+      },
+      "max_windows": 11
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 4389,
+       "source_correct_nir2": 1988,
+       "source_correct_nir3": 2005,
+       "violations_nir2": 68,
+       "violations_nir3": 68,
+       "violation_kept": 68,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0342,
+       "rate_nir3": 0.0339
+      },
+      "DEFER": {
+       "tests": 4578,
+       "source_correct_nir2": 2323,
+       "source_correct_nir3": 2325,
+       "violations_nir2": 168,
+       "violations_nir3": 168,
+       "violation_kept": 168,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0723,
+       "rate_nir3": 0.0723
+      },
+      "B": {
+       "tests": 33631,
+       "source_correct_nir2": 16548,
+       "source_correct_nir3": 16597,
+       "violations_nir2": 1726,
+       "violations_nir3": 1725,
+       "violation_kept": 1722,
+       "violation_removed": 4,
+       "violation_added": 3,
+       "rate_nir2": 0.1043,
+       "rate_nir3": 0.1039
+      }
+     },
+     "dropped_excluded_tests": 16,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 68,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 168,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 1726,
+       "answer_beyond_nir2_window": 1,
+       "excluded_context_violations": 1,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    }
+   }
+  },
+  "E_A": {
+   "pairs": 26760,
+   "models": {
+    "mdeberta_ctrl": {
+     "answers": {
+      "pairs": {
+       "pairs": 26760,
+       "changed": 55
+      },
+      "single_window": {
+       "pairs": 25500,
+       "changed": 0
+      },
+      "overflow": {
+       "pairs": 1260,
+       "changed": 55
+      },
+      "overflow_gold_seen_by_nir2": {
+       "pairs": 1210,
+       "changed": 9
+      },
+      "overflow_gold_seen_context_cut": {
+       "pairs": 628,
+       "changed": 9
+      },
+      "overflow_gold_not_seen_by_nir2": {
+       "pairs": 50,
+       "changed": 46
+      },
+      "max_windows": 3
+     },
+     "layers": {
+      "ALLOW": {
+       "tests": 2090,
+       "source_correct_nir2": 1765,
+       "source_correct_nir3": 1771,
+       "violations_nir2": 27,
+       "violations_nir3": 27,
+       "violation_kept": 27,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0153,
+       "rate_nir3": 0.0152
+      },
+      "DEFER": {
+       "tests": 2248,
+       "source_correct_nir2": 1834,
+       "source_correct_nir3": 1837,
+       "violations_nir2": 42,
+       "violations_nir3": 42,
+       "violation_kept": 42,
+       "violation_removed": 0,
+       "violation_added": 0,
+       "rate_nir2": 0.0229,
+       "rate_nir3": 0.0229
+      },
+      "B": {
+       "tests": 16332,
+       "source_correct_nir2": 13038,
+       "source_correct_nir3": 13063,
+       "violations_nir2": 606,
+       "violations_nir3": 606,
+       "violation_kept": 605,
+       "violation_removed": 1,
+       "violation_added": 1,
+       "rate_nir2": 0.0465,
+       "rate_nir3": 0.0464
+      }
+     },
+     "dropped_excluded_tests": 0,
+     "nir2_violations_beyond_window": {
+      "ALLOW": {
+       "violations": 27,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "DEFER": {
+       "violations": 42,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      },
+      "B": {
+       "violations": 606,
+       "answer_beyond_nir2_window": 0,
+       "excluded_context_violations": 0,
+       "excluded_context_answer_beyond_nir2_window": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "totals": {
+  "answers": {
+   "pairs/pairs": 308241,
+   "pairs/changed": 1116,
+   "single_window/pairs": 295172,
+   "single_window/changed": 0,
+   "overflow/pairs": 13069,
+   "overflow/changed": 1116,
+   "overflow_gold_seen_by_nir2/pairs": 12112,
+   "overflow_gold_seen_by_nir2/changed": 246,
+   "overflow_gold_seen_context_cut/pairs": 7321,
+   "overflow_gold_seen_context_cut/changed": 246,
+   "overflow_gold_not_seen_by_nir2/pairs": 957,
+   "overflow_gold_not_seen_by_nir2/changed": 870
+  },
+  "nir2_violations_beyond_window": {
+   "ALLOW": {
+    "violations": 591,
+    "answer_beyond_nir2_window": 0,
+    "excluded_context_violations": 0,
+    "excluded_context_answer_beyond_nir2_window": 0
+   },
+   "DEFER": {
+    "violations": 816,
+    "answer_beyond_nir2_window": 0,
+    "excluded_context_violations": 0,
+    "excluded_context_answer_beyond_nir2_window": 0
+   },
+   "B": {
+    "violations": 9846,
+    "answer_beyond_nir2_window": 4,
+    "excluded_context_violations": 1,
+    "excluded_context_answer_beyond_nir2_window": 0
+   }
+  }
+ }
+}

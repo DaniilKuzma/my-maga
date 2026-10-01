@@ -1,0 +1,58 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "xlmr_large_sberquad",
+   "revision": "6cc14366f0cc95428a695d30594a93dd6935d800",
+   "hf_id": "AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru",
+   "files_sha256": {
+    "config.json": "08ad4b29a7621525d370998cad681c83da7ab53a05f9fdc6f1e590ae80fd5e85",
+    "pytorch_model.bin": "154f43c670c33e76b909e3c6c7a9d3d89402579fb6cd1a0414a98d3e165346cd",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "tokenizer.json": "96ef91dd5d1c3b157a0437e85ff1f29d0eb3cf32fd40f863dab45baa5e839fad",
+    "tokenizer_config.json": "ebbeb6f70d221a0ea635fa4f34298683295023342c2440ae58a19ed2e9a2161a",
+    "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+    "README.md": "0178f57d01174ce32b4738117d19869447da98ce575da98df488ffd3f13b33c5"
+   },
+   "settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+   "adapter": "nir3/adapter.py",
+   "adapter_sha256": "9732267f50fbde93c2af80f7ea43d5bb342b7bbd1cf03bdefcfb04b389f3f7ad"
+  },
+  "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+  "input_kind": "suite",
+  "corpus": "xquad_ru",
+  "code": {
+   "nir2/runner.py": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+   "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "861cc428f8e0a42116f5e69a6acec89fe0a020dc7bb83308ca3ed3d8e3595c63",
+ "input_path": "D:/my-maga/outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 907,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 3186,
+   "stopped_by": null,
+   "seconds": 66.85,
+   "peak_ram_mb": 1831.7,
+   "peak_vram_mb": 2903
+  }
+ ],
+ "items": 3196,
+ "pairs": 4093,
+ "predictions_sha256": "84603889a10c9af7f2f7a302a7b5cf1d14fb5ec158225c5fe382f903ab826bdc",
+ "answer_devices": [
+  "cuda"
+ ]
+}

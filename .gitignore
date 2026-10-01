@@ -18,3 +18,7 @@ outputs/nir2/eval/**/suite.jsonl
 # НИР-2, Задача 22: наборы дополнения и производные исходники E_A (хеши — в outputs/nir2/extension/suites/counts.json и addenda манифеста дополнения; воспроизводятся scripts/nir2_extension.py suites)
 outputs/nir2/extension/**/suite.jsonl
 outputs/nir2/extension/suites/sberquad_train_free_a/sources.jsonl
+# НИР-3: кэш предсказаний нового адаптера (воспроизводится scripts/nir3_regression.py runs и далее движком nir3/)
+outputs/nir3/cache/
+# НИР-3, Задача 3: предсказания регрессии адаптера (хеши — в run.json прогонов и outputs/nir3/regression/runs.json)
+outputs/nir3/regression/runs/**/predictions.jsonl

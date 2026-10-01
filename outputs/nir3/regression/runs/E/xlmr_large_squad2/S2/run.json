@@ -1,0 +1,57 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "xlmr_large_squad2",
+   "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+   "hf_id": "deepset/xlm-roberta-large-squad2",
+   "files_sha256": {
+    "config.json": "0629d4b60f84aac3789b4651b142e5c84abd34db0a3ca89c9ed9caf76e45fa1c",
+    "model.safetensors": "576193300af48c0c1094085190d071fc55e22acf336343ca996d63a3839bb957",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "tokenizer_config.json": "febbd9e84f4eed9070d92a4e619dd8ee7f60a4bf26479bd481137e9eb6e3e462",
+    "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+    "README.md": "834a4392f39297e3e7050f098db0131f8da993b215ef0052f5d3027217718ca9"
+   },
+   "settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+   "adapter": "nir3/adapter.py",
+   "adapter_sha256": "9732267f50fbde93c2af80f7ea43d5bb342b7bbd1cf03bdefcfb04b389f3f7ad"
+  },
+  "input_sha256": "0d24af3138172ce217cd8a0478c31881ae38bfb74ffa2a875330a75ca3e6bc58",
+  "input_kind": "suite",
+  "corpus": "sberquad_train_free",
+  "code": {
+   "nir2/runner.py": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+   "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "364ccf7bcf7025c16e4fb134c3468550dd966c111c6935491c25f14932afc6da",
+ "input_path": "D:/my-maga/outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 11790,
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "model_calls": 33647,
+   "stopped_by": null,
+   "seconds": 611.29,
+   "peak_ram_mb": 2335.5,
+   "peak_vram_mb": 2903
+  }
+ ],
+ "items": 33647,
+ "pairs": 45437,
+ "predictions_sha256": "dbe4b6c2b22f58801370aa349a96d516e5528f0c9668356d13884094bb71c57b",
+ "answer_devices": [
+  "cuda"
+ ]
+}

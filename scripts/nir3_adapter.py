@@ -1,8 +1,9 @@
 """Adapter of NIR-3 (PLAN_NIR3.md, Задача 2): its own windows against the adapter of NIR-2.
 
 compare [--device cuda|cpu] — every model of nir3.adapter.NAMES on all questions of the dev part
-    (data/sberquad_val_dev.jsonl) with both adapters on one loaded model: windows (identical to the NIR-2 windows
-    where the context fits, full coverage elsewhere), predicted spans and correctness of the source answer
+    (data/sberquad_val_dev.jsonl) with both adapters on one loaded model: windows and predicted spans of the pairs
+    that fit in one window (no overflow), where both adapters must agree (user decision 01.10.2026); pairs with
+    overflow are only counted here and go to the regression of Задача 3
     -> outputs/nir3/adapter/compare_dev.json. Only counts are written; the dev part is development data.
 """
 from __future__ import annotations
@@ -47,9 +48,9 @@ def nir2_windows(tokenizer, pairs):
 
 
 def fits(windows):
-    """The context is seen whole by the NIR-2 adapter and needs at most two windows: at most max_length context
-    tokens (the installed tokenizer cuts the context there) and at most two windows of this adapter."""
-    return windows[0]["context_tokens"] <= models.SETTINGS["max_length"] and len(windows) <= 2
+    """The tokenizer puts the pair in one window: no overflow (user decision 01.10.2026, research/NIR3.md §10).
+    Only such pairs enter the test of agreement with the NIR-2 adapter."""
+    return len(windows) == 1
 
 
 def same_windows(mine, theirs):
@@ -77,28 +78,28 @@ def compare_model(name, rows, device):
         new += reader.predict(chunk)
         old += models.Reader.predict(reader, chunk)
     seconds = round(time.time() - started, 1)
-    counts = {"questions": len(rows), "fit": 0, "fit_identical_windows": 0, "longer": 0,
+    counts = {"questions": len(rows), "single_window": 0, "single_identical_windows": 0, "overflow": 0,
               "max_windows": max(len(w) for w in grouped), "windows": sum(len(w) for w in grouped),
-              "nir2_windows": sum(len(w) for w in theirs), "fit_identical_answers": 0,
-              "fit_max_score_difference": 0.0, "longer_changed_answers": 0,
-              "source_correct": {"nir2": 0, "nir3": 0}, "longer_source_correct": {"nir2": 0, "nir3": 0}}
+              "nir2_windows": sum(len(w) for w in theirs), "single_identical_answers": 0,
+              "single_max_score_difference": 0.0, "overflow_changed_answers": 0,
+              "source_correct": {"nir2": 0, "nir3": 0}, "overflow_source_correct": {"nir2": 0, "nir3": 0}}
     for row, mine, previous, a, b in zip(rows, grouped, theirs, new, old):
         golds = row["answers"]["text"]
         right = {key: oracle.correct(*oracle.score(answer["text"], golds)) for key, answer in (("nir3", a), ("nir2", b))}
         for key in right:
             counts["source_correct"][key] += right[key]
         if fits(mine):
-            counts["fit"] += 1
-            counts["fit_identical_windows"] += same_windows(mine, previous)
-            counts["fit_identical_answers"] += span(a) == span(b)
+            counts["single_window"] += 1
+            counts["single_identical_windows"] += same_windows(mine, previous)
+            counts["single_identical_answers"] += span(a) == span(b)
             if a["score"] is not None and b["score"] is not None:
-                counts["fit_max_score_difference"] = max(counts["fit_max_score_difference"],
-                                                         round(abs(a["score"] - b["score"]), 4))
+                counts["single_max_score_difference"] = max(counts["single_max_score_difference"],
+                                                            round(abs(a["score"] - b["score"]), 4))
         else:
-            counts["longer"] += 1
-            counts["longer_changed_answers"] += span(a) != span(b)
+            counts["overflow"] += 1
+            counts["overflow_changed_answers"] += span(a) != span(b)
             for key in right:
-                counts["longer_source_correct"][key] += right[key]
+                counts["overflow_source_correct"][key] += right[key]
     return {**counts, "device": models.device_info(device), "seconds": seconds}
 
 
@@ -110,8 +111,9 @@ def compare(device="cuda", path=OUTPUT / "compare_dev.json"):
               "settings": adapter.SETTINGS, "settings_sha256": adapter.settings_sha256(),
               "nir2_settings_sha256": models.settings_sha256(),
               "packages": {p: version(p) for p in ("torch", "transformers", "tokenizers")},
-              "fit": "context of at most max_length tokens and at most two windows: seen whole by the NIR-2 "
-                     "adapter, whose installed tokenizer cuts the context at max_length tokens",
+              "agreement_condition": "the tokenizer puts the pair in one window (no overflow); pairs with overflow "
+                                     "are counted only and go to the regression of Задача 3 (user decision "
+                                     "01.10.2026)",
               "pairs_per_call": PAIRS_PER_CALL, "models": {}}
     for name in adapter.NAMES:
         if not models.record_path(name).exists() or models.verify_files(name):

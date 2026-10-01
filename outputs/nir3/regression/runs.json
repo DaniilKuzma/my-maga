@@ -1,0 +1,457 @@
+{
+ "schema": "nir3_regression_runs",
+ "adapter_settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+ "runs": {
+  "sberquad_val_eval/mbert_squad1/sources": {
+   "corpus": "sberquad_val_eval",
+   "model": "mbert_squad1",
+   "kind": "sources",
+   "input": "data/sberquad_val_eval.jsonl",
+   "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/mbert_squad1/sources",
+   "predictions_sha256": "f117f6fba134eb443dee6a8409eb184ba8190f80df4c56863db097922ee3d60b",
+   "seconds": 24.2,
+   "model_calls": 3139,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 1012
+  },
+  "sberquad_val_eval/mbert_squad1/S2": {
+   "corpus": "sberquad_val_eval",
+   "model": "mbert_squad1",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "input_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/mbert_squad1/S2",
+   "predictions_sha256": "992369d6283bc3b5f7abf8407b34f186ccd74f67719db6ce485728ace0ad6c9c",
+   "seconds": 33.02,
+   "model_calls": 5035,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 1075
+  },
+  "sberquad_val_eval/xlmr_large_squad2/sources": {
+   "corpus": "sberquad_val_eval",
+   "model": "xlmr_large_squad2",
+   "kind": "sources",
+   "input": "data/sberquad_val_eval.jsonl",
+   "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/xlmr_large_squad2/sources",
+   "predictions_sha256": "5c6a29b16f12742c8e4142d768a51b1e84f7e0c5aa53c2e9672b3506943b9850",
+   "seconds": 63.07,
+   "model_calls": 3139,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2556
+  },
+  "sberquad_val_eval/xlmr_large_squad2/S2": {
+   "corpus": "sberquad_val_eval",
+   "model": "xlmr_large_squad2",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "input_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/xlmr_large_squad2/S2",
+   "predictions_sha256": "22a3834f62003c373530ab220c99a52dd5f3875b32773b8e63028dc6063bd304",
+   "seconds": 96.78,
+   "model_calls": 5035,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2574
+  },
+  "sberquad_val_eval/mdeberta_squad2/sources": {
+   "corpus": "sberquad_val_eval",
+   "model": "mdeberta_squad2",
+   "kind": "sources",
+   "input": "data/sberquad_val_eval.jsonl",
+   "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/mdeberta_squad2/sources",
+   "predictions_sha256": "d6a03c5d7428673841a37715b0d0eb9b3ef9cdf693207478738a8918d6764ba2",
+   "seconds": 39.8,
+   "model_calls": 3139,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2574
+  },
+  "sberquad_val_eval/mdeberta_squad2/S2": {
+   "corpus": "sberquad_val_eval",
+   "model": "mdeberta_squad2",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "input_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/mdeberta_squad2/S2",
+   "predictions_sha256": "bc6e1483d6f33b6279b914cc586ed8dfbc35fd7a1dbc81b0cd7ed137af8e7dc8",
+   "seconds": 59.77,
+   "model_calls": 5035,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2618
+  },
+  "sberquad_val_eval/mbert_tydiqa/sources": {
+   "corpus": "sberquad_val_eval",
+   "model": "mbert_tydiqa",
+   "kind": "sources",
+   "input": "data/sberquad_val_eval.jsonl",
+   "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/mbert_tydiqa/sources",
+   "predictions_sha256": "9c08ee24e1c82282a66774d2df2d718567a83e2952347468df2e39384a1ae4e4",
+   "seconds": 21.03,
+   "model_calls": 3139,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2618
+  },
+  "sberquad_val_eval/mbert_tydiqa/S2": {
+   "corpus": "sberquad_val_eval",
+   "model": "mbert_tydiqa",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "input_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/mbert_tydiqa/S2",
+   "predictions_sha256": "e4e71db8e789b8bfba1e2aeb119583e40da0f8780d9e7cb06fe39a2a15120b77",
+   "seconds": 32.47,
+   "model_calls": 5035,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2618
+  },
+  "sberquad_val_eval/mdeberta_ctrl/sources": {
+   "corpus": "sberquad_val_eval",
+   "model": "mdeberta_ctrl",
+   "kind": "sources",
+   "input": "data/sberquad_val_eval.jsonl",
+   "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/mdeberta_ctrl/sources",
+   "predictions_sha256": "bffd965213bd3faea1763c987bbc9ebfeec845e289cfc4426095a49dfb0ca967",
+   "seconds": 39.08,
+   "model_calls": 3139,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2618
+  },
+  "sberquad_val_eval/mdeberta_ctrl/S2": {
+   "corpus": "sberquad_val_eval",
+   "model": "mdeberta_ctrl",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+   "input_sha256": "9a64b9b67e50ac00286903fe10dc900e8f6f525ec194eca50aee22f3de0ed733",
+   "path": "outputs/nir3/regression/runs/sberquad_val_eval/mdeberta_ctrl/S2",
+   "predictions_sha256": "84a7fce4db55502e5f9ab250950d20e4d8a63457a8baf33c2e9b819ac41d7b76",
+   "seconds": 59.84,
+   "model_calls": 5035,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2618
+  },
+  "xquad_ru/mbert_squad1/sources": {
+   "corpus": "xquad_ru",
+   "model": "mbert_squad1",
+   "kind": "sources",
+   "input": "data/xquad_ru.jsonl",
+   "input_sha256": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+   "path": "outputs/nir3/regression/runs/xquad_ru/mbert_squad1/sources",
+   "predictions_sha256": "48c0b75d607a8e3c414450f5fcd76a2b3ca2ece42a8b6c65a51e6d9b49460d28",
+   "seconds": 9.55,
+   "model_calls": 1185,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2618
+  },
+  "xquad_ru/mbert_squad1/S2": {
+   "corpus": "xquad_ru",
+   "model": "mbert_squad1",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+   "path": "outputs/nir3/regression/runs/xquad_ru/mbert_squad1/S2",
+   "predictions_sha256": "1d7bf670f1d20b06871facc24abf20698d4f11015e77134684a54c8a558e3812",
+   "seconds": 22.8,
+   "model_calls": 3186,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2618
+  },
+  "xquad_ru/xlmr_large_squad2/sources": {
+   "corpus": "xquad_ru",
+   "model": "xlmr_large_squad2",
+   "kind": "sources",
+   "input": "data/xquad_ru.jsonl",
+   "input_sha256": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+   "path": "outputs/nir3/regression/runs/xquad_ru/xlmr_large_squad2/sources",
+   "predictions_sha256": "4db455eb9008e026d250304385fb5980193d0d67d9ee455c5ecf32b70299f5c7",
+   "seconds": 27.65,
+   "model_calls": 1185,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2673
+  },
+  "xquad_ru/xlmr_large_squad2/S2": {
+   "corpus": "xquad_ru",
+   "model": "xlmr_large_squad2",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+   "path": "outputs/nir3/regression/runs/xquad_ru/xlmr_large_squad2/S2",
+   "predictions_sha256": "fff6bb9a0b06e3d4cdb07cd7200ca9dc3059d190a15986e86df7903aef6a2b11",
+   "seconds": 67.38,
+   "model_calls": 3186,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2673
+  },
+  "xquad_ru/mdeberta_squad2/sources": {
+   "corpus": "xquad_ru",
+   "model": "mdeberta_squad2",
+   "kind": "sources",
+   "input": "data/xquad_ru.jsonl",
+   "input_sha256": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+   "path": "outputs/nir3/regression/runs/xquad_ru/mdeberta_squad2/sources",
+   "predictions_sha256": "6f3b662467cfc40a8e247150bd188502a2843ff3598a27e756fcba3e1983c9e0",
+   "seconds": 18.12,
+   "model_calls": 1185,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "xquad_ru/mdeberta_squad2/S2": {
+   "corpus": "xquad_ru",
+   "model": "mdeberta_squad2",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+   "path": "outputs/nir3/regression/runs/xquad_ru/mdeberta_squad2/S2",
+   "predictions_sha256": "40beebefb88c75f91184dc22de1ba58b00de6e781f97fbfd1880676a8f64afa9",
+   "seconds": 42.92,
+   "model_calls": 3186,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "xquad_ru/xlmr_large_sberquad/sources": {
+   "corpus": "xquad_ru",
+   "model": "xlmr_large_sberquad",
+   "kind": "sources",
+   "input": "data/xquad_ru.jsonl",
+   "input_sha256": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+   "path": "outputs/nir3/regression/runs/xquad_ru/xlmr_large_sberquad/sources",
+   "predictions_sha256": "decb1f0c4ab873a2ffc254e3d1cb48830f675462fcf8ee367b00f569a9f561c1",
+   "seconds": 27.75,
+   "model_calls": 1185,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "xquad_ru/xlmr_large_sberquad/S2": {
+   "corpus": "xquad_ru",
+   "model": "xlmr_large_sberquad",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+   "path": "outputs/nir3/regression/runs/xquad_ru/xlmr_large_sberquad/S2",
+   "predictions_sha256": "84603889a10c9af7f2f7a302a7b5cf1d14fb5ec158225c5fe382f903ab826bdc",
+   "seconds": 66.85,
+   "model_calls": 3186,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "xquad_ru/mdeberta_ctrl/sources": {
+   "corpus": "xquad_ru",
+   "model": "mdeberta_ctrl",
+   "kind": "sources",
+   "input": "data/xquad_ru.jsonl",
+   "input_sha256": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+   "path": "outputs/nir3/regression/runs/xquad_ru/mdeberta_ctrl/sources",
+   "predictions_sha256": "0abfd46bef7cba8a8abdb8e8ff162174ce32c6639fe97a9e116c22720f4748a6",
+   "seconds": 18.07,
+   "model_calls": 1185,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "xquad_ru/mdeberta_ctrl/S2": {
+   "corpus": "xquad_ru",
+   "model": "mdeberta_ctrl",
+   "kind": "S2",
+   "input": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+   "input_sha256": "a326a9975e307d26bcf92224a35fcca25b105d2cddda27774f29964413a509bd",
+   "path": "outputs/nir3/regression/runs/xquad_ru/mdeberta_ctrl/S2",
+   "predictions_sha256": "fc305610f29f2bf6b82d2d63e2bff5ec0a0b76a8495d1bb7c2bc877a44d3ae51",
+   "seconds": 42.94,
+   "model_calls": 3186,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E/mbert_squad1/sources": {
+   "corpus": "sberquad_train_free",
+   "model": "mbert_squad1",
+   "kind": "sources",
+   "input": "data/sberquad_train_free.jsonl",
+   "input_sha256": "ed799d280d3700bedf6797f413350d10b08e0ca890ac3472656ec3e46330dd08",
+   "path": "outputs/nir3/regression/runs/E/mbert_squad1/sources",
+   "predictions_sha256": "b5f778aa85e5a07a4ce20f2e971d8ede6838f827f8b5dd31bb3dceaba96b1c3f",
+   "seconds": 132.3,
+   "model_calls": 21042,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E/mbert_squad1/S2": {
+   "corpus": "sberquad_train_free",
+   "model": "mbert_squad1",
+   "kind": "S2",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+   "input_sha256": "0d24af3138172ce217cd8a0478c31881ae38bfb74ffa2a875330a75ca3e6bc58",
+   "path": "outputs/nir3/regression/runs/E/mbert_squad1/S2",
+   "predictions_sha256": "df547b8780f5a095198cd2f6f694207aabe0b911803f16f41780ca7a5a379884",
+   "seconds": 209.47,
+   "model_calls": 33647,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E/xlmr_large_squad2/sources": {
+   "corpus": "sberquad_train_free",
+   "model": "xlmr_large_squad2",
+   "kind": "sources",
+   "input": "data/sberquad_train_free.jsonl",
+   "input_sha256": "ed799d280d3700bedf6797f413350d10b08e0ca890ac3472656ec3e46330dd08",
+   "path": "outputs/nir3/regression/runs/E/xlmr_large_squad2/sources",
+   "predictions_sha256": "b0a4b11c59b27f182c0cc897e940acca5b06386d4d0282dad6fdd2c2bf5397c7",
+   "seconds": 386.54,
+   "model_calls": 21042,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E/xlmr_large_squad2/S2": {
+   "corpus": "sberquad_train_free",
+   "model": "xlmr_large_squad2",
+   "kind": "S2",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+   "input_sha256": "0d24af3138172ce217cd8a0478c31881ae38bfb74ffa2a875330a75ca3e6bc58",
+   "path": "outputs/nir3/regression/runs/E/xlmr_large_squad2/S2",
+   "predictions_sha256": "dbe4b6c2b22f58801370aa349a96d516e5528f0c9668356d13884094bb71c57b",
+   "seconds": 611.29,
+   "model_calls": 33647,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E/mdeberta_squad2/sources": {
+   "corpus": "sberquad_train_free",
+   "model": "mdeberta_squad2",
+   "kind": "sources",
+   "input": "data/sberquad_train_free.jsonl",
+   "input_sha256": "ed799d280d3700bedf6797f413350d10b08e0ca890ac3472656ec3e46330dd08",
+   "path": "outputs/nir3/regression/runs/E/mdeberta_squad2/sources",
+   "predictions_sha256": "f0491f07088205e94bbd07cfa2374b1cef4d24831ae60fccc4632de025fd8052",
+   "seconds": 240.45,
+   "model_calls": 21042,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E/mdeberta_squad2/S2": {
+   "corpus": "sberquad_train_free",
+   "model": "mdeberta_squad2",
+   "kind": "S2",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+   "input_sha256": "0d24af3138172ce217cd8a0478c31881ae38bfb74ffa2a875330a75ca3e6bc58",
+   "path": "outputs/nir3/regression/runs/E/mdeberta_squad2/S2",
+   "predictions_sha256": "c6bbe90dc1a224e529b2f3c885fa4ab562c899c1f1d5b891c64bb4dec7e82a01",
+   "seconds": 380.35,
+   "model_calls": 33647,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E/mbert_tydiqa/sources": {
+   "corpus": "sberquad_train_free",
+   "model": "mbert_tydiqa",
+   "kind": "sources",
+   "input": "data/sberquad_train_free.jsonl",
+   "input_sha256": "ed799d280d3700bedf6797f413350d10b08e0ca890ac3472656ec3e46330dd08",
+   "path": "outputs/nir3/regression/runs/E/mbert_tydiqa/sources",
+   "predictions_sha256": "9939be6f6e4fad96ff7390d056d74b26e23edb8e9c7a986283f3958c85fe1536",
+   "seconds": 133.14,
+   "model_calls": 21042,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E/mbert_tydiqa/S2": {
+   "corpus": "sberquad_train_free",
+   "model": "mbert_tydiqa",
+   "kind": "S2",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl",
+   "input_sha256": "0d24af3138172ce217cd8a0478c31881ae38bfb74ffa2a875330a75ca3e6bc58",
+   "path": "outputs/nir3/regression/runs/E/mbert_tydiqa/S2",
+   "predictions_sha256": "be95ab76c48b860a317eb57e44e146692445ae74ba73b12ff699ef9f4e94cbaa",
+   "seconds": 209.36,
+   "model_calls": 33647,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E_A/mdeberta_ctrl/sources": {
+   "corpus": "sberquad_train_free",
+   "model": "mdeberta_ctrl",
+   "kind": "sources",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free_a/sources.jsonl",
+   "input_sha256": "0915b8a8ae02b9f525bcacb7959791236690ae1b8414bdbcee2ec3658417d1c2",
+   "path": "outputs/nir3/regression/runs/E_A/mdeberta_ctrl/sources",
+   "predictions_sha256": "1938bd9ab78d31401f7918e89025014bab191dddedda33ba06576c7c24db4057",
+   "seconds": 122.95,
+   "model_calls": 10428,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  },
+  "E_A/mdeberta_ctrl/S2": {
+   "corpus": "sberquad_train_free",
+   "model": "mdeberta_ctrl",
+   "kind": "S2",
+   "input": "outputs/nir2/extension/suites/sberquad_train_free_a/suite.jsonl",
+   "input_sha256": "1a139a543bd6d8dea7a70b58baaa45b85e9c896f0f38efbdfc5ab5b906bd08ff",
+   "path": "outputs/nir3/regression/runs/E_A/mdeberta_ctrl/S2",
+   "predictions_sha256": "7f8b6c10d9b1fd5aa7dffaf94832659cc1976d097317f236da17c3b5de1ab2b8",
+   "seconds": 187.47,
+   "model_calls": 16332,
+   "devices": [
+    "cuda"
+   ],
+   "peak_vram_mb": 2903
+  }
+ },
+ "gpu_seconds": 3426.4
+}

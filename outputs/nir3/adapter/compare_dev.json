@@ -25,27 +25,27 @@
   "transformers": "5.17.0",
   "tokenizers": "0.23.2"
  },
- "fit": "context of at most max_length tokens and at most two windows: seen whole by the NIR-2 adapter, whose installed tokenizer cuts the context at max_length tokens",
+ "agreement_condition": "the tokenizer puts the pair in one window (no overflow); pairs with overflow are counted only and go to the regression of Задача 3 (user decision 01.10.2026)",
  "pairs_per_call": 16,
  "models": {
   "mbert_squad1": {
    "questions": 773,
-   "fit": 753,
-   "fit_identical_windows": 753,
-   "longer": 20,
+   "single_window": 738,
+   "single_identical_windows": 738,
+   "overflow": 35,
    "max_windows": 4,
    "windows": 816,
    "nir2_windows": 808,
-   "fit_identical_answers": 753,
-   "fit_max_score_difference": 0.0,
-   "longer_changed_answers": 3,
+   "single_identical_answers": 738,
+   "single_max_score_difference": 0.0,
+   "overflow_changed_answers": 3,
    "source_correct": {
     "nir2": 463,
     "nir3": 464
    },
-   "longer_source_correct": {
-    "nir2": 7,
-    "nir3": 8
+   "overflow_source_correct": {
+    "nir2": 14,
+    "nir3": 15
    },
    "device": {
     "device": "cuda",
@@ -59,22 +59,22 @@
   },
   "xlmr_large_squad2": {
    "questions": 773,
-   "fit": 763,
-   "fit_identical_windows": 763,
-   "longer": 10,
+   "single_window": 761,
+   "single_identical_windows": 761,
+   "overflow": 12,
    "max_windows": 3,
    "windows": 789,
    "nir2_windows": 785,
-   "fit_identical_answers": 763,
-   "fit_max_score_difference": 0.0001,
-   "longer_changed_answers": 2,
+   "single_identical_answers": 761,
+   "single_max_score_difference": 0.0001,
+   "overflow_changed_answers": 2,
    "source_correct": {
     "nir2": 498,
     "nir3": 498
    },
-   "longer_source_correct": {
-    "nir2": 4,
-    "nir3": 4
+   "overflow_source_correct": {
+    "nir2": 5,
+    "nir3": 5
    },
    "device": {
     "device": "cuda",
@@ -84,112 +84,25 @@
     "cudnn": 92400,
     "driver": "610.62"
    },
-   "seconds": 28.6
+   "seconds": 28.2
   },
   "mdeberta_squad2": {
    "questions": 773,
-   "fit": 748,
-   "fit_identical_windows": 748,
-   "longer": 25,
+   "single_window": 735,
+   "single_identical_windows": 735,
+   "overflow": 38,
    "max_windows": 4,
    "windows": 819,
    "nir2_windows": 811,
-   "fit_identical_answers": 748,
-   "fit_max_score_difference": 0.0001,
-   "longer_changed_answers": 3,
+   "single_identical_answers": 735,
+   "single_max_score_difference": 0.0001,
+   "overflow_changed_answers": 3,
    "source_correct": {
     "nir2": 490,
     "nir3": 491
    },
-   "longer_source_correct": {
-    "nir2": 11,
-    "nir3": 12
-   },
-   "device": {
-    "device": "cuda",
-    "torch": "2.14.0+cu130",
-    "torch_cuda": "13.0",
-    "gpu": "NVIDIA GeForce RTX 4070",
-    "cudnn": 92400,
-    "driver": "610.62"
-   },
-   "seconds": 18.4
-  },
-  "mbert_tydiqa": {
-   "questions": 773,
-   "fit": 753,
-   "fit_identical_windows": 753,
-   "longer": 20,
-   "max_windows": 4,
-   "windows": 816,
-   "nir2_windows": 808,
-   "fit_identical_answers": 753,
-   "fit_max_score_difference": 0.0,
-   "longer_changed_answers": 3,
-   "source_correct": {
-    "nir2": 401,
-    "nir3": 402
-   },
-   "longer_source_correct": {
-    "nir2": 6,
-    "nir3": 7
-   },
-   "device": {
-    "device": "cuda",
-    "torch": "2.14.0+cu130",
-    "torch_cuda": "13.0",
-    "gpu": "NVIDIA GeForce RTX 4070",
-    "cudnn": 92400,
-    "driver": "610.62"
-   },
-   "seconds": 10.1
-  },
-  "xlmr_large_sberquad": {
-   "questions": 773,
-   "fit": 763,
-   "fit_identical_windows": 763,
-   "longer": 10,
-   "max_windows": 3,
-   "windows": 789,
-   "nir2_windows": 785,
-   "fit_identical_answers": 763,
-   "fit_max_score_difference": 0.0001,
-   "longer_changed_answers": 2,
-   "source_correct": {
-    "nir2": 610,
-    "nir3": 612
-   },
-   "longer_source_correct": {
-    "nir2": 5,
-    "nir3": 7
-   },
-   "device": {
-    "device": "cuda",
-    "torch": "2.14.0+cu130",
-    "torch_cuda": "13.0",
-    "gpu": "NVIDIA GeForce RTX 4070",
-    "cudnn": 92400,
-    "driver": "610.62"
-   },
-   "seconds": 28.7
-  },
-  "mdeberta_ctrl": {
-   "questions": 773,
-   "fit": 748,
-   "fit_identical_windows": 748,
-   "longer": 25,
-   "max_windows": 4,
-   "windows": 819,
-   "nir2_windows": 811,
-   "fit_identical_answers": 748,
-   "fit_max_score_difference": 0.0001,
-   "longer_changed_answers": 3,
-   "source_correct": {
-    "nir2": 604,
-    "nir3": 607
-   },
-   "longer_source_correct": {
-    "nir2": 17,
+   "overflow_source_correct": {
+    "nir2": 19,
     "nir3": 20
    },
    "device": {
@@ -201,6 +114,93 @@
     "driver": "610.62"
    },
    "seconds": 18.2
+  },
+  "mbert_tydiqa": {
+   "questions": 773,
+   "single_window": 738,
+   "single_identical_windows": 738,
+   "overflow": 35,
+   "max_windows": 4,
+   "windows": 816,
+   "nir2_windows": 808,
+   "single_identical_answers": 738,
+   "single_max_score_difference": 0.0,
+   "overflow_changed_answers": 3,
+   "source_correct": {
+    "nir2": 401,
+    "nir3": 402
+   },
+   "overflow_source_correct": {
+    "nir2": 11,
+    "nir3": 12
+   },
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "seconds": 10.0
+  },
+  "xlmr_large_sberquad": {
+   "questions": 773,
+   "single_window": 761,
+   "single_identical_windows": 761,
+   "overflow": 12,
+   "max_windows": 3,
+   "windows": 789,
+   "nir2_windows": 785,
+   "single_identical_answers": 761,
+   "single_max_score_difference": 0.0001,
+   "overflow_changed_answers": 2,
+   "source_correct": {
+    "nir2": 610,
+    "nir3": 612
+   },
+   "overflow_source_correct": {
+    "nir2": 7,
+    "nir3": 9
+   },
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "seconds": 28.6
+  },
+  "mdeberta_ctrl": {
+   "questions": 773,
+   "single_window": 735,
+   "single_identical_windows": 735,
+   "overflow": 38,
+   "max_windows": 4,
+   "windows": 819,
+   "nir2_windows": 811,
+   "single_identical_answers": 735,
+   "single_max_score_difference": 0.0001,
+   "overflow_changed_answers": 3,
+   "source_correct": {
+    "nir2": 604,
+    "nir3": 607
+   },
+   "overflow_source_correct": {
+    "nir2": 28,
+    "nir3": 31
+   },
+   "device": {
+    "device": "cuda",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cudnn": 92400,
+    "driver": "610.62"
+   },
+   "seconds": 18.3
   }
  }
 }
