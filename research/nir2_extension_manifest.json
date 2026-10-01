@@ -448,6 +448,40 @@
    "frozen_sha256": null,
    "revised_sha256": "b525910ba1e93527582077c1ddbfbaf7e0d614e974b4f65c48d24cad555a4729",
    "reason": "new: training of the control model by the frozen protocol settings, quality threshold, negative control of §9.1, registration, window coverage counts"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "rubert_sberquad_descriptive",
+   "decision": "user, 01.10.2026, before Задача 22; the protocol text is not changed",
+   "what": "rubert_sberquad on sberquad_val_eval (sources and the S2 suite of the main experiment) and on xquad_ru (sources and the S2 suite of the main experiment)",
+   "admission": "by the calibration of research/NIR2.md §9.1 done after the result of the control model (Задача 21): the interval of its gap +2.44 [0.10; 4.74] lies above 0, as that of the clean control model +3.35 [1.43; 5.31]; the anchor of a model that saw validation is den4ikai_rubert_large -0.64 [-2.69; 1.44]",
+   "label": "descriptive, admitted by the calibration done after the result of the check on the control model",
+   "excluded_from": [
+    "verdicts В1–В6 of the main experiment and of the extension",
+    "pooled false-alarm shares",
+    "the majority rule over models"
+   ],
+   "review": "its ALLOW violations enter the review packet only if the limit of 600 new tests of the extension is not exceeded; otherwise automatic metrics without review",
+   "not_on": [
+    "sberquad_train_free (it saw SberQuAD train)"
+   ],
+   "runner": "scripts/nir2_run.py --allow-unadmitted (its model.json keeps sberquad_metrics and xquad_metrics false; the main experiment is not revised)",
+   "task": "перед Задачей 22",
+   "recorded_at_utc": "2026-10-01T06:29:28.502899+00:00"
+  },
+  {
+   "kind": "user_decision",
+   "key": "adapter_windows",
+   "decision": "user, 01.10.2026: the adapter is not changed in the extension (comparability with the main experiment and the pilot); Задача 24 records the limitation with the measured numbers per model and corpus (outputs/nir2/extension/window_coverage.json); the fix is the first technical task of NIR-3: own window slicing independent of the library, and a regression run of the sources of both corpora with the number of changed predictions",
+   "task": "перед Задачей 22",
+   "recorded_at_utc": "2026-10-01T06:29:28.502899+00:00"
+  },
+  {
+   "kind": "user_decision",
+   "key": "membership_calibration",
+   "decision": "user, 01.10.2026: the threshold +5 of research/NIR2.md §9.1 fires on the clean control model, the rule was too strict; calibrated picture with two anchors (clean control +3.35 [1.43; 5.31], den4ikai_rubert_large -0.64 [-2.69; 1.44]): xlmr_large_sberquad (-0.37) fits 'saw validation', rubert_sberquad (+2.44 [0.10; 4.74]) fits the clean model; decisions of the main experiment are not revised; in NIR-3 the calibration is a diagnostic with two anchors, not the only admission criterion, and models with a known split are the basis for SberQuAD",
+   "task": "перед Задачей 22",
+   "recorded_at_utc": "2026-10-01T06:29:28.502899+00:00"
   }
  ]
 }
