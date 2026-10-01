@@ -1480,3 +1480,39 @@
 Вопросов к пользователю нет.
 
 До завершения НИР-2 осталось ≈0%
+
+# Дополнение НИР-2 (блок 6 PLAN_NIR2.md): расширенная выборка и контрольная модель
+
+## Задача 20. Протокол расширения и данные — 01.10.2026
+Статус: закрыта
+Сделано:
+- **Данные.** `nir2/extension.py` и `scripts/nir2_extension.py` (`data`, `verify-data`) строят:
+  - корпус E (`data/sberquad_train_free.jsonl`) и его разбиение E_A / E_B по хешу;
+  - данные контрольной модели (`data/ctrl_train.jsonl`, `data/ctrl_sanity.jsonl`);
+  - список совпадений E с TyDi QA для `mbert_tydiqa`;
+  - учёт — `outputs/nir2/extension/data_manifest.json`.
+
+  Данные пересобраны с итоговым кодом, файлы побайтно те же. Тексты E не просматривались.
+- **Протокол** `research/nir2_extension_protocol.md` записан до генератора, обучения и прогонов.
+  - Закреплены revision базовой модели и запасной пары.
+  - Зафиксированы гиперпараметры, порог и расхождение обучения, правило выравнивания ответа (выбрано по счётным данным до обучения), допуск, наборы, правила чтения с В2′ и правилом малого числа событий, разбор и бюджет.
+- **Заморозка.** `scripts/nir2_protocol.py` расширен: `freeze --extension`, `verify --extension`, `revise` (ревизия кода сразу в оба манифеста). Все три изменения кода записаны как `code_revision` в главном манифесте. Манифест дополнения — `research/nir2_extension_manifest.json`.
+- Тесты `tests/test_nir2_extension.py` (10). Раздел `research/NIR2.md` §29.1 и строка в §28, команды в `TESTING.md`.
+
+Не сделано и почему: нет.
+Файлы: `nir2/extension.py`, `scripts/nir2_extension.py`, `scripts/nir2_protocol.py`, `tests/test_nir2_extension.py`, `data/sberquad_train_free.jsonl`, `data/ctrl_train.jsonl`, `data/ctrl_sanity.jsonl`, `outputs/nir2/extension/data_manifest.json`, `research/nir2_extension_protocol.md`, `research/nir2_extension_manifest.json`, `research/nir2_manifest.json` (`addenda`), `research/NIR2.md`, `TESTING.md`, `PLAN_NIR2.md`.
+Ключевые числа:
+- **Train SberQuAD:** 9078 контекстов, ранги 2001+ — 7078; исключены 3086 контекстов validation.
+- **E — 3992 контекста, 21 042 вопроса** (ревизия насчитала 3993 и 21 050). Разница — один контекст HF-validation, чей единственный вопрос совпал с парой из train: в файлы validation он не вошёл, но контекстом validation остаётся.
+- **E_A / E_B:** 1978 / 2014 контекстов, 10 428 / 10 614 вопросов.
+- **Обучение контрольной модели:** 4377 контекстов и 22 355 вопросов; проверочная часть — 254 и 1266. Пересечения с `sberquad_val_eval`, E_A и XQuAD — 0.
+- **Смещения ответов в обучении:** 17 376 точных, 1033 со сдвигом, 2559 отличаются регистром, 1387 без вхождения в контекст.
+- **TyDi QA:** 2 контекста E совпали.
+- **Заморозка:** отпечаток `3f3c86f9…`, 48 файлов кода.
+
+Тесты: 428 OK; `main_experiment.py verify`, `nir2_data.py verify`, `nir2_protocol.py verify`, `verify --extension` (и с `--weights`), `nir2_extension.py verify-data` — intact.
+Вопросы пользователю:
+1. E на один контекст меньше подсчёта ревизии: исключён контекст validation, не попавший в файлы validation. Если его нужно оставить, сообщите до Задачи 22: протокол уже заморожен, такое изменение будет записано в `addenda` как отступление.
+2. Бюджет GPU дополнения — 4 ч. Оценка — около 2 ч при свободной видеокарте и больше 4 ч при занятой игрой. Обучение (Задача 21) лучше запускать на свободной видеокарте.
+
+До завершения дополнения НИР-2 осталось ≈80%

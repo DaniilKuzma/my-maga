@@ -1,0 +1,220 @@
+{
+ "schema": "nir2_extension_data",
+ "task": "Задача 20",
+ "sources": {
+  "train": {
+   "dataset": "kuznetsoffandrey/sberquad",
+   "revision": "deb870ee29b280657470f2c3851e9b23899fdbc3",
+   "file": "sberquad/train-00000-of-00001.parquet",
+   "sha256": "9c0ec202bab5e3a0ebfeb9d09943b88777fa2ddce4feb8f43b4c2e766f3dd095",
+   "url": "https://huggingface.co/datasets/kuznetsoffandrey/sberquad/resolve/deb870ee29b280657470f2c3851e9b23899fdbc3/sberquad/train-00000-of-00001.parquet"
+  },
+  "validation": {
+   "dataset": "kuznetsoffandrey/sberquad",
+   "revision": "deb870ee29b280657470f2c3851e9b23899fdbc3",
+   "file": "sberquad/validation-00000-of-00001.parquet",
+   "sha256": "6a2617d1212cb32e26e5a19f95a3e36a9c89fca8e60f6bcc9fe363ea78610d6f",
+   "url": "https://huggingface.co/datasets/kuznetsoffandrey/sberquad/resolve/deb870ee29b280657470f2c3851e9b23899fdbc3/sberquad/validation-00000-of-00001.parquet"
+  },
+  "test": {
+   "dataset": "kuznetsoffandrey/sberquad",
+   "revision": "deb870ee29b280657470f2c3851e9b23899fdbc3",
+   "file": "sberquad/test-00000-of-00001.parquet",
+   "sha256": "6e92c4d24f2fb2d70d4046237ed8f277b4889b9a424e41eebddf97e3d62f9ac9",
+   "url": "https://huggingface.co/datasets/kuznetsoffandrey/sberquad/resolve/deb870ee29b280657470f2c3851e9b23899fdbc3/sberquad/test-00000-of-00001.parquet"
+  },
+  "xquad": {
+   "dataset": "google/xquad",
+   "revision": "51adfef1c1287aab1d2d91b5bead9bcfb9c68583",
+   "file": "xquad.ru/validation-00000-of-00001.parquet",
+   "sha256": "90034e23fcdf29dbfc589951a160240cbf8e82afcb10995cfaf7e4ea98d10232",
+   "url": "https://huggingface.co/datasets/google/xquad/resolve/51adfef1c1287aab1d2d91b5bead9bcfb9c68583/xquad.ru/validation-00000-of-00001.parquet"
+  }
+ },
+ "corpus_E": {
+  "train": {
+   "questions": 45328,
+   "contexts": 9078
+  },
+  "ranks_2001_plus": 7078,
+  "excluded_by_reference": {
+   "validation": {
+    "exact": 3086,
+    "normalized_only": 0
+   },
+   "sberquad_train_ranks_1_2000": {
+    "exact": 0,
+    "normalized_only": 0
+   },
+   "nir1_data_files": {
+    "exact": 0,
+    "normalized_only": 0
+   },
+   "xquad_ru": {
+    "exact": 0,
+    "normalized_only": 0
+   }
+  },
+  "excluded_contexts": 3086,
+  "contexts": 3992,
+  "questions": 21042,
+  "overlap_with_sberquad_test": {
+   "exact": 6,
+   "normalized_only": 0
+  },
+  "normalized_duplicates_inside": 0,
+  "validation_contexts_not_in_validation_files": 886,
+  "rule": "train contexts at ranks 2001+ of the NIR-1 order, not equal (exactly or after NFC and whitespace collapsing) to a validation context, a context of ranks 1–2000, of the NIR-1 data files or of XQuAD ru; all their train questions"
+ },
+ "split": {
+  "seed": "nir2-ext-split-2026-10-01",
+  "share_A": 0.5,
+  "contexts": {
+   "A": 1978,
+   "B": 2014
+  },
+  "questions": {
+   "A": 10428,
+   "B": 10614
+  },
+  "rule": "A if int(SHA-256(seed + '\\n' + normalised context)[:16], 16) / 2^64 < share_A"
+ },
+ "control_data": {
+  "contexts_by_source": {
+   "ranks_1_2000": 2000,
+   "validation_dev": 617,
+   "E_B": 2014
+  },
+  "contexts_without_train_questions": 0,
+  "removed_close_to_evaluation": 0,
+  "contexts": 4631,
+  "train": {
+   "contexts": 4377,
+   "questions": 22355
+  },
+  "sanity": {
+   "contexts": 254,
+   "questions": 1266,
+   "seed": "nir2-ctrl-sanity-2026-10-01",
+   "share": 0.05
+  },
+  "rule": "train questions of contexts at ranks 1–2000, in the dev part of validation or in E_B, without contexts equal (exactly or normalised) to sberquad_val_eval, E_A or XQuAD contexts; sanity if the hash fraction < share"
+ },
+ "tydiqa_on_E": {
+  "source": {
+   "dataset": "google-research-datasets/tydiqa",
+   "revision": "da78f23f9119363459acbaf46bf89426ff26c259",
+   "files": {
+    "train": [
+     "secondary_task/train-00000-of-00001.parquet",
+     "8139944554bcd89f6c4b167b93c9a63ec44a6d97b8caebe049061f78fcc0e786"
+    ],
+    "validation": [
+     "secondary_task/validation-00000-of-00001.parquet",
+     "38760fbfc8fa4d0765026d56cfbb65a39231ad8cf5afef40f9c962a26bd3f94d"
+    ]
+   }
+  },
+  "russian_passages": 6512,
+  "matches": {
+   "exact": 2
+  },
+  "excluded_contexts_sha256": [
+   "6b4986ea454491d57798b8763260a8ddf34bcc05d8f7b9e90096812e2d7be2d6",
+   "8dc0b5bac1db50756eb0c35bae0c75f644251ce04c0d2ae3f367d3d6d02aa063"
+  ]
+ },
+ "checks": {
+  "E": {
+   "sberquad_val": {
+    "exact": 0,
+    "normalized_only": 0
+   },
+   "xquad_ru": {
+    "exact": 0,
+    "normalized_only": 0
+   },
+   "nir1_data_files": {
+    "exact": 0,
+    "normalized_only": 0
+   }
+  },
+  "ctrl_train": {
+   "sberquad_val_eval": {
+    "exact": 0,
+    "normalized_only": 0
+   },
+   "E_A": {
+    "exact": 0,
+    "normalized_only": 0
+   },
+   "xquad_ru": {
+    "exact": 0,
+    "normalized_only": 0
+   }
+  },
+  "ctrl_sanity": {
+   "sberquad_val_eval": {
+    "exact": 0,
+    "normalized_only": 0
+   },
+   "E_A": {
+    "exact": 0,
+    "normalized_only": 0
+   },
+   "xquad_ru": {
+    "exact": 0,
+    "normalized_only": 0
+   }
+  },
+  "ctrl_train_vs_sanity": {
+   "exact": 0,
+   "normalized_only": 0
+  }
+ },
+ "files": {
+  "E": {
+   "path": "data/sberquad_train_free.jsonl",
+   "sha256": "ed799d280d3700bedf6797f413350d10b08e0ca890ac3472656ec3e46330dd08",
+   "checks": {
+    "questions": 21042,
+    "contexts": 3992,
+    "unique_ids": 21042,
+    "questions_with_answer": 21042,
+    "answers_per_question": {
+     "1": 21042
+    },
+    "questions_with_all_answers_exact": 16411
+   }
+  },
+  "ctrl_train": {
+   "path": "data/ctrl_train.jsonl",
+   "sha256": "f5dc69530d208cfdab6f522e1c1f0a030ce07788b71ca140278c78a417782935",
+   "checks": {
+    "questions": 22355,
+    "contexts": 4377,
+    "unique_ids": 22355,
+    "questions_with_answer": 22355,
+    "answers_per_question": {
+     "1": 22355
+    },
+    "questions_with_all_answers_exact": 17376
+   }
+  },
+  "ctrl_sanity": {
+   "path": "data/ctrl_sanity.jsonl",
+   "sha256": "6ae97686a9a3c7bc7dfead8fcc5af6eef53a1f5166cf1a60a4561a70975fd8b6",
+   "checks": {
+    "questions": 1266,
+    "contexts": 254,
+    "unique_ids": 1266,
+    "questions_with_answer": 1266,
+    "answers_per_question": {
+     "1": 1266
+    },
+    "questions_with_all_answers_exact": 981
+   }
+  }
+ },
+ "code_sha256": "6af8aa0197fe41f74dd8ea58301b1ad32e64984015919993ec382e464ee44d87"
+}

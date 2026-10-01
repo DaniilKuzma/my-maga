@@ -3,6 +3,9 @@
 freeze            — once, before any eval run: hashes of the protocol, code, models, data, settings and environment
                     -> research/nir2_manifest.json (frozen part sealed by frozen_sha256; addenda for later records).
 verify [--weights] — differences between the frozen part and the project; prints "intact" when there are none.
+freeze --extension / verify --extension — the same for the extension of PLAN_NIR2.md block 6
+                    (research/nir2_extension_protocol.md -> research/nir2_extension_manifest.json).
+revise --path P --task T --reason R — record a code revision of P in both manifests.
                     Code may change after the freeze only as a documented revision in the addenda
                     (kind "code_revision": path, frozen and revised SHA-256, reason); definitions and reading rules
                     of the protocol do not change. --weights also hashes the model weight files (several GB).
@@ -23,6 +26,8 @@ from scripts.audit_sberquad import canonical, digest, write_atomic
 
 MANIFEST = ROOT / "research/nir2_manifest.json"
 PROTOCOL = ROOT / "research/nir2_protocol.md"
+EXT_MANIFEST = ROOT / "research/nir2_extension_manifest.json"
+EXT_PROTOCOL = ROOT / "research/nir2_extension_protocol.md"
 DATA = ["data/sberquad_val_eval.jsonl", "data/xquad_ru.jsonl", "data/sberquad_val_dev.jsonl",
         "outputs/nir2/data/manifest.json"]
 CORE = ["scripts/generate_qa.py", "scripts/generate_ext.py", "scripts/check_qa_export.py", "scripts/audit_sberquad.py",
@@ -87,14 +92,55 @@ def frozen_part():
             "nir1_manifest_sha256": digest(nir1_manifest.read_bytes())}
 
 
-def freeze():
-    if MANIFEST.exists():
-        raise SystemExit("the NIR-2 manifest exists; it is frozen once")
-    frozen = frozen_part()
-    document = {"schema": "nir2_manifest", "task": "Задача 10", "frozen_at_utc": datetime.now(timezone.utc).isoformat(),
+def extension_settings():
+    from nir2 import extension
+    return {"main": settings(), "extension": extension.SETTINGS}
+
+
+def extension_data():
+    from nir2 import extension
+    return DATA + [extension.FILES[k] for k in ("E", "ctrl_train", "ctrl_sanity")] + \
+        [extension.DATA_MANIFEST.relative_to(ROOT).as_posix()]
+
+
+def frozen_extension_part():
+    """The frozen part of the extension (PLAN_NIR2.md, block 6; research/nir2_extension_protocol.md)."""
+    main = json.loads(MANIFEST.read_text(encoding="utf8"))
+    return {"protocol_sha256": digest(EXT_PROTOCOL.read_bytes()), "code_sha256": code_hashes(),
+            "models": model_records(), "data_sha256": {p: digest((ROOT / p).read_bytes()) for p in extension_data()},
+            "settings": extension_settings(), "environment": environment(),
+            "nir2_manifest_frozen_sha256": main["frozen_sha256"],
+            "nir1_manifest_sha256": digest((ROOT / "research/main_experiment_manifest.json").read_bytes())}
+
+
+def freeze(extension=False):
+    path = EXT_MANIFEST if extension else MANIFEST
+    if path.exists():
+        raise SystemExit(f"{path.name} exists; it is frozen once")
+    frozen = frozen_extension_part() if extension else frozen_part()
+    document = {"schema": "nir2_extension_manifest" if extension else "nir2_manifest",
+                "task": "Задача 20" if extension else "Задача 10",
+                "frozen_at_utc": datetime.now(timezone.utc).isoformat(),
                 "frozen": frozen, "frozen_sha256": digest(canonical(frozen)), "addenda": []}
-    write_atomic(MANIFEST, json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+    write_atomic(path, json.dumps(document, ensure_ascii=False, indent=1) + "\n")
     return document
+
+
+def revise(path, task, reason, manifests=None):
+    """Record a documented code revision of `path` (relative to the project) in the NIR-2 manifest and, once it is
+    frozen, in the extension manifest: both verify the same code files."""
+    entries = []
+    for manifest in manifests or (MANIFEST, EXT_MANIFEST):
+        if not Path(manifest).exists():
+            continue
+        document = json.loads(Path(manifest).read_text(encoding="utf8"))
+        entry = {"kind": "code_revision", "task": task, "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+                 "path": path, "frozen_sha256": document["frozen"]["code_sha256"].get(path),
+                 "revised_sha256": digest((ROOT / path).read_bytes()), "reason": reason}
+        document["addenda"].append(entry)
+        write_atomic(Path(manifest), json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+        entries.append(Path(manifest).name)
+    return entries
 
 
 def revisions(document):
@@ -109,10 +155,14 @@ def revisions(document):
 def verify(manifest=MANIFEST, weights=False):
     document = json.loads(Path(manifest).read_text(encoding="utf8"))
     frozen, problems = document["frozen"], []
+    extension = document.get("schema") == "nir2_extension_manifest"
     if digest(canonical(frozen)) != document["frozen_sha256"]:
         problems.append("frozen part edited after freezing")
-    if digest(PROTOCOL.read_bytes()) != frozen["protocol_sha256"]:
+    if digest((EXT_PROTOCOL if extension else PROTOCOL).read_bytes()) != frozen["protocol_sha256"]:
         problems.append("protocol changed")
+    if extension and json.loads(MANIFEST.read_text(encoding="utf8"))["frozen_sha256"] != \
+            frozen["nir2_manifest_frozen_sha256"]:
+        problems.append("NIR-2 manifest changed")
     current, revised = code_hashes(), revisions(document)
     for path in sorted(set(current) | set(frozen["code_sha256"])):
         if current.get(path) == frozen["code_sha256"].get(path):
@@ -134,7 +184,7 @@ def verify(manifest=MANIFEST, weights=False):
         for name in frozen["models"]:
             for path in models.verify_files(name):
                 problems.append(f"model file changed: {name}/{path}")
-    if settings() != frozen["settings"]:
+    if (extension_settings() if extension else settings()) != frozen["settings"]:
         problems.append("settings changed")
     now = environment()
     for key in ("python", "requirements_lock_sha256", "requirements_qa_sha256", "generator_models"):
@@ -150,16 +200,24 @@ def verify(manifest=MANIFEST, weights=False):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["freeze", "verify"])
+    cli.add_argument("command", choices=["freeze", "verify", "revise"])
     cli.add_argument("--weights", action="store_true")
+    cli.add_argument("--extension", action="store_true", help="the extension manifest (PLAN_NIR2.md, block 6)")
+    cli.add_argument("--path", help="revise: the changed code file, relative to the project")
+    cli.add_argument("--task", help="revise: the task of the change")
+    cli.add_argument("--reason", help="revise: why the code changed")
     args = cli.parse_args()
     if args.command == "freeze":
-        document = freeze()
+        document = freeze(extension=args.extension)
         print(json.dumps({"frozen_sha256": document["frozen_sha256"], "code_files": len(document["frozen"]["code_sha256"]),
                           "models": sorted(document["frozen"]["models"]),
                           "protocol_sha256": document["frozen"]["protocol_sha256"]}, ensure_ascii=False, indent=1))
+    elif args.command == "revise":
+        if not (args.path and args.task and args.reason):
+            cli.error("revise needs --path, --task and --reason")
+        print(json.dumps(revise(args.path, args.task, args.reason), ensure_ascii=False))
     else:
-        problems = verify(weights=args.weights)
+        problems = verify(EXT_MANIFEST if args.extension else MANIFEST, weights=args.weights)
         print("intact" if not problems else "\n".join(problems))
         sys.exit(1 if problems else 0)
 

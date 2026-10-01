@@ -64,6 +64,15 @@ $F = "time_group_move,argument_group_move,source_group_move,place_group_move,adv
 .venv\Scripts\python.exe scripts/nir2_eval.py conclusions  # Задача 16: вердикты В1–В6 по правилам протокола -> outputs/nir2/eval/conclusions.json
 ```
 
+Дополнение (блок 6 PLAN_NIR2.md): протокол `research/nir2_extension_protocol.md`, заморозка `research/nir2_extension_manifest.json`.
+
+```powershell
+.venv\Scripts\python.exe scripts/nir2_extension.py data          # один раз: корпус E, E_A/E_B, данные контрольной модели -> outputs/nir2/extension/data_manifest.json
+.venv\Scripts\python.exe scripts/nir2_extension.py verify-data   # хеши, правило разбиения, нулевые пересечения: intact
+.venv\Scripts\python.exe scripts/nir2_protocol.py verify --extension [--weights]   # заморозка дополнения: intact
+.venv\Scripts\python.exe scripts/nir2_protocol.py revise --path <файл> --task "Задача N" --reason "..."   # ревизия кода в оба манифеста
+```
+
 Пригодность метода для NER (задачи 17–18, вне главного эксперимента). Корпус FactRuEval-2016 (MIT) клонируется в `.cache/ner/factRuEval-2016` на коммите `dfe96237fce79fde13b2021d1938587e4ea3042e`:
 
 ```powershell
