@@ -21,7 +21,7 @@
   "S2-all"
  ],
  "code_sha256": {
-  "nir3/search.py": "4f0f2c35ff8dcd8d7719bda6f9ef5fcb1dbcc5f3519afa5e7b7e6afb1dbe433e",
+  "nir3/search.py": "6a105b7eac3d358872dc419fd5dac251056994e27b461f2aafc760d94666f285",
   "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
   "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
   "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
@@ -91,7 +91,7 @@
      "divergence": {
       "boundary_shift": 4
      },
-     "seconds": 0.1,
+     "seconds": 0.21,
      "model_calls": 0,
      "cache_hits": 1198
     },
@@ -128,7 +128,7 @@
      "divergence": {
       "boundary_shift": 4
      },
-     "seconds": 0.09,
+     "seconds": 0.21,
      "model_calls": 0,
      "cache_hits": 1198
     },
@@ -172,7 +172,7 @@
      "divergence": {
       "boundary_shift": 14
      },
-     "seconds": 0.47,
+     "seconds": 0.99,
      "model_calls": 0,
      "cache_hits": 1512
     },
@@ -214,7 +214,7 @@
      "divergence": {
       "boundary_shift": 11
      },
-     "seconds": 0.19,
+     "seconds": 0.42,
      "model_calls": 0,
      "cache_hits": 1512
     },
@@ -256,7 +256,7 @@
      "divergence": {
       "boundary_shift": 16
      },
-     "seconds": 0.38,
+     "seconds": 0.8,
      "model_calls": 0,
      "cache_hits": 1966
     }
@@ -345,7 +345,7 @@
      "divergence": {
       "boundary_shift": 4
      },
-     "seconds": 0.1,
+     "seconds": 0.21,
      "model_calls": 0,
      "cache_hits": 1198
     },
@@ -382,7 +382,7 @@
      "divergence": {
       "boundary_shift": 4
      },
-     "seconds": 0.1,
+     "seconds": 0.21,
      "model_calls": 0,
      "cache_hits": 1198
     },
@@ -425,7 +425,7 @@
      "divergence": {
       "boundary_shift": 15
      },
-     "seconds": 0.58,
+     "seconds": 1.24,
      "model_calls": 0,
      "cache_hits": 1591
     },
@@ -467,7 +467,7 @@
      "divergence": {
       "boundary_shift": 10
      },
-     "seconds": 0.22,
+     "seconds": 0.47,
      "model_calls": 0,
      "cache_hits": 1591
     },
@@ -509,7 +509,7 @@
      "divergence": {
       "boundary_shift": 18
      },
-     "seconds": 0.48,
+     "seconds": 1.01,
      "model_calls": 0,
      "cache_hits": 2219
     }
@@ -548,6 +548,6 @@
    }
   }
  },
- "seconds": 169.8,
+ "seconds": 410.9,
  "peak_vram_mb": 0
 }
