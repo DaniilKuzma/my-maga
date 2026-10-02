@@ -12,7 +12,9 @@ Modes (method.md §16.3):
   of the single step is the identity left of L and a shift by the length change right of R — must be untouched
   in the current text, and is replaced by the window of the single-step text. Overlapping windows are refused.
 - R2 — moves come from the enumeration on the current state (row of the state, base = state id); several moves in
-  one sentence, at most R2_MAX_PER_SENTENCE (provisional, fixed by Задача 10 and the protocol).
+  one sentence, at most R2_MAX_PER_SENTENCE (the restriction of method.md §16.3, recorded before Задача 10).
+The decision of a move under the profile of the state (nir3.profiles) is its profile_status; without it, the
+generator's decision (P-base).
 """
 from __future__ import annotations
 
@@ -24,7 +26,7 @@ from scripts.audit_sberquad import canonical, digest
 
 MODES = ("R1", "R2")
 PROFILES = ("P-base", "P-strict")
-R2_MAX_PER_SENTENCE = 2  # provisional value for the tests of Задача 9; fixed by Задача 10 and the protocol
+R2_MAX_PER_SENTENCE = 2  # method.md §16.3, restriction of R2 (recorded 02.10.2026 before the space counts)
 MOVE_FIELDS = ("text", "start", "end", "relation", "token_ids")
 CHECKER_ERRORS = (ValueError, KeyError, TypeError, IndexError)
 
@@ -170,7 +172,8 @@ def move_record(move, step, certificate):
     return {"move_id": move["move_id"], "step": step, "sentence_index": move["sentence_index"],
             "answer_sentence": move["answer_sentence"], "family": move["family"], "position": move["position"],
             "group": {k: move["group"][k] for k in MOVE_FIELDS}, "insertion": move["destination_original_offset"],
-            "status": move["decision"]["status"], "reason_codes": move["decision"]["reason_codes"],
+            "status": move.get("profile_status", move["decision"]["status"]),
+            "reason_codes": move["decision"]["reason_codes"],
             "profile_checks": move.get("profile_checks"), "step_certificate": certificate,
             "step_certificate_sha256": digest(canonical(certificate))}
 
@@ -191,10 +194,16 @@ def window(move, source):
     return begin, end, delta, step
 
 
+def same_profile(state, move):
+    if move.get("profile", state.profile) != state.profile:
+        raise ChainError("the move was decided under another profile")
+
+
 def apply_r1(state, move):
     """R1: a move enumerated on the source, spliced into the current text (research/method.md §16.3)."""
     if state.mode != "R1":
         raise ChainError("apply_r1 needs an R1 state")
+    same_profile(state, move)
     if move["base"] != state.source_sha256:
         raise ChainError("an R1 move must be enumerated on the source")
     if any(m["sentence_index"] == move["sentence_index"] for m in state.moves):
@@ -231,6 +240,7 @@ def apply_r2(state, move, max_per_sentence=R2_MAX_PER_SENTENCE):
     """R2: a move enumerated on the current state (nir3.moves.enumerate_moves(state.row(), base=state.state_id))."""
     if state.mode != "R2":
         raise ChainError("apply_r2 needs an R2 state")
+    same_profile(state, move)
     if move["base"] != state.state_id:
         raise ChainError("an R2 move must be enumerated on the current state")
     if state.sentence_counts().get(move["sentence_index"], 0) >= max_per_sentence:
