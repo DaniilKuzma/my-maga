@@ -1,0 +1,88 @@
+{
+ "schema": "nir3_oracle_dev",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "questions_with_matching_annotation": 587,
+ "signal": "research/method.md §16.8",
+ "code_sha256": {
+  "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+  "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+  "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce"
+ },
+ "models": {
+  "mbert_squad1": {
+   "same_answer": 587,
+   "incorrect_margin_nonnegative": 204,
+   "abstention_scored": 0,
+   "correct_margin_nonnegative": 55,
+   "incorrect_margin_none": 8,
+   "correct_margin_negative": 297,
+   "correct_margin_none": 23,
+   "questions": 587,
+   "device": "cuda",
+   "seconds_predict": 3.7,
+   "seconds_with_signal": 3.7
+  },
+  "xlmr_large_squad2": {
+   "same_answer": 587,
+   "correct_margin_negative": 306,
+   "abstention_scored": 587,
+   "correct_margin_nonnegative": 66,
+   "correct_margin_none": 25,
+   "incorrect_margin_nonnegative": 184,
+   "incorrect_margin_none": 6,
+   "questions": 587,
+   "device": "cuda",
+   "seconds_predict": 11.0,
+   "seconds_with_signal": 10.7
+  },
+  "mdeberta_squad2": {
+   "same_answer": 587,
+   "correct_margin_negative": 315,
+   "abstention_scored": 587,
+   "correct_margin_nonnegative": 78,
+   "incorrect_margin_nonnegative": 194,
+   "questions": 587,
+   "device": "cuda",
+   "seconds_predict": 7.2,
+   "seconds_with_signal": 6.7
+  },
+  "mbert_tydiqa": {
+   "same_answer": 587,
+   "correct_margin_negative": 235,
+   "abstention_scored": 0,
+   "correct_margin_nonnegative": 66,
+   "incorrect_margin_nonnegative": 255,
+   "incorrect_margin_none": 8,
+   "correct_margin_none": 23,
+   "questions": 587,
+   "device": "cuda",
+   "seconds_predict": 3.6,
+   "seconds_with_signal": 3.7
+  },
+  "xlmr_large_sberquad": {
+   "same_answer": 587,
+   "correct_margin_negative": 407,
+   "abstention_scored": 0,
+   "correct_margin_none": 25,
+   "incorrect_margin_nonnegative": 107,
+   "correct_margin_nonnegative": 42,
+   "incorrect_margin_none": 6,
+   "questions": 587,
+   "device": "cuda",
+   "seconds_predict": 10.9,
+   "seconds_with_signal": 10.8
+  },
+  "mdeberta_ctrl": {
+   "same_answer": 587,
+   "correct_margin_negative": 436,
+   "abstention_scored": 0,
+   "incorrect_margin_nonnegative": 119,
+   "correct_margin_nonnegative": 32,
+   "questions": 587,
+   "device": "cuda",
+   "seconds_predict": 6.9,
+   "seconds_with_signal": 6.8
+  }
+ }
+}

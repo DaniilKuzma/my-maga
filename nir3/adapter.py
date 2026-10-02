@@ -103,11 +103,9 @@ class Reader(models.Reader):
     def windows(self, pairs):
         return encode(self.tokenizer, pairs)
 
-    def predict(self, pairs):
-        windows = self.windows(pairs)
-        best, null = [None] * len(pairs), [None] * len(pairs)
+    def logits(self, windows):
+        """(owner, window, start logits, end logits) of every window, in order, batched as in NIR-2."""
         names = [k for k in ("input_ids", "attention_mask", "token_type_ids") if k in windows[0][1]] if windows else []
-        cls = self.tokenizer.cls_token_id
         for begin in range(0, len(windows), self.batch):
             chunk = windows[begin:begin + self.batch]
             batch = {k: self.torch.tensor([w[k] for _, w in chunk], device=self.device) for k in names}
@@ -115,17 +113,36 @@ class Reader(models.Reader):
                 output = self.model(**batch)
             starts, ends = output.start_logits.float().cpu().tolist(), output.end_logits.float().cpu().tolist()
             for row, (owner, window) in enumerate(chunk):
-                span = best_span(starts[row], ends[row], window["sequence_ids"], window["offset_mapping"])
-                if span and (best[owner] is None or span[2] > best[owner][2]):
-                    best[owner] = span
-                ids = window["input_ids"]
-                if cls in ids:
-                    i = ids.index(cls)
-                    score = starts[row][i] + ends[row][i]
-                    null[owner] = score if null[owner] is None else min(null[owner], score)
+                yield owner, window, starts[row], ends[row]
+
+    def predict(self, pairs):
+        return [answer for answer, _ in self.predict_with_signal(pairs)]
+
+    def predict_with_signal(self, pairs, golds=None):
+        """Answers of predict() and, if golds (per pair: [(text, start)] of the reference annotations) are given,
+        the signal of research/method.md §16.8 from the same forward pass: gold score, best competing score of an
+        incorrect answer, abstention score, margin = competing - gold (nir3.signal)."""
+        from nir3 import signal as margins
+        windows = self.windows(pairs)
+        best, null = [None] * len(pairs), [None] * len(pairs)
+        parts = [[] for _ in pairs]
+        cls = self.tokenizer.cls_token_id
+        for owner, window, starts, ends in self.logits(windows):
+            span = best_span(starts, ends, window["sequence_ids"], window["offset_mapping"])
+            if span and (best[owner] is None or span[2] > best[owner][2]):
+                best[owner] = span
+            ids = window["input_ids"]
+            null_score = None
+            if cls in ids:
+                i = ids.index(cls)
+                null_score = starts[i] + ends[i]
+                null[owner] = null_score if null[owner] is None else min(null[owner], null_score)
+            if golds is not None:
+                parts[owner].append(margins.window_signal(starts, ends, window["sequence_ids"], window["offset_mapping"],
+                                                          pairs[owner][0], golds[owner], null_score))
         result = []
-        for (context, _), span, null_score in zip(pairs, best, null):
+        for index, ((context, _), span, null_score) in enumerate(zip(pairs, best, null)):
             answer = models.choose(span, null_score, self.spec["abstains"])
             answer["text"] = "" if answer["empty"] else context[answer["start"]:answer["end"]]
-            result.append(answer)
+            result.append((answer, None if golds is None else margins.combine(parts[index], self.spec["abstains"])))
         return result
