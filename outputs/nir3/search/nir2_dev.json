@@ -1,0 +1,71 @@
+{
+ "schema": "nir3_search_nir2_dev",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "generator": {
+  "options": [
+   "--candidates",
+   "all",
+   "--positions",
+   "clause",
+   "--families",
+   "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+   "--parse-cache",
+   ".cache/parses"
+  ],
+  "manifest_sha256": "e3005008b1f3273f9c203b65c2fc463452b497a89189c1be1bdc9ec45050ee2f",
+  "allowed_export_sha256": "4fa801577f4fcf31d2f8b509495f7a9932254a40c2e5d5e1b04c68a3e79b0f87"
+ },
+ "suite": {
+  "tests": 1161,
+  "allow_layer": 138,
+  "build_errors": 1,
+  "layers": {
+   "ALLOW": 138,
+   "DEFER": 150,
+   "B": 1161
+  },
+  "tests_sha256": "2b16110a48bb17c3b37904337e246bb6cd5d2088dd342793d0aaba8d4bbef061"
+ },
+ "profile": "P-base",
+ "code_sha256": {
+  "nir3/search.py": "4f0f2c35ff8dcd8d7719bda6f9ef5fcb1dbcc5f3519afa5e7b7e6afb1dbe433e",
+  "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+  "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+  "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+  "nir3/chain.py": "ffd150c4a7b0370056534b9831da728d485855fd29b8199ccd889e2a870136a7",
+  "nir3/moves.py": "2c5be39817f62a0129eabead531c15cd211b89a6079824cc531480bcf4759dd0",
+  "nir3/profiles.py": "e122175dd93d4e429181ea7cc35cadbcde09b847b502fb4407ac47ebbe39b13a",
+  "scripts/nir3_search.py": "0b12d4e1d63191918954c24ce8c984918a7863e571a7451f423103548f4d70aa"
+ },
+ "modes": {
+  "R1": {
+   "questions": 773,
+   "questions_searched": 295,
+   "nir2_allow_tests": 138,
+   "s0_answer_sentence_states": 138,
+   "excluded_by_checks": 0,
+   "questions_equal": 773,
+   "questions_equal_up_to_excluded": 773,
+   "states_other_sentences": 555,
+   "failed_checks": {},
+   "nir2_tests_missing_in_s0": [],
+   "s0_states_missing_in_nir2": []
+  },
+  "R2": {
+   "questions": 773,
+   "questions_searched": 295,
+   "nir2_allow_tests": 138,
+   "s0_answer_sentence_states": 138,
+   "excluded_by_checks": 0,
+   "questions_equal": 773,
+   "questions_equal_up_to_excluded": 773,
+   "states_other_sentences": 555,
+   "failed_checks": {},
+   "nir2_tests_missing_in_s0": [],
+   "s0_states_missing_in_nir2": []
+  }
+ },
+ "r1_r2_same_depth1_states": 773,
+ "seconds": 21.4
+}

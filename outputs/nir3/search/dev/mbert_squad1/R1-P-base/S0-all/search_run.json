@@ -1,0 +1,69 @@
+{
+ "schema": "nir3_search_run",
+ "model": {
+  "model": "mbert_squad1",
+  "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+  "hf_id": "salti/bert-base-multilingual-cased-finetuned-squad",
+  "files_sha256": {
+   "config.json": "4b43b1fbd9c272ac0b00fc67f7d34104211280c20ad1e69009385b367fcce4cf",
+   "model.safetensors": "4eb83ac2d061c639ad5f9e1b09e9b663230e419ce85da5288effc5798c814982",
+   "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+   "tokenizer_config.json": "91ac1b72b75113bf4d6ea69cf70932484fc4bc28394a6be4069f10f123293398",
+   "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+   "README.md": "0312c2f99aa9f34e013881381e4594d8a61138260ba3c812fb50b11e9a74caab"
+  },
+  "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3"
+ },
+ "adapter_settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false,
+  "windows": "manual_token_slices"
+ },
+ "adapter_settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+ "device": {
+  "device": "cuda",
+  "torch": "2.14.0+cu130",
+  "torch_cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "cudnn": 92400,
+  "driver": "610.62"
+ },
+ "code_sha256": {
+  "nir3/search.py": "4f0f2c35ff8dcd8d7719bda6f9ef5fcb1dbcc5f3519afa5e7b7e6afb1dbe433e",
+  "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+  "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+  "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+  "nir3/chain.py": "ffd150c4a7b0370056534b9831da728d485855fd29b8199ccd889e2a870136a7",
+  "nir3/moves.py": "2c5be39817f62a0129eabead531c15cd211b89a6079824cc531480bcf4759dd0",
+  "nir3/profiles.py": "e122175dd93d4e429181ea7cc35cadbcde09b847b502fb4407ac47ebbe39b13a",
+  "scripts/nir3_search.py": "0b12d4e1d63191918954c24ce8c984918a7863e571a7451f423103548f4d70aa"
+ },
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "corpus": "sberquad_val_dev",
+ "strategy": "S0",
+ "params": {
+  "depth": 1,
+  "seed": 0
+ },
+ "mode": "R1",
+ "profile": "P-base",
+ "budget": null,
+ "records": 773,
+ "searched": 190,
+ "queries": 425,
+ "source_queries": 773,
+ "seconds": 0.1,
+ "model_calls": 0,
+ "cache_hits": 1198,
+ "peak_vram_mb": 0,
+ "status": "complete",
+ "searches_sha256": "aa98233966c9009aa4f455e36737bdb08bdf8452df032651a87b9bc438d427f1",
+ "states_sha256": "da3f35391c1a93b9b6c88b02854a14cdeda5dfe5d46c5241a01c0980458255ac"
+}
