@@ -1,0 +1,144 @@
+{
+ "schema": "nir3_moves_dev",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "config": {
+  "candidates": "all",
+  "positions": "clause",
+  "families": [
+   "time_group_move",
+   "argument_group_move",
+   "source_group_move",
+   "place_group_move",
+   "adverbial_clause_swap"
+  ],
+  "casing": "strict",
+  "parser_check": "none",
+  "locality": "none"
+ },
+ "code_sha256": {
+  "nir3/moves.py": "2c5be39817f62a0129eabead531c15cd211b89a6079824cc531480bcf4759dd0",
+  "nir1/generator.py": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+  "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+  "nir1/families.py": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c",
+  "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+  "scripts/audit_sberquad.py": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66"
+ },
+ "questions": 773,
+ "eligible_questions": 584,
+ "contexts": 490,
+ "equivalence": {
+  "identical": 773,
+  "ineligible_sources": 189,
+  "different_ids": [],
+  "rule": "moves of the sentence of the first annotation equal Generator.generate candidates (canonical JSON of full records)"
+ },
+ "checker": {
+  "ALLOW": {
+   "passed": 694
+  },
+  "DEFER": {
+   "passed": 828
+  },
+  "REJECT": {
+   "passed": 3816,
+   "not_exportable": 79,
+   "failed": 1
+  }
+ },
+ "checker_errors": {
+  "REJECT/answer_sentence: answer glued to adjacent word": 1
+ },
+ "answers_in_other_sentences": {
+  "kept": 4177
+ },
+ "totals": {
+  "answer_sentence": {
+   "moves": 1241,
+   "allow": 138
+  },
+  "other": {
+   "moves": 4177,
+   "allow": 556
+  }
+ },
+ "per_question": {
+  "count": 584,
+  "sentences": 4.875,
+  "moves": 9.277,
+  "allow": 1.188,
+  "with_allow": 295,
+  "answer_sentence": {
+   "moves": 2.125,
+   "allow": 0.236,
+   "with_allow": 87
+  },
+  "other_sentences": {
+   "moves": 7.152,
+   "allow": 0.952,
+   "with_allow": 265
+  }
+ },
+ "per_context_first_question": {
+  "count": 490,
+  "sentences": 4.931,
+  "moves": 9.398,
+  "allow": 1.173,
+  "with_allow": 244,
+  "answer_sentence": {
+   "moves": 2.137,
+   "allow": 0.216,
+   "with_allow": 66
+  },
+  "other_sentences": {
+   "moves": 7.261,
+   "allow": 0.957,
+   "with_allow": 221
+  }
+ },
+ "per_sentence": {
+  "answer_sentence": {
+   "sentences": 584,
+   "moves": 2.125,
+   "allow": 0.236
+  },
+  "other": {
+   "sentences": 2263,
+   "moves": 1.846,
+   "allow": 0.246
+  }
+ },
+ "allow_by_family": {
+  "answer_sentence": {
+   "argument_group_move": 53,
+   "place_group_move": 25,
+   "source_group_move": 2,
+   "time_group_move": 58
+  },
+  "other": {
+   "adverbial_clause_swap": 4,
+   "argument_group_move": 323,
+   "place_group_move": 46,
+   "source_group_move": 2,
+   "time_group_move": 181
+  }
+ },
+ "allow_by_position": {
+  "answer_sentence": {
+   "after_predicate_block": 34,
+   "before_head": 16,
+   "before_predicate_block": 14,
+   "clause_start": 26,
+   "sentence_start": 48
+  },
+  "other": {
+   "after_predicate_block": 88,
+   "before_head": 56,
+   "before_predicate_block": 42,
+   "clause_start": 132,
+   "clause_swap": 4,
+   "sentence_start": 234
+  }
+ },
+ "seconds": 36.0
+}
