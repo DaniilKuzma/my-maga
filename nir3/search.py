@@ -23,9 +23,17 @@ S1 — random walks from the source to depth D (a generator seeded by the seed a
      asked is queried; stops at the budget, when no state of S(D) is left unasked, or after `tries` consecutive walks
      without a new state;
 S2 — breadth-first search to depth D: the layers in order, the children of each state in the hash order; stops at the
-     budget or when S(D) is traversed.
+     budget or when S(D) is traversed;
+S3 — greedy search by the margin of the reference answer (nir3/signal.py): the new children of the current state are
+     queried in the hash order, the next current state is the first of them by the key (margin undefined, -margin,
+     hash) — states with an undefined margin after all states with a defined one; stops at the budget, at depth D or
+     without new children, the rest of the budget is not spent;
+S4 — beam search of width b with the same key: the new children of the beam (the beam by rank, the children of each
+     state in the hash order, no repeats) are queried, the new beam is the first b of them by the key.
+The rule of S3 and S4 is method.md §16.9 «Правило направленных стратегий» (recorded before any query of S3 and S4).
 S0–S2 do not depend on the answers of the model, so the states are planned first and queried in one ordered batch
-up to the budget (the same states and order as querying one by one). S3 and S4 (Задача 13) are adaptive.
+up to the budget (the same states and order as querying one by one). S3 and S4 are adaptive: they query the
+candidates of one step as one ordered batch and choose after the answers.
 
 Every search queries the model through nir3.oracle.Session (the source outside the budget, the logical count of
 distinct states) and returns the record nir3_search of research/NIR3.md §7.1 and the exports of the violating states.
@@ -39,9 +47,10 @@ from nir2 import oracle as nir2_oracle
 from nir3 import chain, moves as mv, oracle, profiles
 from scripts.audit_sberquad import canonical, digest
 
-STRATEGIES = ("S0", "S1", "S2")
+STRATEGIES = ("S0", "S1", "S2", "S3", "S4")
 # Preliminary parameters; the values for the protocol are chosen on dev in Задача 15 (method.md §16.9).
-DEFAULTS = {"S0": {"depth": 1, "seed": 0}, "S1": {"depth": 3, "seed": 0, "tries": 32}, "S2": {"depth": 3, "seed": 0}}
+DEFAULTS = {"S0": {"depth": 1, "seed": 0}, "S1": {"depth": 3, "seed": 0, "tries": 32}, "S2": {"depth": 3, "seed": 0},
+            "S3": {"depth": 3, "seed": 0}, "S4": {"depth": 3, "seed": 0, "beam": 2}}
 PREDICTION_FIELDS = ("text", "start", "end", "score", "empty")
 SKIP_REASONS = ("excluded_context", "source_incorrect", "no_moves")
 
@@ -246,7 +255,8 @@ class Search:
         return result
 
     def ask(self, states):
-        """Query the states in order (new ones, up to the budget) and record the violations."""
+        """Query the states in order (new ones, up to the budget) and record the violations; returns the given states
+        that are queried now (new or before), in their order."""
         before = set(self.session.queried)
         items = [(s.state_id, s.row()) for s in states if s.state_id not in before]
         self.session.query_many(items)
@@ -259,6 +269,17 @@ class Search:
                 state = by_id[key]
                 self.violations.append(self.violation(state, entry, index + 1))
                 self.states[key] = state
+        return [s for s in states if s.state_id in self.session.queried]
+
+    def rank(self, seed):
+        """The key of method.md §16.9 (S3, S4): margin undefined last, then larger margin first, then the hash order."""
+        def key(state):
+            margin = self.session.queried[state.state_id]["signal"]["margin"]
+            return (margin is None, -margin if margin is not None else 0.0, order_key(seed, state))
+        return key
+
+    def fresh(self, states):
+        return [s for s in states if s.state_id not in self.session.queried]
 
     def violation(self, state, entry, query_index):
         export = state.export(getattr(state, "checks", None))
@@ -269,8 +290,8 @@ class Search:
                 "certificate_sha256": export["chain"]["certificate_sha256"]}
 
 
-def plan_s0(search, params):
-    return ordered(search.expand(search.space.root), params["seed"])
+def plan_s0(search, params, budget):
+    return ordered(search.expand(search.space.root), params["seed"]), None
 
 
 def plan_s1(search, params, budget):
@@ -318,9 +339,46 @@ def plan_s2(search, params, budget):
                 plan.append(child)
                 following.append(child)
                 if budget is not None and len(plan) >= budget:
-                    return plan
+                    return plan, None
         layer = following
-    return plan
+    return plan, None
+
+
+def run_s3(search, params):
+    """Greedy search (method.md §16.9): returns the stop reason, `budget` or `strategy`."""
+    state = search.space.root
+    for _ in range(params["depth"]):
+        candidates = search.fresh(ordered(search.expand(state), params["seed"]))
+        if not candidates:
+            return "strategy"
+        asked = search.ask(candidates)
+        if len(asked) < len(candidates):
+            return "budget"
+        state = min(asked, key=search.rank(params["seed"]))
+    return "strategy"
+
+
+def run_s4(search, params):
+    """Beam search of width params["beam"] (method.md §16.9): returns the stop reason, `budget` or `strategy`."""
+    beam = [search.space.root]
+    for _ in range(params["depth"]):
+        candidates, seen = [], set()
+        for state in beam:
+            for child in search.fresh(ordered(search.expand(state), params["seed"])):
+                if child.state_id not in seen:
+                    seen.add(child.state_id)
+                    candidates.append(child)
+        if not candidates:
+            return "strategy"
+        asked = search.ask(candidates)
+        if len(asked) < len(candidates):
+            return "budget"
+        beam = sorted(asked, key=search.rank(params["seed"]))[:params["beam"]]
+    return "strategy"
+
+
+PLANNED = {"S0": plan_s0, "S1": plan_s1, "S2": plan_s2}
+DIRECTED = {"S3": run_s3, "S4": run_s4}
 
 
 def search_id(corpus, source_sha256, model, strategy, params, mode, profile, budget):
@@ -336,6 +394,8 @@ def run(space, model_oracle, strategy, params=None, budget=None, excluded=False)
     params = {**DEFAULTS[strategy], **(params or {})}
     if strategy == "S0" and params["depth"] != 1:
         raise ValueError("S0 enumerates the states of depth 1")
+    if strategy == "S4" and params["beam"] < 1:
+        raise ValueError("S4 needs a beam width of at least 1")
     source = space.source
     identity = model_oracle.identity
     record = {"schema": "nir3_search",
@@ -357,17 +417,14 @@ def run(space, model_oracle, strategy, params=None, budget=None, excluded=False)
     if not admitted_moves:
         return {**record, **skipped(session, "no_moves", moves)}, {}, []
     search = Search(space, session, params["depth"])
-    stop = None
-    if strategy == "S0":
-        plan = plan_s0(search, params)
-    elif strategy == "S1":
-        plan, stop = plan_s1(search, params, budget)
+    if strategy in PLANNED:
+        plan, stop = PLANNED[strategy](search, params, budget)
+        search.ask(plan)
     else:
-        plan = plan_s2(search, params, budget)
-    search.ask(plan)
+        stop = DIRECTED[strategy](search, params)
     complete = not space.unasked_exists(params["depth"], set(session.queried))
-    stopped_by = "space" if complete else (stop if stop == "tries" else "budget")
-    depth_of = {s.state_id: s.depth for s in plan}
+    stopped_by = "space" if complete else (stop if stop in ("tries", "strategy") else "budget")
+    depth_of = {k: space.representative[k].depth for k in session.order}
     first = search.violations[0] if search.violations else None
     record.update(source_fields(session))
     record.update({

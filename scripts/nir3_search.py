@@ -1,4 +1,4 @@
-"""Search strategies S0–S2 on the dev part (PLAN_NIR3.md, Задача 12; nir3/search.py, research/method.md §16.9).
+"""Search strategies S0–S4 on the dev part (PLAN_NIR3.md, задачи 12–13; nir3/search.py, research/method.md §16.9).
 
 nir2 — S0 against the test set of NIR-2 on the sentence of the answer. The generator of NIR-2 in the configuration
     S2 (scripts/generate_qa.py with the options of scripts/nir2_eval.py) on data/sberquad_val_dev.jsonl ->
@@ -8,10 +8,11 @@ nir2 — S0 against the test set of NIR-2 on the sentence of the answer. The gen
     restricted to moves in the sentence of the answer. The tests of the layer that S0 lacks must be exactly the
     states excluded by the checks of a state (research/method.md §16.3). -> outputs/nir3/search/nir2_dev.json
 dev [--device cuda] — one model (mbert_squad1), profile P-base, modes R1 and R2, depth D = 3, seed 0: S0 without
-    budget and at budget 16, S1 and S2 at budget 16, S2 without budget (full traversal of S(3)); the size of S(3)
+    budget and at budget 16, S1, S2, S3 and S4 (beam 2) at budget 16, S2 without budget (full traversal of S(3));
+    the size of S(3)
     by depth for every question against the count of Задача 10 (scripts/nir3_spaces.py, the same question
     recounted) and the totals of outputs/nir3/spaces/dev.json; runs written as searches.jsonl, states.jsonl and
-    search_run.json (research/NIR3.md §7) under outputs/nir3/search/dev/<model>/<mode>-<profile>/<strategy>-<budget>;
+    search_run.json (research/NIR3.md §7) under outputs/nir3/search/dev/<model>/<mode>-<profile>/<run name>;
     then every configuration again from the cache, in the reverse order of strategies on the same spaces: the files
     must be byte-identical and the model is not called. -> outputs/nir3/search/dev.json (counts only; dev part).
 """
@@ -42,8 +43,8 @@ DEV = "data/sberquad_val_dev.jsonl"
 CORPUS = "sberquad_val_dev"
 PROFILE = "P-base"
 MODEL = "mbert_squad1"
-DEPTH, SEED, BUDGET = 3, 0, 16
-CONFIGS = (("S0", None), ("S0", BUDGET), ("S1", BUDGET), ("S2", BUDGET), ("S2", None))
+DEPTH, SEED, BUDGET, BEAM = 3, 0, 16, 2
+CONFIGS = (("S0", None), ("S0", BUDGET), ("S1", BUDGET), ("S2", BUDGET), ("S3", BUDGET), ("S4", BUDGET), ("S2", None))
 CODE = ("nir3/search.py", "nir3/oracle.py", "nir3/signal.py", "nir3/adapter.py", "nir3/chain.py", "nir3/moves.py",
         "nir3/profiles.py", "scripts/nir3_search.py")
 
@@ -168,7 +169,8 @@ def nir2(path=NIR2_DEV.parent / "nir2_dev.json", limit=None):
 # ---- runs with a model -----------------------------------------------------------------------------------
 
 def run_name(strategy, budget):
-    return f"{strategy}-{'all' if budget is None else f'B{budget}'}"
+    width = f"-b{BEAM}" if strategy == "S4" else ""
+    return f"{strategy}{width}-{'all' if budget is None else f'B{budget}'}"
 
 
 def run_dir(base, mode, strategy, budget, model=MODEL, profile=PROFILE):
@@ -176,7 +178,8 @@ def run_dir(base, mode, strategy, budget, model=MODEL, profile=PROFILE):
 
 
 def params_of(strategy):
-    return {"S0": {"depth": 1, "seed": SEED}}.get(strategy, {"depth": DEPTH, "seed": SEED})
+    return {"S0": {"depth": 1, "seed": SEED},
+            "S4": {"depth": DEPTH, "seed": SEED, "beam": BEAM}}.get(strategy, {"depth": DEPTH, "seed": SEED})
 
 
 def write_run(directory, records, states, manifest):
@@ -219,6 +222,7 @@ def summary_of(records, resources):
             "first_violation_depth": {str(k): v for k, v in sorted(first_depth.items())},
             "queries_to_first_violation": sum(r["queries_to_first_violation"] for r in found),
             "stopped_by": dict(Counter(r["stopped_by"] for r in records)),
+            "budget_left": sum(r["budget"] - r["queries"] for r in searched if r["budget"] is not None),
             "complete": sum(r["space"]["complete"] for r in searched),
             "states_generated": sum(r["space"]["states_generated"] for r in searched),
             "merged": sum(r["space"]["merged"] for r in searched),
