@@ -1,0 +1,114 @@
+{
+ "schema": "nir3_chain_dev",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "questions": 773,
+ "eligible_questions": 584,
+ "depth": 3,
+ "seed": "nir3-chain-dev-2026-10-02",
+ "r2_max_per_sentence": 2,
+ "stress_sample": 1500,
+ "code_sha256": {
+  "nir3/chain.py": "9d2294e15f338c7197f8696cba6c86bcb8b014a3cef9502839df518effeff8de",
+  "nir3/moves.py": "2c5be39817f62a0129eabead531c15cd211b89a6079824cc531480bcf4759dd0",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083"
+ },
+ "r1": {
+  "sets_size_1": 694,
+  "order_independent": 1876,
+  "export_checker_ok": 1876,
+  "answer_tokens_ok": 1876,
+  "sentences_stable_ok": 1874,
+  "direct_same": 3564,
+  "direct_decision_ALLOW": 3564,
+  "sets_size_2": 676,
+  "sets_size_3": 506,
+  "sentences_stable_failed": 2
+ },
+ "stress": {
+  "single_step_rejected_by_checker": 1,
+  "sets_available": 109327,
+  "sets_with_commas": 496,
+  "order_independent": 1996,
+  "checker_ok_with_commas": 496,
+  "composite_comma_edits": 496,
+  "sets_without_commas": 1500,
+  "checker_ok": 1500
+ },
+ "r2": {
+  "stopped_before_depth_1": 289,
+  "states_depth_1": 295,
+  "two_moves_in_one_sentence": 107,
+  "composite_comma_edits": 9,
+  "export_checker_ok": 549,
+  "answer_tokens_ok": 549,
+  "sentences_stable_ok": 549,
+  "states_depth_2": 173,
+  "states_depth_3": 81,
+  "stopped_before_depth_2": 122,
+  "stopped_before_depth_3": 92
+ },
+ "mutation": {
+  "composite_exports": 3432,
+  "depth_ge_2": true,
+  "mutants": {
+   "M01_start_plus_1": {
+    "detected": 3430,
+    "inapplicable": 2
+   },
+   "M02_start_minus_1": {
+    "detected": 3355,
+    "inapplicable": 77
+   },
+   "M03_first_occurrence": {
+    "equivalent": 3404,
+    "detected": 28
+   },
+   "M04_drop_annotation": {
+    "inapplicable": 3432
+   },
+   "M05_duplicate_annotation": {
+    "detected": 3432
+   },
+   "M06_glued_answer": {
+    "detected": 3082,
+    "inapplicable": 350
+   },
+   "M07_unlisted_case_change": {
+    "detected": 3368,
+    "inapplicable": 64
+   },
+   "M08_stray_char_outside": {
+    "detected": 3432
+   },
+   "M09_stray_punct_in_answer": {
+    "detected": 3432
+   },
+   "M10_map_run_overlap": {
+    "detected": 3418,
+    "inapplicable": 14
+   },
+   "M11_map_run_out_of_bounds": {
+    "detected": 3432
+   },
+   "M12_source_hash_ascii": {
+    "detected": 3432
+   },
+   "M13_question_swapped": {
+    "detected": 888,
+    "inapplicable": 2544
+   },
+   "M14_comma_deleted_unlisted": {
+    "detected": 3432
+   },
+   "M15_annotations_reversed": {
+    "inapplicable": 3432
+   },
+   "M16_word_dropped": {
+    "detected": 3261,
+    "inapplicable": 171
+   }
+  }
+ },
+ "seconds": 233.7
+}

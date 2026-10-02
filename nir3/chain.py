@@ -1,0 +1,282 @@
+"""Chain states of NIR-3 (PLAN_NIR3.md, Задача 9; research/method.md §16.2–16.4; contract research/NIR3.md §6).
+
+A state is the source QA row, the current context, the composite character map μ (source index -> current
+index), the source commas deleted and the current commas inserted along the chain, and the history of moves.
+Case changes and mapped answers are derived from the map: κ(i) = (x⁰[i], x^k[μ(i)]) where they differ
+(method.md §8, §16.2). The export of a state is a qa_handoff record that scripts/check_qa_export.py accepts
+without changes; the chain lies in the additional field `chain` (nir3_chain), which the checker does not read.
+
+Modes (method.md §16.3):
+- R1 — moves come from the enumeration on the source (nir3.moves.enumerate_moves); at most one move per sentence.
+  A move is applied by splicing: its window [L, R) of the source — the characters it reads or changes; the map
+  of the single step is the identity left of L and a shift by the length change right of R — must be untouched
+  in the current text, and is replaced by the window of the single-step text. Overlapping windows are refused.
+- R2 — moves come from the enumeration on the current state (row of the state, base = state id); several moves in
+  one sentence, at most R2_MAX_PER_SENTENCE (provisional, fixed by Задача 10 and the protocol).
+"""
+from __future__ import annotations
+
+from nir1.generator import compact_mapping
+from nir2.suite import certificate_sha256
+from scripts import audit_sberquad as engine
+from scripts import check_qa_export
+from scripts.audit_sberquad import canonical, digest
+
+MODES = ("R1", "R2")
+PROFILES = ("P-base", "P-strict")
+R2_MAX_PER_SENTENCE = 2  # provisional value for the tests of Задача 9; fixed by Задача 10 and the protocol
+MOVE_FIELDS = ("text", "start", "end", "relation", "token_ids")
+CHECKER_ERRORS = (ValueError, KeyError, TypeError, IndexError)
+
+
+class ChainError(ValueError):
+    """A move cannot be applied to the state (mode rule, overlapping window, unmapped answer)."""
+
+
+def positions_of(character_map):
+    """{old index: new index} of a character map written as runs."""
+    mapping = {}
+    for run in character_map["runs"]:
+        for old in range(run["source_start"], run["source_end"]):
+            mapping[old] = run["target_start"] + old - run["source_start"]
+    return mapping
+
+
+def edits(punctuation_changes):
+    deleted = [e["source_index"] for e in punctuation_changes or [] if e["change"] == "deleted"]
+    inserted = [e["target_index"] for e in punctuation_changes or [] if e["change"] == "inserted"]
+    return deleted, inserted
+
+
+def step_certificate(step, case, deleted, inserted, before, after):
+    """The certificate of one step relative to the text it was applied to."""
+    certificate = {"character_map": compact_mapping(step), "capitalization_changes": case}
+    if deleted or inserted:
+        certificate["punctuation_changes"] = (
+            [{"change": "deleted", "source_index": i, "char": before[i]} for i in sorted(deleted)]
+            + [{"change": "inserted", "target_index": j, "char": after[j]} for j in sorted(inserted)])
+    return certificate
+
+
+class State:
+    def __init__(self, source, corpus, input_index, mode, profile, context, mapping, deleted, inserted, moves,
+                 parent_state_id=None):
+        if mode not in MODES or profile not in PROFILES:
+            raise ValueError(f"unknown mode {mode} or profile {profile}")
+        self.source, self.corpus, self.input_index = source, corpus, input_index
+        self.mode, self.profile = mode, profile
+        self.context, self.mapping = context, mapping
+        self.deleted, self.inserted = frozenset(deleted), frozenset(inserted)
+        self.moves, self.parent_state_id = tuple(moves), parent_state_id
+        self.source_sha256 = digest(canonical(source))
+        starts = []
+        for text, start in zip(source["answers"]["text"], source["answers"]["answer_start"]):
+            mapped = [mapping.get(i) for i in range(start, start + len(text))]
+            if not mapped or None in mapped or mapped != list(range(mapped[0], mapped[0] + len(mapped))):
+                raise ChainError("an annotation is not mapped contiguously")
+            starts.append(mapped[0])
+        self.starts = starts
+
+    @classmethod
+    def initial(cls, source, corpus, input_index=0, mode="R1", profile="P-base"):
+        n = len(source["context"])
+        return cls(source, corpus, input_index, mode, profile, source["context"], {i: i for i in range(n)}, (), (), ())
+
+    # ---- derived fields ----------------------------------------------------------------------------------
+
+    @property
+    def depth(self):
+        return len(self.moves)
+
+    @property
+    def state_id(self):
+        """research/NIR3.md §6.2: the formula of the NIR-2 test_id (nir2/suite.py)."""
+        return digest(canonical([self.corpus, self.source_sha256, self.context, self.starts]))
+
+    def mapped_answers(self):
+        answers = self.source["answers"]
+        return [{"source_answer_index": k, "status": "MAPPED", "source_text": text, "source_start": start,
+                 "text": self.context[new:new + len(text)], "start": new, "end": new + len(text)}
+                for k, (text, start, new) in enumerate(zip(answers["text"], answers["answer_start"], self.starts))]
+
+    def answers(self):
+        mapped = self.mapped_answers()
+        return {"text": [a["text"] for a in mapped], "answer_start": [a["start"] for a in mapped]}
+
+    def capitalization_changes(self):
+        source = self.source["context"]
+        return [{"source_index": i, "from": source[i], "to": self.context[j]}
+                for i, j in sorted(self.mapping.items()) if self.context[j] != source[i]]
+
+    def punctuation_changes(self):
+        source = self.source["context"]
+        return ([{"change": "deleted", "source_index": i, "char": source[i]} for i in sorted(self.deleted)]
+                + [{"change": "inserted", "target_index": j, "char": self.context[j]} for j in sorted(self.inserted)])
+
+    def certificate(self):
+        certificate = {"character_map": compact_mapping(self.mapping),
+                       "capitalization_changes": self.capitalization_changes()}
+        punctuation = self.punctuation_changes()
+        if punctuation:
+            certificate["punctuation_changes"] = punctuation
+        return certificate
+
+    def row(self):
+        """The QA row of the state: what the model is asked and what the generator enumerates moves on in R2."""
+        return {"context": self.context, "question": self.source["question"], "answers": self.answers()}
+
+    def sentence_counts(self):
+        counts = {}
+        for move in self.moves:
+            counts[move["sentence_index"]] = counts.get(move["sentence_index"], 0) + 1
+        return counts
+
+    # ---- export ------------------------------------------------------------------------------------------
+
+    def export(self, checks=None):
+        """qa_handoff + chain (research/NIR3.md §6.2)."""
+        certificate = self.certificate()
+        mapped = self.mapped_answers()
+        record = {"schema": "qa_handoff", "id": f"{self.input_index}:chain:{self.state_id}",
+                  "input_index": self.input_index, "source": self.source, "source_sha256": self.source_sha256,
+                  "context": self.context, "question": self.source["question"], "answers": self.answers(),
+                  "mapped_answers": mapped, "status": "AUTOMATIC_ALLOW_NOT_SEMANTICALLY_VERIFIED", **certificate}
+        record["chain"] = {
+            "schema": "nir3_chain", "corpus": self.corpus, "state_id": self.state_id,
+            "context_cluster": digest(self.source["context"]), "mode": self.mode, "profile": self.profile,
+            "depth": self.depth, "moves": list(self.moves),
+            "move_set": sorted(m["move_id"] for m in self.moves) if self.mode == "R1" else None,
+            "parent_state_id": self.parent_state_id,
+            "certificate_sha256": certificate_sha256(self.source_sha256, self.source["question"], certificate, mapped),
+            "checks": checks}
+        return record
+
+
+# ---- applying a move -----------------------------------------------------------------------------------
+
+def compose(state, context, step, deleted, inserted, record):
+    """The state after a step: step = {index in state.context: index in context}; deleted — positions of
+    state.context whose comma the step removed; inserted — positions of context of commas the step added."""
+    mapping = {i: step[p] for i, p in state.mapping.items() if p in step}
+    origin = {p: i for i, p in state.mapping.items()}
+    deleted_source = set(state.deleted) | {origin[p] for p in deleted if p in origin}
+    inserted_now = set(inserted) | {step[j] for j in state.inserted if j in step}
+    return State(state.source, state.corpus, state.input_index, state.mode, state.profile, context, mapping,
+                 deleted_source, inserted_now, state.moves + (record,), state.state_id)
+
+
+def move_record(move, step, certificate):
+    """research/NIR3.md §6.1; group and insertion in the coordinates the move was enumerated on."""
+    return {"move_id": move["move_id"], "step": step, "sentence_index": move["sentence_index"],
+            "answer_sentence": move["answer_sentence"], "family": move["family"], "position": move["position"],
+            "group": {k: move["group"][k] for k in MOVE_FIELDS}, "insertion": move["destination_original_offset"],
+            "status": move["decision"]["status"], "reason_codes": move["decision"]["reason_codes"],
+            "profile_checks": move.get("profile_checks"), "step_certificate": certificate,
+            "step_certificate_sha256": digest(canonical(certificate))}
+
+
+def window(move, source):
+    """[L, R) of the source: the characters a single-step move reads or changes, and the length change."""
+    step = positions_of(move["character_map"])
+    after = move["context"]
+    delta = len(after) - len(source)
+    left = [i for i in range(len(source)) if step.get(i) != i]
+    right = [i for i in range(len(source)) if step.get(i) != i + delta]
+    if not left:
+        raise ChainError("the move does not change the text")
+    begin, end = left[0], right[-1] + 1
+    image = set(step.values())
+    if any(j not in image and not begin <= j < end + delta for j in range(len(after))):
+        raise ChainError("an inserted character lies outside the window")
+    return begin, end, delta, step
+
+
+def apply_r1(state, move):
+    """R1: a move enumerated on the source, spliced into the current text (research/method.md §16.3)."""
+    if state.mode != "R1":
+        raise ChainError("apply_r1 needs an R1 state")
+    if move["base"] != state.source_sha256:
+        raise ChainError("an R1 move must be enumerated on the source")
+    if any(m["sentence_index"] == move["sentence_index"] for m in state.moves):
+        raise ChainError("R1 allows one move per sentence")
+    source = state.source["context"]
+    begin, end, delta, single = window(move, source)
+    at = state.mapping.get(begin)
+    if (at is None or any(state.mapping.get(i) != at + i - begin or i in state.deleted for i in range(begin, end))
+            or any(at <= j < at + end - begin for j in state.inserted)
+            or state.context[at:at + end - begin] != source[begin:end]):
+        raise ChainError("the window of the move was changed by another move")
+    current, after = state.context, move["context"]
+    context = current[:at] + after[begin:end + delta] + current[at + end - begin:]
+    step = {}
+    for p in range(len(current)):
+        if p < at:
+            step[p] = p
+        elif p < at + end - begin:
+            q = single.get(begin + p - at)
+            if q is not None:
+                step[p] = at + q - begin
+        else:
+            step[p] = p + delta
+    removed, added = edits(move.get("punctuation_changes"))
+    removed = [at + i - begin for i in removed]
+    added = [at + j - begin for j in added]
+    case = [{"source_index": at + c["source_index"] - begin, "from": c["from"], "to": c["to"]}
+            for c in move["capitalization_changes"]]
+    certificate = step_certificate(step, case, removed, added, current, context)
+    return compose(state, context, step, removed, added, move_record(move, state.depth + 1, certificate))
+
+
+def apply_r2(state, move, max_per_sentence=R2_MAX_PER_SENTENCE):
+    """R2: a move enumerated on the current state (nir3.moves.enumerate_moves(state.row(), base=state.state_id))."""
+    if state.mode != "R2":
+        raise ChainError("apply_r2 needs an R2 state")
+    if move["base"] != state.state_id:
+        raise ChainError("an R2 move must be enumerated on the current state")
+    if state.sentence_counts().get(move["sentence_index"], 0) >= max_per_sentence:
+        raise ChainError("too many moves in one sentence")
+    if move["answers"] is None:
+        raise ChainError("the move does not map every annotation")
+    step = positions_of(move["character_map"])
+    removed, added = edits(move.get("punctuation_changes"))
+    certificate = step_certificate(step, move["capitalization_changes"], removed, added, state.context, move["context"])
+    return compose(state, move["context"], step, removed, added, move_record(move, state.depth + 1, certificate))
+
+
+# ---- checks of a state ---------------------------------------------------------------------------------
+
+def sentence_index_map(parsed):
+    owner = {}
+    for index, sentence in enumerate(parsed["sentences"]):
+        for i in range(sentence["start"], sentence["stop"]):
+            owner[i] = index
+    return owner
+
+
+def sentences_stable(state, source_parsed, parsed):
+    """Every non-space source character mapped by μ lies in the sentence of the same index (method.md §16.3)."""
+    if len(source_parsed["sentences"]) != len(parsed["sentences"]):
+        return False
+    before, now = sentence_index_map(source_parsed), sentence_index_map(parsed)
+    source = state.source["context"]
+    return all(now.get(j) == before[i] for i, j in state.mapping.items() if i in before and not source[i].isspace())
+
+
+def checks(state, parse):
+    """research/NIR3.md §6.2: export_checker, answer_tokens, steps_allowed, sentences_stable (+ the checker's error)."""
+    result = {"steps_allowed": all(m["status"] == "ALLOW" for m in state.moves)}
+    try:
+        check_qa_export.validate(state.export())
+        result["export_checker"], result["checker_error"] = True, None
+    except CHECKER_ERRORS as error:
+        result["export_checker"], result["checker_error"] = False, str(error)
+    parsed = parse.parse(state.context)
+    result["answer_tokens"] = all(
+        engine.validate_answer(state.context, a["text"], a["start"], parsed["tokens"], parsed["sentences"])["status"]
+        == "ELIGIBLE" for a in state.mapped_answers())
+    result["sentences_stable"] = sentences_stable(state, parse.parse(state.source["context"]), parsed)
+    return result
+
+
+def admissible(result):
+    return all(result[k] for k in ("steps_allowed", "export_checker", "answer_tokens", "sentences_stable"))

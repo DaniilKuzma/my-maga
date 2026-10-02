@@ -1,0 +1,159 @@
+"""Chain states of NIR-3 (PLAN_NIR3.md, Задача 9; nir3/chain.py, scripts/nir3_chain.py).
+
+Composition of maps, case changes and comma edits on synthetic steps (checked by the unchanged checker); mode
+rules; on dev questions: every R1 set of ALLOW moves gives the same state in every order, passes the checker and
+equals the direct application of its moves; R2 walks; the mutants of NIR-1 are rejected on composite exports;
+the saved dev run.
+"""
+import importlib.util
+import json
+import unittest
+
+from nir3 import chain
+from nir3 import moves as mv
+from scripts import check_qa_export
+from scripts import nir3_chain as cli
+
+HAS_NATASHA = importlib.util.find_spec("natasha") is not None
+SAVED = cli.OUTPUT / "dev.json"
+SOURCE = {"id": "t1", "context": "Итак, Пётр пришёл домой.", "question": "Кто пришёл домой?",
+          "answers": {"text": ["Пётр"], "answer_start": [6]}}
+
+
+def record(sentence=0):
+    return {"move_id": "m", "step": 1, "sentence_index": sentence, "status": "ALLOW"}
+
+
+class ComposeTest(unittest.TestCase):
+    """method.md §16.2: composite comma lists, case changes, the same checker."""
+
+    def step(self, state, context, step, deleted=(), inserted=()):
+        return chain.compose(state, context, step, list(deleted), list(inserted), record())
+
+    def test_comma_deleted_inserted_and_removed_again(self):
+        state = chain.State.initial(SOURCE, "synthetic")
+        text = SOURCE["context"]
+        # step 1: the source comma at 4 is deleted
+        one = text[:4] + text[5:]
+        state = self.step(state, one, {i: i if i < 4 else i - 1 for i in range(len(text)) if i != 4}, deleted=[4])
+        self.assertEqual(state.deleted, {4})
+        # step 2: a comma is inserted after "Пётр"
+        two = one[:9] + "," + one[9:]
+        state = self.step(state, two, {i: i if i < 9 else i + 1 for i in range(len(one))}, inserted=[9])
+        self.assertEqual((state.deleted, state.inserted), ({4}, {9}))
+        record_two = state.export()
+        self.assertEqual(check_qa_export.validate(record_two), 1)
+        self.assertEqual(record_two["punctuation_changes"],
+                         [{"change": "deleted", "source_index": 4, "char": ","},
+                          {"change": "inserted", "target_index": 9, "char": ","}])
+        # step 3: the inserted comma is deleted again: it is listed nowhere
+        state = self.step(state, one, {i: i if i < 9 else i - 1 for i in range(len(two)) if i != 9}, deleted=[9])
+        self.assertEqual((state.deleted, state.inserted), ({4}, set()))
+        self.assertEqual(check_qa_export.validate(state.export()), 1)
+        self.assertEqual(state.depth, 3)
+
+    def test_case_changes_are_composed_from_the_map(self):
+        state = chain.State.initial(SOURCE, "synthetic")
+        text = SOURCE["context"]
+        lower = "и" + text[1:]
+        state = self.step(state, lower, {i: i for i in range(len(text))})
+        self.assertEqual(state.capitalization_changes(), [{"source_index": 0, "from": "И", "to": "и"}])
+        self.assertEqual(check_qa_export.validate(state.export()), 1)
+        state = self.step(state, text, {i: i for i in range(len(text))})
+        self.assertEqual(state.capitalization_changes(), [])
+
+    def test_broken_composite_is_rejected_by_the_checker(self):
+        state = chain.State.initial(SOURCE, "synthetic")
+        text = SOURCE["context"]
+        one = text[:4] + text[5:]
+        state = self.step(state, one, {i: i if i < 4 else i - 1 for i in range(len(text)) if i != 4}, deleted=[])
+        with self.assertRaises(ValueError):  # the deleted comma is not listed
+            check_qa_export.validate(state.export())
+
+    def test_state_id_is_the_nir2_test_id(self):
+        state = chain.State.initial(SOURCE, "synthetic")
+        self.assertEqual(state.state_id, chain.digest(chain.canonical(
+            ["synthetic", state.source_sha256, SOURCE["context"], [6]])))
+        exported = state.export({"export_checker": True})
+        self.assertEqual(exported["chain"]["schema"], "nir3_chain")
+        self.assertEqual(exported["id"], f"0:chain:{state.state_id}")
+
+
+class ModeTest(unittest.TestCase):
+    def test_mode_rules(self):
+        r1 = chain.State.initial(SOURCE, "synthetic", mode="R1")
+        r2 = chain.State.initial(SOURCE, "synthetic", mode="R2")
+        with self.assertRaises(chain.ChainError):
+            chain.apply_r2(r1, {"base": r1.state_id})
+        with self.assertRaises(chain.ChainError):
+            chain.apply_r1(r2, {"base": r2.source_sha256})
+        with self.assertRaises(chain.ChainError):
+            chain.apply_r1(r1, {"base": "other", "sentence_index": 0})
+        busy = chain.State(SOURCE, "synthetic", 0, "R1", "P-base", SOURCE["context"],
+                           {i: i for i in range(len(SOURCE["context"]))}, (), (), (record(0),))
+        with self.assertRaises(chain.ChainError):
+            chain.apply_r1(busy, {"base": busy.source_sha256, "sentence_index": 0})
+        with self.assertRaises(ValueError):
+            chain.State.initial(SOURCE, "synthetic", mode="R3")
+
+
+@unittest.skipUnless(HAS_NATASHA, "natasha not installed")
+class DevChainTest(unittest.TestCase):
+    """The first 60 questions of the dev part."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parse = mv.parser()
+        rows = [(i, row) for i, row in enumerate(cli.rows_of(cli.DEV)[:60])]
+        cls.rows = [(i, row) for i, row in rows if mv.enumerate_moves(row, cls.parse, sentences=[])["eligible"]]
+        cls.exports = {"r1": [], "r2": []}
+        cls.r1 = cli.r1(cls.rows, cls.parse, cls.exports["r1"])
+        cls.r2 = cli.r2(cls.rows[:15], cls.parse, cls.exports["r2"])
+
+    def test_r1_sets(self):
+        total = sum(v for k, v in self.r1.items() if k.startswith("sets_size_"))
+        self.assertGreater(self.r1["sets_size_2"], 10)
+        self.assertEqual(self.r1["order_independent"], total)
+        self.assertEqual(self.r1["export_checker_ok"], total)
+        self.assertEqual(self.r1["answer_tokens_ok"], total)
+        self.assertEqual(self.r1["direct_same"], sum(int(k[-1]) * v for k, v in self.r1.items() if k.startswith("sets_size_")))
+        self.assertNotIn("direct_different", self.r1)
+
+    def test_r2_walks(self):
+        states = sum(v for k, v in self.r2.items() if k.startswith("states_depth_"))
+        self.assertGreater(states, 5)
+        self.assertEqual(self.r2["export_checker_ok"], states)
+        self.assertNotIn("export_checker_failed", self.r2)
+
+    def test_mutants_are_rejected(self):
+        result = cli.mutation(self.exports["r1"] + self.exports["r2"])
+        detected = sum(c.get("detected", 0) for c in result.values())
+        self.assertGreater(detected, 100)
+        self.assertFalse([name for name, c in result.items() if c.get("missed")])
+
+
+@unittest.skipUnless(SAVED.exists(), "run scripts/nir3_chain.py dev")
+class SavedDevTest(unittest.TestCase):
+    def test_saved_run(self):
+        document = json.loads(SAVED.read_text(encoding="utf8"))
+        r1 = document["r1"]
+        total = sum(v for k, v in r1.items() if k.startswith("sets_size_"))
+        self.assertEqual(r1["order_independent"], total)
+        self.assertEqual(r1["export_checker_ok"], total)
+        self.assertEqual(r1["answer_tokens_ok"], total)
+        self.assertEqual(r1["sentences_stable_ok"] + r1.get("sentences_stable_failed", 0), total)
+        self.assertNotIn("direct_different", r1)
+        stress = document["stress"]
+        self.assertEqual(stress["checker_ok_with_commas"], stress["sets_with_commas"])
+        self.assertEqual(stress["checker_ok"], stress["sets_without_commas"])
+        self.assertGreater(stress["sets_with_commas"], 100)
+        r2 = document["r2"]
+        states = sum(v for k, v in r2.items() if k.startswith("states_depth_"))
+        for key in ("export_checker", "answer_tokens", "sentences_stable"):
+            self.assertEqual(r2[f"{key}_ok"], states)
+        self.assertGreater(r2["two_moves_in_one_sentence"], 0)
+        self.assertFalse([n for n, c in document["mutation"]["mutants"].items() if c.get("missed")])
+
+
+if __name__ == "__main__":
+    unittest.main()
