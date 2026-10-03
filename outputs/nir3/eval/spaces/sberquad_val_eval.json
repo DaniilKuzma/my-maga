@@ -1,0 +1,803 @@
+{
+ "schema": "nir3_eval_spaces",
+ "corpus": "sberquad_val_eval",
+ "file": "data/sberquad_val_eval.jsonl",
+ "file_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+ "depth": 4,
+ "cap": 1000,
+ "questions": 3139,
+ "eligible": 2450,
+ "contexts": 2468,
+ "checker_share": 0.05,
+ "checker_seed": "nir3-checker",
+ "checker_sample_questions": 157,
+ "combos": {
+  "R1|P-base": {
+   "by_depth": {
+    "1": {
+     "states": {
+      "total": 3120,
+      "mean": 0.994,
+      "median": 0,
+      "p90": 3,
+      "p95": 5,
+      "max": 17
+     },
+     "sequences": 3120,
+     "questions_with_states_at_depth": 1276,
+     "questions_over_budget": {
+      "8": 27,
+      "16": 1,
+      "32": 0,
+      "64": 0
+     },
+     "seconds": {
+      "total": 50.2,
+      "mean": 0.016,
+      "p95": 0.0498,
+      "max": 0.3
+     }
+    },
+    "2": {
+     "states": {
+      "total": 6513,
+      "mean": 2.075,
+      "median": 0,
+      "p90": 5,
+      "p95": 9,
+      "max": 123
+     },
+     "sequences": 6786,
+     "questions_with_states_at_depth": 537,
+     "questions_over_budget": {
+      "8": 203,
+      "16": 75,
+      "32": 27,
+      "64": 9
+     },
+     "seconds": {
+      "total": 153.2,
+      "mean": 0.0488,
+      "p95": 0.1779,
+      "max": 4.8
+     }
+    },
+    "3": {
+     "states": {
+      "total": 10085,
+      "mean": 3.213,
+      "median": 0,
+      "p90": 5,
+      "p95": 11,
+      "max": 509
+     },
+     "sequences": 21432,
+     "questions_with_states_at_depth": 194,
+     "questions_over_budget": {
+      "8": 203,
+      "16": 100,
+      "32": 49,
+      "64": 25
+     },
+     "seconds": {
+      "total": 307.4,
+      "mean": 0.0979,
+      "p95": 0.2147,
+      "max": 26.9
+     }
+    },
+    "4": {
+     "states": {
+      "total": 13217,
+      "mean": 4.211,
+      "median": 0,
+      "p90": 5,
+      "p95": 11,
+      "max": 1316
+     },
+     "sequences": 75168,
+     "questions_with_states_at_depth": 55,
+     "questions_over_budget": {
+      "8": 203,
+      "16": 100,
+      "32": 54,
+      "64": 27
+     },
+     "seconds": {
+      "total": 482.6,
+      "mean": 0.1537,
+      "p95": 0.2147,
+      "max": 76.5
+     }
+    }
+   },
+   "expansion_counts": {
+    "checker_failures": 0,
+    "children": 33150,
+    "excluded": 6,
+    "merged": 19933,
+    "refused": 49108
+   },
+   "depth_capped": {},
+   "source_moves": 22355,
+   "admitted_source_moves": 3121,
+   "questions_with_move": 1276,
+   "chain_questions": 537,
+   "naive_sequences": [
+    22355,
+    232685,
+    2529617,
+    34009265
+   ],
+   "admitted_sequences": [
+    3121,
+    9913,
+    31357,
+    106525
+   ],
+   "checker_sample": {
+    "questions": 157,
+    "passed": 240,
+    "failed": 0
+   }
+  },
+  "R1|P-strict": {
+   "by_depth": {
+    "1": {
+     "states": {
+      "total": 2697,
+      "mean": 0.859,
+      "median": 0,
+      "p90": 3,
+      "p95": 4,
+      "max": 16
+     },
+     "sequences": 2697,
+     "questions_with_states_at_depth": 1144,
+     "questions_over_budget": {
+      "8": 21,
+      "16": 0,
+      "32": 0,
+      "64": 0
+     },
+     "seconds": {
+      "total": 291.1,
+      "mean": 0.0928,
+      "p95": 0.1921,
+      "max": 3.8
+     }
+    },
+    "2": {
+     "states": {
+      "total": 5376,
+      "mean": 1.713,
+      "median": 0,
+      "p90": 4,
+      "p95": 9,
+      "max": 123
+     },
+     "sequences": 5358,
+     "questions_with_states_at_depth": 456,
+     "questions_over_budget": {
+      "8": 169,
+      "16": 54,
+      "32": 20,
+      "64": 3
+     },
+     "seconds": {
+      "total": 319.5,
+      "mean": 0.1018,
+      "p95": 0.2039,
+      "max": 3.8
+     }
+    },
+    "3": {
+     "states": {
+      "total": 8057,
+      "mean": 2.567,
+      "median": 0,
+      "p90": 4,
+      "p95": 11,
+      "max": 509
+     },
+     "sequences": 16086,
+     "questions_with_states_at_depth": 156,
+     "questions_over_budget": {
+      "8": 169,
+      "16": 78,
+      "32": 38,
+      "64": 22
+     },
+     "seconds": {
+      "total": 361.5,
+      "mean": 0.1152,
+      "p95": 0.2119,
+      "max": 7.6
+     }
+    },
+    "4": {
+     "states": {
+      "total": 10436,
+      "mean": 3.325,
+      "median": 0,
+      "p90": 4,
+      "p95": 11,
+      "max": 1316
+     },
+     "sequences": 57096,
+     "questions_with_states_at_depth": 46,
+     "questions_over_budget": {
+      "8": 169,
+      "16": 78,
+      "32": 42,
+      "64": 24
+     },
+     "seconds": {
+      "total": 409.8,
+      "mean": 0.1306,
+      "p95": 0.2121,
+      "max": 22.7
+     }
+    }
+   },
+   "expansion_counts": {
+    "checker_failures": 0,
+    "children": 25614,
+    "excluded": 6,
+    "merged": 15178,
+    "refused": 34984
+   },
+   "depth_capped": {},
+   "source_moves": 22355,
+   "admitted_source_moves": 2698,
+   "questions_with_move": 1144,
+   "chain_questions": 456,
+   "naive_sequences": [
+    22355,
+    232685,
+    2529617,
+    34009265
+   ],
+   "admitted_sequences": [
+    2698,
+    8062,
+    24160,
+    81256
+   ],
+   "checker_sample": {
+    "questions": 157,
+    "passed": 199,
+    "failed": 0
+   }
+  },
+  "R1|P-wide": {
+   "by_depth": {
+    "1": {
+     "states": {
+      "total": 6640,
+      "mean": 2.115,
+      "median": 1,
+      "p90": 6,
+      "p95": 8,
+      "max": 27
+     },
+     "sequences": 6640,
+     "questions_with_states_at_depth": 1917,
+     "questions_over_budget": {
+      "8": 121,
+      "16": 12,
+      "32": 0,
+      "64": 0
+     },
+     "seconds": {
+      "total": 69.8,
+      "mean": 0.0222,
+      "p95": 0.0656,
+      "max": 0.6
+     }
+    },
+    "2": {
+     "states": {
+      "total": 19051,
+      "mean": 6.069,
+      "median": 1,
+      "p90": 15,
+      "p95": 27,
+      "max": 274
+     },
+     "sequences": 24822,
+     "questions_with_states_at_depth": 1222,
+     "questions_over_budget": {
+      "8": 604,
+      "16": 313,
+      "32": 118,
+      "64": 34
+     },
+     "seconds": {
+      "total": 388.8,
+      "mean": 0.1239,
+      "p95": 0.4698,
+      "max": 10.0
+     }
+    },
+    "3": {
+     "states": {
+      "total": 39182,
+      "mean": 12.482,
+      "median": 1,
+      "p90": 21,
+      "p95": 45,
+      "max": 1219
+     },
+     "sequences": 120786,
+     "questions_with_states_at_depth": 650,
+     "questions_over_budget": {
+      "8": 604,
+      "16": 403,
+      "32": 217,
+      "64": 122
+     },
+     "seconds": {
+      "total": 1257.9,
+      "mean": 0.4007,
+      "p95": 1.0214,
+      "max": 69.7
+     }
+    },
+    "4": {
+     "states": {
+      "total": 66202,
+      "mean": 21.09,
+      "median": 1,
+      "p90": 23,
+      "p95": 53,
+      "max": 2780
+     },
+     "sequences": 648480,
+     "questions_with_states_at_depth": 284,
+     "questions_over_budget": {
+      "8": 604,
+      "16": 403,
+      "32": 242,
+      "64": 137
+     },
+     "seconds": {
+      "total": 2863.8,
+      "mean": 0.9123,
+      "p95": 1.2289,
+      "max": 232.8
+     }
+    }
+   },
+   "expansion_counts": {
+    "checker_failures": 0,
+    "children": 199935,
+    "excluded": 228,
+    "merged": 133733,
+    "refused": 211730
+   },
+   "depth_capped": {
+    "3": 1
+   },
+   "source_moves": 22355,
+   "admitted_source_moves": 6650,
+   "questions_with_move": 1917,
+   "chain_questions": 1222,
+   "naive_sequences": [
+    22355,
+    232685,
+    2529617,
+    34009265
+   ],
+   "admitted_sequences": [
+    6650,
+    31550,
+    152858,
+    834746
+   ],
+   "checker_sample": {
+    "questions": 157,
+    "passed": 1222,
+    "failed": 0
+   }
+  },
+  "R2|P-base": {
+   "by_depth": {
+    "1": {
+     "states": {
+      "total": 3120,
+      "mean": 0.994,
+      "median": 0,
+      "p90": 3,
+      "p95": 5,
+      "max": 17
+     },
+     "sequences": 3120,
+     "questions_with_states_at_depth": 1276,
+     "questions_over_budget": {
+      "8": 27,
+      "16": 1,
+      "32": 0,
+      "64": 0
+     },
+     "seconds": {
+      "total": 77.6,
+      "mean": 0.0247,
+      "p95": 0.0678,
+      "max": 1.1
+     }
+    },
+    "2": {
+     "states": {
+      "total": 7407,
+      "mean": 2.36,
+      "median": 0,
+      "p90": 6,
+      "p95": 12,
+      "max": 156
+     },
+     "sequences": 9064,
+     "questions_with_states_at_depth": 634,
+     "questions_over_budget": {
+      "8": 232,
+      "16": 87,
+      "32": 34,
+      "64": 9
+     },
+     "seconds": {
+      "total": 878.5,
+      "mean": 0.2799,
+      "p95": 1.2599,
+      "max": 23.4
+     }
+    },
+    "3": {
+     "states": {
+      "total": 13573,
+      "mean": 4.324,
+      "median": 0,
+      "p90": 7,
+      "p95": 15,
+      "max": 768
+     },
+     "sequences": 46409,
+     "questions_with_states_at_depth": 297,
+     "questions_over_budget": {
+      "8": 244,
+      "16": 143,
+      "32": 69,
+      "64": 37
+     },
+     "seconds": {
+      "total": 2433.5,
+      "mean": 0.7752,
+      "p95": 2.738,
+      "max": 93.9
+     }
+    },
+    "4": {
+     "states": {
+      "total": 21821,
+      "mean": 6.952,
+      "median": 0,
+      "p90": 7,
+      "p95": 15,
+      "max": 2188
+     },
+     "sequences": 314593,
+     "questions_with_states_at_depth": 136,
+     "questions_over_budget": {
+      "8": 244,
+      "16": 148,
+      "32": 76,
+      "64": 49
+     },
+     "seconds": {
+      "total": 5227.9,
+      "mean": 1.6655,
+      "p95": 3.5639,
+      "max": 344.6
+     }
+    }
+   },
+   "expansion_counts": {
+    "checker_failures": 0,
+    "children": 73646,
+    "excluded": 6,
+    "merged": 51825,
+    "refused": 7375,
+    "to_source": 614
+   },
+   "depth_capped": {},
+   "source_moves": 22355,
+   "admitted_source_moves": 3121,
+   "questions_with_move": 1276,
+   "chain_questions": 634,
+   "expansions": 16470,
+   "candidates_with_answers": 273721,
+   "admitted_candidates": 81641,
+   "checker_sample": {
+    "questions": 157,
+    "passed": 324,
+    "failed": 0
+   }
+  },
+  "R2|P-strict": {
+   "by_depth": {
+    "1": {
+     "states": {
+      "total": 2697,
+      "mean": 0.859,
+      "median": 0,
+      "p90": 3,
+      "p95": 4,
+      "max": 16
+     },
+     "sequences": 2697,
+     "questions_with_states_at_depth": 1144,
+     "questions_over_budget": {
+      "8": 21,
+      "16": 0,
+      "32": 0,
+      "64": 0
+     },
+     "seconds": {
+      "total": 83.0,
+      "mean": 0.0264,
+      "p95": 0.1093,
+      "max": 0.7
+     }
+    },
+    "2": {
+     "states": {
+      "total": 6038,
+      "mean": 1.924,
+      "median": 0,
+      "p90": 5,
+      "p95": 10,
+      "max": 125
+     },
+     "sequences": 7158,
+     "questions_with_states_at_depth": 539,
+     "questions_over_budget": {
+      "8": 188,
+      "16": 63,
+      "32": 26,
+      "64": 4
+     },
+     "seconds": {
+      "total": 607.3,
+      "mean": 0.1935,
+      "p95": 1.0463,
+      "max": 8.7
+     }
+    },
+    "3": {
+     "states": {
+      "total": 10342,
+      "mean": 3.295,
+      "median": 0,
+      "p90": 5,
+      "p95": 11,
+      "max": 537
+     },
+     "sequences": 33513,
+     "questions_with_states_at_depth": 243,
+     "questions_over_budget": {
+      "8": 199,
+      "16": 112,
+      "32": 52,
+      "64": 28
+     },
+     "seconds": {
+      "total": 1502.2,
+      "mean": 0.4786,
+      "p95": 2.2175,
+      "max": 46.8
+     }
+    },
+    "4": {
+     "states": {
+      "total": 15425,
+      "mean": 4.914,
+      "median": 0,
+      "p90": 5,
+      "p95": 11,
+      "max": 1481
+     },
+     "sequences": 208993,
+     "questions_with_states_at_depth": 106,
+     "questions_over_budget": {
+      "8": 199,
+      "16": 116,
+      "32": 61,
+      "64": 40
+     },
+     "seconds": {
+      "total": 2890.8,
+      "mean": 0.9209,
+      "p95": 2.5706,
+      "max": 191.0
+     }
+    }
+   },
+   "expansion_counts": {
+    "checker_failures": 0,
+    "children": 51028,
+    "excluded": 6,
+    "merged": 35603,
+    "refused": 3806,
+    "to_source": 537
+   },
+   "depth_capped": {},
+   "source_moves": 22355,
+   "admitted_source_moves": 2698,
+   "questions_with_move": 1144,
+   "chain_questions": 539,
+   "expansions": 13239,
+   "candidates_with_answers": 212085,
+   "admitted_candidates": 55377,
+   "checker_sample": {
+    "questions": 157,
+    "passed": 257,
+    "failed": 0
+   }
+  },
+  "R2|P-wide": {
+   "by_depth": {
+    "1": {
+     "states": {
+      "total": 6640,
+      "mean": 2.115,
+      "median": 1,
+      "p90": 6,
+      "p95": 8,
+      "max": 27
+     },
+     "sequences": 6640,
+     "questions_with_states_at_depth": 1917,
+     "questions_over_budget": {
+      "8": 121,
+      "16": 12,
+      "32": 0,
+      "64": 0
+     },
+     "seconds": {
+      "total": 72.6,
+      "mean": 0.0231,
+      "p95": 0.0768,
+      "max": 0.7
+     }
+    },
+    "2": {
+     "states": {
+      "total": 23200,
+      "mean": 7.391,
+      "median": 1,
+      "p90": 19,
+      "p95": 33,
+      "max": 402
+     },
+     "sequences": 31801,
+     "questions_with_states_at_depth": 1466,
+     "questions_over_budget": {
+      "8": 678,
+      "16": 366,
+      "32": 160,
+      "64": 50
+     },
+     "seconds": {
+      "total": 1229.7,
+      "mean": 0.3918,
+      "p95": 1.6951,
+      "max": 25.6
+     }
+    },
+    "3": {
+     "states": {
+      "total": 62685,
+      "mean": 19.97,
+      "median": 1,
+      "p90": 36,
+      "p95": 78,
+      "max": 3354
+     },
+     "sequences": 235891,
+     "questions_with_states_at_depth": 984,
+     "questions_over_budget": {
+      "8": 801,
+      "16": 552,
+      "32": 335,
+      "64": 192
+     },
+     "seconds": {
+      "total": 6538.4,
+      "mean": 2.083,
+      "p95": 7.6248,
+      "max": 260.9
+     }
+    },
+    "4": {
+     "states": {
+      "total": 131539,
+      "mean": 41.905,
+      "median": 1,
+      "p90": 47,
+      "p95": 127,
+      "max": 4013
+     },
+     "sequences": 1897581,
+     "questions_with_states_at_depth": 663,
+     "questions_over_budget": {
+      "8": 801,
+      "16": 578,
+      "32": 386,
+      "64": 255
+     },
+     "seconds": {
+      "total": 22374.3,
+      "mean": 7.1278,
+      "p95": 19.6662,
+      "max": 1450.7
+     }
+    }
+   },
+   "expansion_counts": {
+    "checker_failures": 0,
+    "children": 439893,
+    "duplicates": 21,
+    "excluded": 286,
+    "merged": 308354,
+    "refused": 39511,
+    "to_source": 1214
+   },
+   "depth_capped": {
+    "3": 3
+   },
+   "source_moves": 22355,
+   "admitted_source_moves": 6650,
+   "questions_with_move": 1917,
+   "chain_questions": 1466,
+   "expansions": 60440,
+   "candidates_with_answers": 1113083,
+   "admitted_candidates": 480925,
+   "checker_sample": {
+    "questions": 157,
+    "passed": 3029,
+    "failed": 0
+   }
+  }
+ },
+ "seconds_per_question": {
+  "total": 34249.272,
+  "mean": 10.911,
+  "median": 0.3,
+  "p90": 10.776,
+  "p95": 28.513,
+  "max": 1651.605
+ },
+ "slowest_questions": [
+  {
+   "input_index": 364,
+   "seconds": 1651.6
+  },
+  {
+   "input_index": 365,
+   "seconds": 1651.6
+  },
+  {
+   "input_index": 3074,
+   "seconds": 1530.6
+  },
+  {
+   "input_index": 2524,
+   "seconds": 1301.1
+  },
+  {
+   "input_index": 450,
+   "seconds": 1261.3
+  }
+ ],
+ "records_sha256": "d1df33f515b2d5a41b4d58941f0fbfebd02aea21776f807243f522c64557a8d3",
+ "seconds_this_run": 4522.1
+}

@@ -426,5 +426,278 @@
   }
  },
  "frozen_sha256": "f37bf7b59f3a0d01ea3ea9baf80e6c82644d23d04dc2cdbf52cc14e0c8bb3e66",
- "addenda": []
+ "addenda": [
+  {
+   "kind": "code_revision",
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T16:15:03.272326+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "21032dc3212a24a41e9fe8fb9e830a9f71df52d086c2440205982dd1d7da59da",
+   "reason": "новый файл: команды главного эксперимента на оценочных корпусах; spaces — пространства шести сочетаний с ограничением глубины протокола §4 без моделей, проверщик на выборке состояний, счётчики Ц5; forecast — пересчёт прогноза и правило сокращения протокола §7. Определения и правила чтения не меняются."
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T18:26:45.820816+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "3cdb95c42b778684143fa263754d0f34e24ccbd4e5844152e43949fd66008c1c",
+   "reason": "команда warm и два варианта прогноза: протокол §7 берёт время построения пространств «измеренное в Задаче 17», а модель стоимости §24.1 NIR3.md, на которую он ссылается, определяет c(D) с прогретым кэшем разборов, как пространства строятся в Задаче 18; первый проход Задачи 17 холодный. warm пересобирает 10 % контекстов каждого корпуса после первого прохода (пространства должны совпасть) и даёт отношение времени; прогноз считается в обоих вариантах, решение — по прогретому, толкование записывается в addenda и выносится на подтверждение пользователя до Задачи 18. Функции первого прохода (question, combo_item, spaces) не менялись: запись E_A, начатая прежней редакцией, совпадает с тем, что дала бы новая."
+  },
+  {
+   "kind": "spaces",
+   "key": "sberquad_val_dev",
+   "summary": "outputs/nir3/eval/spaces/sberquad_val_dev.json",
+   "summary_sha256": "2451435b01a0c925d69b916e099000e38fbebb99cd865c97414dbddaeb934105",
+   "records_sha256": "98a2b4432daf64ea54e27d6c92dc77b0eb1a293c740062bf38dc212bd31ebcb9",
+   "questions": 773,
+   "eligible": 584,
+   "role": "reference of the forecast (dev)",
+   "states_s4": {
+    "R1|P-base": 2180,
+    "R1|P-strict": 1710,
+    "R1|P-wide": 11165,
+    "R2|P-base": 3080,
+    "R2|P-strict": 2322,
+    "R2|P-wide": 20700
+   },
+   "chain_questions": {
+    "R1|P-base": 128,
+    "R1|P-strict": 104,
+    "R1|P-wide": 279,
+    "R2|P-base": 157,
+    "R2|P-strict": 128,
+    "R2|P-wide": 344
+   },
+   "depth_capped": {
+    "R1|P-base": 0,
+    "R1|P-strict": 0,
+    "R1|P-wide": 0,
+    "R2|P-base": 0,
+    "R2|P-strict": 0,
+    "R2|P-wide": 0
+   },
+   "checker_failures": 0,
+   "checker_sample": {
+    "questions": 38,
+    "states": 8657,
+    "failed": 0
+   },
+   "seconds_this_run": 586.7,
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T21:04:45.366195+00:00"
+  },
+  {
+   "kind": "spaces",
+   "key": "xquad_ru",
+   "summary": "outputs/nir3/eval/spaces/xquad_ru.json",
+   "summary_sha256": "d306f38f6be4bf0cc0b2856b4e545dbaf0bbbfeafcc70bd9bd46883cefe08c1b",
+   "records_sha256": "d9933b438915bcf43b9b46cecac356c47dc0ef14008b66a8d83945679c32864a",
+   "questions": 1190,
+   "eligible": 1176,
+   "role": "evaluation corpus",
+   "states_s4": {
+    "R1|P-base": 10648,
+    "R1|P-strict": 7676,
+    "R1|P-wide": 51463,
+    "R2|P-base": 14079,
+    "R2|P-strict": 9633,
+    "R2|P-wide": 87073
+   },
+   "chain_questions": {
+    "R1|P-base": 374,
+    "R1|P-strict": 325,
+    "R1|P-wide": 693,
+    "R2|P-base": 425,
+    "R2|P-strict": 364,
+    "R2|P-wide": 834
+   },
+   "depth_capped": {
+    "R1|P-base": 0,
+    "R1|P-strict": 0,
+    "R1|P-wide": 0,
+    "R2|P-base": 0,
+    "R2|P-strict": 0,
+    "R2|P-wide": 5
+   },
+   "checker_failures": 0,
+   "checker_sample": {
+    "questions": 88,
+    "states": 13550,
+    "failed": 0
+   },
+   "seconds_this_run": 2627.8,
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T21:04:45.366195+00:00"
+  },
+  {
+   "kind": "spaces",
+   "key": "sberquad_val_eval",
+   "summary": "outputs/nir3/eval/spaces/sberquad_val_eval.json",
+   "summary_sha256": "a23b901f7d5b935fb0872a7b119e731e13160e0e9217c77301821496427a49e4",
+   "records_sha256": "d1df33f515b2d5a41b4d58941f0fbfebd02aea21776f807243f522c64557a8d3",
+   "questions": 3139,
+   "eligible": 2450,
+   "role": "evaluation corpus",
+   "states_s4": {
+    "R1|P-base": 13217,
+    "R1|P-strict": 10436,
+    "R1|P-wide": 66202,
+    "R2|P-base": 21821,
+    "R2|P-strict": 15425,
+    "R2|P-wide": 131539
+   },
+   "chain_questions": {
+    "R1|P-base": 537,
+    "R1|P-strict": 456,
+    "R1|P-wide": 1222,
+    "R2|P-base": 634,
+    "R2|P-strict": 539,
+    "R2|P-wide": 1466
+   },
+   "depth_capped": {
+    "R1|P-base": 0,
+    "R1|P-strict": 0,
+    "R1|P-wide": 1,
+    "R2|P-base": 0,
+    "R2|P-strict": 0,
+    "R2|P-wide": 3
+   },
+   "checker_failures": 0,
+   "checker_sample": {
+    "questions": 157,
+    "states": 5271,
+    "failed": 0
+   },
+   "seconds_this_run": 4522.1,
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T21:04:45.366195+00:00"
+  },
+  {
+   "kind": "spaces",
+   "key": "sberquad_train_free",
+   "summary": "outputs/nir3/eval/spaces/sberquad_train_free.json",
+   "summary_sha256": "758ece8fbb34837e7770a4c14775b0e2e9abc95ff7e942c0eef2103c5b116f4e",
+   "records_sha256": "f67294fd432c9d5dac1cb5ad594d9b180dfb6dbd421171aa217c4af2d675ae1b",
+   "questions": 10428,
+   "eligible": 8006,
+   "role": "evaluation corpus",
+   "states_s4": {
+    "R1|P-base": 45357,
+    "R1|P-strict": 37017,
+    "R1|P-wide": 203380,
+    "R2|P-base": 67284,
+    "R2|P-strict": 52400,
+    "R2|P-wide": 382220
+   },
+   "chain_questions": {
+    "R1|P-base": 1800,
+    "R1|P-strict": 1529,
+    "R1|P-wide": 3935,
+    "R2|P-base": 2170,
+    "R2|P-strict": 1789,
+    "R2|P-wide": 4755
+   },
+   "depth_capped": {
+    "R1|P-base": 0,
+    "R1|P-strict": 0,
+    "R1|P-wide": 9,
+    "R2|P-base": 0,
+    "R2|P-strict": 0,
+    "R2|P-wide": 18
+   },
+   "checker_failures": 0,
+   "checker_sample": {
+    "questions": 579,
+    "states": 39048,
+    "failed": 0
+   },
+   "seconds_this_run": 8902.4,
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T21:04:45.366195+00:00"
+  },
+  {
+   "kind": "spaces_warm",
+   "key": "xquad_ru",
+   "sha256": "589aada5bad31767a04b46b7ca2e2fa456f16025a6c4d8d5464115fddc083888",
+   "questions": 95,
+   "spaces_equal_to_first_pass": 95,
+   "ratio": {
+    "1": 2.4427,
+    "2": 0.8714,
+    "3": 0.5909,
+    "4": 0.5026
+   },
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T21:04:45.366195+00:00"
+  },
+  {
+   "kind": "spaces_warm",
+   "key": "sberquad_val_eval",
+   "sha256": "d9dbef3185d924adbeab68566fcd23e9d1faed58683dc9f8db902c7011442640",
+   "questions": 286,
+   "spaces_equal_to_first_pass": 286,
+   "ratio": {
+    "1": 1.3527,
+    "2": 0.575,
+    "3": 0.406,
+    "4": 0.3554
+   },
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T21:04:45.366195+00:00"
+  },
+  {
+   "kind": "spaces_warm",
+   "key": "sberquad_train_free",
+   "sha256": "201b28189d865c6c5f0a47b353c74dcbb83927126e18efb4896210aacdc4ee38",
+   "questions": 1061,
+   "spaces_equal_to_first_pass": 1061,
+   "ratio": {
+    "1": 0.9866,
+    "2": 0.5026,
+    "3": 0.3644,
+    "4": 0.3208
+   },
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T21:04:45.366195+00:00"
+  },
+  {
+   "kind": "forecast",
+   "key": "Задача 17",
+   "file": "outputs/nir3/eval/forecast.json",
+   "sha256": "d12fc876cb6436c25bb866191042245f298abcc2ef7d22c2f13b15eab168a23a",
+   "hours": {
+    "first_pass": {
+     "D4": 13.67,
+     "D3": 7.52
+    },
+    "filled_cache": {
+     "D4": 8.21,
+     "D3": 5.66
+    }
+   },
+   "decision_by_variant": {
+    "first_pass": {
+     "depth": 3,
+     "fraction": 1.0,
+     "reduced": true
+    },
+    "filled_cache": {
+     "depth": 4,
+     "fraction": 1.0,
+     "reduced": false
+    }
+   },
+   "decision": {
+    "depth": 4,
+    "fraction": 1.0,
+    "reduced": false
+   },
+   "interpretation": "протокол §7: «построение пространств берётся по времени, измеренному в Задаче 17»; модель стоимости §24.1 NIR3.md, которую протокол пересчитывает, определяет c(D) с прогретым кэшем разборов, как пространства строятся в Задаче 18. Первый проход Задачи 17 холодный; время с прогретым кэшем измерено в Задаче 17 пересборкой 10 % контекстов каждого корпуса (warm). Решение принято по прогретому варианту; по времени первого прохода правило дало бы D = 3.",
+   "user_confirmation": "pending: до прогонов Задачи 18",
+   "task": "Задача 17",
+   "recorded_at_utc": "2026-10-03T21:04:45.366195+00:00"
+  }
+ ]
 }
