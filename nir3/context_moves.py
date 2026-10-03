@@ -47,6 +47,14 @@ CONNECTIVES = tuple(tuple(p.split()) for p in (
     "тем самым", "в результате", "в итоге", "в конце концов", "впоследствии", "позже", "позднее", "после этого",
     "после того", "затем", "потом", "далее", "наконец", "более того", "к тому же", "в частности", "в том числе",
     "во-первых", "во-вторых", "в-третьих", "в-четвертых", "также", "тоже", "поэтому", "тогда", "так"))
+# The round of revision of Задача 14в (method.md §16.12, recorded before the second evaluation): the list D.
+EXTRA = tuple(tuple(p.split()) for p in (
+    "параллельно", "одновременно", "аналогично", "именно", "только", "лишь", "вскоре", "ранее", "прежде", "сначала",
+    "первоначально", "поначалу", "после", "до этого", "в ответ", "в знак", "в связи с этим", "в таком случае",
+    "в этом случае", "в этих условиях", "при этом", "по сути", "собственно", "вместе с тем", "в отличие от",
+    "несмотря на это", "в то же время"))
+STARTS = CONNECTIVES + EXTRA
+YEARS = (1000, 2099)
 ORDER_WORDS = frozenset(("первый", "второй", "третий", "другой", "остальной", "оба", "следующий", "предыдущий",
                          "прежний", "последующий", "иной", "прочий"))
 EXCEPTIONS = tuple(tuple(p.split()) for p in (
@@ -58,7 +66,8 @@ HARD = ("swap_separator", "swap_no_terminal", "swap_abbreviation", "swap_lowerca
         "swap_answer_across", "swap_resplit")
 RISK = ("swap_b_pronoun", "swap_b_demonstrative", "swap_b_pronominal_adverb", "swap_b_connective",
         "swap_b_order_word", "swap_b_no_subject", "swap_b_bare_subject", "swap_b_dash", "swap_b_short",
-        "swap_a_first", "swap_a_short")
+        "swap_a_first", "swap_a_short", "swap_a_connective", "swap_c_reference", "swap_b_new_noun",
+        "swap_years_order", "swap_c_fragment")
 SUBJECT = ("nsubj", "nsubj:pass")
 MESSAGES = {
     "swap_separator": "Между предложениями не ровно один пробел",
@@ -78,7 +87,12 @@ MESSAGES = {
     "swap_b_dash": "Второе предложение начинается с тире",
     "swap_b_short": "Во втором предложении меньше трёх слов",
     "swap_a_first": "Первое предложение пары — первое в тексте",
-    "swap_a_short": "В первом предложении пары меньше трёх слов"}
+    "swap_a_short": "В первом предложении пары меньше трёх слов",
+    "swap_a_connective": "Первое предложение пары начинается со связки или указателя времени и порядка",
+    "swap_c_reference": "В предложении после пары есть отсылка, которая после перестановки может перейти к другому предложению",
+    "swap_b_new_noun": "Во втором предложении есть существительное, которое вводит первое",
+    "swap_years_order": "Годы в предложениях пары идут по возрастанию: перестановка обратит хронологию",
+    "swap_c_fragment": "Предложение после пары начинается со скобки или строчной буквы"}
 POS_TAGS = {"NOUN": {"NOUN"}, "PROPN": {"NOUN"}, "PRON": {"NPRO"}, "DET": {"ADJF", "NPRO"},
             "ADJ": {"ADJF", "ADJS", "COMP", "PRTF"}, "ADV": {"ADVB", "PRED", "COMP"},
             "VERB": {"VERB", "INFN", "PRTF", "PRTS", "GRND"}, "AUX": {"VERB", "INFN"}, "NUM": {"NUMR", "ADJF"},
@@ -201,25 +215,43 @@ def masked(words):
     return result
 
 
+def reference_words(words):
+    """The detectors of anaphora on the words of a sentence: (pronoun, demonstrative, adverb, order word)."""
+    forms = [norm(t["text"]) for t in words]
+    lemmas = [lemma(t["text"], t["pos"]) for t in words]
+    skip = masked(forms)
+    free = [k for k in range(len(words)) if k not in skip]
+    return (any(lemmas[k] in PRONOUN_LEMMAS or forms[k] in PRONOUN_FORMS for k in free),
+            any(lemmas[k] in DEMONSTRATIVES for k in free), any(forms[k] in ADVERBS for k in free),
+            any(lemmas[k] in ORDER_WORDS for k in free))
+
+
+def starts_with(words, phrases):
+    forms = [norm(t["text"]) for t in words]
+    return any(match(forms, phrase, 0) for phrase in phrases)
+
+
+def years(words):
+    return [int(t["text"]) for t in words
+            if t["text"].isdigit() and len(t["text"]) == 4 and YEARS[0] <= int(t["text"]) <= YEARS[1]]
+
+
 def risk_reasons(parsed, sentences, i):
     a_tokens = sentence_tokens(parsed, sentences[i])
     b_tokens = sentence_tokens(parsed, sentences[i + 1])
     b_words = [t for t in b_tokens if is_word(t)]
     a_words = [t for t in a_tokens if is_word(t)]
-    forms = [norm(t["text"]) for t in b_words]
-    lemmas = [lemma(t["text"], t["pos"]) for t in b_words]
-    skip = masked(forms)
-    free = [k for k in range(len(b_words)) if k not in skip]
+    pronoun, demonstrative, adverb, order_word = reference_words(b_words)
     reasons = []
-    if any(lemmas[k] in PRONOUN_LEMMAS or forms[k] in PRONOUN_FORMS for k in free):
+    if pronoun:
         reasons.append("swap_b_pronoun")
-    if any(lemmas[k] in DEMONSTRATIVES for k in free):
+    if demonstrative:
         reasons.append("swap_b_demonstrative")
-    if any(forms[k] in ADVERBS for k in free):
+    if adverb:
         reasons.append("swap_b_pronominal_adverb")
-    if any(match(forms, phrase, 0) for phrase in CONNECTIVES):
+    if starts_with(b_words, STARTS):
         reasons.append("swap_b_connective")
-    if any(lemmas[k] in ORDER_WORDS for k in free):
+    if order_word:
         reasons.append("swap_b_order_word")
     subjects = [t for t in b_tokens if t["rel"] in SUBJECT]
     if any(t["feats"].get("VerbForm") == "Fin" for t in b_tokens) and not subjects:
@@ -238,6 +270,22 @@ def risk_reasons(parsed, sentences, i):
         reasons.append("swap_a_first")
     if len(a_words) < 3:
         reasons.append("swap_a_short")
+    # the round of revision of Задача 14в (method.md §16.12)
+    if starts_with(a_words, STARTS):
+        reasons.append("swap_a_connective")
+    c = sentences[i + 2] if i + 2 < len(sentences) else None
+    c_words = [t for t in sentence_tokens(parsed, c) if is_word(t)] if c is not None else []
+    if c is not None and (any(reference_words(c_words)) or starts_with(c_words, STARTS)):
+        reasons.append("swap_c_reference")
+    before = {lemma(t["text"], t["pos"]) for s in sentences[:i] for t in sentence_tokens(parsed, s) if is_word(t)}
+    a_lemmas = {lemma(t["text"], t["pos"]) for t in a_words}
+    if any(t["pos"] == "NOUN" and lemma(t["text"], t["pos"]) in a_lemmas - before for t in b_words):
+        reasons.append("swap_b_new_noun")
+    a_years, b_years = years(a_words), years(b_words)
+    if a_years and b_years and min(b_years) > max(a_years):
+        reasons.append("swap_years_order")
+    if c is not None and c["text"][:1] and (c["text"][0] in "([" or c["text"][0].islower()):
+        reasons.append("swap_c_fragment")
     return reasons
 
 

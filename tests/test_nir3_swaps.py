@@ -22,6 +22,10 @@ TEXT = ("Москва — столица России. Пушкин родилс
         "Однако он вырос в Тарханах.")
 
 
+TEXT_ALLOW = ("Москва — столица России. Пушкин написал «Полтаву» в Михайловском. Лермонтов создал «Мцыри» на Кавказе. "
+              "Тверь лежит на Волге.")
+
+
 def row(context, answer):
     return {"id": "s", "context": context, "question": "Где родился поэт?",
             "answers": {"text": [answer], "answer_start": [context.index(answer)]}}
@@ -54,6 +58,13 @@ class ConditionsTest(unittest.TestCase):
         self.assertFalse(cm.unbalanced("Он написал «Онегина» и “Полтаву”."))
         self.assertFalse(cm.unbalanced("Он написал „Онегина“."))
 
+    def test_revision_helpers(self):
+        words = [{"text": t, "pos": "X"} for t in ("В", "1812", "и", "2025", "годах", "12345")]
+        self.assertEqual(cm.years(words), [1812, 2025])
+        self.assertTrue(cm.starts_with([{"text": "Параллельно", "pos": "ADV"}], cm.STARTS))
+        self.assertTrue(cm.starts_with([{"text": t, "pos": "X"} for t in ("В", "связи", "с", "этим")], cm.STARTS))
+        self.assertFalse(cm.starts_with([{"text": "Пушкин", "pos": "PROPN"}], cm.STARTS))
+
     def test_fixed_expressions_mask_words_not_at_the_start(self):
         words = ["город", "в", "том", "числе", "центр"]
         self.assertEqual(cm.masked(words), {1, 2, 3})
@@ -73,7 +84,13 @@ class DecisionTest(unittest.TestCase):
     def test_decisions_on_a_crafted_text(self):
         swaps = self.swaps(TEXT, "Москве в 1799")
         self.assertIn("swap_a_first", swaps[0]["decision"]["reason_codes"])
-        self.assertEqual(swaps[1]["decision"]["status"], "ALLOW", swaps[1]["decision"])
+        # the round of revision (Задача 14в): years in order, a reference in the next sentence, a noun of A in B
+        second = swaps[1]["decision"]
+        self.assertEqual(second["status"], "DEFER")
+        for code in ("swap_years_order", "swap_c_reference", "swap_b_new_noun"):
+            self.assertIn(code, second["reason_codes"])
+        allow = self.swaps(TEXT_ALLOW, "Пушкин")
+        self.assertEqual(allow[1]["decision"]["status"], "ALLOW", allow[1]["decision"])
         third = swaps[2]["decision"]
         self.assertEqual(third["status"], "DEFER")
         self.assertIn("swap_b_connective", third["reason_codes"])

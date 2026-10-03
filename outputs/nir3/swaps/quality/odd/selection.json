@@ -1,0 +1,1286 @@
+{
+ "schema": "nir3_swap_quality_selection",
+ "parity": "odd",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "seed": "nir3-swap-quality",
+ "limits": {
+  "ALLOW": 80,
+  "DEFER": 40
+ },
+ "pool_sizes": {
+  "ALLOW": 87,
+  "DEFER": 800
+ },
+ "contexts_with_eligible_question": 248,
+ "packet_sha256": "34ff5cfac09730f1d5d9b88c36e98f56cfb1cca4a321ec506506325b22f27d28",
+ "code_sha256": {
+  "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+  "scripts/nir3_swap_quality.py": "bf6178ed099fb33ba341a63f965d456824e0f63179c4fe8ff8032453b3692f55"
+ },
+ "items": [
+  {
+   "item": 1,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_c_reference",
+    "swap_b_new_noun"
+   ],
+   "input_index": 569,
+   "source_id": 39943,
+   "sentence_index": 1,
+   "move_id": "3b184243b40e56b5862f22fd094bf9229d5070a3165c65487672838fe4f23903",
+   "context_sha256": "a2216751a270a1f9f7db8edef7e403fcadc1d3f2019f256330d16d632a323955"
+  },
+  {
+   "item": 2,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 526,
+   "source_id": 17386,
+   "sentence_index": 3,
+   "move_id": "b0447a67d6c83f80488370401581f58936929134ae9e0520b3dde136b951ad82",
+   "context_sha256": "da3f4887d75a76f6fd193222f3eae398215888b63457bc26e2d4da0f5a407d07"
+  },
+  {
+   "item": 3,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 42,
+   "source_id": 48371,
+   "sentence_index": 2,
+   "move_id": "becec3f3cf6c325f6a89862191ffbfa1df7871fc26e85f3c8515838f6403da3d",
+   "context_sha256": "ae570af712aa749cf1274b3f81afcd8baf01ac02c69f427782f2eef4176801d7"
+  },
+  {
+   "item": 4,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 256,
+   "source_id": 58999,
+   "sentence_index": 3,
+   "move_id": "01c9551984b6d328904b96cc384fc9396f3b6bc6f9b54626307cd1505e169ef8",
+   "context_sha256": "d9f88b99d75a7fddb2f407c89e862eadb017eba3562f9f11a26d519e30842e21"
+  },
+  {
+   "item": 5,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_demonstrative"
+   ],
+   "input_index": 189,
+   "source_id": 48907,
+   "sentence_index": 3,
+   "move_id": "202de658259dd20d0e84d4bc3fb58bc8b391c1a340e374617aadd1a23c4673ab",
+   "context_sha256": "724211c030cdff1c08cd8859a21d5196506250cfdda0b15a7036b9786bb8c601"
+  },
+  {
+   "item": 6,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 373,
+   "source_id": 37222,
+   "sentence_index": 1,
+   "move_id": "c17fac264ba6333adb22cdf8f02f5ddfab3d17257a7bc7869a79b04954071d22",
+   "context_sha256": "d1079b9b5dc87c387c0af9eb237f2587fdf00e3fcdb6cbb4648e6aabec50ea19"
+  },
+  {
+   "item": 7,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_connective",
+    "swap_b_no_subject"
+   ],
+   "input_index": 388,
+   "source_id": 71076,
+   "sentence_index": 2,
+   "move_id": "9efafe7a54149288bd127cae2c742aefc4bb3eebefcfd561c3b4fc62d980a95b",
+   "context_sha256": "bc71490fd325230e87b451e7fc82dd22beff977834849d5a70a5531f86b15de3"
+  },
+  {
+   "item": 8,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 340,
+   "source_id": 24829,
+   "sentence_index": 1,
+   "move_id": "b8a136aba7a89cd85be029dae99140a9d0303acf67b549d9d4bc05c3d6f7f437",
+   "context_sha256": "d2b18ab4c45459dd54040a98850b6d990b0c5c7ce34bd699b1b6e60523420efb"
+  },
+  {
+   "item": 9,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 11,
+   "source_id": 22275,
+   "sentence_index": 9,
+   "move_id": "b57d5bd4a4b376d6261293dbaaefab537c9719b5a0b488206327e90257ba9628",
+   "context_sha256": "9a2863a7f12b0a94971635f8ca7afe91ccf5b70eb0aacd64491a5e73153d404b"
+  },
+  {
+   "item": 10,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 766,
+   "source_id": 69532,
+   "sentence_index": 4,
+   "move_id": "30f29de832fd90b73b201b4644bdc03b4ae7651648afcbefd58165e87ba337b2",
+   "context_sha256": "1addff56088ba372c1d382ae6108f3604854e25a32bbddfd95776816d5b7d3c3"
+  },
+  {
+   "item": 11,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_new_noun"
+   ],
+   "input_index": 385,
+   "source_id": 1625,
+   "sentence_index": 2,
+   "move_id": "3f61d8f6b3027a9889b09bf1f440143acce8d69db40e2429ff6a351eb6ee308f",
+   "context_sha256": "7f2f4ac076b88e5b50857c7d02e793f602b602028ad295d25671fd1fe6c49cc5"
+  },
+  {
+   "item": 12,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 244,
+   "source_id": 33681,
+   "sentence_index": 4,
+   "move_id": "28dc709e33ab4fa94e93125d5d1ddaeedc1e5cac90cd36637bdb826bb84cc00c",
+   "context_sha256": "47b76471bcec8a344ff16cd8be366cb027862702951c58a89b1a36c3fa1af569"
+  },
+  {
+   "item": 13,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_a_connective",
+    "swap_b_new_noun"
+   ],
+   "input_index": 434,
+   "source_id": 77926,
+   "sentence_index": 2,
+   "move_id": "0c81027a0384f7dd23bdaf8448b4ef0ecf8d1e749cf644adfc71f3f865a9ed2e",
+   "context_sha256": "499146a8aac99ade3ed7c96b5f2e9c2c5ba1a6572fe24878158bfd2a957c116b"
+  },
+  {
+   "item": 14,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 164,
+   "source_id": 68298,
+   "sentence_index": 1,
+   "move_id": "2e9eec03cc90f91fa6a959f9dfcdcb2b1b2c1e90e8547d4d45f442e8bf174b90",
+   "context_sha256": "0c1bd75a4ad1bac9b8a8eee96790d85db52a8014579872f7bdf72eaa2084ad33"
+  },
+  {
+   "item": 15,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 417,
+   "source_id": 82946,
+   "sentence_index": 2,
+   "move_id": "2cc61e82f219abe421abdcc87e9df16d39b5edebb70ffdb79a9b06fb6ef9cf50",
+   "context_sha256": "c8ed1a997f850d3b966c6c3c0834dea351eb9c606333e2fc54a3a20d28a85061"
+  },
+  {
+   "item": 16,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_demonstrative",
+    "swap_b_connective",
+    "swap_b_new_noun"
+   ],
+   "input_index": 584,
+   "source_id": 16930,
+   "sentence_index": 2,
+   "move_id": "dbe66406742f44ea2335c3da3286f7f55a628d09269ec02a54ac1cc6cdd62484",
+   "context_sha256": "39109eeafab60fc1b12b5d7eff1433e84d34fe5ff572e8fd08bd4ce6f66a5ced"
+  },
+  {
+   "item": 17,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 117,
+   "source_id": 47590,
+   "sentence_index": 4,
+   "move_id": "20a5f59c2a44748a3f71a4ce7feced97c3a57f6e2299198bbc360034076a3f19",
+   "context_sha256": "3b1533eb229a08556665020faee5e433b48f651d4921e8d3e2cee4029bdc896b"
+  },
+  {
+   "item": 18,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 669,
+   "source_id": 55770,
+   "sentence_index": 1,
+   "move_id": "836e6040ed4ea57f7383dfbe331c63d724e03626aa680ea941dea8f133bc3909",
+   "context_sha256": "ece6a18c6636dd020cf7fc74922b7b34fc94ce7b483d418ad38332c1ebda0cad"
+  },
+  {
+   "item": 19,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 536,
+   "source_id": 77973,
+   "sentence_index": 1,
+   "move_id": "3780153fa689e9f63abbe7aafd3839f2467ca5bd70f21c64109f14aee4bdb471",
+   "context_sha256": "691bee1e38281dd4ce7063b0c7d470d37c966eacce3e9cc157c4e96c9c74999f"
+  },
+  {
+   "item": 20,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 314,
+   "source_id": 69207,
+   "sentence_index": 3,
+   "move_id": "a6dd4abfdc3f5e4c890629c1eb6de3c0ebfe960ba8eb652070c2ded5806f4909",
+   "context_sha256": "1959d77b706a8c40460287a8a460ee2da0ee30529adc2a9cb229332d847f593f"
+  },
+  {
+   "item": 21,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_c_reference"
+   ],
+   "input_index": 755,
+   "source_id": 6918,
+   "sentence_index": 2,
+   "move_id": "401c7b95f60580cb2970718e8aa8101053cf597ab2968a0960b798ca88e4b890",
+   "context_sha256": "1c43b4e5549c24ad885562e6ba96358d1fc054c45bc84c349cf1b169080d0d15"
+  },
+  {
+   "item": 22,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_c_reference"
+   ],
+   "input_index": 413,
+   "source_id": 44649,
+   "sentence_index": 4,
+   "move_id": "14b956ce583610a73996f355babe5f031b1315f71c44b4ad268a10d42554df73",
+   "context_sha256": "c619c9d43870eeed71d47540255f1b30c4614a131e6fea0ab5de4a2537be5edd"
+  },
+  {
+   "item": 23,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 238,
+   "source_id": 16090,
+   "sentence_index": 1,
+   "move_id": "0f9318b41d8064217352af742a750b935a497586b75ac50e3709f494ac8fd827",
+   "context_sha256": "9953fa389f5665ce09e93bb0c4c0699d8b0caa00b0c312aeaf1f4bc0097fd1c1"
+  },
+  {
+   "item": 24,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_b_connective",
+    "swap_a_first",
+    "swap_c_reference"
+   ],
+   "input_index": 437,
+   "source_id": 10287,
+   "sentence_index": 0,
+   "move_id": "667c049e28f26b9d81b5568c85e5aac4682304d3f130cd2f25e38ae9246d1151",
+   "context_sha256": "ce9759b1169e06482aafa5d8eb6b0d58c1eba13fe769a6b309688196b2d62d47"
+  },
+  {
+   "item": 25,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 25,
+   "source_id": 48545,
+   "sentence_index": 3,
+   "move_id": "591552f799d31118988f01e6aea44b945fd411044fa1f7aee91836f584bf6d2d",
+   "context_sha256": "3ac790bbbaf05b6abe8c1e22837d95d1947bb12d68264698c2e9a4190869f2c5"
+  },
+  {
+   "item": 26,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_b_pronominal_adverb",
+    "swap_b_connective"
+   ],
+   "input_index": 631,
+   "source_id": 20307,
+   "sentence_index": 1,
+   "move_id": "464e36f1782cc210540b967fff9c1806b7781cf67a9b6c47783d2c94b4ea780c",
+   "context_sha256": "c57c2ba94d7771d9ef57143aa3522f2f40f671eab144d9684c88d082c47ed0fb"
+  },
+  {
+   "item": 27,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 476,
+   "source_id": 44419,
+   "sentence_index": 1,
+   "move_id": "43386586d656ff29fced77d849f77fd2e305d1205eacaa4d95108028f2de0f62",
+   "context_sha256": "8e584ea3327cef073eff3e9edc595b4a811cc3455fdc8fa7be38803a66bad235"
+  },
+  {
+   "item": 28,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 182,
+   "source_id": 57853,
+   "sentence_index": 2,
+   "move_id": "c840f47afc992ddd9f1a03cbee1896ddc034c782c25b339becee61f2950a6b69",
+   "context_sha256": "d53ba6f0292d5179ee2ae1bc409d1a4134983994d02e575e0c28a4271265c02b"
+  },
+  {
+   "item": 29,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 615,
+   "source_id": 34512,
+   "sentence_index": 1,
+   "move_id": "19699e3c744fe9129a9cfa0d6055fc6af05fa9d9d85489a304c841e0343acb17",
+   "context_sha256": "e657116c43077bab78d31bd2ff86c6f41e023340843a24a85854effafc4a266b"
+  },
+  {
+   "item": 30,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_b_order_word"
+   ],
+   "input_index": 303,
+   "source_id": 59554,
+   "sentence_index": 1,
+   "move_id": "e3864d7a5e8174961d58a235f89905b9cb9476200a5454f903f999cc15e9aed3",
+   "context_sha256": "7a676209d8a23d5c6b76fff7b4d41da4682db0d143cec947d709251e5703813d"
+  },
+  {
+   "item": 31,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_order_word",
+    "swap_a_first",
+    "swap_c_reference",
+    "swap_b_new_noun"
+   ],
+   "input_index": 257,
+   "source_id": 23102,
+   "sentence_index": 0,
+   "move_id": "bec361d38e01896fdd02a6b54d692a6780b82c47a72a3ecf06aabdd4f318d611",
+   "context_sha256": "44262600948f7eabb484f273ed257b43161ead500846ba8012329d4bb0e51ed1"
+  },
+  {
+   "item": 32,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 195,
+   "source_id": 35846,
+   "sentence_index": 5,
+   "move_id": "aa2c2faff8701f213cdfc3483c8a908bbb350bbd59c3317b64f047034aabe909",
+   "context_sha256": "1634004aa3471b3ad2e0c3efa4d319d9855192650510fff67af9bd0b3031217f"
+  },
+  {
+   "item": 33,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronominal_adverb"
+   ],
+   "input_index": 467,
+   "source_id": 55825,
+   "sentence_index": 1,
+   "move_id": "b7ad596658863f91d95eb6f9b6ac1078cfcca8ed39c16e8dd19b236ea3c57f1f",
+   "context_sha256": "c95ce139c66ec120e746d39089d880f22ef0549e94d590620f81a14adced4dcd"
+  },
+  {
+   "item": 34,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_demonstrative",
+    "swap_b_connective",
+    "swap_b_new_noun"
+   ],
+   "input_index": 485,
+   "source_id": 20796,
+   "sentence_index": 1,
+   "move_id": "d509109be6a38b73d992424f499cc76eaf4864c95bac85b83e064acc61e1147e",
+   "context_sha256": "b35305f91f6d9487c34722fee5d7fa1a6a3c1105826d8cc930bed9f41a6bd893"
+  },
+  {
+   "item": 35,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 690,
+   "source_id": 42459,
+   "sentence_index": 2,
+   "move_id": "5d320df3aeeee377c0f4c7d1324c1d365cc321b15972a9a9096862866585793c",
+   "context_sha256": "b56faf7609c6f0cf8c1df4bdc3350dca71a768b34044588fef3a924207301aa5"
+  },
+  {
+   "item": 36,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_demonstrative"
+   ],
+   "input_index": 363,
+   "source_id": 60210,
+   "sentence_index": 2,
+   "move_id": "6d316318a97611fa20d8f60072ca3c7e210d55ca99a2b3ad9845186ff8522dc9",
+   "context_sha256": "6f3a8db5e94a21cba5b8153f76d03b53e04e144af0db041f70b4911c23ef1631"
+  },
+  {
+   "item": 37,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 16,
+   "source_id": 58857,
+   "sentence_index": 2,
+   "move_id": "ed94266da300d6b51e5eec962e36cf27d82d21c71a5dfaca1e66336975bf2ac3",
+   "context_sha256": "6174de21df4a35d86b08b946389053b696e064c4474b8b49b21871cb0adbad3f"
+  },
+  {
+   "item": 38,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 100,
+   "source_id": 42010,
+   "sentence_index": 3,
+   "move_id": "c8932ace88ed26dfc2745b8e6e7f05a9531bac9ebdb04647ddba70dde8f3b175",
+   "context_sha256": "40cdeefc87ff1d7e099356ea599669f128f7a4faaf0bf50d96fe1ca2c476cb41"
+  },
+  {
+   "item": 39,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 477,
+   "source_id": 7290,
+   "sentence_index": 1,
+   "move_id": "bfaad0ef8d04e06234c1e5bfc9c850e37a26c5c0ed03ec9727d9db0cb23396a7",
+   "context_sha256": "429b6fa73cc4df401c1cc181d43828ce8e6ce28e23b09878c5853b8fa4f6f427"
+  },
+  {
+   "item": 40,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 24,
+   "source_id": 24016,
+   "sentence_index": 1,
+   "move_id": "e136046804e9ba9f490fd4c8c5627a8de03e013cb8eed89582aedb9af719678d",
+   "context_sha256": "c40796b9830485f2d5e879fa5d0b8a03cf4cf5bd981e118b75c45feae006a78f"
+  },
+  {
+   "item": 41,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 147,
+   "source_id": 46237,
+   "sentence_index": 1,
+   "move_id": "1714c4520fb25e6b67dd88614262cd97ac43095b3ad4d8aedcd3b34a06645223",
+   "context_sha256": "3972957e8d81d83ec6fc0a4a2c38b12bf125c75972441fffd1bca8ed1a9ab6ef"
+  },
+  {
+   "item": 42,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 243,
+   "source_id": 54641,
+   "sentence_index": 7,
+   "move_id": "b5db27d6789dadb9c0ad8b3739ff5aa1fd4a4ac0dc20e1e91f446ef4eb9b1c6d",
+   "context_sha256": "8177f3f87824b00c5ecee79193cc5a9e0162061034b23745bf8655adead69585"
+  },
+  {
+   "item": 43,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 220,
+   "source_id": 60811,
+   "sentence_index": 6,
+   "move_id": "fc33c44714f3e889dea701c41a696cc6c5b34b6c491b8d23d07e50189ae57a98",
+   "context_sha256": "1d88edd89c0f172a8c2d967be3bc036d6c90be075eb7a828a255704012a1f1dd"
+  },
+  {
+   "item": 44,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_b_connective"
+   ],
+   "input_index": 488,
+   "source_id": 17285,
+   "sentence_index": 6,
+   "move_id": "ea3c7511f4f12445826b1013d935d798321391690312b8e666b85907c853ae8b",
+   "context_sha256": "5497ed2c6ddb4b0d7866f037f40f706d546332cc9f2c144913039666e21f8fe7"
+  },
+  {
+   "item": 45,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 234,
+   "source_id": 71789,
+   "sentence_index": 7,
+   "move_id": "a7f5ab38821a6eb7e037a877321ee8df12c8b4430ab999b114f9b670ca1e8eaa",
+   "context_sha256": "e094d6ba5ce4a0cd75095d66caac8bff411cf61465fe6829964dc9fd45800921"
+  },
+  {
+   "item": 46,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 716,
+   "source_id": 11900,
+   "sentence_index": 2,
+   "move_id": "9739e7ad5d5f50bc84945fc9cb9df846fee007bfa941da64ac78f5312a41b7dd",
+   "context_sha256": "c83a3cbfb952d2e03ad6e0ca22cf4158370120875a6e29f7f48cd36461e74241"
+  },
+  {
+   "item": 47,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 235,
+   "source_id": 58898,
+   "sentence_index": 3,
+   "move_id": "00a70f4b5a82246062269392923c7c0a0b413ff4fc5916963f0ff0d0a59182f4",
+   "context_sha256": "2787dc05ada37c02615030af1649138014f6d3ab853845bf370ab6ca77d40673"
+  },
+  {
+   "item": 48,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 471,
+   "source_id": 55184,
+   "sentence_index": 1,
+   "move_id": "ce210c1d100a00875b527599c0c1a7d572f4161156fe7dadb9a516017377b1e1",
+   "context_sha256": "919b881100eb15763da26283c13f0042782435e9ba7fc32fd0a3b350287b9a81"
+  },
+  {
+   "item": 49,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_c_reference"
+   ],
+   "input_index": 444,
+   "source_id": 2831,
+   "sentence_index": 1,
+   "move_id": "fad7725d4bd47e6453d14cb597156fca8addd2bae5c981642469c55c0bde2cf3",
+   "context_sha256": "e60c677d55c69cde3545e0d9127fe11482edf544026b2d6e2e7ffe690a581923"
+  },
+  {
+   "item": 50,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 595,
+   "source_id": 43056,
+   "sentence_index": 2,
+   "move_id": "dd11bb9cf7132433844a893346ac6bd1230566bd52c5e99a87f67039e0ef792a",
+   "context_sha256": "d1c36a24a44841df74521d1bef7c37ad037a4736794e045f860e2858137dc55b"
+  },
+  {
+   "item": 51,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 489,
+   "source_id": 8018,
+   "sentence_index": 2,
+   "move_id": "a1db19115caf5faba75f5043555511147c1d3d38a7f435b931e6f1f8517f6581",
+   "context_sha256": "9454ba779636955bb07eb87a4a3558d158051dd1bc7618cc8b763211aecef7f5"
+  },
+  {
+   "item": 52,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_order_word",
+    "swap_a_first",
+    "swap_b_new_noun"
+   ],
+   "input_index": 22,
+   "source_id": 79210,
+   "sentence_index": 0,
+   "move_id": "20675f4dd3c94f6777e8c824f8d392d073e4e03cde8bb62a901ee1f6d8ac5e0d",
+   "context_sha256": "d4ec3ecf21673c6ccf89885669dc4f4eb0d93eb7b027d4bc801bc8489ac45103"
+  },
+  {
+   "item": 53,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronominal_adverb",
+    "swap_b_connective",
+    "swap_b_order_word",
+    "swap_a_first",
+    "swap_b_new_noun"
+   ],
+   "input_index": 237,
+   "source_id": 59332,
+   "sentence_index": 0,
+   "move_id": "7f940bf0771cc0a3528c9eb94b8220b0d894028f436c1d1e7debc03134483093",
+   "context_sha256": "16cd9f04626771ea643c875729d1441ddfea397ebd2c4bd58c81ac7aeba8b3f3"
+  },
+  {
+   "item": 54,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_demonstrative"
+   ],
+   "input_index": 751,
+   "source_id": 16373,
+   "sentence_index": 5,
+   "move_id": "fc0ff179da25f52ab2d14db13e09e2f8d641a319ca1cfc5c2e7d2e83f3760a29",
+   "context_sha256": "911fc283e92887b8e02200158e350660543ee932393ba495cdf5d3deddf86c75"
+  },
+  {
+   "item": 55,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 683,
+   "source_id": 14736,
+   "sentence_index": 3,
+   "move_id": "d9223789dedc2b4133d3b7fa46dbe386272215b2d3bba5b3b697bad47c38a280",
+   "context_sha256": "b31fc7a2097c8969c5d92c10e2e5c3e992b2da3cbb8c083111a1cf0d494a7f41"
+  },
+  {
+   "item": 56,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 266,
+   "source_id": 57469,
+   "sentence_index": 2,
+   "move_id": "c7cbe9e21eda32c4eb812ff7d6c1a5950f8666ae613d7bf2a187109bf4c23d48",
+   "context_sha256": "ed149d238df9f1b9adad0b3e18b26fe6b9f0417133a58730791cc56e3ac7d257"
+  },
+  {
+   "item": 57,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 387,
+   "source_id": 76563,
+   "sentence_index": 2,
+   "move_id": "c330d58376532fe6ee95917dabf31db6126fb01962b1463eee689a3c9d16b9ab",
+   "context_sha256": "dc58a59894857ec0f08385700c7f72d4082f2f57c60c3ebce9706d269e7fe0bd"
+  },
+  {
+   "item": 58,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_order_word",
+    "swap_years_order"
+   ],
+   "input_index": 706,
+   "source_id": 43387,
+   "sentence_index": 1,
+   "move_id": "de6dc3e9ea60a2b079394ff24dfad208875b74c7ffa208155296a474b75004f0",
+   "context_sha256": "efe61907b69ea128b68f5fd2fd5e180a9f10b8f50ee87f7f8653383d54e2f815"
+  },
+  {
+   "item": 59,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_a_connective"
+   ],
+   "input_index": 197,
+   "source_id": 17743,
+   "sentence_index": 5,
+   "move_id": "770f0a5e3c9fea5a8f03da6097661c2e51e6e78c71d4dc8724d0d0c05b07d903",
+   "context_sha256": "88348d0035d2878283f12210619c3582b7b5d208391c0cc09371ecb7ef12197d"
+  },
+  {
+   "item": 60,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_b_no_subject",
+    "swap_a_first",
+    "swap_c_reference"
+   ],
+   "input_index": 316,
+   "source_id": 3638,
+   "sentence_index": 0,
+   "move_id": "b1b36209aaef58439be489ab8f97c7a370b4665ca1d556a5e76539f7e2b99e1c",
+   "context_sha256": "f54f51d969047b9a60a970b5c1a2968554c1778f20a01ccfdedcf4ab4b44cd0f"
+  },
+  {
+   "item": 61,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 57,
+   "source_id": 7034,
+   "sentence_index": 3,
+   "move_id": "96b7185f5f3f02c45a9ecafc5d62b07447bb4da1f76a4fad7efc2b68d5655839",
+   "context_sha256": "006798f5c61dce6923fc2569d6c033e84c1a00b1dd608d069f52a370f193298f"
+  },
+  {
+   "item": 62,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 565,
+   "source_id": 1556,
+   "sentence_index": 3,
+   "move_id": "365006c5833eab981c452fc7ccb158dd3b7ea69085b00aa4e0c4780abf709403",
+   "context_sha256": "f78afc3993e8d19370299b36c431cc0039bce33d8f06ff1e415304791cff1799"
+  },
+  {
+   "item": 63,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 69,
+   "source_id": 57789,
+   "sentence_index": 2,
+   "move_id": "c7edc8d132e3d0605926bcf20a07f07b4f2ea96b1eb2e88959d4a36469418d0b",
+   "context_sha256": "fd75bc89c177c309e9ea64bcea614b08a137d6925074d8b8f6541effa875ef49"
+  },
+  {
+   "item": 64,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 97,
+   "source_id": 15808,
+   "sentence_index": 1,
+   "move_id": "f5ef16f48e9eae0e3f291502da7c0e0ed414ded37adecb9a32e0855206bb1308",
+   "context_sha256": "19b5b6bf94c0e274076e856e2e91d1e727728200f9ffd0ae818ce14405ee1175"
+  },
+  {
+   "item": 65,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_a_first",
+    "swap_c_reference",
+    "swap_b_new_noun"
+   ],
+   "input_index": 54,
+   "source_id": 16636,
+   "sentence_index": 0,
+   "move_id": "bdc6a704b015d4832f4d199405c5d22c3a78b58d2a065d16df02dbda6bd679b6",
+   "context_sha256": "a3cd15aa8c8e4ab09b12283736035a1e17075f7529c73b2292a2336f134629ed"
+  },
+  {
+   "item": 66,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 282,
+   "source_id": 8814,
+   "sentence_index": 1,
+   "move_id": "ef4a242f930d554fa65d0eac503034f43ff92d99f79f1281ca5c2224f18e8a34",
+   "context_sha256": "a2e2aaa14fed2f3034458872411de87be0528ead1bf3b97aca3f3142128fcfbd"
+  },
+  {
+   "item": 67,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronominal_adverb"
+   ],
+   "input_index": 749,
+   "source_id": 74644,
+   "sentence_index": 5,
+   "move_id": "bb7947b5990b6599bb6734da6080ba7128f16bb8641fde7656af924c28dfe242",
+   "context_sha256": "531abae608bffe91cb447fae8435fde4311d682e1f1f5f310a7245577e27bfe1"
+  },
+  {
+   "item": 68,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun"
+   ],
+   "input_index": 742,
+   "source_id": 24326,
+   "sentence_index": 1,
+   "move_id": "5b0ba18f5fecf16c4a8c0e54725eb36e38cd67b628a36bea084be6da6307e5da",
+   "context_sha256": "8ed22a8a7be7ed4d814253b7a255b4a4f47b0bcaf388b36608eb3946ec7861a1"
+  },
+  {
+   "item": 69,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 246,
+   "source_id": 58302,
+   "sentence_index": 5,
+   "move_id": "e1477c5c89dcdc1688356ceb40af76881873b319b7e17d20d84b0c304f96e2f4",
+   "context_sha256": "5546a0dfab9cb044ce3ebcff08df92f52f972ecfd0d5f8416a8e1ed59225c965"
+  },
+  {
+   "item": 70,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 484,
+   "source_id": 23375,
+   "sentence_index": 2,
+   "move_id": "538b6ced4dacbdaae68584cc44af51f0af771a4cc7929abc4e9e090f7bf00665",
+   "context_sha256": "db6f8ceb65c637c2244e6f9b4b4ccc39bf74707af3f434132c20eb357ca1c171"
+  },
+  {
+   "item": 71,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 139,
+   "source_id": 20152,
+   "sentence_index": 3,
+   "move_id": "70592ebf3342e365b0997726ba0d633c6b6b3030eb4cf0b33eb8a608ccd0e047",
+   "context_sha256": "05d12c950092c5c93eec8440fc45ad3e98c0eeae8b9938d53ba2d89ab8054b3f"
+  },
+  {
+   "item": 72,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_b_pronominal_adverb",
+    "swap_b_connective",
+    "swap_b_order_word"
+   ],
+   "input_index": 104,
+   "source_id": 11704,
+   "sentence_index": 2,
+   "move_id": "786eea85c0f51ed87b226f058b59977ffb8a78cff488c54ebb43c5c0ac8e1551",
+   "context_sha256": "6f6e8437c7e80e74808d9553a0082836ee831aeda15b11420122478ffd7fbec5"
+  },
+  {
+   "item": 73,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 186,
+   "source_id": 11008,
+   "sentence_index": 1,
+   "move_id": "4db4282c75a3a999b3421ed545d83d2bc975ad7f860a2e76871e4c2af5075b59",
+   "context_sha256": "81fad1ef38fcef8da7167f4d453e66699947fc45093a378594f2e38a83e2a3a1"
+  },
+  {
+   "item": 74,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 571,
+   "source_id": 73956,
+   "sentence_index": 1,
+   "move_id": "8809fdf5810419718b17713da71e7d664f98013e2b16e7e99cc7841b5a1d4f11",
+   "context_sha256": "df184b80e732b05e36c4f31dab5586b87aa0bc97935f9a012e3d2dab2a11a20b"
+  },
+  {
+   "item": 75,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 29,
+   "source_id": 27850,
+   "sentence_index": 1,
+   "move_id": "9c76c0a6f6fad6b1873d253f6e073d9cde3b6b51c7f71e6b7e0daad4fba4b34a",
+   "context_sha256": "fc4a2c60dbc4fd1759d936d42b07172f30a2503051a9eefb9b22ccfc32904421"
+  },
+  {
+   "item": 76,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_c_reference",
+    "swap_b_new_noun"
+   ],
+   "input_index": 236,
+   "source_id": 81724,
+   "sentence_index": 1,
+   "move_id": "49a71bac2ca4f63942bb8f3bf35835ef00e51ae6802927cdf6f708946570ee57",
+   "context_sha256": "bd7fcef9bb848319c660106e93a8ff2c2348433b4636298a58a949cf991d8105"
+  },
+  {
+   "item": 77,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun"
+   ],
+   "input_index": 649,
+   "source_id": 24223,
+   "sentence_index": 6,
+   "move_id": "ff918f0463d11e9afaa41b85809c77d86f1d314fcb8c199e68d7c45efb7ba166",
+   "context_sha256": "50922b2d157e85bc3eab3fb5da4ad097dc7f5f2a823ed2b8288856c23d02eadb"
+  },
+  {
+   "item": 78,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_order_word",
+    "swap_c_reference",
+    "swap_b_new_noun"
+   ],
+   "input_index": 593,
+   "source_id": 45483,
+   "sentence_index": 1,
+   "move_id": "9c9ee7c1a217cb8fcacec8ba7cc623873c0e82c714a5ff55b5e00be6d0685f50",
+   "context_sha256": "c9f7578fea5a14abc07d2da13525d8b9683eec38b39f1c7e580b78d6143d6763"
+  },
+  {
+   "item": 79,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 466,
+   "source_id": 44223,
+   "sentence_index": 2,
+   "move_id": "4e6008e453fd87496a388b460fb8a7a9fdbcafbf997a17eb445421b9d194dd72",
+   "context_sha256": "8988d354269b896b5d9fe447f50a648297b4d7ec1ec651fb436b0396e46ad0d5"
+  },
+  {
+   "item": 80,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_a_first",
+    "swap_c_reference",
+    "swap_b_new_noun"
+   ],
+   "input_index": 64,
+   "source_id": 26147,
+   "sentence_index": 0,
+   "move_id": "af5c9712ddeb27aeb02983d8f34daedebce7bc27fa0a7276f2559ed0c772cf54",
+   "context_sha256": "f836222e6695d7bec98a2f7f053e96bc6363d7a39969e27b2fcdbad54d8200ed"
+  },
+  {
+   "item": 81,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 501,
+   "source_id": 66502,
+   "sentence_index": 4,
+   "move_id": "570ee5405ff38670151e4da2e9a77c18fe5701522acea64303e1ee0456b36a81",
+   "context_sha256": "c2214967c83f0de8fbe05c7f510744740b72281752db24dc80090864142354b3"
+  },
+  {
+   "item": 82,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_order_word",
+    "swap_a_first",
+    "swap_c_reference"
+   ],
+   "input_index": 344,
+   "source_id": 76978,
+   "sentence_index": 0,
+   "move_id": "0ab5292b9186ecb413277d8402b6173cc53c9645ce0f6611614683aaa7205bde",
+   "context_sha256": "b5fe642eccd005c8ae8a12de21075a704b7ea175d7293508b3f7ee7bc81b6025"
+  },
+  {
+   "item": 83,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 666,
+   "source_id": 45398,
+   "sentence_index": 2,
+   "move_id": "27f58a68ca6499e896574bc2924aa42c983dfba0c6f5a48f058e96c6ba13c090",
+   "context_sha256": "bad7c4b72c3c9230b5f43f657daf4b6b5714bb6acecdfcc45758f47491c9f86b"
+  },
+  {
+   "item": 84,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_connective",
+    "swap_b_order_word",
+    "swap_a_connective",
+    "swap_b_new_noun"
+   ],
+   "input_index": 306,
+   "source_id": 47386,
+   "sentence_index": 1,
+   "move_id": "80035a17e5939d92e258acf694dc9eefe37fa80363c15c0ee029baea90955860",
+   "context_sha256": "93a3bbd29f4300923a57a40a552330fcb96cc73762f44d81b80439ab32f3fc87"
+  },
+  {
+   "item": 85,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_bare_subject",
+    "swap_a_first",
+    "swap_c_reference",
+    "swap_b_new_noun"
+   ],
+   "input_index": 191,
+   "source_id": 65817,
+   "sentence_index": 0,
+   "move_id": "107b8b40a0b17c9e2dc79002b93b00b924a455aede98d54baff73b3422e5d884",
+   "context_sha256": "2931c08ba7429e2cfa058fc011f52ef4e64c99568cd7e5cb4c105b245ed3631b"
+  },
+  {
+   "item": 86,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 462,
+   "source_id": 17058,
+   "sentence_index": 1,
+   "move_id": "5be06d0ec599fcdaaa7b6eca7299bbebb256a42303f7fac64c7625b48fbe9e02",
+   "context_sha256": "4e6a16e9ec0c59ac0fa29ba6f3ca80a52de747c186948f8457a1d4e32895588f"
+  },
+  {
+   "item": 87,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 627,
+   "source_id": 9430,
+   "sentence_index": 1,
+   "move_id": "62ffc7c2c3c967a104205c73f390266f6f061a2d4cc04707fba3d264a388e561",
+   "context_sha256": "4b17959c75da66a2918e162992bc5901f34c0e4e2130bf5931a9617ff6197e99"
+  },
+  {
+   "item": 88,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 102,
+   "source_id": 78827,
+   "sentence_index": 1,
+   "move_id": "7319be41142d790849201ba4a5ad6af0009cab20351068a911273e53045b85d4",
+   "context_sha256": "c02cd11d828208117759a363a404b12f0eac7157c4c0e23d7f749f8919acaae7"
+  },
+  {
+   "item": 89,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 456,
+   "source_id": 14649,
+   "sentence_index": 1,
+   "move_id": "50620308c0f31191c3c604b4f79a6282d0151be9ac78a6e54ddff6375170cdf0",
+   "context_sha256": "92e2fb1714970eaf2053163ec690f2751cf0934aada0a9bef116f8c351084597"
+  },
+  {
+   "item": 90,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 707,
+   "source_id": 26838,
+   "sentence_index": 2,
+   "move_id": "0e55c88bf84243f2688f18f1ae54abfdbf350edfb1a9474791fbfd7c22a99ce6",
+   "context_sha256": "c82eeb78b27c36539fb68549b5860d00f24060e482b3a93e39e0bfe6d26c3e6d"
+  },
+  {
+   "item": 91,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 710,
+   "source_id": 10471,
+   "sentence_index": 3,
+   "move_id": "deb60ef068d4aa48f4acbee0d9afa53cf46b61d658f4e50c5f4b3f848cf68b6e",
+   "context_sha256": "552da8ed646621840873146bf709c079ab5393436612f427dfd75a6154b5bbe3"
+  },
+  {
+   "item": 92,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronominal_adverb",
+    "swap_b_connective"
+   ],
+   "input_index": 401,
+   "source_id": 24784,
+   "sentence_index": 3,
+   "move_id": "4e30319ff0b6e9ae69adfea310af0eb757a5dcefe7071fc9b763492e379126e2",
+   "context_sha256": "5ae4cd01c20acc60e7601a4c2069b569fc7e678fecd09fab1a6f62fd49ff0a39"
+  },
+  {
+   "item": 93,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_b_connective",
+    "swap_c_reference"
+   ],
+   "input_index": 167,
+   "source_id": 46406,
+   "sentence_index": 2,
+   "move_id": "eea4eed160dc92a89d97c37571d2b0b9bb9962d0de1961e87ee31c5b76224927",
+   "context_sha256": "0f533726669749e9eb963f385c82922343ba4b1f23e619699a1a4bcc0150bf89"
+  },
+  {
+   "item": 94,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 702,
+   "source_id": 46271,
+   "sentence_index": 3,
+   "move_id": "1a6c42951a3da5afcde79f5ea8d730f43732b6a14319b49ab722d4daa9fa4dfe",
+   "context_sha256": "3eee38579bb4096f20f358e2ba1eb10a5ca7128044d6f120bded7817bb3d66a1"
+  },
+  {
+   "item": 95,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 333,
+   "source_id": 20391,
+   "sentence_index": 2,
+   "move_id": "dcafadafe29e22ba860e8d296b5da1998919e624ed9d6aecac26d3dacf671d96",
+   "context_sha256": "9526fd4b01c274826b59ff8d9b62a5a3d868c3bd48de3fbabacca866bb6b457f"
+  },
+  {
+   "item": 96,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronoun",
+    "swap_b_demonstrative",
+    "swap_c_reference",
+    "swap_c_fragment"
+   ],
+   "input_index": 397,
+   "source_id": 12073,
+   "sentence_index": 1,
+   "move_id": "286675f1d7f542860860f4fa25eee080be875eca2e27f920a81ff3e6b0264c80",
+   "context_sha256": "466c88ab782b8a228e36329db6d50ec02d41818082c126c2b128d1406550903f"
+  },
+  {
+   "item": 97,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_pronominal_adverb",
+    "swap_a_first",
+    "swap_b_new_noun"
+   ],
+   "input_index": 56,
+   "source_id": 25284,
+   "sentence_index": 0,
+   "move_id": "62fc49a15f642fba7a26dc503276df8c0c5ed9e3fa231e825bcef0d4af6478f5",
+   "context_sha256": "9bc89d1c71d77c50572e22f490fb75d8f9f6148a62523bff5a0d643c16b4c4a3"
+  },
+  {
+   "item": 98,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 12,
+   "source_id": 12136,
+   "sentence_index": 3,
+   "move_id": "4fdac4c9a63b0e92f35634e46d7c64cd3865eb544ed7f28eb9bb7d3bc0f4e3c3",
+   "context_sha256": "627a1bb7a5cb93483d5d134c7d1be823494a77b77a97a7987cbc0377907aee59"
+  },
+  {
+   "item": 99,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_b_demonstrative",
+    "swap_b_pronominal_adverb",
+    "swap_a_first",
+    "swap_c_reference"
+   ],
+   "input_index": 524,
+   "source_id": 56948,
+   "sentence_index": 0,
+   "move_id": "8f75f435d7ec29c8192d2c9c58ade1ab6b74bd620b5cb7669d0dcc3d2624ac2a",
+   "context_sha256": "476b3fb7cb05492ad23009a1a814e85279b020933f995742a0517020ee4fb1ef"
+  },
+  {
+   "item": 100,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 187,
+   "source_id": 7797,
+   "sentence_index": 2,
+   "move_id": "8c0edaf9d11a3a057a12e59d747917177395723196b2fc4cb1f388b87bf9cbfb",
+   "context_sha256": "8e1c498c2f9bb510d98fdeff8b1e5784157f33ee2787d19f901e82dcc9331f49"
+  },
+  {
+   "item": 101,
+   "pool": "ALLOW",
+   "decision": "ALLOW",
+   "reason_codes": [],
+   "input_index": 551,
+   "source_id": 40607,
+   "sentence_index": 3,
+   "move_id": "5beeb88c3df507ee310dcff7d7fd18c98f0423d345472a6894c3124fb53d8dcd",
+   "context_sha256": "18f08a2ee4aecd85b2af338ee8428a245422c2f8718e0cf4c111be8e2384b941"
+  },
+  {
+   "item": 102,
+   "pool": "DEFER",
+   "decision": "DEFER",
+   "reason_codes": [
+    "swap_a_first",
+    "swap_c_reference",
+    "swap_b_new_noun"
+   ],
+   "input_index": 358,
+   "source_id": 35625,
+   "sentence_index": 0,
+   "move_id": "dfded804a4a19e49a88f8c3431f972ac07190db20654bb42c69f84cf9c038b16",
+   "context_sha256": "71c22b4c254d2e1c233780280c9d2ad60e36c6e94c948d7132727cb854199797"
+  }
+ ]
+}
