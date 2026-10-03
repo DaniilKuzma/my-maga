@@ -135,6 +135,64 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 - **Остановленный прогон** (Ctrl+C, `--time-budget` секунд, `--max-memory` МБ) продолжается той же командой с `--resume`. Отпечаток прогона должен совпасть, иначе запуск отказывает. Без `--resume` запуск в существующий каталог отказывает.
 - Повторный прогон на тех же данных даёт побайтно тот же `predictions.jsonl`. Прогоны на GPU и CPU сравниваются по фрагментам ответов, а не по логитам: на dev-части фрагменты совпали у 773 из 773 вопросов.
 
+## НИР-3: поиск критических последовательностей преобразований
+
+Описание — `research/NIR3.md`, метод цепочек — `research/method.md` §16, план — `PLAN_NIR3.md`. Код — пакет `nir3/` и `scripts/nir3_*.py`. Ядро НИР-1 и код НИР-2 не меняются. Все команды ниже работают на dev-части (`data/sberquad_val_dev.jsonl`); оценочные корпуса — по протоколу `research/nir3_protocol.md` (Задача 16).
+
+```powershell
+# Адаптер с собственной нарезкой окон и его регрессия (задачи 2–3, GPU)
+.venv\Scripts\python.exe scripts/nir3_adapter.py compare
+.venv\Scripts\python.exe scripts/nir3_regression.py runs
+.venv\Scripts\python.exe scripts/nir3_regression.py analysis
+
+# Ходы, состояния цепочек, профили и пространства (задачи 8–10, 14а–14г; без моделей)
+.venv\Scripts\python.exe scripts/nir3_moves.py dev
+.venv\Scripts\python.exe scripts/nir3_chain.py dev
+.venv\Scripts\python.exe scripts/nir3_spaces.py dev       # P-base, P-strict
+.venv\Scripts\python.exe scripts/nir3_spaces.py wide      # P-wide
+.venv\Scripts\python.exe scripts/nir3_spaces.py recount   # три профиля, два режима, с sentence_swap и без (6 процессов)
+.venv\Scripts\python.exe scripts/nir3_swaps.py dev        # ход sentence_swap
+.venv\Scripts\python.exe scripts/nir3_swap_quality.py select --parity even   # пакет оценки качества перестановок
+.venv\Scripts\python.exe scripts/nir3_swap_quality.py score --parity even
+
+# Сигнал, стратегии, минимизация (задачи 11–14, GPU)
+.venv\Scripts\python.exe scripts/nir3_oracle.py dev
+.venv\Scripts\python.exe scripts/nir3_search.py nir2      # S0 против слоя ALLOW НИР-2
+.venv\Scripts\python.exe scripts/nir3_search.py dev       # S0–S4 с mbert_squad1
+.venv\Scripts\python.exe scripts/nir3_minimize.py dev
+
+# Ресурсы и выбор параметров протокола (Задача 15)
+.venv\Scripts\python.exe scripts/nir3_resources.py spaces   # пространства до D = 4 без моделей (6 процессов, ≈ 32 мин; прогревает кэш разборов)
+.venv\Scripts\python.exe scripts/nir3_resources.py search   # четыре модели без SberQuAD, вся сетка стратегий (GPU, свежий кэш предсказаний)
+.venv\Scripts\python.exe scripts/nir3_resources.py choose   # модель стоимости и правило NIR3.md §24.1 -> outputs/nir3/resources/choice.json
+
+# Сжатый кэш разборов (правило 8 PLAN_NIR3.md)
+.venv\Scripts\python.exe scripts/nir3_parse_cache.py migrate   # перенос несжатых записей НИР-1/НИР-2 в сжатые
+```
+
+**Кэши и продолжение.**
+- **Разборы** — `.cache/parses/<отпечаток>/<sha[:2]>/<sha>.json.zlib` (`nir3/parse_cache.py`):
+  - отпечаток и проверка записи — как у `nir1/parse_cache.py`, записи сжаты zlib;
+  - если на диске меньше 20 ГБ, запуск останавливается;
+  - скрипты НИР-1 и НИР-2 по-прежнему пишут несжатые `<sha>.json`, команда `migrate` переносит их.
+- **Предсказания НИР-3** — `outputs/nir3/cache/<модель>/<отпечаток>/chunk-*.jsonl` (`nir3/oracle.py`):
+  - ключ — модель, revision, настройки адаптера, определение сигнала, контекст, вопрос и эталонные аннотации;
+  - части пишутся атомарно;
+  - повторный прогон берёт ответы из кэша, и записи поиска совпадают байт в байт (Задача 12).
+- **Бюджет** — логический: различные состояния, запрошенные стратегией для вопроса и модели, без исходника, независимо от попаданий в кэш (`NIR3.md` §16). Результат при меньшем бюджете — начальный отрезок прогона с большим бюджетом (проверено в Задаче 15).
+
+**Форматы НИР-3.**
+
+| Файл | Схема | Описание |
+|---|---|---|
+| `searches.jsonl` | `nir3_search` | Поиск одной стратегии на одном вопросе и модели: пространство, запросы, первое и все нарушения с цепочками (`NIR3.md` §7.1) |
+| `states.jsonl` | `qa_handoff` + `nir3_chain` | Нарушающие состояния с составным сертификатом; проходят `scripts/check_qa_export.py` (§6.2) |
+| `search_run.json` | `nir3_search_run` | Манифест прогона: модель, адаптер, код, вход, стратегия, режим, профиль, бюджет, ресурсы (§7.2) |
+| `minimizations.jsonl` | `nir3_minimization` | Минимальная цепочка, класс, проверенные подцепочки, Q_min (§7.3) |
+| `outputs/nir3/spaces/*.json`, `outputs/nir3/resources/*.json` | `nir3_spaces_*`, `nir3_resources_*` | Счётчики пространств, ресурсы, модель стоимости и выбранные параметры (§15, §23, §24) |
+
+**Ресурсы на dev** (Задача 15, RTX 4070): модель отвечает за 8–21 мс на запрос (в поиске пакеты около 3 пар); шесть пространств вопроса до D = 4 строятся в среднем за 2,35 с, у самого тяжёлого вопроса — 727 с; `spaces` идёт 32 мин, `search` — 47 мин; пик видеопамяти — 2,9 ГБ. Прогноз главного эксперимента и выбранные параметры — `research/NIR3.md` §24.
+
 ## Проверки
 
 ```powershell
