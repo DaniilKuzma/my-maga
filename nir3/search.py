@@ -186,6 +186,34 @@ class Space:
         """Numbers of states of S(depth) by depth 1..depth."""
         return [len(layer) for layer in self.traverse(depth)]
 
+    def sequences(self, depth):
+        """Numbers of admitted move sequences of length 1..depth with multiplicity, along the children of the
+        representatives (Задача 14г): moves back to the source and children failing the checks are not counted."""
+        if self.root is None:
+            return [0] * depth
+        self.grow(depth)
+        paths, numbers = {self.root.state_id: 1}, []
+        for _ in range(depth):
+            following = Counter()
+            for state_id, count in paths.items():
+                for child in self._edges[state_id]:
+                    following[child] += count
+            numbers.append(sum(following.values()))
+            paths = following
+        return numbers
+
+    def expansion_counts(self, depth):
+        """The counts of `successors` summed over the states expanded to build S(depth); children — edges to the
+        representatives, merged — of them, edges to a state built before (Задача 14г)."""
+        self.grow(depth)
+        expanded = [s.state_id for layer in self._layers[:depth] for s in layer]
+        total = Counter()
+        for state_id in expanded:
+            total.update(self._counts[state_id])
+        total["children"] = sum(len(self._edges[state_id]) for state_id in expanded)
+        total["merged"] = total["children"] - sum(len(layer) for layer in self._layers[1:depth + 1])
+        return dict(total)
+
 
 # ---- one search ------------------------------------------------------------------------------------------
 

@@ -16,7 +16,6 @@ Every move keeps the generator's candidate fields and adds sentence_index, answe
 """
 from __future__ import annotations
 
-from importlib.metadata import version
 from pathlib import Path
 
 from nir1.candidates import add_positions, propose_all
@@ -38,15 +37,14 @@ NIR3_FIELDS = ("sentence_index", "answer_sentence", "base", "move_id")
 
 
 def parser(disk=True):
-    """The parser of the generator; with disk=True the persistent parse cache of generate_qa.py --parse-cache
-    .cache/parses (same fingerprint), which saves time and cannot change results (nir1/parse_cache.py)."""
+    """The parser of the generator; with disk=True the persistent parse cache .cache/parses with zlib-compressed
+    entries (nir3/parse_cache.py: the fingerprint and entry check of nir1/parse_cache.py, as generate_qa.py
+    --parse-cache), which saves time and cannot change results. Stops if less than 20 GB is free (PLAN_NIR3.md, rule 8)."""
     if not disk:
         return CachedParser()
-    from natasha.data import NEWS_EMBEDDING, NEWS_MORPH, NEWS_SYNTAX
-    from nir1.parse_cache import DiskParseCache, parse_fingerprint
-    packages = {p: version(p) for p in ["natasha", "navec", "slovnet", "razdel", "numpy"]}
-    models = {Path(p).name: digest(Path(p).read_bytes()) for p in [NEWS_EMBEDDING, NEWS_MORPH, NEWS_SYNTAX]}
-    return CachedParser(disk=DiskParseCache(PARSE_CACHE, parse_fingerprint(packages, models)))
+    from nir3.parse_cache import CompressedParseCache, fingerprint, require_free
+    require_free(PARSE_CACHE)
+    return CachedParser(disk=CompressedParseCache(PARSE_CACHE, fingerprint()))
 
 
 def move_id(base, sentence_index, candidate):

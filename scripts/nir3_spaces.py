@@ -16,6 +16,16 @@ wide — the profile P-wide on the dev part (Задача 14а; research/method.
   checker failures are counted and every visited state is validated again by scripts/check_qa_export.py; the counts of
   Задача 10 for P-base and P-strict recomputed and compared with outputs/nir3/spaces/dev.json.
   -> outputs/nir3/spaces/wide_dev.json (counts only).
+recount — Задача 14г (research/NIR3.md §23), without models: for every eligible question of the dev part
+  the counts of Задача 10 for the three profiles (P-base and P-strict compared with outputs/nir3/spaces/dev.json) and
+  the space S(D) as the search builds it (nir3.search.Space; R1 D = 4, R2 D = 3) for the three profiles, both modes
+  and two sets of moves: the five families (the experiment) and the five families with sentence_swap ALLOW (an option
+  of the program after Задача 14в). Per profile, mode and set: questions with states of each depth, states per question
+  (mean, median, p90, p95, max), questions whose S(d) has more states than the budgets 8, 16, 32, 64, sequences with
+  multiplicity against canonical states (Ц5); S(D) against the states of Задача 10 question by question; the nesting
+  of the state sets (P-strict ⊆ P-base ⊆ P-wide; without swaps ⊆ with swaps). Questions run in WORKERS processes;
+  every count is a function of one question, so the result does not depend on their number.
+  -> outputs/nir3/spaces/recount_dev.json (counts only).
 """
 from __future__ import annotations
 
@@ -25,6 +35,7 @@ import copy
 import itertools
 import json
 import math
+import multiprocessing
 from pathlib import Path
 import random
 import statistics
@@ -34,7 +45,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from nir3 import chain, moves as mv, profiles, search
+from nir3 import chain, context_moves, moves as mv, profiles, search
 from scripts import check_qa_export
 from scripts.audit_sberquad import canonical, digest, write_atomic
 
@@ -167,6 +178,25 @@ def summarize(items, key, depth):
     return result
 
 
+def task10_items(row, index, result, parse, profile, second):
+    """(R1 item, R2 item) of one eligible question under one profile; `result` — mv.enumerate_moves of the row."""
+    result = copy.deepcopy(result)
+    profiles.apply(result, row, parse, profile, second)
+    return r1_question(row, index, result["moves"], parse, profile), R2Space(row, index, parse, profile, second).run()
+
+
+def task10_aggregate(r1_items, r2_items, eligible):
+    r1 = {key: summarize(r1_items, key, R1_DEPTH)
+          for key in ("all_sets", "all_sequences", "sets", "sequences", "states", "states_at_depth")}
+    r1["merged"] = sum(i["merged"] for i in r1_items)
+    r1["excluded_by_checks"] = sum(i["excluded_by_checks"] for i in r1_items)
+    r2 = {key: summarize(r2_items, key, R2_DEPTH) for key in ("states", "states_at_depth", "sequences")}
+    for key in ("expansions", "candidates_with_answers", "admitted", "blocked_by_sentence_limit",
+                "children_failing_checks", "merged_into_seen"):
+        r2[key] = sum(i.get(key, 0) for i in r2_items)
+    return {"eligible_questions": eligible, "R1": r1, "R2": r2}
+
+
 def count_profiles(rows, names, parse, second, started):
     """{profile: {"eligible_questions", "R1", "R2"}} — the counts of Задача 10."""
     counted = {}
@@ -177,19 +207,10 @@ def count_profiles(rows, names, parse, second, started):
             if not result["eligible"]:
                 continue
             eligible += 1
-            result = copy.deepcopy(result)
-            profiles.apply(result, row, parse, profile, second)
-            r1_items.append(r1_question(row, index, result["moves"], parse, profile))
-            r2_items.append(R2Space(row, index, parse, profile, second).run())
-        r1 = {key: summarize(r1_items, key, R1_DEPTH)
-              for key in ("all_sets", "all_sequences", "sets", "sequences", "states", "states_at_depth")}
-        r1["merged"] = sum(i["merged"] for i in r1_items)
-        r1["excluded_by_checks"] = sum(i["excluded_by_checks"] for i in r1_items)
-        r2 = {key: summarize(r2_items, key, R2_DEPTH) for key in ("states", "states_at_depth", "sequences")}
-        for key in ("expansions", "candidates_with_answers", "admitted", "blocked_by_sentence_limit",
-                    "children_failing_checks", "merged_into_seen"):
-            r2[key] = sum(i.get(key, 0) for i in r2_items)
-        counted[profile] = {"eligible_questions": eligible, "R1": r1, "R2": r2}
+            r1, r2 = task10_items(row, index, result, parse, profile, second)
+            r1_items.append(r1)
+            r2_items.append(r2)
+        counted[profile] = task10_aggregate(r1_items, r2_items, eligible)
         print(profile, "done", round(time.time() - started, 1), flush=True)
     return counted
 
@@ -299,10 +320,163 @@ def wide(path=OUTPUT / "wide_dev.json", limit=None):
     return report
 
 
+# ---- Задача 14г: the spaces of the three profiles, with and without sentence_swap ------------------------------
+
+VARIANTS = ("moves", "moves+swaps")  # the five families (the experiment); + sentence_swap ALLOW (an option, Задача 14в)
+DEPTHS = {"R1": R1_DEPTH, "R2": R2_DEPTH}
+BUDGETS = (8, 16, 32, 64)
+WORKERS = 6
+WORKER = {}
+
+
+def space_key(profile, mode, variant):
+    return f"{profile}|{mode}|{variant}"
+
+
+def enumerators(profile, variant, second):
+    found = [search.sentence_moves(profile, second)]
+    if variant == "moves+swaps":
+        found.append(context_moves.swap_moves(profile))  # admitted: decision ALLOW and every annotation mapped
+    return found
+
+
+def space_item(row, index, mode, profile, variant, parse, second):
+    """(counts of S(D) of one question as the search builds it (nir3.search.Space), the state ids of S(D))."""
+    space = search.Space(row, CORPUS, index, mode, profile, parse, enumerators(profile, variant, second))
+    depth = DEPTHS[mode]
+    layers = space.layers(depth)
+    ids = {s.state_id for layer in space.traverse(depth) for s in layer}
+    item = {"states_at_depth": layers, "states": list(itertools.accumulate(layers)),
+            "sequences": list(itertools.accumulate(space.sequences(depth))),
+            "source_moves": len(space.admitted_source_moves),
+            "source_swaps": sum(m["family"] == chain.SWAP for m in space.admitted_source_moves),
+            "counts": space.expansion_counts(depth)}
+    return item, ids
+
+
+def init_worker():
+    WORKER["parse"], WORKER["second"] = mv.parser(), profiles.SecondParser()
+
+
+def recount_question(task):
+    """Every space of one question: the counts of Задача 10 for the three profiles and S(D) of nir3.search for the
+    profiles, modes and variants; the nesting of the state sets."""
+    index, row = task
+    parse, second = WORKER["parse"], WORKER["second"]
+    result = mv.enumerate_moves(row, parse)
+    if not result["eligible"]:
+        return index, None
+    item, ids = {"task10": {}, "spaces": {}}, {}
+    for profile in profiles.PROFILES:
+        r1, r2 = task10_items(row, index, result, parse, profile, second)
+        item["task10"][profile] = {"R1": r1, "R2": r2}
+        for mode in chain.MODES:
+            for variant in VARIANTS:
+                key = space_key(profile, mode, variant)
+                item["spaces"][key], ids[key] = space_item(row, index, mode, profile, variant, parse, second)
+    nested = {}
+    for mode in chain.MODES:
+        for variant in VARIANTS:
+            strict, base, wide_ = (ids[space_key(p, mode, variant)] for p in ("P-strict", "P-base", "P-wide"))
+            nested[f"{mode}|{variant}|strict_in_base_in_wide"] = strict <= base <= wide_
+        for profile in profiles.PROFILES:
+            nested[f"{mode}|{profile}|moves_in_moves+swaps"] = (ids[space_key(profile, mode, "moves")]
+                                                                 <= ids[space_key(profile, mode, "moves+swaps")])
+    item["nested"] = nested
+    return index, item
+
+
+def distribution(values):
+    ordered = sorted(values)
+    rank = lambda p: ordered[max(0, math.ceil(p * len(ordered)) - 1)]
+    return {"total": sum(values), "mean": round(statistics.mean(values), 3), "median": statistics.median(values),
+            "p90": rank(0.9), "p95": rank(0.95), "max": max(values)}
+
+
+def share(count, total):
+    return round(count / total, 4)
+
+
+def space_summary(items, depth):
+    """Over the eligible questions: states of S(d) per question, questions with states of each depth, questions whose
+    space S(d) has more states than a budget, sequences with multiplicity (Ц5), the counts of the expansions."""
+    n = len(items)
+    by_depth = {}
+    for d in range(1, depth + 1):
+        states = [i["states"][d - 1] for i in items]
+        with_depth = sum(i["states_at_depth"][d - 1] > 0 for i in items)
+        over = {str(b): sum(s > b for s in states) for b in BUDGETS}
+        by_depth[str(d)] = {"states": distribution(states), "sequences": sum(i["sequences"][d - 1] for i in items),
+                            "questions_with_states_at_depth": with_depth,
+                            "share_with_states_at_depth": share(with_depth, n),
+                            "questions_over_budget": over, "share_over_budget": {b: share(c, n) for b, c in over.items()}}
+    counts = Counter()
+    for i in items:
+        counts.update(i["counts"])
+    return {"questions": n, "source_moves": sum(i["source_moves"] for i in items),
+            "source_swaps": sum(i["source_swaps"] for i in items), "by_depth": by_depth,
+            "expansion_counts": dict(sorted(counts.items()))}
+
+
+def recount(path=OUTPUT / "recount_dev.json", limit=None, workers=WORKERS):
+    rows = [(i, row) for i, row in enumerate(rows_of(DEV)[:limit])]
+    started = time.time()
+    items = {}
+    with multiprocessing.Pool(workers, initializer=init_worker) as pool:
+        for done, (index, item) in enumerate(pool.imap(recount_question, rows), 1):
+            if item is not None:
+                items[index] = item
+            if done % 50 == 0:
+                print(done, "questions", round(time.time() - started, 1), flush=True)
+    ordered = [items[i] for i in sorted(items)]
+    task10 = {p: task10_aggregate([i["task10"][p]["R1"] for i in ordered], [i["task10"][p]["R2"] for i in ordered],
+                                  len(ordered)) for p in profiles.PROFILES}
+    saved = json.loads((OUTPUT / "dev.json").read_text(encoding="utf8"))["profiles"] if limit is None else None
+    spaces = {}
+    for profile in profiles.PROFILES:
+        for mode in chain.MODES:
+            for variant in VARIANTS:
+                key = space_key(profile, mode, variant)
+                spaces[key] = space_summary([i["spaces"][key] for i in ordered], DEPTHS[mode])
+    differ = {}  # S(D) of the search against the states of Задача 10, question by question
+    for profile in profiles.PROFILES:
+        for mode in chain.MODES:
+            pairs = [(i["spaces"][space_key(profile, mode, "moves")]["states"], i["task10"][profile][mode]["states"])
+                     for i in ordered]
+            differ[f"{profile}|{mode}"] = {"questions": sum(a != b for a, b in pairs),
+                                           "states": sum(abs(a[-1] - b[-1]) for a, b in pairs)}
+    nested = Counter()
+    for i in ordered:
+        nested.update({k: int(not v) for k, v in i["nested"].items()})
+    report = {"schema": "nir3_spaces_recount_dev", "input": DEV, "input_sha256": digest((ROOT / DEV).read_bytes()),
+              "depths": DEPTHS, "r2_max_per_sentence": chain.R2_MAX_PER_SENTENCE, "budgets": list(BUDGETS),
+              "variants": {"moves": "the five families of S2 (the experiment)",
+                           "moves+swaps": "and sentence_swap with the decision ALLOW (an option of the program)"},
+              "code_sha256": {**code_sha256(), **{p: digest((ROOT / p).read_bytes()) for p in (
+                  "nir3/search.py", "nir3/context_moves.py", "nir3/parse_cache.py")}},
+              "rows": len(rows), "eligible_questions": len(ordered),
+              "task10": task10,
+              "task10_reproduced": {p: saved is not None and task10[p] == saved[p] for p in TASK10_PROFILES},
+              "search_space_differs_from_task10": differ,
+              "nesting_violations": dict(sorted(nested.items())),
+              "spaces": spaces}
+    report["seconds"] = round(time.time() - started, 1)
+    if limit is None:
+        write_atomic(path, json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+    return report
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["dev", "wide"])
+    cli.add_argument("command", choices=["dev", "wide", "recount"])
+    cli.add_argument("--limit", type=int, default=None, help="recount: the first rows only, nothing is written")
+    cli.add_argument("--workers", type=int, default=WORKERS)
     args = cli.parse_args(argv)
+    if args.command == "recount":
+        report = recount(limit=args.limit, workers=args.workers)
+        if args.limit is not None:
+            print(json.dumps(report, ensure_ascii=False, indent=1))
+        return
     dev() if args.command == "dev" else wide()
 
 
