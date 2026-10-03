@@ -107,7 +107,7 @@ class Minimizer:
         for i in indices:
             if space.mode == "R1":
                 try:
-                    state = chain.apply_r1(state, chain_.moves[i])
+                    state = chain.apply(state, chain_.moves[i])
                 except chain.ChainError:
                     return None
                 continue
@@ -117,7 +117,7 @@ class Minimizer:
             if move is None:
                 return None
             try:
-                state = chain.apply_r2(state, move, space.max_per_sentence)
+                state = chain.apply(state, move, space.max_per_sentence)
             except chain.ChainError:
                 return None
         return state

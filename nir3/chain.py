@@ -15,6 +15,11 @@ Modes (method.md §16.3):
   one sentence, at most R2_MAX_PER_SENTENCE (the restriction of method.md §16.3, recorded before Задача 10).
 The decision of a move under the profile of the state (nir3.profiles) is its profile_status; without it, the
 generator's decision (P-base).
+
+Swaps of adjacent sentences (nir3.context_moves, method.md §16.12) are applied through apply(); the state keeps the
+order of the source sentences in the current text (order(), from the swaps of the chain), the limits of R2 count
+moves per source sentence, and the sentence check compares the split with the source split in that order. An R1
+move inside a sentence records its window (source coordinates) for the compatibility rule of §16.12.
 """
 from __future__ import annotations
 
@@ -25,6 +30,7 @@ from scripts import check_qa_export
 from scripts.audit_sberquad import canonical, digest
 
 MODES = ("R1", "R2")
+SWAP = "sentence_swap"  # nir3.context_moves.FAMILY
 PROFILES = ("P-base", "P-strict", "P-wide")  # = nir3.profiles.PROFILES (tested)
 R2_MAX_PER_SENTENCE = 2  # method.md §16.3, restriction of R2 (recorded 02.10.2026 before the space counts)
 MOVE_FIELDS = ("text", "start", "end", "relation", "token_ids")
@@ -127,10 +133,33 @@ class State:
         """The QA row of the state: what the model is asked and what the generator enumerates moves on in R2."""
         return {"context": self.context, "question": self.source["question"], "answers": self.answers()}
 
+    def order(self):
+        """{position: source sentence} where the swaps of the chain moved sentences (identity elsewhere)."""
+        order = {}
+        for move in self.moves:
+            if move.get("family") == SWAP:
+                k = move["sentence_index"]
+                first, second = order.get(k, k), order.get(k + 1, k + 1)
+                order[k], order[k + 1] = second, first
+        return order
+
+    def source_sentence(self, position):
+        return self.order().get(position, position)
+
     def sentence_counts(self):
+        """Moves inside sentences per source sentence (swaps are not counted)."""
         counts = {}
         for move in self.moves:
-            counts[move["sentence_index"]] = counts.get(move["sentence_index"], 0) + 1
+            if move.get("family") != SWAP:
+                key = move.get("source_sentence", move["sentence_index"])
+                counts[key] = counts.get(key, 0) + 1
+        return counts
+
+    def swap_counts(self):
+        counts = {}
+        for move in self.moves:
+            for key in move.get("source_sentences", []) if move.get("family") == SWAP else []:
+                counts[key] = counts.get(key, 0) + 1
         return counts
 
     # ---- export ------------------------------------------------------------------------------------------
@@ -175,7 +204,8 @@ def move_record(move, step, certificate):
             "status": move.get("profile_status", move["decision"]["status"]),
             "generator_status": move["decision"]["status"], "reason_codes": move["decision"]["reason_codes"],
             "profile_checks": move.get("profile_checks"), "step_certificate": certificate,
-            "step_certificate_sha256": digest(canonical(certificate))}
+            "step_certificate_sha256": digest(canonical(certificate)),
+            **({"swap": move["swap"]} if "swap" in move else {})}
 
 
 def window(move, source):
@@ -206,10 +236,16 @@ def apply_r1(state, move):
     same_profile(state, move)
     if move["base"] != state.source_sha256:
         raise ChainError("an R1 move must be enumerated on the source")
-    if any(m["sentence_index"] == move["sentence_index"] for m in state.moves):
+    sentence = move["sentence_index"]
+    if any(m["sentence_index"] == sentence for m in state.moves if m.get("family") != SWAP):
         raise ChainError("R1 allows one move per sentence")
     source = state.source["context"]
     begin, end, delta, single = window(move, source)
+    for record in state.moves:  # compatibility with a swap of the sentence (method.md §16.12)
+        if record.get("family") == SWAP and sentence in (record["sentence_index"], record["sentence_index"] + 1):
+            span = record["swap"]["a"] if sentence == record["sentence_index"] else record["swap"]["b"]
+            if not (span[0] <= begin and end <= span[1]):
+                raise ChainError("R1: a move whose window leaves its sentence cannot meet a swap of it")
     at = state.mapping.get(begin)
     if (at is None or any(state.mapping.get(i) != at + i - begin or i in state.deleted for i in range(begin, end))
             or any(at <= j < at + end - begin for j in state.inserted)
@@ -233,7 +269,17 @@ def apply_r1(state, move):
     case = [{"source_index": at + c["source_index"] - begin, "from": c["from"], "to": c["to"]}
             for c in move["capitalization_changes"]]
     certificate = step_certificate(step, case, removed, added, current, context)
-    return compose(state, context, step, removed, added, move_record(move, state.depth + 1, certificate))
+    record = move_record(move, state.depth + 1, certificate)
+    record.update(window=[begin, end], source_sentence=sentence)
+    return compose(state, context, step, removed, added, record)
+
+
+def apply(state, move, max_per_sentence=R2_MAX_PER_SENTENCE):
+    """Apply a move of any kind by the rules of the mode of the state."""
+    if move.get("family") == SWAP:
+        from nir3 import context_moves
+        return context_moves.apply_swap(state, move)
+    return apply_r1(state, move) if state.mode == "R1" else apply_r2(state, move, max_per_sentence)
 
 
 def apply_r2(state, move, max_per_sentence=R2_MAX_PER_SENTENCE):
@@ -243,14 +289,17 @@ def apply_r2(state, move, max_per_sentence=R2_MAX_PER_SENTENCE):
     same_profile(state, move)
     if move["base"] != state.state_id:
         raise ChainError("an R2 move must be enumerated on the current state")
-    if state.sentence_counts().get(move["sentence_index"], 0) >= max_per_sentence:
+    source_sentence = state.source_sentence(move["sentence_index"])
+    if state.sentence_counts().get(source_sentence, 0) >= max_per_sentence:
         raise ChainError("too many moves in one sentence")
     if move["answers"] is None:
         raise ChainError("the move does not map every annotation")
     step = positions_of(move["character_map"])
     removed, added = edits(move.get("punctuation_changes"))
     certificate = step_certificate(step, move["capitalization_changes"], removed, added, state.context, move["context"])
-    return compose(state, move["context"], step, removed, added, move_record(move, state.depth + 1, certificate))
+    record = move_record(move, state.depth + 1, certificate)
+    record["source_sentence"] = source_sentence
+    return compose(state, move["context"], step, removed, added, record)
 
 
 # ---- checks of a state ---------------------------------------------------------------------------------
@@ -264,12 +313,15 @@ def sentence_index_map(parsed):
 
 
 def sentences_stable(state, source_parsed, parsed):
-    """Every non-space source character mapped by μ lies in the sentence of the same index (method.md §16.3)."""
+    """Every non-space source character mapped by μ lies in the sentence whose position is that of its source sentence
+    in the order of the chain (method.md §16.3; with swaps §16.12; without swaps the same index)."""
     if len(source_parsed["sentences"]) != len(parsed["sentences"]):
         return False
     before, now = sentence_index_map(source_parsed), sentence_index_map(parsed)
+    position_of = {source: position for position, source in state.order().items()}
     source = state.source["context"]
-    return all(now.get(j) == before[i] for i, j in state.mapping.items() if i in before and not source[i].isspace())
+    return all(now.get(j) == position_of.get(before[i], before[i])
+               for i, j in state.mapping.items() if i in before and not source[i].isspace())
 
 
 def checks(state, parse):

@@ -116,16 +116,18 @@ class Space:
         sentence limit)."""
         counts = Counter()
         if self.mode == "R1":
-            used = {m["sentence_index"] for m in state.moves}
-            candidates = [m for m in self.admitted_source_moves if m["sentence_index"] not in used]
+            used = {m["sentence_index"] for m in state.moves if m["family"] != chain.SWAP}
+            applied = {m["move_id"] for m in state.moves}
+            candidates = [m for m in self.admitted_source_moves if m["move_id"] not in applied
+                          and (m["family"] == chain.SWAP or m["sentence_index"] not in used)]
             counts["refused"] += len(self.admitted_source_moves) - len(candidates)
-            step = chain.apply_r1
         else:
             per_sentence = state.sentence_counts()
             moves = [m for m in self.moves_of(state) if admitted(m)]
-            candidates = [m for m in moves if per_sentence.get(m["sentence_index"], 0) < self.max_per_sentence]
+            candidates = [m for m in moves if m["family"] == chain.SWAP
+                          or per_sentence.get(state.source_sentence(m["sentence_index"]), 0) < self.max_per_sentence]
             counts["refused"] += len(moves) - len(candidates)
-            step = lambda s, m: chain.apply_r2(s, m, self.max_per_sentence)
+        step = lambda s, m: chain.apply(s, m, self.max_per_sentence)
         kids, seen = [], set()
         for move in candidates:
             try:

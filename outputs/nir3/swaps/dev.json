@@ -1,0 +1,172 @@
+{
+ "schema": "nir3_swaps_dev",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "walks": 5,
+ "walk_depth": 3,
+ "stress_decisions": [
+  "ALLOW",
+  "DEFER"
+ ],
+ "code_sha256": {
+  "nir3/context_moves.py": "ad9b168b965484f6069f66c7b989b17ae068e67372233bb5a01b8d40c8130b8d",
+  "nir3/chain.py": "9d2c1501eadf442ba5ee3765ea99acf770c3fb5fa81c19423e8733a747cb2b99",
+  "nir3/search.py": "b288006844d9e44a9eb051f11fa6d2efb38059bcff3f886ffe49217d6e4e4f08",
+  "nir3/moves.py": "2c5be39817f62a0129eabead531c15cd211b89a6079824cc531480bcf4759dd0",
+  "scripts/nir3_swaps.py": "a265e51661b0c5aac93c849f0da13553197875a2f0577da2386e4468c4ac6d1c"
+ },
+ "pairs": {
+  "contexts": 617,
+  "adjacent_pairs_in_contexts": 2483,
+  "questions": {
+   "ineligible": 189,
+   "eligible": 584,
+   "with_swap": 573,
+   "with_allow_swap": 312,
+   "with_allow_or_defer_swap": 565
+  },
+  "swaps_of_eligible_questions": {
+   "DEFER": 1564,
+   "ALLOW": 564,
+   "REJECT": 135
+  },
+  "reason_codes": {
+   "swap_a_first": 573,
+   "swap_b_pronoun": 551,
+   "swap_b_demonstrative": 441,
+   "swap_b_order_word": 312,
+   "swap_b_pronominal_adverb": 309,
+   "swap_b_connective": 250,
+   "swap_b_no_subject": 173,
+   "swap_b_bare_subject": 91,
+   "swap_lowercase_start": 59,
+   "swap_unbalanced": 28,
+   "swap_abbreviation": 25,
+   "swap_no_terminal": 22,
+   "swap_resplit": 22,
+   "swap_a_short": 3,
+   "swap_b_short": 3,
+   "swap_answer_across": 1
+  },
+  "checker": {
+   "passed": 2127,
+   "not_exportable": 1
+  },
+  "checker_errors": {}
+ },
+ "walks_by_mode": {
+  "R1": {
+   "questions": 565,
+   "expanded": 3787,
+   "children_built": 12489,
+   "excluded": 4,
+   "checker_failures": 0,
+   "refused": 10000,
+   "duplicates": 0,
+   "to_source": 0,
+   "depth_1": 1703,
+   "visited_with_swap": 3826,
+   "visited_with_two_swaps": 1509,
+   "visited_checker_passed": 4268,
+   "depth_2": 1519,
+   "depth_3": 1046,
+   "visited": 4268
+  },
+  "R2": {
+   "questions": 565,
+   "expanded": 4272,
+   "children_built": 20740,
+   "excluded": 6,
+   "checker_failures": 0,
+   "refused": 1084,
+   "duplicates": 0,
+   "to_source": 1396,
+   "depth_1": 1810,
+   "visited_with_swap": 4945,
+   "visited_with_two_swaps": 2728,
+   "visited_checker_passed": 5464,
+   "depth_2": 2027,
+   "depth_3": 1627,
+   "visited": 5464
+  }
+ },
+ "order_r1": {
+  "questions": 565,
+  "size_2_independent": 5774,
+  "size_3_independent": 12721
+ },
+ "double_r2": {
+  "swaps": 2127,
+  "returned_to_source": 2127,
+  "merged_by_canonicalization": 2098
+ },
+ "mutation": {
+  "exports_with_swap": 8771,
+  "mutants": {
+   "M01_start_plus_1": {
+    "detected": 8694,
+    "inapplicable": 77
+   },
+   "M02_start_minus_1": {
+    "detected": 8458,
+    "inapplicable": 313
+   },
+   "M03_first_occurrence": {
+    "equivalent": 8662,
+    "detected": 109
+   },
+   "M04_drop_annotation": {
+    "inapplicable": 8771
+   },
+   "M05_duplicate_annotation": {
+    "detected": 8771
+   },
+   "M06_glued_answer": {
+    "inapplicable": 1537,
+    "detected": 7234
+   },
+   "M07_unlisted_case_change": {
+    "detected": 8626,
+    "inapplicable": 145
+   },
+   "M08_stray_char_outside": {
+    "detected": 8771
+   },
+   "M09_stray_punct_in_answer": {
+    "detected": 8771
+   },
+   "M10_map_run_overlap": {
+    "detected": 8771
+   },
+   "M11_map_run_out_of_bounds": {
+    "detected": 8771
+   },
+   "M12_source_hash_ascii": {
+    "detected": 8771
+   },
+   "M13_question_swapped": {
+    "detected": 2596,
+    "inapplicable": 6175
+   },
+   "M14_comma_deleted_unlisted": {
+    "detected": 8771
+   },
+   "M15_annotations_reversed": {
+    "inapplicable": 8771
+   },
+   "M16_word_dropped": {
+    "inapplicable": 1310,
+    "detected": 7461
+   }
+  }
+ },
+ "family_off": {
+  "task8_moves": true,
+  "task9_chain": true,
+  "task10_spaces": {
+   "P-base": true,
+   "P-strict": true
+  }
+ },
+ "seconds": 3987.1
+}
