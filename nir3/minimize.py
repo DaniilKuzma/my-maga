@@ -31,7 +31,7 @@ import itertools
 from nir3 import chain, search
 from scripts.audit_sberquad import canonical, digest
 
-K_INT = 4  # preliminary; the protocol fixes K_int (Задача 16)
+K_INT = 4  # the protocol (research/nir3_protocol.md §5, Задача 16)
 VIOLATION, NO, INAPPLICABLE = "violation", "no", "inapplicable"
 CLASSES = ("single_step", "interaction")
 

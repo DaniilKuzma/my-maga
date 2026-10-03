@@ -11,6 +11,10 @@ child. A state that fails the checks is not in the space and is not expanded. No
 of moves or on the names of the profiles: other kinds of moves and profiles (Задачи 14а–14б) enter through the
 enumerators.
 
+Depth cap (research/nir3_protocol.md §4, user decision 03.10.2026): with `cap`, the layer of depth d is expanded into
+depth d + 1 only if |S(d)| (the states of depth 1..d) is at most `cap`; otherwise the space of the question stays of
+depth d (`depth_cap` = d) and its states of depth d have no children. Without `cap` (development runs) nothing changes.
+
 Canonical representative (method.md §16.4, clarified in Задача 12). In R2 the children of a state depend on the path
 that reached it: the limit of moves per sentence and the depth are counted along the path. The space therefore keeps
 one path per state id — the first one found by its own breadth-first construction (layers in order, the states of a
@@ -48,10 +52,12 @@ from nir3 import chain, moves as mv, oracle, profiles
 from scripts.audit_sberquad import canonical, digest
 
 STRATEGIES = ("S0", "S1", "S2", "S3", "S4")
-# Preliminary parameters; the values for the protocol are chosen on dev in Задача 15 (method.md §16.9).
+# Development defaults (method.md §16.9); the parameters of the protocol (D = 4, b = 4, budgets) are
+# scripts/nir3_protocol.py::PROTOCOL_SETTINGS, chosen in Задача 15 (research/NIR3.md §24).
 DEFAULTS = {"S0": {"depth": 1, "seed": 0}, "S1": {"depth": 3, "seed": 0, "tries": 32}, "S2": {"depth": 3, "seed": 0},
             "S3": {"depth": 3, "seed": 0}, "S4": {"depth": 3, "seed": 0, "beam": 2}}
 PREDICTION_FIELDS = ("text", "start", "end", "score", "empty")
+CAP = 1000  # states of S(d) above which a layer is not expanded in the protocol (research/nir3_protocol.md §4)
 SKIP_REASONS = ("excluded_context", "source_incorrect", "no_moves")
 
 
@@ -80,8 +86,9 @@ def ordered(states, seed):
 
 class Space:
     def __init__(self, source, corpus, input_index, mode, profile, parse, enumerators,
-                 max_per_sentence=chain.R2_MAX_PER_SENTENCE):
+                 max_per_sentence=chain.R2_MAX_PER_SENTENCE, cap=None):
         self.source, self.corpus, self.input_index = source, corpus, input_index
+        self.cap, self.depth_cap = cap, None
         self.source_sha256 = digest(canonical(source))
         self.mode, self.profile, self.parse = mode, profile, parse
         self.enumerators = tuple(enumerators)
@@ -151,8 +158,11 @@ class Space:
         return kids, counts
 
     def grow(self, depth):
-        """Extend the breadth-first construction of the representatives to `depth`."""
-        while self._layers and len(self._layers) <= depth:
+        """Extend the breadth-first construction of the representatives to `depth` (not beyond the depth cap)."""
+        while self._layers and len(self._layers) <= depth and self.depth_cap is None:
+            if self.cap is not None and sum(len(layer) for layer in self._layers[1:]) > self.cap:
+                self.depth_cap = len(self._layers) - 1
+                break
             following = []
             for state in self._layers[-1]:
                 kids, counts = self.successors(state)
@@ -167,6 +177,8 @@ class Space:
         """(children, counts) of a state of the space: the representatives of its children, in the order of its moves."""
         state = self.representative[state.state_id]
         self.grow(state.depth + 1)
+        if state.state_id not in self._edges:  # a state of the last layer of a capped space
+            return [], Counter()
         return [self.representative[i] for i in self._edges[state.state_id]], self._counts[state.state_id]
 
     def traverse(self, depth, asked=None):
@@ -175,6 +187,7 @@ class Space:
             return [[] for _ in range(depth)]
         self.grow(depth)
         layers = self._layers[1:depth + 1]
+        layers = layers + [[] for _ in range(depth - len(layers))]  # a capped space has no deeper layers
         if asked is not None and any(s.state_id not in asked for layer in layers for s in layer):
             return None
         return layers
@@ -196,7 +209,7 @@ class Space:
         for _ in range(depth):
             following = Counter()
             for state_id, count in paths.items():
-                for child in self._edges[state_id]:
+                for child in self._edges.get(state_id, ()):  # no edges below a capped layer
                     following[child] += count
             numbers.append(sum(following.values()))
             paths = following
@@ -206,7 +219,7 @@ class Space:
         """The counts of `successors` summed over the states expanded to build S(depth); children — edges to the
         representatives, merged — of them, edges to a state built before (Задача 14г)."""
         self.grow(depth)
-        expanded = [s.state_id for layer in self._layers[:depth] for s in layer]
+        expanded = [s.state_id for layer in self._layers[:depth] for s in layer if s.state_id in self._edges]
         total = Counter()
         for state_id in expanded:
             total.update(self._counts[state_id])
@@ -459,6 +472,9 @@ def run(space, model_oracle, strategy, params=None, budget=None, excluded=False)
     depth_of = {k: space.representative[k].depth for k in session.order}
     first = search.violations[0] if search.violations else None
     record.update(source_fields(session))
+    if space.cap is not None:  # protocol runs: the depth at which the space of the question was capped, or None
+        capped = space.depth_cap if space.depth_cap is not None and space.depth_cap < params["depth"] else None
+        moves["depth_capped"] = capped
     record.update({
         "searched": True, "skip_reason": None,
         "space": {**moves, "states_generated": len(search.built) - 1, "states_excluded": search.counts["excluded"],

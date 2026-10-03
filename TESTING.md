@@ -166,6 +166,10 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir3_resources.py search   # четыре модели без SberQuAD, вся сетка стратегий (GPU, свежий кэш предсказаний)
 .venv\Scripts\python.exe scripts/nir3_resources.py choose   # модель стоимости и правило NIR3.md §24.1 -> outputs/nir3/resources/choice.json
 
+# Протокол главного эксперимента НИР-3 (Задача 16): research/nir3_protocol.md, заморозка research/nir3_manifest.json
+.venv\Scripts\python.exe scripts/nir3_protocol.py verify [--weights]   # intact
+.venv\Scripts\python.exe scripts/nir3_protocol.py revise --path <файл> --task "Задача N" --reason "..."   # ревизия кода после заморозки
+
 # Сжатый кэш разборов (правило 8 PLAN_NIR3.md)
 .venv\Scripts\python.exe scripts/nir3_parse_cache.py migrate   # перенос несжатых записей НИР-1/НИР-2 в сжатые
 ```
@@ -202,6 +206,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir2_protocol.py verify --weights   # заморозка главного эксперимента (с весами моделей): intact
 .venv\Scripts\python.exe scripts/nir2_protocol.py verify --extension --weights   # заморозка дополнения (с весами, включая mdeberta_ctrl): intact
 .venv\Scripts\python.exe scripts/nir2_extension.py verify-data   # данные дополнения: intact
+.venv\Scripts\python.exe scripts/nir3_protocol.py verify       # заморозка главного эксперимента НИР-3: intact
 .venv\Scripts\python.exe scripts/nir2_snapshot.py            # всё вместе (главный эксперимент и дополнение) + хеши файлов -> research/verification.json
 .venv\Scripts\python.exe scripts/nir2_smoke.py run           # сквозной прогон на train-рангах 1–100, ресурсы
 .venv\Scripts\python.exe scripts/nir2_smoke.py pilot         # сверка с пилотом НИР-1 (mbert_squad1)
