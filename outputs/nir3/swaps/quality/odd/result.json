@@ -1,0 +1,123 @@
+{
+ "schema": "nir3_swap_quality_result",
+ "parity": "odd",
+ "packet_sha256": "34ff5cfac09730f1d5d9b88c36e98f56cfb1cca4a321ec506506325b22f27d28",
+ "labels_sha256": "6787954b502077f9bd68de385186e911a25ccd0e36fb5c7b03193dbb219dc697",
+ "reviewer": "assistant",
+ "independent": false,
+ "resamples": 10000,
+ "pools": {
+  "ALLOW": {
+   "items": 62,
+   "plausible": 0.4032258064516129,
+   "review": 0.27419354838709675,
+   "reject": 0.3225806451612903,
+   "bounds": [
+    0.4032258064516129,
+    0.6774193548387096
+   ],
+   "plausible_interval": [
+    0.2903,
+    0.5323
+   ],
+   "transformation_plausible": 0.41935483870967744,
+   "overall": {
+    "REVIEW": 17,
+    "PLAUSIBLE": 25,
+    "REJECT": 20
+   },
+   "transformation": {
+    "REVIEW": 16,
+    "PLAUSIBLE": 26,
+    "REJECT": 20
+   },
+   "fields": {
+    "source": {
+     "OK": 60,
+     "QUESTIONABLE": 2
+    },
+    "meaning": {
+     "SAME": 42,
+     "CHANGED": 8,
+     "UNSURE": 12
+    },
+    "answer": {
+     "CORRECT": 62
+    },
+    "grammar": {
+     "OK": 61,
+     "UNSURE": 1
+    },
+    "coherence": {
+     "UNSURE": 16,
+     "OK": 26,
+     "BROKEN": 20
+    }
+   },
+   "error_types": {
+    "discourse": 35,
+    "punctuation": 1,
+    "source_defect": 1
+   }
+  },
+  "DEFER": {
+   "items": 40,
+   "plausible": 0.225,
+   "review": 0.3,
+   "reject": 0.475,
+   "bounds": [
+    0.225,
+    0.525
+   ],
+   "plausible_interval": [
+    0.1,
+    0.35
+   ],
+   "transformation_plausible": 0.225,
+   "overall": {
+    "REJECT": 19,
+    "REVIEW": 12,
+    "PLAUSIBLE": 9
+   },
+   "transformation": {
+    "REJECT": 19,
+    "REVIEW": 12,
+    "PLAUSIBLE": 9
+   },
+   "fields": {
+    "source": {
+     "OK": 40
+    },
+    "meaning": {
+     "UNSURE": 12,
+     "CHANGED": 5,
+     "SAME": 23
+    },
+    "answer": {
+     "CORRECT": 39,
+     "UNSURE": 1
+    },
+    "grammar": {
+     "OK": 40
+    },
+    "coherence": {
+     "BROKEN": 19,
+     "UNSURE": 12,
+     "OK": 9
+    }
+   },
+   "error_types": {
+    "discourse": 31
+   }
+  }
+ },
+ "defer_minus_allow": {
+  "estimate": -0.17822580645161287,
+  "interval": [
+   -0.3516,
+   0.0024
+  ],
+  "detectors_separate": "not_shown"
+ },
+ "decision": "not_in_experiment"
+}
