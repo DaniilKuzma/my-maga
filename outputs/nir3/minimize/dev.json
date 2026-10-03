@@ -1,0 +1,977 @@
+{
+ "schema": "nir3_minimize_dev",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "model": "mbert_squad1",
+ "identity": {
+  "model": "mbert_squad1",
+  "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+  "settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+  "signal": "research/method.md §16.8"
+ },
+ "profile": "P-base",
+ "depth": 3,
+ "k_int": 4,
+ "configs": [
+  "S0-all",
+  "S0-B16",
+  "S1-B16",
+  "S2-B16",
+  "S3-B16",
+  "S4-b2-B16",
+  "S2-all"
+ ],
+ "questions": 773,
+ "code_sha256": {
+  "nir3/search.py": "de912f217f03a506843c88771b8808e406b50c658a91e38d58ff4a177ebb80cd",
+  "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+  "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+  "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+  "nir3/chain.py": "ffd150c4a7b0370056534b9831da728d485855fd29b8199ccd889e2a870136a7",
+  "nir3/moves.py": "2c5be39817f62a0129eabead531c15cd211b89a6079824cc531480bcf4759dd0",
+  "nir3/profiles.py": "e122175dd93d4e429181ea7cc35cadbcde09b847b502fb4407ac47ebbe39b13a",
+  "scripts/nir3_search.py": "9772aaf1bf9c69ff426d64fd88099eb3c42bbec174a292906c8d287e8c26c097",
+  "nir3/minimize.py": "9f1361e6850eaa49928b8989602a805c6596ff3543986e34836a3fa0a6e2c0f5",
+  "scripts/nir3_minimize.py": "0033dcf4f1da249305c21ea1fea899e1f3595184c9b5cbc7b0e7c2a80ae8e372"
+ },
+ "device": {
+  "device": "cuda",
+  "torch": "2.14.0+cu130",
+  "torch_cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "cudnn": 92400,
+  "driver": "610.62"
+ },
+ "modes": {
+  "R1": {
+   "runs": {
+    "S0-all": {
+     "violations": 4,
+     "questions": 4,
+     "minimal_length": {
+      "1": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4
+     },
+     "classes": {
+      "single_step": 4
+     },
+     "fully_checked": {
+      "None": 4
+     },
+     "recertified": 4,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 4,
+      "violation": 4,
+      "no": 0,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 4
+     },
+     "distinct_minimal_states": 4,
+     "distinct_by_class": {
+      "single_step": 4
+     },
+     "distinct_by_length": {
+      "1": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 4,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 425,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1198
+     },
+     "seconds": 1.17,
+     "model_calls": 0,
+     "cache_hits": 1202,
+     "minimizations_sha256": "353cbbf7375969435152723048dbfea8671ebf9086f9a51d78ee00a5c0f39122",
+     "minimal_states_sha256": "da3f35391c1a93b9b6c88b02854a14cdeda5dfe5d46c5241a01c0980458255ac"
+    },
+    "S0-B16": {
+     "violations": 4,
+     "questions": 4,
+     "minimal_length": {
+      "1": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4
+     },
+     "classes": {
+      "single_step": 4
+     },
+     "fully_checked": {
+      "None": 4
+     },
+     "recertified": 4,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 4,
+      "violation": 4,
+      "no": 0,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 4
+     },
+     "distinct_minimal_states": 4,
+     "distinct_by_class": {
+      "single_step": 4
+     },
+     "distinct_by_length": {
+      "1": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 4,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 425,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1198
+     },
+     "seconds": 0.11,
+     "model_calls": 0,
+     "cache_hits": 1202,
+     "minimizations_sha256": "4623dadb57c4014786747043eba754f85cef8296a6262d5bb82bd0370717ec1e",
+     "minimal_states_sha256": "da3f35391c1a93b9b6c88b02854a14cdeda5dfe5d46c5241a01c0980458255ac"
+    },
+    "S1-B16": {
+     "violations": 14,
+     "questions": 7,
+     "minimal_length": {
+      "1": 10,
+      "2": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 2,
+      "2->2": 4,
+      "3->1": 4
+     },
+     "classes": {
+      "single_step": 10,
+      "interaction": 4
+     },
+     "fully_checked": {
+      "None": 10,
+      "True": 4
+     },
+     "recertified": 14,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 28,
+      "violation": 20,
+      "no": 8,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 14
+     },
+     "distinct_minimal_states": 8,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 4
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 28,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 739,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1512
+     },
+     "seconds": 9.74,
+     "model_calls": 0,
+     "cache_hits": 1540,
+     "minimizations_sha256": "ee2545c967f6d70356f6214dfa4879ab299151d6b990f855eeb90bc7b3166f6a",
+     "minimal_states_sha256": "15fca6a4bef988047f13bc9259be438a7e2d12ccce3c650a9af03c453b46b562"
+    },
+    "S2-B16": {
+     "violations": 11,
+     "questions": 7,
+     "minimal_length": {
+      "1": 7,
+      "2": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 3,
+      "2->2": 4
+     },
+     "classes": {
+      "single_step": 7,
+      "interaction": 4
+     },
+     "fully_checked": {
+      "None": 7,
+      "True": 4
+     },
+     "recertified": 11,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 22,
+      "violation": 14,
+      "no": 8,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 11
+     },
+     "distinct_minimal_states": 8,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 4
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 22,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 739,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1512
+     },
+     "seconds": 0.26,
+     "model_calls": 0,
+     "cache_hits": 1534,
+     "minimizations_sha256": "99473c45344e533aa12fbf133d4bee046b2b8fc704dd31c828b0495963372f99",
+     "minimal_states_sha256": "a047f7284f750e637b36c8f72a278e3556b3e56979649c3fe8468ad4c2f6c4f9"
+    },
+    "S3-B16": {
+     "violations": 13,
+     "questions": 7,
+     "minimal_length": {
+      "1": 10,
+      "2": 3
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 4,
+      "2->2": 3,
+      "3->1": 2
+     },
+     "classes": {
+      "single_step": 10,
+      "interaction": 3
+     },
+     "fully_checked": {
+      "None": 10,
+      "True": 3
+     },
+     "recertified": 13,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 25,
+      "violation": 19,
+      "no": 6,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 13
+     },
+     "distinct_minimal_states": 7,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 3
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 3
+     },
+     "queries_min": 0,
+     "queries_from_search": 25,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 623,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1396
+     },
+     "seconds": 0.23,
+     "model_calls": 0,
+     "cache_hits": 1421,
+     "minimizations_sha256": "ce521c93a8d488eac66066643abe2c7b2187df1a5b69dfc7ff22e9915ccd7167",
+     "minimal_states_sha256": "cba720382a6c6faa6748fbbca8ed3010b46018ae019d58df1558d5b1a83f5182"
+    },
+    "S4-b2-B16": {
+     "violations": 14,
+     "questions": 7,
+     "minimal_length": {
+      "1": 10,
+      "2": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 4,
+      "2->2": 4,
+      "3->1": 2
+     },
+     "classes": {
+      "single_step": 10,
+      "interaction": 4
+     },
+     "fully_checked": {
+      "None": 10,
+      "True": 4
+     },
+     "recertified": 14,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 28,
+      "violation": 20,
+      "no": 8,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 14
+     },
+     "distinct_minimal_states": 8,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 4
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 28,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 703,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1476
+     },
+     "seconds": 0.27,
+     "model_calls": 0,
+     "cache_hits": 1504,
+     "minimizations_sha256": "d9d5f9469d466422088960e852e31694aff2f74a1ec97e563bb3d8904f1071d8",
+     "minimal_states_sha256": "15fca6a4bef988047f13bc9259be438a7e2d12ccce3c650a9af03c453b46b562"
+    },
+    "S2-all": {
+     "violations": 16,
+     "questions": 7,
+     "minimal_length": {
+      "1": 12,
+      "2": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 4,
+      "2->2": 4,
+      "3->1": 4
+     },
+     "classes": {
+      "single_step": 12,
+      "interaction": 4
+     },
+     "fully_checked": {
+      "None": 12,
+      "True": 4
+     },
+     "recertified": 16,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 32,
+      "violation": 24,
+      "no": 8,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 16
+     },
+     "distinct_minimal_states": 8,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 4
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 32,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 1193,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1966
+     },
+     "seconds": 0.47,
+     "model_calls": 0,
+     "cache_hits": 1998,
+     "minimizations_sha256": "a7731e9fe63549bb7254cc8216cd88d5689b8e9c6b983994b719d9f9b2901155",
+     "minimal_states_sha256": "a047f7284f750e637b36c8f72a278e3556b3e56979649c3fe8468ad4c2f6c4f9"
+    }
+   },
+   "repeat": {
+    "S2-all": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S4-b2-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S3-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S2-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S1-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S0-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S0-all": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    }
+   },
+   "distinct_minimal_states": {
+    "all": 8,
+    "by_class": {
+     "single_step": 4,
+     "interaction": 4
+    },
+    "by_length": {
+     "1": 4,
+     "2": 4
+    },
+    "found_by_every_config": 4,
+    "found_by_one_config": 0
+   }
+  },
+  "R2": {
+   "runs": {
+    "S0-all": {
+     "violations": 4,
+     "questions": 4,
+     "minimal_length": {
+      "1": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4
+     },
+     "classes": {
+      "single_step": 4
+     },
+     "fully_checked": {
+      "None": 4
+     },
+     "recertified": 4,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 4,
+      "violation": 4,
+      "no": 0,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 4
+     },
+     "distinct_minimal_states": 4,
+     "distinct_by_class": {
+      "single_step": 4
+     },
+     "distinct_by_length": {
+      "1": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 4,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 425,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1198
+     },
+     "seconds": 1.07,
+     "model_calls": 0,
+     "cache_hits": 1202,
+     "minimizations_sha256": "9621c77fcd89d19f9636dda319b36ee9ab0f9f3d2ce17721db2c6196234a9e88",
+     "minimal_states_sha256": "69f25815ba3d68c97c13355cbc189dfb766c7acb06e3c7618884ceee36186c8f"
+    },
+    "S0-B16": {
+     "violations": 4,
+     "questions": 4,
+     "minimal_length": {
+      "1": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4
+     },
+     "classes": {
+      "single_step": 4
+     },
+     "fully_checked": {
+      "None": 4
+     },
+     "recertified": 4,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 4,
+      "violation": 4,
+      "no": 0,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 4
+     },
+     "distinct_minimal_states": 4,
+     "distinct_by_class": {
+      "single_step": 4
+     },
+     "distinct_by_length": {
+      "1": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 4,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 425,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1198
+     },
+     "seconds": 0.11,
+     "model_calls": 0,
+     "cache_hits": 1202,
+     "minimizations_sha256": "90a04d915afc6e8cc2d73f6bfa477d3ef5540e3a66f1c11f6efc8fa19bc2ba51",
+     "minimal_states_sha256": "69f25815ba3d68c97c13355cbc189dfb766c7acb06e3c7618884ceee36186c8f"
+    },
+    "S1-B16": {
+     "violations": 15,
+     "questions": 7,
+     "minimal_length": {
+      "1": 11,
+      "2": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 4,
+      "2->2": 4,
+      "3->1": 3
+     },
+     "classes": {
+      "single_step": 11,
+      "interaction": 4
+     },
+     "fully_checked": {
+      "None": 11,
+      "True": 4
+     },
+     "recertified": 15,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 30,
+      "violation": 22,
+      "no": 8,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 15
+     },
+     "distinct_minimal_states": 8,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 4
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 30,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 818,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1591
+     },
+     "seconds": 112.94,
+     "model_calls": 0,
+     "cache_hits": 1621,
+     "minimizations_sha256": "f612c3d1726fad29515768877d3ea258414448b7d1449c6e1ed3f629e8f926ca",
+     "minimal_states_sha256": "30a67f2c071cd186fda0d61be2ebed44780320ad6c5fdead07a5fcb1f66c7676"
+    },
+    "S2-B16": {
+     "violations": 10,
+     "questions": 7,
+     "minimal_length": {
+      "1": 6,
+      "2": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 2,
+      "2->2": 4
+     },
+     "classes": {
+      "single_step": 6,
+      "interaction": 4
+     },
+     "fully_checked": {
+      "None": 6,
+      "True": 4
+     },
+     "recertified": 10,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 20,
+      "violation": 12,
+      "no": 8,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 10
+     },
+     "distinct_minimal_states": 8,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 4
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 20,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 818,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1591
+     },
+     "seconds": 0.28,
+     "model_calls": 0,
+     "cache_hits": 1611,
+     "minimizations_sha256": "f64d5ba68b1ac7a5b49404aee1187291ce695eb822fffc8175d5cc94e91760ef",
+     "minimal_states_sha256": "8a8be12481ef1e40521605919a2d7d8e79c927b08e3f5eedf22e5bb7c1a85b57"
+    },
+    "S3-B16": {
+     "violations": 14,
+     "questions": 7,
+     "minimal_length": {
+      "1": 10,
+      "2": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 4,
+      "2->2": 4,
+      "3->1": 2
+     },
+     "classes": {
+      "single_step": 10,
+      "interaction": 4
+     },
+     "fully_checked": {
+      "None": 10,
+      "True": 4
+     },
+     "recertified": 14,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 28,
+      "violation": 20,
+      "no": 8,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 14
+     },
+     "distinct_minimal_states": 8,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 4
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 28,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 686,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1459
+     },
+     "seconds": 0.25,
+     "model_calls": 0,
+     "cache_hits": 1487,
+     "minimizations_sha256": "6846b445b78e44233fba82de1e5c702d6533fb8f9959e29fb89c0016f3211f91",
+     "minimal_states_sha256": "30a67f2c071cd186fda0d61be2ebed44780320ad6c5fdead07a5fcb1f66c7676"
+    },
+    "S4-b2-B16": {
+     "violations": 14,
+     "questions": 7,
+     "minimal_length": {
+      "1": 10,
+      "2": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 4,
+      "2->2": 4,
+      "3->1": 2
+     },
+     "classes": {
+      "single_step": 10,
+      "interaction": 4
+     },
+     "fully_checked": {
+      "None": 10,
+      "True": 4
+     },
+     "recertified": 14,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 28,
+      "violation": 20,
+      "no": 8,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 14
+     },
+     "distinct_minimal_states": 8,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 4
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 28,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 771,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 1544
+     },
+     "seconds": 0.29,
+     "model_calls": 0,
+     "cache_hits": 1572,
+     "minimizations_sha256": "4ad7caac4e62750757b31616ad55bcbd86de9d9fc7e8a60db2f3440beb0498bf",
+     "minimal_states_sha256": "30a67f2c071cd186fda0d61be2ebed44780320ad6c5fdead07a5fcb1f66c7676"
+    },
+    "S2-all": {
+     "violations": 18,
+     "questions": 7,
+     "minimal_length": {
+      "1": 14,
+      "2": 4
+     },
+     "violation_depth_to_minimal_length": {
+      "1->1": 4,
+      "2->1": 4,
+      "2->2": 4,
+      "3->1": 6
+     },
+     "classes": {
+      "single_step": 14,
+      "interaction": 4
+     },
+     "fully_checked": {
+      "None": 14,
+      "True": 4
+     },
+     "recertified": 18,
+     "restarts": 0,
+     "deletions_inapplicable": 0,
+     "tests": {
+      "subchains": 36,
+      "violation": 28,
+      "no": 8,
+      "inapplicable": 0,
+      "not_derived": 0,
+      "failed_checks": 0,
+      "certificate_failures": 0,
+      "to_source": 0
+     },
+     "divergence": {
+      "boundary_shift": 18
+     },
+     "distinct_minimal_states": 8,
+     "distinct_by_class": {
+      "single_step": 4,
+      "interaction": 4
+     },
+     "distinct_by_length": {
+      "1": 4,
+      "2": 4
+     },
+     "queries_min": 0,
+     "queries_from_search": 36,
+     "cost": {
+      "source_queries": 773,
+      "search_queries": 1446,
+      "minimization_queries": 0,
+      "transfer_queries": null,
+      "total_without_transfer": 2219
+     },
+     "seconds": 0.82,
+     "model_calls": 0,
+     "cache_hits": 2255,
+     "minimizations_sha256": "688085bec760e5aefbd84062882d96ca940963855e81333f71d52ab155348ab9",
+     "minimal_states_sha256": "8a8be12481ef1e40521605919a2d7d8e79c927b08e3f5eedf22e5bb7c1a85b57"
+    }
+   },
+   "repeat": {
+    "S2-all": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S4-b2-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S3-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S2-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S1-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S0-B16": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    },
+    "S0-all": {
+     "minimizations_identical": true,
+     "minimal_states_identical": true,
+     "model_calls": 0
+    }
+   },
+   "distinct_minimal_states": {
+    "all": 8,
+    "by_class": {
+     "single_step": 4,
+     "interaction": 4
+    },
+    "by_length": {
+     "1": 4,
+     "2": 4
+    },
+    "found_by_every_config": 4,
+    "found_by_one_config": 0
+   }
+  }
+ },
+ "seconds": 182.9,
+ "peak_vram_mb": 0
+}
