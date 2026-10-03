@@ -8,7 +8,14 @@ dev — for every eligible question of data/sberquad_val_dev.jsonl, both profile
      enumerated and admitted on the current state, the number of admitted move sequences of each length (with
      multiplicity, through states that pass the checks), and at every expansion the candidates with mapped
      answers against the admitted ones.
-  -> outputs/nir3/spaces/dev.json (counts only).
+  -> outputs/nir3/spaces/dev.json (counts only). The profiles of Задача 10 only (P-base, P-strict).
+wide — the profile P-wide on the dev part (Задача 14а; research/method.md §16.1), without models:
+  moves of every eligible source under P-base and P-wide (P-base ⊆ P-wide for every question; P-wide = generator ALLOW
+  or DEFER with mapped answers and a passing single-step record); random chains of P-wide (R1 and R2, WALKS walks of
+  depth 3 per question, seeded by the source): every child built on the way is checked (nir3.chain.checks), the
+  checker failures are counted and every visited state is validated again by scripts/check_qa_export.py; the counts of
+  Задача 10 for P-base and P-strict recomputed and compared with outputs/nir3/spaces/dev.json.
+  -> outputs/nir3/spaces/wide_dev.json (counts only).
 """
 from __future__ import annotations
 
@@ -19,6 +26,7 @@ import itertools
 import json
 import math
 from pathlib import Path
+import random
 import statistics
 import sys
 import time
@@ -26,13 +34,16 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from nir3 import chain, moves as mv, profiles
-from scripts.audit_sberquad import digest, write_atomic
+from nir3 import chain, moves as mv, profiles, search
+from scripts import check_qa_export
+from scripts.audit_sberquad import canonical, digest, write_atomic
 
 OUTPUT = ROOT / "outputs/nir3/spaces"
 DEV = "data/sberquad_val_dev.jsonl"
 CORPUS = "sberquad_val_dev"
 R1_DEPTH, R2_DEPTH = 4, 3
+TASK10_PROFILES = ("P-base", "P-strict")
+WALKS, WALK_DEPTH = 5, 3
 
 
 def rows_of(path):
@@ -156,16 +167,10 @@ def summarize(items, key, depth):
     return result
 
 
-def dev(path=OUTPUT / "dev.json", limit=None):
-    rows = [(i, row) for i, row in enumerate(rows_of(DEV)[:limit])]
-    parse, second = mv.parser(), profiles.SecondParser()
-    started = time.time()
-    report = {"schema": "nir3_spaces_dev", "input": DEV, "input_sha256": digest((ROOT / DEV).read_bytes()),
-              "r1_depth": R1_DEPTH, "r2_depth": R2_DEPTH, "r2_max_per_sentence": chain.R2_MAX_PER_SENTENCE,
-              "code_sha256": {p: digest((ROOT / p).read_bytes()) for p in ("nir3/moves.py", "nir3/chain.py",
-                                                                         "nir3/profiles.py", "scripts/nir3_spaces.py")},
-              "profiles": {}}
-    for profile in profiles.PROFILES:
+def count_profiles(rows, names, parse, second, started):
+    """{profile: {"eligible_questions", "R1", "R2"}} — the counts of Задача 10."""
+    counted = {}
+    for profile in names:
         r1_items, r2_items, eligible = [], [], 0
         for index, row in rows:
             result = mv.enumerate_moves(row, parse)
@@ -184,8 +189,23 @@ def dev(path=OUTPUT / "dev.json", limit=None):
         for key in ("expansions", "candidates_with_answers", "admitted", "blocked_by_sentence_limit",
                     "children_failing_checks", "merged_into_seen"):
             r2[key] = sum(i.get(key, 0) for i in r2_items)
-        report["profiles"][profile] = {"eligible_questions": eligible, "R1": r1, "R2": r2}
+        counted[profile] = {"eligible_questions": eligible, "R1": r1, "R2": r2}
         print(profile, "done", round(time.time() - started, 1), flush=True)
+    return counted
+
+
+def code_sha256():
+    return {p: digest((ROOT / p).read_bytes()) for p in ("nir3/moves.py", "nir3/chain.py", "nir3/profiles.py",
+                                                       "scripts/nir3_spaces.py")}
+
+
+def dev(path=OUTPUT / "dev.json", limit=None):
+    rows = [(i, row) for i, row in enumerate(rows_of(DEV)[:limit])]
+    parse, second = mv.parser(), profiles.SecondParser()
+    started = time.time()
+    report = {"schema": "nir3_spaces_dev", "input": DEV, "input_sha256": digest((ROOT / DEV).read_bytes()),
+              "r1_depth": R1_DEPTH, "r2_depth": R2_DEPTH, "r2_max_per_sentence": chain.R2_MAX_PER_SENTENCE,
+              "code_sha256": code_sha256(), "profiles": count_profiles(rows, TASK10_PROFILES, parse, second, started)}
     report["seconds"] = round(time.time() - started, 1)
     if limit is None:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -193,11 +213,97 @@ def dev(path=OUTPUT / "dev.json", limit=None):
     return report
 
 
+def source_moves(rows, parse):
+    """Moves of the sources under P-base and P-wide (research/method.md §16.1)."""
+    counts, questions = Counter(), Counter()
+    for _, row in rows:
+        result = mv.enumerate_moves(row, parse)
+        if not result["eligible"]:
+            continue
+        questions["eligible"] += 1
+        base, wide_ = copy.deepcopy(result), copy.deepcopy(result)
+        profiles.apply(base, row, parse, "P-base")
+        profiles.apply(wide_, row, parse, "P-wide")
+        admitted_base = {m["move_id"] for m in profiles.admitted(base["moves"])}
+        admitted_wide = {m["move_id"] for m in profiles.admitted(wide_["moves"])}
+        questions["base_subset_of_wide"] += admitted_base <= admitted_wide
+        questions["with_base_move"] += bool(admitted_base)
+        questions["with_wide_move"] += bool(admitted_wide)
+        for move in wide_["moves"]:
+            generator, checks = move["decision"]["status"], move["profile_checks"]
+            counts[f"generator_{generator}"] += 1
+            if move["profile_status"] == "ALLOW":
+                counts[f"admitted_{generator}"] += 1
+            elif generator in profiles.WIDE:
+                counts["refused_unmapped" if not checks["answers_mapped"] else "refused_checker"] += 1
+        counts["admitted_base"] += len(admitted_base)
+        counts["admitted_wide"] += len(admitted_wide)
+    return {"questions": dict(questions), "moves": dict(counts)}
+
+
+def walks(rows, parse, mode):
+    """Random chains of P-wide: WALKS walks of depth WALK_DEPTH per question, seeded by the source."""
+    counts, visited, deferred = Counter(), set(), set()
+    for index, row in rows:
+        space = search.Space(row, CORPUS, index, mode, "P-wide", parse, [search.sentence_moves("P-wide")])
+        if not space.admitted_source_moves:
+            continue
+        counts["questions"] += 1
+        rng = random.Random(int(digest(canonical(["walks", mode, space.source_sha256])), 16))
+        expanded = set()
+        for _ in range(WALKS):
+            state = space.root
+            for _ in range(WALK_DEPTH):
+                kids, kid_counts = space.children(state)
+                if state.state_id not in expanded:
+                    expanded.add(state.state_id)
+                    counts["expanded"] += 1
+                    counts["children_built"] += len(kids) + kid_counts["excluded"]
+                    for key in ("excluded", "checker_failures", "refused", "duplicates", "to_source"):
+                        counts[key] += kid_counts[key]
+                if not kids:
+                    break
+                state = rng.choice(kids)
+                key = (index, state.state_id)
+                if key in visited:
+                    continue
+                visited.add(key)
+                counts[f"depth_{state.depth}"] += 1
+                try:
+                    check_qa_export.validate(state.export(state.checks))
+                    counts["visited_checker_passed"] += 1
+                except chain.CHECKER_ERRORS:
+                    counts["visited_checker_failed"] += 1
+                if any(m["generator_status"] == "DEFER" for m in state.moves):
+                    deferred.add(key)
+    return {**dict(counts), "visited": len(visited), "visited_with_defer_step": len(deferred)}
+
+
+def wide(path=OUTPUT / "wide_dev.json", limit=None):
+    rows = [(i, row) for i, row in enumerate(rows_of(DEV)[:limit])]
+    parse, second = mv.parser(), profiles.SecondParser()
+    started = time.time()
+    report = {"schema": "nir3_spaces_wide_dev", "input": DEV, "input_sha256": digest((ROOT / DEV).read_bytes()),
+              "walks": WALKS, "walk_depth": WALK_DEPTH,
+              "code_sha256": {**code_sha256(), "nir3/search.py": digest((ROOT / "nir3/search.py").read_bytes())},
+              "sources": source_moves(rows, parse)}
+    print("sources", report["sources"], round(time.time() - started, 1), flush=True)
+    report["walks_by_mode"] = {mode: walks(rows, parse, mode) for mode in chain.MODES}
+    print("walks", report["walks_by_mode"], round(time.time() - started, 1), flush=True)
+    saved = json.loads((OUTPUT / "dev.json").read_text(encoding="utf8"))["profiles"] if limit is None else None
+    again = count_profiles(rows, TASK10_PROFILES, parse, second, started)
+    report["task10_reproduced"] = {p: saved is not None and again[p] == saved[p] for p in TASK10_PROFILES}
+    report["seconds"] = round(time.time() - started, 1)
+    if limit is None:
+        write_atomic(path, json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+    return report
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["dev"])
+    cli.add_argument("command", choices=["dev", "wide"])
     args = cli.parse_args(argv)
-    dev()
+    dev() if args.command == "dev" else wide()
 
 
 if __name__ == "__main__":

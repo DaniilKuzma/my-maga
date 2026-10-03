@@ -1,0 +1,70 @@
+{
+ "schema": "nir3_spaces_wide_dev",
+ "input": "data/sberquad_val_dev.jsonl",
+ "input_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
+ "walks": 5,
+ "walk_depth": 3,
+ "code_sha256": {
+  "nir3/moves.py": "2c5be39817f62a0129eabead531c15cd211b89a6079824cc531480bcf4759dd0",
+  "nir3/chain.py": "8c5200dbe3041d497f7b103a086c105b9dd07cbcefb73eccba7515fa98fa1c93",
+  "nir3/profiles.py": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+  "scripts/nir3_spaces.py": "1059c051ed17087ee3a4ccdd53b2c569bb5b58614b30d2de743cfacbbb3fd80f",
+  "nir3/search.py": "6e90370edbf24768b5b06853d116a3b9d1039605d7e51a34759f278731fadd61"
+ },
+ "sources": {
+  "questions": {
+   "eligible": 584,
+   "base_subset_of_wide": 584,
+   "with_base_move": 295,
+   "with_wide_move": 454
+  },
+  "moves": {
+   "generator_DEFER": 828,
+   "admitted_DEFER": 828,
+   "generator_REJECT": 3896,
+   "admitted_base": 694,
+   "admitted_wide": 1522,
+   "generator_ALLOW": 694,
+   "admitted_ALLOW": 694
+  }
+ },
+ "walks_by_mode": {
+  "R1": {
+   "questions": 454,
+   "expanded": 2349,
+   "children_built": 5693,
+   "excluded": 7,
+   "checker_failures": 0,
+   "refused": 4987,
+   "duplicates": 0,
+   "to_source": 0,
+   "depth_1": 1069,
+   "visited_checker_passed": 2393,
+   "depth_2": 826,
+   "depth_3": 498,
+   "visited": 2393,
+   "visited_with_defer_step": 1657
+  },
+  "R2": {
+   "questions": 454,
+   "expanded": 2527,
+   "children_built": 8290,
+   "excluded": 14,
+   "checker_failures": 0,
+   "refused": 231,
+   "duplicates": 0,
+   "to_source": 174,
+   "depth_1": 1117,
+   "visited_checker_passed": 2791,
+   "depth_2": 1044,
+   "depth_3": 630,
+   "visited": 2791,
+   "visited_with_defer_step": 2034
+  }
+ },
+ "task10_reproduced": {
+  "P-base": true,
+  "P-strict": true
+ },
+ "seconds": 1151.5
+}

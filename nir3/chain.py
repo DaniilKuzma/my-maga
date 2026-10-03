@@ -25,7 +25,7 @@ from scripts import check_qa_export
 from scripts.audit_sberquad import canonical, digest
 
 MODES = ("R1", "R2")
-PROFILES = ("P-base", "P-strict")
+PROFILES = ("P-base", "P-strict", "P-wide")  # = nir3.profiles.PROFILES (tested)
 R2_MAX_PER_SENTENCE = 2  # method.md §16.3, restriction of R2 (recorded 02.10.2026 before the space counts)
 MOVE_FIELDS = ("text", "start", "end", "relation", "token_ids")
 CHECKER_ERRORS = (ValueError, KeyError, TypeError, IndexError)
@@ -173,7 +173,7 @@ def move_record(move, step, certificate):
             "answer_sentence": move["answer_sentence"], "family": move["family"], "position": move["position"],
             "group": {k: move["group"][k] for k in MOVE_FIELDS}, "insertion": move["destination_original_offset"],
             "status": move.get("profile_status", move["decision"]["status"]),
-            "reason_codes": move["decision"]["reason_codes"],
+            "generator_status": move["decision"]["status"], "reason_codes": move["decision"]["reason_codes"],
             "profile_checks": move.get("profile_checks"), "step_certificate": certificate,
             "step_certificate_sha256": digest(canonical(certificate))}
 

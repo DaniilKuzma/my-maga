@@ -1,4 +1,4 @@
-"""Admissibility profiles of a step (PLAN_NIR3.md, Задача 10; research/method.md §16.1).
+"""Admissibility profiles of a step (PLAN_NIR3.md, задачи 10 и 14а; research/method.md §16.1).
 
 P-base   — the decision of the generator in the configuration S2 (nir3.moves): a move is admitted if ALLOW.
 P-strict — the decision of P-base, then the two optional conditions of NIR-1 in the order of the generator
@@ -8,18 +8,26 @@ P-strict — the decision of P-base, then the two optional conditions of NIR-1 i
            * locality of the insertion position (--locality boundary): REJECT if the insertion falls strictly
              inside a foreign constituent (inside_foreign_subtree); not applicable to adverbial_clause_swap.
 Both conditions read the parse of the text the move is enumerated on (the source in R1, the current state in R2).
+P-wide   — admitted (ALLOW) if the decision of the generator is ALLOW or DEFER, every annotation is mapped and the
+           record of the single step relative to the text the move is enumerated on passes scripts/check_qa_export.py
+           (Задача 14а); otherwise REJECT. P-base admits a subset of P-wide.
 tests/test_nir3_profiles.py checks that on the sentence of the first annotation P-strict admits exactly what the
 generator with --parser-check subtree and --locality boundary admits.
 
-Every move gets profile, profile_checks ({"subtree", "boundary"} or None for P-base) and profile_status; the
-generator's decision is kept as it is.
+Every move gets profile, profile_checks ({"subtree", "boundary"} for P-strict, {"answers_mapped", "export_checker"}
+for P-wide, None for P-base) and profile_status; the generator's decision is kept as it is (move["decision"], written
+to the record of a step as generator_status by nir3.chain).
 """
 from __future__ import annotations
 
 from nir1.ext.locality import candidate_locality
 from nir1.second_parser import compare_group
+from nir3 import moves as mv
+from scripts import check_qa_export
 
-PROFILES = ("P-base", "P-strict")
+PROFILES = ("P-base", "P-strict", "P-wide")
+WIDE = ("ALLOW", "DEFER")
+CHECKER_ERRORS = (ValueError, KeyError, TypeError, IndexError)
 FIELDS = ("id", "start", "stop", "text")
 
 
@@ -52,6 +60,20 @@ def apply(result, row, parse, profile, second=None):
     if profile not in PROFILES:
         raise ValueError(f"unknown profile {profile}")
     moves = result["moves"]
+    if profile == "P-wide":
+        for index, move in enumerate(moves):
+            mapped = move["answers"] is not None
+            checked = None
+            if mapped and move["decision"]["status"] in WIDE:
+                try:
+                    check_qa_export.validate(mv.export(row, move, index))
+                    checked = True
+                except CHECKER_ERRORS:
+                    checked = False
+            status = "ALLOW" if move["decision"]["status"] in WIDE and mapped and checked else "REJECT"
+            move.update(profile=profile, profile_checks={"answers_mapped": mapped, "export_checker": checked},
+                        profile_status=status)
+        return moves
     if profile == "P-base":
         for move in moves:
             move.update(profile=profile, profile_checks=None, profile_status=move["decision"]["status"])

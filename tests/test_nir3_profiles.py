@@ -1,22 +1,28 @@
-"""Admissibility profiles and space sizes of NIR-3 (PLAN_NIR3.md, Задача 10; nir3/profiles.py, scripts/nir3_spaces.py).
+"""Admissibility profiles and space sizes of NIR-3 (PLAN_NIR3.md, задачи 10 и 14а; nir3/profiles.py,
+scripts/nir3_spaces.py).
 
 Counting formulas; P-strict equals the generator with --parser-check subtree and --locality boundary on the sentence
 of the first annotation; the profile of a move must be the profile of the state; the saved dev counts are
-consistent with each other and with the moves of Задача 8.
+consistent with each other and with the moves of Задача 8. P-wide (Задача 14а): P-base ⊆ P-wide; P-wide admits
+exactly the generator ALLOW and DEFER with mapped answers and a passing single-step record; the decision of the
+generator is kept in the record of a step; the space of P-base lies in the space of P-wide; the saved dev checks.
 """
+from collections import Counter
 import copy
 import importlib.util
 import json
 import math
 import unittest
 
-from nir3 import chain, profiles
+from nir3 import chain, profiles, search
 from nir3 import moves as mv
+from scripts import check_qa_export
 from scripts import nir3_spaces as spaces
 
 HAS_PARSERS = (importlib.util.find_spec("natasha") is not None
                and importlib.util.find_spec("ufal") is not None)
 SAVED = spaces.OUTPUT / "dev.json"
+SAVED_WIDE = spaces.OUTPUT / "wide_dev.json"
 MOVES = spaces.ROOT / "outputs/nir3/moves/dev.json"
 
 
@@ -38,6 +44,9 @@ class FormulaTest(unittest.TestCase):
     def test_unknown_profile(self):
         with self.assertRaises(ValueError):
             profiles.apply({"moves": []}, {}, None, "P-other")
+
+    def test_chain_knows_every_profile(self):
+        self.assertEqual(chain.PROFILES, profiles.PROFILES)
 
 
 @unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
@@ -88,6 +97,72 @@ class ProfileTest(unittest.TestCase):
             chain.apply_r1(strict, move)
         state = chain.apply_r1(chain.State.initial(row, "dev", 0, "R1", "P-base"), move)
         self.assertEqual(state.moves[0]["status"], "ALLOW")
+
+
+@unittest.skipUnless(importlib.util.find_spec("natasha") is not None, "natasha not installed")
+class WideTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.parse = mv.parser()
+        cls.rows = spaces.rows_of(spaces.DEV)[:40]
+
+    def test_wide_admits_generator_allow_and_defer(self):
+        admitted = Counter()
+        for row in self.rows:
+            result = mv.enumerate_moves(row, self.parse)
+            if not result["eligible"]:
+                continue
+            base, wide = copy.deepcopy(result), copy.deepcopy(result)
+            profiles.apply(base, row, self.parse, "P-base")
+            profiles.apply(wide, row, self.parse, "P-wide")
+            self.assertTrue({m["move_id"] for m in profiles.admitted(base["moves"])}
+                            <= {m["move_id"] for m in profiles.admitted(wide["moves"])})
+            for move in wide["moves"]:
+                generator = move["decision"]["status"]
+                expected = generator in ("ALLOW", "DEFER") and move["answers"] is not None
+                if expected:
+                    check_qa_export.validate(mv.export(row, move))
+                self.assertEqual(move["profile_status"], "ALLOW" if expected else "REJECT")
+                self.assertEqual(move["profile_checks"]["answers_mapped"], move["answers"] is not None)
+                admitted[generator] += move["profile_status"] == "ALLOW"
+        self.assertGreater(admitted["DEFER"], 10)
+        self.assertEqual(admitted["REJECT"], 0)
+
+    def test_generator_decision_is_kept_and_spaces_nest(self):
+        deferred = 0
+        for index, row in enumerate(self.rows):
+            for mode in chain.MODES:
+                base = search.Space(row, "dev", index, mode, "P-base", self.parse, [search.sentence_moves("P-base")])
+                wide = search.Space(row, "dev", index, mode, "P-wide", self.parse, [search.sentence_moves("P-wide")])
+                states = [s for layer in wide.traverse(2) for s in layer]
+                self.assertTrue({s.state_id for layer in base.traverse(2) for s in layer}
+                                <= {s.state_id for s in states})
+                for state in states:
+                    if any(m["generator_status"] == "DEFER" for m in state.moves):
+                        deferred += 1
+                        self.assertTrue(all(m["status"] == "ALLOW" for m in state.moves))
+                        self.assertEqual(check_qa_export.validate(state.export(state.checks)), 1)
+                        self.assertEqual(state.export()["chain"]["profile"], "P-wide")
+                if mode == "R1" and wide.admitted_source_moves:
+                    move = wide.admitted_source_moves[0]
+                    with self.assertRaises(chain.ChainError):  # a P-wide move in a P-base state
+                        chain.apply_r1(base.root, move)
+        self.assertGreater(deferred, 20)
+
+
+@unittest.skipUnless(SAVED_WIDE.exists(), "run scripts/nir3_spaces.py wide")
+class SavedWideTest(unittest.TestCase):
+    def test_wide_checks_on_dev(self):
+        document = json.loads(SAVED_WIDE.read_text(encoding="utf8"))
+        questions, moves = document["sources"]["questions"], document["sources"]["moves"]
+        self.assertEqual(questions["base_subset_of_wide"], questions["eligible"])
+        self.assertEqual(moves["admitted_wide"], moves["admitted_ALLOW"] + moves.get("admitted_DEFER", 0))
+        self.assertEqual(moves["admitted_base"], moves["admitted_ALLOW"])
+        for mode, walk in document["walks_by_mode"].items():
+            self.assertEqual(walk["checker_failures"], 0, mode)
+            self.assertEqual(walk.get("visited_checker_failed", 0), 0, mode)
+            self.assertEqual(walk["visited_checker_passed"], walk["visited"])
+        self.assertEqual(document["task10_reproduced"], {"P-base": True, "P-strict": True})
 
 
 @unittest.skipUnless(SAVED.exists() and MOVES.exists(), "run scripts/nir3_moves.py dev and scripts/nir3_spaces.py dev")

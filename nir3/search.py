@@ -111,8 +111,9 @@ class Space:
     def successors(self, state):
         """(children, counts) of a representative by its own path, in the order of the moves, each passing the
         checks; counts — duplicates (moves to a state already among the children), to_source (R2: moves back to the
-        source, which is not a state of the search), excluded (children failing the checks), refused (moves the mode
-        refuses: R1 same sentence or overlapping window, R2 sentence limit)."""
+        source, which is not a state of the search), excluded (children failing the checks; checker_failures — of
+        them, failing the checker itself), refused (moves the mode refuses: R1 same sentence or overlapping window, R2
+        sentence limit)."""
         counts = Counter()
         if self.mode == "R1":
             used = {m["sentence_index"] for m in state.moves}
@@ -141,6 +142,7 @@ class Space:
             child.checks = chain.checks(child, self.parse)
             if not chain.admissible(child.checks):
                 counts["excluded"] += 1
+                counts["checker_failures"] += not child.checks["export_checker"]
                 continue
             seen.add(child.state_id)
             kids.append(child)
