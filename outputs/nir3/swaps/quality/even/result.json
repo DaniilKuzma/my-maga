@@ -1,0 +1,126 @@
+{
+ "schema": "nir3_swap_quality_result",
+ "parity": "even",
+ "packet_sha256": "22a4b645ded3aad4aba01acbd729b5ed8299195ee489c6ffb86a9c7189934b09",
+ "labels_sha256": "e1e70f619927d58f899172af1485ee185c954bdd60f0041265c03fbc9bbd8081",
+ "reviewer": "assistant",
+ "independent": false,
+ "resamples": 10000,
+ "pools": {
+  "ALLOW": {
+   "items": 80,
+   "plausible": 0.4125,
+   "review": 0.1875,
+   "reject": 0.4,
+   "bounds": [
+    0.4125,
+    0.6
+   ],
+   "plausible_interval": [
+    0.3125,
+    0.525
+   ],
+   "transformation_plausible": 0.425,
+   "overall": {
+    "REJECT": 32,
+    "REVIEW": 15,
+    "PLAUSIBLE": 33
+   },
+   "transformation": {
+    "REJECT": 32,
+    "REVIEW": 14,
+    "PLAUSIBLE": 34
+   },
+   "fields": {
+    "source": {
+     "OK": 78,
+     "QUESTIONABLE": 2
+    },
+    "meaning": {
+     "UNSURE": 20,
+     "SAME": 48,
+     "CHANGED": 12
+    },
+    "answer": {
+     "CORRECT": 78,
+     "UNSURE": 2
+    },
+    "grammar": {
+     "OK": 79,
+     "UNSURE": 1
+    },
+    "coherence": {
+     "BROKEN": 32,
+     "UNSURE": 14,
+     "OK": 34
+    }
+   },
+   "error_types": {
+    "discourse": 44,
+    "scope": 1,
+    "source_defect": 1,
+    "punctuation": 1
+   }
+  },
+  "DEFER": {
+   "items": 40,
+   "plausible": 0.175,
+   "review": 0.15,
+   "reject": 0.675,
+   "bounds": [
+    0.175,
+    0.32499999999999996
+   ],
+   "plausible_interval": [
+    0.075,
+    0.3
+   ],
+   "transformation_plausible": 0.175,
+   "overall": {
+    "REVIEW": 6,
+    "PLAUSIBLE": 7,
+    "REJECT": 27
+   },
+   "transformation": {
+    "REVIEW": 6,
+    "PLAUSIBLE": 7,
+    "REJECT": 27
+   },
+   "fields": {
+    "source": {
+     "OK": 38,
+     "QUESTIONABLE": 2
+    },
+    "meaning": {
+     "SAME": 16,
+     "UNSURE": 20,
+     "CHANGED": 4
+    },
+    "answer": {
+     "CORRECT": 39,
+     "UNSURE": 1
+    },
+    "grammar": {
+     "OK": 40
+    },
+    "coherence": {
+     "UNSURE": 6,
+     "OK": 7,
+     "BROKEN": 27
+    }
+   },
+   "error_types": {
+    "discourse": 33
+   }
+  }
+ },
+ "defer_minus_allow": {
+  "estimate": -0.2375,
+  "interval": [
+   -0.3875,
+   -0.075
+  ],
+  "detectors_separate": "separate"
+ },
+ "decision": "not_in_experiment"
+}
