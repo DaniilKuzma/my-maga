@@ -90,6 +90,29 @@ class CacheTest(unittest.TestCase):
             self.assertEqual(roundtrip(parser.parse(text)), parse)
             self.assertEqual(cache.get(text), parse)
 
+    def test_entry_open_in_another_process(self):
+        text, parse = TEXTS[0], roundtrip(self.parser.parse(TEXTS[0]))
+        with tempfile.TemporaryDirectory() as temp:
+            cache = parse_cache.CompressedParseCache(temp, FINGERPRINT)
+            replace = Path.replace
+            failures = []
+
+            def busy(self_, target):  # Windows refuses to replace a file another process holds open
+                if len(failures) < parse_cache.RETRIES:
+                    failures.append(target)
+                    raise PermissionError(13, "in use")
+                return replace(self_, target)
+            with mock.patch.object(Path, "replace", busy), mock.patch.object(parse_cache.time, "sleep"):
+                cache.put(text, parse)  # every attempt refused: skipped, nothing left behind
+                self.assertEqual((cache.written, cache.skipped), (0, 1))
+                self.assertEqual(list(Path(temp).rglob("*")), [p for p in Path(temp).rglob("*") if p.is_dir()])
+                self.assertIsNone(cache.get(text))
+                failures.clear()
+                failures.extend([None] * (parse_cache.RETRIES - 2))  # two refusals, then the entry is written
+                cache.put(text, parse)
+                self.assertEqual((cache.written, cache.skipped), (1, 1))
+            self.assertEqual(cache.get(text), parse)
+
     def test_migration_keeps_foreign_entries_and_resumes(self):
         text, other = TEXTS
         with tempfile.TemporaryDirectory() as temp:

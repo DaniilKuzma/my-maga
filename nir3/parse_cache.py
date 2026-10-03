@@ -5,6 +5,8 @@ The cache of nir1/parse_cache.py with zlib-compressed entries; the frozen class 
 "text_sha256", "parse"} serialized in the same way, then compressed. An entry is used only if it decompresses, its
 stored fingerprint and text hash match and every token still spans its own text (nir1.parse_cache.consistent);
 anything else is a miss, and the entry is recomputed and atomically overwritten. The cache cannot change results.
+Processes of one run share the cache; on Windows an entry open in another process cannot be replaced, and after a few
+attempts the write is skipped (counted).
 
 Entries lie next to those of nir1/parse_cache.py: <directory>/<fingerprint[:16]>/<sha[:2]>/<sha>.json.zlib; the
 scripts of NIR-1 and NIR-2 keep their uncompressed entries <sha>.json, which `migrate` moves to the compressed form:
@@ -21,6 +23,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import time
 import zlib
 
 from nir1.parse_cache import consistent, parse_fingerprint
@@ -30,6 +33,7 @@ SUFFIX = ".json.zlib"
 LEVEL = 6
 MIN_FREE_GB = 20
 CHECK_EVERY = 1000
+RETRIES = 5
 GB = 2 ** 30
 
 
@@ -67,10 +71,19 @@ def encode(entry):
 
 
 def write_atomic(path, data):
+    """True if written. On Windows an entry open in another process (processes of one run share the cache and texts)
+    cannot be replaced: after RETRIES attempts the write is skipped — the cache only saves time."""
     path.parent.mkdir(parents=True, exist_ok=True)
     pending = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     pending.write_bytes(data)
-    pending.replace(path)
+    for attempt in range(RETRIES):
+        try:
+            pending.replace(path)
+            return True
+        except PermissionError:
+            time.sleep(0.05 * (attempt + 1))
+    pending.unlink(missing_ok=True)
+    return False
 
 
 def unpack(data):
@@ -86,7 +99,7 @@ class CompressedParseCache:
         self.fingerprint = fingerprint
         self.root = Path(directory) / fingerprint[:16]
         self.min_free_gb = min_free_gb
-        self.hits = self.misses = self.rejected = self.written = 0
+        self.hits = self.misses = self.rejected = self.written = self.skipped = 0
 
     def path(self, text_sha256):
         return self.root / text_sha256[:2] / f"{text_sha256}{SUFFIX}"
@@ -114,11 +127,14 @@ class CompressedParseCache:
             require_free(self.root, self.min_free_gb)
         key = engine.digest(text)
         entry = {"fingerprint": self.fingerprint, "text_sha256": key, "parse": parse}
-        write_atomic(self.path(key), zlib.compress(encode(entry), LEVEL))
-        self.written += 1
+        if write_atomic(self.path(key), zlib.compress(encode(entry), LEVEL)):
+            self.written += 1
+        else:
+            self.skipped += 1
 
     def stats(self):
-        return {"hits": self.hits, "misses": self.misses, "rejected_entries": self.rejected, "written": self.written}
+        return {"hits": self.hits, "misses": self.misses, "rejected_entries": self.rejected, "written": self.written,
+                "skipped_writes": self.skipped}
 
 
 # ---- moving the entries of nir1/parse_cache.py ----------------------------------------------------------------
@@ -126,7 +142,7 @@ class CompressedParseCache:
 def same(target, raw):
     try:
         return zlib.decompress(target.read_bytes()) == raw
-    except zlib.error:
+    except (OSError, zlib.error):
         return False
 
 

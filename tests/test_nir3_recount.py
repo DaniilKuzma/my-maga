@@ -100,9 +100,12 @@ class SavedTest(unittest.TestCase):
                 depth = spaces.DEPTHS[mode]
                 summary = report["spaces"][spaces.space_key(profile, mode, "moves")]
                 task10 = report["task10"][profile][mode]
-                if report["search_space_differs_from_task10"][f"{profile}|{mode}"]["questions"] == 0:
-                    self.assertEqual(summary["by_depth"][str(depth)]["states"]["total"],
-                                     task10["states"][str(depth)]["total"])
+                self.assertEqual(report["search_space_differs_from_task10"][f"{profile}|{mode}"],
+                                 {"questions": 0, "states": 0})
+                for d in range(1, depth + 1):
+                    self.assertEqual(summary["by_depth"][str(d)]["states"]["total"], task10["states"][str(d)]["total"])
+                    self.assertEqual(summary["by_depth"][str(d)]["questions_with_states_at_depth"],
+                                     task10["states_at_depth"][str(d)]["questions_nonzero"])
                 for d in range(1, depth + 1):
                     by_depth = summary["by_depth"][str(d)]
                     counts = [by_depth["questions_over_budget"][str(b)] for b in spaces.BUDGETS]
