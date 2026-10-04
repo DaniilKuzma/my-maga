@@ -1,0 +1,82 @@
+{
+ "schema": "nir3_review_summary",
+ "counts": {
+  "labelled_states": 748,
+  "new_labels": 599,
+  "prior_labels": 149,
+  "labels": {
+   "sound": 517,
+   "defective_move": 222,
+   "ambiguous": 9
+  },
+  "labels_by_length": {
+   "1": {
+    "sound": 246,
+    "defective_move": 51,
+    "ambiguous": 9
+   },
+   "2": {
+    "sound": 169,
+    "defective_move": 94
+   },
+   "3": {
+    "sound": 102,
+    "defective_move": 77
+   }
+  },
+  "defective_move_number": {
+   "3": 18,
+   "1": 132,
+   "2": 68,
+   "4": 4
+  }
+ },
+ "false_alarms_per_100_questions": {
+  "all": {
+   "lower": 3.452,
+   "upper": 3.614,
+   "states": 748
+  },
+  "length 1": {
+   "lower": 1.157,
+   "upper": 1.318,
+   "states": 306
+  },
+  "length 2": {
+   "lower": 1.587,
+   "upper": 1.587,
+   "states": 263
+  },
+  "length 3": {
+   "lower": 0.709,
+   "upper": 0.709,
+   "states": 179
+  },
+  "R1": {
+   "lower": 1.789,
+   "upper": 1.951,
+   "states": 488
+  },
+  "R2": {
+   "lower": 3.418,
+   "upper": 3.58,
+   "states": 730
+  },
+  "P-base": {
+   "lower": 0.629,
+   "upper": 0.643,
+   "states": 303
+  },
+  "P-strict": {
+   "lower": 0.298,
+   "upper": 0.312,
+   "states": 247
+  },
+  "P-wide": {
+   "lower": 3.418,
+   "upper": 3.58,
+   "states": 723
+  }
+ },
+ "questions": 14757
+}

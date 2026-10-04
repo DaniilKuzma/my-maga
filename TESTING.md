@@ -179,6 +179,9 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir3_eval.py minimize   # Задача 19 (GPU): минимизация всех нарушений, Q_min (≈ 47 мин тремя процессами по корпусам, дольше всех E_A)
 .venv\Scripts\python.exe scripts/nir3_eval.py transfer   # Задача 19 (GPU): минимальные состояния у всех допущенных моделей (Ц6)
 .venv\Scripts\python.exe scripts/nir3_eval.py analysis   # Задача 19: чтение по протоколу §8 -> outputs/nir3/summary.json, reading.json, critical_chains.json
+.venv\Scripts\python.exe scripts/nir3_eval.py packet     # Задача 20: пакет разбора (предел и прежние метки — протокол §9) -> outputs/nir3/eval/review/
+#   заполнить outputs/nir3/eval/review/labels.jsonl по labels.template.jsonl, читая только packet.jsonl (key.json — после всех меток)
+.venv\Scripts\python.exe scripts/nir3_eval.py review     # Задача 20: Ц3 и подтверждение Ц4 -> review/summary.json, review/reading.json, outputs/nir3/critical_chains_confirmed.json
 
 # Сжатый кэш разборов (правило 8 PLAN_NIR3.md)
 .venv\Scripts\python.exe scripts/nir3_parse_cache.py migrate   # перенос несжатых записей НИР-1/НИР-2 в сжатые
@@ -204,6 +207,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 | `search_run.json` | `nir3_search_run` | Манифест прогона: модель, адаптер, код, вход, стратегия, режим, профиль, бюджет, ресурсы (§7.2) |
 | `minimizations.jsonl` | `nir3_minimization` | Минимальная цепочка, класс, проверенные подцепочки, Q_min (§7.3) |
 | `outputs/nir3/spaces/*.json`, `outputs/nir3/resources/*.json` | `nir3_spaces_*`, `nir3_resources_*` | Счётчики пространств, ресурсы, модель стоимости и выбранные параметры (§15, §23, §24) |
+| `outputs/nir3/eval/review/{packet.jsonl,key.json,labels.jsonl}`, `summary.json`, `reading.json`, `outputs/nir3/critical_chains_confirmed.json` | `nir3_review_*`, `nir3_critical_chains_confirmed` | Пакет разбора со скрытыми моделью, сочетанием и корпусом; скрытая часть с группами и вероятностями включения; метки; доли ложных тревог, Ц3, Ц4; исправные минимальные цепочки (§29) |
 
 **Ресурсы на dev** (Задача 15, RTX 4070): модель отвечает за 8–21 мс на запрос (в поиске пакеты около 3 пар); шесть пространств вопроса до D = 4 строятся в среднем за 2,35 с, у самого тяжёлого вопроса — 727 с; `spaces` идёт 32 мин, `search` — 47 мин; пик видеопамяти — 2,9 ГБ. Прогноз главного эксперимента и выбранные параметры — `research/NIR3.md` §24.
 

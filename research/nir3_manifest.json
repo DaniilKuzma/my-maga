@@ -5999,6 +5999,189 @@
    "critical_chains": 2031,
    "task": "Задача 19",
    "recorded_at_utc": "2026-10-04T13:10:58.638977+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 20",
+   "recorded_at_utc": "2026-10-04T13:34:11.440849+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "fa4d9e61bc59d710745a0a0e149e886c08c42873e801e2b7a6ad5f88401f744b",
+   "reason": "команды packet и review (протокол §9 и §8): группы (корпус, длина 1 / 2 / >= 3, шаг DEFER), хеш-порядок nir3-review, предел c <= 100 при не больше 600 новых меток, перенос меток НИР-2 для состояний глубины 1, пакет со скрытыми моделью, стратегией, режимом, профилем, корпусом и решением генератора (шаги — изменённые предложения до и после); review — проверка меток, Ц3 (пять сравнений, нижняя и верхняя границы, на 100 вопросов), подтверждение Ц4, critical_chains_confirmed.json"
+  },
+  {
+   "kind": "review_packet",
+   "key": "Задача 20",
+   "cap": 51,
+   "new_labels": 599,
+   "items": 2031,
+   "selected": 748,
+   "packet_sha256": "0fc1bb340aea6fa1287ce166be1a35ee57bdddfcd7e1d4502e67758dacdfc538",
+   "key_sha256": "f32b539883e607a2be9738130ad40dedcd7efb4afa01be46eaf2e07cfbe1682c",
+   "groups": {
+    "sberquad_train_free|1|defer": {
+     "items": 424,
+     "selected": 51,
+     "inclusion_probability": 0.120283
+    },
+    "sberquad_train_free|1|no_defer": {
+     "items": 345,
+     "selected": 51,
+     "inclusion_probability": 0.147826
+    },
+    "sberquad_train_free|2|defer": {
+     "items": 302,
+     "selected": 51,
+     "inclusion_probability": 0.168874
+    },
+    "sberquad_train_free|2|no_defer": {
+     "items": 89,
+     "selected": 51,
+     "inclusion_probability": 0.573034
+    },
+    "sberquad_train_free|3+|defer": {
+     "items": 125,
+     "selected": 51,
+     "inclusion_probability": 0.408
+    },
+    "sberquad_train_free|3+|no_defer": {
+     "items": 33,
+     "selected": 33,
+     "inclusion_probability": 1.0
+    },
+    "sberquad_val_eval|1|defer": {
+     "items": 107,
+     "selected": 51,
+     "inclusion_probability": 0.476636
+    },
+    "sberquad_val_eval|1|no_defer": {
+     "items": 104,
+     "selected": 51,
+     "inclusion_probability": 0.490385
+    },
+    "sberquad_val_eval|2|defer": {
+     "items": 92,
+     "selected": 51,
+     "inclusion_probability": 0.554348
+    },
+    "sberquad_val_eval|2|no_defer": {
+     "items": 32,
+     "selected": 32,
+     "inclusion_probability": 1.0
+    },
+    "sberquad_val_eval|3+|defer": {
+     "items": 37,
+     "selected": 37,
+     "inclusion_probability": 1.0
+    },
+    "sberquad_val_eval|3+|no_defer": {
+     "items": 13,
+     "selected": 13,
+     "inclusion_probability": 1.0
+    },
+    "xquad_ru|1|defer": {
+     "items": 97,
+     "selected": 51,
+     "inclusion_probability": 0.525773
+    },
+    "xquad_ru|1|no_defer": {
+     "items": 74,
+     "selected": 51,
+     "inclusion_probability": 0.689189
+    },
+    "xquad_ru|2|defer": {
+     "items": 85,
+     "selected": 51,
+     "inclusion_probability": 0.6
+    },
+    "xquad_ru|2|no_defer": {
+     "items": 27,
+     "selected": 27,
+     "inclusion_probability": 1.0
+    },
+    "xquad_ru|3+|defer": {
+     "items": 44,
+     "selected": 44,
+     "inclusion_probability": 1.0
+    },
+    "xquad_ru|3+|no_defer": {
+     "items": 1,
+     "selected": 1,
+     "inclusion_probability": 1.0
+    }
+   },
+   "task": "Задача 20",
+   "recorded_at_utc": "2026-10-04T13:36:08.356918+00:00"
+  },
+  {
+   "kind": "review",
+   "key": "Задача 20",
+   "labels_sha256": "d4f445642421af449c25f787b2335e11733e1d7e376459c190e4143066537312",
+   "summary_sha256": "e1278b27e86c7a78e76687e90a853c43643fdb32239bf3665b230e2e28e94982",
+   "reading_sha256": "8abcc13a9138ba6ef517c6707f8e5586f3bb47412b95ae6d79bece07ef45f642",
+   "confirmed_sha256": "e0626229b961a3fcb1417573f7d9f2411022194e34c69082310cfbdd5cc42fd9",
+   "confirmed": 517,
+   "c3_main": "above_0",
+   "c4": "confirmed",
+   "counts": {
+    "labelled_states": 748,
+    "new_labels": 599,
+    "prior_labels": 149,
+    "labels": {
+     "sound": 517,
+     "defective_move": 222,
+     "ambiguous": 9
+    },
+    "labels_by_length": {
+     "1": {
+      "sound": 246,
+      "defective_move": 51,
+      "ambiguous": 9
+     },
+     "2": {
+      "sound": 169,
+      "defective_move": 94
+     },
+     "3": {
+      "sound": 102,
+      "defective_move": 77
+     }
+    },
+    "defective_move_number": {
+     "3": 18,
+     "1": 132,
+     "2": 68,
+     "4": 4
+    }
+   },
+   "task": "Задача 20",
+   "recorded_at_utc": "2026-10-04T13:52:28.183148+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "review:Задача 20",
+   "field": "c3 observation",
+   "recorded": "запись found: (минимальное состояние, модель, сочетание) — так в коде review, записанном ревизией до меток",
+   "protocol": "§8: пара (минимальное состояние, модель)",
+   "check": {
+    "comparison": "length >= 2 - length 1",
+    "observations": [
+     351,
+     474
+    ],
+    "length_1": 0.157,
+    "length_2_plus": 0.4025,
+    "difference": 0.2455,
+    "ci95": [
+     0.1562,
+     0.3378
+    ],
+    "verdict": "above_0"
+   },
+   "verdict_changed": false,
+   "reason": "состояние, найденное одной моделью в нескольких сочетаниях, входит в общие сравнения несколько раз; проверка на парах (состояние, модель) после факта, без вердикта — знак главного сравнения тот же (research/NIR3.md §29.1)",
+   "task": "Задача 20",
+   "recorded_at_utc": "2026-10-04T13:57:36.922255+00:00"
   }
  ]
 }

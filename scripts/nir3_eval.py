@@ -40,6 +40,14 @@ transfer [--corpus C] — Задача 19, Ц6, GPU: every distinct minimal stat
 analysis — Задача 19: the reading of Ц1, Ц2, Ц4 (automatic part), Ц5 and Ц6 by the rules of the protocol §8
   (nir3/reading.py) and the descriptive counts -> outputs/nir3/summary.json, reading.json, critical_chains.json
   (counts and identifiers only); Ц3 and the confirmation of Ц4 wait for the review (Задача 20).
+packet — Задача 20 (protocol §9): the distinct minimal states in groups (corpus, length 1 / 2 / >= 3, DEFER step),
+  the first c of every group in the order SHA-256("nir3-review" + state id), c the largest <= 100 with at most 600 new
+  labels; the labels of the reviews of NIR-2 carried over for the states of depth 1 (state id = test id); the packet
+  shows the question, the answers and every step as the changed sentences before and after, with the model, strategy,
+  mode, profile, corpus and generator decision hidden -> outputs/nir3/eval/review/packet.jsonl, key.json (not opened
+  before every label is written), labels.template.jsonl; addenda kind "review_packet".
+review — Задача 20: the labels (labels.jsonl, independent false) joined with the key: Ц3 (protocol §8) and the
+  confirmation of Ц4 -> review/summary.json, review/reading.json, outputs/nir3/critical_chains_confirmed.json.
 """
 from __future__ import annotations
 
@@ -1105,10 +1113,287 @@ def analysis(path_summary=ROOT / "outputs/nir3/summary.json", path_reading=ROOT 
     return readings["verdicts"]
 
 
+# ---- Задача 20: the review of the minimal chains (protocol §9) ------------------------------------------------------
+
+REVIEW = OUTPUT / "review"
+REVIEW_SEED = SETTINGS["review"]["order_seed"]
+CAP_TOP, NEW_LIMIT = SETTINGS["review"]["cap_per_group"], SETTINGS["review"]["new_labels_limit"]
+NIR2_REVIEWS = (ROOT / "outputs/nir2/eval/review", ROOT / "outputs/nir2/extension/review")
+PRIOR_LABELS = {"model_error": ("sound", None), "transformation_defect": ("defective_move", 1),
+                "source_defect": ("source_defect", None), "ambiguous": ("ambiguous", None)}
+LABELS = ("sound", "defective_move", "source_defect", "ambiguous")
+FALSE_ALARM = ("defective_move", "source_defect")
+
+
+def review_items():
+    """{(corpus, state_id): item} of the distinct minimal states with what the review and Ц3 need (no texts)."""
+    items = {}
+    for corpus in EVAL:
+        for model in SETTINGS["corpora"][corpus]["models"]:
+            directory = RUNS / corpus / model
+            statuses = {}
+            for line in (directory / "minimal_states.jsonl").read_text(encoding="utf8").splitlines():
+                export = json.loads(line)
+                statuses[export["chain"]["state_id"]] = [m.get("generator_status", m["status"])
+                                                         for m in export["chain"]["moves"]]
+            for line in (directory / "minimizations.jsonl").read_text(encoding="utf8").splitlines():
+                record = json.loads(line)
+                if record["type"] != "min":
+                    continue
+                minimal = record["minimal"]
+                item = items.setdefault((corpus, minimal["state_id"]), {
+                    "corpus": corpus, "state_id": minimal["state_id"], "input_index": record["input_index"],
+                    "context_cluster": record["context_cluster"], "length": minimal["length"], "class": record["class"],
+                    "fully_checked": record["fully_checked"], "families": minimal["families"],
+                    "generator_statuses": statuses[minimal["state_id"]], "found": set(), "origin": None})
+                item["found"].add((model, record["combo"]))
+                origin = (model, record["combo"], record["violation_state_id"], tuple(minimal["indices"]))
+                if item["origin"] is None or origin < item["origin"]:
+                    item["origin"] = origin
+    for item in items.values():
+        item["defer_step"] = "DEFER" in item["generator_statuses"]
+        item["group"] = f"{item['corpus']}|{min(item['length'], 3)}{'+' if item['length'] >= 3 else ''}|" \
+                        f"{'defer' if item['defer_step'] else 'no_defer'}"
+    return items
+
+
+def prior_labels():
+    """{state_id (= NIR-2 test_id): (label, move, source)} of the reviews of NIR-2 (main experiment and extension)."""
+    prior = {}
+    for directory in NIR2_REVIEWS:
+        key = json.loads((directory / "key.json").read_text(encoding="utf8"))
+        reviews = json.loads((directory / "reviews.json").read_text(encoding="utf8"))["reviews"]
+        for test_id, test in key["tests"].items():
+            if test["review_item"]:
+                label, source = reviews[test["review_item"]]["label"], f"{directory.relative_to(ROOT).as_posix()}#{test['review_item']}"
+            elif test["prior"]:
+                label, source = test["prior"]["label"], test["prior"]["from"]
+            else:
+                continue
+            prior.setdefault(test_id, (*PRIOR_LABELS[label], source))
+    return prior
+
+
+def selection(items, prior):
+    """The cap of the protocol §9 and the selected items: the first c of every group in hash order, c the largest
+    integer <= CAP_TOP with at most NEW_LIMIT selected items without a prior label."""
+    groups = defaultdict(list)
+    for key, item in items.items():
+        groups[item["group"]].append(key)
+    for keys in groups.values():
+        keys.sort(key=lambda k: digest(REVIEW_SEED + "\n" + k[1]))
+    new = lambda c: sum(items[k]["length"] > 1 or k[1] not in prior for keys in groups.values() for k in keys[:c])
+    cap = max(c for c in range(CAP_TOP + 1) if new(c) <= NEW_LIMIT)
+    chosen = {g: keys[:cap] for g, keys in groups.items()}
+    return cap, groups, chosen, new(cap)
+
+
+def changed_sentences(parse, before, after):
+    """(sentences of `before`, sentences of `after`) that contain the changed region."""
+    p = 0
+    while p < min(len(before), len(after)) and before[p] == after[p]:
+        p += 1
+    s = 0
+    while s < min(len(before), len(after)) - p and before[-1 - s] == after[-1 - s]:
+        s += 1
+    def around(text, start, end):
+        spans = [(x["start"], x["stop"]) for x in parse.parse(text)["sentences"]]
+        inside = [(a, b) for a, b in spans if a < max(end, start + 1) and b > start] or \
+                 [min(spans, key=lambda ab: abs(ab[0] - start))]
+        return text[inside[0][0]:inside[-1][1]]
+    return around(before, p, len(before) - s), around(after, p, len(after) - s)
+
+
+def answer_sentence(parse, text, start):
+    for sentence in parse.parse(text)["sentences"]:
+        if sentence["start"] <= start < sentence["stop"]:
+            return text[sentence["start"]:sentence["stop"]]
+    return None
+
+
+def packet_item(item, number, parse, second):
+    """The view of one minimal chain: question, answers, every step as the changed sentences before and after."""
+    model, combo, violation_state, indices = item["origin"]
+    mode, profile = combo.split("|")
+    space = restore(load_spaces(item["corpus"], item["input_index"])[combo], profile, parse, second)
+    chain_ = minimize.Chain(space, space.representative[violation_state])
+    builder = minimize.Minimizer(space, None, set())
+    states = [space.root] + [builder.build(chain_, list(indices[:j])) for j in range(1, len(indices) + 1)]
+    assert states[-1].state_id == item["state_id"]
+    steps = []
+    for before, after in zip(states, states[1:]):
+        b, a = changed_sentences(parse, before.context, after.context)
+        steps.append({"before": b, "after": a})
+    source, final = states[0], states[-1]
+    return {"item": number, "question": source.source["question"],
+            "gold_before": list(source.source["answers"]["text"]), "gold_after": final.answers()["text"],
+            "answer_sentence_before": answer_sentence(parse, source.context, source.source["answers"]["answer_start"][0]),
+            "answer_sentence_after": answer_sentence(parse, final.context, final.answers()["answer_start"][0]),
+            "steps": steps}
+
+
+def packet(directory=REVIEW):
+    """The review packet of the protocol §9 -> review/packet.jsonl (texts, the hidden fields left out), key.json (the
+    hidden part), labels.template.jsonl; addenda kind "review_packet"."""
+    require_freeze()
+    if (directory / "packet.jsonl").exists():
+        raise SystemExit("the packet exists; it is built once")
+    items, prior = review_items(), prior_labels()
+    cap, groups, chosen, new = selection(items, prior)
+    parse, second = mv.parser(), profiles.SecondParser()
+    selected = [k for keys in chosen.values() for k in keys]
+    to_label = sorted((k for k in selected if items[k]["length"] > 1 or k[1] not in prior),
+                      key=lambda k: digest("nir3-review-packet\n" + k[0] + "\n" + k[1]))
+    numbers = {k: f"N{n + 1:04d}" for n, k in enumerate(to_label)}
+    lines = [canonical(packet_item(items[k], numbers[k], parse, second)) for k in to_label]
+    directory.mkdir(parents=True, exist_ok=True)
+    text = "".join(l + "\n" for l in lines)
+    write_atomic(directory / "packet.jsonl", text)
+    key = {"schema": "nir3_review_key", "protocol": "research/nir3_protocol.md §9", "seed": REVIEW_SEED, "cap": cap,
+           "new_labels": new, "packet_sha256": digest(text),
+           "groups": {g: {"items": len(keys), "selected": len(chosen[g]),
+                          "inclusion_probability": round(len(chosen[g]) / len(keys), 6)} for g, keys in sorted(groups.items())},
+           "items": [{**{k: v for k, v in items[key_].items() if k not in ("found", "origin")},
+                      "found": sorted(f"{m}|{c}" for m, c in items[key_]["found"]),
+                      "selected": key_ in set(selected), "review_item": numbers.get(key_),
+                      "prior": (list(prior[key_[1]]) if items[key_]["length"] == 1 and key_[1] in prior
+                                and key_ in set(selected) else None)}
+                     for key_ in sorted(items)]}
+    write_atomic(directory / "key.json", json.dumps(key, ensure_ascii=False, indent=1) + "\n")
+    template = "".join(canonical({"item": numbers[k], "label": None, "move": None, "note": "", "independent": False,
+                                  "packet_sha256": key["packet_sha256"]}) + "\n" for k in to_label)
+    write_atomic(directory / "labels.template.jsonl", template)
+    entry = {"kind": "review_packet", "key": "Задача 20", "cap": cap, "new_labels": new,
+             "items": len(items), "selected": len(selected), "packet_sha256": key["packet_sha256"],
+             "key_sha256": digest((directory / "key.json").read_text(encoding="utf8")),
+             "groups": {g: v for g, v in key["groups"].items()}}
+    protocol.add_addenda([entry], "Задача 20")
+    return entry
+
+
+def read_labels(directory, key):
+    """{review item: (label, move)} of labels.jsonl, checked against the packet: every item once, a known label, the
+    number of a step for a defective move, independent false, the packet hash."""
+    packet_ = [json.loads(l) for l in (directory / "packet.jsonl").read_text(encoding="utf8").splitlines()]
+    if digest((directory / "packet.jsonl").read_text(encoding="utf8")) != key["packet_sha256"]:
+        raise SystemExit("the packet changed after the key")
+    steps = {p["item"]: len(p["steps"]) for p in packet_}
+    labels = {}
+    for line in (directory / "labels.jsonl").read_text(encoding="utf8").splitlines():
+        label = json.loads(line)
+        item = label["item"]
+        if item in labels or item not in steps:
+            raise SystemExit(f"label of an unknown or repeated item {item}")
+        if label["label"] not in LABELS or label["independent"] is not False or \
+                label["packet_sha256"] != key["packet_sha256"]:
+            raise SystemExit(f"bad label {item}")
+        if label["label"] == "defective_move" and not (isinstance(label["move"], int) and 1 <= label["move"] <= steps[item]):
+            raise SystemExit(f"a defective move needs the number of a step: {item}")
+        labels[item] = (label["label"], label["move"])
+    missing = set(steps) - set(labels)
+    if missing:
+        raise SystemExit(f"{len(missing)} items have no label")
+    return labels
+
+
+def fa_compare(boot, a, b):
+    """Shares of false alarms (lower and upper bound) among observations a and b (weighted) and b − a."""
+    import numpy as np
+    out = {}
+    for bound, labels_ in (("lower", FALSE_ALARM), ("upper", FALSE_ALARM + ("ambiguous",))):
+        def vectors(obs):
+            den = boot.vector((o["context"], o["weight"]) for o in obs)
+            num = boot.vector((o["context"], o["weight"] * (o["label"] in labels_)) for o in obs)
+            return num, den
+        na, da = vectors(a)
+        nb, db = vectors(b)
+        w = boot.weights
+        with np.errstate(divide="ignore", invalid="ignore"):
+            draws = (w @ nb) / (w @ db) - (w @ na) / (w @ da)
+        out[bound] = {"a": boot.ratio(na, da) if a else None, "b": boot.ratio(nb, db) if b else None,
+                      "difference": {"value": (round(float(nb.sum() / db.sum() - na.sum() / da.sum()), reading.DIGITS)
+                                               if a and b else None), "ci95": reading.interval(draws) if a and b else None}}
+    out["observations"] = [len(a), len(b)]
+    out["verdict"] = ("insufficient_data" if min(len(a), len(b)) < reading.LOW_DATA else
+                      reading.sign(out["lower"]["difference"]["ci95"]))
+    return out
+
+
+def review(directory=REVIEW, confirmed_path=ROOT / "outputs/nir3/critical_chains_confirmed.json"):
+    """Ц3 and the confirmation of Ц4 from the labels (protocol §8–9) -> review/summary.json, review/reading.json,
+    outputs/nir3/critical_chains_confirmed.json; addenda kind "review"."""
+    require_freeze()
+    key = json.loads((directory / "key.json").read_text(encoding="utf8"))
+    labels = read_labels(directory, key)
+    probability = {g: v["inclusion_probability"] for g, v in key["groups"].items()}
+    labelled = []
+    for item in key["items"]:
+        if not item["selected"]:
+            continue
+        label, move = labels[item["review_item"]] if item["review_item"] else tuple(item["prior"][:2])
+        labelled.append({**item, "label": label, "move": move, "weight": 1 / probability[item["group"]],
+                         "label_source": "new" if item["review_item"] else item["prior"][2]})
+    observations = [{"context": i["context_cluster"], "corpus": i["corpus"], "length": i["length"],
+                     "mode": f.split("|")[1], "profile": f.split("|")[2], "model": f.split("|")[0],
+                     "defer": i["defer_step"], "label": i["label"], "weight": i["weight"]}
+                    for i in labelled for f in i["found"]]
+    boot = reading.Bootstrap([i["context_cluster"] for i in key["items"]])
+    pick = lambda **want: [o for o in observations if all(o[k] == v if not callable(v) else v(o[k])
+                                                           for k, v in want.items())]
+    comparisons = {
+        "length >= 2 - length 1": fa_compare(boot, pick(length=1), pick(length=lambda x: x >= 2)),
+        "P-strict - P-base": fa_compare(boot, pick(profile="P-base"), pick(profile="P-strict")),
+        "P-wide - P-base": fa_compare(boot, pick(profile="P-base"), pick(profile="P-wide")),
+        "DEFER step - no DEFER step (P-wide)": fa_compare(boot, pick(profile="P-wide", defer=False),
+                                                          pick(profile="P-wide", defer=True)),
+        "R2 - R1": fa_compare(boot, pick(mode="R1"), pick(mode="R2"))}
+    questions = sum(SETTINGS["corpora"][c]["questions"] for c in EVAL)
+    def per_100(states):
+        lower = sum(s["weight"] for s in states if s["label"] in FALSE_ALARM)
+        upper = sum(s["weight"] for s in states if s["label"] in FALSE_ALARM + ("ambiguous",))
+        return {"lower": round(100 * lower / questions, 3), "upper": round(100 * upper / questions, 3),
+                "states": len(states)}
+    in_combo = lambda s, mode=None, profile=None: any((mode is None or f.split("|")[1] == mode) and
+                                                      (profile is None or f.split("|")[2] == profile) for f in s["found"])
+    per100 = {"all": per_100(labelled),
+              **{f"length {n}": per_100([s for s in labelled if min(s["length"], 3) == n]) for n in (1, 2, 3)},
+              **{m: per_100([s for s in labelled if in_combo(s, mode=m)]) for m in chain.MODES},
+              **{p: per_100([s for s in labelled if in_combo(s, profile=p)]) for p in profiles.PROFILES}}
+    counts = {"labelled_states": len(labelled), "new_labels": len(labels),
+              "prior_labels": sum(i["label_source"] != "new" for i in labelled),
+              "labels": dict(Counter(i["label"] for i in labelled)),
+              "labels_by_length": {str(n): dict(Counter(i["label"] for i in labelled if min(i["length"], 3) == n))
+                                   for n in (1, 2, 3)},
+              "defective_move_number": dict(Counter(str(i["move"]) for i in labelled if i["label"] == "defective_move"))}
+    confirmed = [{k: v for k, v in i.items() if k not in ("move",)} for i in labelled if i["label"] == "sound"]
+    interaction = [i for i in confirmed if i["class"] == "interaction" and i["fully_checked"]]
+    c4 = {"interaction_chains_reviewed": sum(i["class"] == "interaction" for i in labelled),
+          "interaction_fully_checked_sound": len(interaction),
+          "verdict": "confirmed" if interaction else
+          ("not_confirmed" if any(i["class"] == "interaction" for i in labelled) else "none_found")}
+    c3 = {"comparisons": comparisons, "main": comparisons["length >= 2 - length 1"]["verdict"],
+          "sentence_swap": "not applicable (sentence_swap is not in the experiment, Задача 14в)"}
+    directory.mkdir(parents=True, exist_ok=True)
+    summary = {"schema": "nir3_review_summary", "counts": counts, "false_alarms_per_100_questions": per100,
+               "questions": questions}
+    reading_ = {"schema": "nir3_review_reading", "c3": c3, "c4": c4}
+    write_atomic(directory / "summary.json", json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
+    write_atomic(directory / "reading.json", json.dumps(reading_, ensure_ascii=False, indent=1) + "\n")
+    write_atomic(confirmed_path, json.dumps({"schema": "nir3_critical_chains_confirmed", "independent": False,
+                                             "chains": confirmed}, ensure_ascii=False, indent=1) + "\n")
+    entry = {"kind": "review", "key": "Задача 20", "labels_sha256": digest((directory / "labels.jsonl").read_text(encoding="utf8")),
+             "summary_sha256": digest((directory / "summary.json").read_text(encoding="utf8")),
+             "reading_sha256": digest((directory / "reading.json").read_text(encoding="utf8")),
+             "confirmed_sha256": digest(confirmed_path.read_text(encoding="utf8")), "confirmed": len(confirmed),
+             "c3_main": c3["main"], "c4": c4["verdict"], "counts": counts}
+    protocol.add_addenda([entry], "Задача 20")
+    return {"c3": {k: v["verdict"] for k, v in comparisons.items()}, "c4": c4, "counts": counts}
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("command", choices=["spaces", "warm", "forecast", "build", "runs", "minimize", "transfer",
-                                        "analysis"])
+                                        "analysis", "packet", "review"])
     cli.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     cli.add_argument("--corpus", choices=ORDER, default=None, help="spaces: one corpus (default: all, in ORDER)")
     cli.add_argument("--workers", type=int, default=WORKERS)
@@ -1132,6 +1417,10 @@ def main(argv=None):
                 print(json.dumps(transfer(corpus, models.pick_device(args.device)), ensure_ascii=False), flush=True)
     elif args.command == "analysis":
         print(json.dumps(analysis(), ensure_ascii=False, indent=1))
+    elif args.command == "packet":
+        print(json.dumps(packet(), ensure_ascii=False, indent=1))
+    elif args.command == "review":
+        print(json.dumps(review(), ensure_ascii=False, indent=1))
     elif args.command == "warm":
         for corpus in [args.corpus] if args.corpus else list(SETTINGS["corpora"]):
             print(json.dumps(warm(corpus, args.workers), ensure_ascii=False), flush=True)
