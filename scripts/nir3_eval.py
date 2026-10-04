@@ -53,6 +53,9 @@ conclusions — Задача 21, descriptive: how every search ends at every bud
   confirmed chains with the weights of the review, the review of the minimal chains of the gains of Ц1 and the violating
   and estimated confirmed states per 100 queries of Ц2 (protocol §8, descriptive) -> outputs/nir3/conclusions.json;
   addenda kind "conclusions".
+handoff — Задача 23: the 748 labelled states of the review as the regression set of the casing rule nir1 recase for
+  semester 4 (41 with a casing error: step, kind, generator decision, another defect noted or not; 707 unchanged)
+  -> outputs/nir3/recase_regression.json; addenda kind "recase_regression".
 """
 from __future__ import annotations
 
@@ -1588,10 +1591,79 @@ def conclusions(path=ROOT / "outputs/nir3/conclusions.json", workers=5):
     return document
 
 
+# ---- Задача 23: the regression set of the casing rule for semester 4 -----------------------------------------------
+
+CASING_NOTE = r"прописн|заглавн|строчн"
+# defective chains of the review whose notes name another defect besides the casing one: item -> step of the casing
+# error (research/NIR3.md §29, §32); in the other casing items the casing error is the labelled first defective step
+CASING_WITH_OTHER = {"N0030": 2, "N0053": 3, "N0144": 1, "N0147": 1, "N0183": 1, "N0315": 1, "N0387": 1, "N0431": 1,
+                     "N0532": 1, "N0534": 2, "N0552": 2, "N0599": 1}
+RECASE = {
+    "rule": "nir1/families.py::recase (frozen core of NIR-1; not changed in NIR-3, decision of 04.10.2026)",
+    "cause": "the rule trusts the PROPN tag of the parser: a common noun tagged PROPN that leaves the start of the "
+             "sentence keeps its capital letter; a name without the tag gets a lower-case letter",
+    "fix": "check the tag against the pymorphy3 dictionary, as nir1/casing.py does but in the opposite direction (the "
+           "--casing lexicon mode does not do it); when they disagree — DEFER",
+    "acceptance": "the 41 labelled casing defects of the review of Задача 20 are fixed; the other 707 labelled "
+                  "states do not change"}
+
+
+def handoff(path=ROOT / "outputs/nir3/recase_regression.json", directory=REVIEW):
+    """Задача 23: the 748 labelled states of the review as the regression set of the casing rule — the 41 with a
+    casing error (from the notes of the labels; step, kind and generator decision of that step; whether another
+    defect is noted) and the 707 that must not change -> outputs/nir3/recase_regression.json; addenda kind
+    "recase_regression". The states themselves are the minimal-state exports of the runs (found: model|mode|profile;
+    runs/<corpus>/<model>/minimal_states.jsonl, rebuilt by minimize)."""
+    import re
+    require_freeze()
+    key = json.loads((directory / "key.json").read_text(encoding="utf8"))
+    notes = {json.loads(l)["item"]: json.loads(l) for l in (directory / "labels.jsonl").read_text(encoding="utf8").splitlines()}
+    labels = read_labels(directory, key)
+    casing, unchanged = [], []
+    for item in key["items"]:
+        if not item["selected"]:
+            continue
+        name = item["review_item"]
+        label, move = labels[name] if name else tuple(item["prior"][:2])
+        entry = {"review_item": name, "label_source": "new" if name else item["prior"][2], "corpus": item["corpus"],
+                 "input_index": item["input_index"], "state_id": item["state_id"], "length": item["length"],
+                 "found": sorted(item["found"]), "label": label, "first_defective_move": move}
+        note = notes[name]["note"] if name else ""
+        if label == "defective_move" and re.search(CASING_NOTE, note):
+            step = CASING_WITH_OTHER.get(name, move)
+            entry.update(casing={"kind": "lower_name" if "строчн" in note else "capital_inside",
+                                 "step": step, "family": item["families"][step - 1],
+                                 "generator_status": item["generator_statuses"][step - 1]},
+                         other_defect=name in CASING_WITH_OTHER, note=note,
+                         expected="the casing error at its step is gone" +
+                                  ("; another defect stays" if name in CASING_WITH_OTHER else "; sound expected"))
+            casing.append(entry)
+        else:
+            unchanged.append({**entry, "expected": "unchanged"})
+    unknown = set(CASING_WITH_OTHER) - {e["review_item"] for e in casing}
+    if unknown:
+        raise SystemExit(f"items of CASING_WITH_OTHER without a casing note: {sorted(unknown)}")
+    counts = {"labelled": len(casing) + len(unchanged), "casing": len(casing),
+              "casing_only": sum(not e["other_defect"] for e in casing),
+              "casing_with_other": sum(e["other_defect"] for e in casing), "unchanged": len(unchanged),
+              "casing_by_kind_and_status": dict(Counter(f"{e['casing']['kind']}|{e['casing']['generator_status']}"
+                                                        for e in casing)),
+              "casing_only_by_kind_and_status": dict(Counter(f"{e['casing']['kind']}|{e['casing']['generator_status']}"
+                                                             for e in casing if not e["other_defect"]))}
+    document = {"schema": "nir3_recase_regression", "task": "Задача 23", "independent": False, **RECASE,
+                "counts": counts, "casing": casing, "unchanged": unchanged}
+    text = json.dumps(document, ensure_ascii=False, indent=1) + "\n"
+    write_atomic(path, text)
+    protocol.add_addenda([{"kind": "recase_regression", "key": "Задача 23", "sha256": digest(text),
+                           "labels_sha256": digest((directory / "labels.jsonl").read_text(encoding="utf8")),
+                           "counts": counts}], "Задача 23")
+    return counts
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("command", choices=["spaces", "warm", "forecast", "build", "runs", "minimize", "transfer",
-                                        "analysis", "packet", "review", "conclusions"])
+                                        "analysis", "packet", "review", "conclusions", "handoff"])
     cli.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     cli.add_argument("--corpus", choices=ORDER, default=None, help="spaces: one corpus (default: all, in ORDER)")
     cli.add_argument("--workers", type=int, default=WORKERS)
@@ -1619,6 +1691,8 @@ def main(argv=None):
         print(json.dumps(packet(), ensure_ascii=False, indent=1))
     elif args.command == "review":
         print(json.dumps(review(), ensure_ascii=False, indent=1))
+    elif args.command == "handoff":
+        print(json.dumps(handoff(), ensure_ascii=False, indent=1))
     elif args.command == "conclusions":
         document = conclusions()
         print(json.dumps({"cost": {k: v for k, v in document["cost"].items() if k != "q_min" and k != "logical_queries"},

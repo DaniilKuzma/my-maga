@@ -6654,6 +6654,49 @@
    },
    "task": "Задача 22",
    "recorded_at_utc": "2026-10-04T16:23:39.040562+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-04T16:38:45.545352+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+   "reason": "команда handoff: регрессионный набор правила регистра recase для семестра 4 — 748 размеченных состояний разбора, 41 с ошибкой регистра (шаг, вид, решение генератора, есть ли другой дефект; 12 смешанных записаны явно) и 707 без изменений"
+  },
+  {
+   "kind": "recase_regression",
+   "key": "Задача 23",
+   "sha256": "0ee7ef571e13022628e8d316945cf59cd20d9d2705c71bf41b5c627fb4fc9359",
+   "labels_sha256": "d4f445642421af449c25f787b2335e11733e1d7e376459c190e4143066537312",
+   "counts": {
+    "labelled": 748,
+    "casing": 41,
+    "casing_only": 29,
+    "casing_with_other": 12,
+    "unchanged": 707,
+    "casing_by_kind_and_status": {
+     "capital_inside|DEFER": 20,
+     "capital_inside|ALLOW": 10,
+     "lower_name|DEFER": 11
+    },
+    "casing_only_by_kind_and_status": {
+     "capital_inside|DEFER": 14,
+     "capital_inside|ALLOW": 8,
+     "lower_name|DEFER": 7
+    }
+   },
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-04T16:38:46.112344+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-04T16:42:24.586194+00:00",
+   "path": "scripts/nir3_snapshot.py",
+   "frozen_sha256": null,
+   "revised_sha256": "d9c4c4b16949882ebab4f60c6bfd2d29b1b7377ccc8368c772f3c30ed4d27f65",
+   "reason": "новый скрипт снимка проверки НИР-3: полный набор тестов, шесть проверок (с весами), хеши документов, кода, данных и результатов outputs/nir3 -> research/verification.json; снимок НИР-2 с дополнением — в истории (history_2026_10_01_nir2_extension)"
   }
  ]
 }

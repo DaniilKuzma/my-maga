@@ -191,6 +191,10 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir3_ctrl_seeds.py runs 20261002     # S0–S4 на sberquad_val_eval в R1|P-base и R2|P-wide (≈ 11 мин)
 .venv\Scripts\python.exe scripts/nir3_ctrl_seeds.py read              # Ц1 и Ц2 по моделям -> outputs/nir3/ctrl_seeds/reading.json
 
+# Задача 23: передача и снимок
+.venv\Scripts\python.exe scripts/nir3_eval.py handoff     # регрессионный набор правила регистра recase -> outputs/nir3/recase_regression.json
+.venv\Scripts\python.exe scripts/nir3_snapshot.py         # тесты, шесть проверок и хеши НИР-3 -> research/verification.json (снимок НИР-2 — в истории)
+
 # Сжатый кэш разборов (правило 8 PLAN_NIR3.md)
 .venv\Scripts\python.exe scripts/nir3_parse_cache.py migrate   # перенос несжатых записей НИР-1/НИР-2 в сжатые
 ```
@@ -217,6 +221,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 | `outputs/nir3/spaces/*.json`, `outputs/nir3/resources/*.json` | `nir3_spaces_*`, `nir3_resources_*` | Счётчики пространств, ресурсы, модель стоимости и выбранные параметры (§15, §23, §24) |
 | `outputs/nir3/eval/review/{packet.jsonl,key.json,labels.jsonl}`, `summary.json`, `reading.json`, `outputs/nir3/critical_chains_confirmed.json` | `nir3_review_*`, `nir3_critical_chains_confirmed` | Пакет разбора со скрытыми моделью, сочетанием и корпусом; скрытая часть с группами и вероятностями включения; метки; доли ложных тревог, Ц3, Ц4; исправные минимальные цепочки (§29) |
 | `outputs/nir3/ctrl_seeds/{training,models}/`, `reading.json` | `nir2_training`, `nir2_model`, `nir3_ctrl_seeds_reading` | Копии `mdeberta_ctrl` с семенами 20261002 и 20261003: манифест обучения и порог, запись модели, Ц1 и Ц2 по моделям (§31) |
+| `outputs/nir3/recase_regression.json` | `nir3_recase_regression` | 748 размеченных состояний разбора: 41 с ошибкой регистра (шаг, вид, решение генератора, другой дефект) и 707, которые после правки `recase` не должны измениться; причина, исправление, критерий приёмки (§32.2) |
 | `outputs/nir3/conclusions.json` | `nir3_conclusions` | Чем кончается каждый поиск при каждом бюджете, логические запросы и физические вызовы, Q_min, подтверждённые цепочки с весами разбора, Ц1 и Ц2 после разбора (§30) |
 
 **Ресурсы на dev** (Задача 15, RTX 4070): модель отвечает за 8–21 мс на запрос (в поиске пакеты около 3 пар); шесть пространств вопроса до D = 4 строятся в среднем за 2,35 с, у самого тяжёлого вопроса — 727 с; `spaces` идёт 32 мин, `search` — 47 мин; пик видеопамяти — 2,9 ГБ. Прогноз главного эксперимента и выбранные параметры — `research/NIR3.md` §24.
@@ -231,7 +236,8 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir2_protocol.py verify --extension --weights   # заморозка дополнения (с весами, включая mdeberta_ctrl): intact
 .venv\Scripts\python.exe scripts/nir2_extension.py verify-data   # данные дополнения: intact
 .venv\Scripts\python.exe scripts/nir3_protocol.py verify       # заморозка главного эксперимента НИР-3: intact
-.venv\Scripts\python.exe scripts/nir2_snapshot.py            # всё вместе (главный эксперимент и дополнение) + хеши файлов -> research/verification.json
+.venv\Scripts\python.exe scripts/nir2_snapshot.py            # снимок НИР-2 (главный эксперимент и дополнение); с 04.10.2026 он в истории verification.json, а запуск поверх снимка НИР-3 останавливается
+.venv\Scripts\python.exe scripts/nir3_snapshot.py            # снимок НИР-3: тесты, шесть проверок, хеши файлов -> research/verification.json
 .venv\Scripts\python.exe scripts/nir2_smoke.py run           # сквозной прогон на train-рангах 1–100, ресурсы
 .venv\Scripts\python.exe scripts/nir2_smoke.py pilot         # сверка с пилотом НИР-1 (mbert_squad1)
 .venv\Scripts\python.exe scripts/nir2_attachment.py dev      # детекторы привязки на dev-части

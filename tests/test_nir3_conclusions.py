@@ -67,5 +67,39 @@ class ConfirmedTest(unittest.TestCase):
                           numbers["interaction_fully_checked"]["sound"]), (10, 5))
 
 
+class RecaseRegressionTest(unittest.TestCase):
+    def test_casing_items_and_the_rest(self):
+        from unittest import mock
+        items = [{**item("c", f"s{n}", 2, defer=n == 1), "selected": True, "review_item": f"N{n:04d}", "prior": None}
+                 for n in range(4)]
+        items[0]["generator_statuses"] = ["ALLOW", "DEFER"]
+        key = {"groups": {"c|2|no_defer": {"inclusion_probability": 1.0}, "c|2|defer": {"inclusion_probability": 1.0}},
+               "items": items}
+        packet = [{"item": i["review_item"], "steps": [{}, {}]} for i in items]
+        notes = {"N0000": (2, "прописная буква в середине предложения"), "N0001": (1, "разрыв группы; далее «рибо» "
+                 "со строчной"), "N0002": (1, "разрыв группы"), "N0003": (None, "")}
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            text = "".join(json.dumps(p) + "\n" for p in packet)
+            (d / "packet.jsonl").write_text(text, encoding="utf8")
+            key["packet_sha256"] = ev.digest(text)
+            (d / "key.json").write_text(json.dumps(key, default=sorted), encoding="utf8")
+            labels = [{"item": n, "label": "defective_move" if m else "sound", "move": m, "note": note,
+                       "independent": False, "packet_sha256": key["packet_sha256"]} for n, (m, note) in notes.items()]
+            (d / "labels.jsonl").write_text("".join(json.dumps(l, ensure_ascii=False) + "\n" for l in labels),
+                                            encoding="utf8")
+            with mock.patch.object(ev, "require_freeze"), mock.patch.object(ev.protocol, "add_addenda"), \
+                    mock.patch.object(ev, "CASING_WITH_OTHER", {"N0001": 2}):
+                counts = ev.handoff(d / "regression.json", d)
+            document = json.loads((d / "regression.json").read_text(encoding="utf8"))
+        self.assertEqual((counts["casing"], counts["casing_only"], counts["unchanged"]), (2, 1, 2))
+        first, second = document["casing"]
+        self.assertEqual((first["casing"]["kind"], first["casing"]["step"], first["casing"]["generator_status"]),
+                         ("capital_inside", 2, "DEFER"))
+        self.assertEqual((second["casing"]["kind"], second["casing"]["step"], second["other_defect"]),
+                         ("lower_name", 2, True))
+        self.assertTrue(all(e["expected"] == "unchanged" for e in document["unchanged"]))
+
+
 if __name__ == "__main__":
     unittest.main()
