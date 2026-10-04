@@ -48,6 +48,11 @@ packet — Задача 20 (protocol §9): the distinct minimal states in groups
   before every label is written), labels.template.jsonl; addenda kind "review_packet".
 review — Задача 20: the labels (labels.jsonl, independent false) joined with the key: Ц3 (protocol §8) and the
   confirmation of Ц4 -> review/summary.json, review/reading.json, outputs/nir3/critical_chains_confirmed.json.
+conclusions — Задача 21, descriptive: how every search ends at every budget (a violation, the budget spent without one,
+  the whole space queried, the strategy stopped), the cost in queries (logical by strategy, physical calls, Q_min), the
+  confirmed chains with the weights of the review, the review of the minimal chains of the gains of Ц1 and the violating
+  and estimated confirmed states per 100 queries of Ц2 (protocol §8, descriptive) -> outputs/nir3/conclusions.json;
+  addenda kind "conclusions".
 """
 from __future__ import annotations
 
@@ -1390,10 +1395,203 @@ def review(directory=REVIEW, confirmed_path=ROOT / "outputs/nir3/critical_chains
     return {"c3": {k: v["verdict"] for k, v in comparisons.items()}, "c4": c4, "counts": counts}
 
 
+# ---- Задача 21: the numbers of the conclusions (descriptive, no verdict) -------------------------------------------
+
+ENDS = ("violation", "budget", "space", "strategy")
+
+
+def stop_at(record, budget):
+    """How a search ends at a budget, its run with the largest budget read as the prefix (checked in Задача 18):
+    violation — a violation within the budget; budget — the budget spent without one; space — the whole space queried
+    first; strategy — the strategy stopped first (S1 out of tries, S3 / S4 without a candidate)."""
+    if any(v["query_index"] <= budget for v in record["violations"]):
+        return "violation"
+    if record["queries"] > budget or (record["queries"] == budget and record["stopped_by"] == "budget"):
+        return "budget"
+    return "space" if record["space"]["complete"] else "strategy"
+
+
+def run_ends(pair):
+    """Of one searches.jsonl: {(combo, strategy, budget): Counter of the ends}, {(combo, strategy): logical queries} and,
+    for the main and the second combo, {(combo, strategy): {index: (queries, complete, [(query, violating state)])}}."""
+    corpus, model = pair
+    ends, queries, detail = defaultdict(Counter), Counter(), defaultdict(dict)
+    read = (SETTINGS["main_combo"], SETTINGS["second_combo"])
+    with (RUNS / corpus / model / "searches.jsonl").open(encoding="utf8") as lines:
+        for line in lines:
+            r = json.loads(line)
+            if not r["searched"]:
+                continue
+            key = (f"{r['mode']}|{r['profile']}", r["strategy"])
+            queries[key] += r["queries"]
+            for b in BUDGETS:
+                ends[key + (b,)][stop_at(r, b)] += 1
+            if key[0] in read:
+                detail[key][r["input_index"]] = (r["queries"], r["space"]["complete"],
+                                                 [(v["query_index"], v["state_id"]) for v in r["violations"]])
+    return corpus, model, ends, queries, detail
+
+
+def review_weights(directory=REVIEW):
+    """{(corpus, state_id): probability that the minimal chain is sound}: 1 or 0 for a labelled state (sound against
+    the rest), the share of sound among the labelled states of its group for the others (selection by hash)."""
+    key = json.loads((directory / "key.json").read_text(encoding="utf8"))
+    labels = read_labels(directory, key)
+    label = {}
+    for item in key["items"]:
+        if item["selected"]:
+            label[(item["corpus"], item["state_id"])] = \
+                labels[item["review_item"]][0] if item["review_item"] else item["prior"][0]
+    groups = defaultdict(list)
+    for item in key["items"]:
+        if item["selected"]:
+            groups[item["group"]].append(label[(item["corpus"], item["state_id"])] == "sound")
+    share = {g: sum(v) / len(v) for g, v in groups.items()}
+    return {(i["corpus"], i["state_id"]): (float(label[(i["corpus"], i["state_id"])] == "sound") if i["selected"]
+                                           else share[i["group"]]) for i in key["items"]}, label
+
+
+def chain_numbers(details):
+    """Descriptive Ц1 and Ц2 with the review (protocol §8): the questions where the named best chain strategy found a
+    violation at the budget of Ц1 and S(1), queried whole, has none — the review of their minimal chains; for every
+    strategy and budget the violating states per 100 queries and the estimated confirmed ones (review_weights). The
+    measure of the confirmed violations is defined after the review and is descriptive."""
+    sound, label = review_weights()
+    c1, c2 = {}, {}
+    best_of, budget_c1 = SETTINGS["reading"]["c1_best_chain_strategy"], SETTINGS["reading"]["c1_budget"]
+    for corpus in EVAL:
+        spaces_ = {r["input_index"]: r["combos"] for r in done_of(OUTPUT / "spaces" / f"{corpus}.jsonl").values()}
+        for combo in (SETTINGS["main_combo"], SETTINGS["second_combo"]):
+            gain, gain_states, missing = [], set(), 0
+            rates = defaultdict(lambda: {"queries": 0, "violating_states": 0, "confirmed_estimate": 0.0})
+            for model in SETTINGS["corpora"][corpus]["models"]:
+                runs_ = details[(corpus, model)]
+                minimal = {}
+                for line in (RUNS / corpus / model / "minimizations.jsonl").read_text(encoding="utf8").splitlines():
+                    m = json.loads(line)
+                    if m["type"] == "min" and m["combo"] == combo:
+                        minimal[m["violation_state_id"]] = m["minimal"]["state_id"]
+                s0, best = runs_[(combo, "S0")], runs_[(combo, best_of[combo])]
+                for i, (q, complete, violations) in best.items():
+                    if spaces_[i][combo]["layers"][1] == 0:  # not a chain question (protocol §6)
+                        continue
+                    s0_q, s0_complete, s0_v = s0[i]
+                    found = [s for x, s in violations if x <= budget_c1]
+                    if found and s0_complete and not s0_v:
+                        gain.append({minimal[s] for s in found})
+                        gain_states.update(gain[-1])
+                for strategy in ("S0", "S1", "S2", "S3", "S4"):
+                    for i, (q, complete, violations) in runs_[(combo, strategy)].items():
+                        for b in BUDGETS:
+                            part = rates[(strategy, b)]
+                            part["queries"] += min(b, q)
+                            for x, s in violations:
+                                if x <= b:
+                                    part["violating_states"] += 1
+                                    if s in minimal:
+                                        part["confirmed_estimate"] += sound[(corpus, minimal[s])]
+                                    else:
+                                        missing += 1
+            labelled = [label[(corpus, s)] for s in gain_states if (corpus, s) in label]
+            c1.setdefault(corpus, {})[combo] = {
+                "strategy": best_of[combo], "budget": budget_c1, "questions": len(gain),
+                "questions_with_sound": sum(any(label.get((corpus, s)) == "sound" for s in q) for q in gain),
+                "questions_all_labelled_not_sound": sum(all((corpus, s) in label for s in q) and
+                                                        not any(label[(corpus, s)] == "sound" for s in q) for q in gain),
+                "distinct_minimal_states": len(gain_states), "labelled": len(labelled),
+                "labels": dict(Counter(labelled)),
+                "estimated_sound": round(sum(sound[(corpus, s)] for s in gain_states), 1)}
+            c2.setdefault(corpus, {})[combo] = {
+                f"{s}|{b}": {**v, "confirmed_estimate": round(v["confirmed_estimate"], 1),
+                             "violating_per_100": reading.value(100 * v["violating_states"], v["queries"]),
+                             "confirmed_per_100": reading.value(100 * v["confirmed_estimate"], v["queries"])}
+                for (s, b), v in sorted(rates.items())}
+            if missing:
+                raise SystemExit(f"{corpus} {combo}: {missing} violating states without a minimization")
+    return c1, c2
+
+
+def confirmed_numbers(directory=REVIEW):
+    """The labelled states of the review with their weights: the confirmed (sound) chains in the sample and their
+    Horvitz–Thompson totals over the 2031 distinct minimal chains, by length, corpus and class."""
+    key = json.loads((directory / "key.json").read_text(encoding="utf8"))
+    labels = read_labels(directory, key)
+    probability = {g: v["inclusion_probability"] for g, v in key["groups"].items()}
+    states = []
+    for item in key["items"]:
+        if item["selected"]:
+            label = labels[item["review_item"]][0] if item["review_item"] else item["prior"][0]
+            states.append({**item, "label": label, "weight": 1 / probability[item["group"]]})
+    def part(chosen):
+        sound = [s for s in chosen if s["label"] == "sound"]
+        alarms = [s for s in chosen if s["label"] in FALSE_ALARM]
+        total = sum(s["weight"] for s in chosen)
+        return {"labelled": len(chosen), "sound": len(sound), "estimated_states": round(total, 1),
+                "estimated_sound": round(sum(s["weight"] for s in sound), 1),
+                "false_alarm_share_lower": reading.value(sum(s["weight"] for s in alarms), total),
+                "false_alarm_share_upper": reading.value(
+                    sum(s["weight"] for s in chosen if s["label"] in FALSE_ALARM + ("ambiguous",)), total)}
+    return {"all": part(states),
+            "by_length": {str(n): part([s for s in states if s["length"] == n]) for n in sorted({s["length"] for s in states})},
+            "by_corpus": {c: part([s for s in states if s["corpus"] == c]) for c in EVAL},
+            "interaction_fully_checked": part([s for s in states if s["class"] == "interaction" and s["fully_checked"]])}
+
+
+def conclusions(path=ROOT / "outputs/nir3/conclusions.json", workers=5):
+    """Задача 21, descriptive: how the searches end at every budget (the budget spent without a violation), the cost in
+    queries (logical by strategy, physical calls of the models, Q_min), the confirmed chains with the weights of the
+    review, the review of the gains of Ц1 and the confirmed violations per budget of Ц2 (chain_numbers)
+    -> outputs/nir3/conclusions.json; addenda kind "conclusions"."""
+    require_freeze()
+    pairs = [(c, m) for c in EVAL for m in SETTINGS["corpora"][c]["models"]]
+    with multiprocessing.Pool(min(workers, len(pairs))) as pool:
+        results = pool.map(run_ends, pairs)
+    ends, by_model, logical = {}, {}, {}
+    details = {(corpus, model): detail for corpus, model, _, _, detail in results}
+    for corpus, model, ends_, queries, _ in results:
+        for (combo, strategy, b), counter in ends_.items():
+            entry = ends.setdefault(corpus, {}).setdefault(combo, {}).setdefault(strategy, {}).setdefault(
+                str(b), {"searched": 0, **{e: 0 for e in ENDS}})
+            entry["searched"] += sum(counter.values())
+            for e in ENDS:
+                entry[e] += counter[e]
+            by_model.setdefault(corpus, {}).setdefault(model, {}).setdefault(combo, {}).setdefault(strategy, {})[str(b)] = \
+                {"searched": sum(counter.values()), **{e: counter[e] for e in ENDS}}
+        for (combo, strategy), n in queries.items():
+            logical.setdefault(corpus, {}).setdefault(combo, {})[strategy] = \
+                logical.get(corpus, {}).get(combo, {}).get(strategy, 0) + n
+    addenda = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))["addenda"]
+    physical = {"search": next(e["physical_calls"] for e in addenda if e["kind"] == "gpu_budget"),
+                "minimization": sum(e.get("calls_this_run", 0) for e in addenda if e["kind"] == "minimization"),
+                "transfer": sum(sum(e["calls"].values()) for e in addenda if e["kind"] == "transfer")}
+    summary = json.loads((ROOT / "outputs/nir3/summary.json").read_text(encoding="utf8"))
+    q_min = Counter()
+    for corpus, part in summary["corpora"].items():
+        for model, d in part["descriptive"].items():
+            for k, v in d["q_min"].items():
+                q_min[k] += v
+    document = {"schema": "nir3_conclusions", "budgets": list(BUDGETS), "ends": ends, "ends_by_model": by_model,
+                "cost": {"logical_queries": logical,
+                         "logical_total": sum(n for c in logical.values() for s in c.values() for n in s.values()),
+                         "physical_calls": physical, "physical_total": sum(physical.values()),
+                         "q_min": dict(sorted(q_min.items()))},
+                "confirmed": confirmed_numbers()}
+    document["c1_review"], document["c2_confirmed_per_budget"] = chain_numbers(details)
+    text = json.dumps(document, ensure_ascii=False, indent=1) + "\n"
+    write_atomic(path, text)
+    code = digest(Path(__file__).read_bytes())  # one entry per revision of this file; the current one is valid
+    protocol.add_addenda([{"kind": "conclusions", "key": f"Задача 21|{code}", "code_sha256": code,
+                           "sha256": digest(text),
+                           "logical_total": document["cost"]["logical_total"],
+                           "physical_total": document["cost"]["physical_total"],
+                           "estimated_sound": document["confirmed"]["all"]["estimated_sound"]}], "Задача 21")
+    return document
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("command", choices=["spaces", "warm", "forecast", "build", "runs", "minimize", "transfer",
-                                        "analysis", "packet", "review"])
+                                        "analysis", "packet", "review", "conclusions"])
     cli.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     cli.add_argument("--corpus", choices=ORDER, default=None, help="spaces: one corpus (default: all, in ORDER)")
     cli.add_argument("--workers", type=int, default=WORKERS)
@@ -1421,6 +1619,10 @@ def main(argv=None):
         print(json.dumps(packet(), ensure_ascii=False, indent=1))
     elif args.command == "review":
         print(json.dumps(review(), ensure_ascii=False, indent=1))
+    elif args.command == "conclusions":
+        document = conclusions()
+        print(json.dumps({"cost": {k: v for k, v in document["cost"].items() if k != "q_min" and k != "logical_queries"},
+                          "confirmed": document["confirmed"]["all"]}, ensure_ascii=False, indent=1))
     elif args.command == "warm":
         for corpus in [args.corpus] if args.corpus else list(SETTINGS["corpora"]):
             print(json.dumps(warm(corpus, args.workers), ensure_ascii=False), flush=True)
