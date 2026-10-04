@@ -1,0 +1,96 @@
+{
+ "schema": "nir2_model",
+ "name": "mdeberta_ctrl_20261002",
+ "hf_id": null,
+ "base_model": "microsoft/mdeberta-v3-base",
+ "base_revision": "a0484667b22365f84929a935b5e50a51f71f159d",
+ "directory": ".cache/qa_model/ctrl/mdeberta_ctrl_20261002",
+ "pair": "mdeberta_squad2",
+ "abstains": false,
+ "origin": "a copy of mdeberta_ctrl trained here with the seed 20261002 (PLAN_NIR3.md, Задача 22); everything else as for the control model of the extension",
+ "license": "base microsoft/mdeberta-v3-base — MIT; weights trained here for the research run only, not distributed",
+ "finetuning_data": "data/ctrl_train.jsonl: SberQuAD train questions of the contexts of ranks 1–2000, of the dev part of validation and of E_B (research/nir2_extension_protocol.md §3)",
+ "trained_here": true,
+ "training_data": {
+  "train": "data/ctrl_train.jsonl",
+  "sanity": "data/ctrl_sanity.jsonl",
+  "accounting": "outputs/nir2/extension/data_manifest.json"
+ },
+ "sberquad_splits_trained": [
+  "train: questions of the contexts of data/ctrl_train.jsonl"
+ ],
+ "sberquad_metrics": true,
+ "xquad_metrics": true,
+ "excluded_contexts": {},
+ "sberquad_evidence": {
+  "card_config_script": "trained here on data/ctrl_train.jsonl (known split)",
+  "membership_check": "not run for the copies (Задача 22 checks the quality threshold only)",
+  "decision": "ablation of NIR-3 on sberquad_val_eval, outside the frozen set"
+ },
+ "may_have_seen": "CC-100 in mDeBERTa pretraining (no QA labels); SberQuAD train questions (not validation questions) of 4377 contexts: ranks 1–2000, the dev part of validation and E_B (data/ctrl_train.jsonl, 22355 questions; questions without the answer in the context are left out by the alignment rule). Not seen: the contexts of sberquad_val_eval, E_A, XQuAD ru and data/ctrl_sanity.jsonl, exactly and after normalisation (tests/test_nir2_extension.py)",
+ "copy_of": "mdeberta_ctrl",
+ "seed": 20261002,
+ "revision": "sha256:bd9d35a7328d7e0f3706c2a9bb0ac3ef19a24461f6fdac9e0f6b27b1c738bec9",
+ "files": {
+  "config.json": {
+   "sha256": "155cc828f8e47210326c47eefb1b0668421776f473b7162cfb17c30302c90c07",
+   "bytes": 958
+  },
+  "model.safetensors": {
+   "sha256": "bd9d35a7328d7e0f3706c2a9bb0ac3ef19a24461f6fdac9e0f6b27b1c738bec9",
+   "bytes": 1112905680
+  },
+  "tokenizer.json": {
+   "sha256": "b6feb9250af3396939401534b05c35280394140fcc7256c1357e21e852e062d8",
+   "bytes": 16034281
+  },
+  "tokenizer_config.json": {
+   "sha256": "a991fe8071b272c369d36b01e87fdd47159a27254e1ff016594b5a08df6bd069",
+   "bytes": 3051
+  }
+ },
+ "diagnostic_only": false,
+ "parameters": 278220290,
+ "settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false
+ },
+ "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+ "url": null,
+ "packages": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "1.33.0"
+ },
+ "training_data_sha256": {
+  "data/ctrl_train.jsonl": "f5dc69530d208cfdab6f522e1c1f0a030ce07788b71ca140278c78a417782935",
+  "data/ctrl_sanity.jsonl": "6ae97686a9a3c7bc7dfead8fcc5af6eef53a1f5166cf1a60a4561a70975fd8b6",
+  "outputs/nir2/extension/data_manifest.json": "8ce3f1a5cac8ac7359556fa92a7e2f5e057795019c34c8a08be8391a89ed013f"
+ },
+ "training_manifest": "outputs/nir3/ctrl_seeds/training/mdeberta_ctrl_20261002.json",
+ "sanity": {
+  "file": "data/ctrl_sanity.jsonl",
+  "file_sha256": "6ae97686a9a3c7bc7dfead8fcc5af6eef53a1f5166cf1a60a4561a70975fd8b6",
+  "questions": 1266,
+  "contexts": 254,
+  "metric": "mean F1 by norm §6.2 over ctrl_sanity questions, extraction settings of nir2/models.py, no abstention",
+  "mean_f1": 0.8624,
+  "mean_em": 0.6935,
+  "correct_share": 0.7875,
+  "threshold_f1": 0.7,
+  "passed": true,
+  "predictions": "outputs/nir3/ctrl_seeds/training/mdeberta_ctrl_20261002_sanity_predictions.jsonl",
+  "predictions_sha256": "ca4a24f105d4dcebe6862deab8f1ae699fca11f0417e09572ed37ce81d52dc97",
+  "device": "cuda",
+  "seconds": 21.4,
+  "checked_at_utc": "2026-10-04T15:27:02.553078+00:00"
+ }
+}

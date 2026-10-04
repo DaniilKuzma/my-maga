@@ -6250,6 +6250,410 @@
    "estimated_sound": 1497.7,
    "task": "Задача 21",
    "recorded_at_utc": "2026-10-04T14:25:43.831767+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-04T14:53:40.279007+00:00",
+   "path": "scripts/nir3_ctrl_seeds.py",
+   "frozen_sha256": null,
+   "revised_sha256": "7de45b63b5510ace8a4c19813d1dacaf3125b0163a15373d8654a9bd85800027",
+   "reason": "новый скрипт абляции: две копии mdeberta_ctrl с семенами 20261002 и 20261003 — обучение через scripts/nir2_train.py без изменений (меняется только семя, имя и пути вывода в outputs/nir3/), проверка порога 0,70, прогоны S0–S4 на sberquad_val_eval в R1|P-base и R2|P-wide, чтение Ц1 и Ц2 по протоколу §8 по моделям; вне замороженного набора, вердиктов не меняет"
+  },
+  {
+   "kind": "ctrl_seeds_plan",
+   "key": "Задача 22",
+   "base_model": "mdeberta_ctrl",
+   "base_seed": 20261001,
+   "copies": [
+    {
+     "name": "mdeberta_ctrl_20261002",
+     "seed": 20261002
+    },
+    {
+     "name": "mdeberta_ctrl_20261003",
+     "seed": 20261003
+    }
+   ],
+   "training": "scripts/nir2_train.py::train as it is; settings of nir2/extension.py::TRAINING with only the seed changed (the name and the output paths follow it); research/nir2_extension_protocol.md §4; same data data/ctrl_train.jsonl",
+   "training_settings_sha256_without_seed_and_name": "941c579d9fe2ded11e387082d518b748dc719131de6d7d4cd2dc3d2d824262b6",
+   "threshold": {
+    "data": "data/ctrl_sanity.jsonl",
+    "metric": "mean F1 by norm §6.2 over ctrl_sanity questions, extraction settings of nir2/models.py, no abstention",
+    "threshold_f1": 0.7,
+    "rule": "mean F1 >= threshold: passed; a copy below it, or a diverged one, is recorded as it is (research/nir2_extension_protocol.md §4)"
+   },
+   "comparisons": {
+    "corpus": "sberquad_val_eval",
+    "rules": "research/nir3_protocol.md §8, per model",
+    "runs": "S0–S4 of the protocol (D = 4, b = 4, budget 64) on the stored spaces of Задача 18, the combos R1|P-base and R2|P-wide only",
+    "c1": {
+     "population": "chain questions",
+     "budget": 16,
+     "best_chain_strategy": {
+      "R1|P-base": "S1",
+      "R2|P-wide": "S4"
+     },
+     "comparison": "share of chain questions with a violation, best chain strategy - S0, paired"
+    },
+    "c2": {
+     "budget": 8,
+     "comparisons": [
+      "S4 - S1",
+      "S3 - S1"
+     ],
+     "measure": "measure 1 on the questions with |S(D)| > B (verdict); measure 2 descriptive"
+    },
+    "main_copy": "mdeberta_ctrl read again from its runs of Задача 18; must equal Задача 19"
+   },
+   "status": "ablation outside the frozen model set: the verdicts of the protocol do not change; results beside mdeberta_ctrl",
+   "gpu_limit_hours": 3.5,
+   "stop_rule": "a GPU step does not start if the GPU time with its estimate would exceed the limit; what was done is recorded",
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-04T14:53:57.923591+00:00"
+  },
+  {
+   "kind": "ctrl_seed_model",
+   "key": "mdeberta_ctrl_20261002",
+   "seed": 20261002,
+   "status": "trained",
+   "training_manifest": "outputs/nir3/ctrl_seeds/training/mdeberta_ctrl_20261002.json",
+   "training_manifest_sha256": "0ae919992a07056833c841f39cc12b01b314ea2b02f1372ca12d8cf35a9db35b",
+   "loss": {
+    "optimizer_steps_done": 2734,
+    "first_10pct_mean": 3.4081,
+    "last_10pct_mean": 0.6755,
+    "last_step": 1.036676
+   },
+   "divergence": null,
+   "gpu_seconds": {
+    "training": 1918.6,
+    "sanity": 21.4
+   },
+   "record": "outputs/nir3/ctrl_seeds/models/mdeberta_ctrl_20261002/model.json",
+   "record_sha256": "6fa70458f879178e7d75dd472b3dfda738612270918ede5fa9b88bca74bcea34",
+   "files_sha256": {
+    "config.json": "155cc828f8e47210326c47eefb1b0668421776f473b7162cfb17c30302c90c07",
+    "model.safetensors": "bd9d35a7328d7e0f3706c2a9bb0ac3ef19a24461f6fdac9e0f6b27b1c738bec9",
+    "tokenizer.json": "b6feb9250af3396939401534b05c35280394140fcc7256c1357e21e852e062d8",
+    "tokenizer_config.json": "a991fe8071b272c369d36b01e87fdd47159a27254e1ff016594b5a08df6bd069"
+   },
+   "sanity_mean_f1": 0.8624,
+   "sanity_passed": true,
+   "sanity_predictions_sha256": "ca4a24f105d4dcebe6862deab8f1ae699fca11f0417e09572ed37ce81d52dc97",
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-04T15:27:03.660477+00:00"
+  },
+  {
+   "kind": "ctrl_seed_model",
+   "key": "mdeberta_ctrl_20261003",
+   "seed": 20261003,
+   "status": "trained",
+   "training_manifest": "outputs/nir3/ctrl_seeds/training/mdeberta_ctrl_20261003.json",
+   "training_manifest_sha256": "3f78a2c26868aaa2f73c88ea9751e3dd0b0c57dca4892f10373ab179472ab430",
+   "loss": {
+    "optimizer_steps_done": 2734,
+    "first_10pct_mean": 3.3804,
+    "last_10pct_mean": 0.6705,
+    "last_step": 0.445525
+   },
+   "divergence": null,
+   "gpu_seconds": {
+    "training": 1925.3,
+    "sanity": 21.9
+   },
+   "record": "outputs/nir3/ctrl_seeds/models/mdeberta_ctrl_20261003/model.json",
+   "record_sha256": "bb691dcfc2ad58a1910c3f9066825a8455c58e3ff3f0c240ffd1ef9fc0aaaa43",
+   "files_sha256": {
+    "config.json": "155cc828f8e47210326c47eefb1b0668421776f473b7162cfb17c30302c90c07",
+    "model.safetensors": "0add03f7ffd5783255d6280f9dfdcbe0059afaefc6408d241ec4e0a4bcce6e34",
+    "tokenizer.json": "b6feb9250af3396939401534b05c35280394140fcc7256c1357e21e852e062d8",
+    "tokenizer_config.json": "a991fe8071b272c369d36b01e87fdd47159a27254e1ff016594b5a08df6bd069"
+   },
+   "sanity_mean_f1": 0.8588,
+   "sanity_passed": true,
+   "sanity_predictions_sha256": "108668a3e9ca57a0d32c224588e319d1581eb931a76b03bc18f9c4823f31fd24",
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-04T16:00:13.796348+00:00"
+  },
+  {
+   "kind": "ctrl_seed_run",
+   "key": "sberquad_val_eval|mdeberta_ctrl_20261002",
+   "manifest": "outputs/nir3/eval/runs/sberquad_val_eval/mdeberta_ctrl_20261002/search_run.json",
+   "searches_sha256": "91dc5eaa32620621005ce9f1009ed3b021d5240ca21a5314c2ec8cd7cdbf0823",
+   "states_sha256": "df4d0b909d484f64af660e191345d0e675ded0b59bbd3cf3ab057b32e8394639",
+   "questions": 3139,
+   "segments_checked": 540,
+   "seconds": 702.2,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 2595,
+     "records": 3139,
+     "searched": 1048,
+     "skipped_no_moves": 1420,
+     "skipped_source_incorrect": 671,
+     "violations": 15,
+     "with_violation": 12
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 6463,
+     "records": 3139,
+     "searched": 1048,
+     "skipped_no_moves": 1420,
+     "skipped_source_incorrect": 671,
+     "violations": 53,
+     "with_violation": 14
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 6470,
+     "records": 3139,
+     "searched": 1048,
+     "skipped_no_moves": 1420,
+     "skipped_source_incorrect": 671,
+     "violations": 58,
+     "with_violation": 14
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 4164,
+     "records": 3139,
+     "searched": 1048,
+     "skipped_no_moves": 1420,
+     "skipped_source_incorrect": 671,
+     "violations": 54,
+     "with_violation": 14
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 6048,
+     "records": 3139,
+     "searched": 1048,
+     "skipped_no_moves": 1420,
+     "skipped_source_incorrect": 671,
+     "violations": 85,
+     "with_violation": 14
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 5452,
+     "records": 3139,
+     "searched": 1551,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 671,
+     "violations": 29,
+     "with_violation": 25
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 2,
+     "queries": 27266,
+     "records": 3139,
+     "searched": 1551,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 671,
+     "violations": 271,
+     "with_violation": 39
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 2,
+     "queries": 27369,
+     "records": 3139,
+     "searched": 1551,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 671,
+     "violations": 275,
+     "with_violation": 39
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 2,
+     "queries": 13623,
+     "records": 3139,
+     "searched": 1551,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 671,
+     "violations": 218,
+     "with_violation": 35
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 2,
+     "queries": 23878,
+     "records": 3139,
+     "searched": 1551,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 671,
+     "violations": 288,
+     "with_violation": 38
+    }
+   },
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-04T16:12:11.762554+00:00"
+  },
+  {
+   "kind": "ctrl_seed_run",
+   "key": "sberquad_val_eval|mdeberta_ctrl_20261003",
+   "manifest": "outputs/nir3/eval/runs/sberquad_val_eval/mdeberta_ctrl_20261003/search_run.json",
+   "searches_sha256": "3e84340d7a7008871f4b85a0d4aaf48211035aa2b6c5946bd3369a6b747584ee",
+   "states_sha256": "ee1047b7af2b555796e4a26f013a131b0a00094f386eebeefbe8348fb04b692d",
+   "questions": 3139,
+   "segments_checked": 540,
+   "seconds": 664.0,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 2609,
+     "records": 3139,
+     "searched": 1050,
+     "skipped_no_moves": 1423,
+     "skipped_source_incorrect": 666,
+     "violations": 10,
+     "with_violation": 10
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 6528,
+     "records": 3139,
+     "searched": 1050,
+     "skipped_no_moves": 1423,
+     "skipped_source_incorrect": 666,
+     "violations": 41,
+     "with_violation": 11
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 6536,
+     "records": 3139,
+     "searched": 1050,
+     "skipped_no_moves": 1423,
+     "skipped_source_incorrect": 666,
+     "violations": 44,
+     "with_violation": 11
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 4198,
+     "records": 3139,
+     "searched": 1050,
+     "skipped_no_moves": 1423,
+     "skipped_source_incorrect": 666,
+     "violations": 43,
+     "with_violation": 11
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 6078,
+     "records": 3139,
+     "searched": 1050,
+     "skipped_no_moves": 1423,
+     "skipped_source_incorrect": 666,
+     "violations": 59,
+     "with_violation": 11
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 5484,
+     "records": 3139,
+     "searched": 1554,
+     "skipped_no_moves": 919,
+     "skipped_source_incorrect": 666,
+     "violations": 27,
+     "with_violation": 26
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 2,
+     "queries": 27379,
+     "records": 3139,
+     "searched": 1554,
+     "skipped_no_moves": 919,
+     "skipped_source_incorrect": 666,
+     "violations": 318,
+     "with_violation": 32
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 2,
+     "queries": 27479,
+     "records": 3139,
+     "searched": 1554,
+     "skipped_no_moves": 919,
+     "skipped_source_incorrect": 666,
+     "violations": 294,
+     "with_violation": 32
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 2,
+     "queries": 13699,
+     "records": 3139,
+     "searched": 1554,
+     "skipped_no_moves": 919,
+     "skipped_source_incorrect": 666,
+     "violations": 280,
+     "with_violation": 31
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 2,
+     "queries": 23993,
+     "records": 3139,
+     "searched": 1554,
+     "skipped_no_moves": 919,
+     "skipped_source_incorrect": 666,
+     "violations": 391,
+     "with_violation": 32
+    }
+   },
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-04T16:23:19.376055+00:00"
+  },
+  {
+   "kind": "ctrl_seeds_reading",
+   "key": "Задача 22",
+   "sha256": "92b1d8c6e99e70644f741649115ec81a0d16fce4c41caa8e92f4c920af458cea",
+   "copies": [
+    "mdeberta_ctrl_20261002",
+    "mdeberta_ctrl_20261003"
+   ],
+   "verdicts": {
+    "c1": {
+     "R1|P-base": {
+      "mdeberta_ctrl": "contains_0",
+      "mdeberta_ctrl_20261002": "contains_0",
+      "mdeberta_ctrl_20261003": "contains_0"
+     },
+     "R2|P-wide": {
+      "mdeberta_ctrl": "above_0",
+      "mdeberta_ctrl_20261002": "above_0",
+      "mdeberta_ctrl_20261003": "above_0"
+     }
+    },
+    "c2": {
+     "R1|P-base": {
+      "S4 - S1": {
+       "mdeberta_ctrl": "few_events",
+       "mdeberta_ctrl_20261002": "few_events",
+       "mdeberta_ctrl_20261003": "few_events"
+      },
+      "S3 - S1": {
+       "mdeberta_ctrl": "few_events",
+       "mdeberta_ctrl_20261002": "few_events",
+       "mdeberta_ctrl_20261003": "few_events"
+      }
+     },
+     "R2|P-wide": {
+      "S4 - S1": {
+       "mdeberta_ctrl": "contains_0",
+       "mdeberta_ctrl_20261002": "contains_0",
+       "mdeberta_ctrl_20261003": "contains_0"
+      },
+      "S3 - S1": {
+       "mdeberta_ctrl": "contains_0",
+       "mdeberta_ctrl_20261002": "contains_0",
+       "mdeberta_ctrl_20261003": "contains_0"
+      }
+     }
+    }
+   },
+   "task": "Задача 22",
+   "recorded_at_utc": "2026-10-04T16:23:39.040562+00:00"
   }
  ]
 }

@@ -1,0 +1,820 @@
+{
+ "schema": "nir3_ctrl_seeds_reading",
+ "task": "Задача 22",
+ "corpus": "sberquad_val_eval",
+ "status": "ablation outside the frozen model set: the verdicts of the protocol do not change",
+ "models": {
+  "mdeberta_ctrl": {
+   "seed": 20261001,
+   "role": "main copy (frozen set, Задача 19)",
+   "sanity_mean_f1": 0.8521
+  },
+  "mdeberta_ctrl_20261002": {
+   "seed": 20261002,
+   "role": "copy (ablation)",
+   "status": "trained",
+   "sanity_mean_f1": 0.8624,
+   "sanity_passed": true,
+   "read": true
+  },
+  "mdeberta_ctrl_20261003": {
+   "seed": 20261003,
+   "role": "copy (ablation)",
+   "status": "trained",
+   "sanity_mean_f1": 0.8588,
+   "sanity_passed": true,
+   "read": true
+  }
+ },
+ "main_copy_equals_task19": true,
+ "c1": {
+  "R1|P-base": {
+   "strategy": "S1",
+   "budget": 16,
+   "per_model": {
+    "mdeberta_ctrl": {
+     "searched": 1051,
+     "chain_questions": 449,
+     "strategy": "S1",
+     "budget": 16,
+     "questions": 449,
+     "a": {
+      "value": 0.02,
+      "n": 449,
+      "events": 9.0,
+      "ci95": [
+       0.0085,
+       0.0341
+      ]
+     },
+     "b": {
+      "value": 0.0223,
+      "n": 449,
+      "events": 10.0,
+      "ci95": [
+       0.0095,
+       0.037
+      ]
+     },
+     "difference": {
+      "value": 0.0022,
+      "ci95": [
+       -0.0047,
+       0.0097
+      ]
+     },
+     "verdict": "contains_0",
+     "only_beyond_depth_1": 2
+    },
+    "mdeberta_ctrl_20261002": {
+     "searched": 1048,
+     "chain_questions": 451,
+     "strategy": "S1",
+     "budget": 16,
+     "questions": 451,
+     "a": {
+      "value": 0.0155,
+      "n": 451,
+      "events": 7.0,
+      "ci95": [
+       0.0048,
+       0.0276
+      ]
+     },
+     "b": {
+      "value": 0.0177,
+      "n": 451,
+      "events": 8.0,
+      "ci95": [
+       0.0067,
+       0.0305
+      ]
+     },
+     "difference": {
+      "value": 0.0022,
+      "ci95": [
+       -0.0047,
+       0.0104
+      ]
+     },
+     "verdict": "contains_0",
+     "only_beyond_depth_1": 2
+    },
+    "mdeberta_ctrl_20261003": {
+     "searched": 1050,
+     "chain_questions": 455,
+     "strategy": "S1",
+     "budget": 16,
+     "questions": 455,
+     "a": {
+      "value": 0.0154,
+      "n": 455,
+      "events": 7.0,
+      "ci95": [
+       0.0046,
+       0.0273
+      ]
+     },
+     "b": {
+      "value": 0.0154,
+      "n": 455,
+      "events": 7.0,
+      "ci95": [
+       0.0046,
+       0.0275
+      ]
+     },
+     "difference": {
+      "value": 0.0,
+      "ci95": [
+       -0.0066,
+       0.0065
+      ]
+     },
+     "verdict": "contains_0",
+     "only_beyond_depth_1": 1
+    }
+   }
+  },
+  "R2|P-wide": {
+   "strategy": "S4",
+   "budget": 16,
+   "per_model": {
+    "mdeberta_ctrl": {
+     "searched": 1543,
+     "chain_questions": 1212,
+     "strategy": "S4",
+     "budget": 16,
+     "questions": 1212,
+     "a": {
+      "value": 0.0206,
+      "n": 1212,
+      "events": 25.0,
+      "ci95": [
+       0.013,
+       0.0289
+      ]
+     },
+     "b": {
+      "value": 0.0264,
+      "n": 1212,
+      "events": 32.0,
+      "ci95": [
+       0.0177,
+       0.0356
+      ]
+     },
+     "difference": {
+      "value": 0.0058,
+      "ci95": [
+       0.0017,
+       0.0105
+      ]
+     },
+     "verdict": "above_0",
+     "only_beyond_depth_1": 7
+    },
+    "mdeberta_ctrl_20261002": {
+     "searched": 1551,
+     "chain_questions": 1209,
+     "strategy": "S4",
+     "budget": 16,
+     "questions": 1209,
+     "a": {
+      "value": 0.0165,
+      "n": 1209,
+      "events": 20.0,
+      "ci95": [
+       0.0098,
+       0.024
+      ]
+     },
+     "b": {
+      "value": 0.0256,
+      "n": 1209,
+      "events": 31.0,
+      "ci95": [
+       0.0172,
+       0.035
+      ]
+     },
+     "difference": {
+      "value": 0.0091,
+      "ci95": [
+       0.0041,
+       0.0148
+      ]
+     },
+     "verdict": "above_0",
+     "only_beyond_depth_1": 11
+    },
+    "mdeberta_ctrl_20261003": {
+     "searched": 1554,
+     "chain_questions": 1213,
+     "strategy": "S4",
+     "budget": 16,
+     "questions": 1213,
+     "a": {
+      "value": 0.0198,
+      "n": 1213,
+      "events": 24.0,
+      "ci95": [
+       0.0123,
+       0.0278
+      ]
+     },
+     "b": {
+      "value": 0.0239,
+      "n": 1213,
+      "events": 29.0,
+      "ci95": [
+       0.0158,
+       0.0328
+      ]
+     },
+     "difference": {
+      "value": 0.0041,
+      "ci95": [
+       0.0008,
+       0.008
+      ]
+     },
+     "verdict": "above_0",
+     "only_beyond_depth_1": 5
+    }
+   }
+  }
+ },
+ "c2": {
+  "R1|P-base": {
+   "budget": 8,
+   "comparisons": {
+    "S4 - S1": {
+     "mdeberta_ctrl": {
+      "verdict": "few_events",
+      "over_budget_share": 0.1665,
+      "over_budget": {
+       "questions": 175,
+       "a": {
+        "value": 0.0171,
+        "n": 175,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.0387
+        ]
+       },
+       "b": {
+        "value": 0.0286,
+        "n": 175,
+        "events": 5.0,
+        "ci95": [
+         0.006,
+         0.0559
+        ]
+       },
+       "difference": {
+        "value": 0.0114,
+        "ci95": [
+         0.0,
+         0.0296
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "queries_to_first": {
+       "questions": 8,
+       "mean_a": 2.0,
+       "mean_b": 1.875,
+       "difference": {
+        "value": -0.125,
+        "ci95": [
+         -1.0,
+         0.7778
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     },
+     "mdeberta_ctrl_20261002": {
+      "verdict": "few_events",
+      "over_budget_share": 0.1641,
+      "over_budget": {
+       "questions": 172,
+       "a": {
+        "value": 0.0116,
+        "n": 172,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.0299
+        ]
+       },
+       "b": {
+        "value": 0.0058,
+        "n": 172,
+        "events": 1.0,
+        "ci95": [
+         0.0,
+         0.0191
+        ]
+       },
+       "difference": {
+        "value": -0.0058,
+        "ci95": [
+         -0.0191,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "queries_to_first": {
+       "questions": 11,
+       "mean_a": 1.5455,
+       "mean_b": 1.3636,
+       "difference": {
+        "value": -0.1818,
+        "ci95": [
+         -0.7778,
+         0.4286
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     },
+     "mdeberta_ctrl_20261003": {
+      "verdict": "few_events",
+      "over_budget_share": 0.1638,
+      "over_budget": {
+       "questions": 172,
+       "a": {
+        "value": 0.0116,
+        "n": 172,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.0303
+        ]
+       },
+       "b": {
+        "value": 0.0116,
+        "n": 172,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.0303
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "queries_to_first": {
+       "questions": 8,
+       "mean_a": 2.375,
+       "mean_b": 2.0,
+       "difference": {
+        "value": -0.375,
+        "ci95": [
+         -1.6667,
+         0.5
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     }
+    },
+    "S3 - S1": {
+     "mdeberta_ctrl": {
+      "verdict": "few_events",
+      "over_budget_share": 0.1665,
+      "over_budget": {
+       "questions": 175,
+       "a": {
+        "value": 0.0171,
+        "n": 175,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.0387
+        ]
+       },
+       "b": {
+        "value": 0.0286,
+        "n": 175,
+        "events": 5.0,
+        "ci95": [
+         0.006,
+         0.0559
+        ]
+       },
+       "difference": {
+        "value": 0.0114,
+        "ci95": [
+         0.0,
+         0.0296
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "queries_to_first": {
+       "questions": 8,
+       "mean_a": 2.0,
+       "mean_b": 1.875,
+       "difference": {
+        "value": -0.125,
+        "ci95": [
+         -1.0,
+         0.7778
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     },
+     "mdeberta_ctrl_20261002": {
+      "verdict": "few_events",
+      "over_budget_share": 0.1641,
+      "over_budget": {
+       "questions": 172,
+       "a": {
+        "value": 0.0116,
+        "n": 172,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.0299
+        ]
+       },
+       "b": {
+        "value": 0.0116,
+        "n": 172,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.0299
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "queries_to_first": {
+       "questions": 11,
+       "mean_a": 1.5455,
+       "mean_b": 1.3636,
+       "difference": {
+        "value": -0.1818,
+        "ci95": [
+         -0.7778,
+         0.4286
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     },
+     "mdeberta_ctrl_20261003": {
+      "verdict": "few_events",
+      "over_budget_share": 0.1638,
+      "over_budget": {
+       "questions": 172,
+       "a": {
+        "value": 0.0116,
+        "n": 172,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.0303
+        ]
+       },
+       "b": {
+        "value": 0.0116,
+        "n": 172,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.0303
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "queries_to_first": {
+       "questions": 8,
+       "mean_a": 2.25,
+       "mean_b": 2.0,
+       "difference": {
+        "value": -0.25,
+        "ci95": [
+         -1.25,
+         0.5
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     }
+    }
+   }
+  },
+  "R2|P-wide": {
+   "budget": 8,
+   "comparisons": {
+    "S4 - S1": {
+     "mdeberta_ctrl": {
+      "verdict": "contains_0",
+      "over_budget_share": 0.4375,
+      "over_budget": {
+       "questions": 675,
+       "a": {
+        "value": 0.0281,
+        "n": 675,
+        "events": 19.0,
+        "ci95": [
+         0.0164,
+         0.0411
+        ]
+       },
+       "b": {
+        "value": 0.0311,
+        "n": 675,
+        "events": 21.0,
+        "ci95": [
+         0.0187,
+         0.0447
+        ]
+       },
+       "difference": {
+        "value": 0.003,
+        "ci95": [
+         0.0,
+         0.0075
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "queries_to_first": {
+       "questions": 16,
+       "mean_a": 1.8125,
+       "mean_b": 1.875,
+       "difference": {
+        "value": 0.0625,
+        "ci95": [
+         -0.4706,
+         0.7143
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     },
+     "mdeberta_ctrl_20261002": {
+      "verdict": "contains_0",
+      "over_budget_share": 0.4275,
+      "over_budget": {
+       "questions": 663,
+       "a": {
+        "value": 0.0226,
+        "n": 663,
+        "events": 15.0,
+        "ci95": [
+         0.0121,
+         0.0348
+        ]
+       },
+       "b": {
+        "value": 0.0241,
+        "n": 663,
+        "events": 16.0,
+        "ci95": [
+         0.0133,
+         0.0365
+        ]
+       },
+       "difference": {
+        "value": 0.0015,
+        "ci95": [
+         -0.0047,
+         0.0085
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "queries_to_first": {
+       "questions": 18,
+       "mean_a": 1.7222,
+       "mean_b": 1.7222,
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -0.25,
+         0.3077
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     },
+     "mdeberta_ctrl_20261003": {
+      "verdict": "contains_0",
+      "over_budget_share": 0.4299,
+      "over_budget": {
+       "questions": 668,
+       "a": {
+        "value": 0.0225,
+        "n": 668,
+        "events": 15.0,
+        "ci95": [
+         0.012,
+         0.0341
+        ]
+       },
+       "b": {
+        "value": 0.021,
+        "n": 668,
+        "events": 14.0,
+        "ci95": [
+         0.0108,
+         0.0321
+        ]
+       },
+       "difference": {
+        "value": -0.0015,
+        "ci95": [
+         -0.0071,
+         0.0031
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "queries_to_first": {
+       "questions": 13,
+       "mean_a": 1.7692,
+       "mean_b": 2.0769,
+       "difference": {
+        "value": 0.3077,
+        "ci95": [
+         -0.3889,
+         1.1113
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     }
+    },
+    "S3 - S1": {
+     "mdeberta_ctrl": {
+      "verdict": "contains_0",
+      "over_budget_share": 0.4375,
+      "over_budget": {
+       "questions": 675,
+       "a": {
+        "value": 0.0281,
+        "n": 675,
+        "events": 19.0,
+        "ci95": [
+         0.0164,
+         0.0411
+        ]
+       },
+       "b": {
+        "value": 0.0311,
+        "n": 675,
+        "events": 21.0,
+        "ci95": [
+         0.0187,
+         0.0447
+        ]
+       },
+       "difference": {
+        "value": 0.003,
+        "ci95": [
+         0.0,
+         0.0075
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "queries_to_first": {
+       "questions": 16,
+       "mean_a": 1.8125,
+       "mean_b": 1.875,
+       "difference": {
+        "value": 0.0625,
+        "ci95": [
+         -0.4706,
+         0.7143
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     },
+     "mdeberta_ctrl_20261002": {
+      "verdict": "contains_0",
+      "over_budget_share": 0.4275,
+      "over_budget": {
+       "questions": 663,
+       "a": {
+        "value": 0.0226,
+        "n": 663,
+        "events": 15.0,
+        "ci95": [
+         0.0121,
+         0.0348
+        ]
+       },
+       "b": {
+        "value": 0.0226,
+        "n": 663,
+        "events": 15.0,
+        "ci95": [
+         0.0121,
+         0.0347
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -0.0073,
+         0.0075
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "queries_to_first": {
+       "questions": 18,
+       "mean_a": 1.8889,
+       "mean_b": 1.7222,
+       "difference": {
+        "value": -0.1667,
+        "ci95": [
+         -0.3572,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     },
+     "mdeberta_ctrl_20261003": {
+      "verdict": "contains_0",
+      "over_budget_share": 0.4299,
+      "over_budget": {
+       "questions": 668,
+       "a": {
+        "value": 0.0225,
+        "n": 668,
+        "events": 15.0,
+        "ci95": [
+         0.012,
+         0.0341
+        ]
+       },
+       "b": {
+        "value": 0.021,
+        "n": 668,
+        "events": 14.0,
+        "ci95": [
+         0.0108,
+         0.0321
+        ]
+       },
+       "difference": {
+        "value": -0.0015,
+        "ci95": [
+         -0.0071,
+         0.0031
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "queries_to_first": {
+       "questions": 13,
+       "mean_a": 1.7692,
+       "mean_b": 2.0769,
+       "difference": {
+        "value": 0.3077,
+        "ci95": [
+         -0.3889,
+         1.1113
+        ]
+       },
+       "verdict": "insufficient_data"
+      }
+     }
+    }
+   }
+  }
+ }
+}
