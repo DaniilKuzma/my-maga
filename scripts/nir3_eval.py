@@ -29,6 +29,17 @@ runs [--corpus C] [--device cuda] — Задача 18, phase 2, GPU: for every c
   research/NIR3.md §7.1) and states.jsonl (exports of the violating states); a stopped run continues after the last
   whole question. Waits for the build of a corpus. At the end of a (corpus, model): search_run.json and the addenda
   entry kind "run".
+minimize [--corpus C] — Задача 19, GPU: every distinct violating state of every combo of every run is minimized
+  (nir3/minimize.py, K_int of the protocol) on the stored space, each with its own minimizer, all the states it queried
+  kept; every run with a violation is repeated from the cache (it must give its record) and its Q_min at every budget
+  is the number of states the minimizations of its violations within the budget queried outside the initial segment
+  (protocol §5) -> minimizations.jsonl and minimal_states.jsonl (exports) next to searches.jsonl; addenda kind
+  "minimization".
+transfer [--corpus C] — Задача 19, Ц6, GPU: every distinct minimal state of a corpus asked of every admitted model (its
+  excluded contexts skipped); a minimal state must violate the models it was found for -> runs/<corpus>/transfer.jsonl.
+analysis — Задача 19: the reading of Ц1, Ц2, Ц4 (automatic part), Ц5 and Ц6 by the rules of the protocol §8
+  (nir3/reading.py) and the descriptive counts -> outputs/nir3/summary.json, reading.json, critical_chains.json
+  (counts and identifiers only); Ц3 and the confirmation of Ц4 wait for the review (Задача 20).
 """
 from __future__ import annotations
 
@@ -50,7 +61,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from nir2 import models, runner
-from nir3 import adapter, chain, moves as mv, parse_cache, profiles, search
+from nir3 import adapter, chain, minimize, moves as mv, parse_cache, profiles, reading, search
 from scripts import check_qa_export, nir3_protocol as protocol, nir3_resources as resources
 from scripts.audit_sberquad import canonical, digest, write_atomic
 from scripts.nir3_spaces import distribution, naive, per_sentence
@@ -566,9 +577,538 @@ def runs(corpora=EVAL, device="cuda"):
                              ensure_ascii=False), flush=True)
 
 
+# ---- Задача 19: minimization of every violation (protocol §5) -----------------------------------------------------
+
+def restore(space, profile, parse, second):
+    """A stored space ready to build new states (minimization re-derives moves on the states of R2)."""
+    space.parse, space.enumerators = parse, (search.sentence_moves(profile, second),)
+    return space
+
+
+def records_by_question(path):
+    """[(input_index, [records])] of a searches.jsonl, in the order of the file."""
+    current, records = None, []
+    with path.open(encoding="utf8") as lines:
+        for line in lines:
+            record = json.loads(line)
+            if record["input_index"] != current and records:
+                yield current, records
+                records = []
+            current = record["input_index"]
+            records.append(record)
+    if records:
+        yield current, records
+
+
+def done_minimized(path):
+    """Questions of a minimizations.jsonl closed by their "done" line; the file is cut back to them."""
+    if not path.exists():
+        return set()
+    lines = [l for l in path.read_text(encoding="utf8").splitlines() if l.strip()]
+    done, kept, pending = set(), [], []
+    for line in lines:
+        try:
+            item = json.loads(line)
+        except ValueError:
+            break
+        pending.append(line)
+        if item["type"] == "done":
+            done.add(item["input_index"])
+            kept.extend(pending)
+            pending = []
+    if len(kept) != len(lines):
+        write_atomic(path, "".join(l + "\n" for l in kept))
+    return done
+
+
+def minimize_question(corpus, model, index, records, model_oracle, parse, second, skip):
+    """(minimization lines, minimal state exports) of one question: every distinct violating state of every combo is
+    minimized with its own minimizer (all its queried states kept); Q_min of every run with a violation at every
+    budget from the run repeated (from the cache: the same record) and the states its minimizations queried."""
+    stored = load_spaces(corpus, index)
+    by_combo = defaultdict(list)
+    for record in records:
+        by_combo[f"{record['mode']}|{record['profile']}"].append(record)
+    lines, exports = [], {}
+    for key, runs_ in by_combo.items():
+        if not any(r["violations"] for r in runs_):
+            continue
+        mode, profile = key.split("|")
+        space = restore(stored[key], profile, parse, second)
+        queried = {}
+        for record in runs_:
+            for violation in record["violations"]:
+                state_id = violation["state_id"]
+                if state_id in queried:
+                    continue
+                minimizer = minimize.Minimizer(space, model_oracle, set(), SETTINGS["k_int"])
+                result, export = minimizer.minimize(space.representative[state_id])
+                queried[state_id] = minimizer.asked
+                lines.append(canonical({"type": "min", "corpus": corpus, "model": model, "input_index": index,
+                                        "combo": key, "context_cluster": record["context_cluster"], **result,
+                                        "queried": minimizer.asked}))
+                exports.setdefault((key, result["minimal"]["state_id"]), canonical(export))
+        for record in runs_:
+            if not record["violations"]:
+                continue
+            again, _, order = search.run(space, model_oracle, record["strategy"], params_of(record["strategy"]),
+                                         RUN_BUDGET, excluded=skip)
+            q_min = {}
+            for budget in BUDGETS:
+                asked = set()
+                for violation in record["violations"]:
+                    if violation["query_index"] <= budget:
+                        asked.update(queried[violation["state_id"]])
+                q_min[str(budget)] = len(asked - set(order[:budget]))
+            lines.append(canonical({"type": "qmin", "input_index": index, "combo": key, "strategy": record["strategy"],
+                                    "q_min": q_min, "record_same": canonical(again) == canonical(record)}))
+    lines.append(canonical({"type": "done", "input_index": index}))
+    return lines, list(exports.values())
+
+
+def minimize_model(corpus, model, device="cuda"):
+    require_freeze()
+    parse_cache.require_free(ROOT)
+    directory = RUNS / corpus / model
+    out, out_states = directory / "minimizations.jsonl", directory / "minimal_states.jsonl"
+    done = done_minimized(out)
+    excluded = excluded_contexts(corpus, model)
+    contexts = {i: row["context"] for i, row in enumerate(rows_of(corpus))}
+    model_oracle = resources.TimedOracle(model, device)
+    parse, second = mv.parser(), profiles.SecondParser()
+    started, count, calls = time.time(), 0, Counter()
+    print(corpus, model, "minimize,", len(done), "questions done before; GPU", gpu_state(), flush=True)
+    with out.open("a", encoding="utf8") as lines_out, out_states.open("a", encoding="utf8") as states_out:
+        for index, records in records_by_question(directory / "searches.jsonl"):
+            if index in done or not any(r["violations"] for r in records):
+                continue
+            skip = digest(contexts[index]) in excluded
+            lines, exports = minimize_question(corpus, model, index, records, model_oracle, parse, second, skip)
+            lines_out.write("".join(l + "\n" for l in lines))
+            states_out.write("".join(e + "\n" for e in exports))
+            lines_out.flush()
+            states_out.flush()
+            count += 1
+            if count % 100 == 0:
+                model_oracle.flush()
+                parse_cache.require_free(ROOT)
+                print(corpus, model, "minimized questions", len(done) + count, round(time.time() - started, 1), flush=True)
+    model_oracle.flush()
+    exports = sorted(set(l for l in out_states.read_text(encoding="utf8").splitlines() if l.strip()))
+    write_atomic(out_states, "".join(l + "\n" for l in exports))
+    items = [json.loads(l) for l in out.read_text(encoding="utf8").splitlines() if l.strip()]
+    mins = [i for i in items if i["type"] == "min"]
+    qmins = [i for i in items if i["type"] == "qmin"]
+    entry = {"kind": "minimization", "key": f"{corpus}|{model}",
+             "minimizations_sha256": digest(out.read_text(encoding="utf8")),
+             "minimal_states_sha256": digest(out_states.read_text(encoding="utf8")),
+             "questions": len({i["input_index"] for i in mins}), "minimizations": len(mins),
+             "minimal_states": len(exports), "classes": dict(Counter(i["class"] for i in mins)),
+             "lengths": dict(sorted(Counter(str(i["minimal"]["length"]) for i in mins).items())),
+             "recertified": sum(i["recertified"] for i in mins),
+             "records_repeated": len(qmins), "records_same": sum(i["record_same"] for i in qmins),
+             "seconds_this_run": round(time.time() - started, 1), "calls_this_run": model_oracle.calls,
+             "model_seconds_this_run": round(model_oracle.model_seconds, 1)}
+    if entry["records_same"] != entry["records_repeated"]:
+        raise RuntimeError(f"{corpus} {model}: a repeated search differs from its record")
+    protocol.add_addenda([entry], "Задача 19")
+    model_oracle.unload()
+    return entry
+
+
+def registered(kind):
+    document = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))
+    return {e["key"] for e in document["addenda"] if e.get("kind") == kind}
+
+
+def minimize_all(corpora=EVAL, device="cuda"):
+    for corpus in corpora:
+        for model in SETTINGS["corpora"][corpus]["models"]:
+            if f"{corpus}|{model}" in registered("minimization"):  # finished and registered before
+                continue
+            print(json.dumps(minimize_model(corpus, model, device), ensure_ascii=False), flush=True)
+
+
+# ---- Задача 19: transfer of the minimal chains between models (Ц6) ------------------------------------------------
+
+def minimal_states_of(corpus):
+    """{state_id: (input_index, row)} and {state_id: {(model, combo)}} of the distinct minimal states of a corpus."""
+    states, found = {}, defaultdict(set)
+    for model in SETTINGS["corpora"][corpus]["models"]:
+        path = RUNS / corpus / model / "minimal_states.jsonl"
+        for line in path.read_text(encoding="utf8").splitlines():
+            export = json.loads(line)
+            state_id = export["chain"]["state_id"]
+            row = {"context": export["context"], "question": export["question"], "answers": export["answers"]}
+            states.setdefault(state_id, (export["input_index"], row))
+            found[state_id].add((model, f"{export['chain']['mode']}|{export['chain']['profile']}"))
+    return states, found
+
+
+def transfer(corpus, device="cuda"):
+    """Every distinct minimal state of the corpus asked of every admitted model (its excluded contexts skipped)
+    -> outputs/nir3/eval/runs/<corpus>/transfer.jsonl; addenda kind "transfer"."""
+    require_freeze()
+    states, found = minimal_states_of(corpus)
+    contexts = {i: row["context"] for i, row in enumerate(rows_of(corpus))}
+    answers = defaultdict(dict)
+    started, calls = time.time(), {}
+    for model in SETTINGS["corpora"][corpus]["models"]:
+        excluded = excluded_contexts(corpus, model)
+        model_oracle = resources.TimedOracle(model, device)
+        items = [(sid, row) for sid, (index, row) in sorted(states.items()) if digest(contexts[index]) not in excluded]
+        for (sid, _), entry in zip(items, model_oracle.ask([row for _, row in items])):
+            answers[sid][model] = {"correct": entry["correct"], "em": entry["em"], "f1": entry["f1"]}
+        model_oracle.flush()
+        calls[model] = model_oracle.calls
+        model_oracle.unload()
+    lines = []
+    for sid, (index, _) in sorted(states.items()):
+        own = {m for m, _ in found[sid]}
+        if any(answers[sid][m]["correct"] for m in own if m in answers[sid]):
+            raise RuntimeError(f"{corpus} {sid}: a minimal state does not violate its own model")
+        lines.append(canonical({"state_id": sid, "input_index": index, "context_cluster": digest(contexts[index]),
+                                "found_by": sorted(f"{m}|{c}" for m, c in found[sid]), "answers": answers[sid]}))
+    path = RUNS / corpus / "transfer.jsonl"
+    text = "".join(l + "\n" for l in lines)
+    write_atomic(path, text)
+    entry = {"kind": "transfer", "key": corpus, "sha256": digest(text), "minimal_states": len(lines),
+             "calls": calls, "seconds_this_run": round(time.time() - started, 1)}
+    protocol.add_addenda([entry], "Задача 19")
+    return entry
+
+
+# ---- Задача 19: the automatic reading (protocol §8; Ц3 waits for the review of Задача 20) --------------------------
+
+def compact_runs(path):
+    """{(combo, strategy): {index: run}} of a searches.jsonl; run — searched, source_correct, queries, query indices
+    and depths of the violations, complete, depth_capped, queries_by_depth, divergences."""
+    runs_ = defaultdict(dict)
+    with path.open(encoding="utf8") as lines:
+        for line in lines:
+            r = json.loads(line)
+            runs_[(f"{r['mode']}|{r['profile']}", r["strategy"])][r["input_index"]] = {
+                "searched": r["searched"], "source_correct": r["source_correct"], "skip": r["skip_reason"],
+                "queries": r["queries"], "q": [v["query_index"] for v in r["violations"]],
+                "d": [v["depth"] for v in r["violations"]], "complete": r["space"]["complete"],
+                "capped": r["space"].get("depth_capped"), "by_depth": r["queries_by_depth"],
+                "divergence": [v["divergence"] for v in r["violations"]]}
+    return runs_
+
+
+def success(run, budget):
+    return any(q <= budget for q in run["q"])
+
+
+def first_query(run, budget):
+    found = [q for q in run["q"] if q <= budget]
+    return min(found) if found else budget + 1
+
+
+def share_comparison(boot, questions, cluster, flag_a, flag_b):
+    """Shares of questions with an event under a and b, their paired difference and the verdict."""
+    den = boot.vector((cluster[i], 1.0) for i in questions)
+    num_a = boot.vector((cluster[i], float(flag_a(i))) for i in questions)
+    num_b = boot.vector((cluster[i], float(flag_b(i))) for i in questions)
+    a, b = boot.ratio(num_a, den), boot.ratio(num_b, den)
+    difference = boot.paired(num_a, num_b, den)
+    return {"questions": len(questions), "a": a, "b": b, "difference": difference,
+            "verdict": reading.share_verdict(a, b, difference, len(questions))}
+
+
+def mean_comparison(boot, questions, cluster, value_a, value_b):
+    den = boot.vector((cluster[i], 1.0) for i in questions)
+    num_a = boot.vector((cluster[i], float(value_a(i))) for i in questions)
+    num_b = boot.vector((cluster[i], float(value_b(i))) for i in questions)
+    difference = boot.paired(num_a, num_b, den)
+    return {"questions": len(questions), "mean_a": reading.value(num_a.sum(), den.sum()),
+            "mean_b": reading.value(num_b.sum(), den.sum()), "difference": difference,
+            "verdict": reading.mean_verdict(difference, len(questions))}
+
+
+def corpus_data(corpus):
+    rows = rows_of(corpus)
+    cluster = {i: digest(row["context"]) for i, row in enumerate(rows)}
+    spaces_ = {r["input_index"]: r["combos"] for r in done_of(OUTPUT / "spaces" / f"{corpus}.jsonl").values()}
+    models_ = SETTINGS["corpora"][corpus]["models"]
+    runs_ = {m: compact_runs(RUNS / corpus / m / "searches.jsonl") for m in models_}
+    mins = {}
+    for m in models_:
+        for line in (RUNS / corpus / m / "minimizations.jsonl").read_text(encoding="utf8").splitlines():
+            item = json.loads(line)
+            if item["type"] in ("min", "qmin"):
+                mins.setdefault(m, []).append(item)
+    transfer_ = [json.loads(l) for l in (RUNS / corpus / "transfer.jsonl").read_text(encoding="utf8").splitlines()]
+    return {"rows": rows, "cluster": cluster, "spaces": spaces_, "models": models_, "runs": runs_, "mins": mins,
+            "transfer": transfer_, "boot": reading.Bootstrap(cluster.values())}
+
+
+def read_c1(data, combo, budgets=BUDGETS):
+    """Ц1 for one combo: the chain questions of each model, every chain strategy against S0 at every budget; the
+    protocol comparison (the named best strategy at the budget of Ц1) per model and by the majority rule."""
+    cluster, boot = data["cluster"], data["boot"]
+    best = SETTINGS["reading"]["c1_best_chain_strategy"].get(combo)
+    main_budget = SETTINGS["reading"]["c1_budget"]
+    per_model = {}
+    for m in data["models"]:
+        runs_ = data["runs"][m]
+        s0 = runs_[(combo, "S0")]
+        chain_q = [i for i, r in s0.items() if r["searched"] and data["spaces"][i][combo]["layers"][1] > 0]
+        searched = sum(r["searched"] for r in s0.values())
+        part = {"searched": searched, "chain_questions": len(chain_q), "comparisons": {}}
+        for strategy in ("S1", "S2", "S3", "S4"):
+            other = runs_[(combo, strategy)]
+            for budget in budgets:
+                part["comparisons"][f"{strategy}|{budget}"] = {
+                    **share_comparison(boot, chain_q, cluster, lambda i: success(s0[i], budget),
+                                       lambda i, b=budget: success(other[i], b)),
+                    "only_beyond_depth_1": sum(success(other[i], budget) and s0[i]["complete"] and not s0[i]["q"]
+                                               for i in chain_q)}
+        if best:
+            part["protocol"] = {"strategy": best, "budget": main_budget,
+                                **part["comparisons"][f"{best}|{main_budget}"]}
+        per_model[m] = part
+    result = {"combo": combo, "best_chain_strategy": best, "budget": main_budget, "per_model": per_model}
+    if best:
+        verdicts = {m: p["protocol"]["verdict"] for m, p in per_model.items()}
+        result["verdicts"] = verdicts
+        result["corpus_verdict"] = reading.majority(verdicts.values())
+    return result
+
+
+def read_c2(data, combo):
+    """Ц2 for one combo: S4 and S3 against S1 on the questions whose space exceeds the budget (measure 1, verdict by the
+    majority rule at the budget of Ц2) and the queries to the first violation where the full traversal finds one."""
+    cluster, boot = data["cluster"], data["boot"]
+    main_budget = SETTINGS["reading"]["c2_budget"]
+    result = {"combo": combo, "budget": main_budget, "comparisons": {}}
+    for directed, base in SETTINGS["reading"]["c2_comparisons"]:
+        name = f"{directed} - {base}"
+        per_model = {}
+        for m in data["models"]:
+            runs_ = data["runs"][m]
+            a, b, s2 = runs_[(combo, base)], runs_[(combo, directed)], runs_[(combo, "S2")]
+            size = {i: sum(data["spaces"][i][combo]["layers"]) for i in a}
+            searched = [i for i, r in a.items() if r["searched"]]
+            part = {"searched": len(searched), "budgets": {}}
+            for budget in BUDGETS:
+                over = [i for i in searched if size[i] > budget]
+                within = [i for i in searched if size[i] <= budget and s2[i]["q"]]
+                part["budgets"][str(budget)] = {
+                    "over_budget": share_comparison(boot, over, cluster, lambda i, x=budget: success(a[i], x),
+                                                    lambda i, x=budget: success(b[i], x)),
+                    "over_budget_share": reading.value(len(over), len(searched)),
+                    "queries_to_first": mean_comparison(boot, within, cluster,
+                                                        lambda i, x=budget: first_query(b[i], x),
+                                                        lambda i, x=budget: first_query(a[i], x))}
+            part["verdict"] = part["budgets"][str(main_budget)]["over_budget"]["verdict"]
+            per_model[m] = part
+        result["comparisons"][name] = {"per_model": per_model,
+                                       "corpus_verdict": reading.majority(p["verdict"] for p in per_model.values())}
+    return result
+
+
+def minimal_chains(data, combo=None):
+    """Distinct minimal chains (by minimal state) of a corpus, optionally of one combo."""
+    chains = {}
+    for m, items in data["mins"].items():
+        for item in items:
+            if item["type"] != "min" or (combo and item["combo"] != combo):
+                continue
+            minimal = item["minimal"]
+            entry = chains.setdefault(minimal["state_id"], {
+                "state_id": minimal["state_id"], "input_index": item["input_index"],
+                "context_cluster": item["context_cluster"], "length": minimal["length"], "class": item["class"],
+                "fully_checked": item["fully_checked"], "families": minimal["families"],
+                "positions": minimal["positions"], "divergence": minimal["divergence"], "recertified": item["recertified"],
+                "found_by": set(), "combos": set()})
+            entry["found_by"].add(m)
+            entry["combos"].add(item["combo"])
+    return chains
+
+
+def read_c4(data, combo):
+    boot = data["boot"]
+    chains = minimal_chains(data, combo)
+    chain_questions = {i for i, s in data["spaces"].items() if s[combo]["layers"][1] > 0}
+    def describe(selected):
+        den = boot.vector((c["context_cluster"], 1.0) for c in selected)
+        num = boot.vector((c["context_cluster"], float(c["class"] == "interaction")) for c in selected)
+        return {"chains": len(selected), "lengths": dict(sorted(Counter(str(c["length"]) for c in selected).items())),
+                "interaction": sum(c["class"] == "interaction" for c in selected),
+                "interaction_fully_checked": sum(c["class"] == "interaction" and bool(c["fully_checked"])
+                                                 for c in selected),
+                "interaction_share": boot.ratio(num, den) if selected else None,
+                "families": dict(Counter("+".join(c["families"]) for c in selected).most_common(15))}
+    every = list(chains.values())
+    on_chain_questions = [c for c in every if c["input_index"] in chain_questions]
+    per_model = {m: describe([c for c in every if m in c["found_by"]]) for m in data["models"]}
+    found = sum(c["class"] == "interaction" for c in every)
+    return {"combo": combo, "all": describe(every), "chain_questions": describe(on_chain_questions),
+            "per_model": per_model,
+            "automatic": "interaction chains found" if found else "no interaction chain found at the budgets",
+            "verdict": "pending review (Задача 20)"}
+
+
+def read_c6(data, combo):
+    """Ц6 for one combo: per recipient model, the share of the minimal states found for other models in this combo
+    that violate it (its source correct, context not excluded) against its violation share on the states of the same
+    depth asked by its S2 at the run budget in this combo."""
+    import numpy as np
+    boot, models_ = data["boot"], data["models"]
+    cluster = data["cluster"]
+    chains = minimal_chains(data, combo)
+    by_state = {t["state_id"]: t for t in data["transfer"]}
+    per_model = {}
+    for recipient in models_:
+        s2 = data["runs"][recipient][(combo, "S2")]
+        asked_depths = {int(d) for r in s2.values() if r["searched"] for d, k in r["by_depth"].items() if k}
+        pairs = []  # (context, depth, violated); depths the recipient's S2 never asked have no baseline
+        for chain_ in chains.values():
+            sources = chain_["found_by"] - {recipient}
+            answer = by_state[chain_["state_id"]]["answers"].get(recipient)
+            run = s2.get(chain_["input_index"])
+            if not sources or answer is None or run is None or not run["source_correct"]                     or chain_["length"] not in asked_depths:
+                continue
+            for _ in sources:
+                pairs.append((chain_["context_cluster"], chain_["length"], not answer["correct"]))
+        depths = sorted({d for _, d, _ in pairs})
+        n = boot.vector((c, 1.0) for c, _, _ in pairs)
+        t = boot.vector((c, float(v)) for c, _, v in pairs)
+        rates, weights = {}, {}
+        for d in depths:
+            q = boot.vector((cluster[i], float(r["by_depth"].get(str(d), 0))) for i, r in s2.items() if r["searched"])
+            v = boot.vector((cluster[i], float(sum(x == d for x in r["d"]))) for i, r in s2.items() if r["searched"])
+            rates[d] = (q, v)
+            weights[d] = boot.vector((c, 1.0) for c, dd, _ in pairs if dd == d)
+        if not pairs:
+            per_model[recipient] = {"pairs": 0, "verdict": "insufficient_data"}
+            continue
+        w = boot.weights
+        with np.errstate(divide="ignore", invalid="ignore"):
+            transfer_draws = (w @ t) / (w @ n)
+            baseline_draws = sum(((w @ rates[d][1]) / (w @ rates[d][0])) * (w @ weights[d]) for d in depths) / (w @ n)
+        point_t = t.sum() / n.sum()
+        point_b = sum((rates[d][1].sum() / rates[d][0].sum()) * weights[d].sum() for d in depths
+                      if rates[d][0].sum()) / n.sum()
+        difference = {"value": round(float(point_t - point_b), reading.DIGITS),
+                      "ci95": reading.interval(transfer_draws - baseline_draws)}
+        transfers = int(t.sum())
+        verdict = ("insufficient_data" if len(pairs) < reading.LOW_DATA else
+                   "few_events" if transfers < reading.SMALL else reading.sign(difference["ci95"]))
+        per_model[recipient] = {"pairs": len(pairs), "transfers": transfers,
+                                "transfer_share": {"value": reading.value(t.sum(), n.sum()),
+                                                   "ci95": reading.interval(transfer_draws)},
+                                "baseline_share": round(float(point_b), reading.DIGITS),
+                                "difference": difference, "verdict": verdict}
+    return {"combo": combo, "per_model": per_model,
+            "corpus_verdict": reading.majority(p["verdict"] for p in per_model.values())}
+
+
+def read_c5(corpus):
+    summary = json.loads((OUTPUT / "spaces" / f"{corpus}.json").read_text(encoding="utf8"))
+    result, ok = {}, True
+    for combo, part in summary["combos"].items():
+        states = part["by_depth"][str(DEPTH)]["states"]["total"]
+        if combo.startswith("R1"):
+            naive_, admitted_ = part["naive_sequences"][DEPTH - 1], part["admitted_sequences"][DEPTH - 1]
+            factors = {"admission": reading.value(naive_, admitted_), "canonicalization": reading.value(admitted_, states),
+                       "total": reading.value(naive_, states)}
+            entry = {"naive_sequences": naive_, "admitted_sequences": admitted_, "states": states, "factors": factors}
+        else:
+            paths = sum(part["by_depth"][str(d)]["sequences"] for d in range(1, DEPTH + 1))
+            factors = {"admission": reading.value(part["candidates_with_answers"], part["admitted_candidates"]),
+                       "canonicalization": reading.value(paths, states)}
+            entry = {"candidates_with_answers": part["candidates_with_answers"],
+                     "admitted_candidates": part["admitted_candidates"], "paths": paths, "states": states,
+                     "merged": part["expansion_counts"].get("merged", 0), "factors": factors}
+        ok = ok and all(f is not None and f > 1 for f in factors.values())
+        result[combo] = entry
+    return {"combos": result, "both_factors_above_1": ok}
+
+
+def descriptive(data):
+    """Counts without a verdict: searched questions, violations by strategy at every budget, depth 4 against 3, capped
+    spaces, divergence types, Q_min and the full cost."""
+    out = {}
+    for m in data["models"]:
+        runs_ = data["runs"][m]
+        part = {}
+        for (combo, strategy), by_index in sorted(runs_.items()):
+            searched = [r for r in by_index.values() if r["searched"]]
+            entry = {"searched": len(searched),
+                     "with_violation": {str(b): sum(success(r, b) for r in searched) for b in BUDGETS},
+                     "queries": {str(b): sum(min(b, r["queries"]) for r in searched) for b in BUDGETS},
+                     "depth_capped": sum(r["capped"] is not None for r in searched)}
+            if strategy == "S2":
+                uncapped = [r for r in searched if r["capped"] is None]
+                entry["only_at_depth_4"] = sum(bool(r["d"]) and min(r["d"]) == 4 for r in uncapped)
+                entry["divergence"] = dict(Counter(x for r in searched for x in r["divergence"]))
+            part[f"{combo}|{strategy}"] = entry
+        qmin = Counter()
+        for item in data["mins"].get(m, []):
+            if item["type"] == "qmin":
+                for b, v in item["q_min"].items():
+                    qmin[f"{item['combo']}|{item['strategy']}|{b}"] += v
+        out[m] = {"runs": part, "q_min": dict(sorted(qmin.items())),
+                  "sources": sum(r["source_correct"] is not None for r in runs_[("R1|P-base", "S0")].values())}
+    return out
+
+
+def analysis(path_summary=ROOT / "outputs/nir3/summary.json", path_reading=ROOT / "outputs/nir3/reading.json",
+             path_chains=ROOT / "outputs/nir3/critical_chains.json"):
+    require_freeze()
+    main_combo, second_combo = SETTINGS["main_combo"], SETTINGS["second_combo"]
+    summary, readings, chains_out = {"schema": "nir3_summary", "corpora": {}}, {"schema": "nir3_reading", "corpora": {}}, []
+    for corpus in EVAL:
+        data = corpus_data(corpus)
+        combos = [f"{m}|{p}" for m, p in COMBOS]
+        readings["corpora"][corpus] = {
+            "c1": {c: read_c1(data, c) for c in (main_combo, second_combo)},
+            "c2": {c: read_c2(data, c) for c in (main_combo, second_combo)},
+            "c3": "pending review (Задача 20)",
+            "c4": {c: read_c4(data, c) for c in combos},
+            "c5": read_c5(corpus),
+            "c6": {c: read_c6(data, c) for c in (main_combo, second_combo)}}
+        summary["corpora"][corpus] = {"descriptive": descriptive(data),
+                                      "c1_other_combos": {c: read_c1(data, c, budgets=(16,)) for c in combos
+                                                          if c not in (main_combo, second_combo)}}
+        transfer_ = {t["state_id"]: t for t in data["transfer"]}
+        for chain_ in minimal_chains(data).values():
+            answers = transfer_[chain_["state_id"]]["answers"]
+            chains_out.append({**chain_, "corpus": corpus, "found_by": sorted(chain_["found_by"]),
+                               "combos": sorted(chain_["combos"]),
+                               "violates": sorted(m for m, a in answers.items() if not a["correct"]),
+                               "asked": sorted(answers)})
+        print(corpus, "read", flush=True)
+    main = readings["corpora"][SETTINGS["reading"]["main_corpus"]]
+    readings["verdicts"] = {
+        "c1": {"main": main["c1"][main_combo]["corpus_verdict"], "second": main["c1"][second_combo]["corpus_verdict"],
+               "transfer_checks": {c: {k: v["corpus_verdict"] for k, v in r["c1"].items()}
+                                   for c, r in readings["corpora"].items()}},
+        "c2": {name: {"main": main["c2"][main_combo]["comparisons"][name]["corpus_verdict"],
+                      "second": main["c2"][second_combo]["comparisons"][name]["corpus_verdict"]}
+               for name in main["c2"][main_combo]["comparisons"]},
+        "c3": "pending review (Задача 20)",
+        "c4": "pending review (Задача 20)",
+        "c5": all(r["c5"]["both_factors_above_1"] for r in readings["corpora"].values()),
+        "c6": {"main": main["c6"][main_combo]["corpus_verdict"], "second": main["c6"][second_combo]["corpus_verdict"]}}
+    chains_out.sort(key=lambda c: (c["corpus"], c["input_index"], c["state_id"]))
+    for path, document in ((path_summary, summary), (path_reading, readings),
+                           (path_chains, {"schema": "nir3_critical_chains", "chains": chains_out})):
+        write_atomic(path, json.dumps(document, ensure_ascii=False, indent=1, default=sorted) + "\n")
+    entry = {"kind": "analysis", "key": "Задача 19",
+             **{name: digest(path.read_text(encoding="utf8")) for name, path in (
+                 ("summary_sha256", path_summary), ("reading_sha256", path_reading), ("chains_sha256", path_chains))},
+             "verdicts": readings["verdicts"], "critical_chains": len(chains_out)}
+    protocol.add_addenda([entry], "Задача 19")
+    return readings["verdicts"]
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["spaces", "warm", "forecast", "build", "runs"])
+    cli.add_argument("command", choices=["spaces", "warm", "forecast", "build", "runs", "minimize", "transfer",
+                                        "analysis"])
     cli.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     cli.add_argument("--corpus", choices=ORDER, default=None, help="spaces: one corpus (default: all, in ORDER)")
     cli.add_argument("--workers", type=int, default=WORKERS)
@@ -584,6 +1124,14 @@ def main(argv=None):
             print(json.dumps(build(corpus, args.workers), ensure_ascii=False), flush=True)
     elif args.command == "runs":
         runs([args.corpus] if args.corpus else list(EVAL), models.pick_device(args.device))
+    elif args.command == "minimize":
+        minimize_all([args.corpus] if args.corpus else list(EVAL), models.pick_device(args.device))
+    elif args.command == "transfer":
+        for corpus in [args.corpus] if args.corpus else list(EVAL):
+            if corpus not in registered("transfer"):
+                print(json.dumps(transfer(corpus, models.pick_device(args.device)), ensure_ascii=False), flush=True)
+    elif args.command == "analysis":
+        print(json.dumps(analysis(), ensure_ascii=False, indent=1))
     elif args.command == "warm":
         for corpus in [args.corpus] if args.corpus else list(SETTINGS["corpora"]):
             print(json.dumps(warm(corpus, args.workers), ensure_ascii=False), flush=True)

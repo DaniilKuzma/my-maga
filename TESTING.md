@@ -176,6 +176,9 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir3_eval.py forecast   # прогноз Задачи 18 и правило сокращения -> outputs/nir3/eval/forecast.json
 .venv\Scripts\python.exe scripts/nir3_eval.py build      # Задача 18, фаза 1: хранимые пространства (8 процессов, ≈ 2 ч 15 мин)
 .venv\Scripts\python.exe scripts/nir3_eval.py runs       # Задача 18, фаза 2 (GPU): пять моделей на корпус, ≈ 6 ч 40 мин; ждёт сборку корпуса
+.venv\Scripts\python.exe scripts/nir3_eval.py minimize   # Задача 19 (GPU): минимизация всех нарушений, Q_min (≈ 47 мин тремя процессами по корпусам, дольше всех E_A)
+.venv\Scripts\python.exe scripts/nir3_eval.py transfer   # Задача 19 (GPU): минимальные состояния у всех допущенных моделей (Ц6)
+.venv\Scripts\python.exe scripts/nir3_eval.py analysis   # Задача 19: чтение по протоколу §8 -> outputs/nir3/summary.json, reading.json, critical_chains.json
 
 # Сжатый кэш разборов (правило 8 PLAN_NIR3.md)
 .venv\Scripts\python.exe scripts/nir3_parse_cache.py migrate   # перенос несжатых записей НИР-1/НИР-2 в сжатые

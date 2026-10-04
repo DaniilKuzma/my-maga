@@ -109,6 +109,51 @@ class RunsTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):  # a space unlike Задача 17 stops the build
                 ev.build_question(("sberquad_val_dev", 0, rows[0], changed))
 
+    def test_minimization_of_a_question(self):
+        from collections import Counter
+        from pathlib import Path
+        import tempfile
+        from nir3 import minimize
+        from tests.test_nir3_search import FakeReader, fake_oracle
+        ev.init_worker()
+        parse, second = ev.WORKER["parse"], ev.WORKER["second"]
+        rows = ev.rows_of("sberquad_val_dev")[:40]
+        checked = 0
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(ev, "STORED", Path(directory)):
+            (Path(directory) / "sberquad_val_dev").mkdir()
+            model = fake_oracle(directory, FakeReader({row["context"] for row in rows}))
+            for i, row in enumerate(rows):
+                first = ev.question(("sberquad_val_dev", i, row))
+                ev.build_question(("sberquad_val_dev", i, row, first["combos"]))
+                lines, _ = ev.question_runs(ev.load_spaces("sberquad_val_dev", i), model, False, False, Counter())
+                records = [json.loads(l) for l in lines]
+                if not any(r["violations"] for r in records):
+                    continue
+                out, exports = ev.minimize_question("sberquad_val_dev", "fake", i, records, model, parse, second, False)
+                items = [json.loads(l) for l in out]
+                self.assertEqual(items[-1], {"type": "done", "input_index": i})
+                mins = {(m["combo"], m["violation_state_id"]): m for m in items if m["type"] == "min"}
+                self.assertTrue(all(m["recertified"] for m in mins.values()))
+                self.assertEqual(len(exports), len({(k[0], m["minimal"]["state_id"]) for k, m in mins.items()}))
+                qmins = {(q["combo"], q["strategy"]): q for q in items if q["type"] == "qmin"}
+                self.assertTrue(all(q["record_same"] for q in qmins.values()))
+                fresh = ev.load_spaces("sberquad_val_dev", i)
+                for record in records:
+                    if not record["violations"]:
+                        continue
+                    key = f"{record['mode']}|{record['profile']}"
+                    space = ev.restore(fresh[key], record["profile"], parse, second)
+                    _, _, order = search.run(space, model, record["strategy"], ev.params_of(record["strategy"]),
+                                             ev.RUN_BUDGET)
+                    found, _, asked = minimize.minimize_search(space, model, record, order, ev.SETTINGS["k_int"])
+                    for f in found:  # the same minimal chain as the minimization of Задача 14
+                        self.assertEqual(mins[(key, f["violation_state_id"])]["minimal"], f["minimal"])
+                    q_min = qmins[(key, record["strategy"])]["q_min"]
+                    self.assertEqual(q_min["64"], len(asked))
+                    self.assertTrue(all(q_min[str(a)] >= 0 for a in ev.BUDGETS))
+                    checked += 1
+        self.assertGreater(checked, 5)
+
     def test_complete_questions(self):
         import tempfile
         from pathlib import Path

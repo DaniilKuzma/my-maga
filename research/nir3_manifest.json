@@ -5459,6 +5459,546 @@
    "reason": "ошибка подсчёта при записи: сборка пространств — 2081,9 + 1171,6 + 4745,7 = 7999,2 с (complete.json корпусов); остальные поля записи верны",
    "task": "Задача 18",
    "recorded_at_utc": "2026-10-04T11:42:05.272414+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:17:11.355757+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "b78bf761cef539db1b38adf3a8de94e2ec7207b765b61653774b283e0d22c345",
+   "reason": "команда minimize (протокол §5): каждое различное нарушающее состояние каждого сочетания минимизируется на хранимом пространстве своим минимизатором (nir3/minimize.py без изменений, K_int = 4), все запрошенные им состояния сохраняются; каждый прогон с нарушением повторяется из кэша и должен дать свою запись; Q_min при каждом бюджете — состояния минимизаций нарушений в пределах бюджета вне начального отрезка. Тест: минимальные цепочки и Q_min при 64 совпадают с minimize_search Задачи 14."
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_val_eval|mbert_squad1",
+   "minimizations_sha256": "e7130bfa71d5fe66b3ddd2b9da076a9e52f7e54d7505ab8a4d050630e039ff92",
+   "minimal_states_sha256": "0e317ff01b4dc5e408a8a0340b6f2eb20c2e473d0e52dc4f5f7c4e4ca5c907f8",
+   "questions": 45,
+   "minimizations": 1049,
+   "minimal_states": 212,
+   "classes": {
+    "single_step": 915,
+    "interaction": 134
+   },
+   "lengths": {
+    "1": 915,
+    "2": 98,
+    "3": 33,
+    "4": 3
+   },
+   "recertified": 1049,
+   "records_repeated": 676,
+   "records_same": 676,
+   "seconds_this_run": 99.9,
+   "calls_this_run": 3,
+   "model_seconds_this_run": 0.5,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:19:07.258321+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "xquad_ru|mbert_squad1",
+   "minimizations_sha256": "ad445830f67722086aa18f0eb2fe00f9a6dc407cb92d48eb0f50515f7f16130f",
+   "minimal_states_sha256": "02772c9d8241bc058bfeeefca10e811230cd0aa46bda651aab5f5eb7f2784c18",
+   "questions": 47,
+   "minimizations": 2643,
+   "minimal_states": 335,
+   "classes": {
+    "interaction": 232,
+    "single_step": 2411
+   },
+   "lengths": {
+    "1": 2411,
+    "2": 194,
+    "3": 35,
+    "4": 3
+   },
+   "recertified": 2643,
+   "records_repeated": 691,
+   "records_same": 691,
+   "seconds_this_run": 294.8,
+   "calls_this_run": 21,
+   "model_seconds_this_run": 2.4,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:22:24.400217+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_val_eval|xlmr_large_squad2",
+   "minimizations_sha256": "208dcda191a8879e0e5c4a1b0cd74eb99d2a16c6afe524d3e5c2a1793e0c934c",
+   "minimal_states_sha256": "8dbac0d827cdb3093ab49f28e8edda7fdb93f891b5b80060b1f67da7e827e07e",
+   "questions": 75,
+   "minimizations": 3317,
+   "minimal_states": 465,
+   "classes": {
+    "single_step": 2920,
+    "interaction": 397
+   },
+   "lengths": {
+    "1": 2920,
+    "2": 323,
+    "3": 67,
+    "4": 7
+   },
+   "recertified": 3317,
+   "records_repeated": 1308,
+   "records_same": 1308,
+   "seconds_this_run": 290.4,
+   "calls_this_run": 17,
+   "model_seconds_this_run": 2.7,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:24:01.484182+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "xquad_ru|xlmr_large_squad2",
+   "minimizations_sha256": "938f6d9c7498110797fcac2f169793b6849c4194cabf3fb64b1d4da5ec105c1f",
+   "minimal_states_sha256": "8a6fba18e854da104f280f435e473ff981cd1fd4186ffdfa90247511bd66e265",
+   "questions": 36,
+   "minimizations": 796,
+   "minimal_states": 160,
+   "classes": {
+    "single_step": 701,
+    "interaction": 95
+   },
+   "lengths": {
+    "1": 701,
+    "2": 88,
+    "3": 7
+   },
+   "recertified": 796,
+   "records_repeated": 528,
+   "records_same": 528,
+   "seconds_this_run": 138.6,
+   "calls_this_run": 1,
+   "model_seconds_this_run": 0.1,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:24:46.570257+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:26:08.032193+00:00",
+   "path": "nir3/reading.py",
+   "frozen_sha256": null,
+   "revised_sha256": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+   "reason": "новый файл: правила чтения протокола §8 — бутстреп по контекстам (функция НИР-1, 10 000, семя 20260924), парные разности, правило малого числа событий дополнения НИР-2 (Уилсон), правило большинства 3 из 5; правила не меняются, только реализуются"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:26:08.188999+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "9b0734c3b8eadda7a83d1862262a3880ef1e71729c75b728289636d0fa7e8dc3",
+   "reason": "команды transfer (Ц6: каждое различное минимальное состояние спрашивается у всех допущенных моделей корпуса) и analysis (чтение Ц1, Ц2, Ц4, Ц5, Ц6 по протоколу §8, описательные счётчики, summary.json, reading.json, critical_chains.json); редакция в работе, команда minimize не менялась"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:26:32.775814+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "0dd98617371ceb3d685bc017e1076c624c67a3279ed7682ddce564e5f6f34c04",
+   "reason": "minimize: уже зарегистрированные (корпус, модель) пропускаются при повторном запуске; два процесса минимизации остановились на сверке заморозки после правки файла до записи ревизии и перезапускаются"
+  },
+  {
+   "kind": "minimization",
+   "key": "xquad_ru|mdeberta_squad2",
+   "minimizations_sha256": "f9d54ec152f353a6ff2b98956244903668b63fc64c9df94c71efb8b24b973fda",
+   "minimal_states_sha256": "f3615cf9aa4ddc4acdc66e9dba16d15936d148de20e7fa2968941b37e77374fe",
+   "questions": 35,
+   "minimizations": 690,
+   "minimal_states": 173,
+   "classes": {
+    "single_step": 568,
+    "interaction": 122
+   },
+   "lengths": {
+    "1": 568,
+    "2": 99,
+    "3": 21,
+    "4": 2
+   },
+   "recertified": 690,
+   "records_repeated": 446,
+   "records_same": 446,
+   "seconds_this_run": 72.9,
+   "calls_this_run": 2,
+   "model_seconds_this_run": 0.9,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:28:09.547447+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_train_free|mbert_squad1",
+   "minimizations_sha256": "93ec6808235bfe58552c8e5e11dabfb8b0ae107ba5d7c7d99659badffdc16f1f",
+   "minimal_states_sha256": "3da155b2e9d4b3b80efaf71394aa3c4da004c24f277fb841b32d754cc69dd01e",
+   "questions": 226,
+   "minimizations": 5931,
+   "minimal_states": 1046,
+   "classes": {
+    "interaction": 895,
+    "single_step": 5036
+   },
+   "lengths": {
+    "1": 5036,
+    "2": 739,
+    "3": 145,
+    "4": 11
+   },
+   "recertified": 5931,
+   "records_repeated": 3439,
+   "records_same": 3439,
+   "seconds_this_run": 637.2,
+   "calls_this_run": 31,
+   "model_seconds_this_run": 2.0,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:28:10.250941+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:28:29.109159+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "a7b704981c7dbb1010a95b2c9cd8a02054781585a59987ef429355e213da2560",
+   "reason": "команды transfer и analysis подключены к CLI; повторный transfer пропускает зарегистрированные корпуса"
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_val_eval|mdeberta_squad2",
+   "minimizations_sha256": "4689ac0518f824be4302cf04e35aacb9562cd35f851bfb571278c1a9386e076f",
+   "minimal_states_sha256": "5e2032915a06ea0833caf1c038713dfb618f80b2a6eff262decb8aa8d96a3888",
+   "questions": 43,
+   "minimizations": 1134,
+   "minimal_states": 191,
+   "classes": {
+    "single_step": 990,
+    "interaction": 144
+   },
+   "lengths": {
+    "1": 990,
+    "2": 113,
+    "3": 30,
+    "4": 1
+   },
+   "recertified": 1134,
+   "records_repeated": 701,
+   "records_same": 701,
+   "seconds_this_run": 109.4,
+   "calls_this_run": 8,
+   "model_seconds_this_run": 1.5,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:28:43.570180+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "xquad_ru|xlmr_large_sberquad",
+   "minimizations_sha256": "7e0684ae1aaf99a9f8121907fde6b50061b15b5df1b4e64bd1d94c7846e143da",
+   "minimal_states_sha256": "003a095204bf69ae5b12be481b76ca1e30909858754d1e1d96c0576cf63cc86c",
+   "questions": 30,
+   "minimizations": 692,
+   "minimal_states": 146,
+   "classes": {
+    "single_step": 560,
+    "interaction": 132
+   },
+   "lengths": {
+    "1": 560,
+    "2": 132
+   },
+   "recertified": 692,
+   "records_repeated": 457,
+   "records_same": 457,
+   "seconds_this_run": 78.7,
+   "calls_this_run": 0,
+   "model_seconds_this_run": 0.0,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:29:29.984327+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_val_eval|mbert_tydiqa",
+   "minimizations_sha256": "b8268378884a157f052ec0e775c3656416d8be0e2591b76b10d09c42f09759f5",
+   "minimal_states_sha256": "d0e5cb854923c299b33144b39379f35d1d0531f0cedc80183bd230d6764fcdf0",
+   "questions": 68,
+   "minimizations": 1564,
+   "minimal_states": 302,
+   "classes": {
+    "single_step": 1365,
+    "interaction": 199
+   },
+   "lengths": {
+    "1": 1365,
+    "2": 193,
+    "3": 4,
+    "4": 2
+   },
+   "recertified": 1564,
+   "records_repeated": 1067,
+   "records_same": 1067,
+   "seconds_this_run": 138.4,
+   "calls_this_run": 3,
+   "model_seconds_this_run": 0.3,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:31:05.140834+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "xquad_ru|mdeberta_ctrl",
+   "minimizations_sha256": "368bc5e18ff54d4dbc8cbda3819fee0f555073e8e586dfada42e64ff77c62745",
+   "minimal_states_sha256": "b8b64e19d0622ccacc4c9e386357129be93e01b36d4ac9611a18632b74496f4d",
+   "questions": 28,
+   "minimizations": 1147,
+   "minimal_states": 180,
+   "classes": {
+    "single_step": 901,
+    "interaction": 246
+   },
+   "lengths": {
+    "1": 901,
+    "2": 233,
+    "3": 10,
+    "4": 3
+   },
+   "recertified": 1147,
+   "records_repeated": 435,
+   "records_same": 435,
+   "seconds_this_run": 128.3,
+   "calls_this_run": 11,
+   "model_seconds_this_run": 1.2,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:31:42.528729+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_val_eval|mdeberta_ctrl",
+   "minimizations_sha256": "d7f346b96b1322d13b2ce817d8fd650e36f47c15fbc227c2534f88a68277577c",
+   "minimal_states_sha256": "8ed1133c58467458dbdb1557e1440a71d39c793f8c74bb8d3971acc576b1edfc",
+   "questions": 39,
+   "minimizations": 1073,
+   "minimal_states": 175,
+   "classes": {
+    "single_step": 948,
+    "interaction": 125
+   },
+   "lengths": {
+    "1": 948,
+    "2": 125
+   },
+   "recertified": 1073,
+   "records_repeated": 614,
+   "records_same": 614,
+   "seconds_this_run": 96.1,
+   "calls_this_run": 3,
+   "model_seconds_this_run": 0.3,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:32:45.276037+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_train_free|xlmr_large_squad2",
+   "minimizations_sha256": "7ea64944e5eb7ec25fe9ee3984999069ecbe9d09f3c73dcb39b6454e09137eac",
+   "minimal_states_sha256": "d6083f10110af09b783582cb04e0b0901c5e75b8fa5fc5720af557d184ee810f",
+   "questions": 224,
+   "minimizations": 6177,
+   "minimal_states": 1119,
+   "classes": {
+    "single_step": 5463,
+    "interaction": 714
+   },
+   "lengths": {
+    "1": 5463,
+    "2": 599,
+    "3": 108,
+    "4": 7
+   },
+   "recertified": 6177,
+   "records_repeated": 3715,
+   "records_same": 3715,
+   "seconds_this_run": 648.7,
+   "calls_this_run": 12,
+   "model_seconds_this_run": 1.3,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:39:02.789979+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_train_free|mdeberta_squad2",
+   "minimizations_sha256": "02385b84651c2e733eb31815d7ac737ef036f2d3a8587747da64ba5ced499ef2",
+   "minimal_states_sha256": "f506bfdfc2479bcaef3eb0153df6d218bde56ad41ddd208d6e72deaa70366726",
+   "questions": 145,
+   "minimizations": 5323,
+   "minimal_states": 791,
+   "classes": {
+    "single_step": 4628,
+    "interaction": 695
+   },
+   "lengths": {
+    "1": 4628,
+    "2": 633,
+    "3": 52,
+    "4": 10
+   },
+   "recertified": 5323,
+   "records_repeated": 2298,
+   "records_same": 2298,
+   "seconds_this_run": 555.7,
+   "calls_this_run": 22,
+   "model_seconds_this_run": 3.5,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:48:23.716422+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_train_free|mbert_tydiqa",
+   "minimizations_sha256": "615ecd3f4c12efdac716572711b845b57b09362f14ee2d483cc791e9281e3e58",
+   "minimal_states_sha256": "a79580f553a7deadf6e2864d671c8de3bf6868ff119ac6a536365c66ad63908a",
+   "questions": 192,
+   "minimizations": 5236,
+   "minimal_states": 826,
+   "classes": {
+    "single_step": 4561,
+    "interaction": 675
+   },
+   "lengths": {
+    "1": 4561,
+    "2": 643,
+    "3": 30,
+    "4": 2
+   },
+   "recertified": 5236,
+   "records_repeated": 2986,
+   "records_same": 2986,
+   "seconds_this_run": 574.4,
+   "calls_this_run": 4,
+   "model_seconds_this_run": 0.1,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T12:58:02.705537+00:00"
+  },
+  {
+   "kind": "minimization",
+   "key": "sberquad_train_free|mdeberta_ctrl",
+   "minimizations_sha256": "ec2118b986fc6402d6c506552ec4a89c637e245105de5043b144dfe305db53e8",
+   "minimal_states_sha256": "934f9d056514d65e7aa877656683b2f0f386fef11870d91aea1a52c85f97d982",
+   "questions": 103,
+   "minimizations": 3563,
+   "minimal_states": 528,
+   "classes": {
+    "single_step": 3165,
+    "interaction": 398
+   },
+   "lengths": {
+    "1": 3165,
+    "2": 347,
+    "3": 46,
+    "4": 5
+   },
+   "recertified": 3563,
+   "records_repeated": 1621,
+   "records_same": 1621,
+   "seconds_this_run": 377.4,
+   "calls_this_run": 23,
+   "model_seconds_this_run": 2.8,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T13:04:30.576340+00:00"
+  },
+  {
+   "kind": "transfer",
+   "key": "sberquad_val_eval",
+   "sha256": "e79e0aa8687389c10784e7fee08469069faa53c036f6a30efecfb1c233e2a882",
+   "minimal_states": 385,
+   "calls": {
+    "mbert_squad1": 134,
+    "xlmr_large_squad2": 87,
+    "mdeberta_squad2": 128,
+    "mbert_tydiqa": 162,
+    "mdeberta_ctrl": 70
+   },
+   "seconds_this_run": 106.3,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T13:06:42.777515+00:00"
+  },
+  {
+   "kind": "transfer",
+   "key": "xquad_ru",
+   "sha256": "8160f1c67e016085fe03dd9652a1b89fb667c5085ac850362388f907b44a01fd",
+   "minimal_states": 328,
+   "calls": {
+    "mbert_squad1": 96,
+    "xlmr_large_squad2": 108,
+    "mdeberta_squad2": 111,
+    "xlmr_large_sberquad": 151,
+    "mdeberta_ctrl": 148
+   },
+   "seconds_this_run": 63.1,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T13:07:46.424939+00:00"
+  },
+  {
+   "kind": "transfer",
+   "key": "sberquad_train_free",
+   "sha256": "58a2a1ff0285690a039a5fb93dd7ba1b7f10661b5778db70679877bdcf718dd3",
+   "minimal_states": 1318,
+   "calls": {
+    "mbert_squad1": 406,
+    "xlmr_large_squad2": 272,
+    "mdeberta_squad2": 375,
+    "mbert_tydiqa": 612,
+    "mdeberta_ctrl": 254
+   },
+   "seconds_this_run": 68.3,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T13:08:55.900889+00:00"
+  },
+  {
+   "kind": "analysis",
+   "key": "Задача 19",
+   "summary_sha256": "48035390aea5541fbda00c1108192f4b7a6b0f2df9c004b6cc7c879f3ada81dc",
+   "reading_sha256": "45527e2b47d470320cb1bd31762131bc6392d917fb49b92d397dd8e2608cb247",
+   "chains_sha256": "713d8aa3d4ce6bdcda546802ab5995b8a60b57089871e0d8deea4167bf10193d",
+   "verdicts": {
+    "c1": {
+     "main": "not_confirmed",
+     "second": "confirmed",
+     "transfer_checks": {
+      "sberquad_val_eval": {
+       "R1|P-base": "not_confirmed",
+       "R2|P-wide": "confirmed"
+      },
+      "xquad_ru": {
+       "R1|P-base": "not_confirmed",
+       "R2|P-wide": "confirmed"
+      },
+      "sberquad_train_free": {
+       "R1|P-base": "confirmed",
+       "R2|P-wide": "confirmed"
+      }
+     }
+    },
+    "c2": {
+     "S4 - S1": {
+      "main": "not_confirmed",
+      "second": "not_confirmed"
+     },
+     "S3 - S1": {
+      "main": "not_confirmed",
+      "second": "not_confirmed"
+     }
+    },
+    "c3": "pending review (Задача 20)",
+    "c4": "pending review (Задача 20)",
+    "c5": true,
+    "c6": {
+     "main": "confirmed",
+     "second": "confirmed"
+    }
+   },
+   "critical_chains": 2031,
+   "task": "Задача 19",
+   "recorded_at_utc": "2026-10-04T13:10:58.638977+00:00"
   }
  ]
 }

@@ -34,3 +34,6 @@ outputs/nir3/eval/spaces/*.jsonl
 outputs/nir3/eval/runs/spaces/
 outputs/nir3/eval/runs/**/searches.jsonl
 outputs/nir3/eval/runs/**/states.jsonl
+# НИР-3, Задача 19: записи минимизации и экспорты минимальных состояний (содержат тексты; хеши — в addenda; scripts/nir3_eval.py)
+outputs/nir3/eval/runs/**/minimizations.jsonl
+outputs/nir3/eval/runs/**/minimal_states.jsonl
