@@ -17,24 +17,40 @@ warm [--corpus C] — after `spaces`: WARM_SHARE of the contexts of each corpus 
   time c(D) of the forecast (research/NIR3.md §24.1 defines it with a filled cache) -> <corpus>.warm.json.
 forecast — the forecast of research/nir3_protocol.md §7 after Задача 17 and the reduction rule, with the build time of
   the first pass and with the filled cache; the decision by the filled cache -> outputs/nir3/eval/forecast.json.
+build [--corpus C] [--workers W] — Задача 18, phase 1, without models: the six spaces of every question of the sample
+  built to D = 4 with the cap (filled parse cache), checked against the counts of Задача 17, and stored without the
+  parser and the enumerators (pickle, zlib) under outputs/nir3/eval/runs/spaces/<corpus>/<index>.pkl.z; a marker
+  complete.json closes the corpus. A stopped build continues.
+runs [--corpus C] [--device cuda] — Задача 18, phase 2, GPU: for every corpus (main corpus first) and admitted model
+  (protocol §3) the strategies S0–S4 of the protocol (§5: D = 4, b = 4, budget 64) on every stored space of every
+  question, the excluded contexts of the model skipped; on SEGMENTS_SHARE of the contexts (by hash) every strategy runs
+  again with the budgets 8 and 16 and must give the initial segment of the run with 64 (a difference stops the step).
+  One question at a time is appended to outputs/nir3/eval/runs/<corpus>/<model>/searches.jsonl (nir3_search records of
+  research/NIR3.md §7.1) and states.jsonl (exports of the violating states); a stopped run continues after the last
+  whole question. Waits for the build of a corpus. At the end of a (corpus, model): search_run.json and the addenda
+  entry kind "run".
 """
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 import math
 import multiprocessing
+import pickle
+import subprocess
 from pathlib import Path
 import statistics
 import sys
 import tempfile
 import time
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from nir3 import chain, moves as mv, parse_cache, profiles, search
+from nir2 import models, runner
+from nir3 import adapter, chain, moves as mv, parse_cache, profiles, search
 from scripts import check_qa_export, nir3_protocol as protocol, nir3_resources as resources
 from scripts.audit_sberquad import canonical, digest, write_atomic
 from scripts.nir3_spaces import distribution, naive, per_sentence
@@ -334,9 +350,226 @@ def forecast(path=OUTPUT / "forecast.json", directory=OUTPUT / "spaces"):
     return report
 
 
+# ---- Задача 18: the runs of the protocol ---------------------------------------------------------------------------
+
+RUNS = OUTPUT / "runs"
+STORED = RUNS / "spaces"
+EVAL = tuple(SETTINGS["corpora"])  # sberquad_val_eval (main), xquad_ru, sberquad_train_free
+STRATEGIES = tuple(SETTINGS["strategies"])
+RUN_BUDGET = SETTINGS["run_budget"]
+SEGMENTS_SHARE, SEGMENTS_SEED = SETTINGS["segments_check"]["share"], SETTINGS["segments_check"]["seed"]
+SEGMENT_BUDGETS = tuple(SETTINGS["segments_check"]["budgets"])
+TYDIQA_ON_E = ROOT / "outputs/nir2/extension/data_manifest.json"
+
+
+def stored_path(corpus, index):
+    return STORED / corpus / f"{index}.pkl.z"
+
+
+def build_question(task):
+    """Build, check against Задача 17 and store the six spaces of one question."""
+    corpus, index, row, expected = task
+    spaces_ = {}
+    for mode, profile in COMBOS:
+        key = f"{mode}|{profile}"
+        space = search.Space(row, corpus, index, mode, profile, WORKER["parse"],
+                             [search.sentence_moves(profile, WORKER["second"])], cap=CAP)
+        space.grow(DEPTH)
+        if space.layers(DEPTH) != expected[key]["layers"] or space.depth_cap != expected[key]["depth_capped"]:
+            raise RuntimeError(f"{corpus} {index} {key}: the space differs from Задача 17")
+        # the stored space is fully built: the search needs neither the parser nor the enumerators
+        space.parse, space.enumerators, space._moves = None, (), {}
+        spaces_[key] = space
+    path = stored_path(corpus, index)
+    pending = path.with_name(path.name + ".tmp")
+    pending.write_bytes(zlib.compress(pickle.dumps(spaces_, protocol=pickle.HIGHEST_PROTOCOL), 1))
+    pending.replace(path)
+    return index
+
+
+def build(corpus, workers=WORKERS):
+    require_freeze()
+    parse_cache.require_free(ROOT)
+    first = done_of(OUTPUT / "spaces" / f"{corpus}.jsonl")
+    rows = [(i, row) for i, row in enumerate(rows_of(corpus)) if in_sample(row["context"])]
+    (STORED / corpus).mkdir(parents=True, exist_ok=True)
+    tasks = [(corpus, i, row, first[i]["combos"]) for i, row in rows if not stored_path(corpus, i).exists()]
+    started = time.time()
+    print(corpus, "build", len(rows), "questions,", len(rows) - len(tasks), "stored before", flush=True)
+    if tasks:
+        with multiprocessing.Pool(workers, initializer=init_worker) as pool:
+            for count, _ in enumerate(pool.imap_unordered(build_question, tasks), 1):
+                if count % 200 == 0:
+                    parse_cache.require_free(ROOT)
+                    print(corpus, "built", len(rows) - len(tasks) + count, round(time.time() - started, 1), flush=True)
+    stored = sum(stored_path(corpus, i).exists() for i, _ in rows)
+    assert stored == len(rows)
+    marker = {"corpus": corpus, "questions": len(rows), "seconds_this_run": round(time.time() - started, 1),
+              "bytes": sum(stored_path(corpus, i).stat().st_size for i, _ in rows)}
+    write_atomic(STORED / corpus / "complete.json", json.dumps(marker, ensure_ascii=False, indent=1) + "\n")
+    return marker
+
+
+def load_spaces(corpus, index):
+    return pickle.loads(zlib.decompress(stored_path(corpus, index).read_bytes()))
+
+
+def excluded_contexts(corpus, model):
+    """SHA-256 of the contexts excluded for the model on the corpus (protocol §3)."""
+    excluded = set(models.spec_of(model)["excluded_contexts"].get(corpus, []))
+    if model == "mbert_tydiqa" and corpus == "sberquad_train_free":
+        document = json.loads(TYDIQA_ON_E.read_text(encoding="utf8"))
+        excluded |= set(document["tydiqa_on_E"]["excluded_contexts_sha256"])
+    return excluded
+
+
+def params_of(strategy):
+    return dict(SETTINGS["strategies"][strategy])
+
+
+def gpu_state():
+    try:
+        return subprocess.run(["nvidia-smi", "--query-gpu=memory.used,memory.total,utilization.gpu",
+                               "--format=csv,noheader"], capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def question_runs(spaces_, model_oracle, skip, check, counts):
+    """(record lines, export lines) of every strategy and combo on one question; the segments check."""
+    lines, exports = [], {}
+    for mode, profile in COMBOS:
+        key = f"{mode}|{profile}"
+        space = spaces_[key]
+        for strategy in STRATEGIES:
+            params = params_of(strategy)
+            record, states, order = search.run(space, model_oracle, strategy, params, RUN_BUDGET, excluded=skip)
+            lines.append(canonical(record))
+            for state_id, export in states.items():
+                exports.setdefault((key, state_id), canonical(export))
+            if not check:
+                continue
+            found = [(v["state_id"], v["query_index"]) for v in record["violations"]]
+            for budget in SEGMENT_BUDGETS:
+                again, _, part = search.run(space, model_oracle, strategy, params, budget, excluded=skip)
+                same = part == order[:budget] and \
+                    [(v["state_id"], v["query_index"]) for v in again["violations"]] == \
+                    [(s, q) for s, q in found if q <= budget]
+                counts["segments_checked"] += 1
+                if not same:
+                    raise RuntimeError(f"segments differ: {key} {strategy} budget {budget} question "
+                                       f"{record['input_index']}")
+    return lines, list(exports.values())
+
+
+def complete_questions(path, per_question):
+    """Indices with all their records in a searches.jsonl; the file is cut back to them (a partial last question of a
+    stopped run is dropped)."""
+    if not path.exists():
+        return set()
+    lines = [l for l in path.read_text(encoding="utf8").splitlines() if l.strip()]
+    whole, kept, by_index = [], set(), defaultdict(list)
+    for line in lines:
+        try:
+            by_index[json.loads(line)["input_index"]].append(line)
+        except ValueError:
+            continue
+    for index in sorted(by_index):
+        if len(by_index[index]) == per_question:
+            whole.extend(by_index[index])
+            kept.add(index)
+    if len(whole) != len(lines):
+        write_atomic(path, "".join(l + "\n" for l in whole))
+    return kept
+
+
+def summary_of(path):
+    """Counts of a searches.jsonl per combo and strategy (at the run budget)."""
+    table = defaultdict(Counter)
+    for line in path.read_text(encoding="utf8").splitlines():
+        r = json.loads(line)
+        c = table[f"{r['mode']}|{r['profile']}|{r['strategy']}"]
+        c["records"] += 1
+        if not r["searched"]:
+            c[f"skipped_{r['skip_reason']}"] += 1
+            continue
+        c["searched"] += 1
+        c["queries"] += r["queries"]
+        c["violations"] += len(r["violations"])
+        c["with_violation"] += bool(r["violations"])
+        c["depth_capped"] += r["space"].get("depth_capped") is not None
+    return {k: dict(sorted(v.items())) for k, v in sorted(table.items())}
+
+
+def run_model(corpus, model, device="cuda"):
+    require_freeze()
+    parse_cache.require_free(ROOT)
+    rows = [(i, row) for i, row in enumerate(rows_of(corpus)) if in_sample(row["context"])]
+    directory = RUNS / corpus / model
+    directory.mkdir(parents=True, exist_ok=True)
+    searches, states = directory / "searches.jsonl", directory / "states.jsonl"
+    per_question = len(COMBOS) * len(STRATEGIES)
+    done = complete_questions(searches, per_question)
+    excluded = excluded_contexts(corpus, model)
+    model_oracle = resources.TimedOracle(model, device)
+    before = gpu_state()
+    started, counts = time.time(), Counter()
+    print(corpus, model, len(rows), "questions,", len(done), "done before; GPU", before, flush=True)
+    with searches.open("a", encoding="utf8") as out, states.open("a", encoding="utf8") as out_states:
+        for count, (index, row) in enumerate([(i, r) for i, r in rows if i not in done], 1):
+            skip = digest(row["context"]) in excluded
+            check = fraction(SEGMENTS_SEED, row["context"]) < SEGMENTS_SHARE
+            lines, exports = question_runs(load_spaces(corpus, index), model_oracle, skip, check, counts)
+            out.write("".join(l + "\n" for l in lines))
+            out_states.write("".join(e + "\n" for e in exports))
+            out.flush()
+            out_states.flush()
+            if count % 200 == 0:
+                model_oracle.flush()
+                parse_cache.require_free(ROOT)
+                print(corpus, model, len(done) + count, round(time.time() - started, 1), flush=True)
+    model_oracle.flush()
+    assert complete_questions(searches, per_question) == {i for i, _ in rows}
+    exports = sorted(set(l for l in states.read_text(encoding="utf8").splitlines() if l.strip()))
+    write_atomic(states, "".join(l + "\n" for l in exports))
+    manifest = {
+        "schema": "nir3_search_run", "corpus": corpus, "model": runner.model_identity(model),
+        "adapter_settings": adapter.SETTINGS, "adapter_settings_sha256": adapter.settings_sha256(),
+        "device": models.device_info(device), "gpu_before": before, "input": FILES[corpus],
+        "input_sha256": digest((ROOT / FILES[corpus]).read_bytes()), "questions": len(rows),
+        "combos": list(SETTINGS["combos"]), "strategies": SETTINGS["strategies"], "budget": RUN_BUDGET,
+        "depth_cap": CAP, "excluded_contexts": len(excluded),
+        "searches_sha256": digest(searches.read_text(encoding="utf8")),
+        "states_sha256": digest(states.read_text(encoding="utf8")), "states": len(exports),
+        "segments_checked_this_run": counts["segments_checked"], "calls_this_run": model_oracle.calls,
+        "cache_hits_this_run": model_oracle.hits, "model_seconds_this_run": round(model_oracle.model_seconds, 1),
+        "load_seconds": round(model_oracle.load_seconds, 1), "seconds_this_run": round(time.time() - started, 1),
+        "peak_vram_mb": runner.vram_peak(), "summary": summary_of(searches), "status": "complete"}
+    write_atomic(directory / "search_run.json", json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    entry = {"kind": "run", "key": f"{corpus}|{model}", "manifest": (directory / "search_run.json").relative_to(ROOT).as_posix(),
+             "searches_sha256": manifest["searches_sha256"], "states_sha256": manifest["states_sha256"],
+             "questions": len(rows), "summary": manifest["summary"]}
+    protocol.add_addenda([entry], "Задача 18")
+    model_oracle.unload()
+    return manifest
+
+
+def runs(corpora=EVAL, device="cuda"):
+    for corpus in corpora:
+        marker = STORED / corpus / "complete.json"
+        while not marker.exists():  # the build runs in its own process
+            time.sleep(60)
+        for model in SETTINGS["corpora"][corpus]["models"]:
+            manifest = run_model(corpus, model, device)
+            print(json.dumps({k: manifest[k] for k in ("corpus", "questions", "states", "seconds_this_run",
+                                                       "model_seconds_this_run", "segments_checked_this_run")},
+                             ensure_ascii=False), flush=True)
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["spaces", "warm", "forecast"])
+    cli.add_argument("command", choices=["spaces", "warm", "forecast", "build", "runs"])
+    cli.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     cli.add_argument("--corpus", choices=ORDER, default=None, help="spaces: one corpus (default: all, in ORDER)")
     cli.add_argument("--workers", type=int, default=WORKERS)
     cli.add_argument("--limit", type=int, default=None, help="spaces: the first questions only, nothing is summarized")
@@ -346,6 +579,11 @@ def main(argv=None):
             summary = spaces(corpus, args.workers, args.limit)
             print(json.dumps({k: summary[k] for k in ("corpus", "questions", "eligible", "records_sha256",
                                                       "seconds_this_run")}, ensure_ascii=False), flush=True)
+    elif args.command == "build":
+        for corpus in [args.corpus] if args.corpus else list(EVAL):
+            print(json.dumps(build(corpus, args.workers), ensure_ascii=False), flush=True)
+    elif args.command == "runs":
+        runs([args.corpus] if args.corpus else list(EVAL), models.pick_device(args.device))
     elif args.command == "warm":
         for corpus in [args.corpus] if args.corpus else list(SETTINGS["corpora"]):
             print(json.dumps(warm(corpus, args.workers), ensure_ascii=False), flush=True)

@@ -30,3 +30,7 @@ outputs/nir3/search/dev/**/states.jsonl
 outputs/nir3/minimize/dev/
 # НИР-3, Задача 17: пространства вопросов оценочных корпусов, по записи на вопрос (хеши — в outputs/nir3/eval/spaces/*.json и addenda; scripts/nir3_eval.py)
 outputs/nir3/eval/spaces/*.jsonl
+# НИР-3, Задача 18: сохранённые пространства и записи прогонов (хеши — в search_run.json и addenda; scripts/nir3_eval.py)
+outputs/nir3/eval/runs/spaces/
+outputs/nir3/eval/runs/**/searches.jsonl
+outputs/nir3/eval/runs/**/states.jsonl

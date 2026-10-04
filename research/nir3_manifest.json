@@ -698,6 +698,4767 @@
    "user_confirmation": "pending: до прогонов Задачи 18",
    "task": "Задача 17",
    "recorded_at_utc": "2026-10-03T21:04:45.366195+00:00"
+  },
+  {
+   "kind": "user_confirmation",
+   "key": "forecast:Задача 17",
+   "decision": {
+    "depth": 4,
+    "fraction": 1.0,
+    "reduced": false
+   },
+   "text": "Пользователь 04.10.2026: «Подтверждаю прогретое толкование: D = 4, вся выборка, без сокращения.» Прогноз Задачи 18 — 8,2 ч (время построения пространств с прогретым кэшем); решение действует для прогонов Задачи 18.",
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T04:15:41.641054+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T04:22:20.631503+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "d7a92fd2e18fbe257c71615a9040521a11419d94d56206d7ea4b8fc1a1b4ecde",
+   "reason": "команды build и runs: пространства шести сочетаний строятся один раз (W процессов, прогретый кэш), сверяются со счётчиками Задачи 17 и хранятся без разборщика и перечислителей; модели по очереди прогоняют S0–S4 протокола §5 (D = 4, b = 4, бюджет 64) по всем вопросам с исключёнными контекстами модели; проверка начальных отрезков на 1 % контекстов (nir3-segments) с бюджетами 8 и 16; записи nir3_search по вопросу, продолжение после остановки, регистрация прогона в addenda. Тест: записи с хранимых пространств совпадают с записями с только что построенных. Функции задачи 17 не менялись."
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval|mbert_squad1",
+   "manifest": "outputs/nir3/eval/runs/sberquad_val_eval/mbert_squad1/search_run.json",
+   "searches_sha256": "225aeaae15feccc72b8af6d7317d18ddff6b36758ead2a26e1f9f48a1c3641cf",
+   "states_sha256": "3c9c3a0baaabb831cf5694b842750ae7d2338490e9f65f0a67eb371875c35298",
+   "questions": 3139,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1797,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 20,
+     "with_violation": 15
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 4348,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 76,
+     "with_violation": 16
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 4348,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 76,
+     "with_violation": 16
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2822,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 44,
+     "with_violation": 15
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 4023,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 66,
+     "with_violation": 16
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1540,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 17,
+     "with_violation": 13
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 3606,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 41,
+     "with_violation": 14
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 3609,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 41,
+     "with_violation": 14
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 2380,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 33,
+     "with_violation": 14
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 3384,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 39,
+     "with_violation": 14
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 3866,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 42,
+     "with_violation": 33
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 13318,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 219,
+     "with_violation": 35
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 13339,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 211,
+     "with_violation": 35
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 7258,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 149,
+     "with_violation": 35
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 11763,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 233,
+     "with_violation": 36
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1797,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 20,
+     "with_violation": 15
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 5420,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 97,
+     "with_violation": 16
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 5449,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 97,
+     "with_violation": 16
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 3313,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 53,
+     "with_violation": 16
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 4953,
+     "records": 3139,
+     "searched": 750,
+     "skipped_no_moves": 1070,
+     "skipped_source_incorrect": 1319,
+     "violations": 81,
+     "with_violation": 16
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1540,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 17,
+     "with_violation": 13
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 4420,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 53,
+     "with_violation": 14
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 4433,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 53,
+     "with_violation": 14
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 2767,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 41,
+     "with_violation": 14
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 4084,
+     "records": 3139,
+     "searched": 666,
+     "skipped_no_moves": 1154,
+     "skipped_source_incorrect": 1319,
+     "violations": 50,
+     "with_violation": 14
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 3866,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 42,
+     "with_violation": 33
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 1,
+     "queries": 18933,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 368,
+     "with_violation": 43
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 1,
+     "queries": 18997,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 361,
+     "with_violation": 44
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 1,
+     "queries": 9446,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 218,
+     "with_violation": 42
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 1,
+     "queries": 16612,
+     "records": 3139,
+     "searched": 1150,
+     "skipped_no_moves": 670,
+     "skipped_source_incorrect": 1319,
+     "violations": 373,
+     "with_violation": 45
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T05:05:51.315229+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval|xlmr_large_squad2",
+   "manifest": "outputs/nir3/eval/runs/sberquad_val_eval/xlmr_large_squad2/search_run.json",
+   "searches_sha256": "3485a544f0f2870c8b3e780db87017d8971631af39f7697376144bcc8893436e",
+   "states_sha256": "e1e9db24e307dee43fa112deeeadc3de0cb6de80c445912c2bb50f1abf10016f",
+   "questions": 3139,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1899,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 45,
+     "with_violation": 32
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 4562,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 221,
+     "with_violation": 36
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 4565,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 195,
+     "with_violation": 36
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2967,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 159,
+     "with_violation": 36
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 4225,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 231,
+     "with_violation": 36
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1622,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 34,
+     "with_violation": 24
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 3786,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 174,
+     "with_violation": 27
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 3790,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 147,
+     "with_violation": 27
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 2493,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 127,
+     "with_violation": 27
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 3534,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 182,
+     "with_violation": 27
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 4076,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 79,
+     "with_violation": 61
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 13924,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 529,
+     "with_violation": 67
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 13947,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 483,
+     "with_violation": 67
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 7735,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 401,
+     "with_violation": 67
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 12424,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 573,
+     "with_violation": 67
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1899,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 45,
+     "with_violation": 32
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 5703,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 260,
+     "with_violation": 36
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 5735,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 242,
+     "with_violation": 36
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 3448,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 181,
+     "with_violation": 36
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 5190,
+     "records": 3139,
+     "searched": 793,
+     "skipped_no_moves": 1146,
+     "skipped_source_incorrect": 1200,
+     "violations": 278,
+     "with_violation": 36
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1622,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 34,
+     "with_violation": 24
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 4658,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 190,
+     "with_violation": 28
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 4676,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 180,
+     "with_violation": 28
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 2869,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 144,
+     "with_violation": 28
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 4255,
+     "records": 3139,
+     "searched": 697,
+     "skipped_no_moves": 1242,
+     "skipped_source_incorrect": 1200,
+     "violations": 213,
+     "with_violation": 28
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 4076,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 79,
+     "with_violation": 61
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 19930,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 791,
+     "with_violation": 75
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 20000,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 718,
+     "with_violation": 75
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 10036,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 551,
+     "with_violation": 73
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 17640,
+     "records": 3139,
+     "searched": 1208,
+     "skipped_no_moves": 731,
+     "skipped_source_incorrect": 1200,
+     "violations": 860,
+     "with_violation": 75
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T05:20:41.887392+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval|mdeberta_squad2",
+   "manifest": "outputs/nir3/eval/runs/sberquad_val_eval/mdeberta_squad2/search_run.json",
+   "searches_sha256": "291e8c3a1737783801aecf5138aa8286c198de2394d233ccc9aa1fb54c3c6d96",
+   "states_sha256": "7d6f80d2c4a9f633e21286223b68f2505f542cf1ce5ce50dc872bdb1a063cebb",
+   "questions": 3139,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1891,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 18,
+     "with_violation": 16
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 4424,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 66,
+     "with_violation": 17
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 4427,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 61,
+     "with_violation": 17
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2944,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 76,
+     "with_violation": 17
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 4131,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 79,
+     "with_violation": 17
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1623,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 15,
+     "with_violation": 13
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 3734,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 51,
+     "with_violation": 14
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 3737,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 44,
+     "with_violation": 14
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 2506,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 61,
+     "with_violation": 14
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 3518,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 59,
+     "with_violation": 14
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 4079,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 40,
+     "with_violation": 36
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 13672,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 189,
+     "with_violation": 38
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 13689,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 186,
+     "with_violation": 37
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 7700,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 172,
+     "with_violation": 38
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 12238,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 216,
+     "with_violation": 38
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1891,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 18,
+     "with_violation": 16
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 5516,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 70,
+     "with_violation": 17
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 5558,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 69,
+     "with_violation": 17
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 3433,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 91,
+     "with_violation": 17
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 5035,
+     "records": 3139,
+     "searched": 811,
+     "skipped_no_moves": 1142,
+     "skipped_source_incorrect": 1186,
+     "violations": 91,
+     "with_violation": 17
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1623,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 15,
+     "with_violation": 13
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 4550,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 55,
+     "with_violation": 14
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 4576,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 49,
+     "with_violation": 14
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 2894,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 74,
+     "with_violation": 14
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 4199,
+     "records": 3139,
+     "searched": 719,
+     "skipped_no_moves": 1234,
+     "skipped_source_incorrect": 1186,
+     "violations": 76,
+     "with_violation": 14
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 4079,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 40,
+     "with_violation": 36
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 1,
+     "queries": 19497,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 286,
+     "with_violation": 43
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 1,
+     "queries": 19575,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 277,
+     "with_violation": 43
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 1,
+     "queries": 9937,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 240,
+     "with_violation": 43
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 1,
+     "queries": 17186,
+     "records": 3139,
+     "searched": 1237,
+     "skipped_no_moves": 716,
+     "skipped_source_incorrect": 1186,
+     "violations": 318,
+     "with_violation": 43
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T05:31:29.507089+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval|mbert_tydiqa",
+   "manifest": "outputs/nir3/eval/runs/sberquad_val_eval/mbert_tydiqa/search_run.json",
+   "searches_sha256": "6c1940cb572b8162f48d9f94088769c3fa026b9f64ab5e4d0032b3363b759b9d",
+   "states_sha256": "2d4cff0cbcf80c25a5b87c4c2e4ba28763ba95f7f4dfab61a1795da2f414ceb2",
+   "questions": 3139,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1595,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 27,
+     "with_violation": 22
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 3795,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 76,
+     "with_violation": 24
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 3798,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 76,
+     "with_violation": 24
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2520,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 58,
+     "with_violation": 24
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 3558,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 73,
+     "with_violation": 24
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1374,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 23,
+     "with_violation": 19
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 3183,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 59,
+     "with_violation": 20
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 3184,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 59,
+     "with_violation": 20
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 2127,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 44,
+     "with_violation": 20
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2994,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 56,
+     "with_violation": 20
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 3453,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 69,
+     "with_violation": 55
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 12055,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 364,
+     "with_violation": 59
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 12071,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 351,
+     "with_violation": 59
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 6574,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 283,
+     "with_violation": 59
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 10665,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 398,
+     "with_violation": 59
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1595,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 27,
+     "with_violation": 22
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 4731,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 86,
+     "with_violation": 26
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 4756,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 83,
+     "with_violation": 26
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2924,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 66,
+     "with_violation": 26
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 4340,
+     "records": 3139,
+     "searched": 668,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 940,
+     "skipped_source_incorrect": 1529,
+     "violations": 88,
+     "with_violation": 26
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1374,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 23,
+     "with_violation": 19
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 3922,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 65,
+     "with_violation": 22
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 3934,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 67,
+     "with_violation": 22
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 2442,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 52,
+     "with_violation": 22
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 3606,
+     "records": 3139,
+     "searched": 600,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 1008,
+     "skipped_source_incorrect": 1529,
+     "violations": 65,
+     "with_violation": 22
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 3453,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 69,
+     "with_violation": 55
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 1,
+     "queries": 16916,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 584,
+     "with_violation": 68
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 1,
+     "queries": 16981,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 557,
+     "with_violation": 68
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 1,
+     "queries": 8525,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 401,
+     "with_violation": 67
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 1,
+     "queries": 14937,
+     "records": 3139,
+     "searched": 1014,
+     "skipped_excluded_context": 2,
+     "skipped_no_moves": 594,
+     "skipped_source_incorrect": 1529,
+     "violations": 648,
+     "with_violation": 68
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T05:38:21.448973+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_val_eval|mdeberta_ctrl",
+   "manifest": "outputs/nir3/eval/runs/sberquad_val_eval/mdeberta_ctrl/search_run.json",
+   "searches_sha256": "22c15a1bb059de74896cdbbea08a8cab932a4340f464065ead8729530a6903ab",
+   "states_sha256": "f6c1675e353fb9b28863739e26b5bd714b6f1ad26bca267e28d45f545714d76f",
+   "questions": 3139,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 2591,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 16,
+     "with_violation": 13
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 6417,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 50,
+     "with_violation": 15
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 6424,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 53,
+     "with_violation": 15
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 4131,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 53,
+     "with_violation": 14
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 5964,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 67,
+     "with_violation": 15
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 2244,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 13,
+     "with_violation": 10
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 5332,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 28,
+     "with_violation": 12
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 5335,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 28,
+     "with_violation": 12
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 3525,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 27,
+     "with_violation": 11
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 5024,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 28,
+     "with_violation": 12
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 5475,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 35,
+     "with_violation": 31
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 1,
+     "queries": 19545,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 208,
+     "with_violation": 35
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 1,
+     "queries": 19573,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 201,
+     "with_violation": 35
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 1,
+     "queries": 10551,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 186,
+     "with_violation": 34
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 1,
+     "queries": 17321,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 235,
+     "with_violation": 35
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 2591,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 16,
+     "with_violation": 13
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 8041,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 69,
+     "with_violation": 15
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 8096,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 71,
+     "with_violation": 15
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 4874,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 77,
+     "with_violation": 14
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 7331,
+     "records": 3139,
+     "searched": 1051,
+     "skipped_no_moves": 1409,
+     "skipped_source_incorrect": 679,
+     "violations": 81,
+     "with_violation": 15
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 2244,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 13,
+     "with_violation": 10
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 6571,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 47,
+     "with_violation": 13
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 6594,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 44,
+     "with_violation": 12
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 4122,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 34,
+     "with_violation": 11
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 6053,
+     "records": 3139,
+     "searched": 944,
+     "skipped_no_moves": 1516,
+     "skipped_source_incorrect": 679,
+     "violations": 40,
+     "with_violation": 12
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 5475,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 35,
+     "with_violation": 31
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 2,
+     "queries": 27590,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 346,
+     "with_violation": 39
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 2,
+     "queries": 27694,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 313,
+     "with_violation": 39
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 2,
+     "queries": 13690,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 281,
+     "with_violation": 38
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 2,
+     "queries": 24054,
+     "records": 3139,
+     "searched": 1543,
+     "skipped_no_moves": 917,
+     "skipped_source_incorrect": 679,
+     "violations": 384,
+     "with_violation": 38
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T05:53:06.821769+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru|mbert_squad1",
+   "manifest": "outputs/nir3/eval/runs/xquad_ru/mbert_squad1/search_run.json",
+   "searches_sha256": "8e12c19911f934c64628fae2bb2654d3a8d5a9b3029b66bbccf7d7d53f9ee13c",
+   "states_sha256": "022bb1af7d4960c748ea9a0249dc5a312391b9e2609f13a71e8cf132a6e3aef8",
+   "questions": 1190,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1210,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 34,
+     "with_violation": 15
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 3037,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 191,
+     "with_violation": 16
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 3043,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 185,
+     "with_violation": 16
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 1939,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 91,
+     "with_violation": 16
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 2827,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 172,
+     "with_violation": 16
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1094,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 33,
+     "with_violation": 14
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 2683,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 196,
+     "with_violation": 15
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 2687,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 187,
+     "with_violation": 15
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1697,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 84,
+     "with_violation": 15
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2490,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 168,
+     "with_violation": 15
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2596,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 61,
+     "with_violation": 30
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 9944,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 394,
+     "with_violation": 35
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 9970,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 377,
+     "with_violation": 34
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 5124,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 288,
+     "with_violation": 34
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 8623,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 428,
+     "with_violation": 35
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1210,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 34,
+     "with_violation": 15
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 3633,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 219,
+     "with_violation": 18
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 3643,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 220,
+     "with_violation": 18
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2318,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 119,
+     "with_violation": 18
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 3420,
+     "records": 1190,
+     "searched": 454,
+     "skipped_no_moves": 287,
+     "skipped_source_incorrect": 449,
+     "violations": 214,
+     "with_violation": 18
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1094,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 33,
+     "with_violation": 14
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 3038,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 211,
+     "with_violation": 17
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 3041,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 201,
+     "with_violation": 17
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1970,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 106,
+     "with_violation": 17
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2889,
+     "records": 1190,
+     "searched": 431,
+     "skipped_no_moves": 310,
+     "skipped_source_incorrect": 449,
+     "violations": 205,
+     "with_violation": 17
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2596,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 61,
+     "with_violation": 30
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 2,
+     "queries": 13793,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 490,
+     "with_violation": 43
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 2,
+     "queries": 13901,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 437,
+     "with_violation": 44
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 2,
+     "queries": 6657,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 417,
+     "with_violation": 40
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 2,
+     "queries": 12159,
+     "records": 1190,
+     "searched": 650,
+     "skipped_no_moves": 91,
+     "skipped_source_incorrect": 449,
+     "violations": 634,
+     "with_violation": 44
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T05:59:02.363982+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru|xlmr_large_squad2",
+   "manifest": "outputs/nir3/eval/runs/xquad_ru/xlmr_large_squad2/search_run.json",
+   "searches_sha256": "a859eff47d3073ec7913a868ce016142aa992a2fa3db1a2ce5de8a28a4b3c556",
+   "states_sha256": "a31dfe2a51a46964353ab0f328195ec57285ec6ce74916581daafc3c0edca7c3",
+   "questions": 1190,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1211,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 14,
+     "with_violation": 11
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 2962,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 36,
+     "with_violation": 12
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 2967,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 36,
+     "with_violation": 12
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 1915,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 26,
+     "with_violation": 12
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 2744,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 33,
+     "with_violation": 12
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1094,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 11,
+     "with_violation": 9
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 2602,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 13,
+     "with_violation": 9
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 2606,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 13,
+     "with_violation": 9
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1689,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 13,
+     "with_violation": 9
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2409,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 13,
+     "with_violation": 9
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2607,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 37,
+     "with_violation": 28
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 9824,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 184,
+     "with_violation": 30
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 9848,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 180,
+     "with_violation": 30
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 5088,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 131,
+     "with_violation": 30
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 8560,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 200,
+     "with_violation": 30
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1211,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 14,
+     "with_violation": 11
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 3508,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 63,
+     "with_violation": 13
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 3514,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 57,
+     "with_violation": 13
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2260,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 33,
+     "with_violation": 13
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 3312,
+     "records": 1190,
+     "searched": 475,
+     "skipped_no_moves": 272,
+     "skipped_source_incorrect": 443,
+     "violations": 58,
+     "with_violation": 13
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1094,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 11,
+     "with_violation": 9
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 2943,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 16,
+     "with_violation": 10
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 2947,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 16,
+     "with_violation": 10
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1939,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 14,
+     "with_violation": 10
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2787,
+     "records": 1190,
+     "searched": 451,
+     "skipped_no_moves": 296,
+     "skipped_source_incorrect": 443,
+     "violations": 17,
+     "with_violation": 11
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2607,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 37,
+     "with_violation": 28
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 3,
+     "queries": 13846,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 326,
+     "with_violation": 34
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 3,
+     "queries": 13954,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 295,
+     "with_violation": 34
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 3,
+     "queries": 6637,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 188,
+     "with_violation": 33
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 3,
+     "queries": 12125,
+     "records": 1190,
+     "searched": 657,
+     "skipped_no_moves": 90,
+     "skipped_source_incorrect": 443,
+     "violations": 332,
+     "with_violation": 34
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T06:10:28.402754+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru|mdeberta_squad2",
+   "manifest": "outputs/nir3/eval/runs/xquad_ru/mdeberta_squad2/search_run.json",
+   "searches_sha256": "3fdc1c177deab1a6dd49d34b37532ca705d4285383d2ea3e09812044a8104cd3",
+   "states_sha256": "6f3b7383cfa4044105045d66233be53f1f815ea3cc69a951c9f4e3d502b946d1",
+   "questions": 1190,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1175,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 13,
+     "with_violation": 8
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 2861,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 39,
+     "with_violation": 8
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 2867,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 39,
+     "with_violation": 8
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 1860,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 25,
+     "with_violation": 8
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 2639,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 35,
+     "with_violation": 8
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1066,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 13,
+     "with_violation": 8
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 2511,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 31,
+     "with_violation": 8
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 2515,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 31,
+     "with_violation": 8
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1637,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 24,
+     "with_violation": 8
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2320,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 31,
+     "with_violation": 8
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2506,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 32,
+     "with_violation": 24
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 9528,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 141,
+     "with_violation": 26
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 9553,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 134,
+     "with_violation": 26
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 4893,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 110,
+     "with_violation": 26
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 8199,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 155,
+     "with_violation": 26
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1175,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 13,
+     "with_violation": 8
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 3420,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 52,
+     "with_violation": 8
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 3427,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 53,
+     "with_violation": 8
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2186,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 30,
+     "with_violation": 8
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 3203,
+     "records": 1190,
+     "searched": 446,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 474,
+     "violations": 41,
+     "with_violation": 8
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1066,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 13,
+     "with_violation": 8
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 2873,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 45,
+     "with_violation": 8
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 2879,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 47,
+     "with_violation": 8
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1878,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 25,
+     "with_violation": 8
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2707,
+     "records": 1190,
+     "searched": 424,
+     "skipped_no_moves": 292,
+     "skipped_source_incorrect": 474,
+     "violations": 32,
+     "with_violation": 8
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2506,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 32,
+     "with_violation": 24
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 3,
+     "queries": 13480,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 286,
+     "with_violation": 33
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 3,
+     "queries": 13601,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 271,
+     "with_violation": 33
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 3,
+     "queries": 6414,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 191,
+     "with_violation": 34
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 3,
+     "queries": 11774,
+     "records": 1190,
+     "searched": 624,
+     "skipped_no_moves": 92,
+     "skipped_source_incorrect": 474,
+     "violations": 303,
+     "with_violation": 34
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T06:18:33.078781+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru|xlmr_large_sberquad",
+   "manifest": "outputs/nir3/eval/runs/xquad_ru/xlmr_large_sberquad/search_run.json",
+   "searches_sha256": "4e595da1c41a2a4062660f7929407c48b9c411b56bd77ac814db11a0aa444147",
+   "states_sha256": "d9ff133fc9f2871ab3a826cd33f17ee8efba6d421ec3dc6c2f9cdb136dc8e32e",
+   "questions": 1190,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1099,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 11,
+     "with_violation": 10
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 2680,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 21,
+     "with_violation": 10
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 2686,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 21,
+     "with_violation": 10
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 1718,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 20,
+     "with_violation": 10
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 2496,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 21,
+     "with_violation": 10
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1005,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 11,
+     "with_violation": 10
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 2370,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 21,
+     "with_violation": 10
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 2374,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 21,
+     "with_violation": 10
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1527,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 20,
+     "with_violation": 10
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2201,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 21,
+     "with_violation": 10
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2412,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 30,
+     "with_violation": 22
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 9201,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 131,
+     "with_violation": 23
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 9224,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 134,
+     "with_violation": 23
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 4649,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 133,
+     "with_violation": 23
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 7958,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 160,
+     "with_violation": 23
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1099,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 11,
+     "with_violation": 10
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 3185,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 38,
+     "with_violation": 11
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 3190,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 38,
+     "with_violation": 11
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2025,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 24,
+     "with_violation": 11
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 3012,
+     "records": 1190,
+     "searched": 428,
+     "skipped_no_moves": 270,
+     "skipped_source_incorrect": 492,
+     "violations": 35,
+     "with_violation": 11
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 1005,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 11,
+     "with_violation": 10
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 2719,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 38,
+     "with_violation": 11
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 2725,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 38,
+     "with_violation": 11
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1764,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 24,
+     "with_violation": 11
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2578,
+     "records": 1190,
+     "searched": 407,
+     "skipped_no_moves": 291,
+     "skipped_source_incorrect": 492,
+     "violations": 35,
+     "with_violation": 11
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2412,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 30,
+     "with_violation": 22
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 13036,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 247,
+     "with_violation": 28
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 13140,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 232,
+     "with_violation": 30
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 6108,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 195,
+     "with_violation": 27
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 11328,
+     "records": 1190,
+     "searched": 614,
+     "skipped_no_moves": 84,
+     "skipped_source_incorrect": 492,
+     "violations": 302,
+     "with_violation": 28
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T06:39:21.384733+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "xquad_ru|mdeberta_ctrl",
+   "manifest": "outputs/nir3/eval/runs/xquad_ru/mdeberta_ctrl/search_run.json",
+   "searches_sha256": "31db17a35cc5016165b2724d00336f6f45e70d38ae283baa25ed78305fc94fec",
+   "states_sha256": "17c4bd5b5c07888418725a0b0d02efd24e297bea3002a0df108efefbaeec8201",
+   "questions": 1190,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1085,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 10,
+     "with_violation": 8
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 2679,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 64,
+     "with_violation": 11
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 2685,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 55,
+     "with_violation": 11
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 1709,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 40,
+     "with_violation": 11
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 2471,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 62,
+     "with_violation": 11
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 978,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 9,
+     "with_violation": 7
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 2325,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 59,
+     "with_violation": 9
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 2329,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 50,
+     "with_violation": 9
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1494,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 35,
+     "with_violation": 9
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2144,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 57,
+     "with_violation": 9
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2341,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 30,
+     "with_violation": 21
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 8987,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 203,
+     "with_violation": 24
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 9009,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 194,
+     "with_violation": 24
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 4549,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 186,
+     "with_violation": 24
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 7720,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 257,
+     "with_violation": 24
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 1085,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 10,
+     "with_violation": 8
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 3207,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 63,
+     "with_violation": 11
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 3212,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 62,
+     "with_violation": 11
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 2035,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 48,
+     "with_violation": 11
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 3035,
+     "records": 1190,
+     "searched": 410,
+     "skipped_no_moves": 251,
+     "skipped_source_incorrect": 529,
+     "violations": 72,
+     "with_violation": 11
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 978,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 9,
+     "with_violation": 7
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 2665,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 58,
+     "with_violation": 9
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 2671,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 57,
+     "with_violation": 9
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 1712,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 43,
+     "with_violation": 9
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 2501,
+     "records": 1190,
+     "searched": 383,
+     "skipped_no_moves": 278,
+     "skipped_source_incorrect": 529,
+     "violations": 67,
+     "with_violation": 9
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 2341,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 30,
+     "with_violation": 21
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 0,
+     "queries": 12663,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 309,
+     "with_violation": 27
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 0,
+     "queries": 12782,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 305,
+     "with_violation": 27
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 0,
+     "queries": 6044,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 266,
+     "with_violation": 27
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 0,
+     "queries": 11029,
+     "records": 1190,
+     "searched": 580,
+     "skipped_no_moves": 81,
+     "skipped_source_incorrect": 529,
+     "violations": 366,
+     "with_violation": 26
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T06:56:47.249272+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_train_free|mbert_squad1",
+   "manifest": "outputs/nir3/eval/runs/sberquad_train_free/mbert_squad1/search_run.json",
+   "searches_sha256": "d2697a3adcf6521c0bddee3ebfbb28a8b75f411aecd2ffe17160d754228af79b",
+   "states_sha256": "149ae4f9892b97f598a9c09be6c32b82d9063a3689b8337e37c392b19ec5aa48",
+   "questions": 10428,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 5931,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 82,
+     "with_violation": 67
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 15686,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 292,
+     "with_violation": 81
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 15719,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 280,
+     "with_violation": 81
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 9495,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 229,
+     "with_violation": 79
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 13999,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 304,
+     "with_violation": 81
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 5140,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 72,
+     "with_violation": 60
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 12804,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 208,
+     "with_violation": 69
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 12824,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 197,
+     "with_violation": 69
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 8060,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 174,
+     "with_violation": 67
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 11638,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 216,
+     "with_violation": 69
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 12931,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 202,
+     "with_violation": 160
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 4,
+     "queries": 47012,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 1282,
+     "with_violation": 191
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 4,
+     "queries": 47081,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 1188,
+     "with_violation": 189
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 4,
+     "queries": 24889,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 977,
+     "with_violation": 188
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 4,
+     "queries": 41602,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 1446,
+     "with_violation": 190
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 5931,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 82,
+     "with_violation": 67
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 19237,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 352,
+     "with_violation": 86
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 19331,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 343,
+     "with_violation": 86
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 11158,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 290,
+     "with_violation": 84
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 17173,
+     "records": 10428,
+     "searched": 2501,
+     "skipped_no_moves": 3622,
+     "skipped_source_incorrect": 4305,
+     "violations": 416,
+     "with_violation": 86
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 5140,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 72,
+     "with_violation": 60
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 15482,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 267,
+     "with_violation": 73
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 15558,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 254,
+     "with_violation": 72
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 9332,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 213,
+     "with_violation": 70
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 13902,
+     "records": 10428,
+     "searched": 2307,
+     "skipped_no_moves": 3816,
+     "skipped_source_incorrect": 4305,
+     "violations": 280,
+     "with_violation": 72
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 12931,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 202,
+     "with_violation": 160
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 8,
+     "queries": 66636,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 1846,
+     "with_violation": 221
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 8,
+     "queries": 66947,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 1744,
+     "with_violation": 222
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 8,
+     "queries": 32032,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 1345,
+     "with_violation": 215
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 8,
+     "queries": 58048,
+     "records": 10428,
+     "searched": 3789,
+     "skipped_no_moves": 2334,
+     "skipped_source_incorrect": 4305,
+     "violations": 2139,
+     "with_violation": 224
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T07:42:40.336845+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_train_free|xlmr_large_squad2",
+   "manifest": "outputs/nir3/eval/runs/sberquad_train_free/xlmr_large_squad2/search_run.json",
+   "searches_sha256": "c62c25ad402ab8285faa1d3abc67d58a093b8c088afe59f0d3ad46c51b97b92e",
+   "states_sha256": "7b8822d4c71c031423ab601a8264997289619f7cfe9cb7833fb98eba4a161a7e",
+   "questions": 10428,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 6378,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 112,
+     "with_violation": 86
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 17007,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 384,
+     "with_violation": 89
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 17039,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 374,
+     "with_violation": 90
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 10297,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 286,
+     "with_violation": 88
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 15147,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 390,
+     "with_violation": 90
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 5550,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 104,
+     "with_violation": 79
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 13849,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 351,
+     "with_violation": 81
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 13871,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 341,
+     "with_violation": 82
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 8766,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 261,
+     "with_violation": 81
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 12614,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 357,
+     "with_violation": 82
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 13842,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 228,
+     "with_violation": 171
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 3,
+     "queries": 50789,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 1224,
+     "with_violation": 193
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 3,
+     "queries": 50861,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 1113,
+     "with_violation": 192
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 3,
+     "queries": 26814,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 981,
+     "with_violation": 191
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 3,
+     "queries": 44909,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 1360,
+     "with_violation": 193
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 6378,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 112,
+     "with_violation": 86
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 20870,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 466,
+     "with_violation": 93
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 20974,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 463,
+     "with_violation": 94
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 12089,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 347,
+     "with_violation": 94
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 18743,
+     "records": 10428,
+     "searched": 2661,
+     "skipped_no_moves": 3790,
+     "skipped_source_incorrect": 3977,
+     "violations": 487,
+     "with_violation": 94
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 5550,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 104,
+     "with_violation": 79
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 16883,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 397,
+     "with_violation": 84
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 16965,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 395,
+     "with_violation": 84
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 10162,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 302,
+     "with_violation": 84
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 15152,
+     "records": 10428,
+     "searched": 2461,
+     "skipped_no_moves": 3990,
+     "skipped_source_incorrect": 3977,
+     "violations": 419,
+     "with_violation": 84
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 13842,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 228,
+     "with_violation": 171
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 9,
+     "queries": 71941,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 1840,
+     "with_violation": 222
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 9,
+     "queries": 72282,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 1732,
+     "with_violation": 223
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 9,
+     "queries": 34492,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 1368,
+     "with_violation": 215
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 9,
+     "queries": 62669,
+     "records": 10428,
+     "searched": 4010,
+     "skipped_no_moves": 2441,
+     "skipped_source_incorrect": 3977,
+     "violations": 2024,
+     "with_violation": 220
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T09:00:09.018874+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_train_free|mdeberta_squad2",
+   "manifest": "outputs/nir3/eval/runs/sberquad_train_free/mdeberta_squad2/search_run.json",
+   "searches_sha256": "f8a0c191ab60e40addbc5e69890824c8becc5ebdb6a960cc43619e19d3d71b02",
+   "states_sha256": "18340d532abfc22baf582d55f9ab1576a44e529160405ba6160808578de3dc20",
+   "questions": 10428,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 6367,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 71,
+     "with_violation": 48
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 16801,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 318,
+     "with_violation": 54
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 16834,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 298,
+     "with_violation": 54
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 10230,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 210,
+     "with_violation": 54
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 14964,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 328,
+     "with_violation": 54
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 5533,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 62,
+     "with_violation": 42
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 13696,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 275,
+     "with_violation": 46
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 13717,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 255,
+     "with_violation": 46
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 8695,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 187,
+     "with_violation": 46
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 12448,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 291,
+     "with_violation": 46
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 13948,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 153,
+     "with_violation": 109
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 4,
+     "queries": 51199,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 1098,
+     "with_violation": 131
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 4,
+     "queries": 51274,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 1008,
+     "with_violation": 128
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 4,
+     "queries": 26918,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 715,
+     "with_violation": 130
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 4,
+     "queries": 44897,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 1066,
+     "with_violation": 130
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 6367,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 71,
+     "with_violation": 48
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 20754,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 393,
+     "with_violation": 56
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 20861,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 384,
+     "with_violation": 56
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 11948,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 256,
+     "with_violation": 55
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 18498,
+     "records": 10428,
+     "searched": 2667,
+     "skipped_no_moves": 3810,
+     "skipped_source_incorrect": 3951,
+     "violations": 428,
+     "with_violation": 56
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 5533,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 62,
+     "with_violation": 42
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 16743,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 338,
+     "with_violation": 49
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 16828,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 321,
+     "with_violation": 49
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 10051,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 228,
+     "with_violation": 48
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 14956,
+     "records": 10428,
+     "searched": 2466,
+     "skipped_no_moves": 4011,
+     "skipped_source_incorrect": 3951,
+     "violations": 363,
+     "with_violation": 49
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 13948,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 153,
+     "with_violation": 109
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 10,
+     "queries": 72374,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 1515,
+     "with_violation": 142
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 10,
+     "queries": 72691,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 1439,
+     "with_violation": 142
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 10,
+     "queries": 34539,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 962,
+     "with_violation": 138
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 10,
+     "queries": 62576,
+     "records": 10428,
+     "searched": 4054,
+     "skipped_no_moves": 2423,
+     "skipped_source_incorrect": 3951,
+     "violations": 1614,
+     "with_violation": 141
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T09:54:26.112963+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_train_free|mbert_tydiqa",
+   "manifest": "outputs/nir3/eval/runs/sberquad_train_free/mbert_tydiqa/search_run.json",
+   "searches_sha256": "1bc43db596297301d24814757ec89beb6d4bc36819dfff340d2cdf0ed3b52a86",
+   "states_sha256": "dfcae6b67bca7456b916e7f001be090dff4d356a0961e9f75e85e93d6fa8abdc",
+   "questions": 10428,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 5094,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 70,
+     "with_violation": 61
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 13407,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 278,
+     "with_violation": 68
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 13436,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 270,
+     "with_violation": 68
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 8154,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 205,
+     "with_violation": 67
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 11872,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 268,
+     "with_violation": 68
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 4430,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 64,
+     "with_violation": 55
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 10965,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 228,
+     "with_violation": 61
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 10983,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 223,
+     "with_violation": 61
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 6923,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 183,
+     "with_violation": 61
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 9876,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 229,
+     "with_violation": 61
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 11116,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 184,
+     "with_violation": 144
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 3,
+     "queries": 40416,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 1193,
+     "with_violation": 165
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 3,
+     "queries": 40475,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 1136,
+     "with_violation": 166
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 3,
+     "queries": 21337,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 916,
+     "with_violation": 165
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 3,
+     "queries": 35676,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 1281,
+     "with_violation": 166
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 5094,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 70,
+     "with_violation": 61
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 16562,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 320,
+     "with_violation": 71
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 16636,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 310,
+     "with_violation": 71
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 9577,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 244,
+     "with_violation": 70
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 14718,
+     "records": 10428,
+     "searched": 2145,
+     "skipped_no_moves": 3120,
+     "skipped_source_incorrect": 5163,
+     "violations": 326,
+     "with_violation": 71
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 4430,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 64,
+     "with_violation": 55
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 13405,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 275,
+     "with_violation": 63
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 13466,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 270,
+     "with_violation": 63
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 8017,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 210,
+     "with_violation": 62
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 11900,
+     "records": 10428,
+     "searched": 1993,
+     "skipped_no_moves": 3272,
+     "skipped_source_incorrect": 5163,
+     "violations": 272,
+     "with_violation": 63
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 11116,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 184,
+     "with_violation": 144
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 6,
+     "queries": 58034,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 1747,
+     "with_violation": 189
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 6,
+     "queries": 58327,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 1656,
+     "with_violation": 189
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 6,
+     "queries": 27494,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 1242,
+     "with_violation": 185
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 6,
+     "queries": 50245,
+     "records": 10428,
+     "searched": 3255,
+     "skipped_no_moves": 2010,
+     "skipped_source_incorrect": 5163,
+     "violations": 1973,
+     "with_violation": 192
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T10:23:34.809431+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "sberquad_train_free|mdeberta_ctrl",
+   "manifest": "outputs/nir3/eval/runs/sberquad_train_free/mdeberta_ctrl/search_run.json",
+   "searches_sha256": "f5019827410cefceb9f9734c38ac06cddde7d77582f5cd1abcdb612c8149f89d",
+   "states_sha256": "3270f56352c00a5755834a3dcbef09ef4a380cbb60b9a10e12216fb40779be3b",
+   "questions": 10428,
+   "summary": {
+    "R1|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 8413,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 45,
+     "with_violation": 34
+    },
+    "R1|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 23406,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 207,
+     "with_violation": 37
+    },
+    "R1|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 23442,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 185,
+     "with_violation": 37
+    },
+    "R1|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 13779,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 147,
+     "with_violation": 37
+    },
+    "R1|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 20720,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 222,
+     "with_violation": 37
+    },
+    "R1|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 7351,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 41,
+     "with_violation": 30
+    },
+    "R1|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 19321,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 191,
+     "with_violation": 33
+    },
+    "R1|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 19345,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 172,
+     "with_violation": 33
+    },
+    "R1|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 11858,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 133,
+     "with_violation": 33
+    },
+    "R1|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 17454,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 205,
+     "with_violation": 33
+    },
+    "R1|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 17744,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 105,
+     "with_violation": 81
+    },
+    "R1|P-wide|S1": {
+     "depth_capped": 8,
+     "queries": 66189,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 652,
+     "with_violation": 88
+    },
+    "R1|P-wide|S2": {
+     "depth_capped": 8,
+     "queries": 66284,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 628,
+     "with_violation": 88
+    },
+    "R1|P-wide|S3": {
+     "depth_capped": 8,
+     "queries": 34675,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 474,
+     "with_violation": 87
+    },
+    "R1|P-wide|S4": {
+     "depth_capped": 8,
+     "queries": 58320,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 728,
+     "with_violation": 88
+    },
+    "R2|P-base|S0": {
+     "depth_capped": 0,
+     "queries": 8413,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 45,
+     "with_violation": 34
+    },
+    "R2|P-base|S1": {
+     "depth_capped": 0,
+     "queries": 29092,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 223,
+     "with_violation": 39
+    },
+    "R2|P-base|S2": {
+     "depth_capped": 0,
+     "queries": 29243,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 217,
+     "with_violation": 39
+    },
+    "R2|P-base|S3": {
+     "depth_capped": 0,
+     "queries": 16311,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 178,
+     "with_violation": 37
+    },
+    "R2|P-base|S4": {
+     "depth_capped": 0,
+     "queries": 25848,
+     "records": 10428,
+     "searched": 3354,
+     "skipped_no_moves": 4639,
+     "skipped_source_incorrect": 2435,
+     "violations": 263,
+     "with_violation": 39
+    },
+    "R2|P-strict|S0": {
+     "depth_capped": 0,
+     "queries": 7351,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 41,
+     "with_violation": 30
+    },
+    "R2|P-strict|S1": {
+     "depth_capped": 0,
+     "queries": 23510,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 208,
+     "with_violation": 36
+    },
+    "R2|P-strict|S2": {
+     "depth_capped": 0,
+     "queries": 23634,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 194,
+     "with_violation": 36
+    },
+    "R2|P-strict|S3": {
+     "depth_capped": 0,
+     "queries": 13814,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 162,
+     "with_violation": 34
+    },
+    "R2|P-strict|S4": {
+     "depth_capped": 0,
+     "queries": 20974,
+     "records": 10428,
+     "searched": 3116,
+     "skipped_no_moves": 4877,
+     "skipped_source_incorrect": 2435,
+     "violations": 234,
+     "with_violation": 36
+    },
+    "R2|P-wide|S0": {
+     "depth_capped": 0,
+     "queries": 17744,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 105,
+     "with_violation": 81
+    },
+    "R2|P-wide|S1": {
+     "depth_capped": 16,
+     "queries": 92867,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 1004,
+     "with_violation": 102
+    },
+    "R2|P-wide|S2": {
+     "depth_capped": 16,
+     "queries": 93314,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 943,
+     "with_violation": 101
+    },
+    "R2|P-wide|S3": {
+     "depth_capped": 16,
+     "queries": 44783,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 700,
+     "with_violation": 99
+    },
+    "R2|P-wide|S4": {
+     "depth_capped": 16,
+     "queries": 80878,
+     "records": 10428,
+     "searched": 4944,
+     "skipped_no_moves": 3049,
+     "skipped_source_incorrect": 2435,
+     "violations": 1136,
+     "with_violation": 102
+    }
+   },
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T11:40:31.986547+00:00"
+  },
+  {
+   "kind": "gpu_budget",
+   "key": "Задача 18",
+   "limit_hours": 12,
+   "machine_hours": 7.3,
+   "started": "2026-10-04 07:22:32 (местное время)",
+   "finished": "2026-10-04 14:40:32",
+   "runs_hours": 6.69,
+   "model_hours": 5.17,
+   "build_hours_parallel": 2.62,
+   "forecast_hours": 8.21,
+   "runs": 15,
+   "physical_calls": 897297,
+   "violating_states": 40335,
+   "segments_checked": 40200,
+   "segments_differences": 0,
+   "note": "сборка пространств (8 процессов) шла параллельно с прогонами моделей; часть прогонов E_A и XQuAD делила GPU со сторонним процессом (до 4,5 ГБ видеопамяти, 34–55 % загрузки), это записано в search_run.json (gpu_before)",
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T11:41:55.842423+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "gpu_budget:Задача 18",
+   "field": "build_hours_parallel",
+   "recorded": 2.62,
+   "correct": 2.22,
+   "reason": "ошибка подсчёта при записи: сборка пространств — 2081,9 + 1171,6 + 4745,7 = 7999,2 с (complete.json корпусов); остальные поля записи верны",
+   "task": "Задача 18",
+   "recorded_at_utc": "2026-10-04T11:42:05.272414+00:00"
   }
  ]
 }

@@ -1,0 +1,390 @@
+{
+ "schema": "nir3_search_run",
+ "corpus": "sberquad_val_eval",
+ "model": {
+  "model": "mbert_squad1",
+  "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+  "hf_id": "salti/bert-base-multilingual-cased-finetuned-squad",
+  "files_sha256": {
+   "config.json": "4b43b1fbd9c272ac0b00fc67f7d34104211280c20ad1e69009385b367fcce4cf",
+   "model.safetensors": "4eb83ac2d061c639ad5f9e1b09e9b663230e419ce85da5288effc5798c814982",
+   "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+   "tokenizer_config.json": "91ac1b72b75113bf4d6ea69cf70932484fc4bc28394a6be4069f10f123293398",
+   "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+   "README.md": "0312c2f99aa9f34e013881381e4594d8a61138260ba3c812fb50b11e9a74caab"
+  },
+  "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3"
+ },
+ "adapter_settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false,
+  "windows": "manual_token_slices"
+ },
+ "adapter_settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+ "device": {
+  "device": "cuda",
+  "torch": "2.14.0+cu130",
+  "torch_cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "cudnn": 92400,
+  "driver": "610.62"
+ },
+ "gpu_before": "619 MiB, 12282 MiB, 7 %",
+ "input": "data/sberquad_val_eval.jsonl",
+ "input_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+ "questions": 3139,
+ "combos": [
+  "R1|P-base",
+  "R1|P-strict",
+  "R1|P-wide",
+  "R2|P-base",
+  "R2|P-strict",
+  "R2|P-wide"
+ ],
+ "strategies": {
+  "S0": {
+   "depth": 1,
+   "seed": 0
+  },
+  "S1": {
+   "depth": 4,
+   "seed": 0,
+   "tries": 32
+  },
+  "S2": {
+   "depth": 4,
+   "seed": 0
+  },
+  "S3": {
+   "depth": 4,
+   "seed": 0
+  },
+  "S4": {
+   "depth": 4,
+   "seed": 0,
+   "beam": 4
+  }
+ },
+ "budget": 64,
+ "depth_cap": 1000,
+ "excluded_contexts": 0,
+ "searches_sha256": "225aeaae15feccc72b8af6d7317d18ddff6b36758ead2a26e1f9f48a1c3641cf",
+ "states_sha256": "3c9c3a0baaabb831cf5694b842750ae7d2338490e9f65f0a67eb371875c35298",
+ "states": 1049,
+ "segments_checked_this_run": 1620,
+ "calls_this_run": 32505,
+ "cache_hits_this_run": 252109,
+ "model_seconds_this_run": 268.7,
+ "load_seconds": 27.9,
+ "seconds_this_run": 485.4,
+ "peak_vram_mb": 1085,
+ "summary": {
+  "R1|P-base|S0": {
+   "depth_capped": 0,
+   "queries": 1797,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 20,
+   "with_violation": 15
+  },
+  "R1|P-base|S1": {
+   "depth_capped": 0,
+   "queries": 4348,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 76,
+   "with_violation": 16
+  },
+  "R1|P-base|S2": {
+   "depth_capped": 0,
+   "queries": 4348,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 76,
+   "with_violation": 16
+  },
+  "R1|P-base|S3": {
+   "depth_capped": 0,
+   "queries": 2822,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 44,
+   "with_violation": 15
+  },
+  "R1|P-base|S4": {
+   "depth_capped": 0,
+   "queries": 4023,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 66,
+   "with_violation": 16
+  },
+  "R1|P-strict|S0": {
+   "depth_capped": 0,
+   "queries": 1540,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 17,
+   "with_violation": 13
+  },
+  "R1|P-strict|S1": {
+   "depth_capped": 0,
+   "queries": 3606,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 41,
+   "with_violation": 14
+  },
+  "R1|P-strict|S2": {
+   "depth_capped": 0,
+   "queries": 3609,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 41,
+   "with_violation": 14
+  },
+  "R1|P-strict|S3": {
+   "depth_capped": 0,
+   "queries": 2380,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 33,
+   "with_violation": 14
+  },
+  "R1|P-strict|S4": {
+   "depth_capped": 0,
+   "queries": 3384,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 39,
+   "with_violation": 14
+  },
+  "R1|P-wide|S0": {
+   "depth_capped": 0,
+   "queries": 3866,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 42,
+   "with_violation": 33
+  },
+  "R1|P-wide|S1": {
+   "depth_capped": 0,
+   "queries": 13318,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 219,
+   "with_violation": 35
+  },
+  "R1|P-wide|S2": {
+   "depth_capped": 0,
+   "queries": 13339,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 211,
+   "with_violation": 35
+  },
+  "R1|P-wide|S3": {
+   "depth_capped": 0,
+   "queries": 7258,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 149,
+   "with_violation": 35
+  },
+  "R1|P-wide|S4": {
+   "depth_capped": 0,
+   "queries": 11763,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 233,
+   "with_violation": 36
+  },
+  "R2|P-base|S0": {
+   "depth_capped": 0,
+   "queries": 1797,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 20,
+   "with_violation": 15
+  },
+  "R2|P-base|S1": {
+   "depth_capped": 0,
+   "queries": 5420,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 97,
+   "with_violation": 16
+  },
+  "R2|P-base|S2": {
+   "depth_capped": 0,
+   "queries": 5449,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 97,
+   "with_violation": 16
+  },
+  "R2|P-base|S3": {
+   "depth_capped": 0,
+   "queries": 3313,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 53,
+   "with_violation": 16
+  },
+  "R2|P-base|S4": {
+   "depth_capped": 0,
+   "queries": 4953,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 81,
+   "with_violation": 16
+  },
+  "R2|P-strict|S0": {
+   "depth_capped": 0,
+   "queries": 1540,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 17,
+   "with_violation": 13
+  },
+  "R2|P-strict|S1": {
+   "depth_capped": 0,
+   "queries": 4420,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 53,
+   "with_violation": 14
+  },
+  "R2|P-strict|S2": {
+   "depth_capped": 0,
+   "queries": 4433,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 53,
+   "with_violation": 14
+  },
+  "R2|P-strict|S3": {
+   "depth_capped": 0,
+   "queries": 2767,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 41,
+   "with_violation": 14
+  },
+  "R2|P-strict|S4": {
+   "depth_capped": 0,
+   "queries": 4084,
+   "records": 3139,
+   "searched": 666,
+   "skipped_no_moves": 1154,
+   "skipped_source_incorrect": 1319,
+   "violations": 50,
+   "with_violation": 14
+  },
+  "R2|P-wide|S0": {
+   "depth_capped": 0,
+   "queries": 3866,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 42,
+   "with_violation": 33
+  },
+  "R2|P-wide|S1": {
+   "depth_capped": 1,
+   "queries": 18933,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 368,
+   "with_violation": 43
+  },
+  "R2|P-wide|S2": {
+   "depth_capped": 1,
+   "queries": 18997,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 361,
+   "with_violation": 44
+  },
+  "R2|P-wide|S3": {
+   "depth_capped": 1,
+   "queries": 9446,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 218,
+   "with_violation": 42
+  },
+  "R2|P-wide|S4": {
+   "depth_capped": 1,
+   "queries": 16612,
+   "records": 3139,
+   "searched": 1150,
+   "skipped_no_moves": 670,
+   "skipped_source_incorrect": 1319,
+   "violations": 373,
+   "with_violation": 45
+  }
+ },
+ "status": "complete"
+}

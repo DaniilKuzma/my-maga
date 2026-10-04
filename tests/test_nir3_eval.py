@@ -70,6 +70,63 @@ class QuestionTest(unittest.TestCase):
             self.assertEqual(part["depth_capped"], {})
 
 
+@unittest.skipUnless(HAS_NATASHA, "natasha not installed")
+class RunsTest(unittest.TestCase):
+    def test_stored_spaces_give_the_runs_of_built_spaces(self):
+        from collections import Counter
+        from pathlib import Path
+        import tempfile
+        from scripts.audit_sberquad import canonical
+        from tests.test_nir3_search import FakeReader, fake_oracle
+        ev.init_worker()
+        parse, second = ev.WORKER["parse"], ev.WORKER["second"]
+        rows = ev.rows_of("sberquad_val_dev")[:6]
+        first = {i: ev.question(("sberquad_val_dev", i, row)) for i, row in enumerate(rows)}
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(ev, "STORED", Path(directory)):
+            (Path(directory) / "sberquad_val_dev").mkdir()
+            for i, row in enumerate(rows):
+                ev.build_question(("sberquad_val_dev", i, row, first[i]["combos"]))
+            model = fake_oracle(directory, FakeReader({row["context"] for row in rows}))
+            counts = Counter()
+            for i, row in enumerate(rows):
+                stored = ev.load_spaces("sberquad_val_dev", i)
+                self.assertTrue(all(s.parse is None for s in stored.values()))
+                lines, _ = ev.question_runs(stored, model, False, True, counts)
+                self.assertEqual(len(lines), len(ev.COMBOS) * len(ev.STRATEGIES))
+                fresh = []
+                for mode, profile in ev.COMBOS:
+                    space = search.Space(row, "sberquad_val_dev", i, mode, profile, parse,
+                                         [search.sentence_moves(profile, second)], cap=ev.CAP)
+                    for strategy in ev.STRATEGIES:
+                        record, _, _ = search.run(space, model, strategy, ev.params_of(strategy), ev.RUN_BUDGET)
+                        fresh.append(canonical(record))
+                self.assertEqual(lines, fresh)
+                self.assertTrue(all(json.loads(l)["space"]["depth_capped"] is None for l in lines
+                                    if json.loads(l)["searched"]))
+            self.assertEqual(counts["segments_checked"], len(rows) * len(lines) * len(ev.SEGMENT_BUDGETS))
+            changed = dict(first[0]["combos"])
+            changed["R1|P-base"] = {**changed["R1|P-base"], "layers": [99, 0, 0, 0]}
+            with self.assertRaises(RuntimeError):  # a space unlike Задача 17 stops the build
+                ev.build_question(("sberquad_val_dev", 0, rows[0], changed))
+
+    def test_complete_questions(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "searches.jsonl"
+            lines = [json.dumps({"input_index": i}) for i in (0, 0, 1, 1, 2)] + ['{"input_ind']
+            path.write_text("\n".join(lines) + "\n", encoding="utf8")
+            self.assertEqual(ev.complete_questions(path, 2), {0, 1})
+            self.assertEqual(len(path.read_text(encoding="utf8").splitlines()), 4)
+            self.assertEqual(ev.complete_questions(Path(directory) / "none.jsonl", 2), set())
+
+    def test_excluded_contexts(self):
+        self.assertEqual(len(ev.excluded_contexts("sberquad_val_eval", "mbert_tydiqa")), 1)
+        self.assertEqual(len(ev.excluded_contexts("sberquad_train_free", "mbert_tydiqa")), 2)
+        self.assertEqual(ev.excluded_contexts("xquad_ru", "mbert_squad1"), set())
+        self.assertEqual(ev.params_of("S4"), {"depth": 4, "seed": 0, "beam": 4})
+
+
 class RuleTest(unittest.TestCase):
     def test_sample(self):
         self.assertTrue(ev.in_sample("любой контекст"))

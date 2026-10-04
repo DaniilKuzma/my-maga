@@ -170,6 +170,13 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir3_protocol.py verify [--weights]   # intact
 .venv\Scripts\python.exe scripts/nir3_protocol.py revise --path <файл> --task "Задача N" --reason "..."   # ревизия кода после заморозки
 
+# Главный эксперимент на оценочных корпусах (задачи 17–18; сверка заморозки перед каждой командой)
+.venv\Scripts\python.exe scripts/nir3_eval.py spaces     # Задача 17: пространства всех вопросов без моделей (10 процессов, ≈ 4 ч 40 мин, продолжается после остановки)
+.venv\Scripts\python.exe scripts/nir3_eval.py warm       # время построения с прогретым кэшем на 10 % контекстов
+.venv\Scripts\python.exe scripts/nir3_eval.py forecast   # прогноз Задачи 18 и правило сокращения -> outputs/nir3/eval/forecast.json
+.venv\Scripts\python.exe scripts/nir3_eval.py build      # Задача 18, фаза 1: хранимые пространства (8 процессов, ≈ 2 ч 15 мин)
+.venv\Scripts\python.exe scripts/nir3_eval.py runs       # Задача 18, фаза 2 (GPU): пять моделей на корпус, ≈ 6 ч 40 мин; ждёт сборку корпуса
+
 # Сжатый кэш разборов (правило 8 PLAN_NIR3.md)
 .venv\Scripts\python.exe scripts/nir3_parse_cache.py migrate   # перенос несжатых записей НИР-1/НИР-2 в сжатые
 ```
