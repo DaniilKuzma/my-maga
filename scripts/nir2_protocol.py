@@ -11,6 +11,8 @@ revise --path P --task T --reason R — record a code revision of P in both mani
                     of the protocol do not change. --weights also hashes the model weight files (several GB).
 Models trained after the freeze (addenda kind "trained_model", Задача 21) are verified by their model.json hash
 and, with --weights, by their weight files.
+The manifest of NIR-1 is pinned by its file hash; it may change after the freeze only by documented patches of the
+NIR-1 core (semester 4, PLAN_NIR4.md Задача 8): see nir1_manifest_problems, also used by scripts/nir3_protocol.py.
 """
 from __future__ import annotations
 
@@ -30,6 +32,7 @@ MANIFEST = ROOT / "research/nir2_manifest.json"
 PROTOCOL = ROOT / "research/nir2_protocol.md"
 EXT_MANIFEST = ROOT / "research/nir2_extension_manifest.json"
 EXT_PROTOCOL = ROOT / "research/nir2_extension_protocol.md"
+NIR1_MANIFEST = ROOT / "research/main_experiment_manifest.json"
 DATA = ["data/sberquad_val_eval.jsonl", "data/xquad_ru.jsonl", "data/sberquad_val_dev.jsonl",
         "outputs/nir2/data/manifest.json"]
 CORE = ["scripts/generate_qa.py", "scripts/generate_ext.py", "scripts/check_qa_export.py", "scripts/audit_sberquad.py",
@@ -179,6 +182,52 @@ def trained_models(document, weights=False):
     return problems
 
 
+def nir1_patches(document):
+    """{patch id: patch} of the patches of the NIR-1 core registered in the code_revision entries of a manifest (field
+    nir1_patch: id, tag, tag commit, the frozen and patched hash of the file, the NIR-1 manifest hash before and after
+    the patch was written into it), in the order of the addenda."""
+    patches = {}
+    for entry in document["addenda"]:
+        patch = entry.get("nir1_patch") if entry.get("kind") == "code_revision" else None
+        if patch:
+            item = patches.setdefault(patch["id"], {key: patch[key] for key in (
+                "tag", "tag_commit", "nir1_manifest_sha256_before", "nir1_manifest_sha256_after")} | {"files": {}})
+            item["files"][entry["path"]] = [patch["frozen_sha256"], patch["patched_sha256"]]
+    return patches
+
+
+def nir1_manifest_problems(document, frozen_sha256, text=None):
+    """Problems of the NIR-1 manifest against its file hash frozen in `document` (the manifest of NIR-2, of its
+    extension or of NIR-3). An unchanged file has none. A changed one is accepted only as exactly the registered
+    patches, as Задача 9а accepted exactly its replacements: the registered patches chain from the frozen hash to the
+    hash of the file; the last addenda of the file are their post_freeze_patches entries, one per patch, with the same
+    id, tag, tag commit and files (frozen and patched hashes); without those entries, written as the patches write it
+    (JSON, indent 1), the file has the frozen hash — its frozen part and earlier addenda are byte for byte the same."""
+    text = NIR1_MANIFEST.read_bytes().decode("utf-8") if text is None else text
+    current = digest(text.encode("utf-8"))
+    if current == frozen_sha256:
+        return []
+    patches = nir1_patches(document)
+    if not patches:
+        return ["NIR-1 manifest changed"]
+    chain = [frozen_sha256] + [p["nir1_manifest_sha256_after"] for p in patches.values()]
+    befores = [p["nir1_manifest_sha256_before"] for p in patches.values()]
+    if befores != chain[:-1] or chain[-1] != current:
+        return ["NIR-1 manifest changed: not the chain of the registered patches"]
+    parsed = json.loads(text)
+    added = parsed["addenda"][-len(patches):]
+    for (patch_id, patch), entry in zip(patches.items(), added):
+        files = {p["path"]: [p["frozen_sha256"], p["patched_sha256"]] for p in entry.get("patches", [])}
+        if entry.get("kind") != "post_freeze_patches" or entry.get("patch_id") != patch_id or \
+                entry.get("tag") != patch["tag"] or entry.get("tag_commit") != patch["tag_commit"] or \
+                files != patch["files"]:
+            return [f"NIR-1 manifest changed: its entry does not match the registered patch {patch_id}"]
+    base = {**parsed, "addenda": parsed["addenda"][:-len(patches)]}
+    if digest((json.dumps(base, ensure_ascii=False, indent=1) + "\n").encode("utf-8")) != frozen_sha256:
+        return ["NIR-1 manifest changed: more than the registered patch entries"]
+    return []
+
+
 def revisions(document):
     """{path: revision} of documented code revisions after the freeze (the last one per path counts)."""
     result = {}
@@ -230,8 +279,7 @@ def verify(manifest=MANIFEST, weights=False):
     for name, value in frozen["environment"]["packages"].items():
         if now["packages"].get(name) != value:
             problems.append(f"package changed: {name}")
-    if digest((ROOT / "research/main_experiment_manifest.json").read_bytes()) != frozen["nir1_manifest_sha256"]:
-        problems.append("NIR-1 manifest changed")
+    problems.extend(nir1_manifest_problems(document, frozen["nir1_manifest_sha256"]))
     return problems
 
 

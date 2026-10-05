@@ -2060,6 +2060,15 @@
    "frozen_sha256": null,
    "revised_sha256": "be95e618a32ab3c45b283a54f306008fd47aeb1fbfc9b3f5eb33bea098792817",
    "reason": "the unit tests of the snapshot run are marked (NIR2_SNAPSHOT_RUNNING), so the test of the stored snapshot does not read the snapshot being replaced"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Семестр 4, Задача 8",
+   "recorded_at_utc": "2026-10-05T12:11:31.463398+00:00",
+   "path": "scripts/nir2_protocol.py",
+   "frozen_sha256": "c8c18887145585cc7186dad379ad694df31e1ba5dfa541a36e3a9aa15e05cfab",
+   "revised_sha256": "0ade94a64e889baaba553ca4f6a7e4b59c5a3f11c843c272f0e28335e18a35fe",
+   "reason": "семестр 4, PLAN_NIR4.md Задача 8 (решение пользователя 05.10.2026), отдельным коммитом до патча ядра: verify принимает изменённый манифест НИР-1 только как ровно зарегистрированные патчи ядра НИР-1 (nir1_manifest_problems): цепочка хешей от замороженного через записи nir1_patch в code_revision, последние записи addenda манифеста НИР-1 — post_freeze_patches этих патчей с теми же id, тегом, коммитом и файлами, без них файл даёт замороженный хеш; без зарегистрированного патча изменение по-прежнему сообщается"
   }
  ]
 }

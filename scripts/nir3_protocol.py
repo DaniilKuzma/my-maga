@@ -7,7 +7,9 @@ verify [--weights] — differences between the frozen part and the project; prin
 revise --path P --task T --reason R — record a code revision of P (a changed or a new code file) in the addenda.
                      Code may change after the freeze only as a documented revision (kind "code_revision": path,
                      frozen and revised SHA-256, reason); definitions and reading rules of the protocol do not change.
---weights also hashes the model weight files (several GB). The NIR-1 and NIR-2 manifests must stay as they are.
+--weights also hashes the model weight files (several GB). The NIR-2 manifests must stay as they are (their frozen
+parts); the NIR-1 manifest may change only by the documented patches of the NIR-1 core registered in the code_revision
+entries (semester 4, PLAN_NIR4.md Задача 8; scripts/nir2_protocol.py::nir1_manifest_problems).
 """
 from __future__ import annotations
 
@@ -196,7 +198,9 @@ def verify(manifest=MANIFEST, weights=False):
         if now["packages"].get(name) != value:
             problems.append(f"package changed: {name}")
     for key, value in manifests().items():
-        if frozen["manifests"][key] != value:
+        if key == "nir1_manifest_sha256":  # documented patches of the NIR-1 core only (nir2.nir1_manifest_problems)
+            problems.extend(nir2.nir1_manifest_problems(document, frozen["manifests"][key]))
+        elif frozen["manifests"][key] != value:
             problems.append(f"manifest changed: {key}")
     return problems
 

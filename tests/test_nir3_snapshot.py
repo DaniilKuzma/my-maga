@@ -32,6 +32,9 @@ class SnapshotTest(unittest.TestCase):
             self.assertEqual(digest((snapshot.ROOT / path).read_bytes()), archived[path], path)
 
     def test_nir3_snapshot_matches_the_files(self):
+        """Data and results as in the snapshot; a code file as in the snapshot or as a code revision documented in the
+        addenda of the NIR-3 manifest after the snapshot was taken (the mechanism of verify; semester 4, PLAN_NIR4.md
+        Задача 8 revised scripts/nir3_protocol.py this way)."""
         self.written()
         if os.environ.get(snapshot.RUNNING):
             self.skipTest("run by scripts/nir3_snapshot.py: the stored snapshot is being replaced")
@@ -39,8 +42,18 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(self.document["tests"]["failed"], 0)
         self.assertEqual(set(self.document["checks"].values()), {"intact"})
         self.assertEqual(len(self.document["checks"]), 6)
+        manifest = json.loads((snapshot.ROOT / "research/nir3_manifest.json").read_text(encoding="utf8"))
+        revised = {}
+        for entry in manifest["addenda"]:
+            if entry.get("kind") == "code_revision" and entry["recorded_at_utc"] > self.document["checked_at_utc"]:
+                revised.setdefault(entry["path"], set()).add(entry["revised_sha256"])
+        code = set(snapshot.code_files())
         for path in snapshot.code_files() + snapshot.DATA + snapshot.result_files():
-            self.assertEqual(self.document["files"][path], digest((snapshot.ROOT / path).read_bytes()), path)
+            actual = digest((snapshot.ROOT / path).read_bytes())
+            if path in code and actual != self.document["files"][path]:
+                self.assertIn(actual, revised.get(path, set()), f"{path}: changed without a documented revision")
+                continue
+            self.assertEqual(self.document["files"][path], actual, path)
 
 
 if __name__ == "__main__":
