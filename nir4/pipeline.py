@@ -16,11 +16,19 @@ test — the suite of NIR-2 from the generator run (nir2/suite.py); the model on
   reader is the NIR-3 adapter or, for the equivalence with the records of NIR-2, the adapter of NIR-2 (`reader`); the
   metrics of NIR-2 per layer, family and position with bootstrap intervals over the source contexts (nir2/metrics.py,
   the same functions as the summary of NIR-2) and the divergence types; the excluded contexts of the model dropped.
+search — for every question of the sample the space S(D) of nir3/search.py with the cap of heavy questions, built as
+  scripts/nir3_eval.py builds it; the strategies run once with the largest budget (smaller budgets are its prefixes)
+  through the oracle of NIR-3; one whole question at a time (the checkpoint).
+minimize — every distinct violating state minimized with re-certification (nir3/minimize.py), every search with a
+  violation repeated from the cache, Q_min at every budget; the lines of scripts/nir3_eval.py.
+packet, read — nir4/review.py and nir4/reading.py.
+The kind single_step skips search and minimize (status skipped).
 
 Only counts are printed; the texts of the corpora stay in the records.
 """
 from __future__ import annotations
 
+from collections import Counter
 from contextlib import chdir
 from datetime import datetime, timezone
 import json
@@ -38,9 +46,14 @@ from scripts.audit_sberquad import canonical, digest, write_atomic
 ROOT = registry.ROOT
 PYTHON = sys.executable
 PARSE_CACHE = ROOT / ".cache/parses"
-IMPLEMENTED = ("generate", "test")
+IMPLEMENTED = ("generate", "test", "search", "minimize", "packet", "read")
 CHUNK = runner.CHUNK  # pairs per cache chunk of the runner: its checkpoints
+FLUSH_EVERY = 50  # questions between flushes of the oracle cache of NIR-3 (it also flushes every 256 new answers)
 NIR4_CODE = ("nir4/__init__.py", "nir4/pipeline.py", "nir4/registry.py", "nir4/settings.py")
+CHAIN_CODE = ("nir1/*.py", "nir1/ext/*.py", "nir2/oracle.py", "nir2/models.py", "nir3/*.py", "scripts/check_qa_export.py",
+              "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE)
+SEARCH_CODE = CHAIN_CODE
+MINIMIZE_CODE = CHAIN_CODE
 GENERATE_CODE = ("nir1/*.py", "nir1/ext/*.py", "scripts/generate_qa.py", "scripts/generate_ext.py",
                  "scripts/audit_sberquad.py", "scripts/check_qa_export.py", *NIR4_CODE)
 TEST_CODE = ("nir2/suite.py", "nir2/runner.py", "nir2/models.py", "nir2/oracle.py", "nir2/metrics.py",
@@ -123,11 +136,17 @@ class Stage:
     def write(self):
         write_atomic(self.path, dump(self.manifest))
 
-    def begin(self, inputs, code, total=None):
-        """True if the stage is complete with these settings, inputs and code; else it is (re)started as partial."""
+    def begin(self, inputs, code, total=None, derived=False):
+        """True if the stage is complete with these settings, inputs and code; else it is (re)started as partial.
+        A derived stage (read, report: pure functions of earlier records and of the labels) is computed again when only
+        its inputs changed, instead of refusing."""
         if self.manifest:
             changed = [field for field, value in (("settings_sha256", self.run.sha256), ("inputs", inputs),
                                                   ("code", code)) if self.manifest[field] != value]
+            if derived and changed == ["inputs"]:
+                self.manifest, changed = None, []
+                shutil.rmtree(self.dir)
+        if self.manifest:
             if changed:
                 detail = []
                 for field in ("inputs", "code"):
@@ -153,6 +172,18 @@ class Stage:
         self.started = time.perf_counter()
         self.write()
         return False
+
+    def skip(self, reason):
+        """A stage the kind of the run does not have (research/NIR4.md §4.3)."""
+        if self.manifest and self.manifest["settings_sha256"] != self.run.sha256:
+            raise PipelineError(f"этап {self.name}: изменились settings_sha256; запустите прогон в новый каталог")
+        if not self.manifest:
+            self.manifest = {"schema": "nir4_stage", "stage": self.name, "run": self.run.settings["name"],
+                             "status": "skipped", "reason": reason, "settings_sha256": self.run.sha256, "inputs": {},
+                             "code": {}, "outputs": {}, "progress": {"done": 0, "total": 0}, "checkpoint": None,
+                             "counts": {}, "device": None, "started_utc": now(), "finished_utc": now(), "seconds": 0.0}
+            self.write()
+        return self.manifest
 
     def elapsed(self):
         seconds = self.manifest["seconds"] + (time.perf_counter() - self.started)
@@ -181,14 +212,25 @@ def in_sample(context, sample):
     return int(digest(sample["seed"] + "\n" + context)[:16], 16) / 2 ** 64 < sample["fraction"]
 
 
-def sample_lines(corpus, sample):
-    """The original lines (bytes, with their line ends) of the questions in the sample, in file order."""
+def sample_items(corpus, sample):
+    """[(index in the corpus file, original line)] of the questions in the sample, in file order; the index counts the
+    non-empty lines, as the input index of NIR-3 (scripts/nir3_eval.py::rows_of)."""
     lines = [line for line in registry.corpus_path(corpus).read_bytes().splitlines(keepends=True) if line.strip()]
-    chosen = [line for line in lines if in_sample(json.loads(line)["context"], sample)]
+    chosen = [(i, line) for i, line in enumerate(lines) if in_sample(json.loads(line)["context"], sample)]
     if sample["limit"] is not None:
         chosen = chosen[:sample["limit"]]
     if not chosen:
         raise PipelineError("в выборке нет ни одного вопроса: увеличьте sample.fraction")
+    return chosen
+
+
+def sample_rows(corpus, sample):
+    return [(i, json.loads(line)) for i, line in sample_items(corpus, sample)]
+
+
+def sample_lines(corpus, sample):
+    """The original lines (bytes, with their line ends) of the questions in the sample, in file order."""
+    chosen = [line for _, line in sample_items(corpus, sample)]
     if not chosen[-1].endswith(b"\n"):
         chosen[-1] += b"\n"
     return chosen
@@ -411,10 +453,224 @@ def test(run):
     return stage.finish(outputs, counts, device_info(s["model"], s["device"]))
 
 
-STAGES = {"generate": generate, "test": test}
+# ---- search ------------------------------------------------------------------------------------------------
+
+def combo(s):
+    return f"{s['chain_mode']}|{s['profile']}"
 
 
-def run_stages(normalized, until="test", root=None):
+def strategy_params(s, strategy):
+    """The parameters of a strategy in the form of the NIR-3 protocol (scripts/nir3_protocol.py, `strategies`)."""
+    params = {"depth": 1 if strategy == "S0" else s["depth"], "seed": s["seed"]}
+    if strategy == "S1":
+        params["tries"] = s["strategy_params"]["S1"]["tries"]
+    if strategy == "S4":
+        params["beam"] = s["strategy_params"]["S4"]["beam"]
+    return params
+
+
+def chain_inputs(s):
+    inputs = {registry.CORPORA[s["corpus"]]["file"]: registry.check_corpus(s["corpus"])}
+    model_record = registry.record_path(s["model"])
+    if model_record is not None:
+        inputs[model_record.relative_to(ROOT).as_posix()] = digest(model_record.read_bytes())
+    return inputs
+
+
+def engines(s):
+    """The parser of the moves and, for P-strict, the second parser (UDPipe)."""
+    from nir3 import moves as mv, profiles
+    return mv.parser(), profiles.SecondParser() if s["profile"] == "P-strict" else None
+
+
+def build_space(s, index, row, parse, second):
+    """The space S(D) of one question, built to D with the cap of heavy questions as scripts/nir3_eval.py builds it."""
+    from nir3 import search
+    space = search.Space(row, s["corpus"], index, s["chain_mode"], s["profile"], parse,
+                         [search.sentence_moves(s["profile"], second)], cap=s["depth_cap"])
+    for depth in range(1, s["depth"] + 1):
+        space.grow(depth)
+    return space
+
+
+def space_line(space, index, row, depth):
+    return {"input_index": index, "context_cluster": digest(row["context"]), "eligible": space.root is not None,
+            "layers": space.layers(depth), "depth_capped": space.depth_cap,
+            "source_moves": len(space.source_moves), "admitted_source_moves": len(space.admitted_source_moves)}
+
+
+def keep_lines(path, keep):
+    """Rewrite a JSONL file with the distinct lines whose record passes `keep`, sorted (a stopped run leaves lines of
+    an unfinished question; the records are the same when it is repeated)."""
+    if not path.exists():
+        return []
+    lines = sorted({l for l in path.read_text(encoding="utf8").splitlines() if l.strip() and keep(json.loads(l))})
+    write_atomic(path, "".join(l + "\n" for l in lines))
+    return lines
+
+
+def search_stage(run):
+    from nir3 import search
+    from scripts import nir3_eval
+    s = run.settings
+    stage = run.stage("search")
+    if s["kind"] == "single_step":
+        return stage.skip("kind = single_step")
+    rows = sample_rows(s["corpus"], s["sample"])
+    if stage.begin(chain_inputs(s), code_hashes(SEARCH_CODE), total=len(rows)):
+        return stage.manifest
+    searches, states_path, spaces_path = (stage.dir / f for f in ("searches.jsonl", "states.jsonl", "spaces.jsonl"))
+    strategies, budget = s["strategies"], max(s["budgets"])
+    done = nir3_eval.complete_questions(searches, len(strategies))
+    keep_lines(spaces_path, lambda r: r["input_index"] in done)
+    excluded = registry.excluded_contexts(s["model"], s["corpus"])
+    sources = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()  # the stub needs them
+    model_oracle = registry.oracle(s["model"], s["device"], run.cache, sources)
+    parse, second = engines(s)
+    pending = [(i, row) for i, row in rows if i not in done]
+    with states_path.open("a", encoding="utf8") as out_states, spaces_path.open("a", encoding="utf8") as out_spaces, \
+            searches.open("a", encoding="utf8") as out:
+        for count, (index, row) in enumerate(pending, 1):
+            space = build_space(s, index, row, parse, second)
+            skip = digest(row["context"]) in excluded
+            lines, exports = [], {}
+            for strategy in strategies:
+                record, states, _ = search.run(space, model_oracle, strategy, strategy_params(s, strategy), budget,
+                                               excluded=skip)
+                lines.append(canonical(record))
+                for state_id, export in states.items():
+                    exports.setdefault(state_id, canonical(export))
+            out_states.write("".join(e + "\n" for e in exports.values()))
+            out_spaces.write(canonical(space_line(space, index, row, s["depth"])) + "\n")
+            out.write("".join(l + "\n" for l in lines))  # the records of a question close it (the checkpoint)
+            for stream in (out_states, out_spaces, out):
+                stream.flush()
+            if count % FLUSH_EVERY == 0:
+                model_oracle.flush()
+            stage.progress(len(done) + count, len(rows), {"questions": len(done) + count})
+    model_oracle.flush()
+    if nir3_eval.complete_questions(searches, len(strategies)) != {i for i, _ in rows}:
+        raise PipelineError("этап search: не все вопросы выборки записаны целиком")
+    exports = keep_lines(states_path, lambda r: True)
+    keep_lines(spaces_path, lambda r: True)
+    summary = nir3_eval.summary_of(searches)
+    manifest = {"schema": "nir4_search_run", "corpus": s["corpus"], "model": registry.oracle_identity(s["model"]),
+                "combo": combo(s), "strategies": {k: strategy_params(s, k) for k in strategies}, "budget": budget,
+                "depth_cap": s["depth_cap"], "questions": len(rows), "excluded_contexts": len(excluded),
+                "searches_sha256": digest(searches.read_bytes()), "states_sha256": digest(states_path.read_bytes()),
+                "states": len(exports), "summary": summary}
+    write_atomic(stage.dir / "search_run.json", dump(manifest))
+    counts = {"questions": len(rows), "violating_states": len(exports), "summary": summary,
+              "model_calls": model_oracle.calls, "cache_hits": model_oracle.hits}
+    return stage.finish([searches, states_path, spaces_path, stage.dir / "search_run.json"], counts,
+                        device_info(s["model"], s["device"]))
+
+
+# ---- minimize ----------------------------------------------------------------------------------------------
+
+def minimize_question(s, space, index, records, model_oracle, skip):
+    """(minimization lines, minimal state exports) of one question, as scripts/nir3_eval.py::minimize_question: every
+    distinct violating state minimized with its own minimizer (its queried states kept); every search with a
+    violation repeated from the cache (it must give its record) and its Q_min at every budget."""
+    from nir3 import minimize, search
+    key, budget = combo(s), max(s["budgets"])
+    lines, exports, queried = [], {}, {}
+    for record in records:
+        for violation in record["violations"]:
+            state_id = violation["state_id"]
+            if state_id in queried:
+                continue
+            minimizer = minimize.Minimizer(space, model_oracle, set(), s["k_int"])
+            result, export = minimizer.minimize(space.representative[state_id])
+            queried[state_id] = minimizer.asked
+            lines.append(canonical({"type": "min", "corpus": s["corpus"], "model": s["model"], "input_index": index,
+                                    "combo": key, "context_cluster": record["context_cluster"], **result,
+                                    "queried": minimizer.asked}))
+            exports.setdefault(result["minimal"]["state_id"], canonical(export))
+    for record in records:
+        if not record["violations"]:
+            continue
+        again, _, order = search.run(space, model_oracle, record["strategy"], strategy_params(s, record["strategy"]),
+                                     budget, excluded=skip)
+        q_min = {}
+        for b in s["budgets"]:
+            asked = set()
+            for violation in record["violations"]:
+                if violation["query_index"] <= b:
+                    asked.update(queried[violation["state_id"]])
+            q_min[str(b)] = len(asked - set(order[:b]))
+        lines.append(canonical({"type": "qmin", "input_index": index, "combo": key, "strategy": record["strategy"],
+                                "q_min": q_min, "record_same": canonical(again) == canonical(record)}))
+    lines.append(canonical({"type": "done", "input_index": index}))
+    return lines, list(exports.values())
+
+
+def minimize_stage(run):
+    from scripts import nir3_eval
+    s = run.settings
+    stage = run.stage("minimize")
+    if s["kind"] == "single_step":
+        return stage.skip("kind = single_step")
+    searched = run.stage("search")
+    if not searched.complete:
+        raise PipelineError("этап minimize требует завершённого этапа search")
+    questions = [(i, records) for i, records in nir3_eval.records_by_question(searched.dir / "searches.jsonl")
+                 if any(r["violations"] for r in records)]
+    if stage.begin(dict(searched.manifest["outputs"]), code_hashes(MINIMIZE_CODE), total=len(questions)):
+        return stage.manifest
+    out, out_states = stage.dir / "minimizations.jsonl", stage.dir / "minimal_states.jsonl"
+    stage.dir.mkdir(parents=True, exist_ok=True)
+    done = nir3_eval.done_minimized(out)
+    rows = dict(enumerate(registry.rows_of(s["corpus"])))
+    excluded = registry.excluded_contexts(s["model"], s["corpus"])
+    model_oracle = registry.oracle(s["model"], s["device"], run.cache, list(rows.values()))
+    parse, second = engines(s)
+    pending = [(i, records) for i, records in questions if i not in done]
+    with out_states.open("a", encoding="utf8") as states_out, out.open("a", encoding="utf8") as lines_out:
+        for count, (index, records) in enumerate(pending, 1):
+            space = build_space(s, index, rows[index], parse, second)
+            skip = digest(rows[index]["context"]) in excluded
+            lines, exports = minimize_question(s, space, index, records, model_oracle, skip)
+            states_out.write("".join(e + "\n" for e in exports))
+            lines_out.write("".join(l + "\n" for l in lines))  # the "done" line closes the question (the checkpoint)
+            states_out.flush()
+            lines_out.flush()
+            if count % FLUSH_EVERY == 0:
+                model_oracle.flush()
+            stage.progress(len(done) + count, len(questions), {"questions": len(done) + count})
+    model_oracle.flush()
+    out.touch()
+    exports = keep_lines(out_states, lambda r: True)
+    items = records_of(out)
+    mins = [i for i in items if i["type"] == "min"]
+    qmins = [i for i in items if i["type"] == "qmin"]
+    if not all(q["record_same"] for q in qmins):
+        raise PipelineError("этап minimize: повтор поиска из кэша разошёлся с его записью")
+    counts = {"questions": len({i["input_index"] for i in mins}), "minimizations": len(mins),
+              "minimal_states": len(exports), "classes": dict(sorted(Counter(i["class"] for i in mins).items())),
+              "lengths": dict(sorted(Counter(str(i["minimal"]["length"]) for i in mins).items())),
+              "recertified": sum(i["recertified"] for i in mins), "records_repeated": len(qmins),
+              "model_calls": model_oracle.calls, "cache_hits": model_oracle.hits}
+    return stage.finish([out, out_states], counts, device_info(s["model"], s["device"]))
+
+
+# ---- packet, read ------------------------------------------------------------------------------------------
+
+def packet_stage(run):
+    from nir4 import review
+    return review.packet_stage(run)
+
+
+def read_stage(run):
+    from nir4 import reading
+    return reading.read_stage(run)
+
+
+STAGES = {"generate": generate, "test": test, "search": search_stage, "minimize": minimize_stage,
+          "packet": packet_stage, "read": read_stage}
+
+
+def run_stages(normalized, until="read", root=None):
     """The stages in their order up to `until` (included); returns the manifests of the stages."""
     if until not in IMPLEMENTED:
         raise PipelineError(f"этап {until!r} ещё не реализован; есть: {', '.join(IMPLEMENTED)}")

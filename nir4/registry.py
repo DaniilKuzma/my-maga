@@ -151,6 +151,18 @@ def runner_identity(name, reader="nir3"):
             "adapter_sha256": digest((ROOT / "nir3/adapter.py").read_bytes())}
 
 
+def oracle(name, device="cuda", cache_dir=None, rows=()):
+    """The oracle of NIR-3 (stages search and minimize) for the model: its cache under `cache_dir`, the reader of the
+    NIR-3 adapter loaded on the first missing answer, or the stub (which needs the rows of the corpus)."""
+    from nir3 import oracle as nir3_oracle
+    if origin(name) == "nir3_copy":
+        from scripts import nir3_ctrl_seeds
+        nir3_ctrl_seeds.register()
+    reader = StubReader(rows) if origin(name) == "stub" else None
+    return nir3_oracle.Oracle(name, device, cache_dir=cache_dir or nir3_oracle.CACHE, reader=reader,
+                              identity=oracle_identity(name))
+
+
 def make_reader(name, reader="nir3", device="cuda", rows=()):
     """The reader of the model: nir3.adapter.Reader or nir2.models.Reader (weights checked, GPU by default), or the
     stub, which needs the rows of the corpus (their contexts are the sources it always answers correctly)."""
