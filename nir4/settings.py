@@ -1,0 +1,302 @@
+"""Settings file of the pipeline (PLAN_NIR4.md, Задача 2; contract research/NIR4.md §4.2).
+
+load(path) / normalize(value) check one JSON object against the schema and return the normalized settings: every
+field present, defaults filled in, lists in their canonical order, the run directory and the prediction cache as
+project-relative paths. Every problem is reported at once, in Russian, with the field, the value and what is allowed;
+an unknown field is an error with the nearest known name (a typo must not silently give a default).
+FIELDS describes the schema for the web form (Задача 16): type, default, allowed values, help.
+"""
+from __future__ import annotations
+
+import copy
+import difflib
+import json
+from pathlib import Path, PurePosixPath
+import re
+
+from nir3 import chain, moves, profiles, search
+from nir4 import registry
+from scripts.audit_sberquad import canonical, digest
+
+ROOT = registry.ROOT
+SCHEMA = "nir4_settings"
+NAME = re.compile(r"[a-z0-9][a-z0-9_.-]{0,63}")
+KINDS = ("single_step", "chains")
+PROFILES = profiles.PROFILES
+LATER_PROFILES = {"P-guard": "профиль P-guard появится после приёмки детекторов (Задача 13)"}
+DETECTORS = ()  # nir4/detectors/ (задачи 10–13)
+DEVICES = ("cuda", "cpu")
+GENERATOR_CHOICES = {"candidates": ("first", "all"), "positions": ("start", "clause"), "casing": ("strict", "lexicon"),
+                     "parser_check": ("none", "subtree"), "locality": ("none", "boundary"),
+                     "attachment_guards": ("none", "tree")}
+FAMILIES = tuple(moves.CONFIG["families"])
+OUTPUT_ROOT = "outputs/nir4"
+RESERVED = ("cache", "logs")  # under OUTPUT_ROOT: prediction cache and job logs, never a run directory
+CACHE_ROOTS = ("outputs", ".cache")
+
+DEFAULTS = {
+    "kind": "chains", "chain_mode": "R1", "profile": "P-strict", "strategies": ["S1"], "budgets": [16], "depth": 4,
+    "depth_cap": search.CAP, "seed": 0, "strategy_params": {"S1": {"tries": 32}, "S4": {"beam": 4}}, "k_int": 4,
+    "generator": {**moves.CONFIG, "attachment_guards": "none", "guards": []}, "reader": "nir3",
+    "sample": {"fraction": 1.0, "seed": "nir4-sample", "limit": None}, "device": "cuda", "prediction_cache": None,
+    "review": {"cap_per_group": 100, "new_labels_limit": 600, "order_seed": "nir4-review"},
+    "bootstrap": {"resamples": 10000, "seed": 20260924}, "min_free_disk_gb": 20, "output": None}
+
+FIELDS = {
+    "schema": {"type": "string", "required": True, "choices": [SCHEMA], "help": "тип записи"},
+    "name": {"type": "string", "required": True, "help": "имя прогона: строчные латинские буквы, цифры, «_», «.», «-»"},
+    "model": {"type": "string", "required": True, "choices": registry.model_names(), "help": "модель из реестра"},
+    "corpus": {"type": "string", "required": True, "choices": list(registry.CORPORA), "help": "корпус из реестра"},
+    "kind": {"type": "string", "choices": list(KINDS),
+             "help": "single_step — только одношаговые тесты; chains — ещё поиск цепочек и минимизация"},
+    "chain_mode": {"type": "string", "choices": list(chain.MODES), "help": "режим цепочек (method.md §16.3)"},
+    "profile": {"type": "string", "choices": list(PROFILES), "help": "профиль допустимости шага"},
+    "strategies": {"type": "list", "choices": list(search.STRATEGIES), "help": "стратегии поиска"},
+    "budgets": {"type": "list[int]", "help": "бюджеты запросов на вопрос, по возрастанию"},
+    "depth": {"type": "int", "min": 1, "max": 4, "help": "наибольшая длина цепочки D"},
+    "depth_cap": {"type": "int", "min": 1, "help": "ограничение тяжёлых вопросов |S(d)|"},
+    "seed": {"type": "int", "min": 0, "help": "семя стратегий"},
+    "strategy_params": {"type": "object", "help": "S1: tries (N_try); S4: beam (ширина луча)"},
+    "k_int": {"type": "int", "min": 2, "max": 8, "help": "предел полной проверки взаимодействия"},
+    "generator": {"type": "object", "help": "конфигурация генератора этапа generate (по умолчанию S2 НИР-2)"},
+    "reader": {"type": "string", "choices": list(registry.READERS),
+               "help": "nir3 — окна до конца текста; nir2 — адаптер записей НИР-2 (эквивалентность)"},
+    "sample": {"type": "object", "help": "fraction — доля контекстов по хешу; seed; limit — первые N вопросов"},
+    "device": {"type": "string", "choices": list(DEVICES), "help": "cuda; cpu — только явно"},
+    "prediction_cache": {"type": "path|null", "help": "каталог кэша предсказаний (по умолчанию outputs/nir4/cache/<reader>)"},
+    "review": {"type": "object", "help": "пакет разбора: предел на группу, предел новых меток, семя порядка"},
+    "bootstrap": {"type": "object", "help": "интервалы: число перевыборок и семя"},
+    "min_free_disk_gb": {"type": "number", "min": 0, "help": "наименьшее свободное место перед долгими этапами, ГБ"},
+    "output": {"type": "path|null", "help": "каталог прогона внутри outputs/nir4/ (по умолчанию outputs/nir4/runs/<name>)"},
+}
+for _field, _default in DEFAULTS.items():
+    FIELDS[_field]["default"] = _default
+del _field, _default
+
+
+class SettingsError(ValueError):
+    def __init__(self, problems):
+        self.problems = list(problems)
+        super().__init__("файл настроек не прошёл проверку:\n" + "\n".join(f"- {p}" for p in self.problems))
+
+
+def show(value):
+    return json.dumps(value, ensure_ascii=False)
+
+
+def unknown(where, keys, known):
+    problems = []
+    for key in keys:
+        if key not in known:
+            near = difflib.get_close_matches(str(key), list(known), n=1)
+            hint = f"; возможно, имелось в виду `{near[0]}`" if near else f"; допустимые поля: {', '.join(known)}"
+            problems.append(f"неизвестное поле `{where}{key}`{hint}")
+    return problems
+
+
+def is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def integer(problems, field, value, low=None, high=None):
+    if not is_int(value):
+        problems.append(f"поле `{field}`: значение {show(value)} — нужно целое число")
+        return False
+    if (low is not None and value < low) or (high is not None and value > high):
+        span = f"от {low} до {high}" if high is not None else f"не меньше {low}"
+        problems.append(f"поле `{field}`: значение {value} — нужно целое {span}")
+        return False
+    return True
+
+
+def choice(problems, field, value, allowed, later=None):
+    if value in allowed:
+        return True
+    if later and value in later:
+        problems.append(f"поле `{field}`: {later[value]}")
+    else:
+        problems.append(f"поле `{field}`: значение {show(value)} — допустимо: {', '.join(allowed)}")
+    return False
+
+
+def merged(problems, field, value, default):
+    """A nested object merged over its default; unknown keys are problems."""
+    if not isinstance(value, dict):
+        problems.append(f"поле `{field}`: значение {show(value)} — нужен объект с полями {', '.join(default)}")
+        return copy.deepcopy(default)
+    problems.extend(unknown(f"{field}.", value, list(default)))
+    return {**copy.deepcopy(default), **{k: v for k, v in value.items() if k in default}}
+
+
+def inside(path_text, roots):
+    """The project-relative POSIX path if `path_text` is relative, has no '..' and lies under one of the roots."""
+    if not isinstance(path_text, str) or not path_text.strip():
+        return None
+    path = PurePosixPath(path_text.replace("\\", "/"))
+    if path.is_absolute() or re.match(r"^[A-Za-z]:", path_text) or ".." in path.parts:
+        return None
+    text = path.as_posix()
+    return text if any(text == r or text.startswith(r + "/") for r in roots) else None
+
+
+def check_strategies(problems, value):
+    if not isinstance(value, list) or not value:
+        problems.append(f"поле `strategies`: значение {show(value)} — нужен непустой список из "
+                        + ", ".join(search.STRATEGIES))
+        return value
+    for item in value:
+        choice(problems, "strategies", item, search.STRATEGIES)
+    if len(set(map(str, value))) != len(value):
+        problems.append(f"поле `strategies`: значение {show(value)} — стратегии повторяются")
+    return sorted(value, key=lambda s: search.STRATEGIES.index(s) if s in search.STRATEGIES else 99)
+
+
+def check_budgets(problems, value):
+    if not isinstance(value, list) or not value:
+        problems.append(f"поле `budgets`: значение {show(value)} — нужен непустой список целых чисел ≥ 1")
+        return
+    if not all(is_int(b) and b >= 1 for b in value):
+        problems.append(f"поле `budgets`: значение {show(value)} — каждый бюджет — целое число ≥ 1")
+    elif any(a >= b for a, b in zip(value, value[1:])):
+        problems.append(f"поле `budgets`: значение {show(value)} — бюджеты идут по возрастанию без повторов, "
+                        f"например {show(sorted(set(value)))}")
+
+
+def check_generator(problems, value):
+    generator = merged(problems, "generator", value, DEFAULTS["generator"])
+    for key, allowed in GENERATOR_CHOICES.items():
+        choice(problems, f"generator.{key}", generator[key], allowed)
+    families = generator["families"]
+    if not isinstance(families, list) or not families:
+        problems.append(f"поле `generator.families`: значение {show(families)} — нужен непустой список из "
+                        + ", ".join(FAMILIES))
+    else:
+        for family in families:
+            choice(problems, "generator.families", family, FAMILIES)
+        if len(set(map(str, families))) != len(families):
+            problems.append(f"поле `generator.families`: значение {show(families)} — семейства повторяются")
+        generator["families"] = sorted(families, key=lambda f: FAMILIES.index(f) if f in FAMILIES else 99)
+    guards = generator["guards"]
+    if not isinstance(guards, list):
+        problems.append(f"поле `generator.guards`: значение {show(guards)} — нужен список детекторов")
+    elif guards and not DETECTORS:
+        problems.append("поле `generator.guards`: детекторов пока нет — они появятся в задачах 10–13; оставьте []")
+    else:
+        for guard in guards:
+            choice(problems, "generator.guards", guard, DETECTORS)
+    return generator
+
+
+def normalize(value):
+    """The normalized settings of research/NIR4.md §4.2; SettingsError with every problem otherwise."""
+    if not isinstance(value, dict):
+        raise SettingsError([f"настройки — один JSON-объект, а не {type(value).__name__}"])
+    problems = unknown("", value, list(FIELDS))
+    for field, facts in FIELDS.items():
+        if facts.get("required") and field not in value:
+            problems.append(f"нет обязательного поля `{field}`")
+    result = {**copy.deepcopy(DEFAULTS), **{k: copy.deepcopy(v) for k, v in value.items() if k in FIELDS}}
+    if "schema" in value and value["schema"] != SCHEMA:
+        problems.append(f"поле `schema`: значение {show(value['schema'])} — нужно {show(SCHEMA)}")
+    if "name" in value and not (isinstance(value["name"], str) and NAME.fullmatch(value["name"])):
+        problems.append(f"поле `name`: значение {show(value['name'])} — строчные латинские буквы, цифры, «_», «.», «-», "
+                        "не длиннее 64 знаков, первым — буква или цифра")
+    model_ok = "model" in value and choice(problems, "model", value["model"], registry.model_names())
+    corpus_ok = "corpus" in value and choice(problems, "corpus", value["corpus"], list(registry.CORPORA))
+    if model_ok and corpus_ok:
+        ok, reason = registry.admitted(value["model"], value["corpus"])
+        if not ok:
+            problems.append(f"модель `{value['model']}` не допущена к корпусу `{value['corpus']}`: {reason}")
+    choice(problems, "kind", result["kind"], KINDS)
+    choice(problems, "chain_mode", result["chain_mode"], chain.MODES)
+    choice(problems, "profile", result["profile"], PROFILES, LATER_PROFILES)
+    result["strategies"] = check_strategies(problems, result["strategies"])
+    check_budgets(problems, result["budgets"])
+    integer(problems, "depth", result["depth"], 1, 4)
+    integer(problems, "depth_cap", result["depth_cap"], 1)
+    integer(problems, "seed", result["seed"], 0)
+    integer(problems, "k_int", result["k_int"], 2, 8)
+    params = merged(problems, "strategy_params", result["strategy_params"], DEFAULTS["strategy_params"])
+    for strategy, key in (("S1", "tries"), ("S4", "beam")):
+        params[strategy] = merged(problems, f"strategy_params.{strategy}", params[strategy],
+                                  DEFAULTS["strategy_params"][strategy])
+        integer(problems, f"strategy_params.{strategy}.{key}", params[strategy][key], 1)
+    result["strategy_params"] = params
+    result["generator"] = check_generator(problems, result["generator"])
+    choice(problems, "reader", result["reader"], registry.READERS)
+    sample = result["sample"] = merged(problems, "sample", result["sample"], DEFAULTS["sample"])
+    fraction = sample["fraction"]
+    if not (isinstance(fraction, (int, float)) and not isinstance(fraction, bool) and 0 < fraction <= 1):
+        problems.append(f"поле `sample.fraction`: значение {show(fraction)} — нужно число больше 0 и не больше 1")
+    if not (isinstance(sample["seed"], str) and sample["seed"]):
+        problems.append(f"поле `sample.seed`: значение {show(sample['seed'])} — нужна непустая строка")
+    if sample["limit"] is not None:
+        integer(problems, "sample.limit", sample["limit"], 1)
+    if choice(problems, "device", result["device"], DEVICES) and model_ok:
+        if result["device"] == "cuda" and not registry.needs_gpu(value["model"]):
+            problems.append('поле `device`: модель stub не использует GPU — укажите "device": "cpu"')
+    review = result["review"] = merged(problems, "review", result["review"], DEFAULTS["review"])
+    integer(problems, "review.cap_per_group", review["cap_per_group"], 1)
+    integer(problems, "review.new_labels_limit", review["new_labels_limit"], 1)
+    if not (isinstance(review["order_seed"], str) and review["order_seed"]):
+        problems.append(f"поле `review.order_seed`: значение {show(review['order_seed'])} — нужна непустая строка")
+    boot = result["bootstrap"] = merged(problems, "bootstrap", result["bootstrap"], DEFAULTS["bootstrap"])
+    integer(problems, "bootstrap.resamples", boot["resamples"], 1)
+    integer(problems, "bootstrap.seed", boot["seed"], 0)
+    free = result["min_free_disk_gb"]
+    if not (isinstance(free, (int, float)) and not isinstance(free, bool) and free >= 0):
+        problems.append(f"поле `min_free_disk_gb`: значение {show(free)} — нужно число ≥ 0")
+    if result["prediction_cache"] is None:
+        result["prediction_cache"] = f"{OUTPUT_ROOT}/cache/{result['reader']}"
+    else:
+        cache = inside(result["prediction_cache"], CACHE_ROOTS)
+        if cache is None:
+            problems.append(f"поле `prediction_cache`: значение {show(result['prediction_cache'])} — относительный путь "
+                            "внутри outputs/ или .cache/, без «..»")
+        result["prediction_cache"] = cache
+    if result["output"] is None:
+        if isinstance(value.get("name"), str):
+            result["output"] = f"{OUTPUT_ROOT}/runs/{value['name']}"
+    else:
+        output = inside(result["output"], [OUTPUT_ROOT])
+        if output is None or output == OUTPUT_ROOT:
+            problems.append(f"поле `output`: значение {show(result['output'])} — относительный путь внутри "
+                            f"{OUTPUT_ROOT}/, без «..»")
+        elif inside(output, [f"{OUTPUT_ROOT}/{d}" for d in RESERVED]):
+            problems.append(f"поле `output`: каталоги {', '.join(f'{OUTPUT_ROOT}/{d}/' for d in RESERVED)} заняты "
+                            "кэшем и журналами задач")
+        result["output"] = output
+    if problems:
+        raise SettingsError(problems)
+    return result
+
+
+def load(path):
+    """The normalized settings of a JSON file; SettingsError with the place of a syntax error."""
+    try:
+        text = Path(path).read_text(encoding="utf-8-sig")
+    except OSError as error:
+        raise SettingsError([f"файл настроек не читается: {error}"]) from None
+    except UnicodeDecodeError:
+        raise SettingsError(["файл настроек не в кодировке UTF-8"]) from None
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise SettingsError([f"ошибка JSON в строке {error.lineno}, столбце {error.colno}: {error.msg}"]) from None
+    return normalize(value)
+
+
+def settings_sha256(normalized):
+    """SHA-256 of the canonical normalized settings without `name` and `output` (research/NIR4.md §4.2)."""
+    return digest(canonical({k: v for k, v in normalized.items() if k not in ("name", "output")}))
+
+
+def deviations(normalized):
+    """Fields that differ from the defaults (the report lists them)."""
+    defaults = {**DEFAULTS, "prediction_cache": f"{OUTPUT_ROOT}/cache/{normalized['reader']}",
+                "output": f"{OUTPUT_ROOT}/runs/{normalized['name']}"}
+    return {k: normalized[k] for k in DEFAULTS if normalized[k] != defaults[k]}
+
+
+def output_dir(normalized):
+    return ROOT / normalized["output"]
