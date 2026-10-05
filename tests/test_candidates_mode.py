@@ -64,14 +64,29 @@ class FrozenEquivalenceTest(unittest.TestCase):
 
 class QualityExplanationTest(unittest.TestCase):
     def test_deferral_by_quality_check_drops_allow_explanation(self):
-        context = "Богиня Деметра имела также имя или титул матери ячменя."
-        source = {"context": context, "question": "Какая богиня носила имя или титул матери ячменя?",
-                  "answers": {"text": ["Деметра"], "answer_start": [7]}}
+        # «Лев»: readings of both kinds in the dictionary, so the casing rule of research/method.md §17 keeps its capital
+        # as before and the dictionary check of nir1/quality.py defers the text after an ALLOW of the generator.
+        context = "Лев жил в зоопарке Москвы в 1990 году."
+        source = {"context": context, "question": "Где жил лев?",
+                  "answers": {"text": ["в зоопарке Москвы"], "answer_start": [8]}}
         candidate = Generator().generate(source)["candidates"][0]
         self.assertEqual(candidate["pre_quality_decision"]["status"], "ALLOW")
         self.assertEqual(candidate["decision"]["status"], "DEFER")
         self.assertEqual(candidate["decision"]["reason_codes"], ["capitalization_conflict"])
         self.assertEqual(candidate["decision"]["explanations"], [EXPLANATIONS["capitalization_conflict"]])
+
+    def test_the_casing_patch_lowers_a_common_word_tagged_propn(self):
+        # The example of this test before the casing patch (PLAN_NIR4.md Задача 8): «Богиня» (PROPN, only common
+        # readings) kept its capital and was deferred by the dictionary check; now it is lowered with uncertain_capital.
+        context = "Богиня Деметра имела также имя или титул матери ячменя."
+        source = {"context": context, "question": "Какая богиня носила имя или титул матери ячменя?",
+                  "answers": {"text": ["Деметра"], "answer_start": [7]}}
+        candidate = Generator().generate(source)["candidates"][0]
+        self.assertEqual(candidate["pre_quality_decision"]["status"], "DEFER")
+        self.assertEqual(candidate["decision"]["status"], "DEFER")
+        self.assertIn("uncertain_capital", candidate["decision"]["reason_codes"])
+        self.assertNotIn("capitalization_conflict", candidate["decision"]["reason_codes"])
+        self.assertIn(" богиня ", candidate["context"])
 
 
 class AllCandidatesTest(unittest.TestCase):

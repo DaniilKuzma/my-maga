@@ -1405,6 +1405,60 @@
    "frozen_sha256": "51c62e346001516fc2cae6d88c4e59594bc7ac0c42c3f0b580dabcbb00c2f369",
    "revised_sha256": "0ade94a64e889baaba553ca4f6a7e4b59c5a3f11c843c272f0e28335e18a35fe",
    "reason": "семестр 4, PLAN_NIR4.md Задача 8 (решение пользователя 05.10.2026), отдельным коммитом до патча ядра: verify принимает изменённый манифест НИР-1 только как ровно зарегистрированные патчи ядра НИР-1 (nir1_manifest_problems): цепочка хешей от замороженного через записи nir1_patch в code_revision, последние записи addenda манифеста НИР-1 — post_freeze_patches этих патчей с теми же id, тегом, коммитом и файлами, без них файл даёт замороженный хеш; без зарегистрированного патча изменение по-прежнему сообщается"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Семестр 4, Задача 8",
+   "recorded_at_utc": "2026-10-05T13:42:36.188824+00:00",
+   "path": "scripts/audit_sberquad.py",
+   "frozen_sha256": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+   "revised_sha256": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+   "reason": "initial_word_case — the predicate of the casing rule of research/method.md §17.2 (the PROPN tag against the pymorphy3 dictionary); move_with_map lowers or keeps the formerly initial word by it; the casing rule trusted the PROPN tag of the parser: 41 of the 198 new defective moves of the review of NIR-3 (research/NIR3.md §30.5, §32.2); rule research/method.md §17, user decisions of 04.10.2026 and 05.10.2026",
+   "nir1_patch": {
+    "id": "recase_2026_10_05",
+    "tag": "nir3-frozen",
+    "tag_commit": "6ef28a285fe326daa30ce088ab8d8ca8a015e2ba",
+    "frozen_sha256": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+    "patched_sha256": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "nir1_manifest_sha256_before": "401aa240c8baf20c8c1da727980e82973976b31e594983104bd0fa2b3cdde632",
+    "nir1_manifest_sha256_after": "9934bac3c1de2fa4437b9072f8ac51c587886a6dd34b6a3bf63c923ced734bba"
+   }
+  },
+  {
+   "kind": "code_revision",
+   "task": "Семестр 4, Задача 8",
+   "recorded_at_utc": "2026-10-05T13:42:36.188824+00:00",
+   "path": "nir1/families.py",
+   "frozen_sha256": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c",
+   "revised_sha256": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+   "reason": "recase lowers or keeps the formerly initial word by initial_word_case, as move_with_map; the casing rule trusted the PROPN tag of the parser: 41 of the 198 new defective moves of the review of NIR-3 (research/NIR3.md §30.5, §32.2); rule research/method.md §17, user decisions of 04.10.2026 and 05.10.2026",
+   "nir1_patch": {
+    "id": "recase_2026_10_05",
+    "tag": "nir3-frozen",
+    "tag_commit": "6ef28a285fe326daa30ce088ab8d8ca8a015e2ba",
+    "frozen_sha256": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c",
+    "patched_sha256": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1_manifest_sha256_before": "401aa240c8baf20c8c1da727980e82973976b31e594983104bd0fa2b3cdde632",
+    "nir1_manifest_sha256_after": "9934bac3c1de2fa4437b9072f8ac51c587886a6dd34b6a3bf63c923ced734bba"
+   }
+  },
+  {
+   "kind": "code_revision",
+   "task": "Семестр 4, Задача 8",
+   "recorded_at_utc": "2026-10-05T13:42:36.188824+00:00",
+   "path": "nir1/generator.py",
+   "frozen_sha256": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+   "revised_sha256": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+   "reason": "additional_conditions gives uncertain_capital (DEFER) when the tag and the dictionary disagree on a formerly initial word that stops being first; MESSAGES explains the code; the casing rule trusted the PROPN tag of the parser: 41 of the 198 new defective moves of the review of NIR-3 (research/NIR3.md §30.5, §32.2); rule research/method.md §17, user decisions of 04.10.2026 and 05.10.2026",
+   "nir1_patch": {
+    "id": "recase_2026_10_05",
+    "tag": "nir3-frozen",
+    "tag_commit": "6ef28a285fe326daa30ce088ab8d8ca8a015e2ba",
+    "frozen_sha256": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+    "patched_sha256": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1_manifest_sha256_before": "401aa240c8baf20c8c1da727980e82973976b31e594983104bd0fa2b3cdde632",
+    "nir1_manifest_sha256_after": "9934bac3c1de2fa4437b9072f8ac51c587886a6dd34b6a3bf63c923ced734bba"
+   }
   }
  ]
 }

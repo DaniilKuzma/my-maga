@@ -22,6 +22,7 @@ MESSAGES = dict(engine.REASONS, **{
     "reference_group": "Перенос местоименной группы требует проверки отсылки",
     "discourse_marker": "Перенос затрагивает вводное слово или дискурсивный маркер",
     "uncertain_lowercase": "Нельзя надёжно отличить позиционную прописную букву от названия",
+    "uncertain_capital": "Метка разбора и словарь расходятся в том, имя ли бывшее первое слово; регистр требует проверки",
     "unusual_spacing": "Соединение группы требует изменения неподдерживаемых пробелов",
     "output_annotation": "После переноса ответ не прошёл повторную проверку границ",
     "subtree_disagreement": "Парсеры по-разному определяют состав переносимой группы; требуется проверка",
@@ -82,6 +83,22 @@ def decision(status, reasons):
             "explanations": [MESSAGES[r] for r in reasons] or defaults.get(status, [])}
 
 
+def moved_off_start(source, sent, tokens, candidate):
+    """Whether the first word of the sentence stops being first in the candidate (research/method.md §17.3), by its
+    character map: _positions of the families with their own T, else the map of move_with_map."""
+    positions = candidate.get("_positions")
+    if positions is None:
+        g = candidate["group"]
+        moved = engine.move_with_map(source["context"], g["start"], g["end"], candidate["destination_original_offset"],
+                                     sent["start"], tokens)
+        if moved is None:
+            return False
+        positions = moved[1]
+    text = candidate["context"]
+    first = next((i for i in range(sent["start"], len(text)) if not text[i].isspace()), None)
+    return positions.get(tokens[0]["start"]) != first
+
+
 def additional_conditions(source, parsed, check, candidate):
     """Hard exclusion and abstention reasons; no automatic text repair."""
     g = candidate["group"]
@@ -109,6 +126,9 @@ def additional_conditions(source, parsed, check, candidate):
             token = next((t for t in tokens if t["start"] == change["source_index"]), None)
             if not token or token["pos"] not in SAFE_LOWERCASE_POS:
                 uncertain.append("uncertain_lowercase")
+    # research/method.md §17: the parser tag and the dictionary disagree on the formerly initial word.
+    if tokens and engine.initial_word_case(tokens[0])[1] and moved_off_start(source, sent, tokens, candidate):
+        uncertain.append("uncertain_capital")
     text = source["context"]
     # The inherited mover handles one ASCII space. Defer unusual boundaries.
     for offset in {g["start"], g["end"], dest}:

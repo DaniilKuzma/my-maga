@@ -166,11 +166,27 @@ class SavedTest(unittest.TestCase):
     def test_migration_record_and_cache_of_this_environment(self):
         runs = json.loads(script.OUTPUT.read_text(encoding="utf8"))["runs"]
         first = runs[0]
-        self.assertEqual(first["fingerprint"], parse_cache.fingerprint())
+        # The fingerprint hashes scripts/audit_sberquad.py, the file of the parser. After a documented post-freeze patch
+        # of that file outside the parser (PLAN_NIR4.md Задача 8) the record is the fingerprint of the frozen file; the
+        # entries under it are the parses of this environment's parser (checked below), new parses go under the new one.
+        from nir1.parse_cache import parse_fingerprint
+        from scripts.main_experiment import MANIFEST, documented_patches
+        current = parse_cache.fingerprint()
+        patch = documented_patches(json.loads(MANIFEST.read_text(encoding="utf8"))).get("scripts/audit_sberquad.py")
+        if patch is not None and patch["patched_sha256"] == engine.digest((engine.ROOT / "scripts/audit_sberquad.py")
+                                                                           .read_bytes()):
+            from importlib.metadata import version
+            from natasha.data import NEWS_EMBEDDING, NEWS_MORPH, NEWS_SYNTAX
+            packages = {p: version(p) for p in ["natasha", "navec", "slovnet", "razdel", "numpy"]}
+            models = {Path(p).name: engine.digest(Path(p).read_bytes()) for p in [NEWS_EMBEDDING, NEWS_MORPH, NEWS_SYNTAX]}
+            self.assertEqual(current, parse_fingerprint(packages, models))  # the inputs of the fingerprint, as there
+            current = engine.digest(engine.canonical({"packages": packages, "models": models,
+                                                      "parser_code_sha256": patch["frozen_sha256"]}))
+        self.assertEqual(first["fingerprint"], current)
         self.assertGreater(first["migrated"], 0)
         self.assertEqual(first["unreadable"] + first["invalid"], 0)
         self.assertGreater(first["ratio"], 1)
-        cache = parse_cache.CompressedParseCache(mv.PARSE_CACHE, parse_cache.fingerprint())
+        cache = parse_cache.CompressedParseCache(mv.PARSE_CACHE, first["fingerprint"])
         parser = engine.Parser()
         rows = spaces.rows_of(spaces.DEV)[:5]
         found = 0

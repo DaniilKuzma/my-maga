@@ -7,6 +7,12 @@ from scripts import audit_sberquad as audit
 from scripts.check_qa_export import validate
 
 
+# research/method.md §17 (semester 4, PLAN_NIR4.md Задача 8): the patch of the casing rule lowers «Экспедицию» of D37
+# (PROPN, only common readings in the dictionary) and defers it with uncertain_capital. The expectation recorded in
+# data/diagnostic_cases.json (capital kept, capitalization_conflict) is the behaviour of the core before the patch.
+AFTER_CASING_PATCH = {"D37": {"status": "DEFER", "reason_codes": ["uncertain_lowercase", "uncertain_capital"]}}
+
+
 def diagnostic_cases():
     document = json.loads((audit.ROOT / "data/diagnostic_cases.json").read_text(encoding="utf8"))
     return [c for c in document["cases"] if c["family"] == "adverbial_clause_swap"]
@@ -46,12 +52,19 @@ class ClauseDiagnosticTest(unittest.TestCase):
                 self.assertEqual(blocked, expected["reason_codes"])
                 continue
             candidate = record["candidates"][0]
+            expected = AFTER_CASING_PATCH.get(case["id"], expected)
             self.assertEqual([candidate["decision"]["status"], candidate["decision"]["reason_codes"]],
                              [expected["status"], expected["reason_codes"]], case["id"])
             self.assertNotIn("punctuation_changes", candidate)  # the boundary comma moves, nothing is edited
             if len(case["states"]) > 1:
                 target = case["states"][1]
-                self.assertEqual(candidate["context"], target["text"])
+                if case["id"] in AFTER_CASING_PATCH:  # the same text with the formerly initial word lowered
+                    differing = [i for i, (a, b) in enumerate(zip(candidate["context"], target["text"])) if a != b]
+                    self.assertEqual(len(candidate["context"]), len(target["text"]))
+                    self.assertEqual(differing, [target["text"].index("Экспедицию")])
+                    self.assertEqual(candidate["context"][differing[0]], "э")
+                else:
+                    self.assertEqual(candidate["context"], target["text"])
                 self.assertEqual(candidate["answers"], {"text": [target["answer"]["text"]], "answer_start": [target["answer"]["start"]]})
                 self.assertEqual(validate(export(record, candidate)), 1)
 

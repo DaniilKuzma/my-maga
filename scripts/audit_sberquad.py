@@ -12,6 +12,7 @@ import hashlib
 from importlib.metadata import version
 import json
 from pathlib import Path
+from functools import lru_cache
 import re
 import sys
 
@@ -124,6 +125,39 @@ def subtree(tokens, head):
         ids = updated
 
 
+@lru_cache(maxsize=None)
+def dictionary_kind(word):
+    """'common' or 'proper' when every reading of the word known to the pymorphy3 dictionary is common, or every one is
+    proper (a grammeme Name, Surn, Patr, Geox, Orgn or Trad, nir1/quality.py::PROPER_TAGS as in nir1/casing.py); None
+    when the dictionary does not know the word or has readings of both kinds."""
+    from nir1.quality import PROPER_TAGS, analyzer
+    known = [p for p in analyzer().parse(word) if p.is_known]
+    proper = [bool(p.tag.grammemes & PROPER_TAGS) for p in known]
+    if known and not any(proper):
+        return "common"
+    if known and all(proper):
+        return "proper"
+    return None
+
+
+def initial_word_case(token):
+    """(lower, uncertain) for a formerly initial word that stops being first (research/method.md §17.2). An acronym or
+    a word of fewer than two letters: as before (lowered unless PROPN or an acronym). PROPN with only common readings in
+    the dictionary: lowered, uncertain. No PROPN tag with only proper readings: the capital kept, uncertain. Otherwise
+    as before. `uncertain` gives the code uncertain_capital (nir1/generator.py::additional_conditions)."""
+    text, propn = token["text"], token["pos"] == "PROPN"
+    acronym = len(text) > 1 and text.isupper()
+    before = not propn and not acronym
+    if acronym or sum(ch.isalpha() for ch in text) < 2:
+        return before, False
+    kind = dictionary_kind(text)
+    if propn and kind == "common":
+        return True, True
+    if not propn and kind == "proper":
+        return False, True
+    return before, False
+
+
 def move_with_map(text, begin, end, destination, sent_start, sentence_tokens):
     """Move exact text with character provenance; only boundary spaces are rebuilt."""
     if begin <= destination <= end:
@@ -140,14 +174,13 @@ def move_with_map(text, begin, end, destination, sent_start, sentence_tokens):
     rest = source[:cut_start] + source[cut_end:]
     at = destination - (cut_end - cut_start if destination > cut_end else 0)
     result = rest[:at] + group + [(" ", None)] + rest[at:]
-    # Lowercase a formerly initial common word; preserve proper names/acronyms.
+    # Lower or keep a formerly initial word by the casing rule (initial_word_case, research/method.md §17).
     old_first = sentence_tokens[0]
     new_first_origin = next((origin for ch, origin in result[sent_start:] if not ch.isspace()), None)
     capitalization = []
     for j, (ch, origin) in enumerate(result):
         if origin == old_first["start"] and new_first_origin != origin:
-            acronym = len(old_first["text"]) > 1 and old_first["text"].isupper()
-            if old_first["pos"] != "PROPN" and not acronym:
+            if initial_word_case(old_first)[0]:
                 lower = ch.lower()
                 if len(lower) == 1 and lower != ch:
                     result[j] = (lower, origin)

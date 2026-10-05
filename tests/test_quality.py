@@ -13,13 +13,20 @@ class QualityTests(unittest.TestCase):
         cls.generator = Generator()
 
     def test_mistagged_common_title_is_deferred_without_rewriting_text(self):
+        # Before the casing patch (PLAN_NIR4.md Задача 8, research/method.md §17) the title tagged PROPN kept its
+        # capital, the generator allowed the move and this dictionary check deferred it. Now the generator lowers it
+        # itself and defers with uncertain_capital; the text is the baseline with that one letter lowered. The deferral
+        # by the dictionary check after an ALLOW is tested in tests/test_candidates_mode.py (QualityExplanationTest).
         r = self.generator.generate(self.records[57412]["source"])
         c = r["candidates"][0]
-        self.assertEqual(c["pre_quality_decision"]["status"], "ALLOW")
+        self.assertEqual(c["pre_quality_decision"]["status"], "DEFER")
         self.assertEqual(c["decision"]["status"], "DEFER")
         self.assertEqual(r["decision"]["status"], "DEFER")
-        self.assertIn("capitalization_conflict", c["decision"]["reason_codes"])
-        self.assertEqual(c["context"], self.records[57412]["baseline_candidates"][0]["context"])
+        self.assertIn("uncertain_capital", c["decision"]["reason_codes"])
+        baseline = self.records[57412]["baseline_candidates"][0]["context"]
+        differing = [i for i, (a, b) in enumerate(zip(c["context"], baseline)) if a != b]
+        self.assertEqual((len(c["context"]), len(differing)), (len(baseline), 1))
+        self.assertEqual(c["context"][differing[0]], baseline[differing[0]].lower())
 
     def test_relative_clause_left_outside_the_subtree_is_detected(self):
         r = self.generator.generate(self.records[22868]["source"])

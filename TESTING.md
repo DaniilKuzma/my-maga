@@ -302,4 +302,14 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir4_equivalence.py compare   # -> outputs/nir4/equivalence.json
 ```
 
+**Патч правила регистра ядра НИР-1** (Задача 8, `research/method.md` §17; тег состояния до патча — `nir3-frozen`):
+
+```powershell
+.venv\Scripts\python.exe scripts/nir4_patch.py before       # только на нетронутом ядре: демонстрации и dev S2 «до», проверка способа повторного вывода 748 состояний
+.venv\Scripts\python.exe scripts/nir4_patch.py regression   # после патча: 748 состояний (41 / 707), демонстрации и dev, этап test на sberquad_val_eval -> outputs/nir4/recase/regression.json
+.venv\Scripts\python.exe scripts/nir4_patch.py register     # один раз: post_freeze_patches в манифесте НИР-1, code_revision в манифестах НИР-2, дополнения и НИР-3
+```
+
+После патча кэш разборов пишется под новым отпечатком: он хеширует `scripts/audit_sberquad.py`, где лежит и разборщик; первый прогон на корпусе разбирает тексты заново. `main_experiment.py verify --canary` сообщает «canary decisions differ» — это записанное следствие патча (`NIR4.md` §12); шесть проверок его не запускают.
+
 Тесты семестра 4 — `tests/test_nir4_*.py`; они работают на демонстрационном корпусе с подставной моделью, без GPU и без сети.

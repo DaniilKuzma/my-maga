@@ -1,0 +1,89 @@
+{
+ "checkpoint": {
+  "part": "metrics"
+ },
+ "code": {
+  "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+  "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+  "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+  "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+  "nir2/runner.py": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+  "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+  "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+  "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+  "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+  "nir4/pipeline.py": "5abf2bcddc03750bfaa47904baef73070a935073b62f8f27cd8af2c31ec8b1c4",
+  "nir4/registry.py": "cbd997fa5fad09e99968b936c1302200160e0490ff4eaeb0263884b9dcf9f1c2",
+  "nir4/settings.py": "c1a0709561b13b7aa8f3349b20d3cf693083b68e26180e760e559a820dfc75c0",
+  "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+  "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
+  "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+ },
+ "counts": {
+  "build_errors": 5,
+  "layers": {
+   "ALLOW": 676,
+   "B": 5035,
+   "DEFER": 666
+  },
+  "source_correct": {
+   "ALLOW": 368,
+   "B": 3082,
+   "DEFER": 404
+  },
+  "source_pairs": 3139,
+  "source_questions": 3139,
+  "suite_pairs": 6796,
+  "tests": 5035,
+  "violations": {
+   "ALLOW": 13,
+   "B": 288,
+   "DEFER": 17
+  }
+ },
+ "device": {
+  "cudnn": 92400,
+  "device": "cuda",
+  "driver": "610.62",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "torch": "2.14.0+cu130",
+  "torch_cuda": "13.0"
+ },
+ "finished_utc": "2026-10-05T13:30:23+00:00",
+ "gpu_before": {
+  "driver": "610.62",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "memory_free_mib": 11526,
+  "memory_total_mib": 12282,
+  "memory_used_mib": 756,
+  "processes": 22,
+  "utilization_percent": 8
+ },
+ "inputs": {
+  "outputs/nir2/models/mbert_squad1/model.json": "61714cfd253c6e5182073a89fafbeac797d4255cb2a9be3d6ff39e3e28eb57c7",
+  "outputs/nir4/recase/test_after/generate/checker.json": "d8aa711ceafcb3bbed8bfad0dd4f55ed360b7042efd176bcb8d4a40435d6e0c9",
+  "outputs/nir4/recase/test_after/generate/input.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+  "outputs/nir4/recase/test_after/generate/run.allowed.jsonl": "7114d2fec183a58cf2fe262175ca44b1dff0b5117c0993a9daee431fe4c86e27",
+  "outputs/nir4/recase/test_after/generate/run.jsonl": "6bd82cc5e4b3ab15a1475b52884c11d12bd208d83b279700e95074eb14d26aac",
+  "outputs/nir4/recase/test_after/generate/run.manifest.json": "2c70897ee2b8b958640013a0d6a6025661f2599290963a5da6e28eeb482d6f54"
+ },
+ "outputs": {
+  "outputs/nir4/recase/test_after/test/metrics.json": "55a134b2e3a0ad1d9892298ab4760a434d740680cb0e83ad092cddacfaef7adf",
+  "outputs/nir4/recase/test_after/test/run/predictions.jsonl": "b0f5dab5af482ece005b19e6e446c9af0ceb3b3ad34e147fcd5617b05f3f4668",
+  "outputs/nir4/recase/test_after/test/sources/predictions.jsonl": "1be5776712120c18c4d7ca9bda8c7d04013d3844f6ebf4fcc409fc32f3a7a0bb",
+  "outputs/nir4/recase/test_after/test/suite.json": "fc0ba1dc332dd1f4d6cdf80794d645933e5649f2e0129ac4c14bcc0495eb0037",
+  "outputs/nir4/recase/test_after/test/suite.jsonl": "57c74b7634e34bb1f96ac22d4eed1b4f15cdbce5024dabdc2114bafa3632eb88"
+ },
+ "progress": {
+  "done": 9935,
+  "total": 9935
+ },
+ "run": "recase_after",
+ "schema": "nir4_stage",
+ "seconds": 40.04,
+ "settings_sha256": "2006f95a1611dd2149da1939283c928569c14e1c5692252ac55328bd7ebeebb0",
+ "stage": "test",
+ "started_utc": "2026-10-05T13:29:43+00:00",
+ "status": "complete"
+}

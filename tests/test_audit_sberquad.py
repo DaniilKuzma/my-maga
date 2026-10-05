@@ -6,7 +6,7 @@ import unittest
 from razdel import tokenize, sentenize
 
 from scripts.audit_sberquad import (
-    ROOT, REVISION, attach_review, canonical, decisions, digest, move_with_map,
+    ROOT, REVISION, attach_review, canonical, decisions, digest, initial_word_case, move_with_map,
     select_rows, source_disposition, temporal_group, transfer_answer, validate_answer,
 )
 
@@ -180,9 +180,16 @@ class SavedCorpusIntegrity(unittest.TestCase):
         self.assertEqual(sum(r["input_check"]["status"] == "DEFER" for r in self.records), 9)
 
     def test_complete_reviews_and_hashes(self):
+        # the script that made the records is the frozen one; after a documented post-freeze patch of it (PLAN_NIR4.md
+        # Задача 8) the records keep the hash of the frozen file
+        from scripts.main_experiment import MANIFEST, documented_patches
+        script = digest((ROOT / "scripts/audit_sberquad.py").read_bytes())
+        patch = documented_patches(json.loads(MANIFEST.read_text(encoding="utf8"))).get("scripts/audit_sberquad.py")
+        if patch is not None and patch["patched_sha256"] == script:
+            script = patch["frozen_sha256"]
         for record in self.records:
             self.assertEqual(record["source_sha256"], digest(canonical(record["source"])))
-            self.assertEqual(record["provenance"]["script_sha256"], digest((ROOT / "scripts/audit_sberquad.py").read_bytes()))
+            self.assertEqual(record["provenance"]["script_sha256"], script)
             self.assertEqual(record["provenance"]["reviews_sha256"], digest((ROOT / "research/sberquad_reviews.json").read_bytes()))
             self.assertEqual(record["analytical_review"]["status"], "ASSISTANT_PRELIMINARY")
             self.assertFalse(record["analytical_review"]["independent"])
@@ -192,6 +199,7 @@ class SavedCorpusIntegrity(unittest.TestCase):
                 self.assertEqual(c["analytical_review"]["context_sha256"], c["context_sha256"])
 
     def test_operation_reconstruction_and_unchanged_other_sentences(self):
+        patched = 0
         for r in self.records:
             source = r["source"]["context"]
             for c in r["candidates"]:
@@ -201,11 +209,20 @@ class SavedCorpusIntegrity(unittest.TestCase):
                                       c["destination_original_offset"], sent["start"], tokens)
                 self.assertIsNotNone(moved)
                 text, mapping, _ = moved
-                self.assertEqual(text, c["context"])
+                if text != c["context"]:
+                    # the casing patch of PLAN_NIR4.md Задача 8 (research/method.md §17): the formerly initial word,
+                    # tagged PROPN with only common readings, is lowered now; nothing else may differ
+                    differing = [i for i, (a, b) in enumerate(zip(text, c["context"])) if a != b]
+                    self.assertEqual((len(text), differing), (len(c["context"]), [mapping[tokens[0]["start"]]]))
+                    self.assertEqual(initial_word_case(tokens[0]), (True, True))
+                    patched += 1
                 self.assertTrue(text.startswith(source[:sent["start"]]))
                 self.assertTrue(text.endswith(source[sent["stop"]:]))
                 answer = r["source"]["answers"]
-                self.assertEqual(transfer_answer(text, mapping, answer["answer_start"][0], answer["text"][0]), c["answer"])
+                moved_answer = transfer_answer(text, mapping, answer["answer_start"][0], answer["text"][0])
+                self.assertEqual({**moved_answer, "text": moved_answer.get("text", "").lower()},
+                                 {**c["answer"], "text": c["answer"].get("text", "").lower()})
+        self.assertLessEqual(patched, 1)  # «Писал» of the pilot corpus
 
     def test_pinned_source_records_preserved_exactly(self):
         cache = ROOT / f".cache/sberquad-audit/train-{REVISION}.parquet"

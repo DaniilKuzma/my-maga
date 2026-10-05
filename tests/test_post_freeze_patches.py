@@ -58,7 +58,11 @@ class VerifyTest(unittest.TestCase):
     def test_documented_patches_are_accepted(self):
         self.assertEqual(experiment.verify(), [])
         patches = experiment.documented_patches(self.document)
-        self.assertEqual(set(patches), {"scripts/generate_qa.py", "nir1/inputs.py"})
+        # the two edge-case fixes of Задача 9а, then the casing patch of semester 4 (PLAN_NIR4.md Задача 8)
+        expected = {"scripts/generate_qa.py", "nir1/inputs.py"}
+        if any(a.get("patch_id") == "recase_2026_10_05" for a in self.document["addenda"]):
+            expected |= {"scripts/audit_sberquad.py", "nir1/families.py", "nir1/generator.py"}
+        self.assertEqual(set(patches), expected)
         for path, patch in patches.items():
             self.assertEqual(patch["frozen_sha256"], self.document["frozen"]["code_sha256"][path])
             self.assertEqual(patch["patched_sha256"], digest((ROOT / path).read_bytes()))

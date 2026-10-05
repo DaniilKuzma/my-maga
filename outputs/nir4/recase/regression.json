@@ -1,0 +1,5080 @@
+{
+ "schema": "nir4_recase_regression",
+ "task": "Семестр 4, Задача 8",
+ "patch_id": "recase_2026_10_05",
+ "tag": "nir3-frozen",
+ "tag_commit": "6ef28a285fe326daa30ce088ab8d8ca8a015e2ba",
+ "rule": "research/method.md §17",
+ "patched_files": {
+  "scripts/audit_sberquad.py": {
+   "frozen_sha256": "55d9eea6710fa6232e8b361526dc6bf80e4da01f7b732bcb69a48cd102343d66",
+   "patched_sha256": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1"
+  },
+  "nir1/families.py": {
+   "frozen_sha256": "43f3e31a06ca17bed0b4daff9c0b733a384c7d24fe84ae93f305a6059add115c",
+   "patched_sha256": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4"
+  },
+  "nir1/generator.py": {
+   "frozen_sha256": "6265bbe419e76ad477543ae56e5199c6e409467184ec42ed8cd74440135973c9",
+   "patched_sha256": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89"
+  }
+ },
+ "acceptance": {
+  "criterion": "the 41 casing errors gone (the word lowered or its capital kept) or their step DEFER; the 707 other states unchanged (PLAN_NIR4.md, Задача 8)",
+  "casing_fixed": "23 / 41",
+  "unchanged_kept": "697 / 707",
+  "accepted": false
+ },
+ "regression_set": {
+  "casing_states": 41,
+  "casing_fixed": 23,
+  "casing_fixed_by_kind_and_status": {
+   "capital_inside|ALLOW": 5,
+   "capital_inside|DEFER": 18
+  },
+  "casing_not_fixed_reasons": {
+   "capital_inside: PROPN, unknown to the dictionary: the rule keeps the behaviour before the patch": 6,
+   "capital_inside: no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch": 1,
+   "lower_name: no PROPN tag, only common readings: the rule keeps the behaviour before the patch": 2,
+   "lower_name: no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch": 9
+  },
+  "unchanged_changed_kinds": {
+   "step records only": 1,
+   "text case": 9
+  },
+  "casing_only_fixed": 17,
+  "unchanged_states": 707,
+  "unchanged_kept": 697,
+  "unchanged_changed": [
+   {
+    "review_item": null,
+    "corpus": "sberquad_train_free",
+    "state_id": "1f97fb5d65b520e68d05d0fb25977ee11d485674ac8b9a2b40ff003d3167462d",
+    "label": "ambiguous",
+    "first_defective_move": null,
+    "changes": {
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        17,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ]
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        17,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "review_item": "N0484",
+    "corpus": "sberquad_train_free",
+    "state_id": "fd906a9c6435225f6f0889c8f79291963af25902ad988105fd09fa00995560b5",
+    "label": "defective_move",
+    "first_defective_move": 2,
+    "changes": {
+     "R2|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        515,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 3,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         507
+        ],
+        "lowered_before": []
+       }
+      ]
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        515,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 3,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         507
+        ],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "review_item": "N0341",
+    "corpus": "sberquad_train_free",
+    "state_id": "fddd5c8f7edf0e3aa37366fd45ff493fcd525707f111a87c1c7ca9cc947183b5",
+    "label": "defective_move",
+    "first_defective_move": 2,
+    "changes": {
+     "R2|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        515,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 3,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         507
+        ],
+        "lowered_before": []
+       }
+      ]
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        515,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 3,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         507
+        ],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "review_item": "N0328",
+    "corpus": "sberquad_val_eval",
+    "state_id": "4479923a71ec8957c1d1f662f5a613bf94e85bf118377c49847e287495a38ce8",
+    "label": "sound",
+    "first_defective_move": null,
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        39,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "review_item": "N0445",
+    "corpus": "sberquad_val_eval",
+    "state_id": "783d0d8cdfc474f7f8f530dcec958678615c271397a67500723e5bca6b4ea82d",
+    "label": "sound",
+    "first_defective_move": null,
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        39,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "review_item": "N0162",
+    "corpus": "sberquad_val_eval",
+    "state_id": "cc281da29bda732f27418cec6bad982387b7718db729fa62d46c05a012184db9",
+    "label": "defective_move",
+    "first_defective_move": 1,
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        39,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 2,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "review_item": null,
+    "corpus": "xquad_ru",
+    "state_id": "059f0d1a4dc1608e013d6e8a03ae320378806ac7dccbf311823ab4af1b14e01e",
+    "label": "defective_move",
+    "first_defective_move": 1,
+    "changes": {
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        22,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ]
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        22,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "review_item": "N0366",
+    "corpus": "xquad_ru",
+    "state_id": "0be7ae0e236c87f72e90ef086e7909b4882aee41f190ee4bfb763e9002b2a6b6",
+    "label": "sound",
+    "first_defective_move": null,
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       },
+       {
+        "step": 2,
+        "generator_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [],
+        "codes_removed": [],
+        "lowered_now": [],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "review_item": null,
+    "corpus": "xquad_ru",
+    "state_id": "273c6c3f07dde252b9e24b607f999e8fa86f12eb4bc933697c343a60dc4393d6",
+    "label": "sound",
+    "first_defective_move": null,
+    "changes": {
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        383,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         337
+        ],
+        "lowered_before": []
+       }
+      ]
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        383,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         337
+        ],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "review_item": null,
+    "corpus": "xquad_ru",
+    "state_id": "92e8b585bc28fd27092dd8d0a5821f0876704f0c26353dbc2c197039546361a5",
+    "label": "ambiguous",
+    "first_defective_move": null,
+    "changes": {
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        75,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         56
+        ],
+        "lowered_before": []
+       }
+      ]
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        75,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         56
+        ],
+        "lowered_before": []
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "casing": [
+   {
+    "review_item": "N0578",
+    "corpus": "sberquad_train_free",
+    "state_id": "08f6c18e6d7ff1da25fd9f6f09d217ee9214419270f9707c5c0ecae96bd6ee1c",
+    "kind": "capital_inside",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R1|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R1|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "PROPN, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0534",
+    "corpus": "sberquad_train_free",
+    "state_id": "1698a5652a01d854043ca4335eeba8d2dc726246699f147e3d2f7ded2108d2e4",
+    "kind": "capital_inside",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        506,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 2,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "parser_disagreement",
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         494
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0458",
+    "corpus": "sberquad_train_free",
+    "state_id": "1fa873f919eea189fb08291301ce83bfa1a157a41c0e8a45f563028ef69d72a8",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R1|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        483,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         479
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        483,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         479
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0530",
+    "corpus": "sberquad_train_free",
+    "state_id": "2aef5a0f9d89268c2076948e66d8f15ead45174959f0707ec3fada6da825850e",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       },
+       {
+        "step": 2,
+        "generator_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [],
+        "codes_removed": [],
+        "lowered_now": [],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0030",
+    "corpus": "sberquad_train_free",
+    "state_id": "468e4d51f2f3ba758e74673d8b40d1b7e584c5040ddaea5974a52fca0e0da72f",
+    "kind": "capital_inside",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        122,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 2,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "parser_disagreement",
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         103
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0567",
+    "corpus": "sberquad_train_free",
+    "state_id": "4910774a77fdcf2f90941f8dddb30d33980c0117c61bee3650cbc28c934a2e74",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "ALLOW",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R1|P-base": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R1|P-strict": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R1|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-base": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-strict": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R1|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        220,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         180
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R1|P-strict": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        220,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         180
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        220,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         180
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        220,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         180
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-strict": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        220,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         180
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        220,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         180
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0151",
+    "corpus": "sberquad_train_free",
+    "state_id": "4ee42cfb8a7c99067dc6bdf522b6265a5fb429821b2e128879641a5c43b75ada",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         459
+        ],
+        "lowered_before": []
+       },
+       {
+        "step": 2,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [],
+        "codes_removed": [],
+        "lowered_now": [],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0387",
+    "corpus": "sberquad_train_free",
+    "state_id": "61a2a658e6e0cd7557e3fcde3df72ee899a5fd5e1695582b64a2c016cef9095c",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        15,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0426",
+    "corpus": "sberquad_train_free",
+    "state_id": "6700b5360df4557afa9b803a6d8b1fc5b8a5269d7bf29e94025445dbdded3d31",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        33,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0246",
+    "corpus": "sberquad_train_free",
+    "state_id": "7136adb8c58ea451cef57bfe865a22619b8bbf37917a2075266d28188150131e",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        33,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0183",
+    "corpus": "sberquad_train_free",
+    "state_id": "808b9088798b435c854d4702cf90c6324a9271fd272f8c6cc03cd17b84356445",
+    "kind": "lower_name",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": false,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, only common readings: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0164",
+    "corpus": "sberquad_train_free",
+    "state_id": "8322e2efb78c3f6275a55db3db6b827b1d5ff8029952496859f50046f004a1a0",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        53,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0356",
+    "corpus": "sberquad_train_free",
+    "state_id": "84e8955e41d6dfab1cc1dcfeb7381538fd1128af272fe178a93cc28515666ca1",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "ALLOW",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R1|P-base": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R1|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-base": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R1|P-base": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     },
+     "R1|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-base": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "PROPN, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0144",
+    "corpus": "sberquad_train_free",
+    "state_id": "99d241b4e6d8fcd76c4a9e1f408d949cfc7ee80f9b1529656d389e0aeff61efd",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        491,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         459
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0057",
+    "corpus": "sberquad_train_free",
+    "state_id": "9c13b6c1795a5adfe153d633c2f44ce260a357719687b096949a4b3456f54dea",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        33,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0112",
+    "corpus": "sberquad_train_free",
+    "state_id": "abeb524cbcf51617e78122cfd94f8e4c92b4f865f0f519b9e8fb30cb69cd8f36",
+    "kind": "capital_inside",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        77,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 2,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         51
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0103",
+    "corpus": "sberquad_train_free",
+    "state_id": "d23e5c7ef5a97846496313ff20955568f34016e836340ee0191cb37afe252ae7",
+    "kind": "capital_inside",
+    "step": 3,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        122,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 3,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "parser_disagreement",
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         103
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0266",
+    "corpus": "sberquad_val_eval",
+    "state_id": "23360815a4430bfee437a112df6cb49adc2f1bde315fa8ebbd9ff7f8d25dff8c",
+    "kind": "capital_inside",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        402,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 2,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         352
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0019",
+    "corpus": "sberquad_val_eval",
+    "state_id": "57bd90739a490f36d9f0a96c874ea7eb82c9b5435f472e6dac14aafe1ab3da5c",
+    "kind": "capital_inside",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        24,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 2,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         0
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0404",
+    "corpus": "sberquad_val_eval",
+    "state_id": "7d0c7a157a95d449b4037c2056edae121eec08d97b4c7d3a7b98b5af6bc8b9b4",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "ALLOW",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R1|P-base": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R1|P-strict": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R1|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-base": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-strict": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R1|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        103,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         94
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R1|P-strict": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        103,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         94
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        103,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         94
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        103,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         94
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-strict": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        103,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         94
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        103,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         94
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0431",
+    "corpus": "sberquad_val_eval",
+    "state_id": "ab179f3a6a1efc4674d94d313adbdd98ae2d926ae5c19f6fa34e2d294a09662b",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "ALLOW",
+    "other_defect": true,
+    "fixed": true,
+    "combos": {
+     "R1|P-base": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R1|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-base": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R1|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        739,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         719
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        739,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         719
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        739,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         719
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        739,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         719
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0409",
+    "corpus": "xquad_ru",
+    "state_id": "1674960af5b4fd223fd77d31506787ef33a99b2907564c3d57bb114b5db84b63",
+    "kind": "lower_name",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R1|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R1|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0095",
+    "corpus": "xquad_ru",
+    "state_id": "1871d0b11ddf74890622bcbd0b3d9e9096794b9904aa22e5e0fb9aff10ddf546",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "ALLOW",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R1|P-base": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R1|P-strict": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R1|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-base": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-strict": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R1|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        1135,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         1121
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R1|P-strict": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        1135,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         1121
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        1135,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         1121
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-base": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        1135,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         1121
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-strict": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        1135,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         1121
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        1135,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         1121
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0582",
+    "corpus": "xquad_ru",
+    "state_id": "1f36f67b30a80e2c55260e99b79ad9938eb8f21d02c71ac5d49a041807374095",
+    "kind": "lower_name",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R1|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R1|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0345",
+    "corpus": "xquad_ru",
+    "state_id": "313911fbd4e5d47ab0abf2c9e639eb91fd9fefd8196013af4096c5fa21fe98cf",
+    "kind": "lower_name",
+    "step": 3,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0334",
+    "corpus": "xquad_ru",
+    "state_id": "48a48d8340972e3b95136b7836c8f9661c67ee23e818f6e2d8cb851c509ebbc0",
+    "kind": "lower_name",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R1|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R1|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0552",
+    "corpus": "xquad_ru",
+    "state_id": "4c56efbc0da22c3fe249981f0b2351a7c595fccd3dcd33a25cee1115d3dad513",
+    "kind": "capital_inside",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": false,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "PROPN, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0123",
+    "corpus": "xquad_ru",
+    "state_id": "523e0cbf6346e8fe81abc101c78addf6ec2bf217ddf966da7dd84df3cb6e5b54",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "ALLOW",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R2|P-base": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-strict": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R2|P-base": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-strict": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "PROPN, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0405",
+    "corpus": "xquad_ru",
+    "state_id": "5ce48d4f6689b8488e3f45b455c27df607d5d00dddecd74cf8ad645ad2bf62cf",
+    "kind": "lower_name",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, only common readings: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0240",
+    "corpus": "xquad_ru",
+    "state_id": "8d3caccf701d932cd1fdf3f0efe85cd5342dcbad7ad4f93c1525ce384447e18e",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R1|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R1|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        349,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         316
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     },
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        349,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         316
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0053",
+    "corpus": "xquad_ru",
+    "state_id": "945671403989034c8e4e48d01363e5808ad9250b451a03175545863e82cabbdb",
+    "kind": "lower_name",
+    "step": 3,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": false,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0280",
+    "corpus": "xquad_ru",
+    "state_id": "9ea2326f82f1e278b7cf80fd367a2e24713a7fbb26d465873ab86613fed8753a",
+    "kind": "capital_inside",
+    "step": 2,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        519,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 2,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         507
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0393",
+    "corpus": "xquad_ru",
+    "state_id": "a9a3a550fb624fce42c42bfd1467780425ec6b5bef2f5245be3dd67ef92556d3",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "ALLOW",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R1|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R1|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "PROPN, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0142",
+    "corpus": "xquad_ru",
+    "state_id": "bf09beb4718e1825abf41ca0aaa48f454101c3416091d158287f84c32f1d9fff",
+    "kind": "lower_name",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R1|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R1|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0147",
+    "corpus": "xquad_ru",
+    "state_id": "d7b897454a8ce35bf3ac5061e3f4f12cfb3bb64fccd662ed8f3c8f85b95d52aa",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "ALLOW",
+    "other_defect": true,
+    "fixed": false,
+    "combos": {
+     "R1|P-base": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R1|P-strict": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R1|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-base": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-strict": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R1|P-base": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PUNCT",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R1|P-strict": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PUNCT",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R1|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PUNCT",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-base": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PUNCT",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-strict": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PUNCT",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PUNCT",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0150",
+    "corpus": "xquad_ru",
+    "state_id": "d8dc8964a2f6eda7478e17bfc9beb74cc980ff5d1decb9dd3df97b4a2f859971",
+    "kind": "lower_name",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R1|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     },
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R1|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     },
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "ADJ",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0315",
+    "corpus": "xquad_ru",
+    "state_id": "db8ebb8484517106df75474027cf65d354f19e13bfc1174fde677375f1fea8a3",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": false,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        67,
+        "lowered"
+       ],
+       [
+        173,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         56
+        ],
+        "lowered_before": []
+       },
+       {
+        "step": 3,
+        "generator_status": [
+         "DEFER",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [
+         "capitalization_conflict"
+        ],
+        "lowered_now": [
+         168
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0599",
+    "corpus": "xquad_ru",
+    "state_id": "dfac1622192f91a315da2cc97f19588b52bd4a77c78ad553743c6013cc1ddad3",
+    "kind": "lower_name",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": false,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "X",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0592",
+    "corpus": "xquad_ru",
+    "state_id": "f18d5ce419087d5336f41cd7ac7b6d36e9e9cc6233d7e5493615d277ec56381a",
+    "kind": "capital_inside",
+    "step": 1,
+    "generator_status_before": "ALLOW",
+    "other_defect": false,
+    "fixed": true,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": true,
+      "step_deferred": true,
+      "fixed": true
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": false,
+      "derived": true,
+      "state_id_changed": true,
+      "case_changes": [
+       [
+        1135,
+        "lowered"
+       ]
+      ],
+      "steps": [
+       {
+        "step": 1,
+        "generator_status": [
+         "ALLOW",
+         "DEFER"
+        ],
+        "profile_status": [
+         "ALLOW",
+         "ALLOW"
+        ],
+        "codes_added": [
+         "uncertain_capital",
+         "uncertain_lowercase"
+        ],
+        "codes_removed": [],
+        "lowered_now": [
+         1121
+        ],
+        "lowered_before": []
+       }
+      ],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": "common",
+       "known": true,
+       "lower": true,
+       "uncertain_capital": true
+      }
+     }
+    }
+   },
+   {
+    "review_item": "N0254",
+    "corpus": "xquad_ru",
+    "state_id": "f33c3917035224070f87cc92aa1e406087f43833b8bee12d5a1c76ada10d363d",
+    "kind": "capital_inside",
+    "step": 2,
+    "generator_status_before": "ALLOW",
+    "other_defect": false,
+    "fixed": false,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "PROPN",
+       "dictionary": null,
+       "known": false,
+       "lower": false,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "PROPN, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   },
+   {
+    "review_item": "N0532",
+    "corpus": "xquad_ru",
+    "state_id": "f8a80ab4436083ab77af1a4060acb17241ea39a668abc083fec1e51636594c02",
+    "kind": "lower_name",
+    "step": 1,
+    "generator_status_before": "DEFER",
+    "other_defect": true,
+    "fixed": false,
+    "combos": {
+     "R2|P-wide": {
+      "case_fixed_at_step": false,
+      "step_deferred": false,
+      "fixed": false
+     }
+    },
+    "changes": {
+     "R2|P-wide": {
+      "same": true,
+      "derived": true,
+      "state_id_changed": false,
+      "case_changes": [],
+      "steps": [],
+      "casing_step_word": {
+       "pos": "X",
+       "dictionary": null,
+       "known": false,
+       "lower": true,
+       "uncertain_capital": false
+      }
+     }
+    },
+    "reason": "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"
+   }
+  ],
+  "combinations_compared": 2150,
+  "accepted": false
+ },
+ "generator_runs": {
+  "demo": {
+   "records": [
+    9,
+    9
+   ],
+   "changed_records": [],
+   "kinds": {},
+   "allow": [
+    3,
+    3
+   ],
+   "candidates": [
+    7,
+    7
+   ],
+   "sources_with_allow": [
+    3,
+    3
+   ],
+   "only_casing_or_defer": true,
+   "allow_share": [
+    0.4286,
+    0.4286
+   ]
+  },
+  "checked_demo": {
+   "records": [
+    9,
+    9
+   ],
+   "changed_records": [],
+   "kinds": {},
+   "allow": [
+    2,
+    2
+   ],
+   "candidates": [
+    7,
+    7
+   ],
+   "sources_with_allow": [
+    2,
+    2
+   ],
+   "only_casing_or_defer": true,
+   "allow_share": [
+    0.2857,
+    0.2857
+   ]
+  },
+  "annotations_demo": {
+   "records": [
+    4,
+    4
+   ],
+   "changed_records": [],
+   "kinds": {},
+   "allow": [
+    2,
+    2
+   ],
+   "candidates": [
+    2,
+    2
+   ],
+   "sources_with_allow": [
+    2,
+    2
+   ],
+   "only_casing_or_defer": true,
+   "allow_share": [
+    1.0,
+    1.0
+   ]
+  },
+  "extended_demo": {
+   "records": [
+    36,
+    36
+   ],
+   "changed_records": [
+    {
+     "input_index": 30,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "adverbial_clause_swap",
+        "clause_swap",
+        21,
+        47,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "DEFER",
+        "DEFER"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        29,
+        35,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    }
+   ],
+   "kinds": {
+    "casing_codes": 2,
+    "record_decision_casing_codes": 1,
+    "text_case": 2
+   },
+   "allow": [
+    31,
+    31
+   ],
+   "candidates": [
+    105,
+    105
+   ],
+   "sources_with_allow": [
+    17,
+    17
+   ],
+   "only_casing_or_defer": true,
+   "allow_share": [
+    0.2952,
+    0.2952
+   ]
+  },
+  "dev_S2": {
+   "records": [
+    773,
+    773
+   ],
+   "changed_records": [
+    {
+     "input_index": 16,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        126,
+        135,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        206,
+        225,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        241,
+        249,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        259,
+        268,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        76,
+        97,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "time_group_move",
+        "sentence_start",
+        182,
+        193,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "time_group_move",
+        "sentence_start",
+        229,
+        240,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 17,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        126,
+        135,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        206,
+        225,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        241,
+        249,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        259,
+        268,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        76,
+        97,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "time_group_move",
+        "sentence_start",
+        182,
+        193,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "time_group_move",
+        "sentence_start",
+        229,
+        240,
+        56
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 114,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        140,
+        149,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 121,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        177,
+        263,
+        158
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        224,
+        263,
+        158
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 166,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        208,
+        224,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 230,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        269,
+        334,
+        246
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 241,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "place_group_move",
+        "sentence_start",
+        241,
+        253,
+        176
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "DEFER",
+        "DEFER"
+       ]
+      },
+      {
+       "move": [
+        "time_group_move",
+        "sentence_start",
+        254,
+        271,
+        176
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "DEFER",
+        "DEFER"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 264,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        68,
+        71,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 282,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        127,
+        177,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        76,
+        81,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 443,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        596,
+        615,
+        430
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        625,
+        698,
+        430
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "time_group_move",
+        "sentence_start",
+        483,
+        489,
+        430
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "time_group_move",
+        "sentence_start",
+        556,
+        576,
+        430
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 455,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "place_group_move",
+        "sentence_start",
+        338,
+        366,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 548,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        20,
+        40,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "DEFER",
+        "DEFER"
+       ]
+      },
+      {
+       "move": [
+        "time_group_move",
+        "sentence_start",
+        41,
+        60,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "DEFER",
+        "DEFER"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 561,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        86,
+        88,
+        63
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "DEFER",
+        "DEFER"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 588,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        184,
+        187,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        188,
+        192,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 593,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        439,
+        539,
+        414
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 668,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "adverbial_clause_swap",
+        "clause_swap",
+        50,
+        93,
+        0
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "DEFER",
+        "DEFER"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    },
+    {
+     "input_index": 730,
+     "record_fields": [],
+     "candidates": [
+      {
+       "move": [
+        "argument_group_move",
+        "sentence_start",
+        327,
+        425,
+        305
+       ],
+       "kinds": [
+        "casing_codes",
+        "text_case"
+       ],
+       "status": [
+        "REJECT",
+        "REJECT"
+       ]
+      },
+      {
+       "move": null,
+       "kinds": [
+        "record_decision_casing_codes"
+       ]
+      }
+     ]
+    }
+   ],
+   "kinds": {
+    "casing_codes": 37,
+    "record_decision_casing_codes": 15,
+    "text_case": 37
+   },
+   "allow": [
+    138,
+    138
+   ],
+   "candidates": [
+    1241,
+    1241
+   ],
+   "sources_with_allow": [
+    87,
+    87
+   ],
+   "only_casing_or_defer": true,
+   "allow_share": [
+    0.1112,
+    0.1112
+   ]
+  }
+ },
+ "pipeline_test": {
+  "tests": [
+   5035,
+   5035
+  ],
+  "matched_by_text_ignoring_case": 5035,
+  "only_before": 0,
+  "only_after": 0,
+  "text_changed": 112,
+  "status_changed": {
+   "ALLOW->DEFER": 4
+  },
+  "violation_on_changed_text": {
+   "False->False": 98,
+   "False->True": 7,
+   "True->False": 1,
+   "True->True": 6
+  },
+  "violation_rates": {
+   "ALLOW": {
+    "before": {
+     "ci95": [
+      0.0169,
+      0.0569
+     ],
+     "value": 0.0351
+    },
+    "after": {
+     "ci95": [
+      0.017,
+      0.0573
+     ],
+     "value": 0.0353
+    },
+    "tests": [
+     680,
+     676
+    ],
+    "violations": [
+     13,
+     13
+    ]
+   },
+   "DEFER": {
+    "before": {
+     "ci95": [
+      0.022,
+      0.0604
+     ],
+     "value": 0.0398
+    },
+    "after": {
+     "ci95": [
+      0.0235,
+      0.0631
+     ],
+     "value": 0.0421
+    },
+    "tests": [
+     662,
+     666
+    ],
+    "violations": [
+     16,
+     17
+    ]
+   },
+   "B": {
+    "before": {
+     "ci95": [
+      0.0796,
+      0.1039
+     ],
+     "value": 0.0915
+    },
+    "after": {
+     "ci95": [
+      0.0812,
+      0.106
+     ],
+     "value": 0.0934
+    },
+    "tests": [
+     5035,
+     5035
+    ],
+    "violations": [
+     282,
+     288
+    ]
+   }
+  },
+  "model_calls_after": 112,
+  "note": "descriptive; violations are not labelled again"
+ },
+ "canary": "scripts/main_experiment.py verify --canary reruns the five methods of NIR-1 on data/extended_demo.jsonl; the decisions that change there (generator_runs.extended_demo) make it report 'canary decisions differ' — the frozen canary keeps the decisions before the patch; the six checks do not run it"
+}

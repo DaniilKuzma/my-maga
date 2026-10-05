@@ -13,7 +13,13 @@ class FrozenCorpusIntegrity(unittest.TestCase):
         cls.lock = json.loads(validation.LOCK.read_text(encoding="utf8"))
 
     def test_frozen_code_protocol_and_original_pilot_unchanged(self):
-        self.assertEqual(self.lock["files"], validation.frozen_files())
+        # a file under a documented post-freeze patch of the NIR-1 core (PLAN_NIR4.md Задача 8: scripts/audit_sberquad.py)
+        # counts by the frozen hash the patch names
+        from scripts.main_experiment import MANIFEST, documented_patches
+        patches = documented_patches(json.loads(MANIFEST.read_text(encoding="utf8")))
+        files = {name: patches[name]["frozen_sha256"] if name in patches and patches[name]["patched_sha256"] == value
+                 else value for name, value in validation.frozen_files().items()}
+        self.assertEqual(self.lock["files"], files)
         self.assertEqual(self.lock["pilot_sha256"], audit.digest((audit.ROOT / "data/sberquad_pilot.jsonl").read_bytes()))
 
     def test_next_fifty_exact_records_no_context_overlap(self):

@@ -69,13 +69,13 @@ def move_source(text, begin, end, sent_start, sentence_tokens):
 
 
 def recase(result, sent_start, old_first):
-    """Same case rule as move_with_map: lowercase a formerly initial common word, capitalize the new start."""
+    """Same case rule as move_with_map (engine.initial_word_case, research/method.md §17): lower or keep the formerly
+    initial word, capitalize the new start."""
     capitalization = []
     for j, (ch, origin) in enumerate(result):
         if origin == old_first["start"]:
-            acronym = len(old_first["text"]) > 1 and old_first["text"].isupper()
             lower = ch.lower()
-            if old_first["pos"] != "PROPN" and not acronym and len(lower) == 1 and lower != ch:
+            if engine.initial_word_case(old_first)[0] and len(lower) == 1 and lower != ch:
                 result[j] = (lower, origin)
                 capitalization.append({"source_index": origin, "from": ch, "to": lower})
     ch, origin = result[sent_start]

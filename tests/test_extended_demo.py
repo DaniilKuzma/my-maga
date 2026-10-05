@@ -58,10 +58,33 @@ class ExtendedDemoTest(unittest.TestCase):
         self.assertEqual(report["records"], states["ALLOW"])
 
     def test_fresh_run_reproduces_the_saved_extended_demo(self):
+        """The saved demo (NIR-1 output, not regenerated) is reproduced except exactly the records the casing patch of
+        PLAN_NIR4.md Задача 8 changes (research/method.md §17): the same list as the regression of the patch, and every
+        change is the case of a letter, ALLOW -> DEFER or a casing code (scripts/nir4_patch.py::classify)."""
+        from scripts import nir4_patch
         generator = Generator(source_reviews=load_reviews(REVIEWS), candidates="all", positions="clause", families=FAMILIES)
         sources = read_sources(ROOT / "data/extended_demo.jsonl", "auto")
         fresh = [dict(generator.generate(source), input_index=i) for i, source in enumerate(sources)]
-        self.assertEqual([strip(r) for r in self.records], fresh)
+        changed = []
+        for saved, new in zip([strip(r) for r in self.records], fresh):
+            if saved == new:
+                continue
+            changed.append(saved["input_index"])
+            ca = {nir4_patch.candidate_key(c): c for c in saved["candidates"] or []}
+            cb = {nir4_patch.candidate_key(c): c for c in new["candidates"] or []}
+            self.assertEqual(set(ca), set(cb))
+            self.assertEqual({k: v for k, v in saved.items() if k not in ("candidates", "decision")},
+                             {k: v for k, v in new.items() if k not in ("candidates", "decision")})
+            self.assertTrue(nir4_patch.casing_decision(saved["decision"], new["decision"]))  # codes of its candidates
+            for key in ca:
+                if ca[key] != cb[key]:
+                    kinds = {k.split(":")[0] for k in nir4_patch.classify(ca[key], cb[key])}
+                    self.assertLessEqual(kinds, {"text_case", "allow_to_defer", "casing_codes"}, key)
+        self.assertEqual(len(fresh), len(self.records))
+        regression = ROOT / "outputs/nir4/recase/regression.json"
+        if regression.exists():
+            listed = json.loads(regression.read_text(encoding="utf8"))["generator_runs"]["extended_demo"]
+            self.assertEqual(changed, [r["input_index"] for r in listed["changed_records"]])
 
 
 if __name__ == "__main__":

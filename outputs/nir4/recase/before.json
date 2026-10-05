@@ -1,0 +1,60 @@
+{
+ "schema": "nir4_recase_before",
+ "task": "Семестр 4, Задача 8",
+ "core": "frozen (tag nir3-frozen)",
+ "cases": {
+  "demo": {
+   "source": "data/generator_demo.jsonl",
+   "options": [
+    "--source-reviews",
+    "research/sberquad_reviews.json",
+    "research/admissibility_reviews.json"
+   ]
+  },
+  "checked_demo": {
+   "source": "data/generator_demo.jsonl",
+   "options": [
+    "--source-reviews",
+    "research/sberquad_reviews.json",
+    "research/admissibility_reviews.json",
+    "--parser-check",
+    "subtree"
+   ]
+  },
+  "annotations_demo": {
+   "source": "data/qa_annotations_demo.json",
+   "options": []
+  },
+  "extended_demo": {
+   "source": "data/extended_demo.jsonl",
+   "options": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--families",
+    "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap",
+    "--source-reviews",
+    "research/sberquad_reviews.json",
+    "research/admissibility_reviews.json"
+   ]
+  },
+  "dev_S2": {
+   "source": "data/sberquad_val_dev.jsonl",
+   "options": [
+    "--candidates",
+    "all",
+    "--positions",
+    "clause",
+    "--families",
+    "time_group_move,argument_group_move,source_group_move,place_group_move,adverbial_clause_swap"
+   ]
+  }
+ },
+ "method_check": {
+  "states": 748,
+  "combinations": 2150,
+  "reproduced": 2150,
+  "differing": []
+ }
+}
