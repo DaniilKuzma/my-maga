@@ -93,17 +93,20 @@ class ModelRegistryTest(unittest.TestCase):
         self.assertEqual(len(registry.excluded_contexts("mbert_tydiqa", "sberquad_val_eval")), 1)
 
     def test_cache_identities_equal_nir2_and_nir3(self):
+        from scripts import nir3_regression
         for name in [*models.MODELS, *models.TRAINED]:
-            self.assertEqual(registry.identity(name, "nir3"), oracle.identity_of(name))
-            self.assertEqual(registry.identity(name, "nir2"), runner.model_identity(name))
-        copy = registry.identity("mdeberta_ctrl_20261002")
+            self.assertEqual(registry.oracle_identity(name), oracle.identity_of(name))
+            self.assertEqual(registry.runner_identity(name, "nir2"), runner.model_identity(name))
+            self.assertEqual(registry.runner_identity(name, "nir3"), nir3_regression.identity(name))
+        copy = registry.oracle_identity("mdeberta_ctrl_20261002")
         self.assertTrue(copy["revision"].startswith("sha256:"))
-        self.assertNotEqual(copy["revision"], registry.identity("mdeberta_ctrl")["revision"])
-        stub = registry.identity("stub")
+        self.assertNotEqual(copy["revision"], registry.oracle_identity("mdeberta_ctrl")["revision"])
+        stub = registry.oracle_identity("stub")
         self.assertEqual((stub["model"], stub["signal"]), ("stub", oracle.SIGNAL))
-        self.assertEqual(registry.identity("stub", "nir2")["settings_sha256"], registry.stub_settings_sha256())
+        self.assertEqual(registry.runner_identity("stub", "nir2"), registry.runner_identity("stub", "nir3"))
+        self.assertEqual(registry.runner_identity("stub")["settings_sha256"], registry.stub_settings_sha256())
         with self.assertRaisesRegex(registry.RegistryError, "читатель"):
-            registry.identity("stub", "nir1")
+            registry.runner_identity("stub", "nir1")
 
 
 class StubTest(unittest.TestCase):
@@ -147,19 +150,19 @@ class StubTest(unittest.TestCase):
     def test_runs_through_the_oracle_of_nir3(self):
         with tempfile.TemporaryDirectory() as temp:
             stub = registry.StubReader(self.rows)
-            ask = oracle.Oracle("stub", device="cpu", cache_dir=temp, reader=stub, identity=registry.identity("stub"))
+            ask = oracle.Oracle("stub", device="cpu", cache_dir=temp, reader=stub, identity=registry.oracle_identity("stub"))
             entries = ask.ask(self.rows)
             self.assertTrue(all(e["correct"] for e in entries))
             ask.flush()
             again = oracle.Oracle("stub", device="cpu", cache_dir=temp, reader=registry.StubReader(self.rows),
-                                  identity=registry.identity("stub"))
+                                  identity=registry.oracle_identity("stub"))
             self.assertEqual(again.ask(self.rows), entries)
             self.assertEqual(again.calls, 0)
 
     def test_runs_through_the_runner_of_nir2(self):
         with tempfile.TemporaryDirectory() as temp:
             manifest = runner.run(registry.corpus_path("demo"), "sources", Path(temp) / "run",
-                                  registry.identity("stub", "nir2"), lambda: registry.StubReader(self.rows), "demo",
+                                  registry.runner_identity("stub", "nir2"), lambda: registry.StubReader(self.rows), "demo",
                                   cache_dir=Path(temp) / "cache", device_info={"device": "cpu"})
             self.assertEqual(manifest["status"], "complete")
             lines = (Path(temp) / "run/predictions.jsonl").read_text(encoding="utf8").splitlines()

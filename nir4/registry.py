@@ -122,25 +122,33 @@ def stub_settings_sha256():
     return digest(canonical(STUB_SETTINGS))
 
 
-def identity(name, reader="nir3"):
-    """The model part of the prediction cache key: as nir3.oracle.identity_of (reader nir3) or
-    nir2.runner.model_identity (reader nir2), from the record of the model."""
+def oracle_identity(name):
+    """The model part of the cache key of nir3/oracle.py (stages search and minimize): as nir3.oracle.identity_of."""
+    from nir3 import adapter, oracle
+    if origin(name) == "stub":
+        return {"model": STUB, "revision": "0", "settings_sha256": stub_settings_sha256(), "signal": oracle.SIGNAL}
+    return {"model": name, "revision": record(name)["revision"], "settings_sha256": adapter.settings_sha256(),
+            "signal": oracle.SIGNAL}
+
+
+def runner_identity(name, reader="nir3"):
+    """The model part of the key and fingerprint of nir2/runner.py (stage test). Reader nir2: as
+    nir2.runner.model_identity (the records of NIR-2); reader nir3: the same with the settings and the code hash of
+    the NIR-3 adapter, as scripts/nir3_regression.py::identity. The stub answers alike with either reader."""
     if reader not in READERS:
         raise RegistryError(f"неизвестный читатель {reader!r}; есть: {', '.join(READERS)}")
     if origin(name) == "stub":
-        if reader == "nir3":
-            from nir3 import oracle
-            return {"model": STUB, "revision": "0", "settings_sha256": stub_settings_sha256(), "signal": oracle.SIGNAL}
         return {"model": STUB, "revision": "0", "hf_id": None, "files_sha256": {},
                 "settings_sha256": stub_settings_sha256()}
     facts = record(name)
-    if reader == "nir3":
-        from nir3 import adapter, oracle
-        return {"model": name, "revision": facts["revision"], "settings_sha256": adapter.settings_sha256(),
-                "signal": oracle.SIGNAL}
-    return {"model": name, "revision": facts["revision"], "hf_id": facts["hf_id"],
+    base = {"model": name, "revision": facts["revision"], "hf_id": facts["hf_id"],
             "files_sha256": {f: v["sha256"] for f, v in facts["files"].items()},
             "settings_sha256": models.settings_sha256()}
+    if reader == "nir2":
+        return base
+    from nir3 import adapter
+    return {**base, "settings_sha256": adapter.settings_sha256(), "adapter": "nir3/adapter.py",
+            "adapter_sha256": digest((ROOT / "nir3/adapter.py").read_bytes())}
 
 
 def make_reader(name, reader="nir3", device="cuda", rows=()):
