@@ -21,7 +21,7 @@ search — for every question of the sample the space S(D) of nir3/search.py wit
   through the oracle of NIR-3; one whole question at a time (the checkpoint).
 minimize — every distinct violating state minimized with re-certification (nir3/minimize.py), every search with a
   violation repeated from the cache, Q_min at every budget; the lines of scripts/nir3_eval.py.
-packet, read — nir4/review.py and nir4/reading.py.
+packet, read, report — nir4/review.py, nir4/reading.py, nir4/report.py.
 The kind single_step skips search and minimize (status skipped).
 
 Only counts are printed; the texts of the corpora stay in the records.
@@ -46,9 +46,10 @@ from scripts.audit_sberquad import canonical, digest, write_atomic
 ROOT = registry.ROOT
 PYTHON = sys.executable
 PARSE_CACHE = ROOT / ".cache/parses"
-IMPLEMENTED = ("generate", "test", "search", "minimize", "packet", "read")
+IMPLEMENTED = ("generate", "test", "search", "minimize", "packet", "read", "report")
 CHUNK = runner.CHUNK  # pairs per cache chunk of the runner: its checkpoints
 FLUSH_EVERY = 50  # questions between flushes of the oracle cache of NIR-3 (it also flushes every 256 new answers)
+MIN_FREE_VRAM_MIB = 4096  # free video memory a model stage needs (peak of NIR-3: 2.9 GB); research/NIR4.md §4.4
 NIR4_CODE = ("nir4/__init__.py", "nir4/pipeline.py", "nir4/registry.py", "nir4/settings.py")
 CHAIN_CODE = ("nir1/*.py", "nir1/ext/*.py", "nir2/oracle.py", "nir2/models.py", "nir3/*.py", "scripts/check_qa_export.py",
               "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE)
@@ -86,6 +87,40 @@ def free_gb(path):
     while not probe.exists():
         probe = probe.parent
     return shutil.disk_usage(probe).free / 2 ** 30
+
+
+def gpu_state():
+    """The card by nvidia-smi: name, memory used and total (MiB), utilization (%), driver, number of compute
+    processes (their names are not kept); None without nvidia-smi."""
+    try:
+        card = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.used,memory.total,utilization.gpu,driver_version",
+                               "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=30)
+        apps = subprocess.run(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"],
+                              capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if card.returncode or not card.stdout.strip():
+        return None
+    name, used, total, utilization, driver = [x.strip() for x in card.stdout.strip().splitlines()[0].split(",")]
+    return {"gpu": name, "memory_used_mib": int(used), "memory_total_mib": int(total),
+            "memory_free_mib": int(total) - int(used), "utilization_percent": int(utilization), "driver": driver,
+            "processes": len([l for l in apps.stdout.splitlines() if l.strip()])}
+
+
+def require_gpu(s):
+    """Before a stage that asks a model on the GPU (rule 8 of PLAN_NIR4.md, research/NIR4.md §4.4): the state of the
+    card, recorded in the stage; the stage refuses when nvidia-smi is missing or less than MIN_FREE_VRAM_MIB is free.
+    The load of the card alone does not stop it (it is recorded). None for the stub and for the CPU."""
+    if not registry.needs_gpu(s["model"]) or s["device"] != "cuda":
+        return None
+    state = gpu_state()
+    if state is None:
+        raise PipelineError("nvidia-smi недоступен: GPU не найден; для CPU укажите \"device\": \"cpu\"")
+    if state["memory_free_mib"] < MIN_FREE_VRAM_MIB:
+        raise PipelineError(f"карта занята: свободно {state['memory_free_mib']} МиБ видеопамяти из "
+                            f"{state['memory_total_mib']}, нужно не меньше {MIN_FREE_VRAM_MIB} (загрузка "
+                            f"{state['utilization_percent']} %); освободите карту и повторите запуск")
+    return state
 
 
 class Run:
@@ -184,6 +219,11 @@ class Stage:
                              "counts": {}, "device": None, "started_utc": now(), "finished_utc": now(), "seconds": 0.0}
             self.write()
         return self.manifest
+
+    def check_gpu(self):
+        """require_gpu before the model is asked; the state of the card goes into the manifest (gpu_before)."""
+        self.manifest["gpu_before"] = require_gpu(self.run.settings)
+        self.write()
 
     def elapsed(self):
         seconds = self.manifest["seconds"] + (time.perf_counter() - self.started)
@@ -422,6 +462,7 @@ def test(run):
         inputs[model_record.relative_to(ROOT).as_posix()] = digest(model_record.read_bytes())
     if stage.begin(inputs, code_hashes(TEST_CODE)):
         return stage.manifest
+    stage.check_gpu()
     if not (stage.dir / "suite.json").exists():
         with chdir(run.root):  # the suite keeps the path of the generator log: relative, not machine-dependent
             tests, summary = suite.build(run.relative(generated.dir / "run.jsonl"), s["corpus"], require_config=False)
@@ -519,6 +560,7 @@ def search_stage(run):
     rows = sample_rows(s["corpus"], s["sample"])
     if stage.begin(chain_inputs(s), code_hashes(SEARCH_CODE), total=len(rows)):
         return stage.manifest
+    stage.check_gpu()
     searches, states_path, spaces_path = (stage.dir / f for f in ("searches.jsonl", "states.jsonl", "spaces.jsonl"))
     strategies, budget = s["strategies"], max(s["budgets"])
     done = nir3_eval.complete_questions(searches, len(strategies))
@@ -618,6 +660,7 @@ def minimize_stage(run):
                  if any(r["violations"] for r in records)]
     if stage.begin(dict(searched.manifest["outputs"]), code_hashes(MINIMIZE_CODE), total=len(questions)):
         return stage.manifest
+    stage.check_gpu()
     out, out_states = stage.dir / "minimizations.jsonl", stage.dir / "minimal_states.jsonl"
     stage.dir.mkdir(parents=True, exist_ok=True)
     done = nir3_eval.done_minimized(out)
@@ -666,11 +709,16 @@ def read_stage(run):
     return reading.read_stage(run)
 
 
+def report_stage(run):
+    from nir4 import report
+    return report.report_stage(run)
+
+
 STAGES = {"generate": generate, "test": test, "search": search_stage, "minimize": minimize_stage,
-          "packet": packet_stage, "read": read_stage}
+          "packet": packet_stage, "read": read_stage, "report": report_stage}
 
 
-def run_stages(normalized, until="read", root=None):
+def run_stages(normalized, until="report", root=None):
     """The stages in their order up to `until` (included); returns the manifests of the stages."""
     if until not in IMPLEMENTED:
         raise PipelineError(f"этап {until!r} ещё не реализован; есть: {', '.join(IMPLEMENTED)}")

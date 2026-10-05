@@ -185,7 +185,7 @@ class PipelineTest(unittest.TestCase):
         with self.assertRaisesRegex(pipeline.PipelineError, "не пуст и не является прогоном"):
             pipeline.Run(DEMO, self.root / "f").open()
         with self.assertRaisesRegex(pipeline.PipelineError, "ещё не реализован"):
-            pipeline.run_stages(DEMO, "report", root=self.root / "a")
+            pipeline.run_stages(DEMO, "web", root=self.root / "a")
 
 
 class SampleTest(unittest.TestCase):

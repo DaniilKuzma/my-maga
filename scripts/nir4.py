@@ -1,0 +1,132 @@
+"""Command line of the complex (PLAN_NIR4.md, Задача 5; research/NIR4.md §4).
+
+  python scripts/nir4.py run <settings.json> [--until STAGE]   the stages of the run of the settings, up to STAGE
+  python scripts/nir4.py resume <run> [--until STAGE]           continue a run with the settings it holds
+  python scripts/nir4.py status <run>                           state, progress and seconds of every stage
+  python scripts/nir4.py report <run>                           report.json and report.md of a run (stage report)
+  python scripts/nir4.py verify <run>                           the outputs of the complete stages against their hashes
+  python scripts/nir4.py open-key <run>                         open the review key once every label is written
+
+<run> is the directory of a run (by default outputs/nir4/runs/<name>) or its settings file. Stages: generate, test,
+search, minimize, packet, read, report. A complete stage is not repeated, a stopped one continues from its
+checkpoint, a stage whose settings, inputs or code changed refuses. The defaults of the settings are those of
+research/NIR3.md §30.7 (R1, P-strict, S1, budget 16, depth 4); every deviation is an explicit field. Before a stage
+that asks a model on the GPU nvidia-smi is checked (at least 4 GiB of video memory free) and before every stage the
+free disk space (min_free_disk_gb, 20 GB by default). Only counts are printed, never the texts of the corpora.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from nir4 import pipeline, registry, report, review, settings  # noqa: E402
+from scripts.audit_sberquad import digest  # noqa: E402
+
+STATUS = {"complete": "завершён", "partial": "не завершён", "skipped": "пропущен", "absent": "не начат"}
+
+
+def resolve(target, root, require_settings=False):
+    """The run of a settings file or of a run directory (its settings.json)."""
+    path = Path(target)
+    if not path.is_absolute():
+        path = Path.cwd() / path if (Path.cwd() / path).exists() else root / path
+    if not path.exists():
+        raise pipeline.PipelineError(f"{target}: нет такого каталога прогона или файла настроек")
+    if path.is_dir():
+        if require_settings:
+            raise pipeline.PipelineError(f"{target}: нужен файл настроек, а не каталог")
+        path = path / "settings.json"
+        if not path.exists():
+            raise pipeline.PipelineError(f"{target}: в каталоге нет settings.json — это не каталог прогона")
+    return pipeline.Run(settings.load(path), root)
+
+
+def line(name, manifest):
+    if not manifest:
+        return f"{name}: {STATUS['absent']}"
+    progress = manifest["progress"]
+    done = f"{progress['done']}/{progress['total']}" if progress and progress.get("total") is not None else "—"
+    return f"{name}: {STATUS.get(manifest['status'], manifest['status'])} ({done}, {manifest['seconds']:.1f} с)"
+
+
+def execute(run, until):
+    if until not in pipeline.IMPLEMENTED:
+        raise pipeline.PipelineError(f"этап {until!r} неизвестен; есть: {', '.join(pipeline.IMPLEMENTED)}")
+    run.open()
+    for name in pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until) + 1]:
+        print(line(name, pipeline.STAGES[name](run)), flush=True)
+    if (run.dir / "report.md").exists() and until == "report":
+        print(f"отчёт: {run.relative(run.dir / 'report.md')}")
+
+
+def verify(run):
+    """Problems of a run: settings, the outputs of the complete stages, the rendering of report.md."""
+    problems = []
+    stored = run.dir / "settings.json"
+    if not stored.exists():
+        return [f"нет {run.relative(stored)}"]
+    sha = settings.settings_sha256(json.loads(stored.read_text(encoding="utf8")))
+    for name in pipeline.IMPLEMENTED:
+        manifest = run.stage(name).manifest
+        if not manifest:
+            continue
+        if manifest["settings_sha256"] != sha:
+            problems.append(f"{name}: хеш настроек не совпадает с settings.json")
+        for path, value in manifest["outputs"].items() if manifest["status"] == "complete" else ():
+            file = run.root / path
+            if not file.exists():
+                problems.append(f"{name}: нет файла {path}")
+            elif digest(file.read_bytes()) != value:
+                problems.append(f"{name}: изменён файл {path}")
+    if (run.dir / "report.json").exists() and (run.dir / "report.md").exists() and \
+            report.render_file(run) != (run.dir / "report.md").read_text(encoding="utf8"):
+        problems.append("report: report.md не совпадает с отрисовкой report.json")
+    return problems
+
+
+def main(argv=None, root=ROOT):
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = cli.add_subparsers(dest="command", required=True)
+    for name, help_text in (("run", "все этапы прогона по файлу настроек"), ("resume", "продолжить прогон"),
+                            ("status", "состояние этапов"), ("report", "отчёт прогона"),
+                            ("verify", "сверка выходов этапов с хешами"), ("open-key", "открыть ключ разбора")):
+        command = commands.add_parser(name, help=help_text)
+        command.add_argument("target", help="файл настроек" if name == "run" else "каталог прогона или файл настроек")
+        if name in ("run", "resume"):
+            command.add_argument("--until", default="report", choices=pipeline.IMPLEMENTED,
+                                 help="последний этап (по умолчанию report)")
+    args = cli.parse_args(argv)
+    try:
+        run = resolve(args.target, Path(root), require_settings=args.command == "run")
+        if args.command in ("run", "resume"):
+            execute(run, args.until)
+        elif args.command == "status":
+            print(f"прогон {run.relative(run.dir)}: модель {run.settings['model']}, корпус {run.settings['corpus']}")
+            for name in pipeline.IMPLEMENTED:
+                print(line(name, run.stage(name).manifest))
+        elif args.command == "report":
+            pipeline.report_stage(run)
+            print(f"отчёт: {run.relative(run.dir / 'report.md')}")
+        elif args.command == "verify":
+            problems = verify(run)
+            print("\n".join(problems) if problems else "intact")
+            return 1 if problems else 0
+        else:
+            marker = review.open_key(run.stage("packet").dir)
+            print(f"ключ открыт: меток {marker['labels']}; пересчитайте чтение: python scripts/nir4.py resume "
+                  f"{run.relative(run.dir)}")
+    except (pipeline.PipelineError, settings.SettingsError, registry.RegistryError, review.ReviewError) as error:
+        print(str(error), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf8")
+    sys.stderr.reconfigure(encoding="utf8")
+    sys.exit(main())

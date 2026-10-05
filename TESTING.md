@@ -244,3 +244,54 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 ```
 
 Кэш предсказаний, веса моделей, `.cache/` и `.venv/` в репозиторий не входят; всё восстанавливается командами выше по закреплённым хешам.
+
+## Семестр 4: программный комплекс
+
+Описание и контракты — `research/NIR4.md`, план — `PLAN_NIR4.md`. Код — пакет `nir4/`, командная строка — `scripts/nir4.py`, результаты — `outputs/nir4/`. Движки `nir1/`, `nir2/`, `nir3/` вызываются без изменений.
+
+Один файл настроек задаёт весь прогон: генерация → тестирование одношаговых преобразований → поиск цепочек → минимизация → пакет разбора → чтение → отчёт.
+
+```powershell
+# демонстрационный прогон: подставная модель stub на демонстрационном корпусе, без GPU (около 25 с)
+.venv\Scripts\python.exe scripts/nir4.py run nir4/data/demo_settings.json
+.venv\Scripts\python.exe scripts/nir4.py run nir4/data/demo_settings.json --until test   # только до этапа test
+.venv\Scripts\python.exe scripts/nir4.py status outputs/nir4/runs/demo     # состояние, прогресс и время этапов
+.venv\Scripts\python.exe scripts/nir4.py resume outputs/nir4/runs/demo     # продолжить с контрольных точек
+.venv\Scripts\python.exe scripts/nir4.py verify outputs/nir4/runs/demo     # выходы этапов против хешей: intact
+.venv\Scripts\python.exe scripts/nir4.py report outputs/nir4/runs/demo     # report.json и report.md
+#   разметка: заполнить packet/labels.jsonl по packet/labels.template.jsonl, читая только packet/packet.jsonl
+.venv\Scripts\python.exe scripts/nir4.py open-key outputs/nir4/runs/demo   # ключ — только после всех меток
+.venv\Scripts\python.exe scripts/nir4.py resume outputs/nir4/runs/demo     # чтение и отчёт с долями ложных тревог
+.venv\Scripts\python.exe -m nir4.demo                                      # пересобрать nir4/data/demo.jsonl
+```
+
+**Файл настроек** — JSON-объект `nir4_settings`. Обязательны `schema`, `name`, `model`, `corpus`; остальные поля имеют значения по умолчанию из `research/NIR3.md` §30.7: `kind` = `chains`, `chain_mode` = `R1`, `profile` = `P-strict`, `strategies` = `["S1"]`, `budgets` = `[16]`, `depth` = 4, `device` = `cuda`. Все поля и допустимые значения — `research/NIR4.md` §4.2 и `nir4/settings.py::FIELDS`. Неизвестное поле — ошибка. Все ошибки выводятся сразу: поле, значение, что допустимо. Пример:
+
+```json
+{"schema": "nir4_settings", "name": "demo", "model": "stub", "corpus": "demo", "device": "cpu"}
+```
+
+Модели — реестр `nir4/registry.py`: пять моделей НИР-2, `mdeberta_ctrl` и две её копии НИР-3, подставная `stub` (только `demo` и `sberquad_val_dev`, `"device": "cpu"`). Корпуса — `demo`, `sberquad_val_dev`, `sberquad_val_eval`, `xquad_ru`, `sberquad_train_free` (E_A); допуск модели к корпусу — по её записи `model.json`, как в НИР-2 и НИР-3. Тексты оценочных корпусов не печатаются: только счётчики.
+
+**Продолжение и проверки.**
+- Каждый этап пишет `stage.json` (`nir4_stage`): хеши входов, кода и выходов, статус, прогресс, контрольную точку, время. Завершённый этап не повторяется. Остановленный (Ctrl+C, сбой) продолжается той же командой или `resume`. Если изменились настройки, входы или код, этап отказывается работать в том же каталоге: новый прогон — в другой `output`.
+- Этапы `read` и `report` пересчитываются при новых метках и открытом ключе.
+- Перед каждым этапом проверяется свободное место (`min_free_disk_gb`, по умолчанию 20 ГБ). Перед этапами с моделью на GPU (`test`, `search`, `minimize`) — `nvidia-smi`: этап не начинается, если свободно меньше 4 ГиБ видеопамяти; загрузка карты сама по себе не останавливает этап и записывается в `stage.json` (`gpu_before`: занятая и общая память, загрузка, драйвер, число процессов).
+- Кэш предсказаний комплекса — `outputs/nir4/cache/<reader>/` (поле `prediction_cache`), в репозиторий не входит.
+
+| Файл в `outputs/nir4/runs/<имя>/` | Схема | Описание |
+|---|---|---|
+| `settings.json` | `nir4_settings` | Нормализованные настройки прогона |
+| `<этап>/stage.json` | `nir4_stage` | Манифест этапа (`research/NIR4.md` §4.3) |
+| `generate/input.jsonl`, `run.*`, `checker.json` | НИР-1 | Выборка (исходные строки корпуса), журнал и экспорт генератора, вывод независимого проверщика |
+| `test/suite.jsonl`, `suite.json` | `nir2_test`, `nir2_suite` | Набор НИР-2 |
+| `test/sources/`, `test/run/` | `nir2_run`, `nir2_prediction` | Прогоны НИР-2 на исходниках и на тестах |
+| `test/metrics.json` | `nir4_test_metrics` | Доли нарушений и согласованности по слоям, семействам и позициям с интервалами, типы расхождений, исходники |
+| `search/searches.jsonl`, `states.jsonl` | `nir3_search`, `qa_handoff` + `nir3_chain` | Записи поиска НИР-3 и нарушающие состояния с составным сертификатом |
+| `search/spaces.jsonl`, `search_run.json` | —, `nir4_search_run` | Размеры S(D) по вопросам; сводка поиска |
+| `minimize/minimizations.jsonl`, `minimal_states.jsonl` | строки `min` / `qmin` / `done` НИР-3 | Минимальные цепочки, классы, Q_min; экспорты минимальных состояний |
+| `packet/packet.jsonl`, `key.json`, `labels.template.jsonl`, `labels.jsonl`, `key_opened.json` | `nir4_review_key` | Пакет разбора со скрытыми полями, ключ, шаблон и метки (`reviewer`, `independent`), отметка об открытии ключа |
+| `read/reading.json` | `nir4_reading` | Описательные показатели одной модели с интервалами, без вердиктов |
+| `report.json`, `report.md` | `nir4_report` | Отчёт прогона; `report.md` строится только из `report.json` |
+
+Тесты семестра 4 — `tests/test_nir4_*.py`; они работают на демонстрационном корпусе с подставной моделью, без GPU и без сети.
