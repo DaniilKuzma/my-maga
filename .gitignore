@@ -37,3 +37,9 @@ outputs/nir3/eval/runs/**/states.jsonl
 # НИР-3, Задача 19: записи минимизации и экспорты минимальных состояний (содержат тексты; хеши — в addenda; scripts/nir3_eval.py)
 outputs/nir3/eval/runs/**/minimizations.jsonl
 outputs/nir3/eval/runs/**/minimal_states.jsonl
+
+# Семестр 4: реестр очереди задач, журналы задач и кэш предсказаний комплекса (PLAN_NIR4.md, правило 6)
+outputs/nir4/jobs.sqlite
+outputs/nir4/jobs.sqlite-*
+outputs/nir4/logs/
+outputs/nir4/cache/
