@@ -41,7 +41,8 @@ import time
 
 from nir2 import metrics, runner, suite
 from nir4 import registry, settings as settings_module
-from scripts.audit_sberquad import canonical, digest, write_atomic
+from scripts.audit_sberquad import canonical, digest
+from scripts.audit_sberquad import write_atomic as write_once
 
 ROOT = registry.ROOT
 PYTHON = sys.executable
@@ -49,7 +50,11 @@ PARSE_CACHE = ROOT / ".cache/parses"
 IMPLEMENTED = ("generate", "test", "search", "minimize", "packet", "read", "report")
 CHUNK = runner.CHUNK  # pairs per cache chunk of the runner: its checkpoints
 FLUSH_EVERY = 50  # questions between flushes of the oracle cache of NIR-3 (it also flushes every 256 new answers)
-MIN_FREE_VRAM_MIB = 4096  # free video memory a model stage needs (peak of NIR-3: 2.9 GB); research/NIR4.md §4.4
+# Free video memory needed to load a model (peak of torch in NIR-2 and NIR-3: 2.9 GB, the largest models); the default
+# of user decision 05.10.2026, scripts/nir4.py --min-free-vram changes it for one invocation (research/NIR4.md §4.4)
+MIN_FREE_VRAM_MIB = 3072
+WRITE_ATTEMPTS = 20  # renames of an atomic write before giving up (about 10 s in all)
+PROGRESS_SECONDS = 1.0  # stage.json is rewritten for progress at most this often (the records are the checkpoints)
 NIR4_CODE = ("nir4/__init__.py", "nir4/pipeline.py", "nir4/registry.py", "nir4/settings.py")
 CHAIN_CODE = ("nir1/*.py", "nir1/ext/*.py", "nir2/oracle.py", "nir2/models.py", "nir3/*.py", "scripts/check_qa_export.py",
               "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE)
@@ -82,6 +87,18 @@ def dump(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
 
 
+def write_atomic(path, text, attempts=WRITE_ATTEMPTS):
+    """scripts/audit_sberquad.py::write_atomic with retries: on Windows a process holding the file for a moment (an
+    antivirus, the indexer, a page reading the progress) makes the final rename fail with PermissionError."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return write_once(Path(path), text)
+        except PermissionError:
+            if attempt == attempts:
+                raise
+            time.sleep(0.05 * attempt)
+
+
 def free_gb(path):
     probe = Path(path)
     while not probe.exists():
@@ -107,18 +124,18 @@ def gpu_state():
             "processes": len([l for l in apps.stdout.splitlines() if l.strip()])}
 
 
-def require_gpu(s):
+def require_gpu(s, minimum=MIN_FREE_VRAM_MIB):
     """Before a stage that asks a model on the GPU (rule 8 of PLAN_NIR4.md, research/NIR4.md §4.4): the state of the
-    card, recorded in the stage; the stage refuses when nvidia-smi is missing or less than MIN_FREE_VRAM_MIB is free.
+    card, recorded in the stage; the stage refuses when nvidia-smi is missing or less than `minimum` MiB is free.
     The load of the card alone does not stop it (it is recorded). None for the stub and for the CPU."""
     if not registry.needs_gpu(s["model"]) or s["device"] != "cuda":
         return None
     state = gpu_state()
     if state is None:
         raise PipelineError("nvidia-smi недоступен: GPU не найден; для CPU укажите \"device\": \"cpu\"")
-    if state["memory_free_mib"] < MIN_FREE_VRAM_MIB:
+    if state["memory_free_mib"] < minimum:
         raise PipelineError(f"карта занята: свободно {state['memory_free_mib']} МиБ видеопамяти из "
-                            f"{state['memory_total_mib']}, нужно не меньше {MIN_FREE_VRAM_MIB} (загрузка "
+                            f"{state['memory_total_mib']}, нужно не меньше {minimum} (загрузка "
                             f"{state['utilization_percent']} %); освободите карту и повторите запуск")
     return state
 
@@ -126,8 +143,8 @@ def require_gpu(s):
 class Run:
     """One run: normalized settings, its directory under `root` (the project unless tests give another one)."""
 
-    def __init__(self, normalized, root=None):
-        self.settings = normalized
+    def __init__(self, normalized, root=None, min_free_vram_mib=MIN_FREE_VRAM_MIB):
+        self.settings, self.min_free_vram_mib = normalized, min_free_vram_mib
         self.root = Path(root) if root else ROOT
         self.dir = self.root / normalized["output"]
         self.sha256 = settings_module.settings_sha256(normalized)
@@ -162,7 +179,7 @@ class Stage:
         self.dir = run.dir / name
         self.path = self.dir / "stage.json"
         self.manifest = json.loads(self.path.read_text(encoding="utf8")) if self.path.exists() else None
-        self.started = None
+        self.started, self.written = None, 0.0
 
     @property
     def complete(self):
@@ -170,6 +187,7 @@ class Stage:
 
     def write(self):
         write_atomic(self.path, dump(self.manifest))
+        self.written = time.perf_counter()
 
     def begin(self, inputs, code, total=None, derived=False):
         """True if the stage is complete with these settings, inputs and code; else it is (re)started as partial.
@@ -205,6 +223,7 @@ class Stage:
             raise PipelineError(f"этап {self.name}: свободно {free:.1f} ГБ, нужно не меньше "
                                 f"{self.run.settings['min_free_disk_gb']} ГБ")
         self.started = time.perf_counter()
+        self.run.current = self
         self.write()
         return False
 
@@ -221,8 +240,9 @@ class Stage:
         return self.manifest
 
     def check_gpu(self):
-        """require_gpu before the model is asked; the state of the card goes into the manifest (gpu_before)."""
-        self.manifest["gpu_before"] = require_gpu(self.run.settings)
+        """require_gpu right before the model is loaded (never for answers from the cache); the state of the card goes
+        into the manifest (gpu_before)."""
+        self.manifest["gpu_before"] = require_gpu(self.run.settings, self.run.min_free_vram_mib)
         self.write()
 
     def elapsed(self):
@@ -231,10 +251,14 @@ class Stage:
         return round(seconds, 2)
 
     def progress(self, done, total, checkpoint=None):
+        """Record the progress; stage.json is rewritten at most every PROGRESS_SECONDS and when the stage reaches its
+        total (the records of the stage, not this file, are what a continuation reads)."""
         self.manifest.update({"progress": {"done": done, "total": total}, "seconds": self.elapsed()})
         if checkpoint is not None:
             self.manifest["checkpoint"] = checkpoint
-        self.write()
+        moment = time.perf_counter()
+        if done == total or moment - self.written >= PROGRESS_SECONDS:
+            self.write()
 
     def finish(self, outputs, counts, device=None):
         hashes = {self.run.relative(p): digest(Path(p).read_bytes()) for p in sorted(outputs)}
@@ -242,6 +266,24 @@ class Stage:
                               "finished_utc": now(), "seconds": self.elapsed()})
         self.write()
         return self.manifest
+
+
+def flushed(stage_function):
+    """A long stage writes its last progress into stage.json when it stops on an exception (the progress is written
+    at most every PROGRESS_SECONDS while it runs); the exception is raised again."""
+    def wrapper(run, *args, **kwargs):
+        try:
+            return stage_function(run, *args, **kwargs)
+        except BaseException:
+            current = getattr(run, "current", None)
+            if current is not None and current.manifest and current.manifest["status"] == "partial":
+                try:
+                    current.write()
+                except OSError:
+                    pass
+            raise
+    wrapper.__name__, wrapper.__doc__ = stage_function.__name__, stage_function.__doc__
+    return wrapper
 
 
 # ---- sample ------------------------------------------------------------------------------------------------
@@ -308,6 +350,7 @@ def generator_complete(stage):
     return summary.exists() and json.loads(summary.read_text(encoding="utf8"))["complete"]
 
 
+@flushed
 def generate(run, max_records=None):
     s = run.settings
     stage = run.stage("generate")
@@ -450,6 +493,7 @@ def test_metrics(s, suite_records, source_records):
     return document
 
 
+@flushed
 def test(run):
     s = run.settings
     generated = run.stage("generate")
@@ -462,14 +506,14 @@ def test(run):
         inputs[model_record.relative_to(ROOT).as_posix()] = digest(model_record.read_bytes())
     if stage.begin(inputs, code_hashes(TEST_CODE)):
         return stage.manifest
-    stage.check_gpu()
     if not (stage.dir / "suite.json").exists():
         with chdir(run.root):  # the suite keeps the path of the generator log: relative, not machine-dependent
             tests, summary = suite.build(run.relative(generated.dir / "run.jsonl"), s["corpus"], require_config=False)
         suite.write(tests, summary, stage.dir)
     built = json.loads((stage.dir / "suite.json").read_text(encoding="utf8"))
     rows = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()
-    factory = lambda: registry.make_reader(s["model"], s["reader"], s["device"], rows)  # noqa: E731
+    factory = lambda: registry.LazyReader(  # noqa: E731
+        lambda: registry.make_reader(s["model"], s["reader"], s["device"], rows), stage.check_gpu).get()
     source_input = generated.dir / "input.jsonl"
     source_pairs = len(pairs_of(source_input, "sources"))
     suite_pairs = len(pairs_of(stage.dir / "suite.jsonl", "suite")) if built["tests"] else 0
@@ -550,6 +594,7 @@ def keep_lines(path, keep):
     return lines
 
 
+@flushed
 def search_stage(run):
     from nir3 import search
     from scripts import nir3_eval
@@ -560,14 +605,13 @@ def search_stage(run):
     rows = sample_rows(s["corpus"], s["sample"])
     if stage.begin(chain_inputs(s), code_hashes(SEARCH_CODE), total=len(rows)):
         return stage.manifest
-    stage.check_gpu()
     searches, states_path, spaces_path = (stage.dir / f for f in ("searches.jsonl", "states.jsonl", "spaces.jsonl"))
     strategies, budget = s["strategies"], max(s["budgets"])
     done = nir3_eval.complete_questions(searches, len(strategies))
     keep_lines(spaces_path, lambda r: r["input_index"] in done)
     excluded = registry.excluded_contexts(s["model"], s["corpus"])
     sources = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()  # the stub needs them
-    model_oracle = registry.oracle(s["model"], s["device"], run.cache, sources)
+    model_oracle = registry.oracle(s["model"], s["device"], run.cache, sources, before_load=stage.check_gpu)
     parse, second = engines(s)
     pending = [(i, row) for i, row in rows if i not in done]
     with states_path.open("a", encoding="utf8") as out_states, spaces_path.open("a", encoding="utf8") as out_spaces, \
@@ -647,6 +691,7 @@ def minimize_question(s, space, index, records, model_oracle, skip):
     return lines, list(exports.values())
 
 
+@flushed
 def minimize_stage(run):
     from scripts import nir3_eval
     s = run.settings
@@ -660,13 +705,13 @@ def minimize_stage(run):
                  if any(r["violations"] for r in records)]
     if stage.begin(dict(searched.manifest["outputs"]), code_hashes(MINIMIZE_CODE), total=len(questions)):
         return stage.manifest
-    stage.check_gpu()
     out, out_states = stage.dir / "minimizations.jsonl", stage.dir / "minimal_states.jsonl"
     stage.dir.mkdir(parents=True, exist_ok=True)
     done = nir3_eval.done_minimized(out)
     rows = dict(enumerate(registry.rows_of(s["corpus"])))
     excluded = registry.excluded_contexts(s["model"], s["corpus"])
-    model_oracle = registry.oracle(s["model"], s["device"], run.cache, list(rows.values()))
+    model_oracle = registry.oracle(s["model"], s["device"], run.cache, list(rows.values()),
+                                   before_load=stage.check_gpu)
     parse, second = engines(s)
     pending = [(i, records) for i, records in questions if i not in done]
     with out_states.open("a", encoding="utf8") as states_out, out.open("a", encoding="utf8") as lines_out:

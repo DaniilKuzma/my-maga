@@ -43,3 +43,14 @@ outputs/nir4/jobs.sqlite
 outputs/nir4/jobs.sqlite-*
 outputs/nir4/logs/
 outputs/nir4/cache/
+# Семестр 4: тяжёлые воспроизводимые записи прогонов конвейера, часть с текстами корпусов (хеши — в stage.json этапов)
+outputs/nir4/**/generate/input.jsonl
+outputs/nir4/**/run.allowed.jsonl
+outputs/nir4/**/run.review-template.jsonl
+outputs/nir4/**/suite.jsonl
+outputs/nir4/**/predictions.jsonl
+outputs/nir4/**/searches.jsonl
+outputs/nir4/**/states.jsonl
+outputs/nir4/**/spaces.jsonl
+outputs/nir4/**/minimizations.jsonl
+outputs/nir4/**/minimal_states.jsonl

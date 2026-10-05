@@ -166,25 +166,60 @@ class GpuTest(unittest.TestCase):
     def test_busy_card_refuses_a_model_stage(self):
         model = settings.normalize({**json.loads(DEMO.read_text(encoding="utf8")), "model": "mbert_squad1",
                                     "device": "cuda"})
+        self.assertEqual(pipeline.MIN_FREE_VRAM_MIB, 3072)
         self.assertIsNone(pipeline.require_gpu(settings.load(DEMO)))  # the stub
         self.assertIsNone(pipeline.require_gpu({**model, "device": "cpu"}))
-        busy = {"gpu": "x", "memory_used_mib": 8800, "memory_total_mib": 12282, "memory_free_mib": 3482,
+        busy = {"gpu": "x", "memory_used_mib": 10282, "memory_total_mib": 12282, "memory_free_mib": 2000,
                 "utilization_percent": 90, "driver": "1", "processes": 3}
-        free = {**busy, "memory_used_mib": 900, "memory_free_mib": 11382, "utilization_percent": 95}
+        game = {**busy, "memory_used_mib": 8800, "memory_free_mib": 3482, "utilization_percent": 95}
         with mock.patch.object(pipeline, "gpu_state", return_value=None):
             with self.assertRaisesRegex(pipeline.PipelineError, "nvidia-smi недоступен"):
                 pipeline.require_gpu(model)
         with mock.patch.object(pipeline, "gpu_state", return_value=busy):
-            with self.assertRaisesRegex(pipeline.PipelineError, "карта занята: свободно 3482 МиБ"):
+            with self.assertRaisesRegex(pipeline.PipelineError, "карта занята: свободно 2000 МиБ"):
                 pipeline.require_gpu(model)
-        with mock.patch.object(pipeline, "gpu_state", return_value=free):
-            self.assertEqual(pipeline.require_gpu(model), free)  # the load alone does not stop it
+        with mock.patch.object(pipeline, "gpu_state", return_value=game):
+            self.assertEqual(pipeline.require_gpu(model), game)  # the load alone does not stop it
+            with self.assertRaisesRegex(pipeline.PipelineError, "нужно не меньше 4096"):
+                pipeline.require_gpu(model, 4096)
             with tempfile.TemporaryDirectory() as temp:
-                run = pipeline.Run(model, temp).open()
+                run = pipeline.Run(model, temp, min_free_vram_mib=4000).open()
                 stage = run.stage("test")
                 stage.begin({}, {})
+                with self.assertRaisesRegex(pipeline.PipelineError, "нужно не меньше 4000"):
+                    stage.check_gpu()
+                run.min_free_vram_mib = 3000
                 stage.check_gpu()
-                self.assertEqual(json.loads(stage.path.read_text(encoding="utf8"))["gpu_before"], free)
+                self.assertEqual(json.loads(stage.path.read_text(encoding="utf8"))["gpu_before"], game)
+
+    def test_lazy_reader(self):
+        events = []
+        reader = registry.LazyReader(lambda: events.append("load") or registry.StubReader(),
+                                     lambda: events.append("check"))
+        self.assertFalse(reader.loaded)
+        self.assertEqual(events, [])
+        reader.predict_with_signal([("Текст.", "Вопрос?")], [[("Текст", 0)]])
+        reader.predict([("Текст.", "Вопрос?")])
+        self.assertEqual((events, reader.loaded), (["check", "load"], True))
+
+
+@unittest.skipUnless(HAS_ENGINES, "natasha or ufal.udpipe not installed")
+class CardOnlyBeforeLoadingTest(unittest.TestCase):
+    def test_the_card_is_checked_only_when_a_model_is_loaded(self):
+        calls = []
+        original = pipeline.Stage.check_gpu
+
+        def spy(stage):
+            calls.append(stage.name)
+            return original(stage)
+
+        base = json.loads(DEMO.read_text(encoding="utf8"))
+        with tempfile.TemporaryDirectory() as temp, mock.patch.object(pipeline.Stage, "check_gpu", spy):
+            pipeline.run_stages(settings.normalize(base), "minimize", root=temp)
+            first, calls[:] = list(calls), []
+            pipeline.run_stages(settings.normalize({**base, "name": "again"}), "minimize", root=temp)
+        self.assertEqual(first, ["test", "test", "search"])  # sources and suite runs, the oracle of the search
+        self.assertEqual(calls, [])  # the same cache: every answer is there, no model is loaded
 
 
 if __name__ == "__main__":

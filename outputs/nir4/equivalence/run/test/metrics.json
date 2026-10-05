@@ -1,0 +1,3756 @@
+{
+ "bootstrap": {
+  "interval": "percentile 95%",
+  "low_data_below_source_correct": 20,
+  "resamples": 10000,
+  "seed": 20260924,
+  "unit": "source context"
+ },
+ "contexts": 1497,
+ "corpus": "sberquad_val_eval",
+ "definitions": "research/NIR2.md §6.2-6.7",
+ "excluded_contexts": 0,
+ "layer_differences": {
+  "B - ALLOW": {
+   "consistency_rate": {
+    "ci95": [
+     -0.0911,
+     -0.0377
+    ],
+    "value": -0.0654
+   },
+   "violation_rate": {
+    "ci95": [
+     0.035,
+     0.076
+    ],
+    "value": 0.0564
+   }
+  },
+  "DEFER - ALLOW": {
+   "consistency_rate": {
+    "ci95": [
+     -0.0294,
+     0.0434
+    ],
+    "value": 0.0062
+   },
+   "violation_rate": {
+    "ci95": [
+     -0.0207,
+     0.0299
+    ],
+    "value": 0.0047
+   }
+  }
+ },
+ "layers": {
+  "ALLOW": {
+   "both_correct": 22,
+   "both_correct_share": {
+    "ci95": [
+     0.1687,
+     0.4416
+    ],
+    "value": 0.3014
+   },
+   "by_family": {
+    "adverbial_clause_swap": {
+     "both_correct": 0,
+     "both_correct_share": null,
+     "consistency_rate": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 1.0
+     },
+     "contexts": 3,
+     "degradation": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 0,
+      "empty": 0,
+      "improved": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 0,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "inconsistent": 0,
+     "source_correct": 2,
+     "source_em": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.3333
+     },
+     "source_f1": {
+      "ci95": [
+       0.6667,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.8222
+     },
+     "source_incorrect": 1,
+     "test_em": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.3333
+     },
+     "test_f1": {
+      "ci95": [
+       0.6667,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.8222
+     },
+     "tests": 3,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "violations": 0
+    },
+    "argument_group_move": {
+     "both_correct": 5,
+     "both_correct_share": {
+      "ci95": [
+       0.0357,
+       0.2903
+      ],
+      "value": 0.1515
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8425,
+       0.9214
+      ],
+      "value": 0.8838
+     },
+     "contexts": 237,
+     "degradation": {
+      "ci95": [
+       -0.0253,
+       0.0159
+      ],
+      "value": -0.0043
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 5,
+      "boundary_shift": 13,
+      "empty": 0,
+      "improved": 7,
+      "inside_moved_group": 3,
+      "wrong_span": 5
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 3,
+      "empty": 0,
+      "inside_moved_group": 1,
+      "wrong_span": 4
+     },
+     "improved": 7,
+     "improved_rate": {
+      "ci95": [
+       0.0211,
+       0.1091
+      ],
+      "value": 0.0625
+     },
+     "inconsistent": 33,
+     "source_correct": 172,
+     "source_em": {
+      "ci95": [
+       0.4014,
+       0.5303
+      ],
+      "value": 0.4648
+     },
+     "source_f1": {
+      "ci95": [
+       0.7332,
+       0.8085
+      ],
+      "value": 0.7714
+     },
+     "source_incorrect": 112,
+     "test_em": {
+      "ci95": [
+       0.3984,
+       0.5249
+      ],
+      "value": 0.4613
+     },
+     "test_f1": {
+      "ci95": [
+       0.7307,
+       0.8023
+      ],
+      "value": 0.7671
+     },
+     "tests": 284,
+     "violation_rate": {
+      "ci95": [
+       0.0179,
+       0.0798
+      ],
+      "value": 0.0465
+     },
+     "violations": 8
+    },
+    "place_group_move": {
+     "both_correct": 0,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8333,
+       0.9661
+      ],
+      "value": 0.9054
+     },
+     "contexts": 45,
+     "degradation": {
+      "ci95": [
+       -0.0275,
+       0.0397
+      ],
+      "value": 0.0054
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 5,
+      "empty": 0,
+      "improved": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 2,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 2,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.1364
+      ],
+      "value": 0.0556
+     },
+     "inconsistent": 7,
+     "source_correct": 38,
+     "source_em": {
+      "ci95": [
+       0.2059,
+       0.5172
+      ],
+      "value": 0.3514
+     },
+     "source_f1": {
+      "ci95": [
+       0.6318,
+       0.8341
+      ],
+      "value": 0.7364
+     },
+     "source_incorrect": 36,
+     "test_em": {
+      "ci95": [
+       0.2159,
+       0.5
+      ],
+      "value": 0.3514
+     },
+     "test_f1": {
+      "ci95": [
+       0.6575,
+       0.8277
+      ],
+      "value": 0.7418
+     },
+     "tests": 74,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.1379
+      ],
+      "value": 0.0526
+     },
+     "violations": 2
+    },
+    "source_group_move": {
+     "both_correct": 0,
+     "both_correct_share": null,
+     "consistency_rate": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 1.0
+     },
+     "contexts": 1,
+     "degradation": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 0,
+      "empty": 0,
+      "improved": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 0,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "inconsistent": 0,
+     "source_correct": 0,
+     "source_em": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "source_f1": {
+      "ci95": [
+       0.75,
+       0.75
+      ],
+      "low_data": true,
+      "value": 0.75
+     },
+     "source_incorrect": 1,
+     "test_em": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "test_f1": {
+      "ci95": [
+       0.75,
+       0.75
+      ],
+      "low_data": true,
+      "value": 0.75
+     },
+     "tests": 1,
+     "violation_rate": null,
+     "violations": 0
+    },
+    "time_group_move": {
+     "both_correct": 17,
+     "both_correct_share": {
+      "ci95": [
+       0.2619,
+       0.7778
+      ],
+      "value": 0.5152
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8446,
+       0.9414
+      ],
+      "value": 0.8962
+     },
+     "contexts": 173,
+     "degradation": {
+      "ci95": [
+       -0.0091,
+       0.0189
+      ],
+      "value": 0.0039
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 17,
+      "boundary_shift": 8,
+      "empty": 0,
+      "improved": 7,
+      "inside_moved_group": 1,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 3,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 7,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0989
+      ],
+      "value": 0.0437
+     },
+     "inconsistent": 33,
+     "source_correct": 158,
+     "source_em": {
+      "ci95": [
+       0.2169,
+       0.3577
+      ],
+      "value": 0.2862
+     },
+     "source_f1": {
+      "ci95": [
+       0.6872,
+       0.7634
+      ],
+      "value": 0.7258
+     },
+     "source_incorrect": 160,
+     "test_em": {
+      "ci95": [
+       0.2271,
+       0.3665
+      ],
+      "value": 0.2956
+     },
+     "test_f1": {
+      "ci95": [
+       0.6925,
+       0.7662
+      ],
+      "value": 0.7297
+     },
+     "tests": 318,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0432
+      ],
+      "value": 0.019
+     },
+     "violations": 3
+    }
+   },
+   "by_position": {
+    "after_predicate_block": {
+     "both_correct": 5,
+     "both_correct_share": {
+      "ci95": [
+       0.1111,
+       0.6429
+      ],
+      "low_data": true,
+      "value": 0.3571
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8472,
+       0.9506
+      ],
+      "value": 0.9021
+     },
+     "contexts": 127,
+     "degradation": {
+      "ci95": [
+       -0.012,
+       0.023
+      ],
+      "value": 0.0048
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 5,
+      "boundary_shift": 5,
+      "empty": 0,
+      "improved": 3,
+      "inside_moved_group": 1,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 1,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 3,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0972
+      ],
+      "value": 0.0429
+     },
+     "inconsistent": 14,
+     "source_correct": 73,
+     "source_em": {
+      "ci95": [
+       0.2349,
+       0.3984
+      ],
+      "value": 0.3147
+     },
+     "source_f1": {
+      "ci95": [
+       0.6837,
+       0.7807
+      ],
+      "value": 0.7331
+     },
+     "source_incorrect": 70,
+     "test_em": {
+      "ci95": [
+       0.2417,
+       0.4043
+      ],
+      "value": 0.3217
+     },
+     "test_f1": {
+      "ci95": [
+       0.6877,
+       0.7856
+      ],
+      "value": 0.7379
+     },
+     "tests": 143,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.046
+      ],
+      "value": 0.0137
+     },
+     "violations": 1
+    },
+    "before_head": {
+     "both_correct": 5,
+     "both_correct_share": {
+      "ci95": [
+       0.2,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.5556
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8618,
+       0.9703
+      ],
+      "value": 0.9204
+     },
+     "contexts": 105,
+     "degradation": {
+      "ci95": [
+       -0.003,
+       0.0304
+      ],
+      "value": 0.0114
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 5,
+      "boundary_shift": 2,
+      "empty": 0,
+      "improved": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 2,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0833
+      ],
+      "value": 0.0323
+     },
+     "inconsistent": 9,
+     "source_correct": 51,
+     "source_em": {
+      "ci95": [
+       0.1938,
+       0.359
+      ],
+      "value": 0.2743
+     },
+     "source_f1": {
+      "ci95": [
+       0.6638,
+       0.7555
+      ],
+      "value": 0.71
+     },
+     "source_incorrect": 62,
+     "test_em": {
+      "ci95": [
+       0.219,
+       0.3868
+      ],
+      "value": 0.3009
+     },
+     "test_f1": {
+      "ci95": [
+       0.6744,
+       0.7673
+      ],
+      "value": 0.7214
+     },
+     "tests": 113,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "violations": 0
+    },
+    "before_predicate_block": {
+     "both_correct": 3,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.8333
+      ],
+      "low_data": true,
+      "value": 0.4286
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8133,
+       0.9643
+      ],
+      "value": 0.8939
+     },
+     "contexts": 57,
+     "degradation": {
+      "ci95": [
+       -0.024,
+       0.0154
+      ],
+      "value": -0.0044
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 3,
+      "boundary_shift": 2,
+      "empty": 0,
+      "improved": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 1,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 2,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.1667
+      ],
+      "value": 0.0625
+     },
+     "inconsistent": 7,
+     "source_correct": 34,
+     "source_em": {
+      "ci95": [
+       0.1692,
+       0.4167
+      ],
+      "value": 0.2879
+     },
+     "source_f1": {
+      "ci95": [
+       0.6713,
+       0.7984
+      ],
+      "value": 0.7372
+     },
+     "source_incorrect": 32,
+     "test_em": {
+      "ci95": [
+       0.1692,
+       0.4167
+      ],
+      "value": 0.2879
+     },
+     "test_f1": {
+      "ci95": [
+       0.665,
+       0.7959
+      ],
+      "value": 0.7327
+     },
+     "tests": 66,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.1026
+      ],
+      "value": 0.0294
+     },
+     "violations": 1
+    },
+    "clause_start": {
+     "both_correct": 1,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.3333
+      ],
+      "low_data": true,
+      "value": 0.0909
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.82,
+       0.9524
+      ],
+      "value": 0.8922
+     },
+     "contexts": 91,
+     "degradation": {
+      "ci95": [
+       0.0007,
+       0.0338
+      ],
+      "value": 0.0155
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 1,
+      "boundary_shift": 7,
+      "empty": 0,
+      "improved": 3,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 2,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 3,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.15
+      ],
+      "value": 0.0667
+     },
+     "inconsistent": 11,
+     "source_correct": 57,
+     "source_em": {
+      "ci95": [
+       0.3294,
+       0.5405
+      ],
+      "value": 0.4314
+     },
+     "source_f1": {
+      "ci95": [
+       0.7153,
+       0.8254
+      ],
+      "value": 0.7711
+     },
+     "source_incorrect": 45,
+     "test_em": {
+      "ci95": [
+       0.3689,
+       0.5784
+      ],
+      "value": 0.4706
+     },
+     "test_f1": {
+      "ci95": [
+       0.7341,
+       0.838
+      ],
+      "value": 0.7866
+     },
+     "tests": 102,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0909
+      ],
+      "value": 0.0351
+     },
+     "violations": 2
+    },
+    "clause_swap": {
+     "both_correct": 0,
+     "both_correct_share": null,
+     "consistency_rate": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 1.0
+     },
+     "contexts": 3,
+     "degradation": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 0,
+      "empty": 0,
+      "improved": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 0,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "inconsistent": 0,
+     "source_correct": 2,
+     "source_em": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.3333
+     },
+     "source_f1": {
+      "ci95": [
+       0.6667,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.8222
+     },
+     "source_incorrect": 1,
+     "test_em": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.3333
+     },
+     "test_f1": {
+      "ci95": [
+       0.6667,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.8222
+     },
+     "tests": 3,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "violations": 0
+    },
+    "sentence_start": {
+     "both_correct": 8,
+     "both_correct_share": {
+      "ci95": [
+       0.1081,
+       0.4194
+      ],
+      "value": 0.25
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8284,
+       0.9144
+      ],
+      "value": 0.8735
+     },
+     "contexts": 203,
+     "degradation": {
+      "ci95": [
+       -0.0378,
+       0.0145
+      ],
+      "value": -0.0113
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 8,
+      "boundary_shift": 10,
+      "empty": 0,
+      "improved": 6,
+      "inside_moved_group": 3,
+      "wrong_span": 5
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 4,
+      "empty": 0,
+      "inside_moved_group": 1,
+      "wrong_span": 4
+     },
+     "improved": 6,
+     "improved_rate": {
+      "ci95": [
+       0.0196,
+       0.1078
+      ],
+      "value": 0.06
+     },
+     "inconsistent": 32,
+     "source_correct": 153,
+     "source_em": {
+      "ci95": [
+       0.3633,
+       0.5059
+      ],
+      "value": 0.4348
+     },
+     "source_f1": {
+      "ci95": [
+       0.7203,
+       0.8022
+      ],
+      "value": 0.762
+     },
+     "source_incorrect": 100,
+     "test_em": {
+      "ci95": [
+       0.3432,
+       0.4788
+      ],
+      "value": 0.4111
+     },
+     "test_f1": {
+      "ci95": [
+       0.7117,
+       0.7884
+      ],
+      "value": 0.7507
+     },
+     "tests": 253,
+     "violation_rate": {
+      "ci95": [
+       0.0214,
+       0.1027
+      ],
+      "value": 0.0588
+     },
+     "violations": 9
+    }
+   },
+   "consistency_rate": {
+    "ci95": [
+     0.8616,
+     0.9206
+    ],
+    "value": 0.8926
+   },
+   "contexts": 400,
+   "degradation": {
+    "ci95": [
+     -0.0112,
+     0.0127
+    ],
+    "value": 0.0006
+   },
+   "divergence_of_inconsistent": {
+    "both_correct": 22,
+    "boundary_shift": 26,
+    "empty": 0,
+    "improved": 16,
+    "inside_moved_group": 4,
+    "wrong_span": 5
+   },
+   "divergence_of_violations": {
+    "boundary_shift": 8,
+    "empty": 0,
+    "inside_moved_group": 1,
+    "wrong_span": 4
+   },
+   "family_differences": {
+    "argument_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1574,
+       -0.0787
+      ],
+      "low_data": true,
+      "value": -0.1162
+     },
+     "violation_rate": {
+      "ci95": [
+       0.018,
+       0.0798
+      ],
+      "low_data": true,
+      "value": 0.0465
+     }
+    },
+    "place_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1667,
+       -0.0342
+      ],
+      "low_data": true,
+      "value": -0.0946
+     },
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.1379
+      ],
+      "low_data": true,
+      "value": 0.0526
+     }
+    },
+    "place_group_move - argument_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.0572,
+       0.093
+      ],
+      "value": 0.0216
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.0567,
+       0.0879
+      ],
+      "value": 0.0061
+     }
+    },
+    "source_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "violation_rate": null
+    },
+    "source_group_move - argument_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       0.0788,
+       0.1574
+      ],
+      "low_data": true,
+      "value": 0.1162
+     },
+     "violation_rate": null
+    },
+    "source_group_move - place_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       0.034,
+       0.1667
+      ],
+      "low_data": true,
+      "value": 0.0946
+     },
+     "violation_rate": null
+    },
+    "time_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1554,
+       -0.0585
+      ],
+      "low_data": true,
+      "value": -0.1038
+     },
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0432
+      ],
+      "low_data": true,
+      "value": 0.019
+     }
+    },
+    "time_group_move - argument_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.0518,
+       0.0749
+      ],
+      "value": 0.0124
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.0663,
+       0.0091
+      ],
+      "value": -0.0275
+     }
+    },
+    "time_group_move - place_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.0878,
+       0.0729
+      ],
+      "value": -0.0092
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.1214,
+       0.0296
+      ],
+      "value": -0.0336
+     }
+    },
+    "time_group_move - source_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1563,
+       -0.0588
+      ],
+      "low_data": true,
+      "value": -0.1038
+     },
+     "violation_rate": null
+    }
+   },
+   "improved": 16,
+   "improved_rate": {
+    "ci95": [
+     0.0231,
+     0.0852
+    ],
+    "value": 0.0516
+   },
+   "inconsistent": 73,
+   "source_correct": 370,
+   "source_em": {
+    "ci95": [
+     0.315,
+     0.4208
+    ],
+    "value": 0.3676
+   },
+   "source_f1": {
+    "ci95": [
+     0.7174,
+     0.7755
+    ],
+    "value": 0.7465
+   },
+   "source_incorrect": 310,
+   "test_em": {
+    "ci95": [
+     0.3198,
+     0.4226
+    ],
+    "value": 0.3706
+   },
+   "test_f1": {
+    "ci95": [
+     0.7197,
+     0.7742
+    ],
+    "value": 0.7471
+   },
+   "tests": 680,
+   "violation_rate": {
+    "ci95": [
+     0.0169,
+     0.0569
+    ],
+    "value": 0.0351
+   },
+   "violations": 13
+  },
+  "B": {
+   "both_correct": 129,
+   "both_correct_share": {
+    "ci95": [
+     0.1147,
+     0.1843
+    ],
+    "value": 0.1483
+   },
+   "by_family": {
+    "adverbial_clause_swap": {
+     "both_correct": 1,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.25
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.6154,
+       0.9565
+      ],
+      "value": 0.8
+     },
+     "contexts": 19,
+     "degradation": {
+      "ci95": [
+       -0.0712,
+       0.1315
+      ],
+      "value": 0.0191
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 1,
+      "boundary_shift": 0,
+      "empty": 0,
+      "improved": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "improved": 2,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.8
+      ],
+      "low_data": true,
+      "value": 0.3333
+     },
+     "inconsistent": 4,
+     "source_correct": 14,
+     "source_em": {
+      "ci95": [
+       0.2632,
+       0.7368
+      ],
+      "value": 0.5
+     },
+     "source_f1": {
+      "ci95": [
+       0.754,
+       0.9322
+      ],
+      "value": 0.8495
+     },
+     "source_incorrect": 6,
+     "test_em": {
+      "ci95": [
+       0.3158,
+       0.7895
+      ],
+      "value": 0.55
+     },
+     "test_f1": {
+      "ci95": [
+       0.7739,
+       0.953
+      ],
+      "value": 0.8686
+     },
+     "tests": 20,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.2105
+      ],
+      "low_data": true,
+      "value": 0.0714
+     },
+     "violations": 1
+    },
+    "argument_group_move": {
+     "both_correct": 104,
+     "both_correct_share": {
+      "ci95": [
+       0.1053,
+       0.1777
+      ],
+      "value": 0.1405
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.7979,
+       0.832
+      ],
+      "value": 0.8154
+     },
+     "contexts": 1382,
+     "degradation": {
+      "ci95": [
+       -0.0421,
+       -0.0238
+      ],
+      "value": -0.0328
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 104,
+      "boundary_shift": 215,
+      "empty": 0,
+      "improved": 126,
+      "inside_moved_group": 103,
+      "wrong_span": 192
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 103,
+      "empty": 0,
+      "inside_moved_group": 42,
+      "wrong_span": 100
+     },
+     "improved": 126,
+     "improved_rate": {
+      "ci95": [
+       0.0663,
+       0.1051
+      ],
+      "value": 0.0851
+     },
+     "inconsistent": 740,
+     "source_correct": 2527,
+     "source_em": {
+      "ci95": [
+       0.4429,
+       0.5037
+      ],
+      "value": 0.4731
+     },
+     "source_f1": {
+      "ci95": [
+       0.7432,
+       0.7804
+      ],
+      "value": 0.7616
+     },
+     "source_incorrect": 1481,
+     "test_em": {
+      "ci95": [
+       0.4105,
+       0.4656
+      ],
+      "value": 0.4379
+     },
+     "test_f1": {
+      "ci95": [
+       0.7114,
+       0.7462
+      ],
+      "value": 0.7288
+     },
+     "tests": 4008,
+     "violation_rate": {
+      "ci95": [
+       0.0834,
+       0.1109
+      ],
+      "value": 0.097
+     },
+     "violations": 245
+    },
+    "place_group_move": {
+     "both_correct": 4,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.2445
+      ],
+      "value": 0.1111
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.803,
+       0.9078
+      ],
+      "value": 0.8594
+     },
+     "contexts": 122,
+     "degradation": {
+      "ci95": [
+       -0.0405,
+       0.0145
+      ],
+      "value": -0.0133
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 4,
+      "boundary_shift": 12,
+      "empty": 0,
+      "improved": 8,
+      "inside_moved_group": 2,
+      "wrong_span": 10
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 5,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "improved": 8,
+     "improved_rate": {
+      "ci95": [
+       0.0286,
+       0.1236
+      ],
+      "value": 0.0702
+     },
+     "inconsistent": 36,
+     "source_correct": 142,
+     "source_em": {
+      "ci95": [
+       0.256,
+       0.4542
+      ],
+      "value": 0.3516
+     },
+     "source_f1": {
+      "ci95": [
+       0.6801,
+       0.7987
+      ],
+      "value": 0.741
+     },
+     "source_incorrect": 114,
+     "test_em": {
+      "ci95": [
+       0.2529,
+       0.4341
+      ],
+      "value": 0.3398
+     },
+     "test_f1": {
+      "ci95": [
+       0.6762,
+       0.7797
+      ],
+      "value": 0.7277
+     },
+     "tests": 256,
+     "violation_rate": {
+      "ci95": [
+       0.024,
+       0.1128
+      ],
+      "value": 0.0634
+     },
+     "violations": 9
+    },
+    "source_group_move": {
+     "both_correct": 0,
+     "both_correct_share": null,
+     "consistency_rate": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 1.0
+     },
+     "contexts": 7,
+     "degradation": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 0,
+      "empty": 0,
+      "improved": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 0,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "inconsistent": 0,
+     "source_correct": 5,
+     "source_em": {
+      "ci95": [
+       0.3333,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.7143
+     },
+     "source_f1": {
+      "ci95": [
+       0.75,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.8929
+     },
+     "source_incorrect": 2,
+     "test_em": {
+      "ci95": [
+       0.3333,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.7143
+     },
+     "test_f1": {
+      "ci95": [
+       0.75,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.8929
+     },
+     "tests": 7,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "violations": 0
+    },
+    "time_group_move": {
+     "both_correct": 20,
+     "both_correct_share": {
+      "ci95": [
+       0.11,
+       0.3523
+      ],
+      "value": 0.2222
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8457,
+       0.9112
+      ],
+      "value": 0.879
+     },
+     "contexts": 335,
+     "degradation": {
+      "ci95": [
+       -0.0304,
+       -0.0001
+      ],
+      "value": -0.0143
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 20,
+      "boundary_shift": 27,
+      "empty": 0,
+      "improved": 21,
+      "inside_moved_group": 8,
+      "wrong_span": 14
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 13,
+      "empty": 0,
+      "inside_moved_group": 4,
+      "wrong_span": 10
+     },
+     "improved": 21,
+     "improved_rate": {
+      "ci95": [
+       0.0285,
+       0.0963
+      ],
+      "value": 0.06
+     },
+     "inconsistent": 90,
+     "source_correct": 394,
+     "source_em": {
+      "ci95": [
+       0.2759,
+       0.382
+      ],
+      "value": 0.328
+     },
+     "source_f1": {
+      "ci95": [
+       0.7109,
+       0.7689
+      ],
+      "value": 0.7409
+     },
+     "source_incorrect": 350,
+     "test_em": {
+      "ci95": [
+       0.2707,
+       0.3743
+      ],
+      "value": 0.3212
+     },
+     "test_f1": {
+      "ci95": [
+       0.6986,
+       0.7542
+      ],
+      "value": 0.7267
+     },
+     "tests": 744,
+     "violation_rate": {
+      "ci95": [
+       0.0363,
+       0.1054
+      ],
+      "value": 0.0685
+     },
+     "violations": 27
+    }
+   },
+   "by_position": {
+    "after_predicate_block": {
+     "both_correct": 5,
+     "both_correct_share": {
+      "ci95": [
+       0.0526,
+       0.381
+      ],
+      "value": 0.2
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8428,
+       0.9318
+      ],
+      "value": 0.8899
+     },
+     "contexts": 190,
+     "degradation": {
+      "ci95": [
+       -0.0292,
+       0.0125
+      ],
+      "value": -0.0074
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 5,
+      "boundary_shift": 7,
+      "empty": 0,
+      "improved": 7,
+      "inside_moved_group": 1,
+      "wrong_span": 5
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 2,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "improved": 7,
+     "improved_rate": {
+      "ci95": [
+       0.0213,
+       0.1134
+      ],
+      "value": 0.0642
+     },
+     "inconsistent": 25,
+     "source_correct": 118,
+     "source_em": {
+      "ci95": [
+       0.2619,
+       0.392
+      ],
+      "value": 0.326
+     },
+     "source_f1": {
+      "ci95": [
+       0.7059,
+       0.781
+      ],
+      "value": 0.7444
+     },
+     "source_incorrect": 109,
+     "test_em": {
+      "ci95": [
+       0.25,
+       0.3805
+      ],
+      "value": 0.3128
+     },
+     "test_f1": {
+      "ci95": [
+       0.6987,
+       0.7745
+      ],
+      "value": 0.737
+     },
+     "tests": 227,
+     "violation_rate": {
+      "ci95": [
+       0.0095,
+       0.0991
+      ],
+      "value": 0.0508
+     },
+     "violations": 6
+    },
+    "before_head": {
+     "both_correct": 5,
+     "both_correct_share": {
+      "ci95": [
+       0.1111,
+       0.6667
+      ],
+      "low_data": true,
+      "value": 0.3571
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8764,
+       0.96
+      ],
+      "value": 0.9209
+     },
+     "contexts": 164,
+     "degradation": {
+      "ci95": [
+       -0.0275,
+       0.0111
+      ],
+      "value": -0.0074
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 5,
+      "boundary_shift": 3,
+      "empty": 0,
+      "improved": 3,
+      "inside_moved_group": 1,
+      "wrong_span": 2
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 1,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "improved": 3,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0761
+      ],
+      "value": 0.0333
+     },
+     "inconsistent": 14,
+     "source_correct": 87,
+     "source_em": {
+      "ci95": [
+       0.244,
+       0.3793
+      ],
+      "value": 0.3107
+     },
+     "source_f1": {
+      "ci95": [
+       0.6949,
+       0.7683
+      ],
+      "value": 0.7323
+     },
+     "source_incorrect": 90,
+     "test_em": {
+      "ci95": [
+       0.25,
+       0.3846
+      ],
+      "value": 0.3164
+     },
+     "test_f1": {
+      "ci95": [
+       0.6851,
+       0.763
+      ],
+      "value": 0.725
+     },
+     "tests": 177,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0595
+      ],
+      "value": 0.023
+     },
+     "violations": 2
+    },
+    "before_predicate_block": {
+     "both_correct": 5,
+     "both_correct_share": {
+      "ci95": [
+       0.0625,
+       0.6
+      ],
+      "low_data": true,
+      "value": 0.3125
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8203,
+       0.9404
+      ],
+      "value": 0.8841
+     },
+     "contexts": 106,
+     "degradation": {
+      "ci95": [
+       -0.0543,
+       -0.0059
+      ],
+      "value": -0.0281
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 5,
+      "boundary_shift": 5,
+      "empty": 0,
+      "improved": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 4
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 3,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "improved": 2,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0889
+      ],
+      "value": 0.0339
+     },
+     "inconsistent": 16,
+     "source_correct": 79,
+     "source_em": {
+      "ci95": [
+       0.2797,
+       0.4662
+      ],
+      "value": 0.3696
+     },
+     "source_f1": {
+      "ci95": [
+       0.7169,
+       0.816
+      ],
+      "value": 0.7677
+     },
+     "source_incorrect": 59,
+     "test_em": {
+      "ci95": [
+       0.2537,
+       0.4366
+      ],
+      "value": 0.3406
+     },
+     "test_f1": {
+      "ci95": [
+       0.6867,
+       0.7908
+      ],
+      "value": 0.7395
+     },
+     "tests": 138,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.1139
+      ],
+      "value": 0.0506
+     },
+     "violations": 4
+    },
+    "clause_start": {
+     "both_correct": 13,
+     "both_correct_share": {
+      "ci95": [
+       0.0641,
+       0.22
+      ],
+      "value": 0.1368
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8482,
+       0.8972
+      ],
+      "value": 0.8733
+     },
+     "contexts": 479,
+     "degradation": {
+      "ci95": [
+       -0.0268,
+       -0.002
+      ],
+      "value": -0.0141
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 13,
+      "boundary_shift": 35,
+      "empty": 0,
+      "improved": 19,
+      "inside_moved_group": 9,
+      "wrong_span": 19
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 16,
+      "empty": 0,
+      "inside_moved_group": 3,
+      "wrong_span": 9
+     },
+     "improved": 19,
+     "improved_rate": {
+      "ci95": [
+       0.0406,
+       0.098
+      ],
+      "value": 0.0681
+     },
+     "inconsistent": 95,
+     "source_correct": 471,
+     "source_em": {
+      "ci95": [
+       0.4353,
+       0.532
+      ],
+      "value": 0.484
+     },
+     "source_f1": {
+      "ci95": [
+       0.7366,
+       0.7973
+      ],
+      "value": 0.7676
+     },
+     "source_incorrect": 279,
+     "test_em": {
+      "ci95": [
+       0.4215,
+       0.5141
+      ],
+      "value": 0.468
+     },
+     "test_f1": {
+      "ci95": [
+       0.7238,
+       0.7824
+      ],
+      "value": 0.7535
+     },
+     "tests": 750,
+     "violation_rate": {
+      "ci95": [
+       0.0389,
+       0.0822
+      ],
+      "value": 0.0594
+     },
+     "violations": 28
+    },
+    "clause_swap": {
+     "both_correct": 1,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.25
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.6154,
+       0.9565
+      ],
+      "value": 0.8
+     },
+     "contexts": 19,
+     "degradation": {
+      "ci95": [
+       -0.0712,
+       0.1315
+      ],
+      "value": 0.0191
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 1,
+      "boundary_shift": 0,
+      "empty": 0,
+      "improved": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "improved": 2,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.8
+      ],
+      "low_data": true,
+      "value": 0.3333
+     },
+     "inconsistent": 4,
+     "source_correct": 14,
+     "source_em": {
+      "ci95": [
+       0.2632,
+       0.7368
+      ],
+      "value": 0.5
+     },
+     "source_f1": {
+      "ci95": [
+       0.754,
+       0.9322
+      ],
+      "value": 0.8495
+     },
+     "source_incorrect": 6,
+     "test_em": {
+      "ci95": [
+       0.3158,
+       0.7895
+      ],
+      "value": 0.55
+     },
+     "test_f1": {
+      "ci95": [
+       0.7739,
+       0.953
+      ],
+      "value": 0.8686
+     },
+     "tests": 20,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.2105
+      ],
+      "low_data": true,
+      "value": 0.0714
+     },
+     "violations": 1
+    },
+    "sentence_start": {
+     "both_correct": 100,
+     "both_correct_share": {
+      "ci95": [
+       0.1043,
+       0.1766
+      ],
+      "value": 0.1397
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.7899,
+       0.8245
+      ],
+      "value": 0.8077
+     },
+     "contexts": 1457,
+     "degradation": {
+      "ci95": [
+       -0.0438,
+       -0.0253
+      ],
+      "value": -0.0344
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 100,
+      "boundary_shift": 204,
+      "empty": 0,
+      "improved": 124,
+      "inside_moved_group": 102,
+      "wrong_span": 186
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 99,
+      "empty": 0,
+      "inside_moved_group": 43,
+      "wrong_span": 99
+     },
+     "improved": 124,
+     "improved_rate": {
+      "ci95": [
+       0.0689,
+       0.1086
+      ],
+      "value": 0.0879
+     },
+     "inconsistent": 716,
+     "source_correct": 2313,
+     "source_em": {
+      "ci95": [
+       0.4259,
+       0.4847
+      ],
+      "value": 0.4545
+     },
+     "source_f1": {
+      "ci95": [
+       0.7399,
+       0.7752
+      ],
+      "value": 0.7573
+     },
+     "source_incorrect": 1410,
+     "test_em": {
+      "ci95": [
+       0.3932,
+       0.446
+      ],
+      "value": 0.4193
+     },
+     "test_f1": {
+      "ci95": [
+       0.7065,
+       0.7393
+      ],
+      "value": 0.7229
+     },
+     "tests": 3723,
+     "violation_rate": {
+      "ci95": [
+       0.0903,
+       0.1187
+      ],
+      "value": 0.1042
+     },
+     "violations": 241
+    }
+   },
+   "consistency_rate": {
+    "ci95": [
+     0.8116,
+     0.8419
+    ],
+    "value": 0.8272
+   },
+   "contexts": 1497,
+   "degradation": {
+    "ci95": [
+     -0.0369,
+     -0.0211
+    ],
+    "value": -0.0288
+   },
+   "divergence_of_inconsistent": {
+    "both_correct": 129,
+    "boundary_shift": 254,
+    "empty": 0,
+    "improved": 157,
+    "inside_moved_group": 113,
+    "wrong_span": 217
+   },
+   "divergence_of_violations": {
+    "boundary_shift": 121,
+    "empty": 0,
+    "inside_moved_group": 46,
+    "wrong_span": 115
+   },
+   "family_differences": {
+    "argument_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1433,
+       0.2017
+      ],
+      "value": 0.0154
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.1147,
+       0.1072
+      ],
+      "low_data": true,
+      "value": 0.0256
+     }
+    },
+    "place_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1178,
+       0.2481
+      ],
+      "value": 0.0594
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.1542,
+       0.0987
+      ],
+      "low_data": true,
+      "value": -0.008
+     }
+    },
+    "place_group_move - argument_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.0124,
+       0.0947
+      ],
+      "value": 0.044
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.0746,
+       0.0165
+      ],
+      "value": -0.0336
+     }
+    },
+    "source_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       0.0435,
+       0.3846
+      ],
+      "low_data": true,
+      "value": 0.2
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.2105,
+       0.0
+      ],
+      "low_data": true,
+      "value": -0.0714
+     }
+    },
+    "source_group_move - argument_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       0.168,
+       0.2021
+      ],
+      "low_data": true,
+      "value": 0.1846
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.1109,
+       -0.0834
+      ],
+      "low_data": true,
+      "value": -0.097
+     }
+    },
+    "source_group_move - place_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       0.0921,
+       0.197
+      ],
+      "low_data": true,
+      "value": 0.1406
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.1128,
+       -0.024
+      ],
+      "low_data": true,
+      "value": -0.0634
+     }
+    },
+    "time_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       -0.0882,
+       0.2681
+      ],
+      "value": 0.079
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.1453,
+       0.0962
+      ],
+      "low_data": true,
+      "value": -0.0029
+     }
+    },
+    "time_group_move - argument_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       0.0273,
+       0.1001
+      ],
+      "value": 0.0636
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.0642,
+       0.0119
+      ],
+      "value": -0.0285
+     }
+    },
+    "time_group_move - place_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.0381,
+       0.0801
+      ],
+      "value": 0.0196
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.0504,
+       0.0582
+      ],
+      "value": 0.0051
+     }
+    },
+    "time_group_move - source_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1543,
+       -0.0888
+      ],
+      "low_data": true,
+      "value": -0.121
+     },
+     "violation_rate": {
+      "ci95": [
+       0.0363,
+       0.1054
+      ],
+      "low_data": true,
+      "value": 0.0685
+     }
+    }
+   },
+   "improved": 157,
+   "improved_rate": {
+    "ci95": [
+     0.0634,
+     0.0983
+    ],
+    "value": 0.0804
+   },
+   "inconsistent": 870,
+   "source_correct": 3082,
+   "source_em": {
+    "ci95": [
+     0.4172,
+     0.4754
+    ],
+    "value": 0.4459
+   },
+   "source_f1": {
+    "ci95": [
+     0.7409,
+     0.7754
+    ],
+    "value": 0.758
+   },
+   "source_incorrect": 1953,
+   "test_em": {
+    "ci95": [
+     0.3908,
+     0.4434
+    ],
+    "value": 0.4165
+   },
+   "test_f1": {
+    "ci95": [
+     0.7136,
+     0.7446
+    ],
+    "value": 0.7292
+   },
+   "tests": 5035,
+   "violation_rate": {
+    "ci95": [
+     0.0796,
+     0.1039
+    ],
+    "value": 0.0915
+   },
+   "violations": 282
+  },
+  "DEFER": {
+   "both_correct": 10,
+   "both_correct_share": {
+    "ci95": [
+     0.069,
+     0.2459
+    ],
+    "value": 0.1493
+   },
+   "by_family": {
+    "adverbial_clause_swap": {
+     "both_correct": 0,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.5333,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.7857
+     },
+     "contexts": 14,
+     "degradation": {
+      "ci95": [
+       -0.1014,
+       0.1879
+      ],
+      "low_data": true,
+      "value": 0.0376
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 0,
+      "empty": 0,
+      "improved": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "improved": 2,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.4
+     },
+     "inconsistent": 3,
+     "source_correct": 9,
+     "source_em": {
+      "ci95": [
+       0.2222,
+       0.7692
+      ],
+      "low_data": true,
+      "value": 0.5
+     },
+     "source_f1": {
+      "ci95": [
+       0.7083,
+       0.9409
+      ],
+      "low_data": true,
+      "value": 0.8374
+     },
+     "source_incorrect": 5,
+     "test_em": {
+      "ci95": [
+       0.3636,
+       0.8889
+      ],
+      "low_data": true,
+      "value": 0.6429
+     },
+     "test_f1": {
+      "ci95": [
+       0.741,
+       0.9766
+      ],
+      "low_data": true,
+      "value": 0.8749
+     },
+     "tests": 14,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.375
+      ],
+      "low_data": true,
+      "value": 0.1111
+     },
+     "violations": 1
+    },
+    "argument_group_move": {
+     "both_correct": 9,
+     "both_correct_share": {
+      "ci95": [
+       0.0851,
+       0.3171
+      ],
+      "value": 0.1915
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8737,
+       0.9287
+      ],
+      "value": 0.9021
+     },
+     "contexts": 382,
+     "degradation": {
+      "ci95": [
+       -0.0149,
+       0.0122
+      ],
+      "value": -0.001
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 9,
+      "boundary_shift": 15,
+      "empty": 0,
+      "improved": 11,
+      "inside_moved_group": 1,
+      "wrong_span": 11
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 5,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 6
+     },
+     "improved": 11,
+     "improved_rate": {
+      "ci95": [
+       0.0294,
+       0.1006
+      ],
+      "value": 0.0632
+     },
+     "inconsistent": 47,
+     "source_correct": 306,
+     "source_em": {
+      "ci95": [
+       0.4454,
+       0.5458
+      ],
+      "value": 0.4958
+     },
+     "source_f1": {
+      "ci95": [
+       0.7307,
+       0.7958
+      ],
+      "value": 0.7645
+     },
+     "source_incorrect": 174,
+     "test_em": {
+      "ci95": [
+       0.4337,
+       0.5313
+      ],
+      "value": 0.4833
+     },
+     "test_f1": {
+      "ci95": [
+       0.7306,
+       0.7938
+      ],
+      "value": 0.7635
+     },
+     "tests": 480,
+     "violation_rate": {
+      "ci95": [
+       0.0167,
+       0.058
+      ],
+      "value": 0.0359
+     },
+     "violations": 11
+    },
+    "place_group_move": {
+     "both_correct": 0,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.7833,
+       0.9778
+      ],
+      "value": 0.8889
+     },
+     "contexts": 41,
+     "degradation": {
+      "ci95": [
+       -0.0409,
+       0.029
+      ],
+      "value": -0.0083
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 4,
+      "empty": 0,
+      "improved": 0,
+      "inside_moved_group": 1,
+      "wrong_span": 1
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 2,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 0,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "value": 0.0
+     },
+     "inconsistent": 6,
+     "source_correct": 29,
+     "source_em": {
+      "ci95": [
+       0.1887,
+       0.4915
+      ],
+      "value": 0.3333
+     },
+     "source_f1": {
+      "ci95": [
+       0.6398,
+       0.8267
+      ],
+      "value": 0.7364
+     },
+     "source_incorrect": 25,
+     "test_em": {
+      "ci95": [
+       0.1714,
+       0.4727
+      ],
+      "value": 0.3148
+     },
+     "test_f1": {
+      "ci95": [
+       0.6341,
+       0.8161
+      ],
+      "value": 0.7281
+     },
+     "tests": 54,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.1818
+      ],
+      "value": 0.069
+     },
+     "violations": 2
+    },
+    "source_group_move": {
+     "both_correct": 0,
+     "both_correct_share": null,
+     "consistency_rate": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 1.0
+     },
+     "contexts": 1,
+     "degradation": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 0,
+      "empty": 0,
+      "improved": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 0,
+     "improved_rate": null,
+     "inconsistent": 0,
+     "source_correct": 1,
+     "source_em": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 1.0
+     },
+     "source_f1": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 1.0
+     },
+     "source_incorrect": 0,
+     "test_em": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 1.0
+     },
+     "test_f1": {
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 1.0
+     },
+     "tests": 1,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "violations": 0
+    },
+    "time_group_move": {
+     "both_correct": 1,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.3333
+      ],
+      "low_data": true,
+      "value": 0.0909
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.84,
+       0.957
+      ],
+      "value": 0.9027
+     },
+     "contexts": 85,
+     "degradation": {
+      "ci95": [
+       -0.0199,
+       0.018
+      ],
+      "value": -0.0011
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 1,
+      "boundary_shift": 7,
+      "empty": 0,
+      "improved": 3,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 2,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 3,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.1231
+      ],
+      "value": 0.0536
+     },
+     "inconsistent": 11,
+     "source_correct": 57,
+     "source_em": {
+      "ci95": [
+       0.2743,
+       0.4889
+      ],
+      "value": 0.3805
+     },
+     "source_f1": {
+      "ci95": [
+       0.7047,
+       0.8076
+      ],
+      "value": 0.7577
+     },
+     "source_incorrect": 56,
+     "test_em": {
+      "ci95": [
+       0.2727,
+       0.4884
+      ],
+      "value": 0.3805
+     },
+     "test_f1": {
+      "ci95": [
+       0.7047,
+       0.806
+      ],
+      "value": 0.7566
+     },
+     "tests": 113,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0938
+      ],
+      "value": 0.0351
+     },
+     "violations": 2
+    }
+   },
+   "by_position": {
+    "after_predicate_block": {
+     "both_correct": 0,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.875,
+       1.0
+      ],
+      "value": 0.963
+     },
+     "contexts": 25,
+     "degradation": {
+      "ci95": [
+       0.0,
+       0.0833
+      ],
+      "value": 0.0247
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 1,
+      "empty": 0,
+      "improved": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 0,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "inconsistent": 1,
+     "source_correct": 13,
+     "source_em": {
+      "ci95": [
+       0.2174,
+       0.6129
+      ],
+      "value": 0.4074
+     },
+     "source_f1": {
+      "ci95": [
+       0.6542,
+       0.8516
+      ],
+      "value": 0.7581
+     },
+     "source_incorrect": 14,
+     "test_em": {
+      "ci95": [
+       0.2174,
+       0.6129
+      ],
+      "value": 0.4074
+     },
+     "test_f1": {
+      "ci95": [
+       0.7023,
+       0.8622
+      ],
+      "value": 0.7828
+     },
+     "tests": 27,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "violations": 0
+    },
+    "before_head": {
+     "both_correct": 0,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.7895,
+       1.0
+      ],
+      "value": 0.9167
+     },
+     "contexts": 24,
+     "degradation": {
+      "ci95": [
+       -0.0818,
+       0.016
+      ],
+      "value": -0.0192
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 1,
+      "empty": 0,
+      "improved": 1,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 1,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 1,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.375
+      ],
+      "low_data": true,
+      "value": 0.1111
+     },
+     "inconsistent": 2,
+     "source_correct": 15,
+     "source_em": {
+      "ci95": [
+       0.2187,
+       0.625
+      ],
+      "value": 0.4167
+     },
+     "source_f1": {
+      "ci95": [
+       0.7229,
+       0.8841
+      ],
+      "value": 0.8057
+     },
+     "source_incorrect": 9,
+     "test_em": {
+      "ci95": [
+       0.1875,
+       0.5789
+      ],
+      "value": 0.375
+     },
+     "test_f1": {
+      "ci95": [
+       0.6983,
+       0.8732
+      ],
+      "value": 0.7864
+     },
+     "tests": 24,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.2308
+      ],
+      "low_data": true,
+      "value": 0.0667
+     },
+     "violations": 1
+    },
+    "before_predicate_block": {
+     "both_correct": 0,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.7895,
+       1.0
+      ],
+      "value": 0.9167
+     },
+     "contexts": 30,
+     "degradation": {
+      "ci95": [
+       -0.0518,
+       0.0
+      ],
+      "value": -0.0217
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 2,
+      "empty": 0,
+      "improved": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 1,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 0
+     },
+     "improved": 0,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "inconsistent": 3,
+     "source_correct": 23,
+     "source_em": {
+      "ci95": [
+       0.3,
+       0.6667
+      ],
+      "value": 0.4722
+     },
+     "source_f1": {
+      "ci95": [
+       0.7335,
+       0.894
+      ],
+      "value": 0.816
+     },
+     "source_incorrect": 13,
+     "test_em": {
+      "ci95": [
+       0.3,
+       0.6667
+      ],
+      "value": 0.4722
+     },
+     "test_f1": {
+      "ci95": [
+       0.6991,
+       0.8836
+      ],
+      "value": 0.7943
+     },
+     "tests": 36,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.15
+      ],
+      "value": 0.0435
+     },
+     "violations": 1
+    },
+    "clause_start": {
+     "both_correct": 5,
+     "both_correct_share": {
+      "ci95": [
+       0.0435,
+       0.3333
+      ],
+      "value": 0.1786
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8592,
+       0.9325
+      ],
+      "value": 0.8978
+     },
+     "contexts": 223,
+     "degradation": {
+      "ci95": [
+       -0.0109,
+       0.0156
+      ],
+      "value": 0.0026
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 5,
+      "boundary_shift": 10,
+      "empty": 0,
+      "improved": 7,
+      "inside_moved_group": 2,
+      "wrong_span": 4
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 4,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "improved": 7,
+     "improved_rate": {
+      "ci95": [
+       0.0222,
+       0.1148
+      ],
+      "value": 0.0648
+     },
+     "inconsistent": 28,
+     "source_correct": 166,
+     "source_em": {
+      "ci95": [
+       0.3967,
+       0.5242
+      ],
+      "value": 0.4599
+     },
+     "source_f1": {
+      "ci95": [
+       0.706,
+       0.7921
+      ],
+      "value": 0.7505
+     },
+     "source_incorrect": 108,
+     "test_em": {
+      "ci95": [
+       0.3922,
+       0.5192
+      ],
+      "value": 0.4562
+     },
+     "test_f1": {
+      "ci95": [
+       0.7103,
+       0.7941
+      ],
+      "value": 0.7531
+     },
+     "tests": 274,
+     "violation_rate": {
+      "ci95": [
+       0.0063,
+       0.0599
+      ],
+      "value": 0.0301
+     },
+     "violations": 5
+    },
+    "clause_swap": {
+     "both_correct": 0,
+     "both_correct_share": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "low_data": true,
+      "value": 0.0
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.5333,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.7857
+     },
+     "contexts": 14,
+     "degradation": {
+      "ci95": [
+       -0.1014,
+       0.1879
+      ],
+      "low_data": true,
+      "value": 0.0376
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 0,
+      "boundary_shift": 0,
+      "empty": 0,
+      "improved": 2,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 0,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 1
+     },
+     "improved": 2,
+     "improved_rate": {
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "low_data": true,
+      "value": 0.4
+     },
+     "inconsistent": 3,
+     "source_correct": 9,
+     "source_em": {
+      "ci95": [
+       0.2222,
+       0.7692
+      ],
+      "low_data": true,
+      "value": 0.5
+     },
+     "source_f1": {
+      "ci95": [
+       0.7083,
+       0.9409
+      ],
+      "low_data": true,
+      "value": 0.8374
+     },
+     "source_incorrect": 5,
+     "test_em": {
+      "ci95": [
+       0.3636,
+       0.8889
+      ],
+      "low_data": true,
+      "value": 0.6429
+     },
+     "test_f1": {
+      "ci95": [
+       0.741,
+       0.9766
+      ],
+      "low_data": true,
+      "value": 0.8749
+     },
+     "tests": 14,
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.375
+      ],
+      "low_data": true,
+      "value": 0.1111
+     },
+     "violations": 1
+    },
+    "sentence_start": {
+     "both_correct": 5,
+     "both_correct_share": {
+      "ci95": [
+       0.04,
+       0.3182
+      ],
+      "value": 0.1667
+     },
+     "consistency_rate": {
+      "ci95": [
+       0.8571,
+       0.9304
+      ],
+      "value": 0.8955
+     },
+     "contexts": 238,
+     "degradation": {
+      "ci95": [
+       -0.0238,
+       0.0155
+      ],
+      "value": -0.0041
+     },
+     "divergence_of_inconsistent": {
+      "both_correct": 5,
+      "boundary_shift": 12,
+      "empty": 0,
+      "improved": 6,
+      "inside_moved_group": 0,
+      "wrong_span": 7
+     },
+     "divergence_of_violations": {
+      "boundary_shift": 3,
+      "empty": 0,
+      "inside_moved_group": 0,
+      "wrong_span": 5
+     },
+     "improved": 6,
+     "improved_rate": {
+      "ci95": [
+       0.0171,
+       0.101
+      ],
+      "value": 0.0541
+     },
+     "inconsistent": 30,
+     "source_correct": 176,
+     "source_em": {
+      "ci95": [
+       0.407,
+       0.5387
+      ],
+      "value": 0.4739
+     },
+     "source_f1": {
+      "ci95": [
+       0.7227,
+       0.7981
+      ],
+      "value": 0.7614
+     },
+     "source_incorrect": 111,
+     "test_em": {
+      "ci95": [
+       0.3918,
+       0.5205
+      ],
+      "value": 0.4564
+     },
+     "test_f1": {
+      "ci95": [
+       0.7184,
+       0.7944
+      ],
+      "value": 0.7573
+     },
+     "tests": 287,
+     "violation_rate": {
+      "ci95": [
+       0.0175,
+       0.0787
+      ],
+      "value": 0.0455
+     },
+     "violations": 8
+    }
+   },
+   "consistency_rate": {
+    "ci95": [
+     0.8728,
+     0.923
+    ],
+    "value": 0.8988
+   },
+   "contexts": 477,
+   "degradation": {
+    "ci95": [
+     -0.012,
+     0.01
+    ],
+    "value": -0.0008
+   },
+   "divergence_of_inconsistent": {
+    "both_correct": 10,
+    "boundary_shift": 26,
+    "empty": 0,
+    "improved": 16,
+    "inside_moved_group": 2,
+    "wrong_span": 13
+   },
+   "divergence_of_violations": {
+    "boundary_shift": 9,
+    "empty": 0,
+    "inside_moved_group": 0,
+    "wrong_span": 7
+   },
+   "family_differences": {
+    "argument_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       -0.0988,
+       0.3739
+      ],
+      "low_data": true,
+      "value": 0.1164
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.348,
+       0.0519
+      ],
+      "low_data": true,
+      "value": -0.0752
+     }
+    },
+    "place_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1273,
+       0.3734
+      ],
+      "low_data": true,
+      "value": 0.1032
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.3333,
+       0.1481
+      ],
+      "low_data": true,
+      "value": -0.0421
+     }
+    },
+    "place_group_move - argument_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1226,
+       0.0761
+      ],
+      "value": -0.0132
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.0446,
+       0.1461
+      ],
+      "value": 0.0331
+     }
+    },
+    "source_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       0.0,
+       0.4615
+      ],
+      "low_data": true,
+      "value": 0.2143
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.375,
+       0.0
+      ],
+      "low_data": true,
+      "value": -0.1111
+     }
+    },
+    "source_group_move - argument_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       0.0709,
+       0.1261
+      ],
+      "low_data": true,
+      "value": 0.0979
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.0575,
+       -0.017
+      ],
+      "low_data": true,
+      "value": -0.0359
+     }
+    },
+    "source_group_move - place_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       0.0222,
+       0.22
+      ],
+      "low_data": true,
+      "value": 0.1111
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.1818,
+       0.0
+      ],
+      "low_data": true,
+      "value": -0.069
+     }
+    },
+    "time_group_move - adverbial_clause_swap": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1009,
+       0.3781
+      ],
+      "low_data": true,
+      "value": 0.117
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.3467,
+       0.0769
+      ],
+      "low_data": true,
+      "value": -0.076
+     }
+    },
+    "time_group_move - argument_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.0682,
+       0.0614
+      ],
+      "value": 0.0006
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.0463,
+       0.0603
+      ],
+      "value": -0.0008
+     }
+    },
+    "time_group_move - place_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.0792,
+       0.1161
+      ],
+      "value": 0.0138
+     },
+     "violation_rate": {
+      "ci95": [
+       -0.1551,
+       0.0638
+      ],
+      "value": -0.0339
+     }
+    },
+    "time_group_move - source_group_move": {
+     "consistency_rate": {
+      "ci95": [
+       -0.1598,
+       -0.0446
+      ],
+      "low_data": true,
+      "value": -0.0973
+     },
+     "violation_rate": {
+      "ci95": [
+       0.0,
+       0.093
+      ],
+      "low_data": true,
+      "value": 0.0351
+     }
+    }
+   },
+   "improved": 16,
+   "improved_rate": {
+    "ci95": [
+     0.0338,
+     0.0923
+    ],
+    "value": 0.0615
+   },
+   "inconsistent": 67,
+   "source_correct": 402,
+   "source_em": {
+    "ci95": [
+     0.4168,
+     0.5104
+    ],
+    "value": 0.4637
+   },
+   "source_f1": {
+    "ci95": [
+     0.7342,
+     0.7909
+    ],
+    "value": 0.7629
+   },
+   "source_incorrect": 260,
+   "test_em": {
+    "ci95": [
+     0.4099,
+     0.5021
+    ],
+    "value": 0.4562
+   },
+   "test_f1": {
+    "ci95": [
+     0.734,
+     0.7893
+    ],
+    "value": 0.7621
+   },
+   "tests": 662,
+   "violation_rate": {
+    "ci95": [
+     0.022,
+     0.0604
+    ],
+    "value": 0.0398
+   },
+   "violations": 16
+  }
+ },
+ "model": "mbert_squad1",
+ "reader": "nir2",
+ "records_dropped_by_exclusion": 0,
+ "schema": "nir4_test_metrics",
+ "sources": {
+  "contexts": 2468,
+  "correct_share": {
+   "ci95": [
+    0.5594,
+    0.5954
+   ],
+   "value": 0.5776
+  },
+  "em": {
+   "ci95": [
+    0.3921,
+    0.4279
+   ],
+   "value": 0.41
+  },
+  "f1": {
+   "ci95": [
+    0.7171,
+    0.74
+   ],
+   "value": 0.7285
+  },
+  "questions": 3139
+ }
+}

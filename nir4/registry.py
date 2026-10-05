@@ -151,14 +151,37 @@ def runner_identity(name, reader="nir3"):
             "adapter_sha256": digest((ROOT / "nir3/adapter.py").read_bytes())}
 
 
-def oracle(name, device="cuda", cache_dir=None, rows=()):
-    """The oracle of NIR-3 (stages search and minimize) for the model: its cache under `cache_dir`, the reader of the
-    NIR-3 adapter loaded on the first missing answer, or the stub (which needs the rows of the corpus)."""
+class LazyReader:
+    """A reader loaded on the first pair it must answer, after `before` (the check of the card): answers taken from the
+    cache never load the model."""
+
+    def __init__(self, load, before=None):
+        self._load, self._before, self._reader = load, before, None
+
+    @property
+    def loaded(self):
+        return self._reader is not None
+
+    def get(self):
+        if self._reader is None:
+            if self._before is not None:
+                self._before()
+            self._reader = self._load()
+        return self._reader
+
+    def predict_with_signal(self, pairs, golds=None):
+        return self.get().predict_with_signal(pairs, golds)
+
+    def predict(self, pairs):
+        return self.get().predict(pairs)
+
+
+def oracle(name, device="cuda", cache_dir=None, rows=(), before_load=None):
+    """The oracle of NIR-3 (stages search and minimize) for the model: its cache under `cache_dir`; the reader of the
+    NIR-3 adapter, or the stub (which needs the rows of the corpus), loaded on the first missing answer after
+    `before_load`."""
     from nir3 import oracle as nir3_oracle
-    if origin(name) == "nir3_copy":
-        from scripts import nir3_ctrl_seeds
-        nir3_ctrl_seeds.register()
-    reader = StubReader(rows) if origin(name) == "stub" else None
+    reader = LazyReader(lambda: make_reader(name, "nir3", device, rows), before_load)
     return nir3_oracle.Oracle(name, device, cache_dir=cache_dir or nir3_oracle.CACHE, reader=reader,
                               identity=oracle_identity(name))
 

@@ -188,6 +188,45 @@ class PipelineTest(unittest.TestCase):
             pipeline.run_stages(DEMO, "web", root=self.root / "a")
 
 
+class WriteTest(unittest.TestCase):
+    def test_rename_is_retried(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "stage.json"
+            calls = {"n": 0}
+            original = Path.replace
+
+            def busy_twice(self, target):
+                calls["n"] += 1
+                if calls["n"] < 3:
+                    raise PermissionError("файл занят")
+                return original(self, target)
+
+            with mock.patch.object(Path, "replace", busy_twice):
+                pipeline.write_atomic(path, "{}\n")
+            self.assertEqual((path.read_text(encoding="utf8"), calls["n"]), ("{}\n", 3))
+
+            def always_busy(self, target):
+                raise PermissionError("файл занят")
+
+            with mock.patch.object(Path, "replace", always_busy), mock.patch.object(pipeline.time, "sleep"):
+                with self.assertRaises(PermissionError):
+                    pipeline.write_atomic(path, "[]\n", attempts=3)
+
+    def test_progress_is_written_at_most_every_second(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run = pipeline.Run(DEMO, temp).open()
+            stage = run.stage("generate")
+            stage.begin({}, {}, total=10)
+            stage.progress(1, 10)
+            stored = lambda: json.loads(stage.path.read_text(encoding="utf8"))["progress"]  # noqa: E731
+            self.assertEqual(stored(), {"done": 0, "total": 10})  # written by begin a moment ago
+            stage.progress(10, 10)
+            self.assertEqual(stored(), {"done": 10, "total": 10})  # the end is always written
+            with mock.patch.object(pipeline, "PROGRESS_SECONDS", 0.0):
+                stage.progress(4, 10)
+            self.assertEqual(stored(), {"done": 4, "total": 10})
+
+
 class SampleTest(unittest.TestCase):
     def test_sample_by_context_hash_and_limit(self):
         rows = registry.rows_of("demo")

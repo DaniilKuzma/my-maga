@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 import json
 
 from nir4 import pipeline, registry
-from scripts.audit_sberquad import canonical, digest, write_atomic
+from scripts.audit_sberquad import canonical, digest
 
 LABELS = ("sound", "defective_move", "source_defect", "ambiguous")  # the rubric of NIR-3 (protocol §9)
 FALSE_ALARM = ("defective_move", "source_defect")
@@ -206,7 +206,7 @@ def packet_stage(run):
             lines.append(canonical({"item": numbers[k], **test_view(tests[k], parse)}))
             stage.progress(count, len(selected))
     text = "".join(line + "\n" for line in lines)
-    write_atomic(stage.dir / "packet.jsonl", text)
+    pipeline.write_atomic(stage.dir / "packet.jsonl", text)
     packet_sha256 = digest(text)
     hidden = {"model": s["model"], "corpus": s["corpus"], "kind": s["kind"],
               "mode": s["chain_mode"] if s["kind"] == "chains" else None,
@@ -219,10 +219,10 @@ def packet_stage(run):
            "items": [{**{k: v for k, v in items[key_].items() if k != "found"}, "group": group_of(items[key_]),
                       "found": sorted(items[key_]["found"]), "selected": numbers.get(key_) is not None,
                       "review_item": numbers.get(key_)} for key_ in sorted(items)]}
-    write_atomic(stage.dir / "key.json", pipeline.dump(key))
+    pipeline.write_atomic(stage.dir / "key.json", pipeline.dump(key))
     template = "".join(canonical({"item": numbers[k], "label": None, "move": None, "note": "", "reviewer": None,
                                   "independent": None, "packet_sha256": packet_sha256}) + "\n" for k in selected)
-    write_atomic(stage.dir / "labels.template.jsonl", template)
+    pipeline.write_atomic(stage.dir / "labels.template.jsonl", template)
     counts = {"items": len(items), "selected": len(selected), "cap": cap,
               "groups": {g: v["items"] for g, v in key["groups"].items()}}
     return stage.finish([stage.dir / f for f in ("packet.jsonl", "key.json", "labels.template.jsonl")], counts)
@@ -276,5 +276,5 @@ def open_key(directory):
     marker = {"opened_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "labels_sha256": digest((directory / "labels.jsonl").read_bytes()), "labels": len(labels),
               "reviewers": dict(sorted(Counter(l["reviewer"] for l in labels.values()).items()))}
-    write_atomic(directory / "key_opened.json", pipeline.dump(marker))
+    pipeline.write_atomic(directory / "key_opened.json", pipeline.dump(marker))
     return marker

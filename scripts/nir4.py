@@ -10,9 +10,11 @@
 <run> is the directory of a run (by default outputs/nir4/runs/<name>) or its settings file. Stages: generate, test,
 search, minimize, packet, read, report. A complete stage is not repeated, a stopped one continues from its
 checkpoint, a stage whose settings, inputs or code changed refuses. The defaults of the settings are those of
-research/NIR3.md §30.7 (R1, P-strict, S1, budget 16, depth 4); every deviation is an explicit field. Before a stage
-that asks a model on the GPU nvidia-smi is checked (at least 4 GiB of video memory free) and before every stage the
-free disk space (min_free_disk_gb, 20 GB by default). Only counts are printed, never the texts of the corpora.
+research/NIR3.md §30.7 (R1, P-strict, S1, budget 16, depth 4); every deviation is an explicit field. Right before a
+model is loaded on the GPU (never for answers from the cache) nvidia-smi is checked: at least --min-free-vram MiB of
+video memory free (3072 by default); the load of the card is recorded, it does not stop the run. The free disk space
+(min_free_disk_gb, 20 GB by default) is checked before every stage. Only counts are printed, never the texts of the
+corpora.
 """
 from __future__ import annotations
 
@@ -100,10 +102,14 @@ def main(argv=None, root=ROOT):
         if name in ("run", "resume"):
             command.add_argument("--until", default="report", choices=pipeline.IMPLEMENTED,
                                  help="последний этап (по умолчанию report)")
+            command.add_argument("--min-free-vram", type=int, default=pipeline.MIN_FREE_VRAM_MIB, metavar="МИБ",
+                                 help="свободная видеопамять, без которой модель не загружается (по умолчанию "
+                                      f"{pipeline.MIN_FREE_VRAM_MIB}); на записи не влияет")
     args = cli.parse_args(argv)
     try:
         run = resolve(args.target, Path(root), require_settings=args.command == "run")
         if args.command in ("run", "resume"):
+            run.min_free_vram_mib = args.min_free_vram
             execute(run, args.until)
         elif args.command == "status":
             print(f"прогон {run.relative(run.dir)}: модель {run.settings['model']}, корпус {run.settings['corpus']}")

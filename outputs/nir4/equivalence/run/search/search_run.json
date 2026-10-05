@@ -1,0 +1,37 @@
+{
+ "budget": 64,
+ "combo": "R1|P-base",
+ "corpus": "sberquad_val_eval",
+ "depth_cap": 1000,
+ "excluded_contexts": 0,
+ "model": {
+  "model": "mbert_squad1",
+  "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+  "settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+  "signal": "research/method.md §16.8"
+ },
+ "questions": 3139,
+ "schema": "nir4_search_run",
+ "searches_sha256": "501d22499a64abadd14528928d039ec30a099cd1e77ef9174ff8f770f9cff4bf",
+ "states": 76,
+ "states_sha256": "a716e68126b7ef255807df22b39cef7c2d57512fa9cc9917285b17913e230d57",
+ "strategies": {
+  "S1": {
+   "depth": 4,
+   "seed": 0,
+   "tries": 32
+  }
+ },
+ "summary": {
+  "R1|P-base|S1": {
+   "depth_capped": 0,
+   "queries": 4348,
+   "records": 3139,
+   "searched": 750,
+   "skipped_no_moves": 1070,
+   "skipped_source_incorrect": 1319,
+   "violations": 76,
+   "with_violation": 16
+  }
+ }
+}

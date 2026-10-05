@@ -1,0 +1,330 @@
+{
+ "schema": "nir4_equivalence",
+ "task": "Задача 6",
+ "model": "mbert_squad1",
+ "corpus": "sberquad_val_eval",
+ "core": "untouched: the frozen core of the tag nir3-frozen (main_experiment.py verify intact)",
+ "settings": {
+  "kind": "chains",
+  "chain_mode": "R1",
+  "profile": "P-base",
+  "strategies": [
+   "S1"
+  ],
+  "budgets": [
+   8,
+   16,
+   32,
+   64
+  ],
+  "depth": 4,
+  "depth_cap": 1000,
+  "seed": 0,
+  "strategy_params": {
+   "S1": {
+    "tries": 32
+   },
+   "S4": {
+    "beam": 4
+   }
+  },
+  "k_int": 4,
+  "generator": {
+   "candidates": "all",
+   "positions": "clause",
+   "families": [
+    "time_group_move",
+    "argument_group_move",
+    "source_group_move",
+    "place_group_move",
+    "adverbial_clause_swap"
+   ],
+   "casing": "strict",
+   "parser_check": "none",
+   "locality": "none",
+   "attachment_guards": "none",
+   "guards": []
+  },
+  "reader": "nir2",
+  "sample": {
+   "fraction": 1.0,
+   "seed": "nir4-sample",
+   "limit": null
+  },
+  "device": "cuda",
+  "prediction_cache": "outputs/nir4/cache/equivalence",
+  "review": {
+   "cap_per_group": 100,
+   "new_labels_limit": 600,
+   "order_seed": "nir4-review"
+  },
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 20260924
+  },
+  "min_free_disk_gb": 20,
+  "output": "outputs/nir4/equivalence/run",
+  "schema": "nir4_settings",
+  "name": "equivalence",
+  "model": "mbert_squad1",
+  "corpus": "sberquad_val_eval"
+ },
+ "settings_sha256": "7485ad594c528c045f58716f94b72043287412b27d6c2c1167635888fecac28a",
+ "run": "outputs/nir4/equivalence/run",
+ "stages": {
+  "generate": {
+   "outputs": {
+    "outputs/nir4/equivalence/run/generate/checker.json": "14ac180c4cbafaab2b9b41d94099fda3583c17d2544711539edf8d40cdeab39c",
+    "outputs/nir4/equivalence/run/generate/input.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+    "outputs/nir4/equivalence/run/generate/run.allowed.jsonl": "2b4a148ff400547c9728fdb3e8fdd676f525ab36d3a5ea10bd32513410e829b3",
+    "outputs/nir4/equivalence/run/generate/run.jsonl": "f10779f2cd5ec43f4c7bd078fd8795b9e7a56cbc11934f042065922f5aa9f3c9",
+    "outputs/nir4/equivalence/run/generate/run.manifest.json": "bafa0f6b17fafa23dc5835722ec5f305aabb1375caa3a2b5de72a1bbac870d93"
+   },
+   "seconds": 84.32
+  },
+  "test": {
+   "outputs": {
+    "outputs/nir4/equivalence/run/test/metrics.json": "621b9072099f7f306a619935a692f2fed74a41cd02af8fbcf61d7622f4b92a3b",
+    "outputs/nir4/equivalence/run/test/run/predictions.jsonl": "a3c94de2a97e0dfc7c2ba10baceea738641fecbd9c0aa6be31ccbff203b670d1",
+    "outputs/nir4/equivalence/run/test/sources/predictions.jsonl": "1be5776712120c18c4d7ca9bda8c7d04013d3844f6ebf4fcc409fc32f3a7a0bb",
+    "outputs/nir4/equivalence/run/test/suite.json": "9f7ec26302da7db948f127da3a4ed78ca7575a4bb69392e29b2553ec90f74463",
+    "outputs/nir4/equivalence/run/test/suite.jsonl": "79190449dc1cd7b9598c316a6a6255e5d94a6c89f1141ee96aca2f7a9242d247"
+   },
+   "seconds": 32.48
+  },
+  "search": {
+   "outputs": {
+    "outputs/nir4/equivalence/run/search/search_run.json": "f0ff58c13ed6ed86c729c09605013a49788d7a2d5e6760cc4fd1305d8d28ca0c",
+    "outputs/nir4/equivalence/run/search/searches.jsonl": "501d22499a64abadd14528928d039ec30a099cd1e77ef9174ff8f770f9cff4bf",
+    "outputs/nir4/equivalence/run/search/spaces.jsonl": "ace9f2897019acdd0745163515e52e2797ecee06baca6709f26b9625bcf6e446",
+    "outputs/nir4/equivalence/run/search/states.jsonl": "a716e68126b7ef255807df22b39cef7c2d57512fa9cc9917285b17913e230d57"
+   },
+   "seconds": 287.33
+  },
+  "minimize": {
+   "outputs": {
+    "outputs/nir4/equivalence/run/minimize/minimal_states.jsonl": "75ce2f6affef582b58be26f06471bf4b8cc2f695401269a6d619ed7171bee8cb",
+    "outputs/nir4/equivalence/run/minimize/minimizations.jsonl": "9751d4527795d818892f4058418f6f889557160242233e553d7800ed4fc37c4f"
+   },
+   "seconds": 4.23
+  }
+ },
+ "cache": {
+  "schema": "nir4_equivalence_cache",
+  "target": "outputs/nir4/cache/equivalence/mbert_squad1",
+  "sources": {
+   "98fb6fbd277e5a6c": {
+    "from": "outputs/nir2/cache/mbert_squad1/98fb6fbd277e5a6c",
+    "files": 319,
+    "entries": 80086,
+    "sha256": "daa4873c0d6b31c491a3108d32b2ecd76d8c375dce1cabd8b19fad81d444b561"
+   },
+   "1ea3d040bc226876": {
+    "from": "outputs/nir3/cache/mbert_squad1/1ea3d040bc226876",
+    "files": 706,
+    "entries": 171103,
+    "sha256": "7d49e55bdba85ed1d58c5a27229339734d3769b49ca263beb122508773b5b2e1"
+   },
+   "2ddc82556bed99b3": {
+    "from": "outputs/nir3/cache/mbert_squad1/2ddc82556bed99b3",
+    "files": 266,
+    "entries": 67234,
+    "sha256": "2e3b6feeb50aa0d9abf6dd655029fe65ee3ba82cfec26b2ec7d4707f686f48ad"
+   }
+  }
+ },
+ "nir2": {
+  "generator_log": {
+   "ours": 3139,
+   "theirs": 3139,
+   "matched": 3139,
+   "only_ours": 0,
+   "only_theirs": 0,
+   "differing": 0,
+   "fields": {},
+   "examples": [],
+   "equal": true
+  },
+  "generator_export_bytes_equal": true,
+  "generator_manifest_fields_differing": [],
+  "test_ids_in_order_equal": true,
+  "suite_records": {
+   "ours": 5035,
+   "theirs": 5035,
+   "matched": 5035,
+   "only_ours": 0,
+   "only_theirs": 0,
+   "differing": 0,
+   "fields": {},
+   "examples": [],
+   "equal": true
+  },
+  "suite_generator_fields_differing": [
+   "export",
+   "log"
+  ],
+  "suite_layers_equal": true,
+  "suite_summary_fields_differing": [
+   "suite_sha256"
+  ],
+  "predictions_bytes_equal": true,
+  "predictions": {
+   "ours": 5035,
+   "theirs": 5035,
+   "matched": 5035,
+   "only_ours": 0,
+   "only_theirs": 0,
+   "differing": 0,
+   "fields": {},
+   "examples": [],
+   "equal": true
+  },
+  "violation_rates": {
+   "ALLOW": {
+    "ours": {
+     "ci95": [
+      0.0169,
+      0.0569
+     ],
+     "value": 0.0351
+    },
+    "theirs": {
+     "ci95": [
+      0.0169,
+      0.0569
+     ],
+     "value": 0.0351
+    },
+    "violations": [
+     13,
+     13
+    ],
+    "group_equal": true,
+    "fields_differing": []
+   },
+   "B": {
+    "ours": {
+     "ci95": [
+      0.0796,
+      0.1039
+     ],
+     "value": 0.0915
+    },
+    "theirs": {
+     "ci95": [
+      0.0796,
+      0.1039
+     ],
+     "value": 0.0915
+    },
+    "violations": [
+     282,
+     282
+    ],
+    "group_equal": true,
+    "fields_differing": []
+   },
+   "DEFER": {
+    "ours": {
+     "ci95": [
+      0.022,
+      0.0604
+     ],
+     "value": 0.0398
+    },
+    "theirs": {
+     "ci95": [
+      0.022,
+      0.0604
+     ],
+     "value": 0.0398
+    },
+    "violations": [
+     16,
+     16
+    ],
+    "group_equal": true,
+    "fields_differing": []
+   }
+  },
+  "model_calls": 0,
+  "fingerprint_fields_differing": [
+   "code.nir2/models.py",
+   "code.nir2/runner.py",
+   "input_sha256"
+  ]
+ },
+ "nir3": {
+  "searches": {
+   "ours": 3139,
+   "theirs": 3139,
+   "lines_equal_in_order": true,
+   "differing_lines": 0
+  },
+  "states": {
+   "ours": 76,
+   "found_in_nir3": 76
+  },
+  "min": {
+   "ours": 76,
+   "theirs": 76,
+   "matched": 76,
+   "only_ours": 0,
+   "only_theirs": 0,
+   "differing": 0,
+   "fields": {},
+   "examples": [],
+   "equal": true,
+   "note": "NIR-3 minimized the violations of S0–S4; ours are those of S1: only_theirs is expected"
+  },
+  "qmin": {
+   "ours": 16,
+   "theirs": 16,
+   "matched": 16,
+   "only_ours": 0,
+   "only_theirs": 0,
+   "differing": 0,
+   "fields": {},
+   "examples": [],
+   "equal": true
+  },
+  "done": {
+   "ours": 16,
+   "within_nir3": 16
+  },
+  "minimal_states": {
+   "ours": 23,
+   "found_in_nir3": 23
+  },
+  "model_calls": {
+   "search": 0,
+   "minimize": 0
+  }
+ },
+ "explained_differences": [
+  {
+   "difference": "suite records: generator.log, generator.export",
+   "reason": "paths of the generator run: outputs/nir4/equivalence/run/generate/ against outputs/nir2/eval/gen/; the rest of every test record is equal"
+  },
+  {
+   "difference": "suite.json: suite_sha256",
+   "reason": "hash of suite.jsonl, which holds the paths"
+  },
+  {
+   "difference": "run.json fingerprint: code nir2/models.py",
+   "documented": true,
+   "reason": "code_revision of research/nir2_manifest.json (Задача 21): f52f68a49a31 -> bae90ac010ec"
+  },
+  {
+   "difference": "run.json fingerprint: code nir2/runner.py",
+   "documented": true,
+   "reason": "code_revision of research/nir2_manifest.json (Задача 22): acbfa83823e8 -> 69dbc509c7eb"
+  },
+  {
+   "difference": "run.json fingerprint: input_sha256",
+   "reason": "hash of suite.jsonl (paths)"
+  }
+ ],
+ "mismatches": [],
+ "equal": true
+}

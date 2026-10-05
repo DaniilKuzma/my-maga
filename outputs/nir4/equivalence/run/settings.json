@@ -1,0 +1,65 @@
+{
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20260924
+ },
+ "budgets": [
+  8,
+  16,
+  32,
+  64
+ ],
+ "chain_mode": "R1",
+ "corpus": "sberquad_val_eval",
+ "depth": 4,
+ "depth_cap": 1000,
+ "device": "cuda",
+ "generator": {
+  "attachment_guards": "none",
+  "candidates": "all",
+  "casing": "strict",
+  "families": [
+   "time_group_move",
+   "argument_group_move",
+   "source_group_move",
+   "place_group_move",
+   "adverbial_clause_swap"
+  ],
+  "guards": [],
+  "locality": "none",
+  "parser_check": "none",
+  "positions": "clause"
+ },
+ "k_int": 4,
+ "kind": "chains",
+ "min_free_disk_gb": 20,
+ "model": "mbert_squad1",
+ "name": "equivalence",
+ "output": "outputs/nir4/equivalence/run",
+ "prediction_cache": "outputs/nir4/cache/equivalence",
+ "profile": "P-base",
+ "reader": "nir2",
+ "review": {
+  "cap_per_group": 100,
+  "new_labels_limit": 600,
+  "order_seed": "nir4-review"
+ },
+ "sample": {
+  "fraction": 1.0,
+  "limit": null,
+  "seed": "nir4-sample"
+ },
+ "schema": "nir4_settings",
+ "seed": 0,
+ "strategies": [
+  "S1"
+ ],
+ "strategy_params": {
+  "S1": {
+   "tries": 32
+  },
+  "S4": {
+   "beam": 4
+  }
+ }
+}
