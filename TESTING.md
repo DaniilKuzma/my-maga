@@ -8,11 +8,14 @@ Windows, Python 3.12.1, GPU NVIDIA с драйвером для CUDA 13.0 и н�
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.venv\Scripts\python.exe -m pip install -c requirements-lock.txt -r requirements-qa.txt
+.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-lock.txt
+.venv\Scripts\python.exe -X utf8 -m pip install -c requirements-lock.txt -r requirements-qa.txt
+.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-web.txt -c requirements-lock.txt -c requirements-qa.txt
 .venv\Scripts\python.exe scripts/nir2_models.py cuda        # "available": true
 .venv\Scripts\python.exe scripts/nir2_models.py download    # веса моделей в .cache/nir2_models, хеши сверяются с outputs/nir2/models/*/model.json
 ```
+
+`-X utf8` обязателен: в файлах зависимостей комментарии по-русски в UTF-8, а pip 23.2.1 без режима UTF-8 читает их в кодировке локали Windows (cp1251) и останавливается с `UnicodeDecodeError` (найдено проверкой чистой установки, `scripts/nir4_install_check.py`, Задача 20 семестра 4). Проверка установки с нуля: `python scripts/nir4_install_check.py check` (результат — `outputs/nir4/clean_install.json`).
 
 `requirements-qa.txt` ставит `torch==2.14.0+cu130` с индекса PyTorch, а также `transformers`, `sentencepiece` и `protobuf` с закреплёнными версиями. Модели генератора (Natasha) ставятся из `requirements-lock.txt`.
 
@@ -342,7 +345,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 1. **Установка** (один раз; версии закреплены, уже закреплённые пакеты не сдвигаются):
 
 ```powershell
-.venv\Scripts\python.exe -m pip install -r requirements-web.txt -c requirements-lock.txt -c requirements-qa.txt
+.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-web.txt -c requirements-lock.txt -c requirements-qa.txt
 ```
 
 2. **Запуск:**

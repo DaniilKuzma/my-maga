@@ -1,0 +1,79 @@
+{
+ "checked_at_utc": "2026-10-06T18:54:30+00:00",
+ "commit": "c8062481742216605cf8e411555608cd45aaf7dd",
+ "ok": true,
+ "pins": {
+  "requirements-lock.txt": "284d7ea71907659461a8b1bb7e8db5a3a59982162aa427375990362882178e11",
+  "requirements-qa.txt": "c40e872b87c39e2246478b281ef0a003a2a978af687d7ad8074de936f5bf7dcf",
+  "requirements-web.txt": "ea900028729e26f6019d65e433b6c0e9d55cc565226288f48f7d4b4cc991dfc0"
+ },
+ "platform": "win32",
+ "schema": "nir4_clean_install",
+ "steps": {
+  "demo": {
+   "equal": true,
+   "problems": [],
+   "reference": "nir4/data/demo_reference.json",
+   "reference_made_utc": "2026-10-06T18:09:19+00:00",
+   "seconds": 15.8,
+   "settings": "nir4/data/demo_settings.json",
+   "stages": [
+    "generate",
+    "test",
+    "search",
+    "minimize",
+    "packet",
+    "read"
+   ],
+   "tail": null
+  },
+  "freeze": {
+   "installed": 66,
+   "matched": 66,
+   "mismatched": {},
+   "missing": [],
+   "not_pinned": [],
+   "ok": true,
+   "pinned": 66
+  },
+  "install": {
+   "command": "python -X utf8 -m pip install -r requirements-lock.txt -r requirements-qa.txt -r requirements-web.txt",
+   "ok": true,
+   "seconds": 231.9,
+   "tail": "ging-26.3 protobuf-7.36.2 pyarrow-24.0.0 pydantic-2.13.5 pydantic_core-2.46.5 pymorphy2-0.9.1 pymorphy2-dicts-ru-2.4.417127.4579844 pymorphy3-2.0.6 pymorphy3-dicts-ru-2.4.417150.4580142 python-multipart-0.0.32 razdel-0.5.0 regex-2026.9.10 requests-2.32.5 rich-15.0.0 safetensors-0.8.0 sentencepiece-0.2.2 setuptools-84.0.0 shellingham-1.5.4 slovnet-0.6.0 sortedcontainers-2.4.0 starlette-1.7.0 sympy-1.14.0 tokenizers-0.23.2 torch-2.14.0+cu130 tqdm-4.70.1 transformers-5.17.0 typer-0.27.2 typing-inspection-0.4.4 typing_extensions-4.16.0 ufal.udpipe-1.4.0.1 urllib3-2.8.0 uvicorn-0.54.0 yargy-0.16.0\n"
+  },
+  "pip_check": {
+   "ok": true,
+   "output": "No broken requirements found."
+  },
+  "tests": {
+   "errors": 0,
+   "exit_code": 0,
+   "failures": 0,
+   "gpu": "скрыт (CUDA_VISIBLE_DEVICES=-1)",
+   "ok": true,
+   "pattern": "test*.py",
+   "ran": 826,
+   "seconds": 847.752,
+   "skipped": 6,
+   "skipped_tests": [
+    "test_nir2_models.PilotReproductionTest.test_gpu: CUDA not available",
+    "test_nir2_models.SyntheticAdapterTest.test_all_models_gpu: CUDA not available",
+    "test_nir2_snapshot.SnapshotTest.test_nir2_snapshot_matches_the_files: the NIR-2 snapshot is not written yet (python scripts/nir2_snapshot.py)",
+    "test_nir2_snapshot.SnapshotTest.test_snapshot_of_the_main_experiment_is_kept: the snapshot with the extension is not written yet",
+    "test_nir3_adapter.ModelTest.test_all_models_gpu: CUDA not available",
+    "test_nir4_install_check.ResultTest.test_the_stored_clean_installation: идёт проверка установки: её результат ещё пишется"
+   ],
+   "tail": null,
+   "wall_seconds": 866.1
+  },
+  "venv": {
+   "base": "C:\\Program Files\\Python312\\python.exe",
+   "ok": true,
+   "pip": "pip 23.2.1",
+   "python": "Python 3.12.1",
+   "seconds": 9.2
+  }
+ },
+ "workdir": "временный каталог (удалён)"
+}

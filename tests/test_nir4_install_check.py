@@ -1,0 +1,101 @@
+"""The clean installation (PLAN_NIR4.md, Задача 20; scripts/nir4_install_check.py; research/NIR4.md §24).
+
+The three files of pins agree; pip freeze is compared with them; the summary of unittest is read; the reference of
+the demonstration run is current (the code of every stage is the code it was made with) and the comparison with it
+finds a changed output, a changed code and a missing stage; the stored result outputs/nir4/clean_install.json passed
+and was made with the current files of pins; the jobs of the queue run with the interpreter of the server. The
+installation itself is not repeated here (it needs the network or the cache of pip and some minutes).
+"""
+import copy
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from nir4 import jobs, settings
+
+ROOT = jobs.ROOT
+sys.path.insert(0, str(ROOT))
+from scripts import nir4_install_check as check  # noqa: E402
+from scripts.audit_sberquad import digest  # noqa: E402
+
+
+class PinsTest(unittest.TestCase):
+    def test_the_three_files_agree(self):
+        pinned = check.pins()
+        self.assertEqual(pinned["torch"][0], "2.14.0+cu130")
+        self.assertEqual(pinned["fastapi"], ("0.142.2", "requirements-web.txt"))
+        self.assertEqual(pinned["pymorphy3"][1], "requirements-lock.txt")
+        lines = sum(1 for f in check.PINS for l in (ROOT / f).read_text(encoding="utf-8").splitlines()
+                    if "==" in l and not l.lstrip().startswith("#"))
+        self.assertLessEqual(len(pinned), lines)
+
+    def test_freeze_against_the_pins(self):
+        pinned = {"torch": ("2.14.0+cu130", "a"), "jinja2": ("3.1.6", "b"), "python-multipart": ("0.0.32", "c")}
+        freeze = "torch==2.14.0+cu130\nJinja2==3.1.5\nextra_package==1.0\n"
+        result = check.compare_freeze(freeze, pinned)
+        self.assertEqual(result["matched"], 1)
+        self.assertEqual(result["mismatched"], {"jinja2": {"pinned": "3.1.6", "installed": "3.1.5"}})
+        self.assertEqual((result["missing"], result["not_pinned"]), (["python-multipart"], ["extra-package"]))
+
+    def test_summary_of_unittest(self):
+        self.assertEqual(check.unittest_counts("...\nRan 823 tests in 951.431s\n\nOK (skipped=2)\n"),
+                         {"ran": 823, "seconds": 951.431, "failures": 0, "errors": 0, "skipped": 2, "ok": True})
+        failed = check.unittest_counts("Ran 5 tests in 1.0s\n\nFAILED (failures=1, errors=2, skipped=3)\n")
+        self.assertEqual((failed["failures"], failed["errors"], failed["skipped"], failed["ok"]), (1, 2, 3, False))
+        self.assertFalse(check.unittest_counts("Traceback ...")["ok"])
+        verbose = ("test_a (tests.test_x.A.test_a) ... ok\n"
+                   "test_b (tests.test_x.A.test_b) ... skipped 'CUDA not available'\n"
+                   "test_c (test_y.B.test_c)\nA docstring ... skipped 'being made'\n")
+        self.assertEqual(check.skipped_tests(verbose), ["test_y.B.test_c: being made",
+                                                        "tests.test_x.A.test_b: CUDA not available"])
+
+
+class ReferenceTest(unittest.TestCase):
+    def setUp(self):
+        self.reference = json.loads((ROOT / check.REFERENCE).read_text(encoding="utf-8"))
+
+    def test_the_reference_is_current(self):
+        self.assertEqual(self.reference["settings"], settings.load(ROOT / check.DEMO))
+        self.assertEqual(sorted(self.reference["stages"]), sorted(check.STAGES))
+        self.assertTrue(all(s["status"] == "complete" for s in self.reference["stages"].values()))
+        self.assertEqual(check.stale_stages(self.reference), [],
+                         "код этапов изменился: python scripts/nir4_install_check.py reference")
+
+    def test_comparison_with_the_reference(self):
+        observed = copy.deepcopy(self.reference["stages"])
+        self.assertEqual(check.compare_demo(observed, self.reference), [])
+        name = next(iter(observed["read"]["outputs"]))
+        observed["read"]["outputs"][name] = "0" * 64
+        observed["search"]["code"] = {}
+        del observed["packet"]
+        problems = check.compare_demo(observed, self.reference)
+        self.assertEqual(problems, ["search: код этапа отличается от кода эталона — эталон устарел",
+                                    "packet: этап не завершён", f"read: отличаются {name}"])
+
+
+class ResultTest(unittest.TestCase):
+    @unittest.skipIf(os.environ.get(check.RUNNING) == "1", "идёт проверка установки: её результат ещё пишется")
+    def test_the_stored_clean_installation(self):
+        result = json.loads((ROOT / check.RESULT).read_text(encoding="utf-8"))
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["pins"], {f: digest((ROOT / f).read_bytes()) for f in check.PINS},
+                         "файлы закреплений изменились: python scripts/nir4_install_check.py check")
+        steps = result["steps"]
+        self.assertTrue(steps["install"]["ok"] and steps["pip_check"]["ok"] and steps["freeze"]["ok"])
+        self.assertEqual(steps["freeze"]["matched"], steps["freeze"]["pinned"])
+        self.assertTrue(steps["tests"]["ok"])
+        self.assertGreater(steps["tests"]["ran"], 800)
+        self.assertTrue(steps["demo"]["equal"])
+        self.assertEqual(steps["demo"]["stages"], list(check.STAGES))
+
+    def test_the_queue_runs_the_interpreter_of_the_server(self):
+        self.assertEqual(jobs.PYTHON, Path(sys.executable))
+        with tempfile.TemporaryDirectory() as temp:
+            self.assertEqual(jobs.Queue(root=temp).python, Path(sys.executable))
+
+
+if __name__ == "__main__":
+    unittest.main()

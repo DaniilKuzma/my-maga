@@ -1,0 +1,414 @@
+{
+ "made_utc": "2026-10-06T18:09:19+00:00",
+ "python": "3.12.1",
+ "schema": "nir4_demo_reference",
+ "seconds": 15.1,
+ "settings": {
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 20260924
+  },
+  "budgets": [
+   16
+  ],
+  "chain_mode": "R1",
+  "corpus": "demo",
+  "depth": 4,
+  "depth_cap": 1000,
+  "device": "cpu",
+  "generator": {
+   "attachment_guards": "none",
+   "candidates": "all",
+   "casing": "strict",
+   "families": [
+    "time_group_move",
+    "argument_group_move",
+    "source_group_move",
+    "place_group_move",
+    "adverbial_clause_swap"
+   ],
+   "guards": [],
+   "locality": "none",
+   "parser_check": "none",
+   "positions": "clause"
+  },
+  "k_int": 4,
+  "kind": "chains",
+  "min_free_disk_gb": 20,
+  "model": "stub",
+  "name": "demo",
+  "output": "outputs/nir4/runs/demo",
+  "prediction_cache": "outputs/nir4/cache/nir3",
+  "profile": "P-strict",
+  "reader": "nir3",
+  "review": {
+   "cap_per_group": 100,
+   "new_labels_limit": 600,
+   "order_seed": "nir4-review"
+  },
+  "sample": {
+   "fraction": 1.0,
+   "limit": null,
+   "seed": "nir4-sample"
+  },
+  "schema": "nir4_settings",
+  "seed": 0,
+  "strategies": [
+   "S1"
+  ],
+  "strategy_params": {
+   "S1": {
+    "tries": 32
+   },
+   "S4": {
+    "beam": 4
+   }
+  }
+ },
+ "settings_file": "nir4/data/demo_settings.json",
+ "settings_sha256": "dbf34e3a37468f0f274e3843a0c1cf15c25ef08a472460497f60b4c2c5e4e0df",
+ "stages": {
+  "generate": {
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+    "nir4/registry.py": "cbd997fa5fad09e99968b936c1302200160e0490ff4eaeb0263884b9dcf9f1c2",
+    "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/generate_ext.py": "6f4efadfd213d0baf42d5a2d74b1d2e13d69a747740181ca1f922b9222cb09b7",
+    "scripts/generate_qa.py": "f33979693ccde3dd991fd58adc2af199fba9e1909e5ddd00794ab70d1194d302"
+   },
+   "counts": {
+    "allowed_exported": 7,
+    "candidate_states": {
+     "ALLOW": 7,
+     "DEFER": 6,
+     "REJECT": 11
+    },
+    "checker_failures": 0,
+    "generator_records": 11,
+    "questions": 11,
+    "sources_with_allow": 5
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo/generate/checker.json": "2f8faa5c0a56a181be8c2ca524a704590f12ec785150817dd138304c573b40a9",
+    "outputs/nir4/runs/demo/generate/input.jsonl": "575787f7601b77933c563ee511921e51353e5f63b3c567bf19783d5c7cae3537",
+    "outputs/nir4/runs/demo/generate/run.allowed.jsonl": "44917d56f54a4ea35ef260588cee41e799c785c8b55198d7f62b80147da07402",
+    "outputs/nir4/runs/demo/generate/run.jsonl": "b22f83a660185123e13ea819df26a4a3355fa22732cb38427b7a38d4e2cbc8cf",
+    "outputs/nir4/runs/demo/generate/run.manifest.json": "e319bcfa589b89901062cbd0a437ea45c9b8871ddde9a7e0a3a39e596a5ef0e4"
+   },
+   "status": "complete"
+  },
+  "minimize": {
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/chain.py": "9d2c1501eadf442ba5ee3765ea99acf770c3fb5fa81c19423e8733a747cb2b99",
+    "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+    "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+    "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+    "nir3/profiles.py": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+    "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+    "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+    "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+    "nir4/registry.py": "cbd997fa5fad09e99968b936c1302200160e0490ff4eaeb0263884b9dcf9f1c2",
+    "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "counts": {
+    "cache_hits": 34,
+    "classes": {
+     "interaction": 2,
+     "single_step": 2
+    },
+    "lengths": {
+     "1": 2,
+     "2": 2
+    },
+    "minimal_states": 4,
+    "minimizations": 4,
+    "model_calls": 0,
+    "questions": 3,
+    "recertified": 4,
+    "records_repeated": 3
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo/minimize/minimal_states.jsonl": "ca0435601af5381ae070b12e532c7d7786d6dbe9d4ad5815f2bfaff61af78b26",
+    "outputs/nir4/runs/demo/minimize/minimizations.jsonl": "9d2af1b10387b0087f1bea49cb48f5d78ca316279eb771d58aed615535ca847e"
+   },
+   "status": "complete"
+  },
+  "packet": {
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/chain.py": "9d2c1501eadf442ba5ee3765ea99acf770c3fb5fa81c19423e8733a747cb2b99",
+    "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+    "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+    "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+    "nir3/profiles.py": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+    "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+    "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+    "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+    "nir4/registry.py": "cbd997fa5fad09e99968b936c1302200160e0490ff4eaeb0263884b9dcf9f1c2",
+    "nir4/reveals.py": "eb7d62170e9b59e85d46bbdceee5a48ea6defe52013229636cabc1c7998a3e97",
+    "nir4/review.py": "14965d15c417e79e75035d554ecbde90362f313f53208a7e14dcf1419e43d157",
+    "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "counts": {
+    "cap": 100,
+    "groups": {
+     "demo|1|no_defer": 2,
+     "demo|2|no_defer": 2
+    },
+    "items": 4,
+    "selected": 4
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo/packet/key.json": "6a695c48656f202794e8cadd40f36986584ed1f18b524803ffab02c79a2884b9",
+    "outputs/nir4/runs/demo/packet/labels.template.jsonl": "be6c29bc62bbdb8af9921129df50b8af0d133114f6dcbd03ab77748ab55b91b8",
+    "outputs/nir4/runs/demo/packet/packet.jsonl": "20f4bc00367bc5fd721aabfc23d6588df98e3c1a942c5780f0c7119c3d2ad810"
+   },
+   "status": "complete"
+  },
+  "read": {
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/chain.py": "9d2c1501eadf442ba5ee3765ea99acf770c3fb5fa81c19423e8733a747cb2b99",
+    "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+    "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+    "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+    "nir3/profiles.py": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+    "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+    "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+    "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+    "nir4/reading.py": "8d249254268a7c47ca441a1162935e9412812a5264f7e0441bf0fdd39a94aa96",
+    "nir4/registry.py": "cbd997fa5fad09e99968b936c1302200160e0490ff4eaeb0263884b9dcf9f1c2",
+    "nir4/reveals.py": "eb7d62170e9b59e85d46bbdceee5a48ea6defe52013229636cabc1c7998a3e97",
+    "nir4/review.py": "14965d15c417e79e75035d554ecbde90362f313f53208a7e14dcf1419e43d157",
+    "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
+    "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "counts": {
+    "review": "labels_incomplete"
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo/read/reading.json": "fec00a95321bf3863e7c8395dd4a10a9dc8c229fb8ad91f6a188f1ea712007d2"
+   },
+   "status": "complete"
+  },
+  "search": {
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/chain.py": "9d2c1501eadf442ba5ee3765ea99acf770c3fb5fa81c19423e8733a747cb2b99",
+    "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+    "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+    "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+    "nir3/profiles.py": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+    "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+    "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+    "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+    "nir4/registry.py": "cbd997fa5fad09e99968b936c1302200160e0490ff4eaeb0263884b9dcf9f1c2",
+    "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "counts": {
+    "cache_hits": 0,
+    "model_calls": 45,
+    "questions": 11,
+    "summary": {
+     "R1|P-strict|S1": {
+      "depth_capped": 0,
+      "queries": 34,
+      "records": 11,
+      "searched": 6,
+      "skipped_no_moves": 5,
+      "violations": 4,
+      "with_violation": 3
+     }
+    },
+    "violating_states": 4
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo/search/search_run.json": "9101df4590d9be881a0ebbe39eb51999908e478bf395231fe77f45ae2193174e",
+    "outputs/nir4/runs/demo/search/searches.jsonl": "f9aa400e662218c1951bd3ca261c39d147b491ff64d05d956164eee7e5009281",
+    "outputs/nir4/runs/demo/search/spaces.jsonl": "eb39b7e451a89b97b531541a54815fa0227e88b14f1c974dcd21a28d2316b9ac",
+    "outputs/nir4/runs/demo/search/states.jsonl": "ca0435601af5381ae070b12e532c7d7786d6dbe9d4ad5815f2bfaff61af78b26"
+   },
+   "status": "complete"
+  },
+  "test": {
+   "code": {
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir2/runner.py": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+    "nir4/registry.py": "cbd997fa5fad09e99968b936c1302200160e0490ff4eaeb0263884b9dcf9f1c2",
+    "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "counts": {
+    "build_errors": 0,
+    "layers": {
+     "ALLOW": 7,
+     "B": 24,
+     "DEFER": 6
+    },
+    "source_correct": {
+     "ALLOW": 7,
+     "B": 24,
+     "DEFER": 6
+    },
+    "source_pairs": 11,
+    "source_questions": 11,
+    "suite_pairs": 33,
+    "tests": 24,
+    "violations": {
+     "ALLOW": 3,
+     "B": 7,
+     "DEFER": 1
+    }
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo/test/metrics.json": "77a598c72ed404dc9d7ff41f2d4b1c1cc9bdd96e468ca8e7818e8a034b0a46ea",
+    "outputs/nir4/runs/demo/test/run/predictions.jsonl": "ed927d574265d4b3543227141512c24b5057de7939cc44399b7fe68cf88319da",
+    "outputs/nir4/runs/demo/test/sources/predictions.jsonl": "fb58cc03822c1e14d4a739bd57fc59c2e5f46f2a51064e9dadae49981dd3b562",
+    "outputs/nir4/runs/demo/test/suite.json": "4954353a7e7f80f2ecb49df8c9c09ce7ce18aff0fb6299891c498c1e3d86dd2e",
+    "outputs/nir4/runs/demo/test/suite.jsonl": "fc38f6d3e39a9e07fcf0adb645a5925d8696bcdd8ec470e5e2ecbf64bee30ef6"
+   },
+   "status": "complete"
+  }
+ }
+}

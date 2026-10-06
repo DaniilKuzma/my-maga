@@ -41,7 +41,9 @@ from nir4 import pipeline, settings as settings_module
 from scripts.audit_sberquad import canonical, digest
 
 ROOT = pipeline.ROOT
-PYTHON = ROOT / ".venv" / "Scripts" / "python.exe" if os.name == "nt" else ROOT / ".venv" / "bin" / "python"
+# the interpreter of the jobs is the one of the server (.venv/Scripts/python.exe when it is started as TESTING.md says;
+# a fresh environment of scripts/nir4_install_check.py runs its jobs with its own interpreter — Задача 20)
+PYTHON = Path(sys.executable)
 CLI = ROOT / "scripts" / "nir4.py"
 DB = Path("outputs/nir4/jobs.sqlite")
 LOGS = Path("outputs/nir4/logs")
@@ -169,7 +171,7 @@ class Queue:
         self.launcher = launcher or launch
         self.killer = killer or kill_tree
         self.min_free_vram_mib = min_free_vram_mib
-        self.python = Path(python) if python else (PYTHON if PYTHON.exists() else Path(sys.executable))
+        self.python = Path(python) if python else PYTHON
         self.processes = {}  # id -> Popen of the jobs this queue started
         self.db.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:

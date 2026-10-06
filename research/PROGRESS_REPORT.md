@@ -3154,3 +3154,23 @@
 - полный набор — 823 OK (2 пропущено, 951 с); шесть проверок и тест снимка — `intact` / OK.
 Вопросы пользователю: —
 До завершения программной части семестра 4 осталось ≈24%
+
+## Семестр 4. Задача 20. Чистая установка — 06.10.2026
+Статус: закрыта
+Сделано:
+- **Скрипт** `scripts/nir4_install_check.py`:
+  - `check` — новое окружение во временном каталоге от интерпретатора `.venv` (Python 3.12.1), установка трёх файлов закреплений одной командой, `pip check`, `pip freeze` против закреплений, весь набор тестов новым интерпретатором при скрытой карте, демонстрационный прогон на подставной модели со сверкой с эталоном; итог — `outputs/nir4/clean_install.json`;
+  - `reference` — эталон демонстрационного прогона `nir4/data/demo_reference.json` (хеши кода и выходов этапов `generate` … `read`).
+- **Исправлено то, что мешало установке с нуля:**
+  1. pip 23.2.1 читал файлы закреплений в кодировке cp1251 и падал на русских комментариях. Замороженные `requirements-lock.txt` и `requirements-qa.txt` не менялись — установка теперь идёт командой `python -X utf8 -m pip install …` (скрипт, `TESTING.md`, `README.md`).
+  2. Очередь запускала задачи жёстко прописанным `.venv`; теперь — интерпретатором сервера, так что в новом окружении всё идёт новым окружением.
+  3. Пустое `CUDA_VISIBLE_DEVICES` в Windows не прячет карту (первая полная проверка шла с видимой картой); теперь `-1`, пропущенные тесты записываются с причинами, проверка повторена.
+- **Счёт тестов:** «Ran 826» в чистом окружении — это те же 830 тестов: Python 3.12 не включает в «Ran» тесты, пропущенные декоратором (три с GPU и тест сохранённого результата); список обнаруженных тестов совпадает с рабочим.
+- **Тесты:** `tests/test_nir4_install_check.py` (7).
+Не сделано и почему: —
+Файлы: `scripts/nir4_install_check.py`, `nir4/data/demo_reference.json`, `outputs/nir4/clean_install.json`, `nir4/jobs.py`, `tests/test_nir4_install_check.py`, `README.md`, `TESTING.md`, `research/NIR4.md`, `PLAN_NIR4.md`, этот отчёт.
+Ключевые числа:
+- чистая установка: окружение — Python 3.12.1, pip 23.2.1; установка трёх файлов — 232 с; закреплено 66 из 66 пакетов, лишних 0, `pip check` — без ошибок; тесты при скрытой карте — 826, OK (пропущено 6: test_nir2_models.PilotReproductionTest.test_gpu: CUDA not available; test_nir2_models.SyntheticAdapterTest.test_all_models_gpu: CUDA not available; test_nir2_snapshot.SnapshotTest.test_nir2_snapshot_matches_the_files: the NIR-2 snapshot is not written yet (python scripts/nir2_snapshot.py); test_nir2_snapshot.SnapshotTest.test_snapshot_of_the_main_experiment_is_kept: the snapshot with the extension is not written yet; test_nir3_adapter.ModelTest.test_all_models_gpu: CUDA not available; test_nir4_install_check.ResultTest.test_the_stored_clean_installation: идёт проверка установки: её результат ещё пишется; 848 с); демонстрационный прогон (16 с) — совпал с эталоном по всем шести этапам;
+- полный набор в рабочем окружении — 830 OK (2 пропущено, 878 с); шесть проверок и тест снимка — `intact` / OK.
+Вопросы пользователю: —
+До завершения программной части семестра 4 осталось ≈20%
