@@ -241,14 +241,23 @@ class GroupIntegrityTest(unittest.TestCase):
         sentence_stop[1] = ("Уэльса", "PROPN", "flat:name", 1, {"Case": "Gen"})
         self.assertEqual(b_codes(sentence_stop, ("time_group_move", [6, 7], 7, 5, 4)), [])
 
-    def test_the_capital_of_the_first_word_counts_for_a_but_not_for_b(self):
-        # method.md §18.4, point 2 as written: only b must not be the first word of sigma
+    def test_the_capital_of_the_first_word_is_positional_for_a_and_b(self):
+        # method.md §18.4, point 2, with the refinement of §18.6 (06.10.2026): the first word of sigma is neither a
+        # nor b of a name
         spec = [("Затем", "ADV", "advmod", 3, None), ("Ривер", "PROPN", "nsubj", 3, {"Case": "Nom"}),
                 ("уступил", "VERB", "root", 0, FIN), (".", "PUNCT", "punct", 3, None)]
-        self.assertEqual(b_codes(spec, ("argument_group_move", [2], 2, 3, {"offset": 0})), ["boundary_inside_phrase"])
+        self.assertEqual(b_codes(spec, ("argument_group_move", [2], 2, 3, {"offset": 0})), [])
         _, parsed, secondary = sentence(spec)
         context = Context(parsed, secondary, move(parsed, "argument_group_move", [2], 2, 3, {"offset": 0}))
+        self.assertFalse(gi.name(context, parsed["tokens"][0], parsed["tokens"][1]))
         self.assertFalse(gi.name(context, parsed["tokens"][2], parsed["tokens"][0]))
+        # a name not at the start of sigma is still a pair
+        inside = [("Песню", "NOUN", "obj", 4, {"Case": "Acc"}), ("Леди", "PROPN", "nsubj", 4, {"Case": "Nom"}),
+                  ("Гага", "PROPN", "flat:name", 2, None), ("исполнила", "VERB", "root", 0, FIN),
+                  (".", "PUNCT", "punct", 4, None)]
+        _, parsed, secondary = sentence(inside)
+        context = Context(parsed, secondary, move(parsed, "argument_group_move", [1], 1, 4, {"offset": 0}))
+        self.assertTrue(gi.name(context, parsed["tokens"][1], parsed["tokens"][2]))
 
     def test_genitive_preposition_number(self):
         spec = [("Учёный", "NOUN", "nsubj", 2, {"Case": "Nom"}), ("получил", "VERB", "root", 0, FIN),

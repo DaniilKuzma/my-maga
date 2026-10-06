@@ -8,8 +8,9 @@ part goes with G, a part stays, because the parse did not put it into G.
 A tight pair (a, b) — adjacent tokens of sigma with at least one of:
 1 agreement   — a is ADJ, DET, NUM or a participle (VerbForm = Part); b is NOUN, PROPN or ADJ; both have a case and it
                 is the same; the number is the same if both have it;
-2 name        — b starts with a capital letter and is not the first word of sigma; a starts with a capital letter or a
-                is a full stop after a one-letter capital token (an initial); the cases do not differ;
+2 name        — b starts with a capital letter and is not the first word of sigma; a starts with a capital letter and is
+                not the first word of sigma (refinement of 06.10.2026, §18.6) or a is a full stop after a one-letter
+                capital token (an initial); the cases do not differ;
 3 genitive    — a is NOUN or PROPN; b is NOUN, PROPN, ADJ, DET, NUM or a participle in the genitive, not a time word;
 4 preposition — a is ADP;
 5 number      — a and b are numeric: a digit in the text, NUM, a Roman numeral, a time word, «%», «н» or «э»;
@@ -69,10 +70,13 @@ def first_word(ctx):
 
 
 def name(ctx, a, b):
+    """Point 2; the capital of the first word of sigma is positional for b and for a alike (method.md §18.6,
+    decision of the user 06.10.2026)."""
     word = first_word(ctx)
-    if not capital(b) or (word is not None and word["id"] == b["id"]):
+    first = lambda token: word is not None and word["id"] == token["id"]  # noqa: E731
+    if not capital(b) or first(b):
         return False
-    if not (capital(a) or initial_dot(ctx, a)):
+    if not ((capital(a) and not first(a)) or initial_dot(ctx, a)):
         return False
     case_a, case_b = a["feats"].get("Case"), b["feats"].get("Case")
     return case_a is None or case_b is None or case_a == case_b
