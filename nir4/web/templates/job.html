@@ -11,7 +11,7 @@
 </section>
 <section>
   <h2>Настройки</h2>
-  <p>Каталог прогона: <code>{{ job.output }}</code>. Отклонения от значений по умолчанию:{% if not deviations %} нет{% endif %}</p>
+  <p>Каталог прогона: <code>{{ job.output }}</code>{% if job.results_url %} — <a href="{{ job.results_url }}">результаты</a>{% endif %}. Отклонения от значений по умолчанию:{% if not deviations %} нет{% endif %}</p>
   {% if deviations %}<ul class="deviations">{% for key, value in deviations %}<li><code>{{ key }}</code> = <code>{{ value }}</code></li>{% endfor %}</ul>{% endif %}
   <details><summary>Нормализованные настройки</summary><pre class="settings">{{ settings }}</pre></details>
 </section>

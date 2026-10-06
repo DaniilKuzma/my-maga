@@ -1,0 +1,45 @@
+{% set c = chains %}
+{% if not c.ready %}
+<p class="muted">Критические цепочки появятся после этапа {{ "test" if c.kind == "single_step" else "minimize" }}.</p>
+{% else %}
+<form class="filters" action="/results/run" method="get" hx-get="/results/chains" hx-trigger="change" hx-target="#chain-list" hx-swap="innerHTML">
+  <input type="hidden" name="run" value="{{ c.key }}">
+  {% for name, label in (("length", "Длина"), ("class", "Класс"), ("family", "Семейство"), ("strategy", "Стратегия")) if c.options[name] %}
+  <label>{{ label }}
+    <select name="{{ name }}">
+      <option value="">все</option>
+      {% for v in c.options[name] %}<option value="{{ v }}"{% if c.chosen.get(name) == v %} selected{% endif %}>{{ c.classes.get(v, v) if name == "class" else v }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  <noscript><button type="submit">Применить</button></noscript>
+  <span class="muted">Показано {{ c.shown }} из {{ c.total }}{% if c.pages > 1 %}; страница {{ c.page }} из {{ c.pages }}{% endif %}.</span>
+</form>
+{% if c.rows %}
+<div class="scroll">
+<table class="chains">
+  <thead><tr><th>№</th><th>Состояние</th><th>Вопрос</th><th>Длина</th><th>Класс</th><th>Полная проверка</th><th>Семейства</th><th>Позиции</th><th>Найдена</th><th>Бюджет</th></tr></thead>
+  <tbody>
+  {% for row in c.rows %}
+    <tr>
+      <td>{{ (c.page - 1) * c.per_page + loop.index }}</td>
+      <td><a href="{{ c.chain_url(row.state_id) }}"><code>{{ row.state_id[:12] }}</code></a></td>
+      <td>{{ row.input_index }}</td>
+      <td>{{ row.length }}</td>
+      <td>{{ c.classes.get(row.class, row.class) }}</td>
+      <td>{{ "—" if row.fully_checked is none else ("да" if row.fully_checked else "нет") }}</td>
+      <td><small>{{ row.families | join(", ") }}</small></td>
+      <td><small>{{ row.positions | join(", ") }}</small></td>
+      <td>{{ row.found | join(", ") }}</td>
+      <td>{{ row.budget if row.budget is not none else "—" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if c.pages > 1 %}<p class="pages">{% for n in range(1, c.pages + 1) %}{% if n == c.page %}<strong>{{ n }}</strong>{% else %}<a href="{{ c.page_url(n) }}#chains">{{ n }}</a>{% endif %} {% endfor %}</p>{% endif %}
+{% else %}
+<p class="muted">Под фильтры не подходит ни одна цепочка.</p>
+{% endif %}
+<p class="muted">Без текстов: исходный и преобразованный текст — на странице цепочки. «Найдена» — стратегии, нашедшие нарушение, из которого выведена минимальная цепочка; «Бюджет» — наименьший бюджет, при котором оно найдено.</p>
+{% endif %}

@@ -1,9 +1,12 @@
-"""What the pages show of a job (PLAN_NIR4.md, задачи 15–16): its settings in short, state, stages with progress, the
-estimate of the remaining time; never a text of a corpus. Shared by the main page, /api/state and the page «Прогоны».
+"""What the pages show of a job (PLAN_NIR4.md, задачи 15–17): its settings in short, state, stages with progress, the
+estimate of the remaining time, the link to the results of its run; never a text of a corpus. Shared by the main page,
+/api/state and the page «Прогоны».
 """
 from __future__ import annotations
 
-from nir4 import pipeline
+from urllib.parse import urlencode
+
+from nir4 import pipeline, settings as settings_module
 
 STATE_LABELS = {"queued": "в очереди", "running": "выполняется", "stopping": "останавливается",
                 "complete": "завершена", "failed": "ошибка", "stopped": "остановлена"}
@@ -41,6 +44,12 @@ def overall(job, progress, names):
     return min(1.0, (finished + min(part, 1.0)) / len(names))
 
 
+def results_url(output):
+    """The page «Результаты» of a run directory under outputs/nir4/."""
+    prefix = settings_module.OUTPUT_ROOT + "/"
+    return "/results/run?" + urlencode({"run": output[len(prefix):]}) if output.startswith(prefix) else None
+
+
 def job_view(job):
     """What the pages show of a job: settings in short and counters, no texts of the corpora."""
     s = job["settings"]
@@ -52,7 +61,8 @@ def job_view(job):
     current = progress.get(job["stage"]) or {}
     eta = current.get("eta_seconds") if job["state"] == "running" else None
     return {"id": job["id"], "run": job["run"], "model": s["model"], "corpus": s["corpus"], "kind": s["kind"],
-            "output": job["output"], "state": job["state"], "state_label": STATE_LABELS.get(job["state"], job["state"]),
+            "output": job["output"], "results_url": results_url(job["output"]), "state": job["state"],
+            "state_label": STATE_LABELS.get(job["state"], job["state"]),
             "needs_gpu": bool(job["needs_gpu"]), "stage": job["stage"], "checkpoint": job["checkpoint"],
             "progress": rows, "until": job["until"] or pipeline.IMPLEMENTED[-1], "stages": len(names),
             "overall": round(overall(job, progress, names), 4), "eta_seconds": eta, "eta": duration(eta),

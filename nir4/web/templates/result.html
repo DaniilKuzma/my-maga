@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}{{ summary.key }} — результаты{% endblock %}
+{% block content %}
+<p><a href="/results">← Результаты</a></p>
+<h2>Прогон <code>{{ summary.key }}</code></h2>
+<div class="cards">
+  <div class="card">
+    <h3>Прогон</h3>
+    <p>Модель <code>{{ s.model }}</code>, корпус <code>{{ s.corpus }}</code>{% if summary.evaluation %} (оценочный){% endif %}, вид {{ s.kind }}{% if s.kind == "chains" %}, {{ s.chain_mode }} / {{ s.profile }}, стратегии {{ s.strategies | join(", ") }}, бюджеты {{ s.budgets | join(", ") }}, D = {{ s.depth }}{% endif %}.</p>
+    {% if s.generator and s.generator.guards %}<p>Детекторы риска (опция): {{ s.generator.guards | join(", ") }}.</p>{% endif %}
+    <p class="muted">Этапы: {% for st in stages %}<code>{{ st.stage }}</code> — {{ st.status }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+  </div>
+  <div class="card">
+    <h3>Проверщик</h3>
+    {% if checker %}
+      <p>Независимый проверщик экспорта генератора: записей {{ checker.records }}, ответов {{ checker.annotations }}, формальные проверки — <span class="{{ 'ok' if checker.formal_checks_passed else 'bad' }}">{{ "пройдены" if checker.formal_checks_passed else "не пройдены" }}</span>.</p>
+      <p class="muted">Смысловой проверки нет: ALLOW — не гарантия смысла.</p>
+    {% else %}<p class="muted">Этап generate не завершён.</p>{% endif %}
+  </div>
+  <div class="card">
+    <h3>Выгрузка</h3>
+    {% if downloads %}
+    <p>{% for name, url in downloads %}<a href="{{ url }}">{{ name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    {% else %}<p class="muted">Отчёта пока нет: он появляется после этапа report.</p>{% endif %}
+    {% if chains.ready %}<p>Критические цепочки: <a href="{{ chains.csv_url }}">CSV</a> · <a href="{{ chains.json_url }}">JSON</a> (без текстов, с текущими фильтрами)</p>{% endif %}
+  </div>
+</div>
+
+{% if single %}
+<section>
+  <h2>Одношаговые тесты</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Слой</th><th>Тесты</th><th>Контексты</th><th>Исходник верен</th><th>Нарушения</th><th>Доля нарушений [95 %]</th><th>Доля согласованных [95 %]</th><th>Типы расхождений нарушений</th></tr></thead>
+    <tbody>
+    {% for g in single.layers %}
+      <tr>
+        <td>{{ g.layer }}</td><td>{{ g.tests }}</td><td>{{ g.contexts }}</td><td>{{ g.source_correct }}</td><td>{{ g.violations }}</td>
+        <td>{{ g.violation_rate | share }}</td><td>{{ g.consistency_rate | share }}</td>
+        <td><small>{% for k, v in (g.divergence_of_violations or {}).items() if v %}{{ divergence.get(k, k) }} — {{ v }}{% if not loop.last %}; {% endif %}{% else %}—{% endfor %}</small></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if single.differences %}
+  <p>Разности слоёв: {% for name, d in single.differences.items() %}<code>{{ name }}</code> по доле нарушений — {{ d.violation_rate | share }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+  {% endif %}
+  {% if single.sources %}<p>Исходные вопросы: {{ single.sources.questions }} ({{ single.sources.contexts }} контекстов); доля верных — {{ single.sources.correct_share | share }}, EM — {{ single.sources.em | share }}, F1 — {{ single.sources.f1 | share }}.</p>{% endif %}
+  {% if single.dropped %}<p class="muted">Записей в исключённых контекстах модели: {{ single.dropped }}.</p>{% endif %}
+  <details>
+    <summary>По семействам и позициям</summary>
+    {% for g in single.layers if g.families %}
+      <h3>Слой {{ g.layer }}</h3>
+      <div class="split">
+      {% for title, groups in (("Семейство", g.families), ("Позиция", g.positions)) %}
+      <div class="scroll">
+      <table>
+        <thead><tr><th>{{ title }}</th><th>Тесты</th><th>Исходник верен</th><th>Нарушения</th><th>Доля нарушений [95 %]</th></tr></thead>
+        <tbody>{% for x in groups %}<tr><td><code>{{ x.name }}</code></td><td>{{ x.tests }}</td><td>{{ x.source_correct }}</td><td>{{ x.violations }}</td><td>{{ x.violation_rate | share }}</td></tr>{% endfor %}</tbody>
+      </table>
+      </div>
+      {% endfor %}
+      </div>
+    {% endfor %}
+  </details>
+</section>
+{% endif %}
+
+{% if reading and reading.chains %}
+<section>
+  <h2>Цепочки{% if several_strategies %}: сравнение стратегий{% endif %}</h2>
+  <p class="muted">Определения — research/NIR2.md §6, method.md §16, протокол НИР-3 §6. Интервалы — бутстреп по контекстам ({{ reading.bootstrap.resamples }} перевыборок); «мало данных» — меньше {{ reading.bootstrap.low_data_below }} наблюдений. Вердиктов конвейер не выносит.</p>
+  {% if charts %}<div class="charts">{% for c in charts %}<figure>{{ c }}</figure>{% endfor %}</div>
+  {% if several_strategies %}<p class="legend">{% for st in s.strategies %}<span class="key series-{{ series.get(st, 1) }}"></span>{{ st }} {% endfor %}</p>{% endif %}{% endif %}
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Стратегия</th><th>Бюджет</th><th>Доля успеха [95 %]</th><th>На цепочечных вопросах</th><th>Нарушающих на 100 запросов</th><th>Бюджет исчерпан без нарушения</th><th>Вопросов с нарушением</th><th>Q_min</th></tr></thead>
+    <tbody>
+    {% for r in strategy_rows %}
+      <tr><td>{{ r.strategy }}</td><td>{{ r.budget }}</td><td>{{ r.success_share | share }}</td><td>{{ r.success_share_chain_questions | share }}</td>
+          <td>{{ r.violating_states_per_100_queries | share }}</td><td>{{ r.budget_spent_without_violation | share }}</td><td>{{ r.questions_with_violation }}</td><td>{{ r.q_min }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">{% for st, part in reading.chains.items() %}{{ st }}: вопросов {{ part.questions }}, в поиске {{ part.searched }}, цепочечных {{ part.chain_questions }}{% if part.queries_to_first_violation.mean is not none %}, запросов до первого нарушения в среднем {{ part.queries_to_first_violation.mean | num }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+  {% set m = reading.minimal_chains %}
+  {% if m %}<p>Минимальных цепочек: {{ m.distinct }} (по длине: {% for k, v in m.by_length.items() %}{{ k }} — {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}; классы: {% for k, v in m.classes.items() %}{{ classes.get(k, k) }} — {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}); взаимодействующих с полной проверкой подцепочек — {{ m.interaction_fully_checked }}, без неё — {{ m.interaction_not_fully_checked }}.</p>{% endif %}
+</section>
+{% endif %}
+
+{% if reading %}
+<section>
+  <h2>Разбор</h2>
+  {% set r = reading.review %}
+  {% if r.status == "complete" %}
+    <p>Меток {{ r.labelled }}; оценщики: {% for k, v in r.reviewers.items() %}{{ k }} — {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}; independent: {{ r.independent | join(", ") }}.</p>
+    <table>
+      <thead><tr><th>Группа</th><th>Наблюдений</th><th>Ложные тревоги, нижняя граница</th><th>Верхняя граница</th></tr></thead>
+      <tbody>{% for name, part in (("все", r.all), ("длина 1", r.by_length["1"]), ("длина ≥ 2", r.by_length["2+"])) %}<tr><td>{{ name }}</td><td>{{ part.observations }}</td><td>{{ part.lower | share }}</td><td>{{ part.upper | share }}</td></tr>{% endfor %}</tbody>
+    </table>
+  {% elif r.status == "key_not_opened" %}<p>Все {{ r.labelled }} меток записаны, ключ ещё не открыт.</p>
+  {% else %}<p>Метки пакета не записаны: есть {{ r.labelled }}, не хватает {{ r.missing }}. Разметка — на странице «Разбор».</p>{% endif %}
+</section>
+{% endif %}
+
+<section id="chains">
+  <h2>Критические цепочки</h2>
+  <div id="chain-list">{% include "_chains.html" %}</div>
+</section>
+{% endblock %}

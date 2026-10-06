@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% macro marked(parts) -%}
+{%- for p in parts -%}
+{%- for tag in p.tags %}<sup class="step-tag">{{ tag }}</sup>{% endfor -%}
+{%- if p.classes %}<mark class="{{ p.classes | join(' ') }}">{{ p.text }}</mark>{% else %}{{ p.text }}{% endif -%}
+{%- endfor -%}
+{%- endmacro %}
+{% block title %}Цепочка {{ entry.state_id[:12] }} — результаты{% endblock %}
+{% block content %}
+<p><a href="{{ back }}">← Прогон {{ key }}</a>
+  {% if position %}<span class="muted"> · {{ position }} из {{ shown }} по фильтрам</span>{% endif %}
+  {% if previous %} · <a href="{{ previous }}">предыдущая</a>{% endif %}
+  {% if next %} · <a href="{{ next }}">следующая</a>{% endif %}</p>
+<h2>{{ "Тест" if s.kind == "single_step" else "Критическая цепочка" }} <code title="{{ entry.state_id }}">{{ entry.state_id[:16] }}…</code></h2>
+<p>Вопрос № {{ entry.input_index }} корпуса <code>{{ s.corpus }}</code>; длина {{ entry.length }}, класс — {{ classes.get(entry.class, entry.class) }}{% if entry.fully_checked is not none %}, подцепочки {{ "проверены полностью" if entry.fully_checked else "проверены не полностью" }}{% endif %}; семейства: {{ entry.families | join(", ") }}; найдена: {{ entry.found | join(", ") }}{% if entry.budget %} при бюджете {{ entry.budget }}{% endif %}.</p>
+
+{% if not reveal %}
+<div class="card hidden-texts">
+  <h3>Тексты оценочного корпуса скрыты</h3>
+  <p>Корпус <code>{{ s.corpus }}</code> — оценочный. По правилам протоколов его тексты читают только при разборе, поэтому страница показывает их только по отдельному действию.</p>
+  <p><a class="button" href="{{ show_url }}">Показать тексты этой цепочки</a></p>
+</div>
+{% else %}
+{% set v = view %}
+<p class="question"><span class="muted">Вопрос:</span> {{ v.question }}</p>
+<p class="legend"><mark class="answer">ответ</mark> <mark class="moved">перемещённая группа</mark><sup class="step-tag">n</sup> — номер шага <mark class="case">смена регистра</mark></p>
+<div class="side-by-side">
+  <div class="card text-card"><h3>Исходный текст</h3><div class="context">{{ marked(v.before) }}</div></div>
+  <div class="card text-card"><h3>После {{ "преобразования" if s.kind == "single_step" else "цепочки" }}</h3><div class="context">{{ marked(v.after) }}</div></div>
+</div>
+<div class="cards">
+  <div class="card">
+    <h3>Проверки записи</h3>
+    <ul class="checks-list">
+      {% for label, ok, detail in v.checks %}<li class="{{ 'ok' if ok else 'bad' }}">{{ "✓" if ok else "✗" }} {{ label }}{% if detail and not ok %}: {{ detail }}{% endif %}</li>{% endfor %}
+    </ul>
+    <p class="muted">Статус: <code>{{ v.status }}</code>{% if v.layers %}; слои: {{ v.layers | join(", ") }}{% endif %}. ALLOW — не гарантия смысла.</p>
+  </div>
+  <div class="card">
+    <h3>Ответы</h3>
+    <p>Эталон: {% for a in v.answers.gold %}«{{ a }}»{% if not loop.last %}, {% endif %}{% endfor %}; после переноса: {% for a in v.answers.mapped %}«{{ a }}»{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+    <p>Модель на исходнике: {% if v.model.before %}{% if v.model.before.empty %}<em>пустой ответ</em>{% else %}«{{ v.model.before.text }}»{% endif %}{% if v.model.source_correct is not none %} ({{ "верно" if v.model.source_correct else "неверно" }}){% endif %}{% else %}—{% endif %}.</p>
+    <p>Модель после: {% if v.model.after %}{% if v.model.after.empty %}<em>пустой ответ</em>{% else %}«{{ v.model.after.text }}»{% endif %}{% else %}—{% endif %}{% if v.model.divergence %} — {{ divergence.get(v.model.divergence, v.model.divergence) }}{% endif %}.</p>
+  </div>
+  {% if v.minimization %}{% set m = v.minimization %}
+  <div class="card">
+    <h3>Минимизация</h3>
+    <p>Из нарушения длины {{ m.violation_depth }} (<code>{{ m.violation_state_id[:12] }}</code>); запросов на минимизацию {{ m.queries_min }}; сертифицирована заново — {{ "да" if m.recertified else "нет" }}.</p>
+    <p>Проверено подцепочек на взаимодействие: {{ m.interaction_tested }}; неприменимых удалений: {{ m.deletions_inapplicable }}{% if m.inapplicable_reasons %} ({% for k, n in m.inapplicable_reasons.items() %}{{ k }} — {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}.</p>
+  </div>
+  {% endif %}
+</div>
+<section>
+  <h2>Ходы</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Шаг</th><th>Семейство</th><th>Позиция</th><th>Группа</th><th>Предложение</th><th>Решение</th><th>Коды причин</th><th>Проверки профиля</th><th>Сертификат шага</th></tr></thead>
+    <tbody>
+    {% for m in v.moves %}
+      <tr>
+        <td>{{ m.step }}</td>
+        <td><code>{{ m.family }}</code></td>
+        <td><code>{{ m.position }}</code></td>
+        <td>«{{ m.group }}»{% if m.relation %} <small class="muted">({{ m.relation }})</small>{% endif %}</td>
+        <td>{{ m.sentence if m.sentence is not none else "—" }}{% if m.answer_sentence %} <small>(с ответом)</small>{% endif %}</td>
+        <td><span class="state decision-{{ m.status | lower }}">{{ m.status }}</span>{% if m.generator_status != m.status %} <small class="muted">(генератор: {{ m.generator_status }})</small>{% endif %}</td>
+        <td>{% for code, text in m.codes %}<div><code>{{ code }}</code>{% if text %} — <small>{{ text }}</small>{% endif %}</div>{% else %}—{% endfor %}</td>
+        <td><small>{% for k, ok in m.profile_checks.items() %}{{ k }}: {{ "да" if ok else "нет" }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</small></td>
+        <td><code>{{ m.certificate or "—" }}</code></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p><a href="{{ record_url }}">Выгрузить запись (JSON, с текстами)</a></p>
+</section>
+{% endif %}
+{% endblock %}

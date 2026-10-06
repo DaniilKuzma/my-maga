@@ -1,5 +1,6 @@
-"""The application of the web interface (PLAN_NIR4.md, задачи 15–16): the main page with the state of the queue, of the
-device and of the disk; the same state as JSON for the pages; the page «Прогоны» (nir4/web/runs.py).
+"""The application of the web interface (PLAN_NIR4.md, задачи 15–17): the main page with the state of the queue, of the
+device and of the disk; the same state as JSON for the pages; the pages «Прогоны» (nir4/web/runs.py) and «Результаты»
+(nir4/web/results.py).
 
 The documentation pages of FastAPI (/docs, /redoc, /openapi.json) are switched off: they load scripts from external
 addresses. Only the hosts 127.0.0.1 and localhost are answered (a page of another site whose name points at this
@@ -18,8 +19,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from nir4 import jobs as jobs_module
-from nir4.web import runs
+from nir4 import jobs as jobs_module, report
+from nir4.web import results, runs
 from nir4.web.views import STATE_LABELS, duration, job_view
 
 HOST = "127.0.0.1"  # never another address (rule 10 of PLAN_NIR4.md)
@@ -67,6 +68,8 @@ def create_app(queue=None, run_scheduler=True, interval=2.0):
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
     templates.env.filters["duration"] = duration
+    templates.env.filters["share"] = report.share  # «0,2536 [0,1803; 0,3277]» — the format of report.md
+    templates.env.filters["num"] = report.number
 
     @app.get("/", response_class=HTMLResponse)
     def index(request: Request):
@@ -79,4 +82,5 @@ def create_app(queue=None, run_scheduler=True, interval=2.0):
         return JSONResponse(state_of(queue))
 
     app.include_router(runs.router(queue, templates))
+    app.include_router(results.router(queue, templates))
     return app

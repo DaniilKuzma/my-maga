@@ -14,7 +14,7 @@
     <nav>
       <a href="/"{% if page == "index" %} class="current"{% endif %}>Очередь</a>
       <a href="/runs"{% if page == "runs" %} class="current"{% endif %}>Прогоны</a>
-      <span class="later" title="Задача 17">Результаты</span>
+      <a href="/results"{% if page == "results" %} class="current"{% endif %}>Результаты</a>
       <span class="later" title="Задача 18">Разбор</span>
       <span class="later" title="Задача 19">Целостность</span>
     </nav>
@@ -22,6 +22,6 @@
   <main>
     {% block content %}{% endblock %}
   </main>
-  <footer>Локальный интерфейс на 127.0.0.1, без обращений к внешним адресам. Тексты корпусов здесь не показываются.</footer>
+  <footer>Локальный интерфейс на 127.0.0.1, без обращений к внешним адресам. Тексты корпусов показываются только на странице одной цепочки (у оценочных корпусов — по отдельному действию).</footer>
 </body>
 </html>

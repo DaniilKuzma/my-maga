@@ -19,7 +19,7 @@
       <td class="buttons">
         {% if job.can_stop %}<button hx-post="/runs/{{ job.id }}/stop" hx-target="#notice" hx-swap="innerHTML" hx-confirm="Остановить задачу {{ job.id }}? Её можно будет продолжить с контрольных точек.">Остановить</button>{% endif %}
         {% if job.can_resume %}<button hx-post="/runs/{{ job.id }}/resume" hx-target="#notice" hx-swap="innerHTML">Продолжить</button>{% endif %}
-        <a href="/runs/{{ job.id }}">журнал</a>
+        <a href="/runs/{{ job.id }}">журнал</a>{% if job.checkpoint and job.results_url %} · <a href="{{ job.results_url }}">результаты</a>{% endif %}
       </td>
     </tr>
     {% if job.error %}{% set last = (job.error.strip().splitlines() or [""])[-1] %}
