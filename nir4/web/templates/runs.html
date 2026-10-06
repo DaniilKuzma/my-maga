@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Прогоны — комплекс оценки устойчивости QA-моделей{% endblock %}
+{% block content %}
+<div id="notice" class="notice" aria-live="polite"></div>
+<section>
+  <h2>Новый прогон</h2>
+  <div class="runs-layout">
+    <form id="run-form" class="settings-form" hx-post="/runs/check" hx-trigger="change, input delay:600ms, submit" hx-target="#check" hx-swap="innerHTML">
+      <div id="form-fields">{% include "_form.html" %}</div>
+      <div class="actions">
+        <button type="button" class="primary" hx-post="/runs/submit" hx-target="#check" hx-swap="innerHTML">Поставить в очередь</button>
+        <button type="button" hx-post="/runs/check" hx-target="#check" hx-swap="innerHTML">Проверить</button>
+      </div>
+    </form>
+    <aside class="side">
+      <div id="check" class="card" aria-live="polite">{% include "_check.html" %}</div>
+      <form class="card upload" hx-post="/runs/upload" hx-encoding="multipart/form-data" hx-target="#form-fields" hx-swap="innerHTML">
+        <h3>Файл настроек</h3>
+        <p class="muted">JSON по схеме <code>nir4_settings</code>, не больше 64 КБ. Поля файла попадут в форму и будут проверены; в очередь задача ставится кнопкой «Поставить в очередь».</p>
+        <input type="file" name="settings_file" accept=".json,application/json">
+        <button type="submit">Загрузить в форму</button>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<section>
+  <h2>Задачи</h2>
+  <div id="jobs" hx-get="/runs/jobs" hx-trigger="every 2s, jobs-changed from:body" hx-swap="innerHTML">{% include "_jobs.html" %}</div>
+</section>
+
+<section>
+  <h2>Корпуса</h2>
+  <p class="muted">SHA-256 файла сверяется с закреплённым (замороженная часть манифеста НИР-3; у демонстрационного — реестр комплекса) перед этапом generate. Тексты корпусов здесь не показываются.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Корпус</th><th>Роль</th><th>Файл</th><th>Вопросов</th><th>Контекстов</th><th>SHA-256 (закреплённый)</th><th>Файл на диске</th></tr></thead>
+    <tbody>
+    {% for c in corpora %}
+      <tr>
+        <td><code>{{ c.name }}</code>{% if c.label %} ({{ c.label }}){% endif %}</td>
+        <td>{{ {"demonstration": "демонстрационный", "development": "разработка", "evaluation": "оценочный"}[c.role] }}</td>
+        <td><code>{{ c.file }}</code></td>
+        <td>{{ c.questions if c.questions is not none else "—" }}</td>
+        <td>{{ c.contexts if c.contexts is not none else "—" }}</td>
+        <td><code title="{{ c.pinned }}">{{ c.pinned[:16] }}…</code></td>
+        <td class="{{ 'ok' if c.status == 'совпадает' else 'bad' }}">{{ c.status }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Модели и допуск к корпусам</h2>
+  <p class="muted">Допуск — по записи модели <code>model.json</code> (правила НИР-2 §6.9, §9.1 и протокола НИР-3 §3); недопущенное сочетание схема отклоняет. Подставная модель <code>stub</code> работает без GPU и только на демонстрационном корпусе и dev.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Модель</th><th>GPU</th>{% for name in corpus_names %}<th><code>{{ name }}</code></th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for m in models %}
+      <tr>
+        <td><code>{{ m.name }}</code></td>
+        <td>{{ "да" if m.needs_gpu else "нет" }}</td>
+        {% for name in corpus_names %}{% set a = m.admission[name] %}<td class="{{ 'ok' if a[0] else 'muted' }}" title="{{ a[1] }}">{{ "допущена" if a[0] else "нет" }}</td>{% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

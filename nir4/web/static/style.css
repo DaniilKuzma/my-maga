@@ -32,3 +32,61 @@ code { font-size: .88rem; }
 .state.stopped { background: #f3ebdc; color: var(--warn); }
 footer { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 2rem; color: var(--muted); font-size: .85rem; }
 @media (max-width: 640px) { th, td { font-size: .82rem; padding: .3rem; } }
+/* the page «Прогоны» (Задача 16) */
+h3 { font-size: 1rem; margin: 0 0 .5rem; }
+.muted { color: var(--muted); }
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }
+.notice:empty { display: none; }
+.notice { margin: .5rem 0; padding: .4rem .75rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+.notice p { margin: 0; }
+.runs-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 1rem; align-items: start; }
+.side { display: grid; gap: 1rem; position: sticky; top: .5rem; }
+.settings-form { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; }
+.form-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .25rem 1rem; }
+.field { display: flex; flex-direction: column; gap: .15rem; margin: .35rem 0; min-width: 0; }
+.field label { font-size: .9rem; }
+.field .label { font-weight: 600; }
+.field code { color: var(--muted); font-size: .78rem; }
+.field input[type=text], .field select { font: inherit; padding: .3rem .4rem; border: 1px solid var(--line); border-radius: 4px;
+                                         background: #fff; color: var(--fg); width: 100%; }
+.help { color: var(--muted); font-size: .8rem; }
+.req { color: var(--bad); }
+.checks { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .92rem; }
+fieldset.group { border: 1px solid var(--line); border-radius: 6px; margin: .5rem 0; padding: .25rem .75rem .5rem;
+                 display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 1rem; }
+fieldset.group legend { font-weight: 600; font-size: .92rem; padding: 0 .3rem; }
+fieldset.group > .help { grid-column: 1 / -1; }
+.form-main > fieldset.group { grid-column: 1 / -1; }
+details.more { margin-top: .75rem; }
+details.more > summary { cursor: pointer; color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+button { font: inherit; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 4px; background: #f1f1ee;
+         color: var(--fg); cursor: pointer; }
+button:hover { background: #e7e7e3; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: #244a6f; }
+.buttons { white-space: nowrap; }
+.buttons button { padding: .2rem .55rem; font-size: .85rem; }
+.htmx-request button, button.htmx-request { opacity: .6; }
+ul.problems { margin: .25rem 0; padding-left: 1.2rem; color: var(--bad); }
+ul.problems li { margin: .2rem 0; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .75rem; margin: .5rem 0; font-size: .9rem; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+ul.deviations { margin: .25rem 0; padding-left: 1.2rem; font-size: .88rem; }
+pre.settings { max-height: 22rem; overflow: auto; background: #f3f3f0; padding: .5rem; font-size: .8rem; }
+.upload input[type=file] { display: block; margin: .25rem 0 .5rem; max-width: 100%; }
+.scroll { overflow-x: auto; }
+progress { width: 8rem; height: .8rem; vertical-align: middle; }
+.card progress { width: 60%; }
+.progress-cell small { color: var(--muted); }
+.progress-cell .current, tr.current td { font-weight: 600; color: var(--accent); }
+tr.waiting td { color: var(--warn); }
+tr.error td { color: var(--bad); }
+pre.error-box { white-space: pre-wrap; color: var(--bad); background: #fbefee; border: 1px solid #f0cfcb; padding: .5rem;
+                font-size: .82rem; max-height: 14rem; overflow: auto; }
+.logbox { display: flex; flex-direction: column-reverse; max-height: 28rem; overflow: auto; background: #1f1f1d;
+          border-radius: 6px; }
+.logbox pre { margin: 0; padding: .6rem .75rem; color: #e8e8e3; font-size: .8rem; white-space: pre-wrap; }
+@media (max-width: 900px) { .runs-layout { grid-template-columns: 1fr; } .side { position: static; } }

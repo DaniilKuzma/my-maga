@@ -1,0 +1,49 @@
+{% macro widget(f) -%}
+{%- if f.widget == "hidden" -%}
+<input type="hidden" name="{{ f.path }}" value="{{ f.value }}">
+{%- elif f.widget == "select" -%}
+<select name="{{ f.path }}" id="f-{{ f.path }}">
+  {%- if f.required %}<option value=""{% if not f.value %} selected{% endif %}>— выберите —</option>{% endif %}
+  {%- for c in f.choices %}<option value="{{ c }}"{% if c == f.value %} selected{% endif %}>{{ c }}</option>{% endfor %}
+  {%- if f.value and f.value not in f.choices %}<option value="{{ f.value }}" selected>{{ f.value }} (нет в схеме)</option>{% endif %}
+</select>
+{%- elif f.widget == "checkboxes" -%}
+<span class="checks" id="f-{{ f.path }}">
+  {%- for c in f.choices %}<label><input type="checkbox" name="{{ f.path }}" value="{{ c }}"{% if c in f.value %} checked{% endif %}> {{ c }}</label>{% endfor %}
+</span>
+{%- elif f.widget in ("int", "int_or_null", "intlist") -%}
+<input type="text" inputmode="numeric" name="{{ f.path }}" id="f-{{ f.path }}" value="{{ f.value }}" autocomplete="off">
+{%- elif f.widget == "number" -%}
+<input type="text" inputmode="decimal" name="{{ f.path }}" id="f-{{ f.path }}" value="{{ f.value }}" autocomplete="off">
+{%- else -%}
+<input type="text" name="{{ f.path }}" id="f-{{ f.path }}" value="{{ f.value }}" autocomplete="off"{% if f.path == "name" %} placeholder="например, mbert-eval-1"{% endif %}>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro limits(f) -%}
+{%- if f.min is not none and f.max is not none %} от {{ f.min }} до {{ f.max }}{% elif f.min is not none %} не меньше {{ f.min }}{% endif -%}
+{%- endmacro %}
+
+{% macro field_block(item) -%}
+{%- if item.object %}
+<fieldset class="group">
+  <legend>{{ item.label }} <code>{{ item.name }}</code></legend>
+  <small class="help">{{ item.help }}</small>
+  {%- for f in item.fields %}
+  <div class="field">
+    <label for="f-{{ f.path }}"><span class="label">{{ f.label }}</span> <code>{{ f.path }}</code></label>
+    {{ widget(f) }}
+  </div>
+  {%- endfor %}
+</fieldset>
+{%- else %}{% set f = item.fields[0] %}
+{%- if f.widget == "hidden" %}{{ widget(f) }}
+{%- else %}
+<div class="field">
+  <label for="f-{{ f.path }}"><span class="label">{{ f.label }}</span> <code>{{ f.path }}</code>{% if f.required %} <span class="req" title="обязательное поле">*</span>{% endif %}</label>
+  {{ widget(f) }}
+  <small class="help">{{ f.help }}{{ limits(f) }}</small>
+</div>
+{%- endif %}
+{%- endif %}
+{%- endmacro %}

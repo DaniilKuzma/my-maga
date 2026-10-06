@@ -44,7 +44,7 @@
     <tbody>
     {% for job in state.jobs %}
       <tr>
-        <td><code>{{ job.id }}</code></td>
+        <td><a href="/runs/{{ job.id }}"><code>{{ job.id }}</code></a></td>
         <td>{{ job.run }}</td>
         <td>{{ job.model }}</td>
         <td>{{ job.corpus }}</td>
@@ -59,7 +59,7 @@
     </tbody>
   </table>
   {% else %}
-  <p>Задач пока нет. Задачу можно поставить командой <code>nir4.jobs.Queue().submit(…)</code>; форма появится на странице «Прогоны».</p>
+  <p>Задач пока нет. Новый прогон ставится в очередь на странице <a href="/runs">«Прогоны»</a>.</p>
   {% endif %}
 </section>
 {% endblock %}

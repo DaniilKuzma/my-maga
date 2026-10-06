@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -41,6 +42,8 @@ STATES = ("queued", "running", "stopping", "complete", "failed", "stopped")
 ACTIVE = ("queued", "running", "stopping")
 MIN_FREE_VRAM_MIB = pipeline.MIN_FREE_VRAM_MIB
 ERROR_TAIL = 2000  # characters of the log kept as the error of a failed job
+RATE_WINDOW = 50  # last checkpoints of the generator its rate is measured on (stage_progress)
+LOG_TAIL = 20000  # bytes of the log the page of a job shows
 COLUMNS = {"id": "TEXT PRIMARY KEY", "kind": "TEXT", "settings": "TEXT", "settings_sha256": "TEXT", "run": "TEXT",
            "output": "TEXT", "until": "TEXT", "state": "TEXT", "needs_gpu": "INTEGER", "pid": "INTEGER",
            "exit_code": "INTEGER", "stage": "TEXT", "progress": "TEXT", "checkpoint": "TEXT", "log": "TEXT",
@@ -92,6 +95,49 @@ def kill_tree(pid):
             os.killpg(os.getpgid(int(pid)), signal.SIGTERM)
         except OSError:
             pass
+
+
+def generator_checkpoints(directory):
+    """Modification times of the checkpoint files of the generator (one per question), oldest first."""
+    try:
+        return sorted(entry.stat().st_mtime for entry in os.scandir(directory) if entry.name.endswith(".json"))
+    except OSError:
+        return []
+
+
+@lru_cache(maxsize=16)
+def questions_in(path, size, mtime_ns):
+    """Non-empty lines of the sample file of a run (cached by its size and time)."""
+    return sum(1 for line in Path(path).read_bytes().splitlines() if line.strip())
+
+
+def stage_progress(stage):
+    """{"done", "total", "seconds", "eta_seconds"} of a stage (research/NIR4.md §4.4, Задача 16). `seconds` is the
+    working time recorded in stage.json (it adds up over stops); `eta_seconds` — the remaining time of a partial stage
+    at its rate so far, (total − done) × seconds / done, or None while it cannot be estimated. The generator is one
+    child process that records its progress in stage.json only at the end, so for a partial generate the questions
+    done are its checkpoint files (run.checkpoints/, one per question), the rate is that of the last RATE_WINDOW of
+    them, by their modification times, and the total is the sample written before it starts (input.jsonl)."""
+    manifest = stage.manifest
+    done, total = manifest["progress"].get("done"), manifest["progress"].get("total")
+    seconds = manifest.get("seconds") or 0.0
+    partial, per_unit = manifest["status"] == "partial", None
+    if partial and stage.name == "generate":
+        sample = stage.dir / "input.jsonl"
+        if total is None and sample.exists():
+            stat = sample.stat()
+            total = questions_in(str(sample), stat.st_size, stat.st_mtime_ns)
+        times = generator_checkpoints(stage.dir / "run.checkpoints")
+        if times:
+            done, recent = len(times), times[-RATE_WINDOW:]
+            if len(recent) >= 2 and recent[-1] > recent[0]:
+                per_unit = (recent[-1] - recent[0]) / (len(recent) - 1)
+    elif partial and isinstance(done, int) and done > 0 and seconds > 0:
+        per_unit = seconds / done
+    eta = None
+    if per_unit is not None and isinstance(total, int) and isinstance(done, int) and total >= done:
+        eta = round((total - done) * per_unit)
+    return {"done": done, "total": total, "seconds": round(seconds, 1), "eta_seconds": eta}
 
 
 def launch(command, log, env):
@@ -209,11 +255,12 @@ class Queue:
         progress, stage, checkpoint = {}, None, None
         until = job["until"] or pipeline.IMPLEMENTED[-1]
         for name in pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until) + 1]:
-            manifest = run.stage(name).manifest
+            current = run.stage(name)
+            manifest = current.manifest
             if not manifest:
                 continue
             if manifest.get("progress"):
-                progress[name] = {"done": manifest["progress"].get("done"), "total": manifest["progress"].get("total")}
+                progress[name] = stage_progress(current)
             if manifest["status"] in ("complete", "skipped"):
                 checkpoint = name
             elif stage is None:
@@ -232,6 +279,19 @@ class Queue:
         if not path.exists():
             return ""
         return path.read_bytes()[-ERROR_TAIL:].decode("utf8", errors="replace")
+
+    def log_of(self, job, limit=LOG_TAIL):
+        """The end of the log of a job for its page: (text, truncated); a line cut by the limit is dropped."""
+        path = self.root / job["log"]
+        if not path.exists():
+            return "", False
+        size = path.stat().st_size
+        with open(path, "rb") as stream:
+            stream.seek(max(0, size - limit))
+            data = stream.read()
+        if size > limit:
+            data = data.split(b"\n", 1)[-1]
+        return data.decode("utf8", errors="replace"), size > limit
 
     # ---- the scheduler -----------------------------------------------------------------------------------------
 

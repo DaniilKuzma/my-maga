@@ -1,0 +1,449 @@
+"""The page «Прогоны» (PLAN_NIR4.md, Задача 16; research/NIR4.md §20).
+
+The form is built from the schema of the settings (nir4/settings.py: FIELDS, DEFAULTS, the choices of the generator):
+every field of the schema has a widget, the defaults are filled in, and the posted form is turned back into a settings
+object and checked by the same schema (normalize), whose messages the page shows. Because the form covers every field,
+a settings file uploaded into it comes back unchanged: the job queued from the form and the same file given to
+`scripts/nir4.py run` are one run (the same settings_sha256). The list of jobs shows their progress by the manifests
+of the stages and the estimate of the remaining time (nir4/jobs.py::stage_progress); a job has its page with the
+stages, the settings and the log; stop and continue go through the queue. HTMX refreshes the parts of the pages
+without reloading them.
+
+Requests that change something (check, upload, submit, stop, continue) must come from the pages: HTMX marks them with
+the header HX-Request, and an Origin, when the browser sends one, must be the local address.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import re
+from functools import lru_cache
+from urllib.parse import urlsplit
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import HTMLResponse
+
+from nir4 import jobs as jobs_module, pipeline, registry, settings as settings_module
+from nir4.web.views import STAGE_STATUS, UNITS, duration, job_view, stages_of
+from scripts.audit_sberquad import digest
+
+JOB_ID = re.compile(r"j\d{8}T\d{6}-[0-9a-f]{8}(-\d{1,2})?")
+INT = re.compile(r"[+-]?\d+")
+UPLOAD_LIMIT = 64 * 1024  # bytes of an uploaded settings file
+LOCAL_HOSTS = ("127.0.0.1", "localhost")
+
+LABELS = {
+    "schema": "Тип записи", "name": "Имя прогона", "model": "Модель", "corpus": "Корпус", "kind": "Вид прогона",
+    "chain_mode": "Режим цепочек", "profile": "Профиль", "strategies": "Стратегии", "budgets": "Бюджеты запросов",
+    "depth": "Глубина D", "depth_cap": "Ограничение тяжёлых вопросов", "seed": "Семя стратегий",
+    "strategy_params": "Параметры стратегий", "k_int": "Предел полной проверки взаимодействия",
+    "generator": "Генератор", "reader": "Читатель", "sample": "Выборка", "device": "Устройство",
+    "prediction_cache": "Кэш предсказаний", "review": "Пакет разбора", "bootstrap": "Интервалы (бутстреп)",
+    "min_free_disk_gb": "Наименьшее свободное место, ГБ", "output": "Каталог прогона",
+    "strategy_params.S1.tries": "S1: число попыток N_try", "strategy_params.S4.beam": "S4: ширина луча b",
+    "generator.candidates": "кандидаты", "generator.positions": "позиции вставки",
+    "generator.families": "семейства правил", "generator.casing": "регистр", "generator.parser_check": "проверка разбором",
+    "generator.locality": "локальность", "generator.attachment_guards": "охрана привязки (НИР-1)",
+    "generator.guards": "детекторы риска семестра 4 (опция; в профиль по умолчанию не приняты)",
+    "sample.fraction": "доля контекстов", "sample.seed": "семя выборки", "sample.limit": "первые N вопросов (пусто — все)",
+    "review.cap_per_group": "предел на группу", "review.new_labels_limit": "предел новых меток",
+    "review.order_seed": "семя порядка", "bootstrap.resamples": "перевыборок", "bootstrap.seed": "семя",
+}
+MAIN = ("name", "model", "corpus", "device", "kind", "chain_mode", "profile", "strategies", "budgets", "depth", "sample")
+NESTED_CHOICES = {"generator.families": settings_module.FAMILIES, "generator.guards": settings_module.DETECTORS,
+                  **{f"generator.{k}": v for k, v in settings_module.GENERATOR_CHOICES.items()}}
+WIDGETS = {"list": "checkboxes", "list[int]": "intlist", "int": "int", "number": "number", "path|null": "path"}
+
+
+# ---- the form from the schema ------------------------------------------------------------------------------
+
+def nested_specs(prefix, default):
+    for key, value in default.items():
+        path = f"{prefix}.{key}"
+        if isinstance(value, dict):
+            yield from nested_specs(path, value)
+            continue
+        if path in NESTED_CHOICES:
+            widget = "checkboxes" if isinstance(value, list) else "select"
+        elif isinstance(value, bool):
+            raise TypeError(f"{path}: в схеме нет логических полей")
+        elif isinstance(value, int):
+            widget = "int"
+        elif isinstance(value, float):
+            widget = "number"
+        elif value is None:
+            widget = "int_or_null"  # sample.limit
+        else:
+            widget = "text"
+        yield {"path": path, "widget": widget, "label": LABELS.get(path, key), "help": None,
+               "choices": list(NESTED_CHOICES.get(path, ())), "min": 1 if widget in ("int", "int_or_null") else None,
+               "max": None}
+
+
+@lru_cache(maxsize=1)
+def specs():
+    """[(top-level field, [widget specs])] in the order of the schema; an object has several specs, other fields one."""
+    result = []
+    for name, facts in settings_module.FIELDS.items():
+        if facts["type"] == "object":
+            result.append((name, list(nested_specs(name, settings_module.DEFAULTS[name]))))
+            continue
+        if name == "schema":
+            widget = "hidden"
+        elif facts["type"] == "string":
+            widget = "select" if "choices" in facts else "text"
+        else:
+            widget = WIDGETS[facts["type"]]
+        result.append((name, [{"path": name, "widget": widget, "label": LABELS.get(name, name), "help": facts["help"],
+                               "choices": list(facts.get("choices", ())), "min": facts.get("min"),
+                               "max": facts.get("max"), "required": bool(facts.get("required"))}]))
+    return result
+
+
+def flat_specs():
+    return [spec for _, group in specs() for spec in group]
+
+
+def lookup(value, path):
+    for key in path.split("."):
+        if not isinstance(value, dict) or key not in value:
+            return None
+        value = value[key]
+    return value
+
+
+def place(target, path, value):
+    keys = path.split(".")
+    for key in keys[:-1]:
+        target = target.setdefault(key, {})
+    target[keys[-1]] = value
+
+
+def deep_merge(default, value):
+    if not isinstance(default, dict) or not isinstance(value, dict):
+        return copy.deepcopy(value)
+    result = copy.deepcopy(default)
+    for key, item in value.items():
+        result[key] = deep_merge(default.get(key), item) if key in default else copy.deepcopy(item)
+    return result
+
+
+def shown(value, widget):
+    """The text (or the list of checked values) a widget shows for a value of the settings."""
+    if widget == "checkboxes":
+        return [str(v) for v in value] if isinstance(value, list) else []
+    if widget == "intlist":
+        return ", ".join(str(v) for v in value) if isinstance(value, list) else ("" if value is None else str(value))
+    if value is None:
+        return ""
+    if isinstance(value, float):
+        return repr(value)
+    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+
+
+def layout(raw=None):
+    """The form for a settings object (raw: as written in a file, not normalized; None — the defaults):
+    {"main": [...], "more": [...]} of items {"name", "label", "help", "fields": [spec + "value"]}."""
+    values = deep_merge({"schema": settings_module.SCHEMA, **settings_module.DEFAULTS}, raw or {})
+    groups = {"main": [], "more": []}
+    for name, group in specs():
+        fields = [{**spec, "value": shown(lookup(values, spec["path"]), spec["widget"])} for spec in group]
+        facts = settings_module.FIELDS[name]
+        groups["main" if name in MAIN else "more"].append(
+            {"name": name, "label": LABELS.get(name, name), "help": facts["help"], "object": facts["type"] == "object",
+             "fields": fields})
+    groups["main"].sort(key=lambda item: MAIN.index(item["name"]))
+    return groups
+
+
+def number(text):
+    text = text.strip()
+    if INT.fullmatch(text):
+        return int(text)
+    try:
+        return float(text.replace(",", "."))
+    except ValueError:
+        return text
+
+
+def parse(form):
+    """The settings object of a posted form (values the schema rejects are kept as typed, so its message shows them).
+    An empty name, model or corpus is left out: the schema reports the missing field."""
+    value = {}
+    for spec in flat_specs():
+        path, widget = spec["path"], spec["widget"]
+        if widget == "checkboxes":
+            place(value, path, list(form.getlist(path)))
+            continue
+        text = form.get(path)
+        if text is None:
+            continue
+        if widget == "select" or path == "name":
+            text = text.strip()
+            if not text:
+                continue
+            place(value, path, text)
+        elif widget == "int":
+            place(value, path, int(text.strip()) if INT.fullmatch(text.strip()) else text)
+        elif widget == "int_or_null":
+            place(value, path, None if not text.strip() else
+                  int(text.strip()) if INT.fullmatch(text.strip()) else text)
+        elif widget == "number":
+            place(value, path, number(text))
+        elif widget == "intlist":
+            parts = [p for p in re.split(r"[\s,;]+", text) if p]
+            place(value, path, [int(p) if INT.fullmatch(p) else p for p in parts])
+        elif widget == "path":
+            place(value, path, text.strip() or None)
+        else:  # text, hidden
+            place(value, path, text)
+    return value
+
+
+# ---- facts the page shows next to the form -----------------------------------------------------------------
+
+@lru_cache(maxsize=32)
+def file_facts(path, size, mtime_ns):
+    """SHA-256, questions and distinct contexts of a corpus file (cached by its size and time; no text is kept)."""
+    data = (registry.ROOT / path).read_bytes()
+    contexts, questions = set(), 0
+    for line in data.splitlines():
+        if line.strip():
+            questions += 1
+            contexts.add(digest(json.loads(line)["context"]))
+    return digest(data), questions, len(contexts)
+
+
+def corpus_facts(name):
+    facts = registry.CORPORA[name]
+    path = registry.corpus_path(name)
+    row = {"name": name, "file": facts["file"], "role": facts["role"], "evaluation": facts["evaluation"],
+           "label": facts.get("label"), "pinned": registry.expected_sha256(name), "sha256": None, "questions": None,
+           "contexts": None, "status": "нет файла"}
+    if path.exists():
+        stat = path.stat()
+        row["sha256"], row["questions"], row["contexts"] = file_facts(facts["file"], stat.st_size, stat.st_mtime_ns)
+        row["status"] = "совпадает" if row["sha256"] == row["pinned"] else "изменён"
+    return row
+
+
+def corpora():
+    return [corpus_facts(name) for name in registry.CORPORA]
+
+
+def models():
+    """The models of the registry with their admission to each corpus (the rule of nir4/registry.py::admitted)."""
+    rows = []
+    for name in registry.model_names():
+        admission = {}
+        for corpus in registry.CORPORA:
+            try:
+                admission[corpus] = registry.admitted(name, corpus)
+            except (registry.RegistryError, OSError, KeyError) as error:
+                admission[corpus] = (False, str(error))
+        rows.append({"name": name, "origin": registry.origin(name), "needs_gpu": registry.needs_gpu(name),
+                     "admission": admission})
+    return rows
+
+
+@lru_cache(maxsize=64)
+def sample_size(corpus, size, mtime_ns, fraction, seed, limit):
+    """(questions, contexts) of the sample (the rule of nir4/pipeline.py::in_sample)."""
+    rule = {"fraction": fraction, "seed": seed, "limit": limit}
+    questions, contexts = 0, set()
+    for line in registry.corpus_path(corpus).read_bytes().splitlines():
+        if not line.strip():
+            continue
+        context = json.loads(line)["context"]
+        if pipeline.in_sample(context, rule):
+            if limit is not None and questions >= limit:
+                break
+            questions += 1
+            contexts.add(digest(context))
+    return questions, len(contexts)
+
+
+def deviation_rows(normalized):
+    """[(field, value as JSON)] of the fields that differ from the defaults."""
+    return [(k, json.dumps(v, ensure_ascii=False, sort_keys=True))
+            for k, v in settings_module.deviations(normalized).items()]
+
+
+def summary(normalized):
+    """What the check shows of valid settings."""
+    sample = normalized["sample"]
+    path = registry.corpus_path(normalized["corpus"])
+    size = None
+    if path.exists():
+        stat = path.stat()
+        size = sample_size(normalized["corpus"], stat.st_size, stat.st_mtime_ns, sample["fraction"], sample["seed"],
+                           sample["limit"])
+    skipped = ("search", "minimize") if normalized["kind"] == "single_step" else ()
+    return {"settings_sha256": settings_module.settings_sha256(normalized), "output": normalized["output"],
+            "needs_gpu": normalized["device"] == "cuda", "deviations": deviation_rows(normalized),
+            "admission": registry.admitted(normalized["model"], normalized["corpus"])[1], "sample": size,
+            "skipped": skipped, "settings": json.dumps(normalized, ensure_ascii=False, indent=1, sort_keys=True)}
+
+
+def check(value):
+    """{"problems": [...]} or {"summary": ...} of a settings object."""
+    try:
+        normalized = settings_module.normalize(value)
+    except settings_module.SettingsError as error:
+        return {"problems": error.problems}
+    return {"summary": summary(normalized), "normalized": normalized}
+
+
+def stage_rows(queue, job):
+    """The stages of a job by their manifests, read now: status, progress, working time, remaining time."""
+    run = pipeline.Run(job["settings"], queue.root)
+    rows = []
+    for name in stages_of(job["until"]):
+        stage = run.stage(name)
+        manifest = stage.manifest
+        if not manifest:
+            rows.append({"stage": name, "status": None, "status_label": "не начат", "unit": UNITS[name]})
+            continue
+        progress = jobs_module.stage_progress(stage) if manifest.get("progress") else {}
+        rows.append({"stage": name, "status": manifest["status"],
+                     "status_label": STAGE_STATUS.get(manifest["status"], manifest["status"]), "unit": UNITS[name],
+                     "done": progress.get("done") if progress.get("total") is not None else None,
+                     "total": progress.get("total"),
+                     "seconds": duration(progress.get("seconds")) if progress.get("seconds") else None,
+                     "eta": duration(progress.get("eta_seconds")) if job["state"] == "running" else None,
+                     "reason": manifest.get("reason")})
+    return rows
+
+
+# ---- requests ----------------------------------------------------------------------------------------------
+
+def from_the_pages(request: Request):
+    """A request that changes something must come from the pages of this server (HTMX marks its requests; a form or a
+    script of another site cannot add the header without the server's consent)."""
+    if request.headers.get("hx-request") != "true":
+        raise HTTPException(403, "действие доступно только со страниц интерфейса")
+    origin = request.headers.get("origin")
+    if origin and urlsplit(origin).hostname not in LOCAL_HOSTS:
+        raise HTTPException(403, "запрос с чужого адреса")
+
+
+def router(queue, templates):
+    routes = APIRouter()
+    changed = {"HX-Trigger": "jobs-changed"}
+
+    def job_or_404(job_id):
+        if not JOB_ID.fullmatch(job_id):
+            raise HTTPException(404, "нет такой задачи")
+        try:
+            return queue.get(job_id)
+        except jobs_module.JobError:
+            raise HTTPException(404, "нет такой задачи") from None
+
+    def jobs_context():
+        return {"jobs": [job_view(j) for j in reversed(queue.jobs())]}
+
+    def page(request, name, context, headers=None):
+        return templates.TemplateResponse(request, name, context, headers=headers)
+
+    @routes.get("/runs", response_class=HTMLResponse)
+    def runs_page(request: Request):
+        return page(request, "runs.html", {"page": "runs", "form": layout(), "stages": pipeline.IMPLEMENTED,
+                                           "until": pipeline.IMPLEMENTED[-1], "check": None, "corpora": corpora(),
+                                           "models": models(), "corpus_names": list(registry.CORPORA),
+                                           **jobs_context()})
+
+    @routes.post("/runs/check", response_class=HTMLResponse, dependencies=[Depends(from_the_pages)])
+    async def check_form(request: Request):
+        async with request.form() as form:
+            value = parse(form)
+        return page(request, "_check.html", {"check": check(value)})
+
+    @routes.post("/runs/submit", response_class=HTMLResponse, dependencies=[Depends(from_the_pages)])
+    async def submit(request: Request):
+        async with request.form() as form:
+            value, until = parse(form), (form.get("until") or "").strip() or None
+        result = check(value)
+        if "problems" in result:
+            return page(request, "_check.html", {"check": result})
+        try:
+            job = queue.submit(value, until=until)
+        except settings_module.SettingsError as error:  # the same schema; kept for safety
+            return page(request, "_check.html", {"check": {"problems": error.problems}})
+        except jobs_module.JobError as error:
+            return page(request, "_check.html", {"check": {**result, "refused": str(error)}})
+        return page(request, "_check.html", {"check": {**result, "queued": job_view(job)}}, headers=changed)
+
+    @routes.post("/runs/upload", response_class=HTMLResponse, dependencies=[Depends(from_the_pages)])
+    async def upload(request: Request):
+        async with request.form(max_files=1) as form:
+            file = form.get("settings_file")
+            name = getattr(file, "filename", None)
+            data = await file.read(UPLOAD_LIMIT + 1) if name and not isinstance(file, str) else None
+        raw, problems = None, []
+        if data is None:
+            problems.append("файл настроек не выбран")
+        else:
+            if len(data) > UPLOAD_LIMIT:
+                problems.append(f"файл больше {UPLOAD_LIMIT // 1024} КБ: это не файл настроек")
+            else:
+                try:
+                    raw = json.loads(data.decode("utf-8-sig"))
+                except UnicodeDecodeError:
+                    problems.append("файл настроек не в кодировке UTF-8")
+                except json.JSONDecodeError as error:
+                    problems.append(f"ошибка JSON в строке {error.lineno}, столбце {error.colno}: {error.msg}")
+                if raw is not None and not isinstance(raw, dict):
+                    problems.append("настройки — один JSON-объект")
+                    raw = None
+        result = {"problems": problems} if problems else check(raw)
+        if raw is not None:
+            result["uploaded"] = name
+        context = {"form": layout(raw if isinstance(raw, dict) else None), "check": result,
+                   "stages": pipeline.IMPLEMENTED, "until": pipeline.IMPLEMENTED[-1], "oob": True}
+        return page(request, "_form.html", context)
+
+    @routes.get("/runs/jobs", response_class=HTMLResponse)
+    def jobs_fragment(request: Request):
+        return page(request, "_jobs.html", jobs_context())
+
+    @routes.get("/runs/{job_id}", response_class=HTMLResponse)
+    def job_page(request: Request, job_id: str):
+        job = job_or_404(job_id)
+        normalized = job["settings"]
+        return page(request, "job.html", {
+            "page": "runs", "job": job_view(job), "stages": stage_rows(queue, job),
+            "device": job["device"], "settings": json.dumps(normalized, ensure_ascii=False, indent=1, sort_keys=True),
+            "deviations": deviation_rows(normalized), "log": queue.log_of(job), "log_path": job["log"]})
+
+    @routes.get("/runs/{job_id}/state", response_class=HTMLResponse)
+    def job_state(request: Request, job_id: str):
+        job = job_or_404(job_id)
+        return page(request, "_job_state.html", {"job": job_view(job), "stages": stage_rows(queue, job),
+                                                 "device": job["device"]})
+
+    @routes.get("/runs/{job_id}/log", response_class=HTMLResponse)
+    def job_log(request: Request, job_id: str):
+        job = job_or_404(job_id)
+        return page(request, "_log.html", {"job": job_view(job), "log": queue.log_of(job), "log_path": job["log"]})
+
+    @routes.post("/runs/{job_id}/stop", response_class=HTMLResponse, dependencies=[Depends(from_the_pages)])
+    def stop(request: Request, job_id: str):
+        job_or_404(job_id)
+        try:
+            job = queue.stop(job_id)
+        except jobs_module.JobError as error:
+            return page(request, "_notice.html", {"error": str(error)}, headers=changed)
+        return page(request, "_notice.html", {"message": f"задача {job_id}: {job_view(job)['state_label']}"},
+                    headers=changed)
+
+    @routes.post("/runs/{job_id}/resume", response_class=HTMLResponse, dependencies=[Depends(from_the_pages)])
+    def resume(request: Request, job_id: str):
+        job_or_404(job_id)
+        try:
+            job = queue.resume(job_id)
+        except jobs_module.JobError as error:
+            return page(request, "_notice.html", {"error": str(error)}, headers=changed)
+        return page(request, "_notice.html", {"message": f"задача {job_id} снова в очереди: прогон продолжится с "
+                                                         "контрольных точек"}, headers=changed)
+
+    return routes

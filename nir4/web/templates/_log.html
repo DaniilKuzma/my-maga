@@ -1,0 +1,5 @@
+{% set active = job.state in ("queued", "running", "stopping") %}
+<div id="job-log" hx-get="/runs/{{ job.id }}/log" hx-trigger="{% if active %}every 2s, {% endif %}jobs-changed from:body" hx-swap="outerHTML">
+  <p class="muted"><code>{{ log_path }}</code>{% if log[1] %} — показан конец журнала{% endif %}{% if active %}; обновляется каждые 2 с{% endif %}</p>
+  <div class="logbox"><pre>{{ log[0] or "журнал пуст" }}</pre></div>
+</div>

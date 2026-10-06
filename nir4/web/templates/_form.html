@@ -1,0 +1,16 @@
+{% from "_widgets.html" import field_block %}
+<div class="form-main">
+  {% for item in form.main %}{{ field_block(item) }}{% endfor %}
+  <div class="field">
+    <label for="f-until"><span class="label">Последний этап</span> <code>until</code></label>
+    <select name="until" id="f-until">
+      {%- for s in stages %}<option value="{{ s }}"{% if s == until %} selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+    <small class="help">задача идёт по этапам generate → test → search → minimize → packet → read → report и останавливается после выбранного; при single_step этапы search и minimize пропускаются</small>
+  </div>
+</div>
+<details class="more">
+  <summary>Остальные поля схемы (значения по умолчанию подставлены)</summary>
+  {% for item in form.more %}{{ field_block(item) }}{% endfor %}
+</details>
+{% if oob %}<div id="check" hx-swap-oob="innerHTML">{% include "_check.html" %}</div>{% endif %}

@@ -214,7 +214,8 @@ class RealProcessTest(unittest.TestCase):
         done = wait(self.queue, job["id"], ("complete", "failed"))
         self.assertEqual(done["state"], "complete", done["error"])
         self.assertEqual((done["exit_code"], done["checkpoint"], done["stage"]), (0, "test", None))
-        self.assertEqual(done["progress"]["generate"], {"done": 11, "total": 11})
+        self.assertEqual(done["progress"]["generate"], {"done": 11, "total": 11, "seconds": done["progress"]["generate"]
+                         ["seconds"], "eta_seconds": None})  # research/NIR4.md §4.4, Задача 16
         log = (self.root / done["log"]).read_text(encoding="utf-8")
         self.assertIn(f"задача {job['id']}: прогон outputs/nir4/runs/demo", log)
         self.assertIn("test: завершён", log)

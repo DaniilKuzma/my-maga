@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Задача {{ job.id }} — комплекс оценки устойчивости QA-моделей{% endblock %}
+{% block content %}
+<p><a href="/runs">← Прогоны</a></p>
+<h2>Задача <code>{{ job.id }}</code>: прогон {{ job.run }}</h2>
+<div id="notice" class="notice" aria-live="polite"></div>
+{% include "_job_state.html" %}
+<section>
+  <h2>Журнал</h2>
+  {% include "_log.html" %}
+</section>
+<section>
+  <h2>Настройки</h2>
+  <p>Каталог прогона: <code>{{ job.output }}</code>. Отклонения от значений по умолчанию:{% if not deviations %} нет{% endif %}</p>
+  {% if deviations %}<ul class="deviations">{% for key, value in deviations %}<li><code>{{ key }}</code> = <code>{{ value }}</code></li>{% endfor %}</ul>{% endif %}
+  <details><summary>Нормализованные настройки</summary><pre class="settings">{{ settings }}</pre></details>
+</section>
+{% endblock %}

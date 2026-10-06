@@ -1,0 +1,62 @@
+"""What the pages show of a job (PLAN_NIR4.md, задачи 15–16): its settings in short, state, stages with progress, the
+estimate of the remaining time; never a text of a corpus. Shared by the main page, /api/state and the page «Прогоны».
+"""
+from __future__ import annotations
+
+from nir4 import pipeline
+
+STATE_LABELS = {"queued": "в очереди", "running": "выполняется", "stopping": "останавливается",
+                "complete": "завершена", "failed": "ошибка", "stopped": "остановлена"}
+STAGE_STATUS = {"complete": "завершён", "partial": "не завершён", "skipped": "пропущен"}
+# what the progress of a stage counts (nir4/pipeline.py): questions of the sample, distinct (text, question) pairs the
+# model answers (sources and tests), questions searched, questions with violations minimized, items of the packet
+UNITS = {"generate": "вопросов", "test": "пар «текст — вопрос»", "search": "вопросов",
+         "minimize": "вопросов с нарушениями", "packet": "элементов пакета", "read": "", "report": ""}
+
+
+def duration(seconds):
+    """A short Russian duration: «40 с», «3 мин», «1 ч 05 мин»; None stays None."""
+    if seconds is None:
+        return None
+    seconds = int(round(seconds))
+    if seconds < 60:
+        return f"{seconds} с"
+    minutes = (seconds + 30) // 60
+    if minutes < 60:
+        return f"{minutes} мин"
+    return f"{minutes // 60} ч {minutes % 60:02d} мин"
+
+
+def stages_of(until):
+    return pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until or pipeline.IMPLEMENTED[-1]) + 1]
+
+
+def overall(job, progress, names):
+    """The share of the stages of the job that is done: finished stages plus the done part of the current one."""
+    if job["state"] == "complete":
+        return 1.0
+    finished = names.index(job["checkpoint"]) + 1 if job["checkpoint"] in names else 0
+    current = progress.get(job["stage"]) or {}
+    part = current["done"] / current["total"] if current.get("total") and current.get("done") is not None else 0.0
+    return min(1.0, (finished + min(part, 1.0)) / len(names))
+
+
+def job_view(job):
+    """What the pages show of a job: settings in short and counters, no texts of the corpora."""
+    s = job["settings"]
+    progress = job["progress"] or {}
+    names = stages_of(job["until"])
+    rows = [{"stage": name, "done": p.get("done"), "total": p.get("total"), "unit": UNITS[name],
+             "seconds": p.get("seconds"), "eta_seconds": p.get("eta_seconds")}
+            for name in pipeline.IMPLEMENTED if (p := progress.get(name))]
+    current = progress.get(job["stage"]) or {}
+    eta = current.get("eta_seconds") if job["state"] == "running" else None
+    return {"id": job["id"], "run": job["run"], "model": s["model"], "corpus": s["corpus"], "kind": s["kind"],
+            "output": job["output"], "state": job["state"], "state_label": STATE_LABELS.get(job["state"], job["state"]),
+            "needs_gpu": bool(job["needs_gpu"]), "stage": job["stage"], "checkpoint": job["checkpoint"],
+            "progress": rows, "until": job["until"] or pipeline.IMPLEMENTED[-1], "stages": len(names),
+            "overall": round(overall(job, progress, names), 4), "eta_seconds": eta, "eta": duration(eta),
+            "questions": (progress.get("generate") or {}).get("total"),
+            "can_stop": job["state"] in ("queued", "running"), "can_resume": job["state"] in ("stopped", "failed"),
+            "attempts": job["attempts"], "error": job["error"], "created_utc": job["created_utc"],
+            "started_utc": job["started_utc"], "finished_utc": job["finished_utc"]}

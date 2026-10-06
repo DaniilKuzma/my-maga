@@ -1,0 +1,50 @@
+{% set active = job.state in ("queued", "running", "stopping") %}
+<section id="job-state" hx-get="/runs/{{ job.id }}/state" hx-trigger="{% if active %}every 2s, {% endif %}jobs-changed from:body" hx-swap="outerHTML">
+  <div class="cards">
+    <div class="card">
+      <h3>Состояние</h3>
+      <p class="big"><span class="state {{ job.state }}">{{ job.state_label }}</span></p>
+      <p>Модель <code>{{ job.model }}</code>, корпус <code>{{ job.corpus }}</code>, вид {{ job.kind }}, до этапа {{ job.until }}{% if job.needs_gpu %}, с GPU{% endif %}.</p>
+      <p class="muted">Создана {{ job.created_utc }}{% if job.started_utc %}, запущена {{ job.started_utc }}{% endif %}{% if job.finished_utc %}, завершена {{ job.finished_utc }}{% endif %}; попыток {{ job.attempts }}.</p>
+      <p class="buttons">
+        {% if job.can_stop %}<button hx-post="/runs/{{ job.id }}/stop" hx-target="#notice" hx-swap="innerHTML" hx-confirm="Остановить задачу {{ job.id }}? Её можно будет продолжить с контрольных точек.">Остановить</button>{% endif %}
+        {% if job.can_resume %}<button hx-post="/runs/{{ job.id }}/resume" hx-target="#notice" hx-swap="innerHTML">Продолжить</button>{% endif %}
+      </p>
+    </div>
+    <div class="card">
+      <h3>Прогресс</h3>
+      <p class="big"><progress max="1" value="{{ job.overall }}"></progress> {{ (job.overall * 100) | round | int }} %</p>
+      <p>Этапов: {{ job.stages }}{% if job.questions %}; вопросов в выборке: {{ job.questions }}{% endif %}.</p>
+      {% set current = stages | selectattr("stage", "equalto", job.stage) | first %}
+      <p>Осталось: {{ (current and current.eta) or "—" }}{% if current and current.eta %} (этап {{ job.stage }}, по скорости с его контрольных точек; дальнейшие этапы не входят){% endif %}</p>
+    </div>
+    <div class="card">
+      <h3>Устройство при запуске</h3>
+      {% if device %}
+        <p>Диск: свободно {{ device.disk_free_gb }} ГБ.</p>
+        {% if device.gpu %}<p>{{ device.gpu.gpu }}: свободно {{ device.gpu.memory_free_mib }} из {{ device.gpu.memory_total_mib }} МиБ, загрузка {{ device.gpu.utilization_percent }} %.</p>
+        {% elif job.needs_gpu %}<p class="warn">Карта не найдена.</p>
+        {% else %}<p>Без GPU ({{ device.device }}).</p>{% endif %}
+      {% else %}<p class="muted">Задача ещё не запускалась.</p>{% endif %}
+    </div>
+  </div>
+  {% if job.error %}<pre class="error-box">{{ job.error }}</pre>{% endif %}
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Этап</th><th>Состояние</th><th>Сделано</th><th>Всего</th><th>Что считается</th><th>Время работы</th><th>Осталось</th></tr></thead>
+    <tbody>
+    {% for s in stages %}
+      <tr class="{{ 'current' if s.stage == job.stage and job.state == 'running' else '' }}">
+        <td><code>{{ s.stage }}</code></td>
+        <td>{{ s.status_label }}{% if s.reason %} <small class="muted">({{ s.reason }})</small>{% endif %}</td>
+        <td>{{ s.done if s.done is not none else "—" }}</td>
+        <td>{{ s.total if s.total is not none else "—" }}</td>
+        <td>{{ s.unit or "—" }}</td>
+        <td>{{ s.seconds or "—" }}</td>
+        <td>{{ s.eta or "—" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>

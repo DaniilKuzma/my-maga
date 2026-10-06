@@ -1,0 +1,35 @@
+{% if jobs %}
+<div class="scroll">
+<table class="jobs">
+  <thead>
+    <tr><th>Задача</th><th>Прогон</th><th>Модель, корпус</th><th>Состояние</th><th>Прогресс</th><th>Осталось</th><th>Действия</th></tr>
+  </thead>
+  <tbody>
+  {% for job in jobs %}
+    <tr>
+      <td><a href="/runs/{{ job.id }}"><code>{{ job.id }}</code></a><br><small class="muted">{{ job.created_utc }}</small></td>
+      <td>{{ job.run }}<br><small class="muted">{{ job.kind }}, до {{ job.until }}{% if job.needs_gpu %}, GPU{% endif %}</small></td>
+      <td>{{ job.model }}<br><small class="muted">{{ job.corpus }}{% if job.questions %}, вопросов {{ job.questions }}{% endif %}</small></td>
+      <td><span class="state {{ job.state }}">{{ job.state_label }}</span>{% if job.attempts > 1 %}<br><small class="muted">попытка {{ job.attempts }}</small>{% endif %}</td>
+      <td class="progress-cell">
+        <progress max="1" value="{{ job.overall }}"></progress> {{ (job.overall * 100) | round | int }} %
+        <br><small>{% for p in job.progress if p.total is not none %}<span class="{{ 'current' if p.stage == job.stage and job.state == 'running' else '' }}" title="{{ p.unit }}">{{ p.stage }} {{ p.done if p.done is not none else "—" }}/{{ p.total if p.total is not none else "—" }}</span>{% if not loop.last %} · {% endif %}{% else %}этапы ещё не начаты{% endfor %}</small>
+      </td>
+      <td>{{ job.eta or "—" }}</td>
+      <td class="buttons">
+        {% if job.can_stop %}<button hx-post="/runs/{{ job.id }}/stop" hx-target="#notice" hx-swap="innerHTML" hx-confirm="Остановить задачу {{ job.id }}? Её можно будет продолжить с контрольных точек.">Остановить</button>{% endif %}
+        {% if job.can_resume %}<button hx-post="/runs/{{ job.id }}/resume" hx-target="#notice" hx-swap="innerHTML">Продолжить</button>{% endif %}
+        <a href="/runs/{{ job.id }}">журнал</a>
+      </td>
+    </tr>
+    {% if job.error %}{% set last = (job.error.strip().splitlines() or [""])[-1] %}
+    <tr class="{{ 'error' if job.state == 'failed' else 'waiting' }}"><td colspan="7"><small>{{ "Ошибка" if job.state == "failed" else "Причина" }}: {{ last[:300] }}</small></td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="muted">Прогресс этапа — по его записям: generate — вопросы выборки (по контрольным точкам генератора), test — пары «текст — вопрос», которые отвечает модель, search — вопросы, minimize — вопросы с нарушениями, packet — элементы пакета. «Осталось» — оценка по скорости текущего этапа, дальнейшие этапы в неё не входят.</p>
+{% else %}
+<p class="muted">Задач пока нет.</p>
+{% endif %}

@@ -43,7 +43,7 @@ class PageTest(unittest.TestCase):
         self.card, self.disk = dict(CARD), 55.5
         self.queue = jobs.Queue(root=Path(self.temp.name), gpu_probe=lambda: self.card,
                                 disk_probe=lambda path: self.disk, launcher=lambda *a: None)
-        self.client = TestClient(create_app(self.queue, run_scheduler=False))
+        self.client = TestClient(create_app(self.queue, run_scheduler=False), base_url="http://127.0.0.1")
 
     def tearDown(self):
         self.client.close()
@@ -78,7 +78,7 @@ class PageTest(unittest.TestCase):
 
     def test_no_external_address(self):
         self.queue.submit(DEMO)
-        for path in ("/", "/api/state", "/static/style.css"):
+        for path in ("/", "/api/state", "/static/style.css", "/runs", "/runs/jobs", "/static/htmx.min.js"):
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200, path)
             self.assertFalse(EXTERNAL.findall(response.text), path)
