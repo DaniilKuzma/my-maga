@@ -17,7 +17,8 @@ review.py: in R1 by the composite map (the groups are in source coordinates), in
 source positions by the inverse of the composite map. For a run of kind single_step the critical chains are the
 violating tests of the stage test, viewed through their certificate. The texts of the corpora are shown only on the
 page of one chain; for an evaluation corpus only after a separate action of the user (the protocols read those texts
-only at the review).
+only at the review), and every such opening — and every download of the record of a chain of an evaluation corpus — is
+written to the journal of the run (nir4/reveals.py: the chain and the time; решение пользователя 06.10.2026).
 """
 from __future__ import annotations
 
@@ -37,7 +38,8 @@ from fastapi.responses import HTMLResponse, Response
 from markupsafe import Markup
 
 from nir3 import chain as chain_module
-from nir4 import pipeline, registry, report as report_module, review as review_module, settings as settings_module
+from nir4 import pipeline, registry, report as report_module, reveals, review as review_module, \
+    settings as settings_module
 from nir4.web.views import STAGE_STATUS
 
 OUTPUT_ROOT = settings_module.OUTPUT_ROOT
@@ -59,7 +61,8 @@ CSV_FIELDS = ("state_id", "input_index", "length", "class", "fully_checked", "fa
 SERIES = {"S0": 1, "S1": 2, "S2": 3, "S3": 4, "S4": 5}  # a strategy keeps its colour whatever else is shown
 FILES = {"report.md": ("report.md", "text/markdown; charset=utf-8"),
          "report.json": ("report.json", "application/json"),
-         "reading.json": ("read/reading.json", "application/json")}
+         "reading.json": ("read/reading.json", "application/json"),
+         "reveals.jsonl": (reveals.JOURNAL, "application/x-ndjson; charset=utf-8")}
 
 
 class ResultsError(ValueError):
@@ -588,6 +591,7 @@ def router(queue, templates):
                    "single": single, "reading": reading, "strategy_rows": rows, "charts": charts,
                    "several_strategies": len({r["strategy"] for r in rows}) > 1, "checker": checker,
                    "downloads": downloads, "layers": LAYERS, "divergence": DIVERGENCE, "classes": CLASSES,
+                   "reveals": reveals.summary(run_.dir) if registry.CORPORA[s["corpus"]]["evaluation"] else None,
                    "series": SERIES,
                    "chains": chains_context(run_, key, request.query_params)}
         return templates.TemplateResponse(request, "result.html", context)
@@ -612,6 +616,8 @@ def router(queue, templates):
         view = chain_page(run_, state) if reveal else None
         if reveal and view is None:
             raise HTTPException(404, "нет записи цепочки")
+        if reveal and evaluation:
+            reveals.record(run_.dir, state, entry["input_index"], "chain")
         ids = [c["state_id"] for c in shown]
         place = ids.index(state) if state in ids else None
         carried = "1" if evaluation and reveal else None  # an evaluation text once shown stays shown while browsing
@@ -622,6 +628,7 @@ def router(queue, templates):
             return run_url(run, "/results/chain", state=ids[i], show=carried, **chosen)
         context = {"page": "results", "key": run, "s": run_.settings, "entry": entry, "view": view,
                    "evaluation": evaluation, "reveal": reveal, "classes": CLASSES, "divergence": DIVERGENCE,
+                   "opened": reveals.of_state(run_.dir, state) if evaluation else [],
                    "position": (place + 1) if place is not None else None, "shown": len(ids),
                    "previous": neighbour(place - 1) if place is not None else None,
                    "next": neighbour(place + 1) if place is not None else None,  # in the order of the filtered list
@@ -638,6 +645,8 @@ def router(queue, templates):
         view = chain_page(run_, state)
         if view is None:
             raise HTTPException(404, "нет записи цепочки")
+        if registry.CORPORA[run_.settings["corpus"]]["evaluation"]:
+            reveals.record(run_.dir, state, view["record"]["input_index"], "record")
         body = json.dumps(view["record"], ensure_ascii=False, sort_keys=True, indent=1) + "\n"
         return Response(body.encode("utf-8"), media_type="application/json", headers={
             "Content-Disposition": f'attachment; filename="{run_.settings["name"]}-{state[:16]}.json"'})

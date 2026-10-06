@@ -5,7 +5,7 @@ steps. The runs are found under outputs/nir4/; the page shows the tables of the 
 intervals, the comparison of the strategies (table and SVG charts), the critical chains of the report with filters;
 a critical chain is shown with its texts, highlighted by the character map of its certificate — the same spans as the
 packet of the review builds through the space of NIR-3 —, its checks and moves; the texts of an evaluation corpus only
-after a separate action; the downloads (report.md, report.json, reading.json, the critical chains as CSV and JSON, the
+after a separate action, every opening written to the journal of the run; the downloads (report.md, report.json, reading.json, the critical chains as CSV and JSON, the
 record of one chain) are the files and lists of the run. No GPU and no network.
 """
 import csv
@@ -19,7 +19,7 @@ from unittest import mock
 
 from fastapi.testclient import TestClient
 
-from nir4 import jobs, pipeline, registry, report, settings
+from nir4 import jobs, pipeline, registry, report, reveals, settings
 from nir4.web import create_app, results
 from nir4.web.views import job_view
 
@@ -57,6 +57,9 @@ class ResultsTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.client.close()
         cls.temp.cleanup()
+
+    def setUp(self):
+        (self.runs["demo-chains"].dir / reveals.JOURNAL).unlink(missing_ok=True)
 
     def get(self, path, **params):
         response = self.client.get(path, params=params)
@@ -210,6 +213,35 @@ class ResultsTest(unittest.TestCase):
             shown = self.get("/results/chain", run="runs/demo-chains", state=state, show="1").text
             self.assertIn(question, shown)
             self.assertRegex(shown, r'href="/results/chain\?[^"]*show=1[^"]*">следующая')
+
+    def test_reveals_are_journaled(self):
+        run = self.runs["demo-chains"]
+        journal = run.dir / reveals.JOURNAL
+        critical = report.critical_chains(run)
+        first, second = critical[0]["state_id"], critical[1]["state_id"]
+        self.get("/results/chain", run="runs/demo-chains", state=first)  # dev and demonstration: shown, no journal
+        self.get("/results/record", run="runs/demo-chains", state=first)
+        self.assertFalse(journal.exists())
+        self.assertNotIn("Журнал раскрытий", self.get("/results/run", run="runs/demo-chains").text)
+        with mock.patch.dict(registry.CORPORA["demo"], {"evaluation": True}):
+            hidden = self.get("/results/chain", run="runs/demo-chains", state=first).text
+            self.assertIn("тексты этой цепочки не раскрывались", hidden)
+            self.assertFalse(journal.exists())  # the hidden page opens nothing
+            shown = self.get("/results/chain", run="runs/demo-chains", state=first, show="1").text
+            self.assertIn("это раскрытие записано", shown)
+            self.get("/results/record", run="runs/demo-chains", state=second)
+            entries = reveals.journal(run.dir)
+            self.assertEqual([(e["state_id"], e["what"], e["input_index"]) for e in entries],
+                             [(first, "chain", critical[0]["input_index"]),
+                              (second, "record", critical[1]["input_index"])])
+            self.assertLessEqual(reveals.moment(entries[0]["utc"]), reveals.moment(entries[1]["utc"]))
+            self.assertIn("тексты этой цепочки раскрывались 1 раз(а)",
+                          self.get("/results/chain", run="runs/demo-chains", state=first).text)
+            page = self.get("/results/run", run="runs/demo-chains").text
+            self.assertIn("Раскрытий: 2, цепочек: 2", page)
+            self.assertIn("file=reveals.jsonl", page)
+            download = self.get("/results/download", run="runs/demo-chains", file="reveals.jsonl")
+            self.assertEqual(download.content, journal.read_bytes())
 
     def test_marks_and_segments(self):
         parts = results.segments("abcdefgh", [("moved", [(1, 4, 1), (6, 20, 2)]), ("answer", [(3, 7, None)])])

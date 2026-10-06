@@ -24,6 +24,13 @@
     {% else %}<p class="muted">Отчёта пока нет: он появляется после этапа report.</p>{% endif %}
     {% if chains.ready %}<p>Критические цепочки: <a href="{{ chains.csv_url }}">CSV</a> · <a href="{{ chains.json_url }}">JSON</a> (без текстов, с текущими фильтрами)</p>{% endif %}
   </div>
+  {% if reveals is not none %}
+  <div class="card">
+    <h3>Журнал раскрытий</h3>
+    <p>Корпус оценочный: тексты цепочек показываются по кнопке, каждое раскрытие записывается в <code>reveals.jsonl</code> прогона.</p>
+    <p>{% if reveals.reveals %}Раскрытий: {{ reveals.reveals }}, цепочек: {{ reveals.states }}; первое — {{ reveals.first_utc }}, последнее — {{ reveals.last_utc }}.{% else %}Тексты цепочек не раскрывались.{% endif %}</p>
+  </div>
+  {% endif %}
 </div>
 
 {% if single %}
