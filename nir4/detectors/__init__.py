@@ -139,8 +139,9 @@ def shared_segmentation(parsed, secondary):
 
 def detectors():
     """name -> check(context) -> list of codes. The detectors of задачи 10–12 (method.md §18.3–18.5)."""
-    from nir4.detectors import group_integrity, predicate_attachment
-    return {predicate_attachment.NAME: predicate_attachment.check, group_integrity.NAME: group_integrity.check}
+    from nir4.detectors import coordination, group_integrity, predicate_attachment
+    return {predicate_attachment.NAME: predicate_attachment.check, group_integrity.NAME: group_integrity.check,
+            coordination.NAME: coordination.check}
 
 
 def check_move(parsed, secondary, move, names):

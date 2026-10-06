@@ -13,7 +13,7 @@ import re
 import unittest
 
 from nir4 import detectors
-from nir4.detectors import Context, group_integrity as gi, predicate_attachment as pa
+from nir4.detectors import Context, coordination as cd, group_integrity as gi, predicate_attachment as pa
 from nir4.pipeline import code_hashes
 from scripts import nir4_detectors as script
 from scripts.audit_sberquad import digest
@@ -314,6 +314,74 @@ class GroupIntegrityTest(unittest.TestCase):
         self.assertEqual(tuple(re.findall(r"^\| `([a-z_]+)` \|", section, re.M)), gi.CODES)
 
 
+def v_codes(spec, m_args, second_heads=None, second_rels=None):
+    _, parsed, secondary = sentence(spec, second_heads)
+    for i, rel in (second_rels or {}).items():
+        secondary["tokens"][i - 1]["rel"] = rel
+    return cd.check(Context(parsed, secondary, move(parsed, *m_args)))
+
+
+# «Он сжёг и разорил посад.» — a shared object after the second conjunct
+BURNT = [("Он", "PRON", "nsubj", 2, None), ("сжёг", "VERB", "root", 0, FIN), ("и", "CCONJ", "cc", 4, None),
+         ("разорил", "VERB", "conj", 2, FIN), ("посад", "NOUN", "obj", 4, {"Case": "Acc"}), (".", "PUNCT", "punct", 2, None)]
+# «Он прочитал статью и написал отзыв.» — each conjunct has its own object
+REVIEW = [("Он", "PRON", "nsubj", 2, None), ("прочитал", "VERB", "root", 0, FIN), ("статью", "NOUN", "obj", 2, {"Case": "Acc"}),
+          ("и", "CCONJ", "cc", 5, None), ("написал", "VERB", "conj", 2, FIN), ("отзыв", "NOUN", "obj", 5, {"Case": "Acc"}),
+          (".", "PUNCT", "punct", 2, None)]
+# «Метод использовался в 1216 году в Перудже.»
+METHOD = [("Метод", "NOUN", "nsubj", 2, {"Case": "Nom"}), ("использовался", "VERB", "root", 0, FIN),
+          ("в", "ADP", "case", 5, None), ("1216", "ADJ", "amod", 5, None), ("году", "NOUN", "obl", 2, {"Case": "Loc"}),
+          ("в", "ADP", "case", 7, None), ("Перудже", "PROPN", "obl", 2, {"Case": "Loc"}), (".", "PUNCT", "punct", 2, None)]
+
+
+class CoordinationTest(unittest.TestCase):
+    def test_conjuncts_and_places(self):
+        _, parsed, secondary = sentence(BURNT)
+        context = Context(parsed, secondary, move(parsed, "argument_group_move", [5], 5, 4, 4, "clause_start"))
+        members = cd.conjuncts(context)
+        self.assertEqual([t["text"] for t in members], ["сжёг", "разорил"])
+        tokens = parsed["tokens"]
+        self.assertEqual([cd.place(members, tokens[i]["start"]) for i in range(5)],
+                         ["left", "left", "inside", "inside", "right"])
+
+    def test_scope_changes_when_the_shared_object_goes_between_the_conjuncts(self):
+        self.assertEqual(v_codes(BURNT, ("argument_group_move", [5], 5, 4, 4, "clause_start")), ["coordination_scope"])
+        # to the left of the whole coordination it stays shared: no code (the first conjunct has no object)
+        self.assertEqual(v_codes(BURNT, ("argument_group_move", [5], 5, 4, {"offset": 0})), [])
+
+    def test_crossing_to_a_conjunct_with_its_own_object(self):
+        self.assertEqual(v_codes(REVIEW, ("argument_group_move", [6], 6, 5, {"offset": 0})), ["coordination_crossing"])
+        # the dependent of the first conjunct between the conjuncts, moved to the left: the place changes
+        self.assertEqual(v_codes(REVIEW, ("argument_group_move", [3], 3, 2, {"offset": 0})),
+                         ["coordination_scope", "conjunct_group"])  # «статью | и»: a conjunction next to G
+
+    def test_no_coordination_of_predicates(self):
+        self.assertEqual(v_codes(METHOD, ("time_group_move", [3, 4, 5], 5, 2, {"offset": 0})), [])
+
+    def test_conjunct_group(self):
+        conjunction = METHOD[:5] + [("и", "CCONJ", "cc", 8, None)] + [(w, p, r, h + 1 if h > 5 else h, f)
+                                                                     for w, p, r, h, f in METHOD[5:]]
+        self.assertEqual(v_codes(conjunction, ("time_group_move", [3, 4, 5], 5, 2, {"offset": 0})), ["conjunct_group"])
+        # the second parse makes a token outside G a conjunct of «году»
+        self.assertEqual(v_codes(METHOD, ("time_group_move", [3, 4, 5], 5, 2, {"offset": 0}), {7: 5}, {7: "conj"}),
+                         ["conjunct_group"])
+        # the head of G is itself a conjunct by the second parse
+        self.assertEqual(v_codes(METHOD, ("time_group_move", [6, 7], 7, 2, {"offset": 0}), {7: 5}, {7: "conj"}),
+                         ["conjunct_group"])
+
+    def test_gapping(self):
+        self.assertEqual(v_codes(METHOD, ("time_group_move", [3, 4, 5], 5, 2, {"offset": 0}), None, {7: "orphan"}),
+                         ["gapping"])
+
+    def test_clause_swap_is_not_checked(self):
+        self.assertEqual(v_codes(BURNT, ("adverbial_clause_swap", [5], 5, 4, 4, "clause_swap", "clause_last")), [])
+
+    def test_codes_are_the_table_of_method_18_5(self):
+        text = (script.ROOT / "research/method.md").read_text(encoding="utf-8")
+        section = text[text.index("### 18.5."):text.index("### 18.6.")]
+        self.assertEqual(tuple(re.findall(r"^\| `([a-z_]+)` \|", section, re.M)), cd.CODES)
+
+
 class FakeParse:
     def __init__(self, parsed):
         self.parsed = parsed
@@ -351,7 +419,7 @@ class ApplyTest(unittest.TestCase):
                             FakeParse(parsed), FakeParse(other), ["predicate_attachment"])
 
     def test_registry(self):
-        self.assertEqual(list(detectors.detectors()), ["predicate_attachment", "group_integrity"])
+        self.assertEqual(list(detectors.detectors()), ["predicate_attachment", "group_integrity", "coordination"])
 
     def test_several_detectors(self):
         text, parsed, secondary = sentence(NAMES)
@@ -374,11 +442,11 @@ class RealParsersTest(unittest.TestCase):
         cls.mv, cls.profiles = mv, profiles
         cls.parse, cls.second = mv.parser(disk=False), profiles.SecondParser()
 
-    def guarded(self, text, answer):
+    def guarded(self, text, answer, names=("predicate_attachment",)):
         row = {"context": text, "question": "Что?", "answers": {"text": [answer], "answer_start": [text.index(answer)]}}
         result = self.mv.enumerate_moves(row, self.parse)
         self.profiles.apply(result, row, self.parse, "P-strict", self.second)
-        detectors.apply(result["moves"], row, self.parse, self.second, ["predicate_attachment"])
+        detectors.apply(result["moves"], row, self.parse, self.second, list(names))
         return {(m["family"], m["position"], m["group"]["text"]): m for m in result["moves"]}
 
     def test_verbal_noun(self):
@@ -392,6 +460,15 @@ class RealParsersTest(unittest.TestCase):
         m = moves[("time_group_move", "clause_start", "в 2010 году")]
         self.assertEqual((m["guard_status_before"], m["profile_status"]), ("ALLOW", "DEFER"))
         self.assertEqual(m["guard_checks"]["predicate_attachment"], ["host_second_parser"])
+
+    def test_coordination(self):
+        moves = self.guarded("Он сжёг и разорил посад в 1238 году.", "посад", tuple(detectors.detectors()))
+        between = moves[("time_group_move", "clause_start", "в 1238 году")]
+        self.assertEqual((between["guard_status_before"], between["profile_status"]), ("ALLOW", "DEFER"))
+        self.assertEqual(between["guard_checks"], {"predicate_attachment": [], "group_integrity": [],
+                                                   "coordination": ["coordination_scope"]})
+        after = moves[("time_group_move", "after_predicate_block", "в 1238 году")]
+        self.assertEqual((after["guard_status_before"], after["profile_status"]), ("ALLOW", "ALLOW"))
 
 
 class SavedCountersTest(unittest.TestCase):
@@ -431,6 +508,8 @@ class SavedCountersTest(unittest.TestCase):
         self.assertEqual((a["A"]["states"], a["sound"]["states"]), (38, 517))
         b = counts["detectors"]["group_integrity"]
         self.assertEqual((b["B"]["states"], b["sound"]["states"]), (40, 517))
+        v = counts["detectors"]["coordination"]
+        self.assertEqual((v["V"]["states"], v["sound"]["states"]), (31, 517))
 
 
 if __name__ == "__main__":
