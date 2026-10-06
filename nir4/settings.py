@@ -23,8 +23,11 @@ SCHEMA = "nir4_settings"
 NAME = re.compile(r"[a-z0-9][a-z0-9_.-]{0,63}")
 KINDS = ("single_step", "chains")
 PROFILES = profiles.PROFILES
-LATER_PROFILES = {"P-guard": "профиль P-guard появится после приёмки детекторов (Задача 13)"}
-DETECTORS = ()  # nir4/detectors/ (задачи 10–13)
+# P-guard = P-strict + the detectors accepted by the rule of research/method.md §18.7; at the acceptance (Задача 13)
+# none was accepted, so the profile is not formed and the default stays P-strict (research/NIR4.md §17)
+LATER_PROFILES = {"P-guard": "профиль P-guard не образован: при приёмке (Задача 13) ни один детектор не принят, "
+                             "по умолчанию — P-strict; детекторы можно включить опцией `generator.guards`"}
+DETECTORS = ("predicate_attachment", "group_integrity", "coordination")  # = nir4.detectors.detectors() (tested)
 DEVICES = ("cuda", "cpu")
 GENERATOR_CHOICES = {"candidates": ("first", "all"), "positions": ("start", "clause"), "casing": ("strict", "lexicon"),
                      "parser_check": ("none", "subtree"), "locality": ("none", "boundary"),
@@ -178,12 +181,14 @@ def check_generator(problems, value):
         generator["families"] = sorted(families, key=lambda f: FAMILIES.index(f) if f in FAMILIES else 99)
     guards = generator["guards"]
     if not isinstance(guards, list):
-        problems.append(f"поле `generator.guards`: значение {show(guards)} — нужен список детекторов")
-    elif guards and not DETECTORS:
-        problems.append("поле `generator.guards`: детекторов пока нет — они появятся в задачах 10–13; оставьте []")
+        problems.append(f"поле `generator.guards`: значение {show(guards)} — нужен список детекторов из "
+                        + ", ".join(DETECTORS))
     else:
         for guard in guards:
             choice(problems, "generator.guards", guard, DETECTORS)
+        if len(set(map(str, guards))) != len(guards):
+            problems.append(f"поле `generator.guards`: значение {show(guards)} — детекторы повторяются")
+        generator["guards"] = sorted(guards, key=lambda g: DETECTORS.index(g) if g in DETECTORS else 99)
     return generator
 
 
@@ -223,6 +228,9 @@ def normalize(value):
         integer(problems, f"strategy_params.{strategy}.{key}", params[strategy][key], 1)
     result["strategy_params"] = params
     result["generator"] = check_generator(problems, result["generator"])
+    if result["generator"]["guards"] and result["kind"] == "single_step":
+        problems.append("поле `generator.guards`: детекторы размечают ходы этапов цепочек (search, minimize, packet); "
+                        "при `kind` = single_step оставьте []")
     choice(problems, "reader", result["reader"], registry.READERS)
     sample = result["sample"] = merged(problems, "sample", result["sample"], DEFAULTS["sample"])
     fraction = sample["fraction"]

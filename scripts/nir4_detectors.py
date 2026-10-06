@@ -130,11 +130,13 @@ def codes_of(text, moves):
     return {m["move_id"]: check_move(parsed, secondary, m, WORKER["names"]) for m in moves}
 
 
-def dev_item(job):
-    """The layer 1 of S(D) in R1 / P-strict of one question and the codes of the detectors on its moves."""
-    from nir3 import search
-    index, row = job
-    space = search.Space(row, DEV, index, "R1", "P-strict", WORKER["parse"],
+def frame_item(job):
+    """The layer 1 of S(D) in R1 / P-strict of one question and the codes of the detectors on its moves; for every
+    move also the decision of the generator, for the question the sentence of its first annotation (the tests of the
+    generator S2 are the moves of that sentence, nir3/moves.py)."""
+    from nir3 import moves as mv, search
+    corpus, index, row = job
+    space = search.Space(row, corpus, index, "R1", "P-strict", WORKER["parse"],
                          [search.sentence_moves("P-strict", WORKER["second"])])
     record = {"input_index": index, "context_cluster": digest(row["context"]), "eligible": space.root is not None}
     if space.root is None:
@@ -142,14 +144,19 @@ def dev_item(job):
     layer = space.traverse(1)[0]
     moves = {m["move_id"]: m for m in space.source_moves}
     codes = codes_of(row["context"], space.source_moves)
+    checks = mv.source_checks(row, WORKER["parse"].parse(row["context"]))
+    record["first_sentence"] = checks[0]["sentence_index"] if checks and checks[0]["status"] == "ELIGIBLE" else None
     record["moves"] = [{"move_id": m["move_id"], "family": m["family"], "position": m["position"],
-                        "status": m["profile_status"], "codes": codes[m["move_id"]]} for m in space.source_moves]
+                        "sentence_index": m["sentence_index"], "status": m["profile_status"],
+                        "generator_status": m["decision"]["status"], "codes": codes[m["move_id"]]}
+                       for m in space.source_moves]
     record["layer1"] = []
     for state in layer:
         move = moves[state.moves[0]["move_id"]]
         record["layer1"].append({"state_id": state.state_id, "move_id": move["move_id"], "family": move["family"],
                                  "position": move["position"], "sentence_index": move["sentence_index"],
-                                 "answer_sentence": move["answer_sentence"], "codes": codes[move["move_id"]]})
+                                 "answer_sentence": move["answer_sentence"],
+                                 "generator_status": move["decision"]["status"], "codes": codes[move["move_id"]]})
     return record
 
 
@@ -187,25 +194,44 @@ def dev_summary(records, names):
                 status: {"moves": n, "flagged": sum(1 for m in moves if m["status"] == status and m["codes"][name])}
                 for status, n in sorted(Counter(m["status"] for m in moves).items())}
         summary["detectors"][name] = entry
+    # descriptive (method.md §18.7): the ALLOW tests of the generator S2 — the moves of the sentence of the first
+    # annotation with the generator decision ALLOW (before the checks of P-strict)
+    tests = [m for r in eligible for m in r["moves"]
+             if m["sentence_index"] == r["first_sentence"] and m["generator_status"] == "ALLOW"]
+    summary["generator_s2_allow"] = {"tests": len(tests), "questions": len({r["input_index"] for r in eligible if any(
+        m["sentence_index"] == r["first_sentence"] and m["generator_status"] == "ALLOW" for m in r["moves"])}),
+        "flagged": {name: sum(1 for m in tests if (any(m["codes"][n] for n in names) if name == "together"
+                                                   else m["codes"][name])) for name in (*names, "together")}}
     return summary
 
 
-def dev(names, workers=WORKERS):
+FRAMES = {DEV: ("dev", DEV_FILE), "sberquad_val_eval": ("eval", ROOT / "data/sberquad_val_eval.jsonl")}
+
+
+def layer_path(corpus):
+    return OUTPUT / FRAMES[corpus][0] / "layer1.jsonl"
+
+
+def frame(corpus, names, workers=WORKERS):
+    """Layer 1 of R1 / P-strict with the codes of the detectors for every question of a corpus: the counters of the
+    development part (dev.json) or the frame and the coverage of the evaluation part (eval.json; counts only)."""
     from nir3.parse_cache import require_free
+    from nir4.pipeline import code_hashes
     require_free(ROOT)
-    rows = read_jsonl(DEV_FILE)
+    label, path = FRAMES[corpus]
+    rows = read_jsonl(path)
     started = time.time()
     with multiprocessing.Pool(workers, initializer=init_worker, initargs=(names,)) as pool:
-        records = pool.map(dev_item, list(enumerate(rows)), chunksize=4)
-    LAYER.parent.mkdir(parents=True, exist_ok=True)
-    write_atomic(LAYER, "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records))
-    from nir4.pipeline import code_hashes
-    document = {"schema": "nir4_detectors_dev", "corpus": DEV, "corpus_sha256": digest(DEV_FILE.read_bytes()),
+        records = pool.map(frame_item, [(corpus, i, row) for i, row in enumerate(rows)], chunksize=4)
+    layer = layer_path(corpus)
+    layer.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(layer, "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records))
+    document = {"schema": f"nir4_detectors_{label}", "corpus": corpus, "corpus_sha256": digest(path.read_bytes()),
                 "frame": "layer 1 of S(D), R1, P-strict (research/method.md §18.7)", "detectors": list(names),
                 "code": code_hashes(["nir4/detectors/*.py", "scripts/nir4_detectors.py"]),
-                "records": {"path": LAYER.relative_to(ROOT).as_posix(), "sha256": digest(LAYER.read_bytes())},
+                "records": {"path": layer.relative_to(ROOT).as_posix(), "sha256": digest(layer.read_bytes())},
                 "seconds": round(time.time() - started, 1), "counts": dev_summary(records, names)}
-    write_atomic(OUTPUT / "dev.json", dump(document))
+    write_atomic(OUTPUT / f"{label}.json", dump(document))
     return document
 
 
@@ -353,15 +379,230 @@ def reproduce(names, workers=WORKERS):
     return document
 
 
+# ---- acceptance (Задача 13; research/method.md §18.7) --------------------------------------------------------------
+
+EVAL = "sberquad_val_eval"
+ACCEPTANCE = OUTPUT / "acceptance"
+# the review packets of NIR-2: the main experiment and the extension (its review covered sberquad_val_eval too); the
+# number of fresh contexts of method.md §18.7 (2132 of 2468) was counted with both (refinement of §18.6, 06.10.2026)
+NIR2_PACKETS = (ROOT / "outputs/nir2/eval/review/packet.jsonl", ROOT / "outputs/nir2/extension/review/packet.jsonl")
+SEED, REVIEW_SEED = "nir4-detectors", "nir4-detectors-review"
+HALF, MIN_FLAGGED, LABELS_LIMIT = 60, 20, 360
+HALVES = ("flagged", "unflagged")
+BOOTSTRAP = {"resamples": 10000, "seed": 20260924}
+DETECTOR_CODE = ["nir4/detectors/*.py"]
+
+
+def order(seed, value):
+    from scripts.audit_sberquad import canonical
+    return digest(canonical([seed, value]))
+
+
+def reviewed_contexts():
+    """Contexts of the review packets of NIR-2 (sberquad_val_eval) and NIR-3 (the selected items): not fresh."""
+    nir2 = {digest(r["context"]) for path in NIR2_PACKETS for r in read_jsonl(path)}
+    key = json.loads(KEY.read_text(encoding="utf-8"))
+    nir3 = {i["context_cluster"] for i in key["items"] if i["selected"] and i["corpus"] == EVAL}
+    return nir2, nir3
+
+
+def eval_frame():
+    """The records of eval.json, checked: the file hash and the detectors unchanged since the frame was built."""
+    from nir4.pipeline import code_hashes
+    document = json.loads((OUTPUT / "eval.json").read_text(encoding="utf-8"))
+    layer = layer_path(EVAL)
+    if digest(layer.read_bytes()) != document["records"]["sha256"]:
+        raise SystemExit("записи слоя 1 eval не совпадают с eval.json: пересоберите командой eval-frame")
+    current = code_hashes(DETECTOR_CODE)
+    if {k: v for k, v in document["code"].items() if k.startswith("nir4/detectors/")} != current:
+        raise SystemExit("детекторы изменились после построения совокупности: правило §18.6 это запрещает")
+    return document, read_jsonl(layer), current
+
+
+def select_halves(records, names):
+    """The halves of method.md §18.7 from the fresh contexts in the hash order."""
+    nir2, nir3 = reviewed_contexts()
+    rows = read_jsonl(FRAMES[EVAL][1])
+    all_contexts = {digest(r["context"]) for r in rows}
+    fresh = sorted(all_contexts - nir2 - nir3, key=lambda c: order(SEED, c))
+    states = {}
+    for record in records:
+        for state in record.get("layer1", []):
+            states.setdefault(record["context_cluster"], []).append({**state, "input_index": record["input_index"],
+                                                                     "context_cluster": record["context_cluster"]})
+    fresh_states = [x for c in fresh for x in states.get(c, [])]
+    halves = {name: {half: [] for half in HALVES} for name in names}
+    for context in fresh:
+        if all(len(h) >= HALF for name in names for h in halves[name].values()):
+            break
+        candidates = sorted(states.get(context, []), key=lambda x: order(SEED, x["state_id"]))
+        for name in names:
+            for half in HALVES:
+                if len(halves[name][half]) >= HALF:
+                    continue
+                pick = next((x for x in candidates if bool(x["codes"][name]) == (half == "flagged")), None)
+                if pick is not None:
+                    halves[name][half].append(pick)
+    frame = {"contexts": len(all_contexts), "excluded_nir2": len(all_contexts & nir2),
+             "excluded_nir3": len(all_contexts & nir3), "excluded": len(all_contexts & (nir2 | nir3)),
+             "fresh_contexts": len(fresh), "fresh_contexts_with_states": sum(1 for c in fresh if states.get(c)),
+             "fresh_states": len(fresh_states),
+             "flagged_in_frame": {n: sum(1 for x in fresh_states if x["codes"][n]) for n in names},
+             "unflagged_in_frame": {n: sum(1 for x in fresh_states if not x["codes"][n]) for n in names}}
+    return halves, frame
+
+
+def view_item(job):
+    """The packet view of a state of length 1 (the view of nir4/review.py): the source and the state rebuilt."""
+    from nir3 import search
+    from nir4 import review
+    from scripts import nir3_eval
+    index, row, state_id = job
+    space = search.Space(row, EVAL, index, "R1", "P-strict", WORKER["parse"],
+                         [search.sentence_moves("P-strict", WORKER["second"])])
+    state = next((x for x in space.traverse(1)[0] if x.state_id == state_id), None)
+    if state is None:
+        raise ValueError(f"состояние {state_id[:12]}… не восстановилось")
+    root, parse = space.root, WORKER["parse"]
+    before, after = nir3_eval.changed_sentences(parse, root.context, state.context)
+    moved_after = [list(span) for span in search.group_images(state)]
+    inverse = {target: original for original, target in state.mapping.items()}
+    moved_before = review.spans(inverse[q] for a, b in moved_after for q in range(a, b) if q in inverse)
+    return review.view(root.source["question"], root.context, state.context, [{"before": before, "after": after}],
+                       root.source["answers"]["text"], root.source["answers"]["answer_start"], state.mapped_answers(),
+                       moved_before, moved_after, parse)
+
+
+def sample(names, workers=WORKERS):
+    from scripts.audit_sberquad import canonical
+    if (ACCEPTANCE / "packet.jsonl").exists():
+        raise SystemExit("пакет приёмки уже построен: выборка делается один раз")
+    document, records, detector_code = eval_frame()
+    halves, frame = select_halves(records, names)
+    chosen = {}
+    for name in names:
+        for half in HALVES:
+            for x in halves[name][half]:
+                chosen.setdefault(x["state_id"], x)
+    if len(chosen) > LABELS_LIMIT:
+        raise SystemExit(f"новых меток {len(chosen)} — больше предела {LABELS_LIMIT}")
+    ordered = sorted(chosen, key=lambda k: order(REVIEW_SEED, k))
+    numbers = {k: f"D{n + 1:04d}" for n, k in enumerate(ordered)}
+    rows = read_jsonl(FRAMES[EVAL][1])
+    jobs = [(chosen[k]["input_index"], rows[chosen[k]["input_index"]], k) for k in ordered]
+    with multiprocessing.Pool(workers, initializer=init_worker, initargs=(names,)) as pool:
+        views = pool.map(view_item, jobs, chunksize=2)
+    ACCEPTANCE.mkdir(parents=True, exist_ok=True)
+    text = "".join(canonical({"item": numbers[k], **v}) + "\n" for k, v in zip(ordered, views))
+    write_atomic(ACCEPTANCE / "packet.jsonl", text)
+    packet_sha256 = digest(text)
+    key = {"schema": "nir4_detectors_acceptance_key", "rule": "research/method.md §18.7", "independent": False,
+           "detectors": list(names), "detector_code": detector_code,
+           "frame": {"eval.json": digest((OUTPUT / "eval.json").read_bytes()),
+                     "records_sha256": document["records"]["sha256"], **frame},
+           "seeds": {"order": SEED, "review": REVIEW_SEED, "bootstrap": BOOTSTRAP}, "half": HALF,
+           "min_flagged": MIN_FLAGGED, "new_labels": len(ordered), "packet_sha256": packet_sha256,
+           "halves": {n: {h: [numbers[x["state_id"]] for x in halves[n][h]] for h in HALVES} for n in names},
+           "too_few": {n: frame["flagged_in_frame"][n] < MIN_FLAGGED for n in names},
+           "items": [{"item": numbers[k], "state_id": k, "input_index": chosen[k]["input_index"],
+                      "context_cluster": chosen[k]["context_cluster"], "move_id": chosen[k]["move_id"],
+                      "family": chosen[k]["family"], "position": chosen[k]["position"],
+                      "generator_status": chosen[k]["generator_status"], "codes": chosen[k]["codes"],
+                      "halves": [f"{n}|{h}" for n in names for h in HALVES
+                                 if any(x["state_id"] == k for x in halves[n][h])]} for k in ordered]}
+    write_atomic(ACCEPTANCE / "key.json", dump(key))
+    template = "".join(canonical({"item": numbers[k], "label": None, "move": None, "note": "", "reviewer": None,
+                                  "independent": None, "packet_sha256": packet_sha256}) + "\n" for k in ordered)
+    write_atomic(ACCEPTANCE / "labels.template.jsonl", template)
+    return {"items": len(ordered), "halves": {n: {h: len(halves[n][h]) for h in HALVES} for n in names},
+            "frame": frame}
+
+
+def acceptance_reading(key, labels):
+    """The reading of method.md §18.7 for every detector: p1, p0, the interval of p1 − p0, the decision; descriptive
+    shares with «неоднозначно» as defective and by code in the flagged half."""
+    import numpy as np
+    from nir2 import metrics
+    by_number = {i["item"]: i for i in key["items"]}
+    result = {}
+    for name in key["detectors"]:
+        halves = key["halves"][name]
+        entry = {"too_few": key["too_few"][name], "frame_flagged": key["frame"]["flagged_in_frame"][name],
+                 "frame_unflagged": key["frame"]["unflagged_in_frame"][name]}
+        contexts = sorted({by_number[n]["context_cluster"] for h in HALVES for n in halves[h]})
+        weights = metrics.resamples(contexts, BOOTSTRAP["seed"], BOOTSTRAP["resamples"])
+        position = {c: i for i, c in enumerate(contexts)}
+        for reading, defective in (("main", ("defective_move",)),
+                                   ("ambiguous_as_defective", ("defective_move", "ambiguous"))):
+            shares, draws = {}, {}
+            for half in HALVES:
+                numbers = halves[half]
+                counts, hits = np.zeros(len(contexts)), np.zeros(len(contexts))
+                for n in numbers:
+                    counts[position[by_number[n]["context_cluster"]]] += 1
+                    hits[position[by_number[n]["context_cluster"]]] += labels[n]["label"] in defective
+                shares[half] = {"states": len(numbers), "defective": int(hits.sum()),
+                                "share": round(float(hits.sum() / counts.sum()), 4) if counts.sum() else None,
+                                "labels": dict(sorted(Counter(labels[n]["label"] for n in numbers).items()))}
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    draws[half] = (weights @ hits) / (weights @ counts)
+            p1, p0 = shares["flagged"]["share"], shares["unflagged"]["share"]
+            entry[reading] = {"flagged": shares["flagged"], "unflagged": shares["unflagged"],
+                              "difference": None if p1 is None or p0 is None else round(p1 - p0, 4),
+                              "interval": metrics.interval(draws["flagged"] - draws["unflagged"])}
+        main = entry["main"]
+        low = main["interval"][0] if main["interval"] else None
+        entry["accepted"] = bool(not entry["too_few"] and main["flagged"]["share"] is not None
+                                 and main["flagged"]["share"] >= 0.5 and low is not None and low > 0)
+        codes, defective_codes = Counter(), Counter()
+        for n in halves["flagged"]:
+            for code in by_number[n]["codes"][name]:
+                codes[code] += 1
+                defective_codes[code] += labels[n]["label"] == "defective_move"
+        entry["flagged_by_code"] = {c: {"states": k, "defective": defective_codes[c],
+                                        "share": round(defective_codes[c] / k, 4)} for c, k in sorted(codes.items())}
+        result[name] = entry
+    return result
+
+
+def read_acceptance():
+    from nir4 import review
+    from nir4.pipeline import code_hashes
+    key = json.loads((ACCEPTANCE / "key.json").read_text(encoding="utf-8"))
+    marker_path = ACCEPTANCE / "key_opened.json"
+    if not marker_path.exists():
+        raise SystemExit("ключ не открыт: сначала все метки, затем open-key")
+    labels, missing = review.read_labels(ACCEPTANCE)
+    marker = json.loads(marker_path.read_text(encoding="utf-8"))
+    if missing or marker["labels_sha256"] != digest((ACCEPTANCE / "labels.jsonl").read_bytes()):
+        raise SystemExit("метки изменились после открытия ключа")
+    if code_hashes(DETECTOR_CODE) != key["detector_code"]:
+        raise SystemExit("детекторы изменились после выборки: правило §18.6 это запрещает")
+    reading = acceptance_reading(key, labels)
+    accepted = [n for n in key["detectors"] if reading[n]["accepted"]]
+    document = {"schema": "nir4_detectors_acceptance", "rule": "research/method.md §18.7", "independent": False,
+                "key_sha256": digest((ACCEPTANCE / "key.json").read_bytes()),
+                "labels_sha256": marker["labels_sha256"], "packet_sha256": key["packet_sha256"],
+                "labels": dict(sorted(Counter(l["label"] for l in labels.values()).items())),
+                "reviewers": marker["reviewers"], "detectors": reading, "accepted": accepted,
+                "default_profile": "P-guard" if accepted else "P-strict"}
+    write_atomic(ACCEPTANCE / "acceptance.json", dump(document))
+    return document
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Детекторы риска семестра 4 (research/method.md §18)")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("classes", help="состав классов А, Б, В для воспроизведения → outputs/nir4/detectors/classes.json")
     for name, text in (("dev", "счётчики на dev: слой 1 R1 / P-strict → outputs/nir4/detectors/dev.json"),
+                       ("eval-frame", "совокупность приёмки и покрытие на sberquad_val_eval → eval.json (счётчики)"),
+                       ("sample", "половины приёмки, пакет и ключ → outputs/nir4/detectors/acceptance/ (один раз)"),
                        ("reproduce", "воспроизведение на 748 состояниях НИР-3 → outputs/nir4/detectors/reproduction.json")):
         command = commands.add_parser(name, help=text)
         command.add_argument("--detectors", nargs="*", help="по умолчанию — все написанные")
         command.add_argument("--workers", type=int, default=WORKERS)
+    commands.add_parser("open-key", help="открыть ключ приёмки — только после всех меток")
+    commands.add_parser("read", help="чтение приёмки по правилу §18.7 → acceptance/acceptance.json")
     args = parser.parse_args(argv)
     if args.command == "classes":
         document = build_classes()
@@ -369,11 +610,29 @@ def main(argv=None):
         write_atomic(OUTPUT / "classes.json", dump(document))
         print(json.dumps({"counts": document["counts"], "overlaps": document["overlaps"]}, ensure_ascii=False))
     elif args.command == "dev":
-        document = dev(detector_names(args.detectors), args.workers)
+        document = frame(DEV, detector_names(args.detectors), args.workers)
         counts = document["counts"]
         print(json.dumps({"layer1_states": counts["layer1_states"], "seconds": document["seconds"],
                           **{n: {"flagged": d["flagged"], "share": d["share"]} for n, d in counts["detectors"].items()}},
                          ensure_ascii=False))
+    elif args.command == "eval-frame":
+        document = frame(EVAL, detector_names(args.detectors), args.workers)
+        counts = document["counts"]
+        print(json.dumps({"layer1_states": counts["layer1_states"], "seconds": document["seconds"],
+                          **{n: {"flagged": d["flagged"], "share": d["share"]} for n, d in counts["detectors"].items()}},
+                         ensure_ascii=False))
+    elif args.command == "sample":
+        print(json.dumps(sample(detector_names(args.detectors), args.workers), ensure_ascii=False))
+    elif args.command == "open-key":
+        from nir4 import review
+        marker = review.open_key(ACCEPTANCE)
+        print(json.dumps({"labels": marker["labels"], "reviewers": marker["reviewers"]}, ensure_ascii=False))
+    elif args.command == "read":
+        document = read_acceptance()
+        print(json.dumps({"accepted": document["accepted"], "default_profile": document["default_profile"],
+                          **{n: {"p1": d["main"]["flagged"]["share"], "p0": d["main"]["unflagged"]["share"],
+                                 "interval": d["main"]["interval"], "accepted": d["accepted"]}
+                             for n, d in document["detectors"].items()}}, ensure_ascii=False))
     elif args.command == "reproduce":
         document = reproduce(detector_names(args.detectors), args.workers)
         counts = document["counts"]

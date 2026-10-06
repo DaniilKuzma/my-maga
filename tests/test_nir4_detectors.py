@@ -471,6 +471,109 @@ class RealParsersTest(unittest.TestCase):
         self.assertEqual((after["guard_status_before"], after["profile_status"]), ("ALLOW", "ALLOW"))
 
 
+@unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
+class PipelineOptionTest(unittest.TestCase):
+    """generator.guards of the pipeline: the detectors mark the moves of S(D) after the profile (Задача 13)."""
+
+    def test_guarded_enumerator_on_the_demo_corpus(self):
+        from nir3 import moves as mv, profiles
+        from nir4 import pipeline, registry
+        parse, second = mv.parser(disk=False), profiles.SecondParser()
+        names = tuple(detectors.detectors())
+        plain, guarded = pipeline.guarded_moves("P-strict", second, ()), pipeline.guarded_moves("P-strict", second, names)
+        self.assertEqual(guarded.name, "sentence_moves:P-strict+" + "+".join(names))
+        seen = 0
+        for row in registry.rows_of("demo"):
+            a, b = plain(row, parse, None), guarded(row, parse, None)
+            self.assertEqual([m["move_id"] for m in a], [m["move_id"] for m in b])
+            for x, y in zip(a, b):
+                self.assertNotIn("guard_checks", x)
+                self.assertEqual(y["guard_status_before"], x["profile_status"])
+                fired = any(y["guard_checks"].values())
+                expected = "DEFER" if x["profile_status"] == "ALLOW" and fired else x["profile_status"]
+                self.assertEqual(y["profile_status"], expected)
+                seen += 1
+        self.assertGreater(seen, 0)
+
+    def test_engines_load_the_second_parser_for_guards(self):
+        from nir4 import pipeline, settings
+        base = {"schema": "nir4_settings", "name": "demo", "model": "stub", "corpus": "demo", "device": "cpu",
+                "profile": "P-base"}
+        self.assertIsNone(pipeline.engines(settings.normalize(base))[1])
+        guarded = settings.normalize({**base, "generator": {"guards": ["coordination"]}})
+        self.assertIsNotNone(pipeline.engines(guarded)[1])
+
+
+class AcceptanceTest(unittest.TestCase):
+    """The acceptance of Задача 13 (research/method.md §18.7): one packet, the key, the labels, the reading."""
+
+    @classmethod
+    def setUpClass(cls):
+        from nir4 import review
+        cls.dir = script.ACCEPTANCE
+        cls.key = json.loads((cls.dir / "key.json").read_text(encoding="utf-8"))
+        cls.labels, cls.missing = review.read_labels(cls.dir)
+        cls.document = json.loads((cls.dir / "acceptance.json").read_text(encoding="utf-8"))
+
+    def test_detectors_frozen_since_the_sample(self):
+        self.assertEqual(code_hashes(script.DETECTOR_CODE), self.key["detector_code"])
+
+    def test_packet_hides_the_key(self):
+        packet = script.read_jsonl(self.dir / "packet.jsonl")
+        self.assertEqual(digest((self.dir / "packet.jsonl").read_text(encoding="utf-8")), self.key["packet_sha256"])
+        fields = {"item", "question", "gold_before", "gold_after", "answer_sentence_before", "answer_sentence_after",
+                  "steps", "context_before", "context_after", "answers_before", "answers_after", "moved_before",
+                  "moved_after"}
+        for item in packet:
+            self.assertEqual(set(item), fields)
+            self.assertEqual(len(item["steps"]), 1)
+        self.assertEqual([p["item"] for p in packet], [i["item"] for i in self.key["items"]])
+        self.assertLessEqual(len(packet), script.LABELS_LIMIT)
+
+    def test_halves_follow_the_rule(self):
+        frame = self.key["frame"]
+        self.assertEqual((frame["contexts"], frame["fresh_contexts"]), (2468, 2132))
+        by_number = {i["item"]: i for i in self.key["items"]}
+        for name, halves in self.key["halves"].items():
+            for half, numbers in halves.items():
+                self.assertLessEqual(len(numbers), script.HALF)
+                contexts = [by_number[n]["context_cluster"] for n in numbers]
+                self.assertEqual(len(contexts), len(set(contexts)), (name, half))  # one state of a context per half
+                for n in numbers:
+                    self.assertEqual(bool(by_number[n]["codes"][name]), half == "flagged")
+        nir2, nir3 = script.reviewed_contexts()
+        self.assertFalse({i["context_cluster"] for i in self.key["items"]} & (nir2 | nir3))
+
+    def test_halves_are_rebuilt_from_the_frame(self):
+        if not script.layer_path(script.EVAL).exists():
+            self.skipTest("run scripts/nir4_detectors.py eval-frame (the records are not in git)")
+        document, records, _ = script.eval_frame()
+        self.assertEqual(document["records"]["sha256"], self.key["frame"]["records_sha256"])
+        halves, frame = script.select_halves(records, tuple(self.key["detectors"]))
+        numbers = {i["state_id"]: i["item"] for i in self.key["items"]}
+        rebuilt = {n: {h: [numbers[x["state_id"]] for x in halves[n][h]] for h in script.HALVES} for n in halves}
+        self.assertEqual(rebuilt, self.key["halves"])
+        self.assertEqual(frame["flagged_in_frame"], self.key["frame"]["flagged_in_frame"])
+
+    def test_labels_and_reading(self):
+        self.assertFalse(self.missing)
+        self.assertEqual(len(self.labels), self.key["new_labels"])
+        self.assertTrue(all(l["reviewer"] == "assistant" and l["independent"] is False for l in self.labels.values()))
+        marker = json.loads((self.dir / "key_opened.json").read_text(encoding="utf-8"))
+        self.assertEqual(marker["labels_sha256"], digest((self.dir / "labels.jsonl").read_bytes()))
+        self.assertEqual(script.acceptance_reading(self.key, self.labels), self.document["detectors"])
+        self.assertEqual(self.document["key_sha256"], digest((self.dir / "key.json").read_bytes()))
+        accepted = [n for n, d in self.document["detectors"].items() if d["accepted"]]
+        self.assertEqual(self.document["accepted"], accepted)
+        self.assertEqual(self.document["default_profile"], "P-guard" if accepted else "P-strict")
+
+    def test_rule(self):
+        for name, d in self.document["detectors"].items():
+            main = d["main"]
+            rule = (not d["too_few"] and main["flagged"]["share"] >= 0.5 and main["interval"][0] > 0)
+            self.assertEqual(d["accepted"], rule, name)
+
+
 class SavedCountersTest(unittest.TestCase):
     """dev.json and reproduction.json were made by the current code and agree with their records."""
 
@@ -492,6 +595,21 @@ class SavedCountersTest(unittest.TestCase):
         # the layer 1 is the ALLOW moves of P-strict: every one of them passed the checks of a state
         allowed = sum(1 for r in records for m in r.get("moves", []) if m["status"] == "ALLOW")
         self.assertEqual(allowed, counts["layer1_states"])
+
+    def test_eval_frame(self):
+        # eval.json is pinned by the key of the acceptance sample: its detectors are the frozen ones
+        document = json.loads((script.OUTPUT / "eval.json").read_text(encoding="utf-8"))
+        key = json.loads((script.ACCEPTANCE / "key.json").read_text(encoding="utf-8"))
+        self.assertEqual(digest((script.OUTPUT / "eval.json").read_bytes()), key["frame"]["eval.json"])
+        self.assertEqual({k: v for k, v in document["code"].items() if k.startswith("nir4/detectors/")},
+                         code_hashes(script.DETECTOR_CODE))
+        self.assertEqual(document["corpus_sha256"], digest(script.FRAMES[script.EVAL][1].read_bytes()))
+        counts = document["counts"]
+        self.assertEqual((counts["questions"], counts["layer1_states"]), (3139, 2678))
+        if script.layer_path(script.EVAL).exists():
+            self.assertEqual(digest(script.layer_path(script.EVAL).read_bytes()), document["records"]["sha256"])
+            self.assertEqual(script.dev_summary(script.read_jsonl(script.layer_path(script.EVAL)),
+                                                tuple(document["detectors"])), counts)
 
     def test_reproduction(self):
         document = json.loads((script.OUTPUT / "reproduction.json").read_text(encoding="utf-8"))

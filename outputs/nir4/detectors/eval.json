@@ -1,0 +1,686 @@
+{
+ "code": {
+  "nir4/detectors/__init__.py": "a8892b5ff77a8e8cbfb02339ad16bb96a7ce68e6363d6f9ab888a486fd17d353",
+  "nir4/detectors/coordination.py": "512e8350cba96dabef0228a3cc81ac4cc4f864bea6fb71818a77a70f797a6908",
+  "nir4/detectors/group_integrity.py": "7079526ec297dca20236d10370e81c84332b0058fad7ba822083222da103df5a",
+  "nir4/detectors/predicate_attachment.py": "478c76e30a3cb13e2830116f197313f1c7cc0a91d19b4e14c9ddefbf5c025542",
+  "scripts/nir4_detectors.py": "4ed88e1c95ad8c2f06008129c41e1033624749597b5813b51f9b044c7127e493"
+ },
+ "corpus": "sberquad_val_eval",
+ "corpus_sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+ "counts": {
+  "detectors": {
+   "coordination": {
+    "all_moves_by_status": {
+     "ALLOW": {
+      "flagged": 321,
+      "moves": 2679
+     },
+     "DEFER": {
+      "flagged": 851,
+      "moves": 3929
+     },
+     "REJECT": {
+      "flagged": 3605,
+      "moves": 16123
+     }
+    },
+    "answer_sentence": {
+     "False": {
+      "flagged": 231,
+      "states": 2105
+     },
+     "True": {
+      "flagged": 90,
+      "states": 573
+     }
+    },
+    "by_code": {
+     "conjunct_group": 93,
+     "coordination_crossing": 1,
+     "coordination_scope": 228,
+     "gapping": 52
+    },
+    "by_family": {
+     "adverbial_clause_swap": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 10
+     },
+     "argument_group_move": {
+      "flagged": 147,
+      "share": 0.1213,
+      "states": 1212
+     },
+     "place_group_move": {
+      "flagged": 33,
+      "share": 0.1191,
+      "states": 277
+     },
+     "source_group_move": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move": {
+      "flagged": 141,
+      "share": 0.12,
+      "states": 1175
+     }
+    },
+    "by_family_position": {
+     "adverbial_clause_swap|clause_swap": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 10
+     },
+     "argument_group_move|clause_start": {
+      "flagged": 72,
+      "share": 0.2195,
+      "states": 328
+     },
+     "argument_group_move|sentence_start": {
+      "flagged": 75,
+      "share": 0.0848,
+      "states": 884
+     },
+     "place_group_move|after_predicate_block": {
+      "flagged": 9,
+      "share": 0.0804,
+      "states": 112
+     },
+     "place_group_move|before_head": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 34
+     },
+     "place_group_move|before_predicate_block": {
+      "flagged": 12,
+      "share": 0.2791,
+      "states": 43
+     },
+     "place_group_move|clause_start": {
+      "flagged": 5,
+      "share": 0.2083,
+      "states": 24
+     },
+     "place_group_move|sentence_start": {
+      "flagged": 7,
+      "share": 0.1094,
+      "states": 64
+     },
+     "source_group_move|sentence_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move|after_predicate_block": {
+      "flagged": 85,
+      "share": 0.1941,
+      "states": 438
+     },
+     "time_group_move|before_head": {
+      "flagged": 16,
+      "share": 0.0405,
+      "states": 395
+     },
+     "time_group_move|before_predicate_block": {
+      "flagged": 23,
+      "share": 0.1127,
+      "states": 204
+     },
+     "time_group_move|clause_start": {
+      "flagged": 4,
+      "share": 0.0678,
+      "states": 59
+     },
+     "time_group_move|sentence_start": {
+      "flagged": 13,
+      "share": 0.1646,
+      "states": 79
+     }
+    },
+    "by_position": {
+     "after_predicate_block": {
+      "flagged": 94,
+      "share": 0.1709,
+      "states": 550
+     },
+     "before_head": {
+      "flagged": 16,
+      "share": 0.0373,
+      "states": 429
+     },
+     "before_predicate_block": {
+      "flagged": 35,
+      "share": 0.1417,
+      "states": 247
+     },
+     "clause_start": {
+      "flagged": 81,
+      "share": 0.1971,
+      "states": 411
+     },
+     "clause_swap": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 10
+     },
+     "sentence_start": {
+      "flagged": 95,
+      "share": 0.0921,
+      "states": 1031
+     }
+    },
+    "flagged": 321,
+    "questions_losing_all": 59,
+    "questions_with_flagged": 230,
+    "share": 0.1199
+   },
+   "group_integrity": {
+    "all_moves_by_status": {
+     "ALLOW": {
+      "flagged": 40,
+      "moves": 2679
+     },
+     "DEFER": {
+      "flagged": 200,
+      "moves": 3929
+     },
+     "REJECT": {
+      "flagged": 1078,
+      "moves": 16123
+     }
+    },
+    "answer_sentence": {
+     "False": {
+      "flagged": 31,
+      "states": 2105
+     },
+     "True": {
+      "flagged": 9,
+      "states": 573
+     }
+    },
+    "by_code": {
+     "boundary_inside_phrase": 35,
+     "insertion_inside_phrase": 7
+    },
+    "by_family": {
+     "adverbial_clause_swap": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 10
+     },
+     "argument_group_move": {
+      "flagged": 13,
+      "share": 0.0107,
+      "states": 1212
+     },
+     "place_group_move": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 277
+     },
+     "source_group_move": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move": {
+      "flagged": 27,
+      "share": 0.023,
+      "states": 1175
+     }
+    },
+    "by_family_position": {
+     "adverbial_clause_swap|clause_swap": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 10
+     },
+     "argument_group_move|clause_start": {
+      "flagged": 1,
+      "share": 0.003,
+      "states": 328
+     },
+     "argument_group_move|sentence_start": {
+      "flagged": 12,
+      "share": 0.0136,
+      "states": 884
+     },
+     "place_group_move|after_predicate_block": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 112
+     },
+     "place_group_move|before_head": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 34
+     },
+     "place_group_move|before_predicate_block": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 43
+     },
+     "place_group_move|clause_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 24
+     },
+     "place_group_move|sentence_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 64
+     },
+     "source_group_move|sentence_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move|after_predicate_block": {
+      "flagged": 9,
+      "share": 0.0205,
+      "states": 438
+     },
+     "time_group_move|before_head": {
+      "flagged": 9,
+      "share": 0.0228,
+      "states": 395
+     },
+     "time_group_move|before_predicate_block": {
+      "flagged": 4,
+      "share": 0.0196,
+      "states": 204
+     },
+     "time_group_move|clause_start": {
+      "flagged": 4,
+      "share": 0.0678,
+      "states": 59
+     },
+     "time_group_move|sentence_start": {
+      "flagged": 1,
+      "share": 0.0127,
+      "states": 79
+     }
+    },
+    "by_position": {
+     "after_predicate_block": {
+      "flagged": 9,
+      "share": 0.0164,
+      "states": 550
+     },
+     "before_head": {
+      "flagged": 9,
+      "share": 0.021,
+      "states": 429
+     },
+     "before_predicate_block": {
+      "flagged": 4,
+      "share": 0.0162,
+      "states": 247
+     },
+     "clause_start": {
+      "flagged": 5,
+      "share": 0.0122,
+      "states": 411
+     },
+     "clause_swap": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 10
+     },
+     "sentence_start": {
+      "flagged": 13,
+      "share": 0.0126,
+      "states": 1031
+     }
+    },
+    "flagged": 40,
+    "questions_losing_all": 13,
+    "questions_with_flagged": 35,
+    "share": 0.0149
+   },
+   "predicate_attachment": {
+    "all_moves_by_status": {
+     "ALLOW": {
+      "flagged": 188,
+      "moves": 2679
+     },
+     "DEFER": {
+      "flagged": 355,
+      "moves": 3929
+     },
+     "REJECT": {
+      "flagged": 1082,
+      "moves": 16123
+     }
+    },
+    "answer_sentence": {
+     "False": {
+      "flagged": 148,
+      "states": 2105
+     },
+     "True": {
+      "flagged": 40,
+      "states": 573
+     }
+    },
+    "by_code": {
+     "host_event_noun": 65,
+     "host_nonfinite": 5,
+     "host_second_parser": 153
+    },
+    "by_family": {
+     "adverbial_clause_swap": {
+      "flagged": 2,
+      "share": 0.2,
+      "states": 10
+     },
+     "argument_group_move": {
+      "flagged": 15,
+      "share": 0.0124,
+      "states": 1212
+     },
+     "place_group_move": {
+      "flagged": 40,
+      "share": 0.1444,
+      "states": 277
+     },
+     "source_group_move": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move": {
+      "flagged": 131,
+      "share": 0.1115,
+      "states": 1175
+     }
+    },
+    "by_family_position": {
+     "adverbial_clause_swap|clause_swap": {
+      "flagged": 2,
+      "share": 0.2,
+      "states": 10
+     },
+     "argument_group_move|clause_start": {
+      "flagged": 1,
+      "share": 0.003,
+      "states": 328
+     },
+     "argument_group_move|sentence_start": {
+      "flagged": 14,
+      "share": 0.0158,
+      "states": 884
+     },
+     "place_group_move|after_predicate_block": {
+      "flagged": 22,
+      "share": 0.1964,
+      "states": 112
+     },
+     "place_group_move|before_head": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 34
+     },
+     "place_group_move|before_predicate_block": {
+      "flagged": 6,
+      "share": 0.1395,
+      "states": 43
+     },
+     "place_group_move|clause_start": {
+      "flagged": 1,
+      "share": 0.0417,
+      "states": 24
+     },
+     "place_group_move|sentence_start": {
+      "flagged": 11,
+      "share": 0.1719,
+      "states": 64
+     },
+     "source_group_move|sentence_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move|after_predicate_block": {
+      "flagged": 56,
+      "share": 0.1279,
+      "states": 438
+     },
+     "time_group_move|before_head": {
+      "flagged": 10,
+      "share": 0.0253,
+      "states": 395
+     },
+     "time_group_move|before_predicate_block": {
+      "flagged": 34,
+      "share": 0.1667,
+      "states": 204
+     },
+     "time_group_move|clause_start": {
+      "flagged": 4,
+      "share": 0.0678,
+      "states": 59
+     },
+     "time_group_move|sentence_start": {
+      "flagged": 27,
+      "share": 0.3418,
+      "states": 79
+     }
+    },
+    "by_position": {
+     "after_predicate_block": {
+      "flagged": 78,
+      "share": 0.1418,
+      "states": 550
+     },
+     "before_head": {
+      "flagged": 10,
+      "share": 0.0233,
+      "states": 429
+     },
+     "before_predicate_block": {
+      "flagged": 40,
+      "share": 0.1619,
+      "states": 247
+     },
+     "clause_start": {
+      "flagged": 6,
+      "share": 0.0146,
+      "states": 411
+     },
+     "clause_swap": {
+      "flagged": 2,
+      "share": 0.2,
+      "states": 10
+     },
+     "sentence_start": {
+      "flagged": 52,
+      "share": 0.0504,
+      "states": 1031
+     }
+    },
+    "flagged": 188,
+    "questions_losing_all": 22,
+    "questions_with_flagged": 111,
+    "share": 0.0702
+   },
+   "together": {
+    "answer_sentence": {
+     "False": {
+      "flagged": 391,
+      "states": 2105
+     },
+     "True": {
+      "flagged": 126,
+      "states": 573
+     }
+    },
+    "by_family": {
+     "adverbial_clause_swap": {
+      "flagged": 2,
+      "share": 0.2,
+      "states": 10
+     },
+     "argument_group_move": {
+      "flagged": 173,
+      "share": 0.1427,
+      "states": 1212
+     },
+     "place_group_move": {
+      "flagged": 69,
+      "share": 0.2491,
+      "states": 277
+     },
+     "source_group_move": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move": {
+      "flagged": 273,
+      "share": 0.2323,
+      "states": 1175
+     }
+    },
+    "by_family_position": {
+     "adverbial_clause_swap|clause_swap": {
+      "flagged": 2,
+      "share": 0.2,
+      "states": 10
+     },
+     "argument_group_move|clause_start": {
+      "flagged": 74,
+      "share": 0.2256,
+      "states": 328
+     },
+     "argument_group_move|sentence_start": {
+      "flagged": 99,
+      "share": 0.112,
+      "states": 884
+     },
+     "place_group_move|after_predicate_block": {
+      "flagged": 28,
+      "share": 0.25,
+      "states": 112
+     },
+     "place_group_move|before_head": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 34
+     },
+     "place_group_move|before_predicate_block": {
+      "flagged": 18,
+      "share": 0.4186,
+      "states": 43
+     },
+     "place_group_move|clause_start": {
+      "flagged": 6,
+      "share": 0.25,
+      "states": 24
+     },
+     "place_group_move|sentence_start": {
+      "flagged": 17,
+      "share": 0.2656,
+      "states": 64
+     },
+     "source_group_move|sentence_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move|after_predicate_block": {
+      "flagged": 138,
+      "share": 0.3151,
+      "states": 438
+     },
+     "time_group_move|before_head": {
+      "flagged": 30,
+      "share": 0.0759,
+      "states": 395
+     },
+     "time_group_move|before_predicate_block": {
+      "flagged": 57,
+      "share": 0.2794,
+      "states": 204
+     },
+     "time_group_move|clause_start": {
+      "flagged": 11,
+      "share": 0.1864,
+      "states": 59
+     },
+     "time_group_move|sentence_start": {
+      "flagged": 37,
+      "share": 0.4684,
+      "states": 79
+     }
+    },
+    "by_position": {
+     "after_predicate_block": {
+      "flagged": 166,
+      "share": 0.3018,
+      "states": 550
+     },
+     "before_head": {
+      "flagged": 30,
+      "share": 0.0699,
+      "states": 429
+     },
+     "before_predicate_block": {
+      "flagged": 75,
+      "share": 0.3036,
+      "states": 247
+     },
+     "clause_start": {
+      "flagged": 91,
+      "share": 0.2214,
+      "states": 411
+     },
+     "clause_swap": {
+      "flagged": 2,
+      "share": 0.2,
+      "states": 10
+     },
+     "sentence_start": {
+      "flagged": 153,
+      "share": 0.1484,
+      "states": 1031
+     }
+    },
+    "flagged": 517,
+    "questions_losing_all": 96,
+    "questions_with_flagged": 331,
+    "share": 0.1931
+   }
+  },
+  "eligible": 2897,
+  "generator_s2_allow": {
+   "flagged": {
+    "coordination": 119,
+    "group_integrity": 15,
+    "predicate_attachment": 60,
+    "together": 174
+   },
+   "questions": 426,
+   "tests": 676
+  },
+  "layer1_states": 2678,
+  "questions": 3139,
+  "questions_with_layer1": 1137
+ },
+ "detectors": [
+  "predicate_attachment",
+  "group_integrity",
+  "coordination"
+ ],
+ "frame": "layer 1 of S(D), R1, P-strict (research/method.md §18.7)",
+ "records": {
+  "path": "outputs/nir4/detectors/eval/layer1.jsonl",
+  "sha256": "4bcf1eff8fdb1066edbe38112e04b2f307e02815774d01076eba81920a6e9d5b"
+ },
+ "schema": "nir4_detectors_eval",
+ "seconds": 239.7
+}

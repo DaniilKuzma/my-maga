@@ -4,7 +4,7 @@
   "nir4/detectors/coordination.py": "512e8350cba96dabef0228a3cc81ac4cc4f864bea6fb71818a77a70f797a6908",
   "nir4/detectors/group_integrity.py": "7079526ec297dca20236d10370e81c84332b0058fad7ba822083222da103df5a",
   "nir4/detectors/predicate_attachment.py": "478c76e30a3cb13e2830116f197313f1c7cc0a91d19b4e14c9ddefbf5c025542",
-  "scripts/nir4_detectors.py": "5d85d1b2891e9830d3d2e071ae3be7d8dc0477cc48f85d5be52c516d7d70a1b2"
+  "scripts/nir4_detectors.py": "33d9d43e19b078fcf8534f7c5567fffc7b715222edc867aa9b6e68265c852878"
  },
  "corpus": "sberquad_val_dev",
  "corpus_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
@@ -654,6 +654,16 @@
    }
   },
   "eligible": 698,
+  "generator_s2_allow": {
+   "flagged": {
+    "coordination": 14,
+    "group_integrity": 2,
+    "predicate_attachment": 12,
+    "together": 25
+   },
+   "questions": 87,
+   "tests": 138
+  },
   "layer1_states": 590,
   "questions": 773,
   "questions_with_layer1": 272
@@ -666,8 +676,8 @@
  "frame": "layer 1 of S(D), R1, P-strict (research/method.md §18.7)",
  "records": {
   "path": "outputs/nir4/detectors/dev/layer1.jsonl",
-  "sha256": "838cc6b7893719d14ba1a44057885a24254d0a952b838184d6b2577d11b813af"
+  "sha256": "81b1ba54186aa9a8bfb65127799c5e83b1389eb68b9c594702741fe52dc40170"
  },
  "schema": "nir4_detectors_dev",
- "seconds": 18.1
+ "seconds": 21.3
 }

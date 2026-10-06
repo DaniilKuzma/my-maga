@@ -57,7 +57,8 @@ WRITE_ATTEMPTS = 20  # renames of an atomic write before giving up (about 10 s i
 PROGRESS_SECONDS = 1.0  # stage.json is rewritten for progress at most this often (the records are the checkpoints)
 NIR4_CODE = ("nir4/__init__.py", "nir4/pipeline.py", "nir4/registry.py", "nir4/settings.py")
 CHAIN_CODE = ("nir1/*.py", "nir1/ext/*.py", "nir2/oracle.py", "nir2/models.py", "nir3/*.py", "scripts/check_qa_export.py",
-              "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE)
+              "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE,
+              "nir4/detectors/*.py")
 SEARCH_CODE = CHAIN_CODE
 MINIMIZE_CODE = CHAIN_CODE
 GENERATE_CODE = ("nir1/*.py", "nir1/ext/*.py", "scripts/generate_qa.py", "scripts/generate_ext.py",
@@ -563,16 +564,35 @@ def chain_inputs(s):
 
 
 def engines(s):
-    """The parser of the moves and, for P-strict, the second parser (UDPipe)."""
+    """The parser of the moves and, for P-strict or the detectors of generator.guards, the second parser (UDPipe)."""
     from nir3 import moves as mv, profiles
-    return mv.parser(), profiles.SecondParser() if s["profile"] == "P-strict" else None
+    second = s["profile"] == "P-strict" or bool(s["generator"]["guards"])
+    return mv.parser(), profiles.SecondParser() if second else None
+
+
+def guarded_moves(profile, second, names):
+    """The enumerator of the moves of S(D) (nir3/search.py::sentence_moves) under a profile, then the detectors
+    `names` of nir4/detectors (the option generator.guards, research/NIR4.md §4.2): ALLOW becomes DEFER if a detector
+    fires. Without names — the enumerator of NIR-3 itself."""
+    from nir3 import search
+    base = search.sentence_moves(profile, second)
+    names = tuple(names)
+    if not names:
+        return base
+
+    def enumerate_(row, parse, base_id):
+        from nir4 import detectors
+        return detectors.apply(base(row, parse, base_id), row, parse, second, names)
+    enumerate_.name = f"{base.name}+{'+'.join(names)}"
+    return enumerate_
 
 
 def build_space(s, index, row, parse, second):
-    """The space S(D) of one question, built to D with the cap of heavy questions as scripts/nir3_eval.py builds it."""
+    """The space S(D) of one question, built to D with the cap of heavy questions as scripts/nir3_eval.py builds it;
+    the detectors of generator.guards, if any, mark the moves after the profile (research/NIR4.md §4.2, Задача 13)."""
     from nir3 import search
     space = search.Space(row, s["corpus"], index, s["chain_mode"], s["profile"], parse,
-                         [search.sentence_moves(s["profile"], second)], cap=s["depth_cap"])
+                         [guarded_moves(s["profile"], second, s["generator"]["guards"])], cap=s["depth_cap"])
     for depth in range(1, s["depth"] + 1):
         space.grow(depth)
     return space

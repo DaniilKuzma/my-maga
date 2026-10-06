@@ -84,7 +84,7 @@ class ProblemsTest(unittest.TestCase):
                           "budget": [16], "budgets": [16, 8], "depth": True, "profile": "P-guard",
                           "strategies": ["S9", "S1", "S1"], "generator": {"famlies": []}, "sample": {"fraction": 0}})
         expected = ["неизвестное поле `budget`; возможно, имелось в виду `budgets`", "поле `name`",
-                    "модель `stub` не допущена к корпусу `sberquad_val_eval`", "профиль P-guard появится",
+                    "модель `stub` не допущена к корпусу `sberquad_val_eval`", "профиль P-guard не образован",
                     "поле `strategies`: значение \"S9\"", "стратегии повторяются", "по возрастанию без повторов",
                     "поле `depth`: значение true — нужно целое число", "`generator.famlies`; возможно, имелось в виду `families`",
                     "поле `sample.fraction`", "модель stub не использует GPU"]
@@ -118,6 +118,14 @@ class ProblemsTest(unittest.TestCase):
                 self.assertEqual(len(found), 1, (field, value, found))
                 self.assertIn(f"`{field}`", found[0])
 
+    def test_guards_are_the_detectors_and_keep_their_order(self):
+        from nir4 import detectors
+        self.assertEqual(settings.DETECTORS, tuple(detectors.detectors()))
+        value = settings.normalize({**MINIMAL, "generator": {"guards": ["coordination", "predicate_attachment"]}})
+        self.assertEqual(value["generator"]["guards"], ["predicate_attachment", "coordination"])
+        self.assertEqual(settings.normalize(MINIMAL)["generator"]["guards"], [])
+        self.assertNotEqual(settings.settings_sha256(value), settings.settings_sha256(settings.normalize(MINIMAL)))
+
     def test_nested_objects(self):
         cases = [({"strategy_params": {"S2": {}}}, "`strategy_params.S2`"),
                  ({"strategy_params": {"S4": {"beam": 0}}}, "`strategy_params.S4.beam`"),
@@ -125,7 +133,10 @@ class ProblemsTest(unittest.TestCase):
                  ({"generator": {"casing": "upper"}}, "`generator.casing`"),
                  ({"generator": {"families": ["time_group_move", "time_group_move"]}}, "семейства повторяются"),
                  ({"generator": {"families": ["swap"]}}, "`generator.families`"),
-                 ({"generator": {"guards": ["coordination"]}}, "детекторов пока нет"),
+                 ({"generator": {"guards": ["coordinate"]}}, "`generator.guards`: значение \"coordinate\""),
+                 ({"generator": {"guards": ["coordination", "coordination"]}}, "детекторы повторяются"),
+                 ({"generator": {"guards": "coordination"}}, "нужен список детекторов"),
+                 ({"kind": "single_step", "generator": {"guards": ["coordination"]}}, "этапов цепочек"),
                  ({"generator": "S2"}, "`generator`: значение \"S2\" — нужен объект"),
                  ({"sample": {"seed": ""}}, "`sample.seed`"), ({"sample": {"limit": 0}}, "`sample.limit`"),
                  ({"review": {"cap_per_group": 0}}, "`review.cap_per_group`"),

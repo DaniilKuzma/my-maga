@@ -1,0 +1,4332 @@
+{
+ "detector_code": {
+  "nir4/detectors/__init__.py": "a8892b5ff77a8e8cbfb02339ad16bb96a7ce68e6363d6f9ab888a486fd17d353",
+  "nir4/detectors/coordination.py": "512e8350cba96dabef0228a3cc81ac4cc4f864bea6fb71818a77a70f797a6908",
+  "nir4/detectors/group_integrity.py": "7079526ec297dca20236d10370e81c84332b0058fad7ba822083222da103df5a",
+  "nir4/detectors/predicate_attachment.py": "478c76e30a3cb13e2830116f197313f1c7cc0a91d19b4e14c9ddefbf5c025542"
+ },
+ "detectors": [
+  "predicate_attachment",
+  "group_integrity",
+  "coordination"
+ ],
+ "frame": {
+  "contexts": 2468,
+  "eval.json": "24fe79f692100ec652ebccd9eafcee150e845756ba2fd8396e7c0d7ba890fa96",
+  "excluded": 336,
+  "excluded_nir2": 294,
+  "excluded_nir3": 127,
+  "flagged_in_frame": {
+   "coordination": 229,
+   "group_integrity": 33,
+   "predicate_attachment": 137
+  },
+  "fresh_contexts": 2132,
+  "fresh_contexts_with_states": 756,
+  "fresh_states": 2045,
+  "records_sha256": "4bcf1eff8fdb1066edbe38112e04b2f307e02815774d01076eba81920a6e9d5b",
+  "unflagged_in_frame": {
+   "coordination": 1816,
+   "group_integrity": 2012,
+   "predicate_attachment": 1908
+  }
+ },
+ "half": 60,
+ "halves": {
+  "coordination": {
+   "flagged": [
+    "D0101",
+    "D0184",
+    "D0091",
+    "D0188",
+    "D0061",
+    "D0023",
+    "D0073",
+    "D0192",
+    "D0173",
+    "D0005",
+    "D0018",
+    "D0186",
+    "D0095",
+    "D0126",
+    "D0097",
+    "D0104",
+    "D0040",
+    "D0087",
+    "D0051",
+    "D0174",
+    "D0179",
+    "D0057",
+    "D0062",
+    "D0053",
+    "D0117",
+    "D0135",
+    "D0027",
+    "D0147",
+    "D0187",
+    "D0020",
+    "D0112",
+    "D0065",
+    "D0042",
+    "D0149",
+    "D0133",
+    "D0031",
+    "D0148",
+    "D0059",
+    "D0108",
+    "D0007",
+    "D0072",
+    "D0100",
+    "D0144",
+    "D0162",
+    "D0046",
+    "D0183",
+    "D0167",
+    "D0141",
+    "D0177",
+    "D0004",
+    "D0049",
+    "D0099",
+    "D0035",
+    "D0169",
+    "D0083",
+    "D0094",
+    "D0006",
+    "D0076",
+    "D0119",
+    "D0114"
+   ],
+   "unflagged": [
+    "D0154",
+    "D0130",
+    "D0105",
+    "D0032",
+    "D0121",
+    "D0016",
+    "D0052",
+    "D0074",
+    "D0025",
+    "D0002",
+    "D0045",
+    "D0011",
+    "D0127",
+    "D0015",
+    "D0161",
+    "D0058",
+    "D0116",
+    "D0152",
+    "D0165",
+    "D0129",
+    "D0189",
+    "D0060",
+    "D0047",
+    "D0093",
+    "D0075",
+    "D0181",
+    "D0139",
+    "D0113",
+    "D0003",
+    "D0137",
+    "D0081",
+    "D0164",
+    "D0145",
+    "D0128",
+    "D0066",
+    "D0084",
+    "D0037",
+    "D0146",
+    "D0160",
+    "D0034",
+    "D0030",
+    "D0115",
+    "D0158",
+    "D0103",
+    "D0089",
+    "D0125",
+    "D0191",
+    "D0172",
+    "D0029",
+    "D0039",
+    "D0168",
+    "D0078",
+    "D0178",
+    "D0054",
+    "D0010",
+    "D0107",
+    "D0067",
+    "D0092",
+    "D0156",
+    "D0080"
+   ]
+  },
+  "group_integrity": {
+   "flagged": [
+    "D0165",
+    "D0060",
+    "D0090",
+    "D0138",
+    "D0134",
+    "D0026",
+    "D0082",
+    "D0108",
+    "D0006",
+    "D0157",
+    "D0124",
+    "D0193",
+    "D0136",
+    "D0150",
+    "D0044",
+    "D0063",
+    "D0041",
+    "D0159",
+    "D0043",
+    "D0033",
+    "D0038",
+    "D0017",
+    "D0155",
+    "D0123",
+    "D0180",
+    "D0021"
+   ],
+   "unflagged": [
+    "D0154",
+    "D0101",
+    "D0105",
+    "D0032",
+    "D0121",
+    "D0016",
+    "D0052",
+    "D0074",
+    "D0025",
+    "D0002",
+    "D0045",
+    "D0011",
+    "D0127",
+    "D0015",
+    "D0161",
+    "D0058",
+    "D0116",
+    "D0152",
+    "D0129",
+    "D0189",
+    "D0047",
+    "D0093",
+    "D0075",
+    "D0181",
+    "D0139",
+    "D0113",
+    "D0003",
+    "D0137",
+    "D0081",
+    "D0164",
+    "D0145",
+    "D0128",
+    "D0066",
+    "D0091",
+    "D0188",
+    "D0037",
+    "D0146",
+    "D0023",
+    "D0160",
+    "D0034",
+    "D0073",
+    "D0115",
+    "D0158",
+    "D0103",
+    "D0089",
+    "D0125",
+    "D0191",
+    "D0172",
+    "D0029",
+    "D0192",
+    "D0039",
+    "D0168",
+    "D0078",
+    "D0178",
+    "D0054",
+    "D0010",
+    "D0107",
+    "D0067",
+    "D0092",
+    "D0156"
+   ]
+  },
+  "predicate_attachment": {
+   "flagged": [
+    "D0048",
+    "D0102",
+    "D0055",
+    "D0037",
+    "D0191",
+    "D0143",
+    "D0001",
+    "D0064",
+    "D0085",
+    "D0118",
+    "D0050",
+    "D0175",
+    "D0088",
+    "D0106",
+    "D0009",
+    "D0170",
+    "D0019",
+    "D0082",
+    "D0163",
+    "D0190",
+    "D0108",
+    "D0109",
+    "D0185",
+    "D0122",
+    "D0049",
+    "D0153",
+    "D0132",
+    "D0086",
+    "D0006",
+    "D0022",
+    "D0176",
+    "D0171",
+    "D0036",
+    "D0008",
+    "D0014",
+    "D0142",
+    "D0069",
+    "D0068",
+    "D0098",
+    "D0166",
+    "D0151",
+    "D0071",
+    "D0079",
+    "D0028",
+    "D0159",
+    "D0077",
+    "D0096",
+    "D0017",
+    "D0120",
+    "D0013",
+    "D0056",
+    "D0111",
+    "D0140",
+    "D0012",
+    "D0110",
+    "D0070",
+    "D0155",
+    "D0131",
+    "D0024",
+    "D0182"
+   ],
+   "unflagged": [
+    "D0154",
+    "D0101",
+    "D0105",
+    "D0032",
+    "D0121",
+    "D0016",
+    "D0052",
+    "D0074",
+    "D0025",
+    "D0002",
+    "D0045",
+    "D0011",
+    "D0127",
+    "D0015",
+    "D0161",
+    "D0058",
+    "D0116",
+    "D0152",
+    "D0165",
+    "D0129",
+    "D0189",
+    "D0060",
+    "D0047",
+    "D0093",
+    "D0075",
+    "D0181",
+    "D0139",
+    "D0113",
+    "D0003",
+    "D0137",
+    "D0081",
+    "D0164",
+    "D0145",
+    "D0128",
+    "D0066",
+    "D0091",
+    "D0188",
+    "D0146",
+    "D0023",
+    "D0160",
+    "D0034",
+    "D0073",
+    "D0115",
+    "D0158",
+    "D0103",
+    "D0089",
+    "D0125",
+    "D0172",
+    "D0029",
+    "D0192",
+    "D0039",
+    "D0168",
+    "D0078",
+    "D0178",
+    "D0054",
+    "D0010",
+    "D0107",
+    "D0067",
+    "D0092",
+    "D0156"
+   ]
+  }
+ },
+ "independent": false,
+ "items": [
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser",
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "38a922b617fa3bbc3703e55e4502b97dee0204afa39f78692a596777db4791dc",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1634,
+   "item": "D0001",
+   "move_id": "635482337999f5af1614d20203cef92276215e4ef34b08f2054e16658d516e13",
+   "position": "after_predicate_block",
+   "state_id": "a264ccf17aa949910d7cfe40a0b30d42cccc7b7731ac5a9e3375505022fbd761"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "438571efa5e6b33e2199a84c464b80eef5e6cbbd537e25d42f815d86361f2e98",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 419,
+   "item": "D0002",
+   "move_id": "f5d355455f790b2baaadecd895661f706bc21aeef693280138c3be276927382c",
+   "position": "sentence_start",
+   "state_id": "a83b7968c9bda8c9714c094312ce5c27fd77fc66ef4205b9cc6a2bee00488561"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "173df98eb2dcc09ef41a4cb9df16cde5d464f2626f5d73c51f2b90622ef032e9",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1414,
+   "item": "D0003",
+   "move_id": "be222741a64efa93d49ce9588dddb06b0fd7482c48df7321cc295a1ef4befc33",
+   "position": "sentence_start",
+   "state_id": "ae84e7f783e0e439312f5fe94449381f61b8f81afb86edd46256766ebfee291a"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "07b8da3e14731540228aa35b4d07bda22aa67c05fc747da6801dd509c83ffbae",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 884,
+   "item": "D0004",
+   "move_id": "3b1d6c066d5af4875832a19fe7a69aa90dfec4070b1a81a5975db134d8c16599",
+   "position": "clause_start",
+   "state_id": "6cde1a3af5be6b09909d0640a8249fe3d0aa7565e7bfe377caa66fdf5d5257f5"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "fb6b1a25a4a18a71575ecc1d44b1ab43f0c75d3c7954ea4dffa045f576d286d2",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1408,
+   "item": "D0005",
+   "move_id": "258708973d9857fc6cbba2cec2939c2a7ccc39e9bb4538083415ec1a3379af59",
+   "position": "after_predicate_block",
+   "state_id": "91ab2e6c3c62df51d236bd33b521fd4794d491ba44036b5828a32cceb6db7954"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "5d79886e5a75ce442c1aa320546bad5b5e3a04334e979318a6845569f851d74f",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged",
+    "group_integrity|flagged",
+    "coordination|flagged"
+   ],
+   "input_index": 1543,
+   "item": "D0006",
+   "move_id": "065fb0d0f78741cea42738247679fd104ab907ad2622b168c940638510382655",
+   "position": "sentence_start",
+   "state_id": "bf9961fcef9c88dc0d543602a4d400f46996062a6ce87602994a875295517b4c"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "f056676afd9abb359aa17268096d4d80550cb35d28ac2b358e977a7ef272222e",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2574,
+   "item": "D0007",
+   "move_id": "5f37ed253fed83e7c5d1253926817ca977239c8acfdde24e385cf8fa4f7fa7e7",
+   "position": "clause_start",
+   "state_id": "75d76c3207a46bb62e4dc12ebcf6ad4288d22cb1a1df99a2c53dbc163bbcd0dc"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "7255cf96ae74291b0c30969427c85b32af9a6bbe4fba253f0ae235021873ee61",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1521,
+   "item": "D0008",
+   "move_id": "fecdcd84bb51be2a11a2414d69b3d850291825823cb53c69bb90203763e94283",
+   "position": "sentence_start",
+   "state_id": "eac1e218e8a1a4452ed7dd0dcbb017ddcdbf4ff52a21fb50d0c8505447149558"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "ee9eed1fdb6a2d70adf28bebf0d05adc6f1719693ea32e5072921ca39cf7f856",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1118,
+   "item": "D0009",
+   "move_id": "9e5b945797ecd34c9ca9fbb15ec0fa7e4b899f969187a3c0600fc0c5f5f93e67",
+   "position": "after_predicate_block",
+   "state_id": "c79c07ba71980b346f923a832b6fdecf3af7d21b9a209db144fbf09c03ecbbf9"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "357e9a3b34dbbfc635d9606c1c93b0c25960089f524724dd4fd3339a9749932b",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1785,
+   "item": "D0010",
+   "move_id": "11398d0c34e61b7dff2bd8978623ed1c2c5e25232ee11331214b157f980fac35",
+   "position": "after_predicate_block",
+   "state_id": "dab0bb5bde0d95e785743875f8af84b68e2b65bdfd998aeb7f059341399df20e"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "a173f5a509e8fdd61717e728c4533014a85fe6e3417fd06bcec2ecf519822c8a",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1870,
+   "item": "D0011",
+   "move_id": "a77e79d589a96ef9748799dcd35796a11be5d7c06d2ac606e2b26c1c9762677e",
+   "position": "sentence_start",
+   "state_id": "ed6a2b454738a64299bf67606cd3acfc3457be24c6e74eceb7eaaf66b9b1ad25"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "492f60b50b64ec35b31fe801c9a395f9a3afd82b755d14afde33a699d52a4a54",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1114,
+   "item": "D0012",
+   "move_id": "3d6b47b9e5a78ff6ca161c809f42c9347f1549b5a8505efcd3992d1975275c82",
+   "position": "clause_start",
+   "state_id": "9027ed0d5853b1e78ca9e21032ed133508d836c62d05ecb7c56e01c55348c0b5"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "254afaad1108233fda7bc1ecdcc2ec7950e1420c3ac21edecfefdb89229880fa",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 355,
+   "item": "D0013",
+   "move_id": "b67dfa90b8fae60384d413d019a044b7cc71ffefff4566f629a5733b42d5cf63",
+   "position": "sentence_start",
+   "state_id": "3588c4758a2839cf83be9b81a29ce6b646c285cec6fd5695d979705bb10bcae9"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser",
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "32388d626ebf6da6d2c36d5ca7b5365e21f1636c68a09b101bbec8526118b2be",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 439,
+   "item": "D0014",
+   "move_id": "bc3b0c77fc5298e5e2481c37a7e3b20cdba06b0c1d533d649279aa0288764884",
+   "position": "after_predicate_block",
+   "state_id": "0592d14afd598a3fca9e18d5024278478bc348815358c79fc2621bb37fd0ce64"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "db9959790b205db126de609a6ac219cd063afaa6215ab99f795b723301b096a0",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2826,
+   "item": "D0015",
+   "move_id": "b4c370ba87be613a955ec623f072bc7910b8c3b36c46c90a46b0a9c4aef295e4",
+   "position": "sentence_start",
+   "state_id": "e1c22763d3b6e3322720263466c914caafb7012ea1d8ef6096316947cf9d8840"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "9850ab8b471ac913527fdbab9e4f8a1279dcec61c8904ba3d1bffd8a276aed98",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1602,
+   "item": "D0016",
+   "move_id": "441061447bbb921005c3b85e6b0ab69e981b622a55b90d87242e5385d5d85d79",
+   "position": "clause_start",
+   "state_id": "45808f16d5de3f8c90f50ceba8ae755914aad8e723678cfa37b7409805c5eb15"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "insertion_inside_phrase"
+    ],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "31f72a8c7ff879e63f6d19f2f4775b3369cd6996e0aa8a00a87f427f9bdf11c8",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged",
+    "group_integrity|flagged"
+   ],
+   "input_index": 6,
+   "item": "D0017",
+   "move_id": "11c455ba494509981eeb62faa23750b33e91d8899a1e67a77168e5f672b2b452",
+   "position": "before_head",
+   "state_id": "4d36ac9d8480fddecc45a3b46695887ae8ffb6319dfe04e2af3d00d9d432df36"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "a4bb4f15b963a256a993ad0d97dc1621b8930fc979be68b0c56da036cd329db6",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1925,
+   "item": "D0018",
+   "move_id": "04d8c38e5c9731e505b5b3a8be3ff32f4a885f8d879ae3422b85f56d146dd796",
+   "position": "clause_start",
+   "state_id": "8e3a96123c327bc09a4362ec6dba0f34c31fdfca52980888751209b074a6dfe3"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "2b01a9fbf2563039fab2902e64ee4c3a79bf592ddf254f0ea82bbcfc7086c063",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 51,
+   "item": "D0019",
+   "move_id": "c92d14a4a58d382d5b8e3a66c9e28ffb379655bab13e2217d773b4f865e1a9de",
+   "position": "after_predicate_block",
+   "state_id": "36df2538851f5bccb445b186e08e46a3c691e2942f39223eb6ddc9d4ded6f222"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "09ddd3a6ff18b56006fc98e9a0d6c3d2a75aa600e83374d8e357877de496e186",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 242,
+   "item": "D0020",
+   "move_id": "7eedf9653e3c4a0526f9a8efe3a238455701ffbf336bf3f32344a958e81305ab",
+   "position": "clause_start",
+   "state_id": "48ff317195291fca33acaf3057db7f3efff19308fa5c28a6705c23b482ed998d"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "b5cd7390b229af045eca3fa8e085815df7d8ce5c98df4d2360e9cd8bb53f49a0",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 778,
+   "item": "D0021",
+   "move_id": "3dc33b40d94b78b491796dd5049092171dfecf007a6252121a511f24620f5723",
+   "position": "before_predicate_block",
+   "state_id": "ec6bf31b33a8db9d59a03d1bf3a16b23e65b1ec3ade701abb649c4dae2aebf2f"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "56a54bcffb877a975867cf3ff73a9f87c27a7756dd496779517e59e8a7866f87",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 310,
+   "item": "D0022",
+   "move_id": "8bef65d78092bffb53e7fb5d48ef4d1fc8173daf1a2921132a1f9fc842b4f0b7",
+   "position": "after_predicate_block",
+   "state_id": "8e94829b444610746f06fd2e18368fc49618e2d5ca72a862c3e33eef717127b6"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "gapping"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "3e7c5d8a6a27f77e2b6c31d5bc8addb29ef8b675f26f59392b2b75733763736a",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|flagged"
+   ],
+   "input_index": 1947,
+   "item": "D0023",
+   "move_id": "5f9de75ecb0ed7b518a505b7cf96b521682ba6e50598a7ce172d32163d4bc322",
+   "position": "sentence_start",
+   "state_id": "c45be5a76281478ecc1b0781a525f22a09516802060f799134c9f0e151a25e60"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "5a82016956a086af44e1c36e73cab9bc7b45dfe3022e5416bb03656199e702e5",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2563,
+   "item": "D0024",
+   "move_id": "11c1bb12eb8b5fd46e57d037d8c707c216163beef0353d7f952a0f6e3ae3fa6f",
+   "position": "sentence_start",
+   "state_id": "3e5339e7a72dfc207e61a2847add4c1982ee4ad6596e703d0e2cc4920afe7e06"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "6fef95cec9a3c5d3135e02bb3a6ee322f2ffce28c924acf6ec4316623b456670",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1308,
+   "item": "D0025",
+   "move_id": "1d9865b3d394ef0c9b7f4930591233c2e9d9bdcf6f5466616f9f984d7b440720",
+   "position": "sentence_start",
+   "state_id": "b88b5ddcdb9b8de2ff708e0f225b4f70f4d995ce5053a1725e50db11c73d94f9"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "6694a2fa4ad181578e2809c1225f2cae5df8520cb8e8cccf37e53041b595b32a",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 889,
+   "item": "D0026",
+   "move_id": "2a235a33f6b518372c3a6d034d418a340c7c1635da60166734df388f1b93ecde",
+   "position": "after_predicate_block",
+   "state_id": "4d544a30e861dea2c9fa2edc2e5071bdbfeabc74e700ac9ae8e9e89be8a0a8bb"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "caffc9ab77da1ee3cf84cd59bd62857ac0c66ff1214659caf1b7d98112f94158",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1052,
+   "item": "D0027",
+   "move_id": "16b0697164e91716332b8c5002cf1508070289d8fe411d5615c9092d673c77a0",
+   "position": "after_predicate_block",
+   "state_id": "99662b79fa1194ae599e8db5ef785adf31ec9f0c256b1d838abdc2a2ba7635e1"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "44221aabeefeabb7549876e608ba331e67a8640201201e2dd0fef6dd04a98704",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2524,
+   "item": "D0028",
+   "move_id": "cec8c35980647618cf3985d77a2022b97668ed4a0c6e0bf4acf81235c5a175b2",
+   "position": "sentence_start",
+   "state_id": "d9d87876fddb406b5164819541b14dbf88818dd20e8010116189577350901c61"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "68b64508e4a3ac5c63ff0037de628b9115f0bd2c3f5e4bb18807b68583027469",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2952,
+   "item": "D0029",
+   "move_id": "5bb0d1a0629c22d7fd3621aa9a6751c8623c6d0d7ba4978c182e66fd751e5b79",
+   "position": "sentence_start",
+   "state_id": "7b9a88b4c503979ba21ca31b48e27f262a4d63ff2c321762f987950be7b93df0"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "1303314de327e8a6087235f1612ce0a2ebd9c44fd0a1e668a74dc04386d85e88",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|unflagged"
+   ],
+   "input_index": 3052,
+   "item": "D0030",
+   "move_id": "9bb6797ea75925bea1b2f4d4f9033b0ba161e34e3921f84ac9f7b94d94a1f994",
+   "position": "clause_start",
+   "state_id": "84b3dff294a8a0de0c200139b2974c5967285eadc4c2afe839729b63e53d40ce"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ba69a3dde37bf9cd89a02c29237f26ad9580fab6cc045d21d7836450888f6012",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 724,
+   "item": "D0031",
+   "move_id": "bbd499ff9397a16ca7c0f4e41a3a733f97844a309b1e0ea74de5b549fb6e9e4c",
+   "position": "clause_start",
+   "state_id": "9a4a661f768004765fe7c648e1884053e12ee5dec373f860200313ea579bbe4d"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "c1bba19cd49542e71ca5fcd366956755f07542a64271444b314e58ce421b046e",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 640,
+   "item": "D0032",
+   "move_id": "23f0238e6464b242acfb64a2200478cadeceb05b5b2607269804d678821fcb72",
+   "position": "clause_start",
+   "state_id": "766610647c0ce238208d576dd71520d1c487eb13eee61e62fc8120545950c636"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "insertion_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "5715654e7adcb9b80111ffc45f3689d3379bc05a8ca4c9c8e3b4bb6827869510",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 2591,
+   "item": "D0033",
+   "move_id": "da86193fea5b253cb8a31572a7d06049c016bb8b1b59ed2fe00b8eac6c493974",
+   "position": "clause_start",
+   "state_id": "586d530de913d18a1f7ee969f2d745157827c292eb17ec1b6e804b0e5d9f5279"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "a23fd29c0c3bec23576a85d3f01590433bc89149dda46802885afd47294032ba",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2371,
+   "item": "D0034",
+   "move_id": "5217a90a579c01055b4b322f4535797b0947d1f06cb2a53375bc59b6704cbd10",
+   "position": "before_head",
+   "state_id": "884f0e094860066185e04016242399fd16e540ddb8e283c35fb6d8c3dfa3268e"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "9c80bb57139d11d20ff02cc3727572bb4e9ea069f528627635a3935d175040e9",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2445,
+   "item": "D0035",
+   "move_id": "d4a0d206d953398474d001594a2201646183abc2e9076f5b6a490419e1d1e24f",
+   "position": "after_predicate_block",
+   "state_id": "380b8baa25da2281216e7fea33463c04425ba0699a158a4f61d92ae9ae231333"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "d227f5ee9307ec9aba8ff0bf8d62093f7a44716a9cf70b5780b2fb079b935052",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2759,
+   "item": "D0036",
+   "move_id": "e1726718ffc87874252594491709bf516e78d91263e1745e54327b2825b1ca09",
+   "position": "after_predicate_block",
+   "state_id": "3b899b258baea62b1b72e1f56d971e6ad1d0b32f58187da59981fb715c35ac1a"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "82bf28c316878914a95ed189102b8ff8188837bc14181578facab190d8fbbaeb",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 551,
+   "item": "D0037",
+   "move_id": "a48f570d294e40645060957655454db509165ae9b56d3077407b47bc38e1ee39",
+   "position": "after_predicate_block",
+   "state_id": "6a72030678e152c40f735914ea040530e89218a3a9774a91cd506f39ba6e40c2"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "cbc68bd0722b0a806409a7d2f5f6891a1d463a34906801e106dda61695fae457",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 1775,
+   "item": "D0038",
+   "move_id": "07a5d65c11c50f5f2be4bcd9ec82dcb814d0025c251eab78a37f1b6330dd033c",
+   "position": "sentence_start",
+   "state_id": "3ad38ba0ecdfe557469834e7c4aa31454dc399ef7c1a58025de4c84ce9dc7213"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "96daa9fb983ce833bdd8587e8bb71b115588387fca6c97664c0f49c469f9d6bf",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1769,
+   "item": "D0039",
+   "move_id": "5265ffabc71de820919f124aaf15994d712389b3eedfb02aee39d7cb603404c5",
+   "position": "sentence_start",
+   "state_id": "ac0b66a3ef487bee604c0025ac2793e3249a9e38838bf34324c9399749e51c34"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "eca0f5ae8a3260bd250048c53a361f2992c6d145b1e562ea4aae00e23d515952",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2388,
+   "item": "D0040",
+   "move_id": "6f3c4a929a8e9332cb30383286a9d03abfd95e5e7c47be6b6fde2345342e9132",
+   "position": "after_predicate_block",
+   "state_id": "d16d1e37d51352d8eaf8febbc1c03366fb61cae39c3bb4d9493327dfdef6b445"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "2f0f24ff4d458ca76ab11b09525ef93b1834f43cb34c6ec22e95141579300269",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 1250,
+   "item": "D0041",
+   "move_id": "b3d17a4df5224554c54501457ab48266a5255c5a16358ae97f1310a5bb2789a3",
+   "position": "sentence_start",
+   "state_id": "6338afca8b8424109d7faab26c06c8dde0d9e6fcb519cc3652fdd49da7cb79a7"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "39afed23409c464e956486b1c7e99cdd1d7401418821d5c55b074daf6b198d87",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2755,
+   "item": "D0042",
+   "move_id": "0ba3fa38fa2bb63df6257b140625eafa4d93e24dc00383d8c6ff23d9ee468120",
+   "position": "after_predicate_block",
+   "state_id": "5e577e2bb2a9098f30c548591fe05af8ab81892c7c9a439d0c9111604703a287"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "6e30447add5faffdd7f35a39b71774291aecf6657c2c024784a9da4e55bd35d3",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 745,
+   "item": "D0043",
+   "move_id": "0f99d740ba97a33ebbc62e2d3f897f24943e77c3eb078179e9ce20efa95bbaf2",
+   "position": "sentence_start",
+   "state_id": "195410872065d60ceb110b9ecce5fe062aea1cca7574f1671fb6bb9f14d7bec4"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "insertion_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "58bbfb3369268247920fd7bd6e58d62976eea047f962a205ec3054dbb1bdfb6f",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 1230,
+   "item": "D0044",
+   "move_id": "f194a9d6cd28b00f1c10c6871027ce1e3ffcae3f49dfb5f82d9cb16d9fd1aee5",
+   "position": "before_predicate_block",
+   "state_id": "9a4687c508910384740df316252f6670e3185574bff63fc27af689c821eced87"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ac4a859e56f0025c27f6cbd7d05b925ae828a4c0ed67569fdfd3a593f36bd494",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2853,
+   "item": "D0045",
+   "move_id": "78eff706d07d70e2e4186637831b07793711df4eec7c34cb0c54e8d3b353d751",
+   "position": "clause_start",
+   "state_id": "623300dd8bb3addbbcec1c7e046e6202b7ec5f4e2a54fc15e01b159354dc281e"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "gapping"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "b737253d0fb7522ad64e1e0215f1d2d08360a61233041bc73f96271120fd6460",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 266,
+   "item": "D0046",
+   "move_id": "35bfeae9450fbf0a40a5a4a28cca83cfdf53cb32bb35ade8088949d200cb6cb0",
+   "position": "sentence_start",
+   "state_id": "c831ac7e606c38bdd897871764b9abf102e11af61b2da76279d155cef59e86a0"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "019c23fdab25390768d21034bf7dc4d92769e32c23e4627a7db8a71dedbb77ac",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2494,
+   "item": "D0047",
+   "move_id": "a30e541331af1c51127374b1726a10364e6be23d822dea5c8d5efe75109b866e",
+   "position": "before_head",
+   "state_id": "dc13c8a0093306bbda064a0c5495767de7effcb4c2ad4dc99ee4e515e9c627e6"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "943290b740707c7f33a04961c3318d8257023ebcb58266949e42d81c3237f7f4",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1069,
+   "item": "D0048",
+   "move_id": "bdb9488ac75b2b7bd9a44cbd9355c177441d00bfd2805524444caa3b59d2a1be",
+   "position": "after_predicate_block",
+   "state_id": "eabb0492595adac209164ea055d474c046191dd6493bff6741d6861bde47736b"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "86aea0dcce22c2a24bfb5904b4ffa15ddf25380a4f7f6ac328f80095011195c2",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged",
+    "coordination|flagged"
+   ],
+   "input_index": 1317,
+   "item": "D0049",
+   "move_id": "63c95cdcfcbd97d895345f871e8951a1b31bf624ab2bb93c9b0924053d146e12",
+   "position": "after_predicate_block",
+   "state_id": "6a5318d9018afd641fe0ed799b70be1e6fdf7fae4249e42f126addb2aad3fe51"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser",
+     "host_event_noun",
+     "host_nonfinite"
+    ]
+   },
+   "context_cluster": "d10d1005f948c7739ea644f36e45fc9a75261b4673b27020e70908f80da9ab24",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 770,
+   "item": "D0050",
+   "move_id": "8a50e6c2ed2e5cc026a3fc33218210f682fda4b3a3551e870ef9aee5f677059c",
+   "position": "sentence_start",
+   "state_id": "e6cae7178e8d3073072ba03b831e850380e0e8a9e3082d2d23e5ecfa09cb2611"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "77f98d8f9785b8860c545cbeab3f3dbe70ef6a013cc641fc8dbcb952fc4b0569",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 938,
+   "item": "D0051",
+   "move_id": "02d2ae8235fa53266a4ac46b66c5e5282950d30f269a1e0ece34ab21444c077a",
+   "position": "after_predicate_block",
+   "state_id": "67babf8c2a30b44a15f2441b8f1af106372a7b8802fd2235356675af6222df3f"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "011e9296d52453f848e94d20b72b277f90a1b4dbd91da8811d866eeebbaaa46d",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1992,
+   "item": "D0052",
+   "move_id": "1aa3d8402ffcb338ea3fd0026734ad6637fc3c96fdbbb56400b5bd3bcfdf6532",
+   "position": "before_head",
+   "state_id": "c3c6fc671691f5216bfedc5be9119f419a16156a9273654957b98a202334494e"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "a8e6ff7f526a8b78e16bca5ffe0f15effebf2cc752881af4255b4b843f4e45e3",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 576,
+   "item": "D0053",
+   "move_id": "8feb39931fa803f7d88c4819e12ebbc2e73c9b7baeccc893bdf03d29fe575675",
+   "position": "clause_start",
+   "state_id": "97dc898213e773c5d4bcaa16d53e5d18c2172bf0ed871d08ca8f23190ce90b25"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "027dd28b8ca6e99d9bbe79d0c90668c3a8368dbb683f26529d8e40963a2111cc",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1226,
+   "item": "D0054",
+   "move_id": "f089e02e48934809762027f3188e530acd56b7664a09f6d0664dda01a419ee57",
+   "position": "clause_start",
+   "state_id": "1e0d602b1ac2c3e3c853dec7d844579d8fc19872efd15e8796772ce4cdfc3321"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "2fb5348e6f66a565dd60c3f5a80aa3ed4ddad153db1f0d3da72e241d71e756a9",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2339,
+   "item": "D0055",
+   "move_id": "0caaa5eaf9b0ad801e7e4e66c5267439b135a028b892cb8bda1c33852601cd9e",
+   "position": "sentence_start",
+   "state_id": "d1838e7bc77d49baaf3bf4e4a8a5f0bfb587c495c0cff7d007f2d573627279c1"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "240cf15389726e968bd3de1f45c502095f479cdf2415f963140ed87aa3a21d7a",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 3079,
+   "item": "D0056",
+   "move_id": "b289e45ff173161d7f810edad98e56ce5b9271bf22282f25b204dbc510ae93cc",
+   "position": "sentence_start",
+   "state_id": "4ce266781c0dd2cab1fcdad83388bec0ae29127a739257bfb1e8883f6f56d635"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "b4e0b85db9d148c9a9f55c6f0fc47a68fcae4d51c38b99b69a41fd75e4ef9205",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 3104,
+   "item": "D0057",
+   "move_id": "fa2b8d11bf42d55f5c6806178b13075e09738f6f3614f44c240fc9a3ce3b1cb3",
+   "position": "clause_start",
+   "state_id": "d9e3d0848f0bda7619de2386573bb6fdd8fe0a78ee826402c2bd60a54535ac53"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "0104ed39fcaea657b682fd344ca06e61644f46cd87145907c67dd78d61b1cccb",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1406,
+   "item": "D0058",
+   "move_id": "fa62b976e1e9df0d506c9c1cb32297971074f7023dd2e64d817f4e62c5a82cef",
+   "position": "before_head",
+   "state_id": "d1854b78783e2aa46eec5a1dba72681d797db0d0eff569ebc09643bbde1328e3"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "9d4d6959461118b6a9e50d7a583ff2605d0ae13322a329df61f413b33d7b7aa9",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2259,
+   "item": "D0059",
+   "move_id": "c8eb8b473b42fb25445dbe2513e4804dd502d863bdcc6b2ff2135270225c19e1",
+   "position": "sentence_start",
+   "state_id": "d78c5170f945f6606cc8c06d69b76522cde1590dee51cc4a73efeae302ed0b70"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "10e852051477c0d22e0816e5f917401e46639b481a0f76219565e045a37f887e",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|flagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1247,
+   "item": "D0060",
+   "move_id": "4fb7ad3f51977df0ccbb26a9bc0c039eb4f58ea53ec150ed7957c58a3a11de04",
+   "position": "sentence_start",
+   "state_id": "cfe88c53f1be99a67fe8ca6260522e705fe91590106f0ececd385c5a99522034"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "a03f8d8d0cee90ab60425c2f99089ad345a830bf2e99ec023f89e732633d037d",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 210,
+   "item": "D0061",
+   "move_id": "0ea549a53b9665a9250f1c3d036f9e14902a117384b559a509e8e3302a93b878",
+   "position": "before_predicate_block",
+   "state_id": "dc97de1f3a9ffe9af9aeeec9e51f3d87d2bd5ece40f50155fbdca90c50558d5b"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "e1b8cfee725a1cb4905884c0f7f46923e9c26094b4fad26d5e0907a8eaaefeab",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 871,
+   "item": "D0062",
+   "move_id": "649f3ca044301aff156519c39fc383770f6ccdcdd1e16cfc4f17347881d59e2c",
+   "position": "before_predicate_block",
+   "state_id": "574e11035c9a99b740c3f2798e0c27b702007bd75438e6a4149dd03540f208db"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "247158a6949ccc34b0cd632b55a8e6d7d1d2fb1071c8bf2d26b3420170ee1a03",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 2836,
+   "item": "D0063",
+   "move_id": "ee444275ca3cb987d5102e24d87b0dced54a44d4775243994a7d8d9fc533c894",
+   "position": "clause_start",
+   "state_id": "352e107bb9413a8aa61cd641fb7090708c550ab4ecc709fbb296a0354c894c1b"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "fb287e13fc399328bf43c600d5a0ff933b030a76d9a1de8bee43c467f04a1e52",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 658,
+   "item": "D0064",
+   "move_id": "de81eee0cbc166a538f75d10a1b2a346c8cf2101c711c79882f14016f1f2321f",
+   "position": "before_head",
+   "state_id": "db63bc12d66b59a4f45b985d88fd03c7257b818863bff7dd3e9e4a144e58a139"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ba4e32848c67284596c8235c2e7571e837cf247ec069c2605e9e61a7b61de325",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1378,
+   "item": "D0065",
+   "move_id": "bf073d4352f60770254877d4b7d99e00369af8f33e751c22cddc09e97876fdb8",
+   "position": "clause_start",
+   "state_id": "a1facf67c0d03f3d0095aff873a1f25e63736343fe344211b80c0ae569369564"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "c1e4367175e24868fcc31d8a520d70dfbda551265b7747cad9f55cc0f8087a08",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2312,
+   "item": "D0066",
+   "move_id": "762fe820d5203d7053768977bc11c2293fc15f7ece5d9256dcafe65652032551",
+   "position": "clause_start",
+   "state_id": "00bf40f3b32504a98e985c95f84355a4dad3aa5be7e5d592050473e3ed19ff94"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "77567c27bf0c53087229f1ffdddd906e1d48577b5f7b36ae336791de532e6eb3",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1645,
+   "item": "D0067",
+   "move_id": "f5f4ac4a99bd67d6bd99748d92115c9bdb5ee714f69cdb408f8ec4a9bdfc9434",
+   "position": "sentence_start",
+   "state_id": "3ad870c7a9a200482a333fac210adfaba207702b7523b7a562f8f60770b7b5f1"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_nonfinite"
+    ]
+   },
+   "context_cluster": "f274c83d54971772d3be025de7f10542146cb4da7ffaf8d2c524302eef169a62",
+   "family": "adverbial_clause_swap",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 398,
+   "item": "D0068",
+   "move_id": "8208d473e58d53e712a3bc3c1fac0f4df5a891d4c9927826c098df796593ee14",
+   "position": "clause_swap",
+   "state_id": "c8aad8f89ea9a5b3c1308aef5cde8c8346e83ca43db96834cb99d0943f9d4206"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "646530de540765a39fd46268ee82b7e8e940535dde712dc7157ed8ffdbd42698",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2420,
+   "item": "D0069",
+   "move_id": "1f59e463d9f4fcd594369777aefce290d903c9aec7a3b115edff252429bb8633",
+   "position": "after_predicate_block",
+   "state_id": "8059e4182b64616cc83fa851db9548429d15c3d955598ef3993085aea78a160d"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "daa199cfa04ee02e088d3d6f599c7a2c7abc40eee51c16b672482eb14d4cc1dc",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1177,
+   "item": "D0070",
+   "move_id": "efaacfb5d713eae73750128dcec9e3d5071f44956928ee9d165f6e4d7227ed39",
+   "position": "before_head",
+   "state_id": "070833f910b889c8af769687664373431a1f441165acaf4ec0e1e81c27e80ce0"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "c3e2a159e8b220d3a1f7b132fffc34f936c63ade9d14598f0e23ead2dd8c31b6",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 396,
+   "item": "D0071",
+   "move_id": "8185d521d1cb9204f8269c47c8b9fe19cd02174d71114ec3630df4be0291ce49",
+   "position": "sentence_start",
+   "state_id": "ebb65921df90320f7c97a53321f4dff46fe30b788e5470361a41ce211220ed56"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "29f87dc606082d9a53708ef4ce204cc40bbc277f41d136d0c5b37fbad038f58f",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1996,
+   "item": "D0072",
+   "move_id": "b1cc1583ece6d8a56a1c3bd9dd26f1a94c23ba242e175ff80cc17ff66067819a",
+   "position": "after_predicate_block",
+   "state_id": "8da924336c22fa410080508d40e104654d4819ec6d15af5e3b57e7135537622e"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "1303314de327e8a6087235f1612ce0a2ebd9c44fd0a1e668a74dc04386d85e88",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|flagged"
+   ],
+   "input_index": 3052,
+   "item": "D0073",
+   "move_id": "35bdfd865c0fe2bd6fc4d0bc3597af45ea570ef331c8f239e52c1b30d2e75f9e",
+   "position": "clause_start",
+   "state_id": "a3301fc7246995ac80b128273cf595108e1d7bae84dfd3b3b4e7bf54f27801de"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "d20f661e578fd7c12fa9bdbd5fb7640d84d775d7150867c211876dd166301188",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2298,
+   "item": "D0074",
+   "move_id": "2547f8d9ee6dd26ce673461b29d587f1e8b7f3fa5dce04dccec2e4c4f1028552",
+   "position": "sentence_start",
+   "state_id": "62bb4b70815657cbd9f120cad39b7b944537f57545276997bf652bada9aea715"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ab917a93aaa429ae634d23da8235ef89bad99098a70bf99fff79ac16d676fdc6",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1362,
+   "item": "D0075",
+   "move_id": "cbdb29b9bdc8fb93c46a6620d21e5c2ce574b761a2eac916bbbb053438043d29",
+   "position": "sentence_start",
+   "state_id": "5cdf5d87ed1b40ef62d68bac700f48c7f2405cbb73c0c08d1eb41daefc0f17c7"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "99c106c546f0e0748fe14961f01140ceb2daf1f2c1808f72862269afbfc30a84",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1523,
+   "item": "D0076",
+   "move_id": "ace0ddadd94caf1e545183b34263e700729c56648b0d998492ab8b158cb648ef",
+   "position": "clause_start",
+   "state_id": "5f0208b122e10a8c55e5da2709f3b11133f1dda26e371107069572b9ecf23b4b"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser",
+     "host_event_noun",
+     "host_nonfinite"
+    ]
+   },
+   "context_cluster": "6827e8886d3d9bdbe1f21a24121fad4e9067048a09fa2a4c3440792357ec34bc",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2505,
+   "item": "D0077",
+   "move_id": "2116f7e24ae9bf6a00d5fe3ee614748f9736efbe9f2baf83410ff04ffcdbb74d",
+   "position": "sentence_start",
+   "state_id": "d5a09ea14d936a0a81df40ca8798dda69c3ffe0f1e854e296c964ac53fa2e1f0"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "55affe32eda308cfb0b48132be9e90eecadae0162aedd8b79f8a533d308bc377",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 472,
+   "item": "D0078",
+   "move_id": "dde5a6d1c9cd0efe3827bb6620598ff07ee500dfbf5148452a757317085f81cc",
+   "position": "after_predicate_block",
+   "state_id": "8b3a87e4c3e4731ac57eb3848411ce8ec9a25b914099b59db27573f68edf6d37"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "3bbe58120259f37b3da8d0077f4320bceed8042aac817e3f67312aadfe77e2f3",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1739,
+   "item": "D0079",
+   "move_id": "54059c5a6bac04904d61c1019dd55f61f3e845f86fec4dc4bf32675429713a18",
+   "position": "before_predicate_block",
+   "state_id": "b1db5bd52b8ed6e6a35eb9eef36fbc380586171f91a55cf5013884f9616dd229"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "4de86d233ca62b32d9415ea924c4ea5cb400c85bc0a7b32b292c1991a5ae0491",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|unflagged"
+   ],
+   "input_index": 2086,
+   "item": "D0080",
+   "move_id": "cb9aa0a0f84ff821aad1ffdb662c0331b3db1c298b25170c5108bc1f7f80fc5d",
+   "position": "sentence_start",
+   "state_id": "26da6d4de6d78eae3364610602b1238bef840c0e1cc43e516072ced5b6b91cd0"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "1a87e5f6af4fdc811ed639db7d2ae04bfc6f7862658b067788a94c9600438e73",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 870,
+   "item": "D0081",
+   "move_id": "b8d77b5d7efce4a75381445913bde0ba87fb1a8bb4647609d458af8f53410f8c",
+   "position": "clause_start",
+   "state_id": "6bcbbd0863b7047c2d842d5392df07059327b4dc4e9dea2d3402146715159a51"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "01ecf2dd7ea34b0438bfcb55e7a90a15bf69774957b4929ee04999ced4c89552",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged",
+    "group_integrity|flagged"
+   ],
+   "input_index": 1274,
+   "item": "D0082",
+   "move_id": "e6fa6bcad01b20fb56c10daf5ee18cb56e4661c51eb9c618035ba7d8d726661f",
+   "position": "before_head",
+   "state_id": "bbfdca249b18b6691a63bc04939497511c204aa5ac83f1ddf96712a67414d0d1"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "f8be191cb52d1ade4097978953275ac7e20410df720ca54bad299d9149727651",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1953,
+   "item": "D0083",
+   "move_id": "53e05c6a70425a26db64e927039b223b14355affccbb9f15c1323b17ef3dd174",
+   "position": "after_predicate_block",
+   "state_id": "f9a3626c340f4329a0768fd9fd2cf9a245fb420bd1397c6efb4e408ebed3d786"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "3e18f29c98c8d6e60ea05fc5ec4e718ecb3683748db2f17e8b891d8fa3cf4b6b",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|unflagged"
+   ],
+   "input_index": 80,
+   "item": "D0084",
+   "move_id": "ec07c229f4d432f451e686881139e6a9642a764c5f2f6c2b9d8b35d6a5bc8bd0",
+   "position": "before_predicate_block",
+   "state_id": "8ffbf8b4fb26f308a5e0e6979bf945cb4a176c9fc698c87fd1e4a60af31fad51"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "321943eb0e02f1ab4bb89e9a0a629b3075cf49a1c50c6825dc62046bb0202353",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2967,
+   "item": "D0085",
+   "move_id": "5d60b49b5699d98affe845a1ec748b46c083856c12b77677f7e4b0ab28de410a",
+   "position": "after_predicate_block",
+   "state_id": "dbcb629df89f6421f29b2475dfb53ffa6bc33f60cf3f6490b9540d31624b59dc"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "f8be191cb52d1ade4097978953275ac7e20410df720ca54bad299d9149727651",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1953,
+   "item": "D0086",
+   "move_id": "5098e92edc48232d7fe977880a28fedfbbe43f140d3dab97e5ea78cb0c5679d5",
+   "position": "after_predicate_block",
+   "state_id": "692ff64e10e07cacfbd9781569cdee20f7564acd2c7007aad5cc09f15c643c44"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "b6bdea58e6d350b4f79aa49fcf43f29a145a565e4f5f8ffb8351947a21e9068d",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1110,
+   "item": "D0087",
+   "move_id": "0b05dbd2659f062687af20df995f5f607b18710b294c4240a911cde9e0e5a3e3",
+   "position": "after_predicate_block",
+   "state_id": "a19a411bae6869d388f298ffc9c73c2ea789427afc3fcdeffb271fee901cc1d5"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "bb7af4b3dac8c88685d0312e719d68b12d671d2475980e59784e153106309a64",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 3107,
+   "item": "D0088",
+   "move_id": "fe3394e040f36f2d9d8b4a106ce5a2ca15427bb1fdf7a65e2ef8f8af59efe622",
+   "position": "before_predicate_block",
+   "state_id": "0bda18213775dd359d1292da37861abe023c18a03820106fcb62ebfd4567e10f"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "734fa2d27815bf439117961d0b11ca1b2b6712d8268e0556227d41d50be45401",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1137,
+   "item": "D0089",
+   "move_id": "320b9605ffa8ae41fd6205576897cee886e9f9015219b44118c0b9942994a642",
+   "position": "clause_start",
+   "state_id": "7432c97af54bf50eef3afc83a4fd8616814cf49a314cc1e6660c066a7dd77db9"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "insertion_inside_phrase",
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "77567c27bf0c53087229f1ffdddd906e1d48577b5f7b36ae336791de532e6eb3",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 1645,
+   "item": "D0090",
+   "move_id": "f43b06b87850128b8586b356d9b0a8318a00cc3a777c5b73bfd65008fbf15dc4",
+   "position": "after_predicate_block",
+   "state_id": "0398bac9156d3b32b3d3f17f8e23fe95206172d763d7b8caf68d0d4d340d66e0"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "3e18f29c98c8d6e60ea05fc5ec4e718ecb3683748db2f17e8b891d8fa3cf4b6b",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|flagged"
+   ],
+   "input_index": 80,
+   "item": "D0091",
+   "move_id": "0af79d1fdaac81339872e3d8fe3146ccb288f2dbf0abef2da58ee5cd96712ec7",
+   "position": "after_predicate_block",
+   "state_id": "9b03985896d1b503b9086389c1badf804626064357e4703c92f99197b3b9f15a"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "5273f9e8e7b535d1b9b25726642d85a7aa3d0ed37eb159cc21f14e56b4ffb08b",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2137,
+   "item": "D0092",
+   "move_id": "0237da0d87bf3c8bdc6df651b1ba007c9b5a844f51749f0429b9a06a743a0bf0",
+   "position": "sentence_start",
+   "state_id": "791c031b629c3c94873859120c078f07ee39bac8eb883e2b79ef1ebd216b4c0c"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "c89998026c497e7c21492133bc6066158974fbfff9b82c62575a60e281d7b879",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1926,
+   "item": "D0093",
+   "move_id": "c4625ed0c227c7411169efaeb1f3c57562a524922e9d852adf9a5e7060edeb34",
+   "position": "sentence_start",
+   "state_id": "e92686e5528570f662f24c4450e5b768a432c8a3e8a98a261dca37cb72bc294b"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "0b1591647d0606d7fe68131e152aeafaa8c88ba5811644971e733bf9fe8b8c34",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2541,
+   "item": "D0094",
+   "move_id": "f605dc33c56b2cba07e98eab45904b307d6097a8a6034bf43a5be0b04c6f395e",
+   "position": "sentence_start",
+   "state_id": "9bc1a64685d4c82bc24b1907daf2ed418ae794463afced06907ec042d3517993"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "23373828b4778ab1f220fd6fede62bf0eaa57d256d2aa4f021484fbd263dac2c",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 190,
+   "item": "D0095",
+   "move_id": "29e89ccbe752491ce08a6d8ed3350fc53f40e6f1cb1ed76342ee646e67da0537",
+   "position": "after_predicate_block",
+   "state_id": "c6fde81525c66332e334cf6a9e143ec984915b4cb731c6b4d0857835cac3af5b"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "6053f2027c47c13138188c72426bfc657a6f070b1f9b5298a5e115eceb0496ab",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2369,
+   "item": "D0096",
+   "move_id": "09cd8cf225ea2c838530a1008744362d15422ef2b97ecf2eea0d2f0f11bf6c53",
+   "position": "clause_start",
+   "state_id": "da79211773f03a66db49366e21b47c5d90531786cf88f4c5bcf5865227157043"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "gapping"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "b3b4dc4bc9c357097085dbfabda38d73c6f7e208c874d5f518b156171d004925",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2232,
+   "item": "D0097",
+   "move_id": "97250942b3a02296b0e1929172f584859378e6147bee19b89483312d022561ce",
+   "position": "sentence_start",
+   "state_id": "40ba96f617881754d1f12e0910b3ddd2eb18332bb178b55d232986ae0f872a80"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "4b870cba6ebf3bc4fada60dda5a86dc891b8872e042188a93629239256f6a04a",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 999,
+   "item": "D0098",
+   "move_id": "c973619a27d0baac303f08c48f1159db4797ed834fb41870f02815e1dd8a60bc",
+   "position": "after_predicate_block",
+   "state_id": "eeaf7e28a90851a0fcadec2d92a264aa25fbc1ba074b1efa53d5ac4b1a47d9db"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "042a123a42174a5acf7e10d2bf14c12af708a5126a2f594544e1eba8486d0f4a",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2377,
+   "item": "D0099",
+   "move_id": "1ca6c485b87c7f74cd8539f707dfb09f9998469b41aa7c9a48977165077f5bcb",
+   "position": "after_predicate_block",
+   "state_id": "fb1e82f4ae263ed6f163e1964a4cfbc73953b231e1f15224be74f8b853445972"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "cf88340985390635257e68df0044213e6f703acce73f02c63450a6d4d2f567c0",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2829,
+   "item": "D0100",
+   "move_id": "c80c98c38f42145bea9b1f2cdf8a6af40113e58ace9d8a939c29df479b09fde1",
+   "position": "clause_start",
+   "state_id": "bfef1a96958d4756d876f9dbcf9ed773eddb1efc9bf7143f2e69c27d5277af27"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "2a0e2c5a9601063dab288ea2667191bcbc1b33b876685261129258ef30af9d59",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|flagged"
+   ],
+   "input_index": 2579,
+   "item": "D0101",
+   "move_id": "fdf95b8c45616956d1723d2efc03ea3f1e37fa7625cca981a977a7e42f9fc8de",
+   "position": "before_predicate_block",
+   "state_id": "708cfa35a143c707b6e8f5638c5c3a57d547d263cd288c41157874cd6092fb16"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "019c23fdab25390768d21034bf7dc4d92769e32c23e4627a7db8a71dedbb77ac",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2494,
+   "item": "D0102",
+   "move_id": "3a634d45a5cd99a200bc9ea8384b34498e2f491a39f7bfab5a9f0d6ce96018e9",
+   "position": "before_predicate_block",
+   "state_id": "98227768d54f202aaf570fe006807d797d908fb09eeeebf871c93127e5bd0832"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ee5f9cf97149ab0bef3ee6a2cb1cd45b041b366ae7ba85165483c84631777f5b",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2183,
+   "item": "D0103",
+   "move_id": "4427da6de15d120b5b6289bd726cfbb3e7df6f26d12a044aa529f437d0ea9813",
+   "position": "clause_start",
+   "state_id": "d8c52a9d2c6888076fe38f50569f9d3c197c3981ac91df3859360b43613498c4"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "7038ca7f81c465fc5e821b7f1468a29640979e8503d8614c695b78aa9335582d",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 237,
+   "item": "D0104",
+   "move_id": "ba78fc0481aee7535105bac22e15757c1e90bc5550ba90c09155c186f1684d4d",
+   "position": "clause_start",
+   "state_id": "bef242ed6abc88bd328bf61e11eb63ea4380e12273b01e1b9c3742e0634e4ffd"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "fe8a0b161b4e2969eb5b367c923709118d2064bf52e7127b5172a8a8b407612c",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1544,
+   "item": "D0105",
+   "move_id": "89d7d5f782baee369a63fcb9828e36a5f60ff88da72a15bc56b77f2334008610",
+   "position": "clause_start",
+   "state_id": "08506acf4e949f408e8358a89005075e48945477d9acc8e924317f8c6773be4b"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser",
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "d72a5e87b3325150c09147d143ab31622f060811f4cd03611ce176faed84f1e8",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2132,
+   "item": "D0106",
+   "move_id": "ef37ee9632fffa45bae9b6837ebdd4bfc5b169df843f9226750d3c31323a3502",
+   "position": "after_predicate_block",
+   "state_id": "58e9faf3141714cf50874833318081c56fd6ca74e699136e0c040a8ae1cbba43"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ec6ccaa34752c320f9dcc33d33a0761505dfefe9f868a97db2569d64c8081f39",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 618,
+   "item": "D0107",
+   "move_id": "d36d126b538d50d624cede5264cd8ae51ff8575579491d39590311df4e01b0cc",
+   "position": "before_head",
+   "state_id": "65cecd6485fb3a93da7dc01bef7d29e7dde83048d431ed45193d4f882f0dc538"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "gapping"
+    ],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "30af541542b8c8fb08030adcab04f34e2bafccf34a25d57a90df292771f56a56",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged",
+    "group_integrity|flagged",
+    "coordination|flagged"
+   ],
+   "input_index": 759,
+   "item": "D0108",
+   "move_id": "b0aeaea669278ebf01716eab1ce5cd7a66eac9331b0cdd19775e49066ff5a88e",
+   "position": "after_predicate_block",
+   "state_id": "e87d98dbbf5451d5601052cb4ad9d0ba5b9172c3e10cc3d7f26442ab7ca2d999"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser",
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "2663a512b6847f94eded47340ed82452ced91b3b35d046ed79b81640fd7ac057",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 3024,
+   "item": "D0109",
+   "move_id": "3baa6f56db0279ae1d2814f00734c41b7ec49e4de6a00be86f80c82671cc23eb",
+   "position": "after_predicate_block",
+   "state_id": "547b9bb432c0647f694528e890f498dd0b71c71db89c4e99f88a79f083947eb9"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "2c4a57d86df523497e271b28888080c78526054b90c07b94f8c1569abf78fe1c",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2243,
+   "item": "D0110",
+   "move_id": "52aee2457ea77742e006e96ffc9c8585da08d57c9abe71e83ae50153668f5eb2",
+   "position": "after_predicate_block",
+   "state_id": "b215ee4afec8f58588315ff127a93db062144eaf0be0ee89cba11eb8da17a633"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "9f5050f5c2a05460436ef6741c660f19ae6b9e2efe28367f0c98f49707a13db0",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1050,
+   "item": "D0111",
+   "move_id": "4a6399075900da9f2b099d58b1e88dc1b521954b65ee212670350b503334a6be",
+   "position": "before_predicate_block",
+   "state_id": "32cd7c6441c0a6bd13b1909e4a04378c4287fccfc60dc17f19c79dabd3ba6630"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "1a701cc70138d9990c005df6cee563cdee4251a7787449cd210f7a1532136292",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 267,
+   "item": "D0112",
+   "move_id": "d3222b7a95539a784e0a0c5681d1e16c3d56957f71ce4bfa4099b120aac0d501",
+   "position": "sentence_start",
+   "state_id": "3192b10b97bf8ba0534f7a7868522a6356794014d13d8f9527e6621fd3d18fa4"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "6915a3fda4c2c72c8a343ccb8b07f28c26dee9756c2ae0a59a527eb5a0ff4ae8",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2679,
+   "item": "D0113",
+   "move_id": "30e77fd16c87634a73e3d47833f51d66dfe2dc405085c8133aa45256c261d0ba",
+   "position": "before_predicate_block",
+   "state_id": "26945a818c05de850ce89d3bb96db7cd45bfaf531003972079d9a63e547650c8"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "01ad3341387845e37246dc2932580737e575b0524daa99bf4ff4350fdabeef6f",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1273,
+   "item": "D0114",
+   "move_id": "d3f9e7ca5e8c0027b2e7a7b6cbe4bb910cf6b4582a0dcffbbca3b57f45258688",
+   "position": "sentence_start",
+   "state_id": "a1c25af54bda3ff2efe7db807aabae3615761da5f4b42dea42d5c529b765f06c"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "6b3b9fe8ac416f14d707a596e6c238c6073093dbdd0a45adc5bb5cc45272e830",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 506,
+   "item": "D0115",
+   "move_id": "bcbea7cafec882d621868f055356792914f7bd19e92456e5430d09317d2ced64",
+   "position": "before_head",
+   "state_id": "c3e159f51ff509f9f01705f589014b1a4634a1632b06503ed7ff4a0a3fceb839"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "c42840aa7a0a8a19784b680d646913656c1c66e4e5d6bbf0eda986cf4cd23865",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 3065,
+   "item": "D0116",
+   "move_id": "72c2083a170a592651849e13f9ad850a80e9d26cc483adc20165aa645618abb5",
+   "position": "clause_start",
+   "state_id": "fbfa3a0da951d886f32cbc10ffcdafaa1e6bd46b8e5235a153a2c54dca1d01ff"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "f3c9ed81fcb811efe30cc73a7ea05f8a2bc0623e0dfb628af52087750d083f76",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 207,
+   "item": "D0117",
+   "move_id": "c6c58254007a9e265d810c8c269f400380b105a572192e57e29179df20c4cbea",
+   "position": "after_predicate_block",
+   "state_id": "250f11c0d4859502ed782abd17553b4816cccbd4607d54859736c7f6b993aaa7"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "ab4dc8b8f35eeba3353c5dd199364892475b1144d9ad35f111dcc0dc3a760471",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2365,
+   "item": "D0118",
+   "move_id": "9f761c3a7639fa637160b25f8a4199293391e6201dfced9024bd4c6a16e69bc5",
+   "position": "before_predicate_block",
+   "state_id": "c4a182f02cf89df2b27de6946a11d4d37d4b310d855d3a786b8e123f0aa449a8"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "8b2bcc897dc1b05abdcbb9721dfeb3da556442657dc6a78bcb2c71d10094e826",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1924,
+   "item": "D0119",
+   "move_id": "38bc8769c922ebb71ef113a12893b36ccc6db0e4817867ffea46ac2385426d6e",
+   "position": "sentence_start",
+   "state_id": "c8f0ff4d88328bf0f63c01963ef4e296959e6ccf952e821c2ef81fa951dc78cd"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "33213cecf7efa43b6770c50dbf26ddd462aaa612495eef4fcd9247a924f5670c",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2040,
+   "item": "D0120",
+   "move_id": "471caf2dc873669e605bbe1df6ca16f639b2c51055770178876eeab1cb1c981a",
+   "position": "after_predicate_block",
+   "state_id": "c7fafa7a8327a7a32187903ed5913f7d1780ff7ff774f5f15ed23bd197476083"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "cd9ab09cbf8a7e1f055dac790cb04174642dbd13e9ef47a9b1066c43ad595e6e",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 941,
+   "item": "D0121",
+   "move_id": "13c958d2ba4f5ffe6395c9b7e6341e6d8b8bd2bf3ee9e6f00abad748ff981197",
+   "position": "sentence_start",
+   "state_id": "110c8d7bc6cd6d3aacbadee01a95a847cf6899c0d3047f4cd0a1ef9e1628a120"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "c827064a31e6aef2a24806fcca64c2000ddfffa6310325735375e9437dd86584",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1057,
+   "item": "D0122",
+   "move_id": "68d7ed84bdff25fe0f2308bc18e8f123da1feeb39fec43e359eccf020a400480",
+   "position": "sentence_start",
+   "state_id": "63a9bb112f34e8fe1cd538f10ead43822bad1a62e4bcd6fd96fa9959e34151f7"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "insertion_inside_phrase",
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "12f2fa8d90e618db577cfecefdee24ede90098c096f1a86798d3ffc30f375e9f",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 2231,
+   "item": "D0123",
+   "move_id": "168d21411efedba65f9934242a7065e58a486c06ec4162edcda2095a3db8b9a1",
+   "position": "after_predicate_block",
+   "state_id": "fc1d200cb895cca86abd0b37c22b64b22dc3f33f4c33c264858e40dabde1581c"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "f44ad72a6d0cc444962c46109d0551ab0e511e64f0ef4b93d7fa9013d93561ca",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 2333,
+   "item": "D0124",
+   "move_id": "5188fb953948d10f0b7d9aeca967e1bcb761df3802e3489115139ba983883c58",
+   "position": "sentence_start",
+   "state_id": "9dc6921149485cc676206809250e994aede193ded5fe970eed8d0629286c751c"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "2e88c496730c2b108e7cccd58aca571a823e6ec89a9d4c08064916ef7e8eeeff",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2769,
+   "item": "D0125",
+   "move_id": "39fad2dc54a87b5a0ea583b1afe8be439b1880f58af26d2e53e2104c1bad1e1e",
+   "position": "clause_start",
+   "state_id": "bdd01853dd39db3e5176bc2108f41feb9446ae8525f95679cd6feaca08734101"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "38a922b617fa3bbc3703e55e4502b97dee0204afa39f78692a596777db4791dc",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1634,
+   "item": "D0126",
+   "move_id": "6843537916e639642222c059f8424672f1de81fbddc3b66ab37d91b96e6688ed",
+   "position": "sentence_start",
+   "state_id": "62bb13b8c35c17948a4c160e1c14fecb41860af71ed275fd758c5226b4d95679"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "cfbd36db9916427615b1f6560e5e33427fb4e13d4695f937e252efed4549d519",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1005,
+   "item": "D0127",
+   "move_id": "6c26d1db56aebef00f71b37e401570d859620cb68bced437eae947af0b1b62b8",
+   "position": "sentence_start",
+   "state_id": "94c96293fd6551aaa3ede3138d14a407dfc1ada0acb83fe8e3f3b2dda5ea0e03"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "146b00b451746d557474b69a778f13cecd42e02adde04273f1019078363ddb14",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1255,
+   "item": "D0128",
+   "move_id": "d3a5c9859c9d50c5f571de7bf54a35f010b1f9c223205c44515751cee5f73cb8",
+   "position": "sentence_start",
+   "state_id": "fa98aaa5105ade1b838f0d21751dad14e68cae7544d9b02d985bb1f64d8562a4"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "943290b740707c7f33a04961c3318d8257023ebcb58266949e42d81c3237f7f4",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1069,
+   "item": "D0129",
+   "move_id": "30277858f692810f2c4ec0293492294408d9a59bd7113161780efc41911f714e",
+   "position": "before_head",
+   "state_id": "fbf3120dbdada6433836ff299e6a7e103335563425d41439c37dc870ab3c928d"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "2a0e2c5a9601063dab288ea2667191bcbc1b33b876685261129258ef30af9d59",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|unflagged"
+   ],
+   "input_index": 2579,
+   "item": "D0130",
+   "move_id": "e299623264dd7a3fc82ff7b14a7de7ed3f7525e42fdac6b7acd06d9b05c59bec",
+   "position": "sentence_start",
+   "state_id": "26439ca39590f6f438736ed2d17ec9d8d468615a0ae6664d2de516e5b1d778c7"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "07efcd8ce01c94c2f663678df8f2d89798d77fcd861507db4ad5a1c32ac037c1",
+   "family": "adverbial_clause_swap",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2314,
+   "item": "D0131",
+   "move_id": "259124d6bcde8a714f734497d4101a33fc5666b946df3dc19d06f1046af3f141",
+   "position": "clause_swap",
+   "state_id": "150fe45683b9a2fadcdfdf24f7782f559c878597659a18bf9e51b682e908966d"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "85201befd4d031dd780f049288bbe0a20d005044abdd19c31eed68d4e4d90414",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2542,
+   "item": "D0132",
+   "move_id": "65219348b205a8ff1f9b568dfb307577807b6f24b4b5d3de59e0d7eba48fc5c6",
+   "position": "before_predicate_block",
+   "state_id": "67e51abb5ff56c22233b23048f714565e6ca7ea85717a2f70bd4fdf7af0eacc8"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "f50c20d63c118ed1cf2945f17c68bc0e4938db22fa0ee7669280f8e79685b902",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1299,
+   "item": "D0133",
+   "move_id": "5cbc0957f86950e4ae53f66fa017874d3adfa6b5b1130bdaf25fb130547b890f",
+   "position": "after_predicate_block",
+   "state_id": "ca678b9e70b87ad4799a15a4b04369d0e5655af033388359e0e08fde0c099224"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ff0d45c616ccd37bc4d0eb9634bf4a1eb91cf1b63cfdcb28749741c76a769f24",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 2943,
+   "item": "D0134",
+   "move_id": "9cc91a2d2367720bcf46a9eb8d6b9ec3e274f38547cdd444f514ac8559db3b63",
+   "position": "before_head",
+   "state_id": "50d267c811ae4f091a201dbbe7f3b0ea68038a0bec4858036e522be6b31d2039"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "c028eb9aab60a7c907eaa493338df36a2d905d28daa5fb2404b35942fd5fd1f5",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 3125,
+   "item": "D0135",
+   "move_id": "f984d5222451959037936c32d818b3cde795832d5909380577fcb40fe8a2a04b",
+   "position": "sentence_start",
+   "state_id": "d59f09973e9236e3a640814c7c784a9580426962ce40008d47a87ad22e7a2932"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "dfd7dcec53afeab4e857e967f8efd34c1357ff9a8a90886d04b9c720bede2093",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 2663,
+   "item": "D0136",
+   "move_id": "6151f95424210c0e5eb37adeb87abb8c0b2686190059c3c5517e1b08b2c8d425",
+   "position": "sentence_start",
+   "state_id": "0a4d61dad7791904c6731943102de530ee499b25313d611ddbd87d92d904f38c"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "afd1b5aa1eef8b29d57f34570ae3d3f8388de157946821c58c2cbbd4c53a19fd",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2977,
+   "item": "D0137",
+   "move_id": "610dff65cd81f2115c0ab290545d9d1ea5b86c79da82d7b74c0d55cc7ec09ee9",
+   "position": "sentence_start",
+   "state_id": "181b68db1d65f5a45729cc83194391a40f9e453a02a9392b7c8d42a6cd3b028a"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "b6bdea58e6d350b4f79aa49fcf43f29a145a565e4f5f8ffb8351947a21e9068d",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 1110,
+   "item": "D0138",
+   "move_id": "842f6deac1a99e66173df3d8b2dc3a04c42fdd5bb3f89c18fcef3a7df226c546",
+   "position": "sentence_start",
+   "state_id": "238acff6d308bf7ba44183a05f0578a27afb99d169cdce04b5684d92a43f5cd5"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "0b8f5358967d28b6a968ece84a8f46546092f6331d5652f26e8141bf1dc9e09f",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1569,
+   "item": "D0139",
+   "move_id": "4f75e1e0a87d22360c29e54399d117af4c30a7d4eba77ea591bc033938593217",
+   "position": "clause_start",
+   "state_id": "ff27a628496480e3716e842add7d30674f2ebf2f092fe11afd311c3c5ff35418"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "e17c806b1673d742a84f756de8795e08396288fbdd199b1b0a262dc9113cac8f",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2201,
+   "item": "D0140",
+   "move_id": "dde8e0219f5167d45fdda7372edad6a370a4d5a36b6dd47810c34d5f35225f12",
+   "position": "after_predicate_block",
+   "state_id": "cc96d668e3233bfb537bb5a4708a778e4ff736ce928e3709b1fac56a0525a5bf"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "572a70583bba738c70858261eaaf07450d5ba5a55ee125aa3a454e630c9c47e5",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2499,
+   "item": "D0141",
+   "move_id": "b0783842ab323edf04b13bbc063e4d6135c25559f0298dba8797933cd149fd54",
+   "position": "sentence_start",
+   "state_id": "5174a31bf4f0b4c1dd0c7981ac054f589df988e1be68ba913bab346c15fe1dae"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "3cc54ff6811065c23fc0a0ae04c312c9589d6528a080193afa4a12926de0e352",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 546,
+   "item": "D0142",
+   "move_id": "b85eefe6f4567372332c239726b9baf53288a0f871f28b0efff3eb43c0e27495",
+   "position": "after_predicate_block",
+   "state_id": "16a779a7942490811fe09277ea926ebd302ed181e57c966f58b5c1b1fb1dc62a"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "86c83fc78ba8e7a61e752f04124920f107508381c37fff3e93b93bd5aa5de96f",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 287,
+   "item": "D0143",
+   "move_id": "0626d934f3efb8c5193ace03614789b667de4d6b2526ee401e5a45d179619a33",
+   "position": "before_predicate_block",
+   "state_id": "ccab15472b8b2389966b8f66bca667cda12db273f5aa541052e629e415cb2e93"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "d7e35c52baa7720c13f423596dd5b0bacc7dbc886111c5ed2d3855670b94b2bb",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1244,
+   "item": "D0144",
+   "move_id": "8c901a30c6a4ae07ff157bdd1b882e9aafabb54932645a2ca8346904d40e063e",
+   "position": "sentence_start",
+   "state_id": "3bc30c506d55df1f36defc0c984437434dc2af79a9a5683f67edd410d9516e57"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "8c7cdc07f13aa86cfd4269d6e955e71e478981742918791f213ba3949391628c",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2731,
+   "item": "D0145",
+   "move_id": "6ee2a01207017e28721c45a5cd120c64f16a05c9032fee94e7920dcf71f530c7",
+   "position": "sentence_start",
+   "state_id": "526aa2639108c1e04a336fa2775fe87350449faf3e49b136ca2af8a653177027"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "a03f8d8d0cee90ab60425c2f99089ad345a830bf2e99ec023f89e732633d037d",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 210,
+   "item": "D0146",
+   "move_id": "f7b0129f9f62e7a84ff5a97d1c19c53866d6ecde8112de809aa76a63afab8ba8",
+   "position": "sentence_start",
+   "state_id": "bdf0150a2136e571180db9ea29ef190be3f57d28ff053320f13c4c41ef101a98"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ceaf2a696045587ed8c7812103729adc5b6c040649a5a1f592f041f4950c5869",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 646,
+   "item": "D0147",
+   "move_id": "4e9d457a9769eed1f67189bf710c2722a131bfb2e8f0923a1a02227ad7e459f1",
+   "position": "sentence_start",
+   "state_id": "fa82e94858695250969976d49efd05d134915e8d46d9307a84fbb6f615611f38"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "eb3ac865fc9d8ca5a4b1d58238f1f2b131059b53311e5162001981812dd83dab",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2553,
+   "item": "D0148",
+   "move_id": "0143de933d7e5e52ca55dc6f2b556a933bb9f23d7674a705bc73c34d5e354cbf",
+   "position": "before_predicate_block",
+   "state_id": "77e233e303f239f3d288cf2b280c0a87725433a93a5c351734e590793d8a7b1a"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "812d8e8317bc6f64d766fda2f5cdc5e149fd76f3dca3fc6c71dc992c5909b6ed",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1558,
+   "item": "D0149",
+   "move_id": "02a94b5fc435ba05ff674fcc3244da5b913663081614576515fee1723f29131b",
+   "position": "sentence_start",
+   "state_id": "24f96f29165e068869c5cb4dcf0f24be012cedd28baae821fc5922b93f62b6fa"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "28855a1eb2a1d17ff5316642df06b9fe526652a5ae26259bbb36f9cea1ba0a09",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 728,
+   "item": "D0150",
+   "move_id": "09c304ee00989422cb53c41de97f2bf582472a2f6d9047ec0062bde05a7da575",
+   "position": "before_predicate_block",
+   "state_id": "7efd33dcee174b65fe4a238fa2676303b4ae427ac90fa5c0e4b8ee60c07e1db1"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser",
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "325df96ff5883b81fdbde473038ba879a317e332282f0456c945f80fb42d8f99",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 903,
+   "item": "D0151",
+   "move_id": "f31d07697ba8b39a0c575dd448849f31c891736c0997e345081e191aa303580a",
+   "position": "after_predicate_block",
+   "state_id": "d1850887397f510f274a0b7d56139790763e9a9c35526c9d72f83703c95fdd3b"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "e9734a1cf2ec6fba7f7ab30fb7dcd5ff4da3a6984a002f1c26548cbeb9b4c09a",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1463,
+   "item": "D0152",
+   "move_id": "419c0b32ac6695722ce17c66ae4cda6026b10ca6f1b1db38a4bb728500b979f0",
+   "position": "sentence_start",
+   "state_id": "9048a16c7cd87d7e52c92f5364690f95570b684ce35aa2229b3c304b8d6a20a9"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser",
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "272980ef2a4a3963bae3847a47e6eeb186ea610c7388e9ad7b7be0773d072718",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2067,
+   "item": "D0153",
+   "move_id": "bc0b53ed9f7c78d077d4066d799726aa1701f4613f57a352d64bdecef59a8cb8",
+   "position": "sentence_start",
+   "state_id": "d0592cbc5801e937470ea3373e23531cf96fbf139989eb732841431915b54001"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "a42b128e3bf0de08d0d114e0cbfe7737c824b04f39c259a9e096043e5c279feb",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 14,
+   "item": "D0154",
+   "move_id": "ad1ac6a5680f734dfdb9e9fbb93407cc34db89c93216eb5204b38ab1d806316a",
+   "position": "sentence_start",
+   "state_id": "40577158598ebb19c1e7fb310bc2a9e716c9d2eb70f7b2394af97b55a1f4a649"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "80f8e8ccfe47b3c16493df29549df7fb53085520fddb2c9c7a5d1cc3eac596c3",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged",
+    "group_integrity|flagged"
+   ],
+   "input_index": 1964,
+   "item": "D0155",
+   "move_id": "753acaa947c4c913f864f11f0a10b4b1598cd7bdf2aa981c8b44da90504412db",
+   "position": "clause_start",
+   "state_id": "637aca0d1b55e4603fc7f9179c599a310f82dfc78b334010201804dfa030f3a6"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "23f847a17a4afa9d8a1fec7e770d5bfc656c5f8b8b1dde571701754c0654df5b",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1744,
+   "item": "D0156",
+   "move_id": "a0d4da9ab07803dd8c39038184de630916d72f826caf503947c606ffb1394547",
+   "position": "sentence_start",
+   "state_id": "505b29d69bcdbdaa062bd29a201eae4d7989dd4ba469d424d7d9b61b739824f3"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "0217c19e3c40eb698192ac79fec3cdebf6f4c11ca2009a2b13900dd859a043d6",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 2859,
+   "item": "D0157",
+   "move_id": "dccf38bb03b2886c99b1bce5a743985e403017da07dd3e677d7b45d34e83b7bf",
+   "position": "after_predicate_block",
+   "state_id": "92210628805f6af83152b62daee3fff576e4afdd2a69e27efb73e49f829351e6"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "eecfbbea59a80966baf7d44105ad15a1c9ae1e759030567026352465c87edc8c",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 600,
+   "item": "D0158",
+   "move_id": "58481f530db30d0c5ed53e466f04499d8c82c8e5794383f4efd4668f50dd4bd3",
+   "position": "sentence_start",
+   "state_id": "bda9b4a648daff7d03ab11772f7b729cea97920a826a5a3b8353eeb9aeeb12bc"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "gapping"
+    ],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "83b2ee91215ad0d9c2a62cd233f25dd78e8e1c1ae17e6389d6db2d86aab73e32",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged",
+    "group_integrity|flagged"
+   ],
+   "input_index": 1350,
+   "item": "D0159",
+   "move_id": "286f930a41659b15b9c0c52e8f71ba45c6b1f8500d3fb224d215fe0541cc19ee",
+   "position": "after_predicate_block",
+   "state_id": "c005b764fb5981d35ff78019092b43a638bcd2545822970be2cc910c98b7e23e"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "df8cf614def4cddfab3377ac4af239aec0355c668929903e037205e406bd03c1",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1784,
+   "item": "D0160",
+   "move_id": "fb41a837c02c610f157a570204d8925d965ce1fbade36c3104494f2c23ac0bef",
+   "position": "after_predicate_block",
+   "state_id": "c4187af591dc9bdc3305eb70632bfb46c98c14dcc463acd40202caf904a8651b"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "dfbee73c298ff5f55e85c4f0797a92b0b81533ef106ef7b0db393de183fbce79",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2580,
+   "item": "D0161",
+   "move_id": "05b94fb761339b2de678655c24a5361f323d4590077303c4842df9bea26ef7d7",
+   "position": "sentence_start",
+   "state_id": "c9cd8523d9435323e26f33836459916587f3883664b4aeba7d3ec83f6e9d462d"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ac58d9f27f931a2aa774aa01a9cac3d05c8a4757acbceea20bf2beaf6bb1367a",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1076,
+   "item": "D0162",
+   "move_id": "28c37cc488329cd2e1551dcaa8aef0fe8c0d65240c6cef2db4d73d48eaae8875",
+   "position": "sentence_start",
+   "state_id": "181fb5e62245e8caafaab32921d4c468387f64a479d34fb2e994081a3ab13ba6"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "285c9b5e570ad5de5a1c16d0170ca5d4ba2647bf70a81e49f55103b40b7dbecb",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2295,
+   "item": "D0163",
+   "move_id": "3bc1b12ac4562c91109baaa7c09873b3bae982e27773e579191e01e75db4c321",
+   "position": "sentence_start",
+   "state_id": "f553e36f74084984c355c861b19bc9bc54b687612335d7b6a03f825728ea3d40"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "5382b7e072b0873ba3feb498ce7f0d0b494c6c440e7bae6c17f20ea79444bac4",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2245,
+   "item": "D0164",
+   "move_id": "07ffbe6163444fbe774284459c72846aa240d147ef7d6970b527238d85743574",
+   "position": "after_predicate_block",
+   "state_id": "e7613fde7cd54c5d78492e4273b97a0c27faaa1d1e95d91ec8a23fbce7216776"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "insertion_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "95deffadbbd711242a19627d2cd91ced38d7eddbc09b28e58e1c86a914673daf",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|flagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1754,
+   "item": "D0165",
+   "move_id": "2dcacce2dcb5116c75dccbd210fc793684601db47534377ccdfaeb629ae6dcd4",
+   "position": "clause_start",
+   "state_id": "51c525b363eb4ae823c2fe8c07934af20868b82077c397b9ba6c6491fee690ec"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "fbf5cffcee6aea051d27d1edefb9bd327f10e640d3d6e17c64c8dceebae6d352",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1164,
+   "item": "D0166",
+   "move_id": "8fcdb5295b2c67a70944b7ead766c8ef95ef73111de0be5dca53596361514e14",
+   "position": "sentence_start",
+   "state_id": "dde9499dd78e71769ab306d820e2f423abbae8a6d83c44d5b5de10cc9f0de63c"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "985626aa2a0cf78f32259af68846bb4097d8e0b3b7fceaac204b0ffa6662245e",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1908,
+   "item": "D0167",
+   "move_id": "b9042ad60544e06f013d3c819900a4e30f99a909969c20f9eb5760c3895d9081",
+   "position": "clause_start",
+   "state_id": "7aabb7172489b60b71a38df2c6fdeaf10d9112c10f9e47a00ca898977be32054"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "a1fdc3301e3e006e65d3a0f8a09dfc2e5bbf0c95999dab36d77ecc456078bec7",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1435,
+   "item": "D0168",
+   "move_id": "824c7660e3363640cc0f531bcde44de1f439ec5b1354d5a20e0a601f407e19cb",
+   "position": "before_head",
+   "state_id": "fd13d8e0e6cc53b21d6e6f665313cb4d73b6a2ddee0223f5874106b6504a306c"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "8e2ef5c89f18695cc82321ee05ef200dfef6e8a1ea706155ab457fa362ce9c66",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 373,
+   "item": "D0169",
+   "move_id": "5bc92251eded5fb88ec90669efdac3c89fff94ea68b1ea5a3a5325d071cbddde",
+   "position": "clause_start",
+   "state_id": "bfe5b7d19698dc32bde2f969c22257dc107a7e15041ba57c2d0b3220390c55ce"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "f4d23317a71415c04a9b47002f2515366e04c6ed0bcede69cf811973cd7a14c9",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 581,
+   "item": "D0170",
+   "move_id": "768dfb76eb9cc3d73bf8110032afae854431ade145987438a5ee1f2f8dc61fc3",
+   "position": "before_head",
+   "state_id": "4f17da47fdb9e9e95a69c5594dc6556a80159408986f1e1aa3b6fa2e3ae8d830"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "dfd7dcec53afeab4e857e967f8efd34c1357ff9a8a90886d04b9c720bede2093",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2663,
+   "item": "D0171",
+   "move_id": "0bb0aa53e3c20a106e2e5ab596c511d5b0f9494a5de4166369a06d471f0ffe6d",
+   "position": "sentence_start",
+   "state_id": "d37965ed5245b62848d0a60d4a6e564986d2583f48642c936cf8a7bc986d5d10"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "093cde0863e8c1adbece4ce67095ada98857227fdacb5e4d48f26e47333734a6",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1377,
+   "item": "D0172",
+   "move_id": "245845fa39e5ff06f825d0300e9a9c77b5f1062717f5777acb6c20c8ae36acc5",
+   "position": "before_head",
+   "state_id": "387a1307dc11d1b3b3577e9cd927d330dc83663f741374cdd7404807af085f40"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "71a77e049919747971ec2d914cb57e31a75bd46af66b768ed6fb844bda084d81",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 450,
+   "item": "D0173",
+   "move_id": "dab7676b54308d110ccbce6ebb0deef47adea6dc048b1761ad3bb234f8956e18",
+   "position": "after_predicate_block",
+   "state_id": "abc3f6b5c295f97d98e3a73ff24e1f3c90254f885c02f43f2581ce1f744ec018"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "efe8f6848e7b7228ae3feea185234ee37bc3b9211fa34e2353423f658d82f9e6",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1231,
+   "item": "D0174",
+   "move_id": "7b626af7af2a32701d3546aa8a07600c3d44dae1648cc9d805c05a3fc0ccd933",
+   "position": "sentence_start",
+   "state_id": "704d5d594296224b8de7ecc52af1779d7fcc301ce8f529948dc74600f8e233e6"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "1c8bf2cc5c515e57d2fe91f90c36114e129bcd847cbc0b1ba182f6b145dcb04b",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2015,
+   "item": "D0175",
+   "move_id": "77f95b559616f426e190282ed7a7a617f1dbd55bd517aa4658e07d26abfce25a",
+   "position": "before_predicate_block",
+   "state_id": "0f12cdbe69950184a6f23b5d3edd873c46798bcee5c6f14d9d6338a47e63f76b"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "3164831c2e45239eacd1329d5ec33c80b5b3ee31a2684fa2e436965b295e239f",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1021,
+   "item": "D0176",
+   "move_id": "598087d880db74b70d280fc5b3ca803e51935e9b3e94eb214367aed22a35a649",
+   "position": "clause_start",
+   "state_id": "12ce9a03d66104b445a10d4ac50b2a034777e896c512bef5468949f4b41baa70"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "4e176f0654e2119454d2f9ca2ceea780299a4b14bce78cad81937db807616aec",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 721,
+   "item": "D0177",
+   "move_id": "e0dfbd5d5fa2e15eafa36087cc75862126079db5d4222df5bf2377e4df3f7603",
+   "position": "sentence_start",
+   "state_id": "11fbf76d5b2a9fb9d585a11374828e7ad5d931beb3d85262df957a1b7e6445e3"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "187c998091604013b42c2a0595e4c60cffd42f3f95e1b63842176e354a7d8b2b",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1809,
+   "item": "D0178",
+   "move_id": "03f229e0151ae1104ee2eb240f9cfbd7b76f39da4c0bbc52ff712c4d79ca2d15",
+   "position": "before_head",
+   "state_id": "24837c43b4c517a8cb95528e15a2451a5708f4d8a3b982eb15f93c1b8efba1e3"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "d10d1005f948c7739ea644f36e45fc9a75261b4673b27020e70908f80da9ab24",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 770,
+   "item": "D0179",
+   "move_id": "250a257527ec620cd08c9725176de32cfb7ab937690477c89e56d8ca1e814d30",
+   "position": "after_predicate_block",
+   "state_id": "4515f0be4a14367bf446fce77f58d7e2bef0596a5f92f0ebeebbb827d614c4d6"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "9f9bed66417b40268ce4bd3b0ddfb3acc98632078497d8139d7cbcf8701f0388",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 1420,
+   "item": "D0180",
+   "move_id": "7f035063f115ada3b933ca19b93beece98e92ba30d3ef5c22d82b826ff70ec63",
+   "position": "before_head",
+   "state_id": "ba3db5583c9a04f169259bebad0320824857b2e1c3325588b7f620ad2e41b287"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "2fb5348e6f66a565dd60c3f5a80aa3ed4ddad153db1f0d3da72e241d71e756a9",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 2338,
+   "item": "D0181",
+   "move_id": "3be7896586a69c0a139449247f0825f5f64ec9b972b13e616b3b1543bbd5d5a0",
+   "position": "sentence_start",
+   "state_id": "5b037fda85220204d898433cfd057985cac1cfa7ff3607c6dee81f43e527fb53"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser",
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "2316c69dafda16311042e02e8d43ac19e649b2baa0031f1da718da1a58d5a7c3",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1529,
+   "item": "D0182",
+   "move_id": "cbf054b465a06f5579637355fc19c05715751fff6cf02361edbc40c6b46af2c6",
+   "position": "before_predicate_block",
+   "state_id": "4bda3c2e328cbf93c348fd20202c8732a101b9f492a057b5c57ac513d8bade81"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope",
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "37310d65b0de1a7987ebcc1923392b3fee357d2e0bd59e9f2941a6b92578a189",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 636,
+   "item": "D0183",
+   "move_id": "d119499e207c0de176ff6c549306351232872375e9164b12f6d139820e1331d9",
+   "position": "sentence_start",
+   "state_id": "d8d71c9f42defccd2fe026bde4962de641678aaedd557ffc4b3e6b8e6b9e0f8d"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "conjunct_group"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "943290b740707c7f33a04961c3318d8257023ebcb58266949e42d81c3237f7f4",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 1069,
+   "item": "D0184",
+   "move_id": "5f2a32dcaf097ac7194c6fa304499ab05fe601292ea40979d1277f6fd9022b2c",
+   "position": "sentence_start",
+   "state_id": "6a8d3f201f5d09d6cfca98c703d8bb1c5727180a23909198976ba3dd3e8d50f1"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_event_noun"
+    ]
+   },
+   "context_cluster": "7c772300ac188374d5b8c3b57976bd58581f5878d866076b14254c41c3515616",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 2587,
+   "item": "D0185",
+   "move_id": "eff11275675ccf55fa48d1f3bb200865785be1381994755b2ed0978b09127543",
+   "position": "sentence_start",
+   "state_id": "792d446b3b66ae1ff318f6d3d2f28655f38c3c88185b3dc4b052b84a2bc12b16"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "f024ebe56e820ac8413198610242311c2aa6f73868f90ddcf9607239a9b0a012",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2506,
+   "item": "D0186",
+   "move_id": "f6e5d35c3645905ced834b98ebc8e3eb927a7409004c3599a39d493f0d8de46e",
+   "position": "after_predicate_block",
+   "state_id": "46a0ffe0eeaeeb3ad1e3177b46fb1607796262bd9443f512038d94d2b6f2e7c5"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "ca524039838af56e8127f4b340cf5a1546bd5fcdc8e4db191df4ce89b6669875",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "coordination|flagged"
+   ],
+   "input_index": 2006,
+   "item": "D0187",
+   "move_id": "7eb53dc80ea1ff88d2300e3af1759445f2d79a0373d1450b06a55c36fa71cd3b",
+   "position": "clause_start",
+   "state_id": "8171756a7f0f0524104b619d69fbfd00f379b3dd456892aa25ad0d8bae8162aa"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "coordination_scope"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "d5261df59584cb514ecdf21949a057bf7b2bd30b857608196e718231f58c8727",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|flagged"
+   ],
+   "input_index": 536,
+   "item": "D0188",
+   "move_id": "466b72605027887ebaf8d95e253511b07ce5fbaf8ac1b550fe346d351661519f",
+   "position": "sentence_start",
+   "state_id": "de016655752c00499137c52cef087d2527e63b6159ac318e499bc7aea0c2d03d"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "758df3ae811413e1fe522def16a49d8baf899059992ac388c2bc54c12c315137",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 1919,
+   "item": "D0189",
+   "move_id": "e4f22032fa1aa96a5d1473cd33f314b4b92c6b90271757c3162b3242e0eec3f8",
+   "position": "sentence_start",
+   "state_id": "5093c65d57e8c5f643d9101b4d0ab8092e498fd746ccb5ea0498f81d062d3f53"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "f50c20d63c118ed1cf2945f17c68bc0e4938db22fa0ee7669280f8e79685b902",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged"
+   ],
+   "input_index": 1299,
+   "item": "D0190",
+   "move_id": "640d062bd5f0a3834cfd1e94cc727a617769a44c5bb74bda70a4fc4f5f62b5e0",
+   "position": "sentence_start",
+   "state_id": "55a710b89754e883826998324bb957d1e2df651b85b2f26ade7ba0f31e36116f"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [],
+    "predicate_attachment": [
+     "host_second_parser"
+    ]
+   },
+   "context_cluster": "94f3c4b17708125df549778e731622cf6f9cd209331fbfc650862cabd30f7cac",
+   "family": "place_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|flagged",
+    "group_integrity|unflagged",
+    "coordination|unflagged"
+   ],
+   "input_index": 593,
+   "item": "D0191",
+   "move_id": "e55ad3faf04845401865dbcc50ad94920a4f10abc141b453bf32a0fc37cb6243",
+   "position": "after_predicate_block",
+   "state_id": "d9d7ace0029ca86afea98ba479dbf1e8b7e48b2e9822b92ead359f7cf215fa2a"
+  },
+  {
+   "codes": {
+    "coordination": [
+     "gapping"
+    ],
+    "group_integrity": [],
+    "predicate_attachment": []
+   },
+   "context_cluster": "9715f9b3df491a2c5b61e4c527145249ff45f49fc227629f9d44023532fcef00",
+   "family": "time_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "predicate_attachment|unflagged",
+    "group_integrity|unflagged",
+    "coordination|flagged"
+   ],
+   "input_index": 2207,
+   "item": "D0192",
+   "move_id": "531fa2140b6555932dcbf3c9c411e88dc834ffb2f8fb73537734c97cb9c03634",
+   "position": "after_predicate_block",
+   "state_id": "ceec46477904ca1dcd2d525d7d66ac10b922b4e256d62832bd2ce85344e5d03a"
+  },
+  {
+   "codes": {
+    "coordination": [],
+    "group_integrity": [
+     "boundary_inside_phrase"
+    ],
+    "predicate_attachment": []
+   },
+   "context_cluster": "1713d413ec75dc407529d150793d9e38e287cea3fb52535a30c3569561c072db",
+   "family": "argument_group_move",
+   "generator_status": "ALLOW",
+   "halves": [
+    "group_integrity|flagged"
+   ],
+   "input_index": 1309,
+   "item": "D0193",
+   "move_id": "2379bc185738697d69c09724e147bc27a02822f4e0695dee26090731f0a23092",
+   "position": "sentence_start",
+   "state_id": "f28e8f87a6233f869307272957ed50b568207b01aabd8aafc90131d6eb009f93"
+  }
+ ],
+ "min_flagged": 20,
+ "new_labels": 193,
+ "packet_sha256": "70387756873fa1e2386bca20573df051eca443f1c60a94c8cc28037cb436f1b5",
+ "rule": "research/method.md §18.7",
+ "schema": "nir4_detectors_acceptance_key",
+ "seeds": {
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 20260924
+  },
+  "order": "nir4-detectors",
+  "review": "nir4-detectors-review"
+ },
+ "too_few": {
+  "coordination": false,
+  "group_integrity": false,
+  "predicate_attachment": false
+ }
+}

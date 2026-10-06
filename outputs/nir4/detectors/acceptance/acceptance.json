@@ -1,0 +1,236 @@
+{
+ "accepted": [],
+ "default_profile": "P-strict",
+ "detectors": {
+  "coordination": {
+   "accepted": false,
+   "ambiguous_as_defective": {
+    "difference": 0.1,
+    "flagged": {
+     "defective": 9,
+     "labels": {
+      "defective_move": 9,
+      "sound": 51
+     },
+     "share": 0.15,
+     "states": 60
+    },
+    "interval": [
+     -0.0057,
+     0.2121
+    ],
+    "unflagged": {
+     "defective": 3,
+     "labels": {
+      "defective_move": 3,
+      "sound": 57
+     },
+     "share": 0.05,
+     "states": 60
+    }
+   },
+   "flagged_by_code": {
+    "conjunct_group": {
+     "defective": 6,
+     "share": 0.3158,
+     "states": 19
+    },
+    "coordination_scope": {
+     "defective": 3,
+     "share": 0.0652,
+     "states": 46
+    },
+    "gapping": {
+     "defective": 1,
+     "share": 0.2,
+     "states": 5
+    }
+   },
+   "frame_flagged": 229,
+   "frame_unflagged": 1816,
+   "main": {
+    "difference": 0.1,
+    "flagged": {
+     "defective": 9,
+     "labels": {
+      "defective_move": 9,
+      "sound": 51
+     },
+     "share": 0.15,
+     "states": 60
+    },
+    "interval": [
+     -0.0057,
+     0.2121
+    ],
+    "unflagged": {
+     "defective": 3,
+     "labels": {
+      "defective_move": 3,
+      "sound": 57
+     },
+     "share": 0.05,
+     "states": 60
+    }
+   },
+   "too_few": false
+  },
+  "group_integrity": {
+   "accepted": false,
+   "ambiguous_as_defective": {
+    "difference": 0.3679,
+    "flagged": {
+     "defective": 10,
+     "labels": {
+      "defective_move": 10,
+      "sound": 15,
+      "source_defect": 1
+     },
+     "share": 0.3846,
+     "states": 26
+    },
+    "interval": [
+     0.1774,
+     0.5625
+    ],
+    "unflagged": {
+     "defective": 1,
+     "labels": {
+      "defective_move": 1,
+      "sound": 59
+     },
+     "share": 0.0167,
+     "states": 60
+    }
+   },
+   "flagged_by_code": {
+    "boundary_inside_phrase": {
+     "defective": 8,
+     "share": 0.3636,
+     "states": 22
+    },
+    "insertion_inside_phrase": {
+     "defective": 4,
+     "share": 0.6667,
+     "states": 6
+    }
+   },
+   "frame_flagged": 33,
+   "frame_unflagged": 2012,
+   "main": {
+    "difference": 0.3679,
+    "flagged": {
+     "defective": 10,
+     "labels": {
+      "defective_move": 10,
+      "sound": 15,
+      "source_defect": 1
+     },
+     "share": 0.3846,
+     "states": 26
+    },
+    "interval": [
+     0.1774,
+     0.5625
+    ],
+    "unflagged": {
+     "defective": 1,
+     "labels": {
+      "defective_move": 1,
+      "sound": 59
+     },
+     "share": 0.0167,
+     "states": 60
+    }
+   },
+   "too_few": false
+  },
+  "predicate_attachment": {
+   "accepted": false,
+   "ambiguous_as_defective": {
+    "difference": 0.2,
+    "flagged": {
+     "defective": 14,
+     "labels": {
+      "defective_move": 14,
+      "sound": 46
+     },
+     "share": 0.2333,
+     "states": 60
+    },
+    "interval": [
+     0.0869,
+     0.3172
+    ],
+    "unflagged": {
+     "defective": 2,
+     "labels": {
+      "defective_move": 2,
+      "sound": 58
+     },
+     "share": 0.0333,
+     "states": 60
+    }
+   },
+   "flagged_by_code": {
+    "host_event_noun": {
+     "defective": 6,
+     "share": 0.2727,
+     "states": 22
+    },
+    "host_nonfinite": {
+     "defective": 1,
+     "share": 0.3333,
+     "states": 3
+    },
+    "host_second_parser": {
+     "defective": 12,
+     "share": 0.2609,
+     "states": 46
+    }
+   },
+   "frame_flagged": 137,
+   "frame_unflagged": 1908,
+   "main": {
+    "difference": 0.2,
+    "flagged": {
+     "defective": 14,
+     "labels": {
+      "defective_move": 14,
+      "sound": 46
+     },
+     "share": 0.2333,
+     "states": 60
+    },
+    "interval": [
+     0.0869,
+     0.3172
+    ],
+    "unflagged": {
+     "defective": 2,
+     "labels": {
+      "defective_move": 2,
+      "sound": 58
+     },
+     "share": 0.0333,
+     "states": 60
+    }
+   },
+   "too_few": false
+  }
+ },
+ "independent": false,
+ "key_sha256": "1ce02b09aa10eca7e21e3975b80d44861c7bce73290d2f7e3ebafbef13b1552e",
+ "labels": {
+  "defective_move": 29,
+  "sound": 163,
+  "source_defect": 1
+ },
+ "labels_sha256": "aa5d7d5051e69d549c056a250214ff4e89c678ac5e17b66a18331a48df149df1",
+ "packet_sha256": "70387756873fa1e2386bca20573df051eca443f1c60a94c8cc28037cb436f1b5",
+ "reviewers": {
+  "assistant": 193
+ },
+ "rule": "research/method.md §18.7",
+ "schema": "nir4_detectors_acceptance"
+}

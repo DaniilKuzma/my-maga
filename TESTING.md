@@ -318,7 +318,15 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir4_detectors.py classes     # состав классов А, Б, В для воспроизведения -> outputs/nir4/detectors/classes.json
 .venv\Scripts\python.exe scripts/nir4_detectors.py dev         # слой 1 R1 / P-strict на dev: сколько ALLOW уходит в DEFER -> dev.json (≈ 25 с при прогретом кэше разборов)
 .venv\Scripts\python.exe scripts/nir4_detectors.py reproduce   # 748 размеченных состояний НИР-3, описательно -> reproduction.json
+# приёмка (Задача 13, правило research/method.md §18.7): один раз, по порядку
+.venv\Scripts\python.exe scripts/nir4_detectors.py eval-frame  # слой 1 R1 / P-strict на sberquad_val_eval, только счётчики -> eval.json (≈ 4 мин)
+.venv\Scripts\python.exe scripts/nir4_detectors.py sample      # хеши детекторов в ключ, половины из свежих контекстов -> acceptance/packet.jsonl, key.json
+#   разметка: acceptance/labels.jsonl по labels.template.jsonl, читая только packet.jsonl
+.venv\Scripts\python.exe scripts/nir4_detectors.py open-key    # ключ — только после всех меток
+.venv\Scripts\python.exe scripts/nir4_detectors.py read        # p1, p0, интервал разности, решение -> acceptance/acceptance.json
 ```
+
+Итог приёмки: ни один детектор не принят, профиль по умолчанию — P-strict (`research/NIR4.md` §17). Детекторы включаются опцией настроек конвейера `"generator": {"guards": ["predicate_attachment", "group_integrity", "coordination"]}` (любое подмножество; только при `kind` = `chains`): на этапах `search`, `minimize`, `packet` они переводят допущенные ходы в DEFER.
 
 Записи `dev` по вопросам (`outputs/nir4/detectors/dev/layer1.jsonl`, без текстов) в репозиторий не входят: они воспроизводятся, их хеш — в `dev.json`. Тест `tests/test_nir4_detectors.py` проверяет, что `dev.json` и `reproduction.json` сделаны текущим кодом детекторов.
 
