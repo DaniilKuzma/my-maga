@@ -1,0 +1,345 @@
+"""The job queue of the complex (PLAN_NIR4.md, Задача 15; contract research/NIR4.md §4.4).
+
+A job is a run of the pipeline with settings checked by the schema (nir4/settings.py). The registry is the SQLite
+file outputs/nir4/jobs.sqlite (table jobs, one row per job; not in git). A job runs as a separate process
+
+  .venv/Scripts/python.exe scripts/nir4.py run <settings.json> --until STAGE --root ROOT --job ID
+
+given as a list of arguments, without a shell; the interface never runs commands of its requests. Its output goes to
+the log outputs/nir4/logs/<id>.log; its state, stage, progress and checkpoint are read from the manifests of the
+stages (stage.json). At most one job with the GPU (device = cuda) runs at a time, the jobs without the GPU (the stub,
+the checks) wait only for each other. Before a job with the GPU starts, nvidia-smi and the free disk space are
+checked: with less than MIN_FREE_VRAM_MIB of video memory (the threshold of nir4/pipeline.py) or less than
+min_free_disk_gb on the disk the job does not start and stays queued with the reason in `error` (the next tick tries
+again). Stop ends the process (with its children); the checkpoints of the stages make the continuation possible:
+resume puts the job back into the queue with the same id, and its run continues where it stopped.
+
+States: queued → running → complete / failed / stopped; stopping between the request to stop and the end of the
+process. tick() is the whole scheduler: it refreshes the running jobs and starts what may start; the web server calls
+it in a background thread, tests call it directly.
+"""
+from __future__ import annotations
+
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+
+from nir4 import pipeline, settings as settings_module
+
+ROOT = pipeline.ROOT
+PYTHON = ROOT / ".venv" / "Scripts" / "python.exe" if os.name == "nt" else ROOT / ".venv" / "bin" / "python"
+CLI = ROOT / "scripts" / "nir4.py"
+DB = Path("outputs/nir4/jobs.sqlite")
+LOGS = Path("outputs/nir4/logs")
+KINDS = ("pipeline", "checks")
+STATES = ("queued", "running", "stopping", "complete", "failed", "stopped")
+ACTIVE = ("queued", "running", "stopping")
+MIN_FREE_VRAM_MIB = pipeline.MIN_FREE_VRAM_MIB
+ERROR_TAIL = 2000  # characters of the log kept as the error of a failed job
+COLUMNS = {"id": "TEXT PRIMARY KEY", "kind": "TEXT", "settings": "TEXT", "settings_sha256": "TEXT", "run": "TEXT",
+           "output": "TEXT", "until": "TEXT", "state": "TEXT", "needs_gpu": "INTEGER", "pid": "INTEGER",
+           "exit_code": "INTEGER", "stage": "TEXT", "progress": "TEXT", "checkpoint": "TEXT", "log": "TEXT",
+           "device": "TEXT", "attempts": "INTEGER", "error": "TEXT", "created_utc": "TEXT", "started_utc": "TEXT",
+           "finished_utc": "TEXT", "updated_utc": "TEXT"}
+JSON_COLUMNS = ("settings", "progress", "device")
+
+
+class JobError(ValueError):
+    pass
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def free_gb(path):
+    from nir3.parse_cache import free_gb as measure
+    return measure(path)
+
+
+def alive(pid):
+    """Whether a process with this pid is still running (also one this queue did not start)."""
+    if not pid:
+        return False
+    if os.name == "nt":
+        import ctypes
+        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return False
+        code = ctypes.c_ulong()
+        ok = ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(code))
+        ctypes.windll.kernel32.CloseHandle(handle)
+        return bool(ok) and code.value == 259  # STILL_ACTIVE
+    try:
+        os.kill(int(pid), 0)
+    except OSError:
+        return False
+    return True
+
+
+def kill_tree(pid):
+    """End a job process with the processes it started (the generator runs as a child of the pipeline)."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(int(pid)), "/T", "/F"], capture_output=True, check=False)
+    else:
+        import signal
+        try:
+            os.killpg(os.getpgid(int(pid)), signal.SIGTERM)
+        except OSError:
+            pass
+
+
+def launch(command, log, env):
+    """Start a job process; its stdout and stderr go to the log (appended)."""
+    flags = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    with open(log, "ab") as stream:
+        return subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                cwd=ROOT, env=env, shell=False, **flags)
+
+
+class Queue:
+    """The registry and the scheduler. `root` is the project (tests give another one); the probes of the card and of
+    the disk, the launcher and the killer of processes can be replaced by tests."""
+
+    def __init__(self, root=None, gpu_probe=None, disk_probe=None, launcher=None, min_free_vram_mib=MIN_FREE_VRAM_MIB,
+                 python=None, killer=None):
+        self.root = Path(root) if root else ROOT
+        self.db, self.logs = self.root / DB, self.root / LOGS
+        self.gpu_probe = gpu_probe or pipeline.gpu_state
+        self.disk_probe = disk_probe or free_gb
+        self.launcher = launcher or launch
+        self.killer = killer or kill_tree
+        self.min_free_vram_mib = min_free_vram_mib
+        self.python = Path(python) if python else (PYTHON if PYTHON.exists() else Path(sys.executable))
+        self.processes = {}  # id -> Popen of the jobs this queue started
+        self.db.parent.mkdir(parents=True, exist_ok=True)
+        with self.connect() as db:
+            db.execute(f"CREATE TABLE IF NOT EXISTS jobs ({', '.join(f'{k} {v}' for k, v in COLUMNS.items())})")
+
+    # ---- the registry ------------------------------------------------------------------------------------------
+
+    @contextmanager
+    def connect(self):
+        """A connection that commits and is closed at once (an open one keeps the file locked on Windows)."""
+        connection = sqlite3.connect(self.db, timeout=30)
+        connection.row_factory = sqlite3.Row
+        try:
+            with connection:
+                yield connection
+        finally:
+            connection.close()
+
+    @staticmethod
+    def decode(row):
+        job = dict(row)
+        for key in JSON_COLUMNS:
+            job[key] = json.loads(job[key]) if job[key] is not None else None
+        return job
+
+    def get(self, job_id):
+        with self.connect() as db:
+            row = db.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+        if row is None:
+            raise JobError(f"задачи {job_id} нет")
+        return self.decode(row)
+
+    def jobs(self):
+        with self.connect() as db:
+            return [self.decode(r) for r in db.execute("SELECT * FROM jobs ORDER BY created_utc, id")]
+
+    def update(self, job_id, **fields):
+        fields["updated_utc"] = now()
+        for key in JSON_COLUMNS:
+            if key in fields and fields[key] is not None:
+                fields[key] = json.dumps(fields[key], ensure_ascii=False, sort_keys=True)
+        unknown = set(fields) - set(COLUMNS)
+        if unknown:
+            raise JobError(f"неизвестные поля задачи: {sorted(unknown)}")
+        with self.connect() as db:
+            db.execute(f"UPDATE jobs SET {', '.join(f'{k} = ?' for k in fields)} WHERE id = ?",
+                       (*fields.values(), job_id))
+
+    def submit(self, value, until=None, kind="pipeline"):
+        """A new queued job for settings (a JSON object or a normalized one); SettingsError with every problem of the
+        settings, JobError if the job cannot be queued."""
+        if kind != "pipeline":
+            raise JobError("задачи проверок (`checks`) появятся в Задаче 19; сейчас — только прогоны конвейера")
+        normalized = settings_module.normalize({k: v for k, v in value.items()
+                                                if k not in ("output", "prediction_cache")
+                                                or value.get(k) is not None})
+        if until is not None and until not in pipeline.IMPLEMENTED:
+            raise JobError(f"этап {until!r} неизвестен; есть: {', '.join(pipeline.IMPLEMENTED)}")
+        sha = settings_module.settings_sha256(normalized)
+        created = now()
+        job_id = "j" + created[:19].replace("-", "").replace(":", "") + "-" + sha[:8]
+        busy = [j for j in self.jobs() if j["state"] in ACTIVE and j["output"] == normalized["output"]]
+        if busy:
+            raise JobError(f"каталог прогона {normalized['output']} занят задачей {busy[0]['id']} "
+                           f"({busy[0]['state']})")
+        row = {"id": job_id, "kind": kind, "settings": json.dumps(normalized, ensure_ascii=False, sort_keys=True),
+               "settings_sha256": sha, "run": normalized["name"], "output": normalized["output"], "until": until,
+               "state": "queued", "needs_gpu": int(normalized["device"] == "cuda"), "pid": None, "exit_code": None,
+               "stage": None, "progress": json.dumps({}), "checkpoint": None,
+               "log": (LOGS / f"{job_id}.log").as_posix(), "device": None, "attempts": 0, "error": None,
+               "created_utc": created, "started_utc": None, "finished_utc": None, "updated_utc": created}
+        # the hash of the settings leaves out the name and the directory: the same settings under two names in one
+        # second would give one id, so the later job gets the suffix -2, -3, ... (research/NIR4.md §4.4, Задача 15)
+        for number in range(1, 100):
+            row["id"] = job_id if number == 1 else f"{job_id}-{number}"
+            row["log"] = (LOGS / f"{row['id']}.log").as_posix()
+            try:
+                with self.connect() as db:
+                    db.execute(f"INSERT INTO jobs ({', '.join(row)}) VALUES ({', '.join('?' for _ in row)})",
+                               tuple(row.values()))
+                return self.get(row["id"])
+            except sqlite3.IntegrityError:
+                continue
+        raise JobError(f"задача {job_id}: слишком много задач с теми же настройками в одну секунду")
+
+    # ---- the state of a run --------------------------------------------------------------------------------------
+
+    def progress_of(self, job):
+        """(stage, progress, checkpoint) of a job by the manifests of its stages."""
+        run = pipeline.Run(job["settings"], self.root)
+        progress, stage, checkpoint = {}, None, None
+        until = job["until"] or pipeline.IMPLEMENTED[-1]
+        for name in pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until) + 1]:
+            manifest = run.stage(name).manifest
+            if not manifest:
+                continue
+            if manifest.get("progress"):
+                progress[name] = {"done": manifest["progress"].get("done"), "total": manifest["progress"].get("total")}
+            if manifest["status"] in ("complete", "skipped"):
+                checkpoint = name
+            elif stage is None:
+                stage = name
+        return stage, progress, checkpoint
+
+    def finished(self, job):
+        """Whether every stage of the job up to `until` is complete or skipped."""
+        run = pipeline.Run(job["settings"], self.root)
+        until = job["until"] or pipeline.IMPLEMENTED[-1]
+        names = pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until) + 1]
+        return all((run.stage(n).manifest or {}).get("status") in ("complete", "skipped") for n in names)
+
+    def log_tail(self, job):
+        path = self.root / job["log"]
+        if not path.exists():
+            return ""
+        return path.read_bytes()[-ERROR_TAIL:].decode("utf8", errors="replace")
+
+    # ---- the scheduler -----------------------------------------------------------------------------------------
+
+    def refresh(self, job):
+        """Update a running or stopping job: progress, and the end of its process."""
+        stage, progress, checkpoint = self.progress_of(job)
+        process = self.processes.get(job["id"])
+        code = process.poll() if process is not None else None
+        running = code is None if process is not None else alive(job["pid"])
+        if running:
+            self.update(job["id"], stage=stage, progress=progress, checkpoint=checkpoint)
+            return
+        self.processes.pop(job["id"], None)
+        if job["state"] == "stopping":
+            state, error = "stopped", None
+        elif (code == 0 or code is None) and self.finished(job):
+            state, error = "complete", None
+        else:
+            state = "failed"
+            error = self.log_tail(job) or (f"процесс завершился с кодом {code}" if code is not None
+                                           else "процесс завершился вне сервера")
+        self.update(job["id"], state=state, exit_code=code, stage=stage, progress=progress, checkpoint=checkpoint,
+                    error=error, finished_utc=now(), pid=None)
+
+    def refusal(self, job):
+        """The reason a queued job may not start now, or None; with the snapshot of the device."""
+        s = job["settings"]
+        disk = round(self.disk_probe(self.root), 1)
+        snapshot = {"device": s["device"], "disk_free_gb": disk, "gpu": None}
+        if disk < s["min_free_disk_gb"]:
+            return f"мало места на диске: свободно {disk} ГБ, нужно не меньше {s['min_free_disk_gb']}", snapshot
+        if job["needs_gpu"]:
+            state = self.gpu_probe()
+            snapshot["gpu"] = state
+            if state is None:
+                return "nvidia-smi недоступен: GPU не найден", snapshot
+            if state["memory_free_mib"] < self.min_free_vram_mib:
+                return (f"карта занята: свободно {state['memory_free_mib']} МиБ видеопамяти из "
+                        f"{state['memory_total_mib']}, нужно не меньше {self.min_free_vram_mib} (загрузка "
+                        f"{state['utilization_percent']} %)"), snapshot
+        return None, snapshot
+
+    def command(self, job):
+        settings_path = self.logs / f"{job['id']}.settings.json"
+        return [str(self.python), str(CLI), "run", str(settings_path), "--until",
+                job["until"] or pipeline.IMPLEMENTED[-1], "--root", str(self.root), "--job", job["id"]]
+
+    def start(self, job):
+        reason, snapshot = self.refusal(job)
+        if reason is not None:
+            self.update(job["id"], error=reason, device=snapshot)
+            return False
+        self.logs.mkdir(parents=True, exist_ok=True)
+        settings_path = self.logs / f"{job['id']}.settings.json"
+        pipeline.write_atomic(settings_path, pipeline.dump(job["settings"]))
+        attempt = job["attempts"] + 1
+        log = self.root / job["log"]
+        with open(log, "ab") as stream:
+            stream.write(f"== задача {job['id']}, попытка {attempt}, {now()}\n".encode("utf8"))
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
+        process = self.launcher(self.command(job), log, env)
+        self.processes[job["id"]] = process
+        self.update(job["id"], state="running", pid=process.pid, exit_code=None, attempts=attempt, error=None,
+                    device=snapshot, started_utc=now(), finished_utc=None)
+        return True
+
+    def tick(self):
+        """One pass of the scheduler: refresh the running jobs, then start the first queued job of each kind of
+        device that is free (one job with the GPU, one without)."""
+        jobs = self.jobs()
+        for job in jobs:
+            if job["state"] in ("running", "stopping"):
+                self.refresh(job)
+        jobs = self.jobs()
+        busy = {j["needs_gpu"] for j in jobs if j["state"] in ("running", "stopping")}
+        for job in jobs:
+            if job["state"] == "queued" and job["needs_gpu"] not in busy:
+                if self.start(job):
+                    busy.add(job["needs_gpu"])
+        return self.jobs()
+
+    # ---- the actions of a user ---------------------------------------------------------------------------------
+
+    def stop(self, job_id):
+        """Stop a job: a queued one at once, a running one by ending its process (then stopped at the next tick)."""
+        job = self.get(job_id)
+        if job["state"] == "queued":
+            self.update(job_id, state="stopped", finished_utc=now())
+        elif job["state"] == "running":
+            self.update(job_id, state="stopping")
+            self.killer(job["pid"])
+        elif job["state"] != "stopping":
+            raise JobError(f"задача {job_id} не выполняется ({job['state']})")
+        return self.get(job_id)
+
+    def resume(self, job_id):
+        """Put a stopped or failed job back into the queue with the same id; its run continues from its checkpoints."""
+        job = self.get(job_id)
+        if job["state"] not in ("stopped", "failed"):
+            raise JobError(f"продолжить можно остановленную или упавшую задачу, а эта — {job['state']}")
+        busy = [j for j in self.jobs() if j["state"] in ACTIVE and j["output"] == job["output"] and j["id"] != job_id]
+        if busy:
+            raise JobError(f"каталог прогона {job['output']} занят задачей {busy[0]['id']}")
+        self.update(job_id, state="queued", error=None, exit_code=None, finished_utc=None)
+        return self.get(job_id)
+
+    def device(self):
+        """The state of the card and of the disk for the main page."""
+        return {"gpu": self.gpu_probe(), "disk_free_gb": round(self.disk_probe(self.root), 1),
+                "min_free_disk_gb": settings_module.DEFAULTS["min_free_disk_gb"],
+                "min_free_vram_mib": self.min_free_vram_mib}

@@ -1,0 +1,135 @@
+"""The web layer (PLAN_NIR4.md, block 5, Задача 15; nir4/web/; requirements-web.txt).
+
+The main page and /api/state with the queue, the device and the disk; the warnings of a busy card, of a missing
+nvidia-smi and of a small disk; no external address in the pages, templates and styles, the documentation pages of
+FastAPI switched off; the server only on 127.0.0.1; the scheduler thread; the pins of requirements-web.txt are the
+installed versions and do not touch the pinned packages of requirements-lock.txt and requirements-qa.txt.
+No GPU and no network.
+"""
+from importlib import metadata
+import json
+import re
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from fastapi.testclient import TestClient
+
+from nir4 import jobs
+from nir4.web import app as web_app, create_app
+
+ROOT = jobs.ROOT
+DEMO = json.loads((ROOT / "nir4/data/demo_settings.json").read_text(encoding="utf-8"))
+CARD = {"gpu": "test card", "memory_used_mib": 1000, "memory_total_mib": 12282, "memory_free_mib": 11282,
+        "utilization_percent": 10, "driver": "0", "processes": 1}
+EXTERNAL = re.compile(r"(https?:)?//[a-z0-9.-]+\.[a-z]{2,}", re.I)
+
+
+def pins(path):
+    result = {}
+    for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith(("#", "-")) and "==" in line:
+            name, version = line.split("==", 1)
+            result[name.strip().lower().replace("_", "-")] = version.strip()
+    return result
+
+
+class PageTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.card, self.disk = dict(CARD), 55.5
+        self.queue = jobs.Queue(root=Path(self.temp.name), gpu_probe=lambda: self.card,
+                                disk_probe=lambda path: self.disk, launcher=lambda *a: None)
+        self.client = TestClient(create_app(self.queue, run_scheduler=False))
+
+    def tearDown(self):
+        self.client.close()
+        self.temp.cleanup()
+
+    def test_main_page(self):
+        job = self.queue.submit(DEMO, until="test")
+        page = self.client.get("/")
+        self.assertEqual(page.status_code, 200)
+        for part in ("Устройство", "test card", "свободно <strong>11282</strong> МиБ", "55.5 ГБ свободно",
+                     "Задач: 1", job["id"], "в очереди", "stub", "demo"):
+            self.assertIn(part, page.text)
+        self.assertNotIn("class=\"warn\"", page.text)
+
+    def test_warnings(self):
+        self.card = {**CARD, "memory_used_mib": 10000, "memory_free_mib": 2282}
+        self.disk = 5.0
+        page = self.client.get("/").text
+        self.assertIn("Свободно меньше 3072 МиБ", page)
+        self.assertIn("Места меньше порога", page)
+        self.card = None
+        self.assertIn("nvidia-smi недоступен", self.client.get("/").text)
+
+    def test_state_as_json(self):
+        self.queue.submit(DEMO)
+        state = self.client.get("/api/state").json()
+        self.assertEqual(state["counts"]["queued"], 1)
+        self.assertEqual(state["device"]["disk_free_gb"], 55.5)
+        job = state["jobs"][0]
+        self.assertEqual((job["model"], job["corpus"], job["state"], job["until"]), ("stub", "demo", "queued", "report"))
+        self.assertNotIn("settings", job)  # only what the pages show
+
+    def test_no_external_address(self):
+        self.queue.submit(DEMO)
+        for path in ("/", "/api/state", "/static/style.css"):
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 200, path)
+            self.assertFalse(EXTERNAL.findall(response.text), path)
+        for path in ("/docs", "/redoc", "/openapi.json"):  # they would load scripts from a CDN
+            self.assertEqual(self.client.get(path).status_code, 404, path)
+        for file in sorted((ROOT / "nir4/web").rglob("*")):
+            if file.suffix in {".html", ".css", ".js"}:
+                self.assertFalse(EXTERNAL.findall(file.read_text(encoding="utf-8")), file)
+
+
+class ServerTest(unittest.TestCase):
+    def test_only_the_loopback_address(self):
+        self.assertEqual(web_app.HOST, "127.0.0.1")
+        from nir4.web import __main__ as entry
+        with mock.patch("uvicorn.run") as run:
+            entry.main(["--port", "8123"])
+        self.assertEqual(run.call_args.kwargs["host"], "127.0.0.1")
+        self.assertEqual(run.call_args.kwargs["port"], 8123)
+
+    def test_scheduler_thread(self):
+        class Counting:
+            ticks = 0
+            last_error = None
+
+            def tick(self):
+                Counting.ticks += 1
+                if Counting.ticks == 2:
+                    raise RuntimeError("one bad pass")
+        queue = Counting()
+        with TestClient(create_app(queue, run_scheduler=True, interval=0.05)):
+            deadline = time.time() + 10
+            while Counting.ticks < 4 and time.time() < deadline:
+                time.sleep(0.05)
+        self.assertGreaterEqual(Counting.ticks, 4)  # a failed pass does not stop the scheduler
+        self.assertEqual(queue.last_error, "RuntimeError: one bad pass")
+
+
+class RequirementsTest(unittest.TestCase):
+    def test_web_pins_are_installed_and_new(self):
+        web, lock, qa = pins("requirements-web.txt"), pins("requirements-lock.txt"), pins("requirements-qa.txt")
+        self.assertTrue({"fastapi", "uvicorn", "python-multipart", "starlette", "pydantic"} <= set(web))
+        self.assertFalse(set(web) & (set(lock) | set(qa)))
+        for name, version in web.items():
+            self.assertEqual(metadata.version(name), version, name)
+
+    def test_pinned_environment_unchanged(self):
+        """The installation of the web layer did not move a version pinned by the frozen files."""
+        for path in ("requirements-lock.txt", "requirements-qa.txt"):
+            for name, version in pins(path).items():
+                self.assertEqual(metadata.version(name), version, f"{path}: {name}")
+
+
+if __name__ == "__main__":
+    unittest.main()

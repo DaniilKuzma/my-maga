@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Комплекс оценки устойчивости QA-моделей{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">Оценка устойчивости QA-моделей</span>
+    <nav>
+      <a href="/" class="current">Очередь</a>
+      <span class="later" title="Задача 16">Прогоны</span>
+      <span class="later" title="Задача 17">Результаты</span>
+      <span class="later" title="Задача 18">Разбор</span>
+      <span class="later" title="Задача 19">Целостность</span>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Локальный интерфейс на 127.0.0.1, без обращений к внешним адресам. Тексты корпусов здесь не показываются.</footer>
+</body>
+</html>

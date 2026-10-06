@@ -6,6 +6,8 @@
   python scripts/nir4.py report <run>                           report.json and report.md of a run (stage report)
   python scripts/nir4.py verify <run>                           the outputs of the complete stages against their hashes
   python scripts/nir4.py open-key <run>                         open the review key once every label is written
+  run and resume also take --job ID (the job of the queue, nir4/jobs.py, that started the run) and every command
+  --root DIR (the root the paths of a run are relative to: this project by default; the queue and tests give another)
 
 <run> is the directory of a run (by default outputs/nir4/runs/<name>) or its settings file. Stages: generate, test,
 search, minimize, packet, read, report. A complete stage is not repeated, a stopped one continues from its
@@ -105,11 +107,17 @@ def main(argv=None, root=ROOT):
             command.add_argument("--min-free-vram", type=int, default=pipeline.MIN_FREE_VRAM_MIB, metavar="МИБ",
                                  help="свободная видеопамять, без которой модель не загружается (по умолчанию "
                                       f"{pipeline.MIN_FREE_VRAM_MIB}); на записи не влияет")
+            command.add_argument("--job", metavar="ID", help="задача очереди (nir4/jobs.py), которая запустила прогон")
+        command.add_argument("--root", metavar="КАТАЛОГ", help="корень проекта для путей прогона (по умолчанию — "
+                                                               "этот проект; очередь и тесты дают другой)")
     args = cli.parse_args(argv)
     try:
-        run = resolve(args.target, Path(root), require_settings=args.command == "run")
+        root = Path(args.root) if args.root else Path(root)
+        run = resolve(args.target, root, require_settings=args.command == "run")
         if args.command in ("run", "resume"):
             run.min_free_vram_mib = args.min_free_vram
+            if args.job:
+                print(f"задача {args.job}: прогон {run.relative(run.dir)}", flush=True)
             execute(run, args.until)
         elif args.command == "status":
             print(f"прогон {run.relative(run.dir)}: модель {run.settings['model']}, корпус {run.settings['corpus']}")

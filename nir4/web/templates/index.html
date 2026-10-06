@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+{% set device = state.device %}
+<section class="cards">
+  <div class="card">
+    <h2>Устройство</h2>
+    {% if device.gpu %}
+      <p class="big">{{ device.gpu.gpu }}</p>
+      <p>Видеопамять: занято {{ device.gpu.memory_used_mib }} из {{ device.gpu.memory_total_mib }} МиБ,
+         свободно <strong>{{ device.gpu.memory_free_mib }}</strong> МиБ</p>
+      <p>Загрузка: {{ device.gpu.utilization_percent }} %, вычислительных процессов: {{ device.gpu.processes }},
+         драйвер {{ device.gpu.driver }}</p>
+      {% if device.gpu.memory_free_mib < device.min_free_vram_mib %}
+        <p class="warn">Свободно меньше {{ device.min_free_vram_mib }} МиБ: задачи с GPU ждут в очереди.</p>
+      {% endif %}
+    {% else %}
+      <p class="warn">nvidia-smi недоступен: задачи с GPU не запускаются.</p>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2>Диск</h2>
+    <p class="big">{{ device.disk_free_gb }} ГБ свободно</p>
+    <p>Порог перед долгими этапами — {{ device.min_free_disk_gb }} ГБ.</p>
+    {% if device.disk_free_gb < device.min_free_disk_gb %}
+      <p class="warn">Места меньше порога: задачи не запускаются.</p>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2>Очередь</h2>
+    <p class="big">Задач: {{ state.jobs | length }}</p>
+    <p>{% for name, count in state.counts.items() if count %}<span class="state {{ name }}">{{ labels[name] }}: {{ count }}</span> {% endfor %}</p>
+    <p>Одновременно — одна задача с GPU и одна без GPU.</p>
+  </div>
+</section>
+{% if scheduler_error %}<p class="warn">Планировщик: {{ scheduler_error }}</p>{% endif %}
+<section>
+  <h2>Задачи</h2>
+  {% if state.jobs %}
+  <table>
+    <thead>
+      <tr><th>Задача</th><th>Прогон</th><th>Модель</th><th>Корпус</th><th>Состояние</th><th>Этап</th>
+          <th>Прогресс</th><th>GPU</th><th>Создана</th></tr>
+    </thead>
+    <tbody>
+    {% for job in state.jobs %}
+      <tr>
+        <td><code>{{ job.id }}</code></td>
+        <td>{{ job.run }}</td>
+        <td>{{ job.model }}</td>
+        <td>{{ job.corpus }}</td>
+        <td><span class="state {{ job.state }}">{{ job.state_label }}</span>{% if job.attempts > 1 %} (попытка {{ job.attempts }}){% endif %}</td>
+        <td>{{ job.stage or job.checkpoint or "—" }}</td>
+        <td>{% for p in job.progress %}{{ p.stage }} {{ p.done }}/{{ p.total }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
+        <td>{{ "да" if job.needs_gpu else "нет" }}</td>
+        <td>{{ job.created_utc }}</td>
+      </tr>
+      {% if job.error %}<tr class="error"><td colspan="9"><pre>{{ job.error }}</pre></td></tr>{% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Задач пока нет. Задачу можно поставить командой <code>nir4.jobs.Queue().submit(…)</code>; форма появится на странице «Прогоны».</p>
+  {% endif %}
+</section>
+{% endblock %}

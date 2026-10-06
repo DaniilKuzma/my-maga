@@ -337,4 +337,17 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 
 Записи `dev` по вопросам (`outputs/nir4/detectors/dev/layer1.jsonl`, без текстов) в репозиторий не входят: они воспроизводятся, их хеш — в `dev.json`. Тест `tests/test_nir4_detectors.py` проверяет, что `dev.json` и `reproduction.json` сделаны текущим кодом детекторов.
 
+**Веб-интерфейс и очередь задач** (блок 5, `research/NIR4.md` §19; сервер слушает только `127.0.0.1`, внешних адресов в страницах нет):
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-web.txt -c requirements-lock.txt -c requirements-qa.txt   # один раз: fastapi, uvicorn, python-multipart (версии закреплены)
+.venv\Scripts\python.exe -m nir4.web                 # интерфейс: http://127.0.0.1:8000/ ; другой порт — --port 8765
+```
+
+Задачи выполняются отдельными процессами через очередь `nir4/jobs.py` (реестр `outputs/nir4/jobs.sqlite`, журналы `outputs/nir4/logs/<id>.log`; в git не входят). Одновременно выполняются одна задача с GPU и одна без GPU. Перед задачей с GPU проверяются карта (свободно не меньше 3072 МиБ) и диск; при отказе задача ждёт в очереди с причиной. Остановка завершает процесс, продолжение возвращает задачу в очередь с тем же `id`, и прогон продолжается с контрольных точек. Пока формы на странице «Прогоны» нет (Задача 16), задачу можно поставить из Python:
+
+```powershell
+.venv\Scripts\python.exe -c "import json; from nir4 import jobs; print(jobs.Queue().submit(json.load(open('nir4/data/demo_settings.json', encoding='utf8')))['id'])"
+```
+
 Тесты семестра 4 — `tests/test_nir4_*.py`; они работают на демонстрационном корпусе с подставной моделью, без GPU и без сети.
