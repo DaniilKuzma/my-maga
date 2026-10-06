@@ -1,6 +1,7 @@
 {
  "code": {
-  "nir4/detectors/__init__.py": "1c62cb0749c1c38c78262eb68a2ed13e39d58b917bc6163b64a303dff3bbd5b4",
+  "nir4/detectors/__init__.py": "b227a552f53ada788c9e4803317b4cbbab822264edda7aac91663dd574788384",
+  "nir4/detectors/group_integrity.py": "ce0619ae41c38a565564cbf88c9243109c1ba14d38b216e29b581d56313df983",
   "nir4/detectors/predicate_attachment.py": "478c76e30a3cb13e2830116f197313f1c7cc0a91d19b4e14c9ddefbf5c025542",
   "scripts/nir4_detectors.py": "5d85d1b2891e9830d3d2e071ae3be7d8dc0477cc48f85d5be52c516d7d70a1b2"
  },
@@ -8,6 +9,170 @@
  "corpus_sha256": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a",
  "counts": {
   "detectors": {
+   "group_integrity": {
+    "all_moves_by_status": {
+     "ALLOW": {
+      "flagged": 18,
+      "moves": 590
+     },
+     "DEFER": {
+      "flagged": 61,
+      "moves": 917
+     },
+     "REJECT": {
+      "flagged": 239,
+      "moves": 3911
+     }
+    },
+    "answer_sentence": {
+     "False": {
+      "flagged": 18,
+      "states": 472
+     },
+     "True": {
+      "flagged": 0,
+      "states": 118
+     }
+    },
+    "by_code": {
+     "boundary_inside_phrase": 18
+    },
+    "by_family": {
+     "adverbial_clause_swap": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 3
+     },
+     "argument_group_move": {
+      "flagged": 10,
+      "share": 0.0318,
+      "states": 314
+     },
+     "place_group_move": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 58
+     },
+     "source_group_move": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move": {
+      "flagged": 8,
+      "share": 0.0379,
+      "states": 211
+     }
+    },
+    "by_family_position": {
+     "adverbial_clause_swap|clause_swap": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 3
+     },
+     "argument_group_move|clause_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 93
+     },
+     "argument_group_move|sentence_start": {
+      "flagged": 10,
+      "share": 0.0452,
+      "states": 221
+     },
+     "place_group_move|after_predicate_block": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 23
+     },
+     "place_group_move|before_head": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 3
+     },
+     "place_group_move|before_predicate_block": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 13
+     },
+     "place_group_move|clause_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 9
+     },
+     "place_group_move|sentence_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 10
+     },
+     "source_group_move|sentence_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 4
+     },
+     "time_group_move|after_predicate_block": {
+      "flagged": 4,
+      "share": 0.0476,
+      "states": 84
+     },
+     "time_group_move|before_head": {
+      "flagged": 4,
+      "share": 0.0656,
+      "states": 61
+     },
+     "time_group_move|before_predicate_block": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 35
+     },
+     "time_group_move|clause_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 18
+     },
+     "time_group_move|sentence_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 13
+     }
+    },
+    "by_position": {
+     "after_predicate_block": {
+      "flagged": 4,
+      "share": 0.0374,
+      "states": 107
+     },
+     "before_head": {
+      "flagged": 4,
+      "share": 0.0625,
+      "states": 64
+     },
+     "before_predicate_block": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 48
+     },
+     "clause_start": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 120
+     },
+     "clause_swap": {
+      "flagged": 0,
+      "share": 0.0,
+      "states": 3
+     },
+     "sentence_start": {
+      "flagged": 10,
+      "share": 0.0403,
+      "states": 248
+     }
+    },
+    "flagged": 18,
+    "questions_losing_all": 7,
+    "questions_with_flagged": 14,
+    "share": 0.0305
+   },
    "predicate_attachment": {
     "all_moves_by_status": {
      "ALLOW": {
@@ -176,7 +341,7 @@
    "together": {
     "answer_sentence": {
      "False": {
-      "flagged": 18,
+      "flagged": 36,
       "states": 472
      },
      "True": {
@@ -191,8 +356,8 @@
       "states": 3
      },
      "argument_group_move": {
-      "flagged": 5,
-      "share": 0.0159,
+      "flagged": 15,
+      "share": 0.0478,
       "states": 314
      },
      "place_group_move": {
@@ -206,8 +371,8 @@
       "states": 4
      },
      "time_group_move": {
-      "flagged": 14,
-      "share": 0.0664,
+      "flagged": 22,
+      "share": 0.1043,
       "states": 211
      }
     },
@@ -223,8 +388,8 @@
       "states": 93
      },
      "argument_group_move|sentence_start": {
-      "flagged": 5,
-      "share": 0.0226,
+      "flagged": 15,
+      "share": 0.0679,
       "states": 221
      },
      "place_group_move|after_predicate_block": {
@@ -258,13 +423,13 @@
       "states": 4
      },
      "time_group_move|after_predicate_block": {
-      "flagged": 7,
-      "share": 0.0833,
+      "flagged": 11,
+      "share": 0.131,
       "states": 84
      },
      "time_group_move|before_head": {
-      "flagged": 0,
-      "share": 0.0,
+      "flagged": 4,
+      "share": 0.0656,
       "states": 61
      },
      "time_group_move|before_predicate_block": {
@@ -285,13 +450,13 @@
     },
     "by_position": {
      "after_predicate_block": {
-      "flagged": 9,
-      "share": 0.0841,
+      "flagged": 13,
+      "share": 0.1215,
       "states": 107
      },
      "before_head": {
-      "flagged": 0,
-      "share": 0.0,
+      "flagged": 4,
+      "share": 0.0625,
       "states": 64
      },
      "before_predicate_block": {
@@ -310,15 +475,15 @@
       "states": 3
      },
      "sentence_start": {
-      "flagged": 11,
-      "share": 0.0444,
+      "flagged": 21,
+      "share": 0.0847,
       "states": 248
      }
     },
-    "flagged": 26,
-    "questions_losing_all": 6,
-    "questions_with_flagged": 19,
-    "share": 0.0441
+    "flagged": 44,
+    "questions_losing_all": 13,
+    "questions_with_flagged": 33,
+    "share": 0.0746
    }
   },
   "eligible": 698,
@@ -327,13 +492,14 @@
   "questions_with_layer1": 272
  },
  "detectors": [
-  "predicate_attachment"
+  "predicate_attachment",
+  "group_integrity"
  ],
  "frame": "layer 1 of S(D), R1, P-strict (research/method.md §18.7)",
  "records": {
   "path": "outputs/nir4/detectors/dev/layer1.jsonl",
-  "sha256": "17ee286b5c599208b7d8806ec78f2a58f4e71f133572dd435ce25a4d0cbe7557"
+  "sha256": "b57dde6345b05276695d204fab9199c5ae10ba766d801d315ce56bffeacd9f0f"
  },
  "schema": "nir4_detectors_dev",
- "seconds": 22.3
+ "seconds": 10.1
 }

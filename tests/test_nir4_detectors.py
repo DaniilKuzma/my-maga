@@ -1,10 +1,10 @@
 """Risk detectors of semester 4 (PLAN_NIR4.md, задачи 10–12; nir4/detectors/, scripts/nir4_detectors.py;
 research/method.md §18).
 
-Detector A (predicate_attachment, Задача 10): every code on hand-made parses, the cases where it must not fire,
-apply() after the profile (ALLOW → DEFER, DEFER and REJECT kept, codes on every move, the generator's decision kept),
-two sentences on the real parsers, the codes of the module against the table of method.md §18.3, and the saved dev
-counters and reproduction against the code and the records.
+Detector A (predicate_attachment, Задача 10) and detector B (group_integrity, Задача 11): every code on hand-made
+parses, the cases where it must not fire, apply() after the profile (ALLOW → DEFER, DEFER and REJECT kept, codes on
+every move, the generator's decision kept), sentences on the real parsers, the codes of the modules against the tables
+of method.md §18.3–18.4, and the saved dev counters and reproduction against the code and the records.
 """
 import copy
 import importlib.util
@@ -13,7 +13,7 @@ import re
 import unittest
 
 from nir4 import detectors
-from nir4.detectors import Context, predicate_attachment as pa
+from nir4.detectors import Context, group_integrity as gi, predicate_attachment as pa
 from nir4.pipeline import code_hashes
 from scripts import nir4_detectors as script
 from scripts.audit_sberquad import digest
@@ -190,6 +190,121 @@ class PredicateAttachmentTest(unittest.TestCase):
         self.assertEqual(tuple(re.findall(r"^\| `([a-z_]+)` \|", section, re.M)), pa.CODES)
 
 
+def b_codes(spec, m_args):
+    _, parsed, secondary = sentence(spec)
+    return gi.check(Context(parsed, secondary, move(parsed, *m_args)))
+
+
+NOM_PL = {"Case": "Nom", "Number": "Plur"}
+# «Многие франкские названия сохранились в языке.»
+NAMES = [("Многие", "ADJ", "amod", 3, NOM_PL), ("франкские", "ADJ", "amod", 3, NOM_PL),
+         ("названия", "NOUN", "nsubj", 4, NOM_PL), ("сохранились", "VERB", "root", 0, FIN),
+         ("в", "ADP", "case", 6, None), ("языке", "NOUN", "obl", 4, {"Case": "Loc", "Number": "Sing"}),
+         (".", "PUNCT", "punct", 4, None)]
+# «Брюллов жил в Риме с 1836 года по 1849 год.» with the range split by the parse
+RANGE = [("Брюллов", "PROPN", "nsubj", 2, {"Case": "Nom"}), ("жил", "VERB", "root", 0, FIN),
+         ("в", "ADP", "case", 4, None), ("Риме", "PROPN", "obl", 2, {"Case": "Loc"}),
+         ("с", "ADP", "case", 7, None), ("1836", "ADJ", "amod", 7, None), ("года", "NOUN", "obl", 2, {"Case": "Gen"}),
+         ("по", "ADP", "case", 10, None), ("1849", "ADJ", "amod", 10, None), ("год", "NOUN", "obl", 2, {"Case": "Acc"}),
+         (".", "PUNCT", "punct", 2, None)]
+
+
+class GroupIntegrityTest(unittest.TestCase):
+    def test_insertion_between_an_agreeing_modifier_and_its_noun(self):
+        args = ("place_group_move", [5, 6], 6, 4, 3, "clause_start")
+        self.assertEqual(b_codes(NAMES, args), ["insertion_inside_phrase"])
+        other_case = list(NAMES)
+        other_case[2] = ("названия", "NOUN", "nsubj", 4, {"Case": "Acc", "Number": "Plur"})
+        self.assertEqual(b_codes(other_case, args), [])
+        other_number = list(NAMES)
+        other_number[1] = ("франкское", "ADJ", "amod", 3, {"Case": "Nom", "Number": "Sing"})
+        self.assertEqual(b_codes(other_number, args), [])
+        # before the first modifier: a is the start of sigma, no pair
+        self.assertEqual(b_codes(NAMES, ("place_group_move", [5, 6], 6, 4, 1)), [])
+
+    def test_insertion_inside_a_name_and_after_an_initial(self):
+        spec = [("Песню", "NOUN", "obj", 2, {"Case": "Acc"}), ("исполнила", "VERB", "root", 0, FIN),
+                ("Леди", "PROPN", "nsubj", 2, {"Case": "Nom"}), ("Гага", "PROPN", "flat:name", 3, None),
+                ("в", "ADP", "case", 7, None), ("2010", "ADJ", "amod", 7, None), ("году", "NOUN", "obl", 2, {"Case": "Loc"}),
+                (".", "PUNCT", "punct", 2, None)]
+        self.assertEqual(b_codes(spec, ("time_group_move", [5, 6, 7], 7, 2, 4)), ["insertion_inside_phrase"])
+        cases = list(spec)
+        cases[3] = ("Гагу", "PROPN", "flat:name", 3, {"Case": "Acc"})
+        self.assertEqual(b_codes(cases, ("time_group_move", [5, 6, 7], 7, 2, 4)), [])
+        initial = [("Мэр", "NOUN", "nsubj", 5, {"Case": "Nom"}), ("У", "PROPN", "flat:name", 1, None),
+                   (".", "PUNCT", "punct", 2, None), ("Бернс", "PROPN", "flat:name", 1, {"Case": "Nom"}),
+                   ("ушёл", "VERB", "root", 0, FIN), ("в", "ADP", "case", 7, None),
+                   ("1965", "NUM", "obl", 5, None), (".", "PUNCT", "punct", 5, None)]
+        self.assertEqual(b_codes(initial, ("time_group_move", [6, 7], 7, 5, 4)), ["insertion_inside_phrase"])
+        # a full stop that is not an initial stays punctuation
+        sentence_stop = list(initial)
+        sentence_stop[1] = ("Уэльса", "PROPN", "flat:name", 1, {"Case": "Gen"})
+        self.assertEqual(b_codes(sentence_stop, ("time_group_move", [6, 7], 7, 5, 4)), [])
+
+    def test_the_capital_of_the_first_word_counts_for_a_but_not_for_b(self):
+        # method.md §18.4, point 2 as written: only b must not be the first word of sigma
+        spec = [("Затем", "ADV", "advmod", 3, None), ("Ривер", "PROPN", "nsubj", 3, {"Case": "Nom"}),
+                ("уступил", "VERB", "root", 0, FIN), (".", "PUNCT", "punct", 3, None)]
+        self.assertEqual(b_codes(spec, ("argument_group_move", [2], 2, 3, {"offset": 0})), ["boundary_inside_phrase"])
+        _, parsed, secondary = sentence(spec)
+        context = Context(parsed, secondary, move(parsed, "argument_group_move", [2], 2, 3, {"offset": 0}))
+        self.assertFalse(gi.name(context, parsed["tokens"][2], parsed["tokens"][0]))
+
+    def test_genitive_preposition_number(self):
+        spec = [("Учёный", "NOUN", "nsubj", 2, {"Case": "Nom"}), ("получил", "VERB", "root", 0, FIN),
+                ("премию", "NOUN", "obj", 2, {"Case": "Acc"}), ("области", "NOUN", "nmod", 3, {"Case": "Gen"}),
+                ("прикладной", "ADJ", "amod", 6, {"Case": "Gen"}), ("математики", "NOUN", "nmod", 4, {"Case": "Gen"}),
+                ("в", "ADP", "case", 9, None), ("1950", "ADJ", "amod", 9, None), ("году", "NOUN", "obl", 2, {"Case": "Loc"}),
+                (".", "PUNCT", "punct", 2, None)]
+        time = ("time_group_move", [7, 8, 9], 9, 2)
+        self.assertEqual(b_codes(spec, time + (5, "after_predicate_block")), ["insertion_inside_phrase"])  # genitive
+        self.assertEqual(b_codes(spec, time + (4, "after_predicate_block")), ["insertion_inside_phrase"])  # genitive
+        self.assertEqual(b_codes(spec, time + (3, "after_predicate_block")), [])  # after the verb
+        # the genitive is a time word: no pair
+        timed = list(spec)
+        timed[4] = ("века", "NOUN", "nmod", 4, {"Case": "Gen"})
+        self.assertEqual(b_codes(timed, time + (5, "after_predicate_block")), [])
+        # right after a preposition; between two numeric tokens
+        argument = ("argument_group_move", [3, 4, 5, 6], 3, 2)
+        self.assertEqual(b_codes(spec, argument + (8, "clause_start")), ["insertion_inside_phrase"])
+        self.assertEqual(b_codes(spec, argument + (9, "clause_start")), ["insertion_inside_phrase"])
+        # the argument without its genitive modifier: the boundary cuts the phrase
+        self.assertEqual(b_codes(spec, ("argument_group_move", [3], 3, 2, 8, "clause_start")),
+                         ["insertion_inside_phrase", "boundary_inside_phrase"])
+
+    def test_boundary_cuts_a_range_and_a_genitive_left_behind(self):
+        self.assertEqual(b_codes(RANGE, ("time_group_move", [8, 9, 10], 10, 2, 2, "after_predicate_block")),
+                         ["boundary_inside_phrase"])
+        self.assertEqual(b_codes(RANGE, ("time_group_move", [5, 6, 7], 7, 2, 2, "after_predicate_block")),
+                         ["boundary_inside_phrase"])
+        no_range = list(RANGE)
+        no_range[7] = ("после", "ADP", "case", 10, None)
+        no_range[8] = ("своего", "DET", "det", 10, {"Case": "Gen"})
+        no_range[9] = ("отъезда", "NOUN", "obl", 2, {"Case": "Gen"})
+        self.assertEqual(b_codes(no_range, ("time_group_move", [5, 6, 7], 7, 2, 2, "after_predicate_block")), [])
+        spec = [("Винер", "PROPN", "nsubj", 2, {"Case": "Nom"}), ("получил", "VERB", "root", 0, FIN),
+                ("части", "NOUN", "obj", 2, {"Case": "Acc"}), ("математики", "NOUN", "nmod", 2, {"Case": "Gen"}),
+                (".", "PUNCT", "punct", 2, None)]
+        self.assertEqual(b_codes(spec, ("argument_group_move", [3], 3, 2, {"offset": 0})), ["boundary_inside_phrase"])
+
+    def test_complement_of_a_nonfinite_form_left_behind(self):
+        spec = [("Команда", "NOUN", "nsubj", 2, {"Case": "Nom"}), ("получила", "VERB", "root", 0, FIN),
+                ("возможность", "NOUN", "obj", 2, {"Case": "Acc"}), ("организовать", "VERB", "acl", 3, INF),
+                ("атаку", "NOUN", "obl", 2, {"Case": "Acc"}), (".", "PUNCT", "punct", 2, None)]
+        self.assertEqual(b_codes(spec, ("argument_group_move", [3, 4], 3, 2, {"offset": 0})), ["complement_left_behind"])
+        nominative = list(spec)
+        nominative[4] = ("атака", "NOUN", "obl", 2, {"Case": "Nom"})
+        self.assertEqual(b_codes(nominative, ("argument_group_move", [3, 4], 3, 2, {"offset": 0})), [])
+
+    def test_clause_swap_is_not_checked(self):
+        self.assertEqual(b_codes(NAMES, ("adverbial_clause_swap", [5, 6], 6, 4, 3, "clause_swap", "clause_last")), [])
+
+    def test_codes_are_the_table_of_method_18_4(self):
+        text = (script.ROOT / "research/method.md").read_text(encoding="utf-8")
+        section = text[text.index("### 18.4."):text.index("### 18.5.")]
+        self.assertEqual(tuple(re.findall(r"^\| `([a-z_]+)` \|", section, re.M)), gi.CODES)
+
+
 class FakeParse:
     def __init__(self, parsed):
         self.parsed = parsed
@@ -227,7 +342,17 @@ class ApplyTest(unittest.TestCase):
                             FakeParse(parsed), FakeParse(other), ["predicate_attachment"])
 
     def test_registry(self):
-        self.assertEqual(list(detectors.detectors()), ["predicate_attachment"])
+        self.assertEqual(list(detectors.detectors()), ["predicate_attachment", "group_integrity"])
+
+    def test_several_detectors(self):
+        text, parsed, secondary = sentence(NAMES)
+        moves = [move(parsed, "place_group_move", [5, 6], 6, 4, 3, "clause_start"),
+                 move(parsed, "place_group_move", [5, 6], 6, 4, 1)]
+        detectors.apply(moves, {"context": text}, FakeParse(parsed), FakeParse(secondary),
+                        ["predicate_attachment", "group_integrity"])
+        self.assertEqual([m["profile_status"] for m in moves], ["DEFER", "ALLOW"])
+        self.assertEqual(moves[0]["guard_checks"], {"predicate_attachment": [],
+                                                    "group_integrity": ["insertion_inside_phrase"]})
 
 
 @unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
@@ -295,6 +420,8 @@ class SavedCountersTest(unittest.TestCase):
         self.assertEqual((counts["derived"], counts["errors"]), (748, []))
         a = counts["detectors"]["predicate_attachment"]
         self.assertEqual((a["A"]["states"], a["sound"]["states"]), (38, 517))
+        b = counts["detectors"]["group_integrity"]
+        self.assertEqual((b["B"]["states"], b["sound"]["states"]), (40, 517))
 
 
 if __name__ == "__main__":
