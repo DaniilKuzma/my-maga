@@ -504,6 +504,72 @@ class PipelineOptionTest(unittest.TestCase):
         self.assertIsNotNone(pipeline.engines(guarded)[1])
 
 
+@unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
+class TestStageGuardsTest(unittest.TestCase):
+    """generator.guards on the stage test (Задача 14): the tests of the generator ALLOW → DEFER as the moves of S(D)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        from pathlib import Path
+        from nir4 import pipeline, settings
+        cls.pipeline = pipeline
+        cls.temp = tempfile.TemporaryDirectory()
+        base = settings.load(script.ROOT / "nir4/data/demo_settings.json")
+        cls.plain = {**base, "kind": "single_step"}
+        cls.plain = settings.normalize({k: v for k, v in cls.plain.items() if k not in ("output", "prediction_cache")})
+        cls.guarded = settings.normalize({**{k: v for k, v in cls.plain.items() if k not in ("output",
+                                                                                           "prediction_cache")},
+                                          "name": "demo-guards",
+                                          "generator": {**cls.plain["generator"], "guards": list(settings.DETECTORS)}})
+        root = Path(cls.temp.name)
+        pipeline.run_stages(cls.plain, "test", root=root / "plain")
+        pipeline.run_stages(cls.guarded, "test", root=root / "guarded")
+        cls.plain_dir = root / "plain" / cls.plain["output"]
+        cls.guarded_dir = root / "guarded" / cls.guarded["output"]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def manifest(self, directory):
+        return json.loads((directory / "test" / "stage.json").read_text(encoding="utf-8"))
+
+    def test_generator_log_is_guarded(self):
+        guarded = script.read_jsonl(self.guarded_dir / "test/guarded/run.jsonl")
+        exports = {json.loads(l)["id"] for l in (self.guarded_dir / "test/guarded/run.allowed.jsonl").read_text(
+            encoding="utf-8").splitlines() if l.strip()}
+        from nir2 import suite
+        allowed, demoted = set(), 0
+        for record in guarded:
+            for candidate in record.get("candidates") or []:
+                before, after = candidate["pre_guard_decision"]["status"], candidate["decision"]["status"]
+                fired = any(candidate["guard_checks"].values())
+                self.assertEqual(after, "DEFER" if before == "ALLOW" and fired else before)
+                demoted += before == "ALLOW" and fired
+                if after == "ALLOW":
+                    allowed.add(suite.export_id(record, candidate))
+        self.assertEqual(allowed, exports)
+        counts = json.loads((self.guarded_dir / "test/guarded/guards.json").read_text(encoding="utf-8"))["counts"]
+        self.assertEqual(counts["allow_to_defer"], demoted)
+        self.assertEqual(self.manifest(self.guarded_dir)["counts"]["guards"], counts)
+
+    def test_suite_layers(self):
+        plain = json.loads((self.plain_dir / "test/suite.json").read_text(encoding="utf-8"))
+        guarded = json.loads((self.guarded_dir / "test/suite.json").read_text(encoding="utf-8"))
+        self.assertEqual(plain["tests"], guarded["tests"])  # the same tests, only their layers can change
+        self.assertLessEqual(guarded["layers"]["ALLOW"]["tests"], plain["layers"]["ALLOW"]["tests"])
+        self.assertEqual(plain["layers"]["ALLOW"]["tests"] + plain["layers"]["DEFER"]["tests"],
+                         guarded["layers"]["ALLOW"]["tests"] + guarded["layers"]["DEFER"]["tests"])
+
+    def test_detector_code_only_with_guards(self):
+        plain, guarded = self.manifest(self.plain_dir)["code"], self.manifest(self.guarded_dir)["code"]
+        self.assertFalse([p for p in plain if p.startswith("nir4/detectors/")])
+        self.assertEqual({p: h for p, h in guarded.items() if p.startswith("nir4/detectors/")},
+                         code_hashes(script.DETECTOR_CODE))
+        self.assertFalse((self.plain_dir / "test/guarded").exists())
+
+
 class AcceptanceTest(unittest.TestCase):
     """The acceptance of Задача 13 (research/method.md §18.7): one packet, the key, the labels, the reading."""
 

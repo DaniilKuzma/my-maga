@@ -326,7 +326,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir4_detectors.py read        # p1, p0, интервал разности, решение -> acceptance/acceptance.json
 ```
 
-Итог приёмки: ни один детектор не принят, профиль по умолчанию — P-strict (`research/NIR4.md` §17). Детекторы включаются опцией настроек конвейера `"generator": {"guards": ["predicate_attachment", "group_integrity", "coordination"]}` (любое подмножество; только при `kind` = `chains`): на этапах `search`, `minimize`, `packet` они переводят допущенные ходы в DEFER.
+Итог приёмки: ни один детектор не принят, профиль по умолчанию — P-strict (`research/NIR4.md` §17). Детекторы включаются опцией настроек конвейера `"generator": {"guards": ["predicate_attachment", "group_integrity", "coordination"]}` (любое подмножество): на этапе `test` они переводят тесты ALLOW генератора в DEFER (размеченный журнал — `<прогон>/test/guarded/`), на этапах `search`, `minimize`, `packet` — допущенные ходы.
 
 Записи `dev` по вопросам (`outputs/nir4/detectors/dev/layer1.jsonl`, без текстов) в репозиторий не входят: они воспроизводятся, их хеш — в `dev.json`. Тест `tests/test_nir4_detectors.py` проверяет, что `dev.json` и `reproduction.json` сделаны текущим кодом детекторов.
 

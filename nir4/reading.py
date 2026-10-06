@@ -166,7 +166,7 @@ def read_stage(run):
     for name in ("labels.jsonl", "key_opened.json"):
         if (packet / name).exists():
             inputs[run.relative(packet / name)] = pipeline.digest((packet / name).read_bytes())
-    if stage.begin(inputs, pipeline.code_hashes(READ_CODE), derived=True):
+    if stage.begin(inputs, pipeline.stage_code(READ_CODE, s), derived=True):
         return stage.manifest
     boot = s["bootstrap"]
     corpus_of = lambda contexts: metrics.Corpus(contexts, boot["seed"], boot["resamples"]) if contexts else None  # noqa: E731

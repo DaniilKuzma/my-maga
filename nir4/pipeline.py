@@ -57,8 +57,10 @@ WRITE_ATTEMPTS = 20  # renames of an atomic write before giving up (about 10 s i
 PROGRESS_SECONDS = 1.0  # stage.json is rewritten for progress at most this often (the records are the checkpoints)
 NIR4_CODE = ("nir4/__init__.py", "nir4/pipeline.py", "nir4/registry.py", "nir4/settings.py")
 CHAIN_CODE = ("nir1/*.py", "nir1/ext/*.py", "nir2/oracle.py", "nir2/models.py", "nir3/*.py", "scripts/check_qa_export.py",
-              "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE,
-              "nir4/detectors/*.py")
+              "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE)
+# the detectors of generator.guards enter the code of a stage only when the option is on (stage_code): runs without it
+# keep the code hashes they had before the detectors were written
+DETECTOR_CODE = ("nir4/detectors/*.py",)
 SEARCH_CODE = CHAIN_CODE
 MINIMIZE_CODE = CHAIN_CODE
 GENERATE_CODE = ("nir1/*.py", "nir1/ext/*.py", "scripts/generate_qa.py", "scripts/generate_ext.py",
@@ -77,6 +79,11 @@ class PipelineError(RuntimeError):
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def stage_code(patterns, s):
+    """The code hashes of a stage: its patterns and, with generator.guards, the detectors."""
+    return code_hashes(tuple(patterns) + (DETECTOR_CODE if s["generator"]["guards"] else ()))
 
 
 def code_hashes(patterns):
@@ -494,6 +501,78 @@ def test_metrics(s, suite_records, source_records):
     return document
 
 
+GUARD_EXPLANATION = "Детектор риска {name} (research/method.md §18): {code}; ход отложен опцией generator.guards"
+
+
+def guard_explanation(code):
+    """The explanation of a reason code: the generator's message, or the detector that owns the code."""
+    from nir1.generator import MESSAGES
+    from nir4.detectors import coordination, group_integrity, predicate_attachment
+    if code in MESSAGES:
+        return MESSAGES[code]
+    owner = next(m.NAME for m in (predicate_attachment, group_integrity, coordination) if code in m.CODES)
+    return GUARD_EXPLANATION.format(name=owner, code=code)
+
+
+def record_decision(candidates):
+    """The decision of a record from its candidates by the rule of nir1/generator.py::Generator.generate (as
+    nir1/ext/attachment.py::overall), with the explanations of the detector codes."""
+    from nir1.generator import decision
+    statuses = {c["decision"]["status"] for c in candidates}
+    status = ("ALLOW" if "ALLOW" in statuses else "DEFER" if "DEFER" in statuses
+              else "REJECT" if candidates else "NO_CANDIDATE")
+    if status not in {"DEFER", "REJECT"}:
+        return decision(status, [])
+    reasons = list(dict.fromkeys(r for c in candidates for r in c["decision"]["reason_codes"]))
+    return {"status": status, "reason_codes": reasons, "explanations": [guard_explanation(r) for r in reasons]}
+
+
+def guard_generator_run(source_dir, target_dir, names):
+    """Copies of the generator run (run.jsonl, run.allowed.jsonl, run.manifest.json) in target_dir with the detectors
+    `names` applied to every candidate as to the moves of S(D) (research/NIR4.md §4.2, Задача 14): the parses of the
+    source, the sentence of the first annotation; an ALLOW candidate on which a detector fires becomes DEFER (the
+    codes are added to its reason codes, the decision before them is kept as pre_guard_decision), its export line
+    is dropped; the decision of a record is recomputed as the generator does. Returns the counters."""
+    from nir3 import moves as mv, profiles
+    from nir4 import detectors
+    parse, second = mv.parser(), profiles.SecondParser()
+    records, demoted, counts = [], set(), Counter()
+    for record in records_of(source_dir / "run.jsonl"):
+        candidates = record.get("candidates") or []
+        if candidates:
+            text = record["source"]["context"]
+            parsed, secondary = parse.parse(text), second.parse(text)
+            if not detectors.shared_segmentation(parsed, secondary):
+                raise PipelineError("общая сегментация разборщиков разошлась: детекторы не применены")
+            index = record["input_check"]["sentence_index"]
+            for candidate in candidates:
+                codes = detectors.check_move(parsed, secondary, {**candidate, "sentence_index": index}, names)
+                candidate["guard_checks"] = codes
+                candidate["pre_guard_decision"] = candidate["decision"]
+                counts["candidates"] += 1
+                counts[f"flagged_{candidate['decision']['status']}"] += any(codes.values())
+                if candidate["decision"]["status"] == "ALLOW" and any(codes.values()):
+                    fired = [(name, code) for name in names for code in codes[name]]
+                    old = candidate["decision"]
+                    candidate["decision"] = {
+                        "status": "DEFER", "reason_codes": list(old["reason_codes"]) + [code for _, code in fired],
+                        "explanations": [guard_explanation(r) for r in old["reason_codes"]]
+                        + [GUARD_EXPLANATION.format(name=name, code=code) for name, code in fired]}
+                    demoted.add(suite.export_id(record, candidate))
+            record["pre_guard_decision"] = record["decision"]
+            record["decision"] = record_decision(candidates)
+        records.append(record)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    write_atomic(target_dir / "run.jsonl", "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
+    allowed = [line for line in (source_dir / "run.allowed.jsonl").read_text(encoding="utf8").splitlines()
+               if line.strip() and json.loads(line)["id"] not in demoted]
+    write_atomic(target_dir / "run.allowed.jsonl", "".join(line + "\n" for line in allowed))
+    manifest = json.loads((source_dir / "run.manifest.json").read_text(encoding="utf8"))
+    write_atomic(target_dir / "run.manifest.json", dump({**manifest, "nir4_guards": list(names)}))
+    counts["allow_to_defer"] = len(demoted)
+    return dict(counts)
+
+
 @flushed
 def test(run):
     s = run.settings
@@ -505,11 +584,17 @@ def test(run):
     model_record = registry.record_path(s["model"])
     if model_record is not None:
         inputs[model_record.relative_to(ROOT).as_posix()] = digest(model_record.read_bytes())
-    if stage.begin(inputs, code_hashes(TEST_CODE)):
+    if stage.begin(inputs, stage_code(TEST_CODE, s)):
         return stage.manifest
+    guards = s["generator"]["guards"]
     if not (stage.dir / "suite.json").exists():
+        log = generated.dir / "run.jsonl"
+        if guards:  # the detectors of generator.guards on the tests of the generator (research/NIR4.md §4.2)
+            guarded = guard_generator_run(generated.dir, stage.dir / "guarded", guards)
+            write_atomic(stage.dir / "guarded" / "guards.json", dump({"guards": list(guards), "counts": guarded}))
+            log = stage.dir / "guarded" / "run.jsonl"
         with chdir(run.root):  # the suite keeps the path of the generator log: relative, not machine-dependent
-            tests, summary = suite.build(run.relative(generated.dir / "run.jsonl"), s["corpus"], require_config=False)
+            tests, summary = suite.build(run.relative(log), s["corpus"], require_config=False)
         suite.write(tests, summary, stage.dir)
     built = json.loads((stage.dir / "suite.json").read_text(encoding="utf8"))
     rows = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()
@@ -521,6 +606,9 @@ def test(run):
     overall = source_pairs + suite_pairs
     sources = model_run(run, stage, "sources", source_input, stage.dir / "sources", factory, 0, overall)
     outputs = [stage.dir / "suite.jsonl", stage.dir / "suite.json", stage.dir / "sources/predictions.jsonl"]
+    if guards:
+        outputs += [stage.dir / "guarded" / name for name in ("run.jsonl", "run.allowed.jsonl", "run.manifest.json",
+                                                              "guards.json")]
     suite_records = []
     if built["tests"]:
         model_run(run, stage, "suite", stage.dir / "suite.jsonl", stage.dir / "run", factory, source_pairs, overall)
@@ -535,6 +623,8 @@ def test(run):
               "source_questions": sources["items"], "source_pairs": source_pairs, "suite_pairs": suite_pairs,
               "violations": {k: v["violations"] for k, v in layers.items()},
               "source_correct": {k: v["source_correct"] for k, v in layers.items()}}
+    if guards:
+        counts["guards"] = json.loads((stage.dir / "guarded" / "guards.json").read_text(encoding="utf8"))["counts"]
     stage.progress(overall, overall, {"part": "metrics"})
     return stage.finish(outputs, counts, device_info(s["model"], s["device"]))
 
@@ -623,7 +713,7 @@ def search_stage(run):
     if s["kind"] == "single_step":
         return stage.skip("kind = single_step")
     rows = sample_rows(s["corpus"], s["sample"])
-    if stage.begin(chain_inputs(s), code_hashes(SEARCH_CODE), total=len(rows)):
+    if stage.begin(chain_inputs(s), stage_code(SEARCH_CODE, s), total=len(rows)):
         return stage.manifest
     searches, states_path, spaces_path = (stage.dir / f for f in ("searches.jsonl", "states.jsonl", "spaces.jsonl"))
     strategies, budget = s["strategies"], max(s["budgets"])
@@ -723,7 +813,7 @@ def minimize_stage(run):
         raise PipelineError("этап minimize требует завершённого этапа search")
     questions = [(i, records) for i, records in nir3_eval.records_by_question(searched.dir / "searches.jsonl")
                  if any(r["violations"] for r in records)]
-    if stage.begin(dict(searched.manifest["outputs"]), code_hashes(MINIMIZE_CODE), total=len(questions)):
+    if stage.begin(dict(searched.manifest["outputs"]), stage_code(MINIMIZE_CODE, s), total=len(questions)):
         return stage.manifest
     out, out_states = stage.dir / "minimizations.jsonl", stage.dir / "minimal_states.jsonl"
     stage.dir.mkdir(parents=True, exist_ok=True)

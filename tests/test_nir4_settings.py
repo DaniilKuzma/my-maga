@@ -125,6 +125,9 @@ class ProblemsTest(unittest.TestCase):
         self.assertEqual(value["generator"]["guards"], ["predicate_attachment", "coordination"])
         self.assertEqual(settings.normalize(MINIMAL)["generator"]["guards"], [])
         self.assertNotEqual(settings.settings_sha256(value), settings.settings_sha256(settings.normalize(MINIMAL)))
+        # the tests of the generator too (Задача 14): single_step with guards is a valid run
+        single = settings.normalize({**MINIMAL, "kind": "single_step", "generator": {"guards": ["coordination"]}})
+        self.assertEqual(single["generator"]["guards"], ["coordination"])
 
     def test_nested_objects(self):
         cases = [({"strategy_params": {"S2": {}}}, "`strategy_params.S2`"),
@@ -136,7 +139,6 @@ class ProblemsTest(unittest.TestCase):
                  ({"generator": {"guards": ["coordinate"]}}, "`generator.guards`: значение \"coordinate\""),
                  ({"generator": {"guards": ["coordination", "coordination"]}}, "детекторы повторяются"),
                  ({"generator": {"guards": "coordination"}}, "нужен список детекторов"),
-                 ({"kind": "single_step", "generator": {"guards": ["coordination"]}}, "этапов цепочек"),
                  ({"generator": "S2"}, "`generator`: значение \"S2\" — нужен объект"),
                  ({"sample": {"seed": ""}}, "`sample.seed`"), ({"sample": {"limit": 0}}, "`sample.limit`"),
                  ({"review": {"cap_per_group": 0}}, "`review.cap_per_group`"),

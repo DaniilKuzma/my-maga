@@ -228,9 +228,6 @@ def normalize(value):
         integer(problems, f"strategy_params.{strategy}.{key}", params[strategy][key], 1)
     result["strategy_params"] = params
     result["generator"] = check_generator(problems, result["generator"])
-    if result["generator"]["guards"] and result["kind"] == "single_step":
-        problems.append("поле `generator.guards`: детекторы размечают ходы этапов цепочек (search, minimize, packet); "
-                        "при `kind` = single_step оставьте []")
     choice(problems, "reader", result["reader"], registry.READERS)
     sample = result["sample"] = merged(problems, "sample", result["sample"], DEFAULTS["sample"])
     fraction = sample["fraction"]

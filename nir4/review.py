@@ -186,7 +186,7 @@ def packet_stage(run):
     inputs = dict(source.manifest["outputs"])
     if s["kind"] == "chains":
         inputs.update(run.stage("search").manifest["outputs"])
-    if stage.begin(inputs, pipeline.code_hashes(REVIEW_CODE)):
+    if stage.begin(inputs, pipeline.stage_code(REVIEW_CODE, s)):
         return stage.manifest
     items = chain_items(run) if s["kind"] == "chains" else test_items(run)
     cap, groups, chosen = selection(items, s["review"])
