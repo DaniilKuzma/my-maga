@@ -8,8 +8,8 @@
   {% for job in jobs %}
     <tr>
       <td><a href="/runs/{{ job.id }}"><code>{{ job.id }}</code></a><br><small class="muted">{{ job.created_utc }}</small></td>
-      <td>{{ job.run }}<br><small class="muted">{{ job.kind }}, до {{ job.until }}{% if job.needs_gpu %}, GPU{% endif %}</small></td>
-      <td>{{ job.model }}<br><small class="muted">{{ job.corpus }}{% if job.questions %}, вопросов {{ job.questions }}{% endif %}</small></td>
+      <td>{{ job.run }}<br><small class="muted">{% if job.job_kind == "checks" %}целостность{% else %}{{ job.kind }}, до {{ job.until }}{% if job.needs_gpu %}, GPU{% endif %}{% endif %}</small></td>
+      <td>{% if job.job_kind == "checks" %}проверки<br><small class="muted">{{ job.checks | length }} шт.</small>{% else %}{{ job.model }}<br><small class="muted">{{ job.corpus }}{% if job.questions %}, вопросов {{ job.questions }}{% endif %}</small>{% endif %}</td>
       <td><span class="state {{ job.state }}">{{ job.state_label }}</span>{% if job.attempts > 1 %}<br><small class="muted">попытка {{ job.attempts }}</small>{% endif %}</td>
       <td class="progress-cell">
         <progress max="1" value="{{ job.overall }}"></progress> {{ (job.overall * 100) | round | int }} %

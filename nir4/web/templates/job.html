@@ -2,7 +2,7 @@
 {% block title %}Задача {{ job.id }} — комплекс оценки устойчивости QA-моделей{% endblock %}
 {% block content %}
 <p><a href="/runs">← Прогоны</a></p>
-<h2>Задача <code>{{ job.id }}</code>: прогон {{ job.run }}</h2>
+<h2>Задача <code>{{ job.id }}</code>: {% if job.job_kind == "checks" %}проверки целостности{% else %}прогон {{ job.run }}{% endif %}</h2>
 <div id="notice" class="notice" aria-live="polite"></div>
 {% include "_job_state.html" %}
 <section>

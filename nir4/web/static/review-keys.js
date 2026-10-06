@@ -1,7 +1,8 @@
 // Keyboard shortcuts of an item of the page «Разбор» (PLAN_NIR4.md, Задача 18; research/NIR4.md §22).
 // 1–4 — the label of the rubric; 5–8 — the number of a defective move (it chooses «дефектный ход» as well); 0 — no
 // move; S or Ctrl+Enter — write the label; N / P — the next / previous item. Keys are taken by their place on the
-// keyboard (event.code), so the layout does not matter; keys typed into a text field stay there (except Ctrl+Enter).
+// keyboard (event.code), so the layout does not matter; keys typed into a field — a text input, a text area, a list,
+// an editable element — stay there (except Ctrl+Enter); Alt+… (the access keys of the browser) is the spare way.
 // Nothing is sent but the form itself, through HTMX; no network of its own, no eval.
 (function () {
   "use strict";
@@ -19,7 +20,9 @@
       return;
     }
     var target = event.target;
-    var typing = target && (target.tagName === "TEXTAREA" || (target.tagName === "INPUT" && target.type === "text"));
+    var choice = target && target.tagName === "INPUT" && /^(radio|checkbox|button|submit|reset)$/.test(target.type);
+    var typing = target && (target.isContentEditable || target.tagName === "TEXTAREA" || target.tagName === "SELECT" ||
+      (target.tagName === "INPUT" && !choice));
     if (event.ctrlKey) {
       if (event.key === "Enter") {
         event.preventDefault();

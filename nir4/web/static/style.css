@@ -148,3 +148,8 @@ fieldset.rubric legend { font-weight: 600; font-size: .92rem; padding: 0 .3rem; 
 kbd { font-size: .72rem; padding: 0 .25rem; border: 1px solid var(--line); border-radius: 3px; background: #f3f3f0;
       color: var(--muted); }
 button[disabled] { opacity: .5; cursor: not-allowed; }
+/* the page «Целостность» (Задача 19) */
+pre.document { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+               padding: .75rem 1rem; font-size: .85rem; line-height: 1.5; }
+.card.patch { margin: .5rem 0; }
+.card.patch table { margin: .25rem 0; }

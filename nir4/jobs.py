@@ -17,6 +17,13 @@ resume puts the job back into the queue with the same id, and its run continues 
 States: queued → running → complete / failed / stopped; stopping between the request to stop and the end of the
 process. tick() is the whole scheduler: it refreshes the running jobs and starts what may start; the web server calls
 it in a background thread, tests call it directly.
+
+A job of the kind `checks` (Задача 19) runs the six checks of NIR-1–3 and the test of the snapshot (nir4/checks.py):
+
+  .venv/Scripts/python.exe scripts/nir4.py checks --root ROOT --job ID --only NAME ...
+
+Its settings are the list of the checks; it needs no GPU and is not held back by the disk (it writes a few kilobytes);
+its progress is the result file outputs/nir4/logs/checks/<id>.json; one job of checks at a time.
 """
 from __future__ import annotations
 
@@ -31,6 +38,7 @@ import subprocess
 import sys
 
 from nir4 import pipeline, settings as settings_module
+from scripts.audit_sberquad import canonical, digest
 
 ROOT = pipeline.ROOT
 PYTHON = ROOT / ".venv" / "Scripts" / "python.exe" if os.name == "nt" else ROOT / ".venv" / "bin" / "python"
@@ -212,9 +220,11 @@ class Queue:
 
     def submit(self, value, until=None, kind="pipeline"):
         """A new queued job for settings (a JSON object or a normalized one); SettingsError with every problem of the
-        settings, JobError if the job cannot be queued."""
-        if kind != "pipeline":
-            raise JobError("задачи проверок (`checks`) появятся в Задаче 19; сейчас — только прогоны конвейера")
+        settings, JobError if the job cannot be queued. kind `checks`: value — {"checks": [names]} or None (all)."""
+        if kind not in KINDS:
+            raise JobError(f"вид задачи {kind!r} неизвестен; есть: {', '.join(KINDS)}")
+        if kind == "checks":
+            return self.submit_checks(value)
         normalized = settings_module.normalize({k: v for k, v in value.items()
                                                 if k not in ("output", "prediction_cache")
                                                 or value.get(k) is not None})
@@ -227,12 +237,36 @@ class Queue:
         if busy:
             raise JobError(f"каталог прогона {normalized['output']} занят задачей {busy[0]['id']} "
                            f"({busy[0]['state']})")
-        row = {"id": job_id, "kind": kind, "settings": json.dumps(normalized, ensure_ascii=False, sort_keys=True),
-               "settings_sha256": sha, "run": normalized["name"], "output": normalized["output"], "until": until,
-               "state": "queued", "needs_gpu": int(normalized["device"] == "cuda"), "pid": None, "exit_code": None,
-               "stage": None, "progress": json.dumps({}), "checkpoint": None,
-               "log": (LOGS / f"{job_id}.log").as_posix(), "device": None, "attempts": 0, "error": None,
-               "created_utc": created, "started_utc": None, "finished_utc": None, "updated_utc": created}
+        return self.insert(job_id, {"kind": kind, "settings": normalized, "settings_sha256": sha,
+                                    "run": normalized["name"], "output": normalized["output"], "until": until,
+                                    "needs_gpu": int(normalized["device"] == "cuda")}, created)
+
+    def submit_checks(self, value=None):
+        """A queued job of the checks of the integrity (all, or {"checks": [names]})."""
+        from nir4 import checks
+        if value is not None and not (isinstance(value, dict) and set(value) <= {"checks"}):
+            raise JobError('задача проверок принимает только {"checks": [имена]}')
+        try:
+            chosen = checks.names((value or {}).get("checks"))
+        except checks.ChecksError as error:
+            raise JobError(str(error)) from None
+        normalized = {"schema": checks.SCHEMA, "checks": chosen}
+        busy = [j for j in self.jobs() if j["state"] in ACTIVE and j["kind"] == "checks"]
+        if busy:
+            raise JobError(f"проверки уже в очереди или идут: задача {busy[0]['id']} ({busy[0]['state']})")
+        created = now()
+        sha = digest(canonical(normalized))
+        job_id = "j" + created[:19].replace("-", "").replace(":", "") + "-" + sha[:8]
+        return self.insert(job_id, {"kind": "checks", "settings": normalized, "settings_sha256": sha, "run": "checks",
+                                    "output": checks.RESULTS.as_posix(), "until": None, "needs_gpu": 0}, created)
+
+    def insert(self, job_id, facts, created):
+        """Insert a queued job; its id gets -2, -3, … if taken."""
+        row = {"id": job_id, **facts, "settings": json.dumps(facts["settings"], ensure_ascii=False, sort_keys=True),
+               "state": "queued", "pid": None, "exit_code": None, "stage": None, "progress": json.dumps({}),
+               "checkpoint": None, "log": (LOGS / f"{job_id}.log").as_posix(), "device": None, "attempts": 0,
+               "error": None, "created_utc": created, "started_utc": None, "finished_utc": None,
+               "updated_utc": created}
         # the hash of the settings leaves out the name and the directory: the same settings under two names in one
         # second would give one id, so the later job gets the suffix -2, -3, ... (research/NIR4.md §4.4, Задача 15)
         for number in range(1, 100):
@@ -249,8 +283,29 @@ class Queue:
 
     # ---- the state of a run --------------------------------------------------------------------------------------
 
+    def checks_result(self, job):
+        """The result file of a job of checks, or None while it is not written."""
+        from nir4 import checks
+        path = checks.result_path(self.root, job["id"])
+        try:
+            return json.loads(path.read_text(encoding="utf8"))
+        except (OSError, ValueError):
+            return None
+
+    def checks_progress(self, job):
+        document = self.checks_result(job)
+        total = len(job["settings"]["checks"])
+        done = len(document["checks"]) if document else 0
+        seconds = sum(c["seconds"] for c in document["checks"]) if document else 0.0
+        eta = round((total - done) * seconds / done) if 0 < done < total and seconds > 0 else None
+        finished = bool(document and document.get("finished_utc") and done == total)
+        progress = {"checks": {"done": done, "total": total, "seconds": round(seconds, 1), "eta_seconds": eta}}
+        return (None if finished else "checks"), progress, ("checks" if finished else None)
+
     def progress_of(self, job):
-        """(stage, progress, checkpoint) of a job by the manifests of its stages."""
+        """(stage, progress, checkpoint) of a job by the manifests of its stages (a job of checks — by its result)."""
+        if job["kind"] == "checks":
+            return self.checks_progress(job)
         run = pipeline.Run(job["settings"], self.root)
         progress, stage, checkpoint = {}, None, None
         until = job["until"] or pipeline.IMPLEMENTED[-1]
@@ -268,7 +323,9 @@ class Queue:
         return stage, progress, checkpoint
 
     def finished(self, job):
-        """Whether every stage of the job up to `until` is complete or skipped."""
+        """Whether every stage of the job up to `until` is complete or skipped (every check has run)."""
+        if job["kind"] == "checks":
+            return self.checks_progress(job)[2] == "checks"
         run = pipeline.Run(job["settings"], self.root)
         until = job["until"] or pipeline.IMPLEMENTED[-1]
         names = pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until) + 1]
@@ -317,9 +374,12 @@ class Queue:
                     error=error, finished_utc=now(), pid=None)
 
     def refusal(self, job):
-        """The reason a queued job may not start now, or None; with the snapshot of the device."""
+        """The reason a queued job may not start now, or None; with the snapshot of the device. The checks write a few
+        kilobytes and use no GPU: nothing holds them back."""
         s = job["settings"]
         disk = round(self.disk_probe(self.root), 1)
+        if job["kind"] == "checks":
+            return None, {"device": "cpu", "disk_free_gb": disk, "gpu": None}
         snapshot = {"device": s["device"], "disk_free_gb": disk, "gpu": None}
         if disk < s["min_free_disk_gb"]:
             return f"мало места на диске: свободно {disk} ГБ, нужно не меньше {s['min_free_disk_gb']}", snapshot
@@ -335,6 +395,9 @@ class Queue:
         return None, snapshot
 
     def command(self, job):
+        if job["kind"] == "checks":
+            return [str(self.python), str(CLI), "checks", "--root", str(self.root), "--job", job["id"], "--only",
+                    *job["settings"]["checks"]]
         settings_path = self.logs / f"{job['id']}.settings.json"
         return [str(self.python), str(CLI), "run", str(settings_path), "--until",
                 job["until"] or pipeline.IMPLEMENTED[-1], "--root", str(self.root), "--job", job["id"]]

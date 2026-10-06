@@ -294,8 +294,22 @@ def check(value):
     return {"summary": summary(normalized), "normalized": normalized}
 
 
+def check_rows(queue, job):
+    """The checks of a job of checks by its result file, read now."""
+    from nir4 import checks
+    document = queue.checks_result(job) or {"checks": []}
+    done = {c["name"]: c for c in document["checks"]}
+    return [{"stage": name, "status": done[name]["status"] if name in done else None,
+             "status_label": done[name]["status"] if name in done else "не выполнена",
+             "unit": checks.CHECKS[name][0], "done": None, "total": None,
+             "seconds": duration(done[name]["seconds"]) if name in done else None, "eta": None, "reason": None}
+            for name in job["settings"]["checks"]]
+
+
 def stage_rows(queue, job):
     """The stages of a job by their manifests, read now: status, progress, working time, remaining time."""
+    if job["kind"] == "checks":
+        return check_rows(queue, job)
     run = pipeline.Run(job["settings"], queue.root)
     rows = []
     for name in stages_of(job["until"]):
@@ -413,7 +427,8 @@ def router(queue, templates):
         return page(request, "job.html", {
             "page": "runs", "job": job_view(job), "stages": stage_rows(queue, job),
             "device": job["device"], "settings": json.dumps(normalized, ensure_ascii=False, indent=1, sort_keys=True),
-            "deviations": deviation_rows(normalized), "log": queue.log_of(job), "log_path": job["log"]})
+            "deviations": [] if job["kind"] == "checks" else deviation_rows(normalized), "log": queue.log_of(job),
+            "log_path": job["log"]})
 
     @routes.get("/runs/{job_id}/state", response_class=HTMLResponse)
     def job_state(request: Request, job_id: str):

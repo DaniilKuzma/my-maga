@@ -46,8 +46,8 @@
       <tr>
         <td><a href="/runs/{{ job.id }}"><code>{{ job.id }}</code></a></td>
         <td>{{ job.run }}</td>
-        <td>{{ job.model }}</td>
-        <td>{{ job.corpus }}</td>
+        <td>{{ job.model or "проверки" }}</td>
+        <td>{{ job.corpus or "—" }}</td>
         <td><span class="state {{ job.state }}">{{ job.state_label }}</span>{% if job.attempts > 1 %} (попытка {{ job.attempts }}){% endif %}</td>
         <td>{{ job.stage or job.checkpoint or "—" }}</td>
         <td>{% for p in job.progress %}{{ p.stage }} {{ p.done }}/{{ p.total }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>

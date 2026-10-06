@@ -6,6 +6,7 @@
   python scripts/nir4.py report <run>                           report.json and report.md of a run (stage report)
   python scripts/nir4.py verify <run>                           the outputs of the complete stages against their hashes
   python scripts/nir4.py open-key <run>                         open the review key once every label is written
+  python scripts/nir4.py checks [--only NAME ...]               the six checks of NIR-1–3 and the test of the snapshot
   run and resume also take --job ID (the job of the queue, nir4/jobs.py, that started the run) and every command
   --root DIR (the root the paths of a run are relative to: this project by default; the queue and tests give another)
 
@@ -28,7 +29,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from nir4 import pipeline, registry, report, review, settings  # noqa: E402
+from nir4 import checks, pipeline, registry, report, review, settings  # noqa: E402
 from scripts.audit_sberquad import digest  # noqa: E402
 
 STATUS = {"complete": "завершён", "partial": "не завершён", "skipped": "пропущен", "absent": "не начат"}
@@ -110,7 +111,21 @@ def main(argv=None, root=ROOT):
             command.add_argument("--job", metavar="ID", help="задача очереди (nir4/jobs.py), которая запустила прогон")
         command.add_argument("--root", metavar="КАТАЛОГ", help="корень проекта для путей прогона (по умолчанию — "
                                                                "этот проект; очередь и тесты дают другой)")
+    command = commands.add_parser("checks", help="шесть проверок НИР-1–3 и тест снимка (Задача 19)")
+    command.add_argument("--only", nargs="+", metavar="ПРОВЕРКА", choices=list(checks.CHECKS),
+                         help="только эти проверки: " + ", ".join(checks.CHECKS))
+    command.add_argument("--job", metavar="ID", help="задача очереди (nir4/jobs.py), которая их запустила")
+    command.add_argument("--root", metavar="КАТАЛОГ", help="корень, в outputs/nir4/logs/checks/ которого пишется "
+                                                           "результат (проверяется всегда этот проект)")
     args = cli.parse_args(argv)
+    if args.command == "checks":
+        if args.job:
+            print(f"задача {args.job}: проверки целостности", flush=True)
+        document = checks.run(args.only, Path(args.root) if args.root else Path(root), args.job,
+                              say=lambda text: print(text, flush=True))
+        failed = [c["name"] for c in document["checks"] if c["status"] != "intact"]
+        print(f"не прошли: {', '.join(failed)}" if failed else "все проверки: intact", flush=True)
+        return 1 if failed else 0
     try:
         root = Path(args.root) if args.root else Path(root)
         run = resolve(args.target, root, require_settings=args.command == "run")

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} — целостность{% endblock %}
+{% block content %}
+<p><a href="/integrity">← Целостность</a></p>
+<h2><code>research/{{ name }}</code></h2>
+<p>{{ title }}. SHA-256 <code>{{ sha256 }}</code>, {{ bytes }} байт. Только чтение.</p>
+{% if what == "manifest" %}
+  <p>Заморожен {{ frozen_utc or "—" }}{% if frozen_sha256 %}; хеш замороженной части <code>{{ frozen_sha256[:16] }}…</code>{% endif %}.</p>
+  <h3>Журнал addenda{% if kind %}: <code>{{ kind }}</code>{% endif %}</h3>
+  <p class="filters"><a href="/integrity/document?name={{ name }}">все ({{ kinds | sum(attribute=1) }})</a>{% for k, n in kinds %} · {% if k == kind %}<strong>{{ k }} {{ n }}</strong>{% else %}<a href="/integrity/document?name={{ name }}&amp;kind={{ k }}">{{ k }} {{ n }}</a>{% endif %}{% endfor %}</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>№</th><th>Вид</th><th>Задача</th><th>Когда</th><th>Кратко</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.number }}</td><td><code>{{ r.kind }}</code></td><td><small>{{ r.task or "—" }}</small></td><td><small>{{ r.time or "—" }}</small></td>
+          <td><details><summary><small>{{ r.summary or "запись" }}</small></summary><pre class="settings">{{ r.entry }}</pre></details></td></tr>
+    {% else %}<tr><td colspan="5" class="muted">Записей нет.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <details><summary>Манифест целиком</summary><pre class="settings">{{ text }}</pre></details>
+{% else %}
+  <pre class="document">{{ text }}</pre>
+{% endif %}
+{% endblock %}

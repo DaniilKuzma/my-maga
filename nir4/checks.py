@@ -1,0 +1,124 @@
+"""The checks of the integrity of NIR-1–3 and the test of the snapshot (PLAN_NIR4.md, Задача 19; research/NIR4.md §23).
+
+The six checks of the frozen experiments (rule 6 of PLAN_NIR4.md) and the test of the snapshot research/verification.json
+run one after another as separate processes of the interpreter of the project (lists of arguments, no shell), in the
+project itself whatever the root of the queue: they check its frozen files. A check is intact when its process ends
+with code 0 and its last line is the expected one («intact», «OK» for the test). The result of a run is the JSON
+<root>/outputs/nir4/logs/checks/<job>.json, rewritten after every check (it is the progress of the job of the queue):
+when it started and ended, the commit, and for every check its command, exit code, status, seconds and the tail of
+its output. Only the page «Целостность» and the job of the queue start them; nothing in a request becomes a command.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+from nir4 import pipeline
+
+ROOT = pipeline.ROOT
+SCHEMA = "nir4_checks"
+RESULTS = Path("outputs/nir4/logs/checks")
+TAIL = 2000  # characters of the output kept for a check
+CHECKS = {  # name -> (what is checked, arguments of the interpreter, the expected last line)
+    "nir1_core": ("замороженное ядро НИР-1: тег nir1-frozen и документированные патчи",
+                  ("scripts/main_experiment.py", "verify"), "intact"),
+    "nir2_data": ("данные НИР-2", ("scripts/nir2_data.py", "verify"), "intact"),
+    "nir2_protocol": ("заморозка главного эксперимента НИР-2", ("scripts/nir2_protocol.py", "verify"), "intact"),
+    "nir2_extension_protocol": ("заморозка дополнения НИР-2", ("scripts/nir2_protocol.py", "verify", "--extension"),
+                                "intact"),
+    "nir2_extension_data": ("данные дополнения НИР-2", ("scripts/nir2_extension.py", "verify-data"), "intact"),
+    "nir3_protocol": ("заморозка главного эксперимента НИР-3", ("scripts/nir3_protocol.py", "verify"), "intact"),
+    "snapshot": ("тест снимка research/verification.json", ("-m", "unittest", "tests.test_nir3_snapshot"), "OK"),
+}
+
+
+class ChecksError(ValueError):
+    pass
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def names(chosen=None):
+    """The checks to run in their fixed order: all by default, or a subset (unknown names are refused)."""
+    if not chosen:
+        return list(CHECKS)
+    unknown = [n for n in chosen if n not in CHECKS]
+    if unknown or len(set(chosen)) != len(chosen):
+        raise ChecksError(f"неизвестные или повторённые проверки: {', '.join(map(str, unknown or chosen))}; "
+                          f"есть: {', '.join(CHECKS)}")
+    return [n for n in CHECKS if n in chosen]
+
+
+def passed(code, output, expected):
+    last = output.strip().splitlines()[-1].strip() if output.strip() else ""
+    return code == 0 and (last == expected or (expected == "OK" and last.startswith("OK (")))
+
+
+def git_commit(project):
+    try:
+        done = subprocess.run(["git", "-C", str(project), "rev-parse", "HEAD"], capture_output=True, text=True,
+                              encoding="utf-8", timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def result_path(root, job):
+    return Path(root) / RESULTS / f"{job}.json"
+
+
+def run(chosen=None, root=None, job=None, python=None, project=ROOT, say=print):
+    """Run the checks; the document of the run (also written to result_path)."""
+    selected = names(chosen)
+    job = job or "manual-" + now().replace(":", "").replace("-", "").replace("+0000", "")
+    path = result_path(root or project, job)
+    document = {"schema": SCHEMA, "job": job, "started_utc": now(), "finished_utc": None, "commit": git_commit(project),
+                "total": len(selected), "checks": []}
+    pipeline.write_atomic(path, pipeline.dump(document))
+    environment = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    for name in selected:
+        title, arguments, expected = CHECKS[name]
+        started = time.perf_counter()
+        done = subprocess.run([str(python or sys.executable), *arguments], cwd=project, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace", env=environment, shell=False)
+        output = (done.stdout or "") + (done.stderr or "")
+        entry = {"name": name, "title": title, "command": "python " + " ".join(arguments), "expected": expected,
+                 "exit_code": done.returncode, "status": "intact" if passed(done.returncode, output, expected)
+                 else "failed", "seconds": round(time.perf_counter() - started, 1),
+                 "output_tail": output.strip()[-TAIL:], "finished_utc": now()}
+        document["checks"].append(entry)
+        pipeline.write_atomic(path, pipeline.dump(document))
+        say(f"{name}: {entry['status']} ({entry['seconds']} с)")
+    document["finished_utc"] = now()
+    pipeline.write_atomic(path, pipeline.dump(document))
+    return document
+
+
+def results(root):
+    """The documents of the runs of the checks under the root, the newest first."""
+    directory = Path(root) / RESULTS
+    if not directory.exists():
+        return []
+    found = []
+    for path in directory.glob("*.json"):
+        try:
+            found.append(json.loads(path.read_text(encoding="utf8")))
+        except (OSError, ValueError):
+            continue
+    return sorted(found, key=lambda d: (d.get("started_utc") or "", d.get("job") or ""), reverse=True)
+
+
+def latest(root):
+    """{check: its newest result} over all runs (a run of some checks does not hide the others)."""
+    newest = {}
+    for document in results(root):
+        for entry in document["checks"]:
+            newest.setdefault(entry["name"], {**entry, "job": document["job"]})
+    return newest

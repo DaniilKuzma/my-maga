@@ -1,0 +1,25 @@
+{% set polling = active is not none %}
+<div id="integrity-checks" hx-get="/integrity/checks" hx-trigger="{% if polling %}every 2s, {% endif %}jobs-changed from:body" hx-swap="outerHTML">
+  {% if active %}
+  <p class="muted">Идёт задача проверок <a href="/runs/{{ active.id }}"><code>{{ active.id }}</code></a>: {{ active.state_label }}{% for p in active.progress %}, {{ p.done }} из {{ p.total }}{% endfor %}.</p>
+  {% endif %}
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Проверка</th><th>Что проверяет</th><th>Команда</th><th>Результат</th><th>Когда</th><th>Время</th><th>Задача</th></tr></thead>
+    <tbody>
+    {% for c in checks %}{% set r = c.result %}
+      <tr>
+        <td><code>{{ c.name }}</code></td>
+        <td>{{ c.title }}</td>
+        <td><code>{{ c.command }}</code></td>
+        <td>{% if r %}<span class="{{ 'ok' if r.status == 'intact' else 'bad' }}">{{ "✓ intact" if r.status == "intact" else "✗ не прошла" }}</span>{% else %}<span class="muted">не запускалась</span>{% endif %}</td>
+        <td>{{ r.finished_utc if r else "—" }}</td>
+        <td>{{ (r.seconds | duration) if r else "—" }}</td>
+        <td>{% if r %}<a href="/runs/{{ r.job }}"><code>{{ r.job[:20] }}</code></a>{% else %}—{% endif %}</td>
+      </tr>
+      {% if r and r.status != "intact" %}<tr class="error"><td colspan="7"><pre>{{ r.output_tail }}</pre></td></tr>{% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>

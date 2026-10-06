@@ -14,7 +14,8 @@ STAGE_STATUS = {"complete": "завершён", "partial": "не завершё�
 # what the progress of a stage counts (nir4/pipeline.py): questions of the sample, distinct (text, question) pairs the
 # model answers (sources and tests), questions searched, questions with violations minimized, items of the packet
 UNITS = {"generate": "вопросов", "test": "пар «текст — вопрос»", "search": "вопросов",
-         "minimize": "вопросов с нарушениями", "packet": "элементов пакета", "read": "", "report": ""}
+         "minimize": "вопросов с нарушениями", "packet": "элементов пакета", "read": "", "report": "",
+         "checks": "проверок"}
 
 
 def duration(seconds):
@@ -51,20 +52,25 @@ def results_url(output):
 
 
 def job_view(job):
-    """What the pages show of a job: settings in short and counters, no texts of the corpora."""
+    """What the pages show of a job: settings in short and counters, no texts of the corpora. A job of checks
+    (Задача 19) has one «stage», checks, and neither model nor corpus."""
     s = job["settings"]
+    checks = job.get("kind") == "checks"
     progress = job["progress"] or {}
-    names = stages_of(job["until"])
+    names = ("checks",) if checks else stages_of(job["until"])
     rows = [{"stage": name, "done": p.get("done"), "total": p.get("total"), "unit": UNITS[name],
              "seconds": p.get("seconds"), "eta_seconds": p.get("eta_seconds")}
-            for name in pipeline.IMPLEMENTED if (p := progress.get(name))]
+            for name in names if (p := progress.get(name))]
     current = progress.get(job["stage"]) or {}
     eta = current.get("eta_seconds") if job["state"] == "running" else None
-    return {"id": job["id"], "run": job["run"], "model": s["model"], "corpus": s["corpus"], "kind": s["kind"],
-            "output": job["output"], "results_url": results_url(job["output"]), "state": job["state"],
-            "state_label": STATE_LABELS.get(job["state"], job["state"]),
+    return {"id": job["id"], "run": job["run"], "job_kind": "checks" if checks else "pipeline",
+            "model": None if checks else s["model"], "corpus": None if checks else s["corpus"],
+            "kind": "checks" if checks else s["kind"], "checks": s["checks"] if checks else None,
+            "output": job["output"], "results_url": None if checks else results_url(job["output"]),
+            "state": job["state"], "state_label": STATE_LABELS.get(job["state"], job["state"]),
             "needs_gpu": bool(job["needs_gpu"]), "stage": job["stage"], "checkpoint": job["checkpoint"],
-            "progress": rows, "until": job["until"] or pipeline.IMPLEMENTED[-1], "stages": len(names),
+            "progress": rows, "until": "checks" if checks else job["until"] or pipeline.IMPLEMENTED[-1],
+            "stages": len(names),
             "overall": round(overall(job, progress, names), 4), "eta_seconds": eta, "eta": duration(eta),
             "questions": (progress.get("generate") or {}).get("total"),
             "can_stop": job["state"] in ("queued", "running"), "can_resume": job["state"] in ("stopped", "failed"),
