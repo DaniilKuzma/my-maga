@@ -1,0 +1,301 @@
+"""Risk detectors of semester 4 (PLAN_NIR4.md, задачи 10–12; nir4/detectors/, scripts/nir4_detectors.py;
+research/method.md §18).
+
+Detector A (predicate_attachment, Задача 10): every code on hand-made parses, the cases where it must not fire,
+apply() after the profile (ALLOW → DEFER, DEFER and REJECT kept, codes on every move, the generator's decision kept),
+two sentences on the real parsers, the codes of the module against the table of method.md §18.3, and the saved dev
+counters and reproduction against the code and the records.
+"""
+import copy
+import importlib.util
+import json
+import re
+import unittest
+
+from nir4 import detectors
+from nir4.detectors import Context, predicate_attachment as pa
+from nir4.pipeline import code_hashes
+from scripts import nir4_detectors as script
+from scripts.audit_sberquad import digest
+
+HAS_PARSERS = (importlib.util.find_spec("natasha") is not None
+               and importlib.util.find_spec("ufal") is not None)
+NO_SPACE_BEFORE = {".", ",", "!", "?", "…"}
+
+
+def sentence(spec, second_heads=None):
+    """spec: (text, pos, rel, head (1-based, 0 — root), feats); second_heads: {token: head} of the second parser
+    (0 — its root). Returns the text, the first parse and the second parse of one sentence."""
+    tokens, text = [], ""
+    for i, (word, pos, rel, head, feats) in enumerate(spec, 1):
+        if text and word not in NO_SPACE_BEFORE:
+            text += " "
+        start = len(text)
+        text += word
+        tokens.append({"id": f"1_{i}", "text": word, "start": start, "stop": len(text), "pos": pos,
+                       "feats": dict(feats or {}), "head_id": f"1_{head}", "rel": rel})
+    parsed = {"tokens": tokens, "sentences": [{"start": 0, "stop": len(text), "text": text,
+                                               "token_ids": [t["id"] for t in tokens]}]}
+    secondary = copy.deepcopy(parsed)
+    for i, head in (second_heads or {}).items():
+        secondary["tokens"][i - 1]["head_id"] = f"1_{head}" if head else "UDPIPE_ROOT"
+    return text, parsed, secondary
+
+
+def move(parsed, family, group, head, parent, destination, position="sentence_start", layout=None):
+    """A move of sentence 0: group — 1-based token numbers; destination — the number of the token before which G
+    is inserted (its start), or an offset given as {"offset": n}."""
+    tokens = parsed["tokens"]
+    ids = [tokens[i - 1]["id"] for i in group]
+    offset = destination["offset"] if isinstance(destination, dict) else tokens[destination - 1]["start"]
+    result = {"family": family, "position": position, "sentence_index": 0, "move_id": f"m-{family}-{offset}",
+              "group": {"token_ids": ids, "head_id": tokens[head - 1]["id"], "parent_id": tokens[parent - 1]["id"],
+                        "start": tokens[group[0] - 1]["start"], "end": tokens[group[-1] - 1]["stop"]},
+              "destination_original_offset": offset, "decision": {"status": "ALLOW", "reason_codes": []},
+              "profile_status": "ALLOW"}
+    if layout:
+        result["family_check"] = {"layout": layout, "hard_reasons": [], "risk_reasons": []}
+    return result
+
+
+def codes(parsed, secondary, m):
+    return pa.check(Context(parsed, secondary, m))
+
+
+FIN = {"VerbForm": "Fin"}
+INF = {"VerbForm": "Inf"}
+# «Он решил построить дом в 2010 году.» — the second parser attaches «году» to «дом» (an infinitive and its object).
+BUILD = [("Он", "PRON", "nsubj", 2, None), ("решил", "VERB", "root", 0, FIN), ("построить", "VERB", "xcomp", 2, INF),
+         ("дом", "NOUN", "obj", 3, {"Case": "Acc"}), ("в", "ADP", "case", 7, None), ("2010", "ADJ", "amod", 7, None),
+         ("году", "NOUN", "obl", 3, {"Case": "Loc"}), (".", "PUNCT", "punct", 2, None)]
+# «Соединение трёх планет в 1345 году считалось причиной.» — the time group right after a verbal noun.
+CONJUNCTION = [("Соединение", "NOUN", "nsubj", 7, {"Case": "Nom"}), ("трёх", "NUM", "nummod", 3, None),
+               ("планет", "NOUN", "nmod", 1, {"Case": "Gen"}), ("в", "ADP", "case", 6, None),
+               ("1345", "ADJ", "amod", 6, None), ("году", "NOUN", "obl", 7, {"Case": "Loc"}),
+               ("считалось", "VERB", "root", 0, FIN), ("причиной", "NOUN", "xcomp", 7, {"Case": "Ins"}),
+               (".", "PUNCT", "punct", 7, None)]
+
+
+class PredicateAttachmentTest(unittest.TestCase):
+    def test_second_parser_host_of_the_moved_adverbial(self):
+        _, parsed, secondary = sentence(BUILD, {7: 4})
+        m = move(parsed, "time_group_move", [5, 6, 7], 7, 3, 3, "clause_start")
+        self.assertEqual(codes(parsed, secondary, m), ["host_second_parser"])
+        _, parsed, agree = sentence(BUILD)
+        self.assertEqual(codes(parsed, agree, m), [])
+        _, parsed, root = sentence(BUILD, {7: 0})  # the root of the second tree is not a token of sigma
+        self.assertEqual(codes(parsed, root, m), [])
+
+    def test_second_parser_host_in_the_predicate_block_is_not_another_word(self):
+        spec = [("Он", "PRON", "nsubj", 3, None), ("будет", "AUX", "aux", 3, FIN), ("строить", "VERB", "root", 0, INF),
+                ("дом", "NOUN", "obj", 3, {"Case": "Acc"}), ("в", "ADP", "case", 7, None),
+                ("2010", "ADJ", "amod", 7, None), ("году", "NOUN", "obl", 3, {"Case": "Loc"}),
+                (".", "PUNCT", "punct", 3, None)]
+        _, parsed, secondary = sentence(spec, {7: 2})
+        m = move(parsed, "time_group_move", [5, 6, 7], 7, 3, 1)
+        self.assertEqual(codes(parsed, secondary, m), [])
+
+    def test_argument_move_leaves_an_adverbial_the_second_parser_puts_into_it(self):
+        _, parsed, secondary = sentence(BUILD, {7: 4})
+        m = move(parsed, "argument_group_move", [4], 4, 3, 3, "clause_start")
+        self.assertEqual(codes(parsed, secondary, m), ["host_second_parser"])
+        _, parsed, agree = sentence(BUILD)
+        self.assertEqual(codes(parsed, agree, m), [])
+        # no adverbial right after the moved argument: the host conditions are not checked
+        subject = move(parsed, "argument_group_move", [1], 1, 2, {"offset": 0})
+        self.assertIsNone(pa.adverbial(Context(parsed, secondary, subject)))
+        self.assertEqual(codes(parsed, secondary, subject), [])
+
+    def test_verbal_noun_up_the_chain_from_the_left_word(self):
+        _, parsed, secondary = sentence(CONJUNCTION)
+        m = move(parsed, "time_group_move", [4, 5, 6], 6, 7, 8, "after_predicate_block")
+        self.assertEqual(codes(parsed, secondary, m), ["host_event_noun"])
+        plain = [("Карта",) + CONJUNCTION[0][1:]] + CONJUNCTION[1:]
+        _, parsed, secondary = sentence(plain)
+        self.assertEqual(codes(parsed, secondary, m), [])
+
+    def test_argument_move_with_a_verbal_noun_and_its_adverbial(self):
+        # «Учёные обвинили соединение планет в 1345 году.»: the argument moves, the adverbial stays
+        spec = [("Учёные", "NOUN", "nsubj", 2, {"Case": "Nom"}), ("обвинили", "VERB", "root", 0, FIN),
+                ("соединение", "NOUN", "obj", 2, {"Case": "Acc"}), ("планет", "NOUN", "nmod", 3, {"Case": "Gen"}),
+                ("в", "ADP", "case", 7, None), ("1345", "ADJ", "amod", 7, None),
+                ("году", "NOUN", "obl", 2, {"Case": "Loc"}), (".", "PUNCT", "punct", 2, None)]
+        _, parsed, secondary = sentence(spec)
+        m = move(parsed, "argument_group_move", [3, 4], 3, 2, 1)
+        self.assertEqual(codes(parsed, secondary, m), ["host_event_noun"])
+
+    def test_left_word_punctuation_or_predicate_block_is_no_host(self):
+        spec = CONJUNCTION[:3] + [(",", "PUNCT", "punct", 6, None)] + CONJUNCTION[3:]
+        spec = [(w, p, r, h + (1 if h > 3 else 0), f) for w, p, r, h, f in spec]
+        _, parsed, secondary = sentence(spec)
+        m = move(parsed, "time_group_move", [5, 6, 7], 7, 8, 9, "after_predicate_block")
+        self.assertEqual(codes(parsed, secondary, m), [])
+        # right after the predicate: L is p itself
+        spec = [("Это", "PRON", "nsubj", 2, None), ("считалось", "VERB", "root", 0, FIN), ("в", "ADP", "case", 5, None),
+                ("1345", "ADJ", "amod", 5, None), ("году", "NOUN", "obl", 2, {"Case": "Loc"}),
+                ("причиной", "NOUN", "xcomp", 2, {"Case": "Ins"}), (".", "PUNCT", "punct", 2, None)]
+        _, parsed, secondary = sentence(spec)
+        m = move(parsed, "time_group_move", [3, 4, 5], 5, 2, 1)
+        self.assertEqual(codes(parsed, secondary, m), [])
+
+    def test_nonfinite_form_up_the_chain(self):
+        # «Художники, приехавшие из Италии в 1821 году, работали.» parsed with «году» at «работали»
+        spec = [("Художники", "NOUN", "nsubj", 10, {"Case": "Nom"}), (",", "PUNCT", "punct", 3, None),
+                ("приехавшие", "VERB", "acl", 1, {"VerbForm": "Part"}), ("из", "ADP", "case", 5, None),
+                ("Италии", "PROPN", "obl", 3, {"Case": "Gen"}), ("в", "ADP", "case", 8, None),
+                ("1821", "ADJ", "amod", 8, None), ("году", "NOUN", "obl", 10, {"Case": "Loc"}),
+                (",", "PUNCT", "punct", 3, None), ("работали", "VERB", "root", 0, FIN), (".", "PUNCT", "punct", 10, None)]
+        _, parsed, secondary = sentence(spec)
+        m = move(parsed, "time_group_move", [6, 7, 8], 8, 10, {"offset": 0})
+        self.assertEqual(codes(parsed, secondary, m), ["host_nonfinite"])
+
+    def test_clause_swap_with_a_nonfinite_form_in_the_main_part(self):
+        spec = [("Увеличить", "VERB", "csubj", 3, INF), ("производство", "NOUN", "obj", 1, {"Case": "Acc"}),
+                ("невозможно", "ADJ", "root", 0, None), (",", "PUNCT", "punct", 7, None),
+                ("хотя", "SCONJ", "mark", 7, None), ("цена", "NOUN", "nsubj", 7, {"Case": "Nom"}),
+                ("растёт", "VERB", "advcl", 3, FIN), (".", "PUNCT", "punct", 3, None)]
+        _, parsed, secondary = sentence(spec)
+        m = move(parsed, "adverbial_clause_swap", [5, 6, 7], 7, 3, {"offset": 0}, "clause_swap", "clause_last")
+        context = Context(parsed, secondary, m)
+        self.assertEqual([t["text"] for t in context.main()], ["Увеличить", "производство", "невозможно"])
+        self.assertEqual(pa.check(context), ["host_nonfinite"])
+        finite = [("Производство",) + ("NOUN", "nsubj", 3, {"Case": "Nom"})] + spec[1:]
+        finite[1] = ("растёт", "VERB", "conj", 1, FIN)
+        _, parsed, secondary = sentence(finite)
+        self.assertEqual(codes(parsed, secondary, m), [])
+
+    def test_sentence_end_among_the_crossed_tokens(self):
+        def spec(before, after):
+            return [("Он", "PRON", "nsubj", 2, None), ("ушёл", "VERB", "root", 0, FIN), (before, "NOUN", "obl", 2, None),
+                    (".", "PUNCT", "punct", 2, None), (after, "ADV", "advmod", 9, None), ("в", "ADP", "case", 8, None),
+                    ("1990", "ADJ", "amod", 8, None), ("году", "NOUN", "obl", 9, {"Case": "Loc"}),
+                    ("вернулся", "VERB", "conj", 2, FIN), (".", "PUNCT", "punct", 2, None)]
+        for before, after, expected in (("домой", "Потом", ["crosses_sentence_end"]), ("г", "Потом", []),
+                                        ("домой", "потом", [])):
+            _, parsed, secondary = sentence(spec(before, after))
+            m = move(parsed, "time_group_move", [6, 7, 8], 8, 9, {"offset": 0})
+            self.assertEqual(codes(parsed, secondary, m), expected, (before, after))
+        exclamation = spec("домой", "потом")
+        exclamation[3] = ("!", "PUNCT", "punct", 2, None)
+        _, parsed, secondary = sentence(exclamation)
+        m = move(parsed, "time_group_move", [6, 7, 8], 8, 9, {"offset": 0})
+        self.assertEqual(codes(parsed, secondary, m), ["crosses_sentence_end"])
+        # the full stop is not crossed when the group moves to the right of it only
+        m = move(parsed, "time_group_move", [6, 7, 8], 8, 9, 10, "after_predicate_block")
+        self.assertEqual(codes(parsed, secondary, m), [])
+
+    def test_codes_are_the_table_of_method_18_3(self):
+        text = (script.ROOT / "research/method.md").read_text(encoding="utf-8")
+        section = text[text.index("### 18.3."):text.index("### 18.4.")]
+        self.assertEqual(tuple(re.findall(r"^\| `([a-z_]+)` \|", section, re.M)), pa.CODES)
+
+
+class FakeParse:
+    def __init__(self, parsed):
+        self.parsed = parsed
+
+    def parse(self, text):
+        return self.parsed
+
+
+class ApplyTest(unittest.TestCase):
+    def test_allow_becomes_defer_and_nothing_else_changes(self):
+        text, parsed, secondary = sentence(CONJUNCTION)
+        flagged = move(parsed, "time_group_move", [4, 5, 6], 6, 7, 8, "after_predicate_block")
+        clean = move(parsed, "argument_group_move", [8], 8, 7, 1)
+        deferred = dict(copy.deepcopy(flagged), profile_status="DEFER", move_id="d")
+        rejected = dict(copy.deepcopy(flagged), profile_status="REJECT", move_id="r")
+        moves = [flagged, clean, deferred, rejected]
+        detectors.apply(moves, {"context": text}, FakeParse(parsed), FakeParse(secondary), ["predicate_attachment"])
+        self.assertEqual([m["profile_status"] for m in moves], ["DEFER", "ALLOW", "DEFER", "REJECT"])
+        self.assertEqual([m["guard_status_before"] for m in moves], ["ALLOW", "ALLOW", "DEFER", "REJECT"])
+        self.assertEqual(flagged["guard_checks"], {"predicate_attachment": ["host_event_noun"]})
+        self.assertEqual(rejected["guard_checks"], {"predicate_attachment": ["host_event_noun"]})
+        self.assertEqual(clean["guard_checks"], {"predicate_attachment": []})
+        self.assertTrue(all(m["decision"]["status"] == "ALLOW" for m in moves))
+        self.assertTrue(all(m["guards"] == ["predicate_attachment"] for m in moves))
+
+    def test_unknown_detector_and_other_segmentation(self):
+        text, parsed, secondary = sentence(CONJUNCTION)
+        with self.assertRaises(ValueError):
+            detectors.apply([move(parsed, "time_group_move", [4, 5, 6], 6, 7, 8)], {"context": text},
+                            FakeParse(parsed), FakeParse(secondary), ["no_such_detector"])
+        other = copy.deepcopy(secondary)
+        other["tokens"][0]["stop"] += 1
+        with self.assertRaises(ValueError):
+            detectors.apply([move(parsed, "time_group_move", [4, 5, 6], 6, 7, 8)], {"context": text},
+                            FakeParse(parsed), FakeParse(other), ["predicate_attachment"])
+
+    def test_registry(self):
+        self.assertEqual(list(detectors.detectors()), ["predicate_attachment"])
+
+
+@unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
+class RealParsersTest(unittest.TestCase):
+    """Two artificial sentences on the parsers of the generator and of P-strict."""
+
+    @classmethod
+    def setUpClass(cls):
+        from nir3 import moves as mv, profiles
+        cls.mv, cls.profiles = mv, profiles
+        cls.parse, cls.second = mv.parser(disk=False), profiles.SecondParser()
+
+    def guarded(self, text, answer):
+        row = {"context": text, "question": "Что?", "answers": {"text": [answer], "answer_start": [text.index(answer)]}}
+        result = self.mv.enumerate_moves(row, self.parse)
+        self.profiles.apply(result, row, self.parse, "P-strict", self.second)
+        detectors.apply(result["moves"], row, self.parse, self.second, ["predicate_attachment"])
+        return {(m["family"], m["position"], m["group"]["text"]): m for m in result["moves"]}
+
+    def test_verbal_noun(self):
+        moves = self.guarded("Соединение трёх планет в 1345 году считалось причиной эпидемии.", "эпидемии")
+        m = moves[("time_group_move", "after_predicate_block", "в 1345 году")]
+        self.assertEqual((m["guard_status_before"], m["profile_status"]), ("ALLOW", "DEFER"))
+        self.assertEqual(m["guard_checks"]["predicate_attachment"], ["host_event_noun"])
+
+    def test_second_parser(self):
+        moves = self.guarded("Он решил построить дом в 2010 году.", "дом")
+        m = moves[("time_group_move", "clause_start", "в 2010 году")]
+        self.assertEqual((m["guard_status_before"], m["profile_status"]), ("ALLOW", "DEFER"))
+        self.assertEqual(m["guard_checks"]["predicate_attachment"], ["host_second_parser"])
+
+
+class SavedCountersTest(unittest.TestCase):
+    """dev.json and reproduction.json were made by the current code and agree with their records."""
+
+    def code(self):
+        return code_hashes(["nir4/detectors/*.py", "scripts/nir4_detectors.py"])
+
+    def test_dev(self):
+        document = json.loads((script.OUTPUT / "dev.json").read_text(encoding="utf-8"))
+        self.assertEqual(document["code"], self.code())
+        self.assertEqual(document["detectors"], list(detectors.detectors()))
+        self.assertEqual(document["corpus_sha256"], digest(script.DEV_FILE.read_bytes()))
+        counts = document["counts"]
+        self.assertEqual((counts["questions"], counts["layer1_states"]), (773, 590))
+        if not script.LAYER.exists():
+            self.skipTest("run scripts/nir4_detectors.py dev (the records are not in git)")
+        self.assertEqual(digest(script.LAYER.read_bytes()), document["records"]["sha256"])
+        records = script.read_jsonl(script.LAYER)
+        self.assertEqual(script.dev_summary(records, tuple(document["detectors"])), counts)
+        # the layer 1 is the ALLOW moves of P-strict: every one of them passed the checks of a state
+        allowed = sum(1 for r in records for m in r.get("moves", []) if m["status"] == "ALLOW")
+        self.assertEqual(allowed, counts["layer1_states"])
+
+    def test_reproduction(self):
+        document = json.loads((script.OUTPUT / "reproduction.json").read_text(encoding="utf-8"))
+        self.assertEqual(document["code"], self.code())
+        self.assertFalse(document["independent"])
+        for path, sha in document["sources"].items():
+            self.assertEqual(digest((script.ROOT / path).read_bytes()), sha, path)
+        states = script.labelled_states()
+        self.assertEqual(len(states), 748)
+        counts = script.reproduction_summary(states, document["states"], tuple(document["detectors"]))
+        self.assertEqual(counts, document["counts"])
+        self.assertEqual((counts["derived"], counts["errors"]), (748, []))
+        a = counts["detectors"]["predicate_attachment"]
+        self.assertEqual((a["A"]["states"], a["sound"]["states"]), (38, 517))
+
+
+if __name__ == "__main__":
+    unittest.main()

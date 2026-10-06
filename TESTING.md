@@ -312,4 +312,14 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 
 После патча кэш разборов пишется под новым отпечатком: он хеширует `scripts/audit_sberquad.py`, где лежит и разборщик; первый прогон на корпусе разбирает тексты заново. `main_experiment.py verify --canary` сообщает «canary decisions differ» — это записанное следствие патча (`NIR4.md` §12); шесть проверок его не запускают.
 
+**Детекторы риска** (блок 3, `research/method.md` §18; код — `nir4/detectors/`; модель не вызывается, только разборщики на CPU):
+
+```powershell
+.venv\Scripts\python.exe scripts/nir4_detectors.py classes     # состав классов А, Б, В для воспроизведения -> outputs/nir4/detectors/classes.json
+.venv\Scripts\python.exe scripts/nir4_detectors.py dev         # слой 1 R1 / P-strict на dev: сколько ALLOW уходит в DEFER -> dev.json (≈ 25 с при прогретом кэше разборов)
+.venv\Scripts\python.exe scripts/nir4_detectors.py reproduce   # 748 размеченных состояний НИР-3, описательно -> reproduction.json
+```
+
+Записи `dev` по вопросам (`outputs/nir4/detectors/dev/layer1.jsonl`, без текстов) в репозиторий не входят: они воспроизводятся, их хеш — в `dev.json`. Тест `tests/test_nir4_detectors.py` проверяет, что `dev.json` и `reproduction.json` сделаны текущим кодом детекторов.
+
 Тесты семестра 4 — `tests/test_nir4_*.py`; они работают на демонстрационном корпусе с подставной моделью, без GPU и без сети.

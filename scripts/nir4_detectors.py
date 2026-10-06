@@ -1,18 +1,32 @@
 """Risk detectors of semester 4 for the defect classes of the review of NIR-3 (PLAN_NIR4.md, задачи 9–13;
 research/method.md §18).
 
-classes — the reproduction sets of the classes A, B and V among the 198 labels "defective move" of the review of
-NIR-3 (outputs/nir3/eval/review/labels.jsonl), fixed before any detector is written (Задача 9). Each label is assigned
-to the classes by the mechanism of its first defective step as the note describes it (method.md §18.3–18.5); a note
-naming two mechanisms enters both classes; the class "casing" is the regression set of the casing rule
-(outputs/nir3/recase_regression.json). The assignment is the assistant's (independent: false); the notes themselves
-are not copied (they quote the evaluation corpora).
+classes   — the reproduction sets of the classes A, B and V among the 198 labels "defective move" of the review of
+            NIR-3 (outputs/nir3/eval/review/labels.jsonl), fixed before any detector is written (Задача 9). Each label
+            is assigned to the classes by the mechanism of its first defective step as the note describes it
+            (method.md §18.3–18.5); a note naming two mechanisms enters both classes; the class "casing" is the
+            regression set of the casing rule (outputs/nir3/recase_regression.json). The assignment is the assistant's
+            (independent: false); the notes themselves are not copied (they quote the evaluation corpora).
+dev       — the counters of the detectors on the development part (задачи 10–12): the states of length 1 of the space
+            S(D) in R1 with the profile P-strict (nir3/search.py::Space, layer 1) for all 773 questions of
+            data/sberquad_val_dev.jsonl — how many the detectors move from ALLOW to DEFER, by code, family and position;
+            the codes on every move of the source by its profile status. Records without texts:
+            outputs/nir4/detectors/dev/layer1.jsonl (not in git, reproducible), summary — dev.json.
+reproduce — the reproduction on the 748 labelled states of the review of NIR-3 (descriptive, method.md §18.1): every
+            state is derived again by the current core (as scripts/nir4_patch.py::rederive, one export per mode it
+            was found in), every step is checked on the parses of the text its move was enumerated on (R1: the
+            source; R2: the state before the step); counted — flagged at the first defective step of the class
+            states, at any step of the sound ones. Summary — outputs/nir4/detectors/reproduction.json.
+No model is called: only the parsers (CPU).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import sys
+import time
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,16 +97,289 @@ def build_classes():
             "classes": {name: sorted(members[name]) for name in ("casing", *CLASSES)}, "items": items}
 
 
+# ---- the workers (one parser and one second parser per process, as scripts/nir3_eval.py) -------------------------
+
+WORKER = {}
+WORKERS = 10
+DEV = "sberquad_val_dev"
+DEV_FILE = ROOT / "data/sberquad_val_dev.jsonl"
+LAYER = OUTPUT / "dev" / "layer1.jsonl"
+
+
+def init_worker(names):
+    from nir3 import moves as mv, profiles
+    WORKER["parse"], WORKER["second"], WORKER["names"] = mv.parser(), profiles.SecondParser(), tuple(names)
+
+
+def detector_names(requested=None):
+    from nir4.detectors import detectors
+    available = tuple(detectors())
+    names = tuple(requested) if requested else available
+    unknown = [n for n in names if n not in available]
+    if unknown:
+        raise SystemExit(f"неизвестные детекторы: {', '.join(unknown)}; есть: {', '.join(available)}")
+    return names
+
+
+def codes_of(text, moves):
+    """{move_id: {detector: [codes]}} of moves enumerated on `text`, with the parses of the worker."""
+    from nir4.detectors import check_move, shared_segmentation
+    parsed, secondary = WORKER["parse"].parse(text), WORKER["second"].parse(text)
+    if not shared_segmentation(parsed, secondary):
+        raise ValueError("Shared segmentation differs; detectors aborted")
+    return {m["move_id"]: check_move(parsed, secondary, m, WORKER["names"]) for m in moves}
+
+
+def dev_item(job):
+    """The layer 1 of S(D) in R1 / P-strict of one question and the codes of the detectors on its moves."""
+    from nir3 import search
+    index, row = job
+    space = search.Space(row, DEV, index, "R1", "P-strict", WORKER["parse"],
+                         [search.sentence_moves("P-strict", WORKER["second"])])
+    record = {"input_index": index, "context_cluster": digest(row["context"]), "eligible": space.root is not None}
+    if space.root is None:
+        return record
+    layer = space.traverse(1)[0]
+    moves = {m["move_id"]: m for m in space.source_moves}
+    codes = codes_of(row["context"], space.source_moves)
+    record["moves"] = [{"move_id": m["move_id"], "family": m["family"], "position": m["position"],
+                        "status": m["profile_status"], "codes": codes[m["move_id"]]} for m in space.source_moves]
+    record["layer1"] = []
+    for state in layer:
+        move = moves[state.moves[0]["move_id"]]
+        record["layer1"].append({"state_id": state.state_id, "move_id": move["move_id"], "family": move["family"],
+                                 "position": move["position"], "sentence_index": move["sentence_index"],
+                                 "answer_sentence": move["answer_sentence"], "codes": codes[move["move_id"]]})
+    return record
+
+
+def share(part, whole):
+    return round(part / whole, 4) if whole else None
+
+
+def dev_summary(records, names):
+    """Counters of dev.json: layer 1 (the coverage of method.md §18.7) and all moves of the sources."""
+    eligible = [r for r in records if r["eligible"]]
+    states = [s for r in eligible for s in r["layer1"]]
+    with_states = [r for r in eligible if r["layer1"]]
+    summary = {"questions": len(records), "eligible": len(eligible), "questions_with_layer1": len(with_states),
+               "layer1_states": len(states), "detectors": {}}
+    for name in (*names, "together"):
+        fired = (lambda s: any(s["codes"][n] for n in names)) if name == "together" else (lambda s: bool(s["codes"][name]))
+        flagged = [s for s in states if fired(s)]
+        by = lambda key: {k: {"states": n, "flagged": sum(1 for s in flagged if s[key] == k),  # noqa: E731
+                              "share": share(sum(1 for s in flagged if s[key] == k), n)}
+                          for k, n in sorted(Counter(s[key] for s in states).items())}
+        pairs = Counter(f"{s['family']}|{s['position']}" for s in states)
+        flagged_pairs = Counter(f"{s['family']}|{s['position']}" for s in flagged)
+        entry = {"flagged": len(flagged), "share": share(len(flagged), len(states)),
+                 "by_family": by("family"), "by_position": by("position"),
+                 "by_family_position": {k: {"states": n, "flagged": flagged_pairs[k], "share": share(flagged_pairs[k], n)}
+                                        for k, n in sorted(pairs.items())},
+                 "answer_sentence": {str(v): {"states": n, "flagged": sum(1 for s in flagged if s["answer_sentence"] == v)}
+                                     for v, n in sorted(Counter(s["answer_sentence"] for s in states).items())},
+                 "questions_losing_all": sum(1 for r in with_states if all(fired(s) for s in r["layer1"])),
+                 "questions_with_flagged": sum(1 for r in with_states if any(fired(s) for s in r["layer1"]))}
+        if name != "together":
+            entry["by_code"] = dict(sorted(Counter(c for s in states for c in s["codes"][name]).items()))
+            moves = [m for r in eligible for m in r["moves"]]
+            entry["all_moves_by_status"] = {
+                status: {"moves": n, "flagged": sum(1 for m in moves if m["status"] == status and m["codes"][name])}
+                for status, n in sorted(Counter(m["status"] for m in moves).items())}
+        summary["detectors"][name] = entry
+    return summary
+
+
+def dev(names, workers=WORKERS):
+    from nir3.parse_cache import require_free
+    require_free(ROOT)
+    rows = read_jsonl(DEV_FILE)
+    started = time.time()
+    with multiprocessing.Pool(workers, initializer=init_worker, initargs=(names,)) as pool:
+        records = pool.map(dev_item, list(enumerate(rows)), chunksize=4)
+    LAYER.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(LAYER, "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records))
+    from nir4.pipeline import code_hashes
+    document = {"schema": "nir4_detectors_dev", "corpus": DEV, "corpus_sha256": digest(DEV_FILE.read_bytes()),
+                "frame": "layer 1 of S(D), R1, P-strict (research/method.md §18.7)", "detectors": list(names),
+                "code": code_hashes(["nir4/detectors/*.py", "scripts/nir4_detectors.py"]),
+                "records": {"path": LAYER.relative_to(ROOT).as_posix(), "sha256": digest(LAYER.read_bytes())},
+                "seconds": round(time.time() - started, 1), "counts": dev_summary(records, names)}
+    write_atomic(OUTPUT / "dev.json", dump(document))
+    return document
+
+
+# ---- reproduction on the labelled states of NIR-3 ------------------------------------------------------------------
+
+def labelled_states():
+    """The 748 labelled states of the review of NIR-3 with their labels (the regression set of Задача 23 lists them
+    all) and the classes of classes.json."""
+    regression = json.loads(REGRESSION.read_text(encoding="utf-8"))
+    classes = json.loads((OUTPUT / "classes.json").read_text(encoding="utf-8"))
+    by_item = {i["review_item"]: i["classes"] for i in classes["items"]}
+    states = []
+    for state in regression["casing"] + regression["unchanged"]:
+        states.append({**{k: state[k] for k in ("review_item", "corpus", "input_index", "state_id", "length", "found",
+                                                "label", "first_defective_move")},
+                       "classes": by_item.get(state["review_item"], []) if state["label"] == "defective_move" else []})
+    return states
+
+
+def derive_steps(export, rows):
+    """The full moves of the steps of a minimal state of NIR-3, enumerated again by the current core on the text of
+    each step (R1: by move id on the source; R2: by sentence, family, position, group and insertion on the state
+    before the step), and the texts they are enumerated on; (None, reason) if a step is not enumerated any more."""
+    from nir3 import chain, moves as mv
+    record = export["chain"]
+    row = rows[record["corpus"]][export["input_index"]]
+    state = chain.State.initial(row, record["corpus"], export["input_index"], record["mode"], record["profile"])
+    steps = []
+    for old in record["moves"]:
+        text_row, base = (row, state.source_sha256) if record["mode"] == "R1" else (state.row(), state.state_id)
+        enumerated = mv.enumerate_moves(text_row, WORKER["parse"], sentences=[old["sentence_index"]], base=base)["moves"]
+        if record["mode"] == "R1":
+            move = next((m for m in enumerated if m["move_id"] == old["move_id"]), None)
+        else:
+            move = next((m for m in enumerated if (m["sentence_index"], m["family"], m["position"], m["group"]["start"],
+                                                   m["group"]["end"], m["destination_original_offset"])
+                         == (old["sentence_index"], old["family"], old["position"], old["group"]["start"],
+                             old["group"]["end"], old["insertion"])), None)
+        if move is None:
+            return None, f"step {old['step']}: the move is not enumerated any more"
+        steps.append((text_row["context"], move, old))
+        try:
+            state = chain.apply(state, move)
+        except chain.ChainError as error:
+            return None, f"step {old['step']}: {error}"
+    return steps, None
+
+
+def reproduce_item(job):
+    state, exports = job
+    rows = WORKER.setdefault("rows", {})
+    if not rows:
+        from scripts import nir3_eval
+        rows.update({c: nir3_eval.rows_of(c) for c in ("sberquad_val_eval", "xquad_ru", "sberquad_train_free")})
+    result = {"state_id": state["state_id"], "modes": {}}
+    for mode, export in exports.items():
+        steps, error = derive_steps(export, rows)
+        if error:
+            result["modes"][mode] = {"error": error}
+            continue
+        result["modes"][mode] = {"steps": [{"step": old["step"], "family": move["family"], "position": move["position"],
+                                            "generator_status": move["decision"]["status"],
+                                            "codes": codes_of(text, [move])[move["move_id"]]}
+                                           for text, move, old in steps]}
+    return result
+
+
+def reproduction_summary(states, results, names):
+    def fired_at(result, step, name):
+        """Flagged at a step in at least one mode / in every mode the state was derived in."""
+        flags = [any(s["codes"][name] for s in m["steps"] if step is None or s["step"] == step)
+                 for m in result["modes"].values() if "steps" in m]
+        return (any(flags), bool(flags) and all(flags))
+
+    groups = {"A": lambda s: "A" in s["classes"], "B": lambda s: "B" in s["classes"], "V": lambda s: "V" in s["classes"],
+              "casing": lambda s: "casing" in s["classes"], "other": lambda s: s["classes"] == ["other"],
+              "defective": lambda s: s["label"] == "defective_move", "sound": lambda s: s["label"] == "sound",
+              "ambiguous": lambda s: s["label"] == "ambiguous"}
+    by_id = {r["state_id"]: r for r in results}
+    summary = {"states": len(states),
+               "derived": sum(1 for r in results if any("steps" in m for m in r["modes"].values())),
+               "errors": sorted({m["error"] for r in results for m in r["modes"].values() if "error" in m}),
+               "detectors": {}}
+    for name in names:
+        entry = {}
+        for group, member in groups.items():
+            chosen = [s for s in states if member(s)]
+            at_step = [fired_at(by_id[s["state_id"]], s["first_defective_move"], name) for s in chosen
+                       if s["first_defective_move"] is not None]
+            any_step = [fired_at(by_id[s["state_id"]], None, name) for s in chosen]
+            row = {"states": len(chosen),
+                   "flagged_any_step": sum(a for a, _ in any_step), "flagged_any_step_every_mode": sum(b for _, b in any_step),
+                   "by_length": {str(k): {"states": n, "flagged_any_step": sum(
+                       fired_at(by_id[s["state_id"]], None, name)[0] for s in chosen if min(s["length"], 3) == k)}
+                       for k, n in sorted(Counter(min(s["length"], 3) for s in chosen).items())}}
+            if at_step:
+                row["flagged_first_defective_step"] = sum(a for a, _ in at_step)
+                row["flagged_first_defective_step_every_mode"] = sum(b for _, b in at_step)
+                statuses = Counter()
+                flagged_statuses = Counter()
+                codes = Counter()
+                for s in chosen:
+                    for mode in by_id[s["state_id"]]["modes"].values():
+                        step = next((x for x in mode.get("steps", []) if x["step"] == s["first_defective_move"]), None)
+                        if step is not None:
+                            statuses[step["generator_status"]] += 1
+                            flagged_statuses[step["generator_status"]] += bool(step["codes"][name])
+                            codes.update(step["codes"][name])
+                            break
+                row["first_defective_step_by_generator_status"] = {
+                    k: {"states": n, "flagged": flagged_statuses[k]} for k, n in sorted(statuses.items())}
+                row["codes_at_first_defective_step"] = dict(sorted(codes.items()))
+            entry[group] = row
+        summary["detectors"][name] = entry
+    return summary
+
+
+def reproduce(names, workers=WORKERS):
+    from scripts.nir4_patch import exports_of
+    states = labelled_states()
+    exports = exports_of(states)
+    jobs = []
+    for state in states:
+        chosen = {}
+        for found in state["found"]:
+            combo = found.split("|", 1)[1]
+            mode = combo.split("|")[0]
+            if mode not in chosen and (state["state_id"], combo) in exports:
+                chosen[mode] = exports[(state["state_id"], combo)]
+        jobs.append((state, chosen))
+    started = time.time()
+    with multiprocessing.Pool(workers, initializer=init_worker, initargs=(names,)) as pool:
+        results = pool.map(reproduce_item, jobs, chunksize=2)
+    from nir4.pipeline import code_hashes
+    document = {"schema": "nir4_detectors_reproduction", "independent": False,
+                "note": "descriptive: the definitions were written after reading the notes of the review "
+                        "(research/method.md §18.1); not an evaluation of the detectors",
+                "detectors": list(names), "sources": {**json.loads((OUTPUT / "classes.json").read_text(
+                    encoding="utf-8"))["sources"], "outputs/nir4/detectors/classes.json":
+                    digest((OUTPUT / "classes.json").read_bytes())},
+                "code": code_hashes(["nir4/detectors/*.py", "scripts/nir4_detectors.py"]),
+                "seconds": round(time.time() - started, 1), "counts": reproduction_summary(states, results, names),
+                "states": sorted(results, key=lambda r: r["state_id"])}
+    write_atomic(OUTPUT / "reproduction.json", dump(document))
+    return document
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Детекторы риска семестра 4 (research/method.md §18)")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("classes", help="состав классов А, Б, В для воспроизведения → outputs/nir4/detectors/classes.json")
+    for name, text in (("dev", "счётчики на dev: слой 1 R1 / P-strict → outputs/nir4/detectors/dev.json"),
+                       ("reproduce", "воспроизведение на 748 состояниях НИР-3 → outputs/nir4/detectors/reproduction.json")):
+        command = commands.add_parser(name, help=text)
+        command.add_argument("--detectors", nargs="*", help="по умолчанию — все написанные")
+        command.add_argument("--workers", type=int, default=WORKERS)
     args = parser.parse_args(argv)
     if args.command == "classes":
         document = build_classes()
         OUTPUT.mkdir(parents=True, exist_ok=True)
         write_atomic(OUTPUT / "classes.json", dump(document))
         print(json.dumps({"counts": document["counts"], "overlaps": document["overlaps"]}, ensure_ascii=False))
+    elif args.command == "dev":
+        document = dev(detector_names(args.detectors), args.workers)
+        counts = document["counts"]
+        print(json.dumps({"layer1_states": counts["layer1_states"], "seconds": document["seconds"],
+                          **{n: {"flagged": d["flagged"], "share": d["share"]} for n, d in counts["detectors"].items()}},
+                         ensure_ascii=False))
+    elif args.command == "reproduce":
+        document = reproduce(detector_names(args.detectors), args.workers)
+        counts = document["counts"]
+        print(json.dumps({"derived": counts["derived"], "errors": len(counts["errors"]), "seconds": document["seconds"],
+                          **{n: {g: [r["states"], r.get("flagged_first_defective_step"), r["flagged_any_step"]]
+                                 for g, r in d.items()} for n, d in counts["detectors"].items()}}, ensure_ascii=False))
     return 0
 
 
