@@ -192,8 +192,11 @@ def nir3_part(directory):
     theirs_min = [json.loads(l) for l in lines_of(NIR3 / "minimizations.jsonl")]
     theirs_min = [m for m in theirs_min if m.get("combo", COMBO) == COMBO or m["type"] == "done"]
     by_type = lambda items, kind: [m for m in items if m["type"] == kind]  # noqa: E731
+    # the fields added by the minimization of Задача 14 (nir4/minimize.py, research/method.md §19); in R1 it equals
+    # the minimization of NIR-3, so the records are compared without them
     part["min"] = same_records(by_type(ours_min, "min"), by_type(theirs_min, "min"),
-                               lambda m: (m["input_index"], m["violation_state_id"]))
+                               lambda m: (m["input_index"], m["violation_state_id"]),
+                               ignore=("rederivation", "inapplicable_subchains", "inapplicable_reasons"))
     part["min"]["note"] = "NIR-3 minimized the violations of S0–S4; ours are those of S1: only_theirs is expected"
     part["qmin"] = same_records(by_type(ours_min, "qmin"),
                                 [m for m in by_type(theirs_min, "qmin") if m["strategy"] == "S1"],

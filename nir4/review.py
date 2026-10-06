@@ -139,7 +139,8 @@ def view(question, before, after, steps, gold_before, starts_before, mapped_afte
 def chain_view(s, item, rows, parse, second):
     """The view of a minimal chain, rebuilt as scripts/nir3_eval.py::packet_item rebuilds it: the states of the
     prefixes of the minimal subchain of the violating chain."""
-    from nir3 import minimize, search
+    from nir3 import search
+    from nir4 import minimize  # the builder of the minimization of the pipeline (research/method.md §19)
     from scripts import nir3_eval
     row = rows[item["input_index"]]
     space = pipeline.build_space(s, item["input_index"], row, parse, second)

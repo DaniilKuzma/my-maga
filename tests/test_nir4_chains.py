@@ -85,6 +85,8 @@ class ChainStagesTest(unittest.TestCase):
         self.assertEqual(len(mins), 4)
         self.assertTrue(all(m["recertified"] for m in mins))
         self.assertEqual(sorted(m["class"] for m in mins), ["interaction", "interaction", "single_step", "single_step"])
+        # the minimizer of Задача 14 (nir4/minimize.py): in R1 the same chains, no inapplicable subchain
+        self.assertTrue(all(m["rederivation"] == "current_state" and m["inapplicable_subchains"] == [] for m in mins))
         self.assertTrue(all(q["record_same"] for q in lines if q["type"] == "qmin"))
         violating = {r["input_index"] for r in self.records("search/searches.jsonl") if r["violations"]}
         self.assertEqual({l["input_index"] for l in lines if l["type"] == "done"}, violating)

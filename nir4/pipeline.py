@@ -19,7 +19,8 @@ test — the suite of NIR-2 from the generator run (nir2/suite.py); the model on
 search — for every question of the sample the space S(D) of nir3/search.py with the cap of heavy questions, built as
   scripts/nir3_eval.py builds it; the strategies run once with the largest budget (smaller budgets are its prefixes)
   through the oracle of NIR-3; one whole question at a time (the checkpoint).
-minimize — every distinct violating state minimized with re-certification (nir3/minimize.py), every search with a
+minimize — every distinct violating state minimized with re-certification (nir4/minimize.py: the minimizer of
+           nir3/minimize.py with the re-derivation of R2 subchains of research/method.md §19), every search with a
   violation repeated from the cache, Q_min at every budget; the lines of scripts/nir3_eval.py.
 packet, read, report — nir4/review.py, nir4/reading.py, nir4/report.py.
 The kind single_step skips search and minimize (status skipped).
@@ -57,7 +58,8 @@ WRITE_ATTEMPTS = 20  # renames of an atomic write before giving up (about 10 s i
 PROGRESS_SECONDS = 1.0  # stage.json is rewritten for progress at most this often (the records are the checkpoints)
 NIR4_CODE = ("nir4/__init__.py", "nir4/pipeline.py", "nir4/registry.py", "nir4/settings.py")
 CHAIN_CODE = ("nir1/*.py", "nir1/ext/*.py", "nir2/oracle.py", "nir2/models.py", "nir3/*.py", "scripts/check_qa_export.py",
-              "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE)
+              "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE,
+              "nir4/minimize.py")
 # the detectors of generator.guards enter the code of a stage only when the option is on (stage_code): runs without it
 # keep the code hashes they had before the detectors were written
 DETECTOR_CODE = ("nir4/detectors/*.py",)
@@ -768,7 +770,8 @@ def minimize_question(s, space, index, records, model_oracle, skip):
     """(minimization lines, minimal state exports) of one question, as scripts/nir3_eval.py::minimize_question: every
     distinct violating state minimized with its own minimizer (its queried states kept); every search with a
     violation repeated from the cache (it must give its record) and its Q_min at every budget."""
-    from nir3 import minimize, search
+    from nir3 import search
+    from nir4 import minimize  # the re-derivation of subchains by the current state (research/method.md §19)
     key, budget = combo(s), max(s["budgets"])
     lines, exports, queried = [], {}, {}
     for record in records:

@@ -326,6 +326,13 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir4_detectors.py read        # p1, p0, интервал разности, решение -> acceptance/acceptance.json
 ```
 
+**Минимизация R2 с повторным выводом подцепочек по текущему состоянию** (Задача 14, `research/method.md` §19; конвейер использует её на этапе `minimize`):
+
+```powershell
+.venv\Scripts\python.exe scripts/nir4_minimize.py prepare       # копии кэшей предсказаний НИР-3 -> outputs/nir4/cache/minimize/ (каталоги НИР-3 только читаются)
+.venv\Scripts\python.exe scripts/nir4_minimize.py interaction   # 442 взаимодействующие цепочки разбора НИР-3, правило НИР-3 против нового -> outputs/nir4/minimize/interaction.json (≈ 5 мин, GPU только для новых состояний)
+```
+
 Итог приёмки: ни один детектор не принят, профиль по умолчанию — P-strict (`research/NIR4.md` §17). Детекторы включаются опцией настроек конвейера `"generator": {"guards": ["predicate_attachment", "group_integrity", "coordination"]}` (любое подмножество): на этапе `test` они переводят тесты ALLOW генератора в DEFER (размеченный журнал — `<прогон>/test/guarded/`), на этапах `search`, `minimize`, `packet` — допущенные ходы.
 
 Записи `dev` по вопросам (`outputs/nir4/detectors/dev/layer1.jsonl`, без текстов) в репозиторий не входят: они воспроизводятся, их хеш — в `dev.json`. Тест `tests/test_nir4_detectors.py` проверяет, что `dev.json` и `reproduction.json` сделаны текущим кодом детекторов.
