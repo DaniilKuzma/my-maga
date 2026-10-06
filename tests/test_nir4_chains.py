@@ -120,7 +120,12 @@ class ChainStagesTest(unittest.TestCase):
     def test_reading_without_labels(self):
         reading = self.first_reading
         self.assertIsNone(reading["verdicts"])
-        self.assertEqual(reading["review"], {"status": "labels_incomplete", "labelled": 0, "missing": 4})
+        review_part = {k: v for k, v in reading["review"].items() if k not in ("reveals", "agreement")}
+        self.assertEqual(review_part, {"status": "labels_incomplete", "labelled": 0, "missing": 4})
+        # Задача 18: the openings of texts before labels and the agreement of reviewers, in every state of the review
+        self.assertEqual((reading["review"]["reveals"]["reveals"], reading["review"]["reveals"]["journal_kept"]),
+                         (0, False))
+        self.assertEqual(reading["review"]["agreement"], {"files": {}, "pairs": []})
         records = [r for r in self.records("search/searches.jsonl") if r["searched"]]
         s1 = reading["chains"]["S1"]
         self.assertEqual((s1["questions"], s1["searched"], s1["skipped"]), (11, 6, {"no_moves": 5}))

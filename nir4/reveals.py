@@ -4,7 +4,8 @@
 The page of a critical chain shows the texts of an evaluation corpus only after a separate action of the user. Every
 such opening, and every download of the record of a chain with its texts, is appended to the journal of the run,
 <run>/reveals.jsonl: the state, the question (its index in the corpus file), what was opened (`chain` — the page,
-`record` — the download) and the time, UTC with milliseconds. The texts of the demonstration corpus and of dev are
+`record` — the download) and the time, UTC with microseconds (Задача 18: an opening and the write of a label in the
+next request must not share a time). The texts of the demonstration corpus and of dev are
 shown at once and are not journaled. The review (Задача 18) compares these times with the times its labels were
 written: a label written after the texts of its chain were opened elsewhere is not blind.
 """
@@ -23,7 +24,7 @@ _lock = threading.Lock()  # the pages of one server append from several threads
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
 
 
 def moment(text):

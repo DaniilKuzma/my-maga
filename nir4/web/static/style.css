@@ -132,3 +132,19 @@ a.button { display: inline-block; padding: .35rem .8rem; border-radius: 4px; bac
            text-decoration: none; }
 .hidden-texts { max-width: 46rem; }
 @media (max-width: 900px) { .side-by-side { grid-template-columns: 1fr; } }
+/* the page «Разбор» (Задача 18) */
+ul.plain { list-style: none; padding: 0; margin: .25rem 0; }
+.items-grid { display: flex; flex-wrap: wrap; gap: .3rem; }
+.items-grid a { padding: .1rem .4rem; border: 1px solid var(--line); border-radius: 4px; text-decoration: none;
+                color: var(--fg); background: var(--card); font-size: .85rem; }
+.items-grid a.done { background: #e6f2e7; border-color: #b9dbbc; color: var(--ok); }
+ol.steps li { margin: .35rem 0; }
+.step { font-size: .92rem; }
+fieldset.rubric { border: 1px solid var(--line); border-radius: 6px; margin: .5rem 0; padding: .3rem .75rem .5rem;
+                  display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+fieldset.rubric legend { font-weight: 600; font-size: .92rem; padding: 0 .3rem; }
+.label-form textarea { font: inherit; width: 100%; padding: .3rem .4rem; border: 1px solid var(--line); border-radius: 4px; }
+.label-form .reviewer input { max-width: 22rem; }
+kbd { font-size: .72rem; padding: 0 .25rem; border: 1px solid var(--line); border-radius: 3px; background: #f3f3f0;
+      color: var(--muted); }
+button[disabled] { opacity: .5; cursor: not-allowed; }

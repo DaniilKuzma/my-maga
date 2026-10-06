@@ -252,6 +252,25 @@ def render(document):
     else:
         out += [{"labels_incomplete": f"Метки не записаны: есть {result['labelled']}, не хватает {result.get('missing')}.",
                  "key_not_opened": "Все метки записаны, ключ ещё не открыт."}[result["status"]]]
+    seen = result.get("reveals")  # Задача 18: the openings of texts before the labels, the agreement of reviewers
+    if seen:
+        if seen["journal_kept"]:
+            line = (f"Журнал раскрытий текстов на странице «Результаты»: раскрытий {seen['reveals']}, элементов пакета "
+                    f"среди раскрытых — {seen['packet_items_revealed']}; раскрыты до записи своей метки — "
+                    f"{seen['revealed_before_label']}")
+            if seen["items_revealed_before_label"]:
+                line += f" ({', '.join(seen['items_revealed_before_label'])})"
+            if seen["label_time_unknown"]:
+                line += f", из них время записи метки неизвестно у {seen['label_time_unknown']}"
+            out += ["", line + "."]
+        else:
+            out += ["", "Журнал раскрытий ведётся только для оценочных корпусов: тексты этого корпуса видны сразу."]
+    pairs = (result.get("agreement") or {}).get("pairs")
+    if pairs:
+        out += ["", "Согласие оценщиков (механический подсчёт по общим элементам):", ""]
+        out += table(["Файлы", "Оценщики", "Общих элементов", "Доля совпадений", "С номером хода", "Каппа"],
+                     [[" и ".join(f"`{f}`" for f in p["files"]), " и ".join(p["reviewers"]), p["common"],
+                       number(p["agreement"]), number(p["agreement_with_move"]), number(p["kappa"])] for p in pairs])
     timing = document["timing"]
     out += ["", "## Время и устройство", "",
             f"Начало {timing['started_utc']}, конец {timing['finished_utc']}, всего {number(float(timing['seconds']), 1)} с.", ""]

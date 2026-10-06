@@ -16,7 +16,9 @@ none. Intervals — bootstrap over the source contexts (the function of NIR-1 th
   deletions, recertification.
 - review — once every item of the packet has a label and the key is opened: the shares of false alarms among the
   distinct minimal states (lower bound: defective move or source defect; upper: also ambiguous), weighted by
-  1 / inclusion probability of the group, overall and by length.
+  1 / inclusion probability of the group, overall and by length. In every state of the labelling (Задача 18): the
+  openings of the texts of the items on the page «Результаты» before their labels were written
+  (review.reveal_check) and the agreement of the reviewers when there are several files of labels.
 """
 from __future__ import annotations
 
@@ -24,7 +26,7 @@ from collections import Counter, defaultdict
 import json
 
 from nir2 import metrics
-from nir4 import pipeline, review
+from nir4 import pipeline, reveals, review
 
 READ_CODE = (*review.REVIEW_CODE, "nir2/metrics.py", "scripts/main_experiment.py", "nir4/reading.py")
 ENDS = ("violation", "budget", "space", "strategy")
@@ -122,11 +124,13 @@ def minimal_chains(run):
 def review_numbers(run, corpus_of):
     """The false alarms of the labelled packet, or the state of the labelling."""
     directory = run.stage("packet").dir
+    check = review.reveal_check(run)
+    extra = {"reveals": {k: v for k, v in check.items() if k != "revealed"}, "agreement": review.agreement(directory)}
     labels, missing = review.read_labels(directory)
     if missing:
-        return {"status": "labels_incomplete", "labelled": len(labels), "missing": len(missing)}
+        return {"status": "labels_incomplete", "labelled": len(labels), "missing": len(missing), **extra}
     if not (directory / "key_opened.json").exists():
-        return {"status": "key_not_opened", "labelled": len(labels)}
+        return {"status": "key_not_opened", "labelled": len(labels), **extra}
     key = json.loads((directory / "key.json").read_text(encoding="utf8"))
     probability = {g: v["inclusion_probability"] for g, v in key["groups"].items()}
     observations = []
@@ -147,7 +151,7 @@ def review_numbers(run, corpus_of):
 
     reviewers = Counter(l["reviewer"] for l in labels.values())
     return {"status": "complete", "labelled": len(labels), "reviewers": dict(sorted(reviewers.items())),
-            "independent": sorted({l["independent"] for l in labels.values()}), "all": shares(observations),
+            "independent": sorted({l["independent"] for l in labels.values()}), "all": shares(observations), **extra,
             "by_length": {"1": shares([o for o in observations if o["length"] == 1]),
                           "2+": shares([o for o in observations if o["length"] >= 2])}}
 
@@ -163,9 +167,10 @@ def read_stage(run):
     for name in sources:
         inputs.update(run.stage(name).manifest["outputs"])
     packet = run.stage("packet").dir
-    for name in ("labels.jsonl", "key_opened.json"):
-        if (packet / name).exists():
-            inputs[run.relative(packet / name)] = pipeline.digest((packet / name).read_bytes())
+    names = ("key_opened.json", review.LOG, *review.label_files(packet))  # the labels of every reviewer and their log
+    for path in [packet / name for name in names] + [run.dir / reveals.JOURNAL]:  # and the journal of openings
+        if path.exists():
+            inputs[run.relative(path)] = pipeline.digest(path.read_bytes())
     if stage.begin(inputs, pipeline.stage_code(READ_CODE, s), derived=True):
         return stage.manifest
     boot = s["bootstrap"]

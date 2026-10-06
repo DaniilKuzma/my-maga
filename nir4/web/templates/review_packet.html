@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Пакет {{ packet }} — разбор{% endblock %}
+{% block content %}
+<p><a href="/review">← Пакеты разбора</a></p>
+<h2>Пакет <code>{{ packet }}</code></h2>
+<div id="notice" class="notice" aria-live="polite"></div>
+<div class="cards">
+  <div class="card">
+    <h3>Основная разметка</h3>
+    <p class="big"><progress max="{{ state.total or 1 }}" value="{{ state.labelled }}"></progress> {{ state.labelled }} из {{ state.total }}</p>
+    <p class="muted">Файл <code>labels.jsonl</code> (формат НИР-3 с полями reviewer и independent); он принадлежит оценщику, записавшему первую метку.</p>
+    {% if start and not state.opened %}<p><a class="button" href="{{ start }}">{{ "Продолжить разметку" if state.own else "Начать разметку" }}</a></p>{% endif %}
+  </div>
+  <div class="card">
+    <h3>Оценщики</h3>
+    {% if state.files %}
+    <ul class="plain">{% for name, f in state.files.items() %}<li><code>{{ name }}</code>: {{ f.reviewers | join(", ") }} — меток {{ f.labels }}</li>{% endfor %}</ul>
+    {% else %}<p class="muted">Меток пока нет.</p>{% endif %}
+    <p class="muted">Вы: {% if reviewer %}<strong>{{ reviewer }}</strong>, ваш файл — <code>{{ state.own_file }}</code>{% else %}имя оценщика ещё не указано (оно спрашивается на странице элемента){% endif %}. Ассистент размечает под именем <code>assistant</code> (independent: false).</p>
+  </div>
+  <div class="card">
+    <h3>Раскрытия текстов</h3>
+    {% set rv = state.reveals %}
+    {% if rv.reveals %}
+      <p>В журнале прогона {{ rv.reveals }} раскрытий; элементов пакета среди раскрытых — {{ rv.packet_items_revealed }}.</p>
+      <p class="{{ 'bad' if rv.revealed_before_label else 'ok' }}">Раскрыты до записи своей метки: {{ rv.revealed_before_label }}{% if rv.items_revealed_before_label %} ({{ rv.items_revealed_before_label | join(", ") }}){% endif %}{% if rv.label_time_unknown %}; у {{ rv.label_time_unknown }} время записи метки неизвестно — считаются раскрытыми до неё{% endif %}.</p>
+    {% else %}<p class="ok">Тексты элементов пакета на странице «Результаты» не раскрывались{% if not rv.journal_kept %} (журнал ведётся только для оценочных корпусов){% endif %}.</p>{% endif %}
+  </div>
+</div>
+
+{% if state.agreement.pairs %}
+<section>
+  <h2>Согласие оценщиков</h2>
+  <p class="muted">Механический подсчёт по элементам, размеченным обоими: доля совпавших меток, доля совпавших вместе с номером дефектного хода, каппа Коэна по четырём меткам рубрики.</p>
+  <table>
+    <thead><tr><th>Файлы</th><th>Оценщики</th><th>Общих элементов</th><th>Доля совпадений</th><th>С номером хода</th><th>Каппа</th></tr></thead>
+    <tbody>{% for p in state.agreement.pairs %}<tr><td>{% for f in p.files %}<code>{{ f }}</code>{% if not loop.last %} и {% endif %}{% endfor %}</td><td>{{ p.reviewers | join(" и ") }}</td><td>{{ p.common }}</td><td>{{ p.agreement | num }}</td><td>{{ p.agreement_with_move | num }}</td><td>{{ p.kappa | num }}</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endif %}
+
+<section>
+  <h2>Ключ</h2>
+  {% if not state.opened %}
+    <p>Ключ (модель, стратегия, режим, профиль, корпус, решения генератора, группа и класс каждого элемента) открывается отдельным действием после записи всех меток основной разметки; после этого метки не меняются.</p>
+    <button class="primary" hx-post="/review/open-key" hx-vals='{"packet": "{{ packet }}"}' hx-target="#notice" hx-swap="innerHTML"{% if state.missing %} disabled title="не хватает {{ state.missing }} меток"{% endif %} hx-confirm="Открыть ключ пакета? После этого метки не меняются.">Открыть ключ</button>
+    {% if state.missing %}<span class="muted">не хватает {{ state.missing }} меток</span>{% endif %}
+  {% else %}
+    <p>Ключ открыт {{ state.marker.opened_utc }}; меток {{ state.marker.labels }}. Модель <code>{{ key.model }}</code>, корпус <code>{{ key.corpus }}</code>, вид {{ key.kind }}{% if key.mode %}, {{ key.mode }} / {{ key.profile }}{% endif %}.</p>
+    <p><button class="primary" hx-post="/review/reread" hx-vals='{"packet": "{{ packet }}"}' hx-target="#notice" hx-swap="innerHTML">Пересчитать чтение и отчёт</button> <span class="muted">задача очереди: завершённые этапы не повторяются, этапы read и report считаются заново по меткам и ключу</span></p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Элемент</th><th>Метка</th><th>Ход</th><th>Заметка</th><th>Группа</th><th>Длина</th><th>Класс</th><th>Семейства</th><th>Найдена</th><th>Цепочка</th></tr></thead>
+      <tbody>{% for r in rows %}<tr><td>{{ r.item }}</td><td>{{ labels.get(r.label, r.label) }}</td><td>{{ r.move or "—" }}</td><td><small>{{ r.note }}</small></td><td><code>{{ r.group }}</code></td><td>{{ r.length }}</td><td>{{ r.class }}</td><td><small>{{ r.families | join(", ") }}</small></td><td>{{ r.found | join(", ") }}</td><td><a href="{{ results_url(r.state_id) }}"><code>{{ r.state_id[:12] }}</code></a></td></tr>{% endfor %}</tbody>
+    </table>
+    </div>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Элементы</h2>
+  <p class="items-grid">{% for n in state.numbers %}<a href="{{ item_url(n) }}" class="{{ 'done' if n in state.own else '' }}" title="{{ labels.get(state.own[n].label) if n in state.own else 'без вашей метки' }}">{{ n }}</a>{% endfor %}</p>
+  <p class="muted">Отмечены элементы с вашей меткой{% if not reviewer %} (имя оценщика не указано){% endif %}.</p>
+</section>
+{% endblock %}

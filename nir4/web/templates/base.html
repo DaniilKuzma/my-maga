@@ -15,13 +15,13 @@
       <a href="/"{% if page == "index" %} class="current"{% endif %}>Очередь</a>
       <a href="/runs"{% if page == "runs" %} class="current"{% endif %}>Прогоны</a>
       <a href="/results"{% if page == "results" %} class="current"{% endif %}>Результаты</a>
-      <span class="later" title="Задача 18">Разбор</span>
+      <a href="/review"{% if page == "review" %} class="current"{% endif %}>Разбор</a>
       <span class="later" title="Задача 19">Целостность</span>
     </nav>
   </header>
   <main>
     {% block content %}{% endblock %}
   </main>
-  <footer>Локальный интерфейс на 127.0.0.1, без обращений к внешним адресам. Тексты корпусов показываются только на странице одной цепочки (у оценочных корпусов — по отдельному действию).</footer>
+  <footer>Локальный интерфейс на 127.0.0.1, без обращений к внешним адресам. Тексты корпусов показываются только на странице одной цепочки (у оценочных корпусов — по отдельному действию) и на страницах разбора.</footer>
 </body>
 </html>

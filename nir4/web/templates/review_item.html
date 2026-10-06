@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% macro marked(parts) -%}
+{%- for p in parts -%}{%- if p.classes %}<mark class="{{ p.classes | join(' ') }}">{{ p.text }}</mark>{% else %}{{ p.text }}{% endif -%}{%- endfor -%}
+{%- endmacro %}
+{% block title %}{{ item.item }} — разбор{% endblock %}
+{% block content %}
+<p><a href="{{ overview }}">← Пакет <code>{{ packet }}</code></a> · элемент {{ number }} из {{ total }}
+  {% if previous %} · <a href="{{ previous }}" rel="prev" accesskey="p">предыдущий</a>{% endif %}
+  {% if next %} · <a href="{{ next }}" rel="next" accesskey="n">следующий</a>{% endif %}</p>
+<h2>Элемент {{ item.item }}</h2>
+<div id="notice" class="notice" aria-live="polite"></div>
+{% if revealed %}<p class="bad">Тексты этого элемента раскрывались на странице «Результаты» ({{ revealed }}). Метка, записанная после этого, будет учтена как поставленная после раскрытия.</p>{% endif %}
+<p class="question"><span class="muted">Вопрос:</span> {{ item.question }}</p>
+<p>Ответ: {% for a in item.gold_before %}«{{ a }}»{% if not loop.last %}, {% endif %}{% endfor %}; после переноса: {% for a in item.gold_after %}«{{ a }}»{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+<p class="legend"><mark class="answer">ответ</mark> <mark class="moved">перемещённые группы</mark></p>
+<div class="side-by-side">
+  <div class="card text-card"><h3>Исходный текст</h3><div class="context">{{ marked(before) }}</div></div>
+  <div class="card text-card"><h3>Преобразованный текст</h3><div class="context">{{ marked(after) }}</div></div>
+</div>
+<section>
+  <h2>Шаги</h2>
+  <ol class="steps">
+  {% for step in item.steps %}
+    <li><div class="step"><span class="muted">было:</span> {{ step.before }}</div><div class="step"><span class="muted">стало:</span> {{ step.after }}</div></li>
+  {% endfor %}
+  </ol>
+</section>
+<section>
+  <h2>Метка</h2>
+  {% if opened %}
+    <p class="muted">Ключ пакета открыт: метки больше не меняются.{% if label %} Ваша метка — {{ label.label }}{% if label.move %}, ход {{ label.move }}{% endif %}.{% endif %}</p>
+  {% else %}
+  <form class="label-form" hx-post="/review/label" hx-target="#notice" hx-swap="innerHTML">
+    <input type="hidden" name="packet" value="{{ packet }}">
+    <input type="hidden" name="item" value="{{ item.item }}">
+    <div class="field reviewer">
+      <label for="f-reviewer"><span class="label">Оценщик</span></label>
+      <input type="text" name="reviewer" id="f-reviewer" value="{{ reviewer }}" required maxlength="64" accesskey="r" autocomplete="off" placeholder="имя; ассистент — assistant">
+      <small class="help">assistant — independent: false; любое другое имя — человек, independent: true. Ваш файл: <code>{{ own_file }}</code>; размечено вами {{ labelled }} из {{ total }}.</small>
+    </div>
+    <fieldset class="rubric">
+      <legend>Рубрика НИР-3</legend>
+      {% for value, text, key in rubric %}
+      <label><input type="radio" name="label" value="{{ value }}" data-key="{{ key }}" accesskey="{{ key }}"{% if label and label.label == value %} checked{% endif %}> {{ text }} <kbd>{{ key }}</kbd></label>
+      {% endfor %}
+    </fieldset>
+    <fieldset class="rubric">
+      <legend>Номер дефектного хода</legend>
+      <label><input type="radio" name="move" value=""{% if not label or not label.move %} checked{% endif %}> — <kbd>0</kbd></label>
+      {% for step in item.steps %}
+      <label><input type="radio" name="move" value="{{ loop.index }}" data-key="{{ move_keys[loop.index0] }}" accesskey="{{ move_keys[loop.index0] }}"{% if label and label.move == loop.index %} checked{% endif %}> ход {{ loop.index }} <kbd>{{ move_keys[loop.index0] }}</kbd></label>
+      {% endfor %}
+    </fieldset>
+    <div class="field">
+      <label for="f-note"><span class="label">Заметка</span></label>
+      <textarea name="note" id="f-note" rows="2" maxlength="2000" accesskey="z">{{ label.note if label else "" }}</textarea>
+    </div>
+    <div class="actions">
+      <button type="submit" class="primary" accesskey="s">Записать и к следующему <kbd>S</kbd></button>
+    </div>
+    <p class="muted">Клавиши: 1…4 — метка, 5…8 — номер дефектного хода (выбирает и метку «дефектный ход»), 0 — без хода, S или Ctrl+Enter — записать и перейти к следующему без вашей метки, N / P — следующий / предыдущий элемент; в поле ввода клавиши печатают текст. Те же действия доступны клавишами доступа браузера (Alt+…, в Firefox Alt+Shift+…).</p>
+  </form>
+  <script src="/static/review-keys.js"></script>
+  {% endif %}
+</section>
+{% endblock %}

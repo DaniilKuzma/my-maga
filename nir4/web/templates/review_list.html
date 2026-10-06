@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Разбор — комплекс оценки устойчивости QA-моделей{% endblock %}
+{% block content %}
+<section>
+  <h2>Пакеты разбора</h2>
+  <p class="muted">Пакет разбора появляется после этапа packet прогона. Страницы разметки показывают пакет по его хешу и не показывают ни прогон, ни модель, ни решения генератора: они лежат в ключе, который открывается после всех меток.</p>
+  {% if rows %}
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Пакет</th><th>Прогон</th><th>Элементов</th><th>Размечено (основная разметка)</th><th>Оценщики</th><th>Ключ</th><th>Раскрыты до метки</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><a href="/review/packet?packet={{ r.packet }}"><code>{{ r.packet }}</code></a></td>
+        <td>{{ r.key }}</td>
+        <td>{{ r.total }}</td>
+        <td><progress max="{{ r.total or 1 }}" value="{{ r.labelled }}"></progress> {{ r.labelled }} из {{ r.total }}</td>
+        <td>{{ r.reviewers | join(", ") or "—" }}</td>
+        <td>{{ "открыт" if r.opened else "закрыт" }}</td>
+        <td class="{{ 'bad' if r.before else '' }}">{{ r.before }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">Пакетов пока нет: они появляются после этапа packet прогона (страница <a href="/runs">«Прогоны»</a>).</p>
+  {% endif %}
+</section>
+{% endblock %}

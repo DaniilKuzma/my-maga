@@ -12,20 +12,35 @@ changed sentences before and after (the view of NIR-3) and, for the highlighting
 and after with the answers and the moved groups as character spans. The model, strategy, mode, profile, corpus and
 generator decisions are hidden in key.json, which is not opened before every label is written (open_key).
 labels.template.jsonl — the label format of NIR-3 with the fields reviewer and independent.
+
+Labels (Задача 18). labels.jsonl — the labels the reading uses — belongs to the reviewer who wrote its first label; any
+other reviewer writes labels.<name>.jsonl in the same format, for the agreement of the reviewers (share and Cohen's
+kappa over the four labels of the rubric, counted mechanically). write_label is how the page «Разбор» writes a label:
+checked like read_labels, the file rewritten in the order of the packet, every write appended to labels.log.jsonl
+(file, item, label, move, reviewer, time). Labels do not change once the key is opened. reveal_check compares the
+journal of the openings of texts on the page «Результаты» (nir4/reveals.py) with the time of the last write of each
+label of labels.jsonl: the items whose texts were opened before their label was written.
 """
 from __future__ import annotations
 
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from itertools import combinations
 import json
+import re
 
-from nir4 import pipeline, registry
+from nir4 import pipeline, registry, reveals
 from scripts.audit_sberquad import canonical, digest
 
 LABELS = ("sound", "defective_move", "source_defect", "ambiguous")  # the rubric of NIR-3 (protocol §9)
 FALSE_ALARM = ("defective_move", "source_defect")
 ASSISTANT = "assistant"
-REVIEW_CODE = (*pipeline.CHAIN_CODE, "nir2/suite.py", "nir4/review.py")
+REVIEW_CODE = (*pipeline.CHAIN_CODE, "nir2/suite.py", "nir4/review.py", "nir4/reveals.py")
+MAIN = "labels.jsonl"  # the labels of the reading
+LOG = "labels.log.jsonl"  # every write of a label by write_label
+OTHER = re.compile(r"labels\.([A-Za-z0-9_-]{1,40})\.jsonl")  # the labels of another reviewer
+NOT_LABELS = ("labels.template.jsonl", LOG)
+NOTE_LIMIT = 2000
 
 
 class ReviewError(ValueError):
@@ -231,22 +246,28 @@ def packet_stage(run):
 
 # ---- labels ------------------------------------------------------------------------------------------------
 
-def read_labels(directory):
-    """{item: label record} of labels.jsonl checked against the packet: every item at most once, a known label, the
-    number of a step for a defective move, a reviewer, independent false for the assistant, the packet hash. Missing
-    items are allowed here (a labelling in progress); `complete` tells whether every item has a label."""
-    packet = [json.loads(l) for l in (directory / "packet.jsonl").read_text(encoding="utf8").splitlines() if l.strip()]
-    packet_sha256 = digest((directory / "packet.jsonl").read_text(encoding="utf8"))
-    steps = {p["item"]: len(p["steps"]) for p in packet}
+def packet_facts(directory):
+    """(packet SHA-256, {item: number of steps}, the items in the order of the packet)."""
+    text = (directory / "packet.jsonl").read_text(encoding="utf8")
+    packet = [json.loads(l) for l in text.splitlines() if l.strip()]
+    return digest(text), {p["item"]: len(p["steps"]) for p in packet}, [p["item"] for p in packet]
+
+
+def read_labels(directory, name=MAIN):
+    """{item: label record} of a file of labels (labels.jsonl by default) checked against the packet: every item at
+    most once, a known label, the number of a step for a defective move, a reviewer, independent false for the
+    assistant, the packet hash. Missing items are allowed here (a labelling in progress); the second value is the set
+    of the items without a label."""
+    packet_sha256, steps, _ = packet_facts(directory)
     labels = {}
-    path = directory / "labels.jsonl"
+    path = directory / name
     lines = path.read_text(encoding="utf8").splitlines() if path.exists() else []
     for number, line in enumerate(lines, 1):
         if not line.strip():
             continue
         label = json.loads(line)
         item = label.get("item")
-        where = f"labels.jsonl, строка {number}"
+        where = f"{name}, строка {number}"
         if item not in steps:
             raise ReviewError(f"{where}: неизвестный элемент {item!r}")
         if item in labels:
@@ -279,3 +300,128 @@ def open_key(directory):
               "reviewers": dict(sorted(Counter(l["reviewer"] for l in labels.values()).items()))}
     pipeline.write_atomic(directory / "key_opened.json", pipeline.dump(marker))
     return marker
+
+
+# ---- labels written by the page «Разбор» (Задача 18) --------------------------------------------------------
+
+def valid_reviewer(name):
+    return isinstance(name, str) and 0 < len(name) <= 64 and name == name.strip() and name.isprintable()
+
+
+def label_files(directory):
+    """The files of labels of the packet: labels.jsonl first, then labels.<name>.jsonl of the other reviewers."""
+    names = sorted(p.name for p in directory.glob("labels.*.jsonl")
+                   if OTHER.fullmatch(p.name) and p.name not in NOT_LABELS)
+    return ([MAIN] if (directory / MAIN).exists() else []) + names
+
+
+def slug(reviewer):
+    """The part of the file name of a reviewer: the name itself if it is short Latin, else a hash (never the names
+    of the template and of the log)."""
+    plain = re.fullmatch(r"[A-Za-z0-9_-]{1,40}", reviewer) and reviewer not in ("template", "log")
+    return reviewer if plain else "r" + digest(reviewer)[:12]
+
+
+def file_for(directory, reviewer):
+    """labels.jsonl if it is empty or holds only this reviewer's labels; labels.<name>.jsonl otherwise."""
+    owners = {l["reviewer"] for l in read_labels(directory)[0].values()}
+    return MAIN if not owners or owners == {reviewer} else f"labels.{slug(reviewer)}.jsonl"
+
+
+def write_label(directory, item, label, move, note, reviewer):
+    """Write (or replace) the label of an item for a reviewer: {"file", "label"}; ReviewError with the reason."""
+    if (directory / "key_opened.json").exists():
+        raise ReviewError("ключ пакета открыт: метки больше не меняются")
+    if not valid_reviewer(reviewer):
+        raise ReviewError("укажите имя оценщика (до 64 знаков); ассистент — assistant")
+    packet_sha256, steps, order = packet_facts(directory)
+    if item not in steps:
+        raise ReviewError(f"неизвестный элемент {item!r}")
+    if label not in LABELS:
+        raise ReviewError("выберите метку рубрики: " + ", ".join(LABELS))
+    if label == "defective_move":
+        if not (isinstance(move, int) and not isinstance(move, bool) and 1 <= move <= steps[item]):
+            raise ReviewError(f"для дефектного хода нужен номер шага от 1 до {steps[item]}")
+    else:
+        move = None
+    note = (note or "").replace("\r\n", "\n").strip()
+    if len(note) > NOTE_LIMIT:
+        raise ReviewError(f"заметка длиннее {NOTE_LIMIT} знаков")
+    name = file_for(directory, reviewer)
+    labels, _ = read_labels(directory, name)
+    record = {"item": item, "label": label, "move": move, "note": note, "reviewer": reviewer,
+              "independent": reviewer != ASSISTANT, "packet_sha256": packet_sha256}
+    labels[item] = record
+    pipeline.write_atomic(directory / name, "".join(canonical(labels[i]) + "\n" for i in order if i in labels))
+    entry = {"file": name, "item": item, "label": label, "move": move, "reviewer": reviewer, "utc": reveals.now()}
+    with open(directory / LOG, "ab") as stream:
+        stream.write((canonical(entry) + "\n").encode("utf-8"))
+    return {"file": name, "label": record}
+
+
+def write_log(directory):
+    path = directory / LOG
+    if not path.exists():
+        return []
+    return [json.loads(l) for l in path.read_text(encoding="utf8").splitlines() if l.strip()]
+
+
+def kappa(first, second):
+    """Cohen's kappa of two lists of labels over the rubric; None when the agreement by chance is 1."""
+    n = len(first)
+    observed = sum(a == b for a, b in zip(first, second)) / n
+    a, b = Counter(first), Counter(second)
+    chance = sum(a[k] * b[k] for k in LABELS) / (n * n)
+    return None if chance >= 1 else round((observed - chance) / (1 - chance), 4)
+
+
+def agreement(directory):
+    """The agreement of every pair of files of labels on their common items."""
+    files = {name: read_labels(directory, name)[0] for name in label_files(directory)}
+    pairs = []
+    for first, second in combinations(files, 2):
+        common = sorted(set(files[first]) & set(files[second]))
+        if not common:
+            continue
+        x, y = [files[first][i] for i in common], [files[second][i] for i in common]
+        pairs.append({"files": [first, second],
+                      "reviewers": [", ".join(sorted({l["reviewer"] for l in files[n].values()}))
+                                    for n in (first, second)],
+                      "common": len(common),
+                      "agreement": round(sum(a["label"] == b["label"] for a, b in zip(x, y)) / len(common), 4),
+                      "agreement_with_move": round(sum(a["label"] == b["label"] and a["move"] == b["move"]
+                                                       for a, b in zip(x, y)) / len(common), 4),
+                      "kappa": kappa([a["label"] for a in x], [b["label"] for b in y])})
+    return {"files": {name: len(labels) for name, labels in files.items()}, "pairs": pairs}
+
+
+def reveal_check(run):
+    """Which items of the packet had their texts opened on the page «Результаты» (the journal of the run) before the
+    last write of their label in labels.jsonl. An item without a label yet, or whose label was not written by the page
+    (no time in the log), counts as opened before its label. `revealed` — the first opening of every opened item."""
+    directory = run.stage("packet").dir
+    key = json.loads((directory / "key.json").read_text(encoding="utf8"))
+    item_of = {i["state_id"]: i["review_item"] for i in key["items"] if i["selected"]}
+    entries = reveals.journal(run.dir)
+    labels, _ = read_labels(directory)
+    written = {}
+    for entry in write_log(directory):
+        if entry["file"] == MAIN:
+            written[entry["item"]] = entry["utc"]  # the last write counts: it is the label in the file
+    revealed = {}
+    for entry in entries:
+        if entry["state_id"] in item_of:
+            revealed.setdefault(item_of[entry["state_id"]], entry["utc"])
+    before, unknown = [], 0
+    for item, first in sorted(revealed.items()):
+        if item not in labels:
+            before.append(item)
+        elif item not in written:
+            unknown += 1
+            before.append(item)
+        elif reveals.moment(first) < reveals.moment(written[item]):
+            before.append(item)
+    return {"journal": reveals.JOURNAL, "journal_kept": bool(registry.CORPORA[run.settings["corpus"]]["evaluation"]),
+            "reveals": len(entries), "states_revealed": len({e["state_id"] for e in entries}),
+            "packet_items_revealed": len(revealed), "revealed_before_label": len(before),
+            "items_revealed_before_label": before, "label_time_unknown": unknown, "revealed": revealed}
