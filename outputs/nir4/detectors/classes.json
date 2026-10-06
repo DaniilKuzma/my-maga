@@ -1,0 +1,2376 @@
+{
+ "classes": {
+  "A": [
+   "N0009",
+   "N0031",
+   "N0034",
+   "N0040",
+   "N0041",
+   "N0053",
+   "N0059",
+   "N0087",
+   "N0096",
+   "N0098",
+   "N0104",
+   "N0127",
+   "N0181",
+   "N0195",
+   "N0226",
+   "N0230",
+   "N0237",
+   "N0250",
+   "N0274",
+   "N0290",
+   "N0310",
+   "N0315",
+   "N0320",
+   "N0337",
+   "N0343",
+   "N0347",
+   "N0362",
+   "N0374",
+   "N0408",
+   "N0464",
+   "N0468",
+   "N0490",
+   "N0492",
+   "N0500",
+   "N0506",
+   "N0572",
+   "N0576",
+   "N0597"
+  ],
+  "B": [
+   "N0008",
+   "N0010",
+   "N0065",
+   "N0102",
+   "N0149",
+   "N0156",
+   "N0162",
+   "N0167",
+   "N0168",
+   "N0174",
+   "N0182",
+   "N0189",
+   "N0222",
+   "N0228",
+   "N0234",
+   "N0261",
+   "N0294",
+   "N0301",
+   "N0302",
+   "N0308",
+   "N0324",
+   "N0348",
+   "N0354",
+   "N0355",
+   "N0385",
+   "N0387",
+   "N0394",
+   "N0395",
+   "N0399",
+   "N0401",
+   "N0407",
+   "N0431",
+   "N0483",
+   "N0488",
+   "N0498",
+   "N0514",
+   "N0526",
+   "N0527",
+   "N0568",
+   "N0574"
+  ],
+  "V": [
+   "N0023",
+   "N0029",
+   "N0051",
+   "N0097",
+   "N0122",
+   "N0141",
+   "N0160",
+   "N0185",
+   "N0186",
+   "N0198",
+   "N0202",
+   "N0205",
+   "N0214",
+   "N0221",
+   "N0238",
+   "N0276",
+   "N0306",
+   "N0313",
+   "N0322",
+   "N0365",
+   "N0403",
+   "N0432",
+   "N0452",
+   "N0477",
+   "N0480",
+   "N0532",
+   "N0538",
+   "N0539",
+   "N0545",
+   "N0598",
+   "N0599"
+  ],
+  "casing": [
+   "N0019",
+   "N0030",
+   "N0053",
+   "N0057",
+   "N0095",
+   "N0103",
+   "N0112",
+   "N0123",
+   "N0142",
+   "N0144",
+   "N0147",
+   "N0150",
+   "N0151",
+   "N0164",
+   "N0183",
+   "N0240",
+   "N0246",
+   "N0254",
+   "N0266",
+   "N0280",
+   "N0315",
+   "N0334",
+   "N0345",
+   "N0356",
+   "N0387",
+   "N0393",
+   "N0404",
+   "N0405",
+   "N0409",
+   "N0426",
+   "N0431",
+   "N0458",
+   "N0530",
+   "N0532",
+   "N0534",
+   "N0552",
+   "N0567",
+   "N0578",
+   "N0582",
+   "N0592",
+   "N0599"
+  ]
+ },
+ "counts": {
+  "A": 38,
+  "B": 40,
+  "V": 31,
+  "casing": 41,
+  "defective": 198,
+  "other": 54,
+  "several": 6
+ },
+ "detectors": {
+  "A": "predicate_attachment",
+  "B": "group_integrity",
+  "V": "coordination"
+ },
+ "independent": false,
+ "items": [
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 3,
+   "input_index": 10311,
+   "length": 3,
+   "review_item": "N0008",
+   "state_id": "081811432d9fe0a23fec42414d0f2dc01129522b6f0afaa92a48fcf2ebf65a04"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 1749,
+   "length": 1,
+   "review_item": "N0009",
+   "state_id": "32c8cdee2ca50149030b91d39d510efa3db417e5ea4f119f24c2faa7f514e10b"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 8443,
+   "length": 1,
+   "review_item": "N0010",
+   "state_id": "4a240aa90bf1ace13740d26d96421dadf47a3bc06452aa05a02ae806bb6093c2"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 15,
+   "length": 2,
+   "review_item": "N0019",
+   "state_id": "57bd90739a490f36d9f0a96c874ea7eb82c9b5435f472e6dac14aafe1ab3da5c"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 432,
+   "length": 2,
+   "review_item": "N0023",
+   "state_id": "d917b85c9e6934a1e7699a51a7e7877505a8db5460d6fa18f2fd27e4cec53a44"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 2227,
+   "length": 3,
+   "review_item": "N0028",
+   "state_id": "e001e059faaacb4a8698275c20000c474448e02dff6c3dc268bedfac9b198f07"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 1263,
+   "length": 3,
+   "review_item": "N0029",
+   "state_id": "d908c620d264329a66ffb3201d4351ffeb9af6aff14f0e1e2ddaba03a2f7224c"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 10190,
+   "length": 2,
+   "review_item": "N0030",
+   "state_id": "468e4d51f2f3ba758e74673d8b40d1b7e584c5040ddaea5974a52fca0e0da72f"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 8967,
+   "length": 2,
+   "review_item": "N0031",
+   "state_id": "3f2c08e29472b922b0509f8c7f52e4e1e13b42a5eb992b8fcea27313de73859e"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 1534,
+   "length": 2,
+   "review_item": "N0034",
+   "state_id": "f3e7248404ed7005145ee970fbb8a02813642e0098eae4606f05f313fb326115"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 840,
+   "length": 2,
+   "review_item": "N0040",
+   "state_id": "c59f9950ded6dbb7c629965c59f18b3d47e52eaa47361e3f7d7a053b9edc1cf1"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 842,
+   "length": 2,
+   "review_item": "N0041",
+   "state_id": "42017a077ae70a666d63f7ef5e211dc3d48b557f126dbbd8441c5d4b2e91e7f1"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 1089,
+   "length": 2,
+   "review_item": "N0046",
+   "state_id": "3e278ba8012880879b0790b873623c8674f6b3e40bec8cd7b9fcc295917ec036"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 3,
+   "input_index": 1054,
+   "length": 4,
+   "review_item": "N0051",
+   "state_id": "99b0bafccba8e157064c1eef14651a7581490b31abecc92663563eb7bd0b97db"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2057,
+   "length": 2,
+   "review_item": "N0052",
+   "state_id": "b8fcd6dbb9c416864dbfbd5d4320bc8a2da0d5e05e747a678122c8b84d7dde8a"
+  },
+  {
+   "classes": [
+    "casing",
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 836,
+   "length": 3,
+   "review_item": "N0053",
+   "state_id": "945671403989034c8e4e48d01363e5808ad9250b451a03175545863e82cabbdb"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4499,
+   "length": 3,
+   "review_item": "N0057",
+   "state_id": "9c13b6c1795a5adfe153d633c2f44ce260a357719687b096949a4b3456f54dea"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 2476,
+   "length": 4,
+   "review_item": "N0059",
+   "state_id": "9379a856e5a6f1a80f6df848060e49401f17ac2e1bae3a7310d66fe74e64efa5"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 3259,
+   "length": 3,
+   "review_item": "N0065",
+   "state_id": "7a7bb22879a711e95008facb10ac16dce501afab9bb3cb759baad5bb9bfc0169"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 3,
+   "input_index": 4313,
+   "length": 3,
+   "review_item": "N0066",
+   "state_id": "4497c1fb2c5e643b485632b664fab8aa6c88ddd5af0074b089a0db3c6259d99e"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 4007,
+   "length": 2,
+   "review_item": "N0084",
+   "state_id": "21b77336ef2e3155c44f19a3b399c917e4e17bc9ca5722d5d26162661de41a8e"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 3,
+   "input_index": 7133,
+   "length": 3,
+   "review_item": "N0087",
+   "state_id": "027d3286624b0b1874ba6d77fc33009f72ad1e6087174dd71ef0a7394176c437"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 549,
+   "length": 2,
+   "review_item": "N0095",
+   "state_id": "1871d0b11ddf74890622bcbd0b3d9e9096794b9904aa22e5e0fb9aff10ddf546"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 539,
+   "length": 4,
+   "review_item": "N0096",
+   "state_id": "06eacfb58a8e675c51b0c6d45274c7b282754c1f093411ebabdf1851e84cf3ff"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 1263,
+   "length": 3,
+   "review_item": "N0097",
+   "state_id": "a049e8079cfaeb6c0d5c0cdbdd11f09bde569cacbf12efb702df5576c9b5b751"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 5758,
+   "length": 2,
+   "review_item": "N0098",
+   "state_id": "84be51693c1a84799289973bd4589029979534d318b1c7a9fa0e56bdee2487e5"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 6544,
+   "length": 1,
+   "review_item": "N0102",
+   "state_id": "6bef13a098a095ad565675d0ee0071f3e113cbafa543df02f063a0bfc69824e6"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 3,
+   "input_index": 10192,
+   "length": 4,
+   "review_item": "N0103",
+   "state_id": "d23e5c7ef5a97846496313ff20955568f34016e836340ee0191cb37afe252ae7"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 842,
+   "length": 2,
+   "review_item": "N0104",
+   "state_id": "7978aa8c0ec18ffdcdec9828a741be83863e9c2964b2561c5243cfc2ed45d11a"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 3546,
+   "length": 3,
+   "review_item": "N0112",
+   "state_id": "abeb524cbcf51617e78122cfd94f8e4c92b4f865f0f519b9e8fb30cb69cd8f36"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 999,
+   "length": 2,
+   "review_item": "N0116",
+   "state_id": "80c04878eb8fd2fc47cdf073dfc058caf3caeea81f75a4300718a54a011dff59"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2609,
+   "length": 2,
+   "review_item": "N0122",
+   "state_id": "54b1f7e1b426aa02af6122f28493f320c3e9f9e2ef9e37e1cfb635b723cb4710"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 691,
+   "length": 2,
+   "review_item": "N0123",
+   "state_id": "523e0cbf6346e8fe81abc101c78addf6ec2bf217ddf966da7dd84df3cb6e5b54"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 26,
+   "length": 2,
+   "review_item": "N0127",
+   "state_id": "23db11718809719b10507ae1ac78782a49825c2f70ca550f9c65104546716c59"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 2484,
+   "length": 3,
+   "review_item": "N0131",
+   "state_id": "8402fc00be9d6a90e6d14d343006ecf60fb0807a0804d5e2a879a85148d1af47"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 1940,
+   "length": 4,
+   "review_item": "N0135",
+   "state_id": "b37f99942eec39c8385a70c0dd97bc58f9e3801a9bf15b19463690565874cac1"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 7934,
+   "length": 2,
+   "review_item": "N0136",
+   "state_id": "9a46423ccfae8e73b450f9bf1e663c499231110b49fae5564844471347f06e64"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 770,
+   "length": 3,
+   "review_item": "N0141",
+   "state_id": "6266afa00ed113a3611ca0a14666cb9d8c187b8056dbfdc7b3ef5bbecccac7ea"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 836,
+   "length": 2,
+   "review_item": "N0142",
+   "state_id": "bf09beb4718e1825abf41ca0aaa48f454101c3416091d158287f84c32f1d9fff"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4453,
+   "length": 2,
+   "review_item": "N0143",
+   "state_id": "6d9fee23af4d5c467e5f26f4790b601c75d9fa42d23b75df78eb7560973ca86b"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 9019,
+   "length": 3,
+   "review_item": "N0144",
+   "state_id": "99d241b4e6d8fcd76c4a9e1f408d949cfc7ee80f9b1529656d389e0aeff61efd"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 999,
+   "length": 1,
+   "review_item": "N0145",
+   "state_id": "04f1d2c2f0bac1f4fe67d60c9903194aa2eb68aec66495a2baa5b42d80a93563"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 11,
+   "length": 1,
+   "review_item": "N0147",
+   "state_id": "d7b897454a8ce35bf3ac5061e3f4f12cfb3bb64fccd662ed8f3c8f85b95d52aa"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 4,
+   "input_index": 92,
+   "length": 4,
+   "review_item": "N0149",
+   "state_id": "59ebad2ef4a8d37ea02605e37300fd9a3a382fc01424f645e6a7e9ed0bb63723"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 836,
+   "length": 2,
+   "review_item": "N0150",
+   "state_id": "d8dc8964a2f6eda7478e17bfc9beb74cc980ff5d1decb9dd3df97b4a2f859971"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 9019,
+   "length": 4,
+   "review_item": "N0151",
+   "state_id": "4ee42cfb8a7c99067dc6bdf522b6265a5fb429821b2e128879641a5c43b75ada"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 10390,
+   "length": 3,
+   "review_item": "N0156",
+   "state_id": "e8a62c37e1eb4077d3f2ba025159b7574ee39061ccc152ce4bdef5d440a73443"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 1263,
+   "length": 3,
+   "review_item": "N0160",
+   "state_id": "8fd81ba967b7c8aa1c0d758b8d354e79ab003353d951ec861630a04fe4d2db41"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 286,
+   "length": 2,
+   "review_item": "N0162",
+   "state_id": "cc281da29bda732f27418cec6bad982387b7718db729fa62d46c05a012184db9"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 3952,
+   "length": 2,
+   "review_item": "N0163",
+   "state_id": "aca7e8973718a0537baf5ef67b98fbb9f1d7bd35fcbcfeeb39ffe0662bd862aa"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4498,
+   "length": 2,
+   "review_item": "N0164",
+   "state_id": "8322e2efb78c3f6275a55db3db6b827b1d5ff8029952496859f50046f004a1a0"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 1749,
+   "length": 2,
+   "review_item": "N0167",
+   "state_id": "b7decdd8753bbaf6e367141917ed86c4bf3b780503e7661f3a8d29e7b37e1ffc"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 69,
+   "length": 3,
+   "review_item": "N0168",
+   "state_id": "fc3b2ce06985b3d41177790cf55177d0b5164af2f9eb0f575cf76df5cf2e696c"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 1649,
+   "length": 2,
+   "review_item": "N0174",
+   "state_id": "c5a37d6d7375a48aed2d64a1b5f487edcc1c357c4a7fbab02b27420f77959ae7"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2195,
+   "length": 2,
+   "review_item": "N0180",
+   "state_id": "61410fb5bb06705d7a95c201424c9858d7723a2c46f88e531974dabf2777258e"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2417,
+   "length": 1,
+   "review_item": "N0181",
+   "state_id": "095247085d53d1638d53ba4f02874704fdcff1c3fe7546b7c06f1f8cd4522e42"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 6933,
+   "length": 2,
+   "review_item": "N0182",
+   "state_id": "47f05ac4dfef01ade4ff91cc650cca3e785a673c58ae10f94e7db19817cfad07"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4622,
+   "length": 3,
+   "review_item": "N0183",
+   "state_id": "808b9088798b435c854d4702cf90c6324a9271fd272f8c6cc03cd17b84356445"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2609,
+   "length": 2,
+   "review_item": "N0185",
+   "state_id": "8b2b6ad8c52594293ab7efb4260bbcdda724cdaa721c5c17cc64c06084e48650"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 1263,
+   "length": 3,
+   "review_item": "N0186",
+   "state_id": "06d0e57c4252ebe1fe9567c2b5e32f2ad5beefbcf9fe8db3db6ff82ee240fcae"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 4,
+   "input_index": 92,
+   "length": 4,
+   "review_item": "N0189",
+   "state_id": "68f96a3a24c082fdd07a4a43498922357c37b7586786acd30246d1acf082ee4f"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 7354,
+   "length": 1,
+   "review_item": "N0191",
+   "state_id": "20654a046f5be65ec6cefa4180295b841db06a74b1bf082cfbd10ccc1a84fa3e"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 1735,
+   "length": 2,
+   "review_item": "N0193",
+   "state_id": "f2b72a888c77871fb5e3bc3f98b4dc4216d062a4bb783b04d6bdab0b465859a5"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2227,
+   "length": 4,
+   "review_item": "N0195",
+   "state_id": "94071dc23d3bbbeb2215bb45158c926082dde629b6ce0e419f6710e842b2cf19"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 4,
+   "input_index": 9217,
+   "length": 4,
+   "review_item": "N0198",
+   "state_id": "fe64d520c127c1e82c8272eec9516bacef3b33406306a65f701dba94a351a85a"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 756,
+   "length": 2,
+   "review_item": "N0202",
+   "state_id": "3b7d0c49d60d2975970fe6111361d9cce67ba2a63bedd064673cf38a783f5536"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 2609,
+   "length": 2,
+   "review_item": "N0205",
+   "state_id": "b83d11a3e263b53700a267b556ff0c95b774b1a71a06d157a8054e642c4b966b"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 121,
+   "length": 3,
+   "review_item": "N0208",
+   "state_id": "5abe89e97eeb70b0d4aff2873fd9e7ad1ec232f76ddbba73a1d1c45a83361215"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 6492,
+   "length": 2,
+   "review_item": "N0212",
+   "state_id": "1565f25c64559f77ae9fbc8e38aebe287cb4825b77165aadd8f4bf176596a5e8"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 1289,
+   "length": 3,
+   "review_item": "N0214",
+   "state_id": "339e319349bfc4f9a0cb02e5dc0d3445751498ff5071ae12e0a687026943df24"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2090,
+   "length": 2,
+   "review_item": "N0221",
+   "state_id": "2b2b6c487b4efc2b3d588b36f586451960441f08753aba0d5aa984112bed0a7d"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 1395,
+   "length": 2,
+   "review_item": "N0222",
+   "state_id": "7fbbb6fc58b9936007ee2307e3e8659da9872f3da6646aba611ae9066e13dc4d"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 836,
+   "length": 2,
+   "review_item": "N0226",
+   "state_id": "4f73d73edf18ba6670611297d3abfffc6825d49fb332a4725207815f3d6236b4"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 1158,
+   "length": 2,
+   "review_item": "N0228",
+   "state_id": "454f77a6317303803744526fc90d29e614158b731ec6c1ef32c128ee1e7ba013"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2417,
+   "length": 1,
+   "review_item": "N0230",
+   "state_id": "a0499eedd54e38e26d9dc6633da2f3ee72b9efee989671789f798cdea7608faf"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 69,
+   "length": 3,
+   "review_item": "N0234",
+   "state_id": "ab7e281b506d415d2c997987a2e2ef592e9da5909631e70ed9a76219316f5819"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 1761,
+   "length": 3,
+   "review_item": "N0235",
+   "state_id": "db3380af364f84797346b700c147d987ad91abd122349d9b3c8e0b1311e738da"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2227,
+   "length": 4,
+   "review_item": "N0237",
+   "state_id": "bb7015ef29640687e39a561c2aedbf8274623f1b5ead704f957cd33f80bd80af"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 1263,
+   "length": 3,
+   "review_item": "N0238",
+   "state_id": "9868357abdc157cf09afb6a8b847102da454c88bc4e4675a66177b9d7cb32f33"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 1122,
+   "length": 1,
+   "review_item": "N0240",
+   "state_id": "8d3caccf701d932cd1fdf3f0efe85cd5342dcbad7ad4f93c1525ce384447e18e"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 3,
+   "input_index": 2057,
+   "length": 4,
+   "review_item": "N0245",
+   "state_id": "780c4bbc90f142a76e88cbb8f1f139838f1360a5e3f84c121bec20eff91fb2d1"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4498,
+   "length": 3,
+   "review_item": "N0246",
+   "state_id": "7136adb8c58ea451cef57bfe865a22619b8bbf37917a2075266d28188150131e"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 5336,
+   "length": 2,
+   "review_item": "N0250",
+   "state_id": "5708d2cb15dacf1943c2c4cfc6230d0a13147064f21be774b8c835da922dcbd9"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 691,
+   "length": 2,
+   "review_item": "N0254",
+   "state_id": "f33c3917035224070f87cc92aa1e406087f43833b8bee12d5a1c76ada10d363d"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 55,
+   "length": 2,
+   "review_item": "N0261",
+   "state_id": "f090dd1001e29dfc57872c011dc7ae110d50ab0271d444ebe0549a55375e1bd5"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 1580,
+   "length": 2,
+   "review_item": "N0262",
+   "state_id": "6fbed0613a9c7c261c2e5327d121c2145a5ff15f59886b5816cc07123b951174"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 15,
+   "length": 2,
+   "review_item": "N0266",
+   "state_id": "23360815a4430bfee437a112df6cb49adc2f1bde315fa8ebbd9ff7f8d25dff8c"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 539,
+   "length": 4,
+   "review_item": "N0274",
+   "state_id": "661d0781fe2760b5e3eb291d6e786aec1897cbacce452270e020b6fa21e551f8"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 2081,
+   "length": 2,
+   "review_item": "N0276",
+   "state_id": "c7c1c92010454a902e2bce4ce77b44437fef55f6feb2ef8d618e20eca139fd85"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2057,
+   "length": 3,
+   "review_item": "N0277",
+   "state_id": "0e21c3825ff9b0b6cf44a3aa3d1e9fda7a2e8587d7467e0637889aef409cd96c"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 999,
+   "length": 2,
+   "review_item": "N0278",
+   "state_id": "c1843024f4d79955a52fc9da49440318f1761ea6fbc64c4806c6c591622514d0"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 127,
+   "length": 2,
+   "review_item": "N0280",
+   "state_id": "9ea2326f82f1e278b7cf80fd367a2e24713a7fbb26d465873ab86613fed8753a"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 3739,
+   "length": 2,
+   "review_item": "N0287",
+   "state_id": "3ba8c6fe58d1afa76e137a22070b366bce40e6025fb6589d321d920da8023d1a"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 3,
+   "input_index": 439,
+   "length": 3,
+   "review_item": "N0290",
+   "state_id": "bb75337bea265d432bdd951e770a80db258c7bb5887c21bba1194a4a728f8372"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 6998,
+   "length": 2,
+   "review_item": "N0291",
+   "state_id": "f7d41347e64a06a3ab928ed0e88cf504c6793366a9496851159ecf0161ea15e4"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 1166,
+   "length": 2,
+   "review_item": "N0294",
+   "state_id": "688ab59810de1d904d2cbe72deaf075ae1501f5f430216bfab567b808594dddf"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 4402,
+   "length": 2,
+   "review_item": "N0301",
+   "state_id": "9450a7e1c33ab0bb5ea19f9ba2455ab388e4a7a2a024511581ce247349ba0ce7"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 54,
+   "length": 4,
+   "review_item": "N0302",
+   "state_id": "053d724108808454ecf68ea3153d94f3c8d2267be7d99a55a725541034f01c58"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 597,
+   "length": 3,
+   "review_item": "N0306",
+   "state_id": "4bfa70322fa06b5516c795b065c9be842985fc8938842fabebe8ef9b085789f3"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 439,
+   "length": 2,
+   "review_item": "N0308",
+   "state_id": "82dffe977afdbe7992dace95e768c21832d3a205f43d051fb9ae58447c44e1e8"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 121,
+   "length": 3,
+   "review_item": "N0309",
+   "state_id": "d8c884964c23d1b6c33ec15a476b31685d18118b1656f18835ec64c400199958"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4371,
+   "length": 1,
+   "review_item": "N0310",
+   "state_id": "62f12df8fe760edf8294ff334dd71b481576760d4510864b36e655059444b5d3"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 1162,
+   "length": 2,
+   "review_item": "N0313",
+   "state_id": "a0c94806c3b8a7c03b8254883bc4bb3f5a0e10e10d35bfb60bc12bf3871125fd"
+  },
+  {
+   "classes": [
+    "casing",
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 555,
+   "length": 3,
+   "review_item": "N0315",
+   "state_id": "db8ebb8484517106df75474027cf65d354f19e13bfc1174fde677375f1fea8a3"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 4313,
+   "length": 3,
+   "review_item": "N0319",
+   "state_id": "2e6250045a70f2c1e206b3bf80016c629f923cc3aea9bcd9813c4b7984e65e3d"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 1010,
+   "length": 3,
+   "review_item": "N0320",
+   "state_id": "0c32025f2161956390abb0d96e2b1698693287be18b22915e041c0eec91b4e3d"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 2734,
+   "length": 2,
+   "review_item": "N0322",
+   "state_id": "e6933241bc87de65f19cd4fa52cdc2a1fe85896e697411c8bd18cf77e2a7cfc7"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 3,
+   "input_index": 2662,
+   "length": 4,
+   "review_item": "N0324",
+   "state_id": "f3fa1f8e19c01818c97047e219247cbafcf3a5bc9608e9eb8499fa35d36638ef"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 836,
+   "length": 2,
+   "review_item": "N0334",
+   "state_id": "48a48d8340972e3b95136b7836c8f9661c67ee23e818f6e2d8cb851c509ebbc0"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 635,
+   "length": 2,
+   "review_item": "N0335",
+   "state_id": "0c6e0bc7625367f9b7623ba97d7ab6523b5ee0fa499aaaedb4733a9a5fb41f04"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 3,
+   "input_index": 520,
+   "length": 3,
+   "review_item": "N0337",
+   "state_id": "67e16267636af556cc9e2f34f4908c2bdd26183429f465c159cbef1747469f21"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 10313,
+   "length": 3,
+   "review_item": "N0341",
+   "state_id": "fddd5c8f7edf0e3aa37366fd45ff493fcd525707f111a87c1c7ca9cc947183b5"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2227,
+   "length": 3,
+   "review_item": "N0343",
+   "state_id": "5b94fa8d53e261548f90c759f67e463d6b8900c745509403f2f29cc15e283a01"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 3,
+   "input_index": 838,
+   "length": 3,
+   "review_item": "N0345",
+   "state_id": "313911fbd4e5d47ab0abf2c9e639eb91fd9fefd8196013af4096c5fa21fe98cf"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 1940,
+   "length": 2,
+   "review_item": "N0346",
+   "state_id": "9a81efcf949ce6542d334347143ee4c7400ce85a87567320db47b689b3f33e94"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 842,
+   "length": 2,
+   "review_item": "N0347",
+   "state_id": "67ef697ad322f831c456fff9578a9861ab87cf8acff9045bbf77334cb86edeb5"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 842,
+   "length": 2,
+   "review_item": "N0348",
+   "state_id": "022f098b359567a4487918e4ddd3fcfd7563cb8e1e8e901e5d759df969f330a5"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 10315,
+   "length": 2,
+   "review_item": "N0353",
+   "state_id": "6af598ae8d8c70e6c9537bc509b059fa5f002933d407860d73fb018a817d1958"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 439,
+   "length": 2,
+   "review_item": "N0354",
+   "state_id": "bf2674544e20d92d44ccb7f4b899765b487399b51ecfa30fff0b58f956f373f2"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 411,
+   "length": 1,
+   "review_item": "N0355",
+   "state_id": "eed08d71a30f4f272833129d6c647a3e62f38a7363d193559543be7e546e250d"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 2296,
+   "length": 1,
+   "review_item": "N0356",
+   "state_id": "84e8955e41d6dfab1cc1dcfeb7381538fd1128af272fe178a93cc28515666ca1"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 7133,
+   "length": 2,
+   "review_item": "N0362",
+   "state_id": "26582248e699521e11cf22491a573b478b40ec751061a1226361a9cf5af2aaa8"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2195,
+   "length": 1,
+   "review_item": "N0363",
+   "state_id": "8cffd86974b5eaa430ef18b421253e32b30ed99c7fdc54515b40ad5e987e174c"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2609,
+   "length": 2,
+   "review_item": "N0365",
+   "state_id": "7cb41f7e56605d5f2597f64408ed10ae0ed0518ac9926d76d1581d46030cded8"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 842,
+   "length": 2,
+   "review_item": "N0374",
+   "state_id": "94a03a7ee87a82b5781eba4892b88a337b07c38fb547861d5da57bc319d66cdb"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 549,
+   "length": 2,
+   "review_item": "N0376",
+   "state_id": "d7b8ac3672444ae21de6fc7872cd52d638dda79b6e66b12955a776b2c7d48769"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2036,
+   "length": 1,
+   "review_item": "N0385",
+   "state_id": "bf68eee54ee5fa53aa561e5037209ad7871517f81f2f00ffbc87766590635181"
+  },
+  {
+   "classes": [
+    "casing",
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 9967,
+   "length": 3,
+   "review_item": "N0387",
+   "state_id": "61a2a658e6e0cd7557e3fcde3df72ee899a5fd5e1695582b64a2c016cef9095c"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 691,
+   "length": 2,
+   "review_item": "N0393",
+   "state_id": "a9a3a550fb624fce42c42bfd1467780425ec6b5bef2f5245be3dd67ef92556d3"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 10311,
+   "length": 3,
+   "review_item": "N0394",
+   "state_id": "3009982ebccb21b8489b50e7b8600fa3385aba6994a848ecb3952b439b661009"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 8872,
+   "length": 3,
+   "review_item": "N0395",
+   "state_id": "d9cc1374f8deb0b11f3e18bf2421d9a72b4b60f6c2fdfcddc003332c69923f4c"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 3,
+   "input_index": 2057,
+   "length": 3,
+   "review_item": "N0396",
+   "state_id": "c786637e67beaa02fbb0468ace2727184a606eecef14487569535ecdb7fe258e"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 439,
+   "length": 2,
+   "review_item": "N0399",
+   "state_id": "6ac6f500571351a20215339dce96d0fa1041f6f9e3bcd61c6795f7edef98e3d2"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 3,
+   "input_index": 2660,
+   "length": 3,
+   "review_item": "N0400",
+   "state_id": "e057e58b05732372ec7fe2b388fcdfc5d8102d1b7dcfde9e39b331ef95eddf7e"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4728,
+   "length": 1,
+   "review_item": "N0401",
+   "state_id": "347c3d4cb0e3c68df624fccab9e37e0f95b1916bc146a0b9020c084b78dae571"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4830,
+   "length": 2,
+   "review_item": "N0403",
+   "state_id": "29a62a66a4be046fe2be86ce42c1851b54c8a80248e708eb1d3f81b570293c38"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 1905,
+   "length": 1,
+   "review_item": "N0404",
+   "state_id": "7d0c7a157a95d449b4037c2056edae121eec08d97b4c7d3a7b98b5af6bc8b9b4"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 1059,
+   "length": 3,
+   "review_item": "N0405",
+   "state_id": "5ce48d4f6689b8488e3f45b455c27df607d5d00dddecd74cf8ad645ad2bf62cf"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 1595,
+   "length": 3,
+   "review_item": "N0407",
+   "state_id": "c696318b6deb22dd7792585f11b59149b72814f9c6f7b23d9c1d47b0c33c1b15"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 1089,
+   "length": 2,
+   "review_item": "N0408",
+   "state_id": "21b1194183ce26a08e50bb69e6e648bfe17c2958de24ea7b37fc6c562423fb6a"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 836,
+   "length": 2,
+   "review_item": "N0409",
+   "state_id": "1674960af5b4fd223fd77d31506787ef33a99b2907564c3d57bb114b5db84b63"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 7868,
+   "length": 2,
+   "review_item": "N0419",
+   "state_id": "100dc9a1dd23782b0745c7330706938d772994b9427b4746dfdb407bc354c363"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2057,
+   "length": 1,
+   "review_item": "N0421",
+   "state_id": "1171050c447359cafe2b75ad2e7201fa3bc4f42491e581bd99401efae0b12933"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2195,
+   "length": 2,
+   "review_item": "N0422",
+   "state_id": "c914421943cc7f4b92eccebc151a6654c26652f5d8cf3c627ae4188b1a7f4e08"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4499,
+   "length": 3,
+   "review_item": "N0426",
+   "state_id": "6700b5360df4557afa9b803a6d8b1fc5b8a5269d7bf29e94025445dbdded3d31"
+  },
+  {
+   "classes": [
+    "casing",
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2729,
+   "length": 1,
+   "review_item": "N0431",
+   "state_id": "ab179f3a6a1efc4674d94d313adbdd98ae2d926ae5c19f6fa34e2d294a09662b"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 770,
+   "length": 3,
+   "review_item": "N0432",
+   "state_id": "e314f4106e48ecc5254d6d8f6bef97c556ca3714a0f490a3bdc08eea0203f510"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 5060,
+   "length": 2,
+   "review_item": "N0437",
+   "state_id": "2c0a23c7c2fdf0ce01e7f35ff357ba612027e55683cb8fd68487d221cc41662c"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 561,
+   "length": 1,
+   "review_item": "N0442",
+   "state_id": "8d714fb53f089c03da01ca8579a8a59c972c07a711d4efe1fd7e229c11e837c7"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 1059,
+   "length": 3,
+   "review_item": "N0452",
+   "state_id": "b725d021f02932bc898f14ddfd918dabfad734c015d79d1c79ab2bddb4e22adf"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 488,
+   "length": 1,
+   "review_item": "N0458",
+   "state_id": "1fa873f919eea189fb08291301ce83bfa1a157a41c0e8a45f563028ef69d72a8"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 1622,
+   "length": 2,
+   "review_item": "N0463",
+   "state_id": "45b5545cccac131dad1701c125d20c5b8fdb00b15ff2cfda54e44aecf859d90f"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 322,
+   "length": 2,
+   "review_item": "N0464",
+   "state_id": "d26976accf69ce1c0a32431ce84f240f881e8142dc469d452cdc62d6cb0bf73e"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 26,
+   "length": 2,
+   "review_item": "N0468",
+   "state_id": "c5d1227dcf8c13a500ef20db9c7654b203628414fcdaa44088af74c2b8810fca"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 1263,
+   "length": 3,
+   "review_item": "N0477",
+   "state_id": "ccd001342e66910234ee670b4be511c4194aa566163848922c4547986b2047e4"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2599,
+   "length": 1,
+   "review_item": "N0479",
+   "state_id": "cad8350dc4581a9d9661bf7caa1fd69caa26b476192b2e8a9d9bd6f817e469fe"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 1263,
+   "length": 3,
+   "review_item": "N0480",
+   "state_id": "8c68293170b4069ff151f8a8d460c0ee2352ea79b606629f1e8715384e1d52c6"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 572,
+   "length": 2,
+   "review_item": "N0483",
+   "state_id": "2e0abe8f3cf56526633ef524908387a636291ec09eb7ab1353d4dadcb74ea599"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 10313,
+   "length": 3,
+   "review_item": "N0484",
+   "state_id": "fd906a9c6435225f6f0889c8f79291963af25902ad988105fd09fa00995560b5"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 991,
+   "length": 1,
+   "review_item": "N0488",
+   "state_id": "77d73c41585c5965090ba0a07e2415b9a43c3b7d452808d3a456c25de97b7a00"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 1010,
+   "length": 3,
+   "review_item": "N0490",
+   "state_id": "e12ffeca269512615a33b3dbc53b621d9e2b3ff1194b2cc3622050a216291264"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 1761,
+   "length": 2,
+   "review_item": "N0491",
+   "state_id": "ff3e7c63c56144ad6bd43be8aaa6e37bde8e16f999bd65ea07b11e0cf5696ed9"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2227,
+   "length": 2,
+   "review_item": "N0492",
+   "state_id": "60d84b4efba4a39877792499f1c3d3a752e843df5792457b8d083036adc4f2b3"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 1089,
+   "length": 2,
+   "review_item": "N0498",
+   "state_id": "1af7c6b49f0edf05c2dc5d099d5a767825600ec344e82c8f0a1b651ca6b2b409"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 4834,
+   "length": 1,
+   "review_item": "N0500",
+   "state_id": "8081270b1c9a388daa66036213dd6d761aecedab9f9a369a1c0fa50f31f724a9"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 3039,
+   "length": 2,
+   "review_item": "N0505",
+   "state_id": "af5b2a2551c879d10d0429d339c363525ec388fe2000ce8ebef0ee642a6d315a"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 3,
+   "input_index": 7133,
+   "length": 3,
+   "review_item": "N0506",
+   "state_id": "bf1411b061d884f5e21cace7a8b0b2f0b05b376fda905601f5078d7a13503739"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 2227,
+   "length": 3,
+   "review_item": "N0508",
+   "state_id": "abaf6d5d8ad8dd9d1a4164cc7a25d7a6266fce0b129448e4d1e369e070d1e170"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 3,
+   "input_index": 54,
+   "length": 4,
+   "review_item": "N0514",
+   "state_id": "f1d12afabfd4a7193a222c5dcb79683bdbc21e54ec85b4d67e190c30230d2800"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 3020,
+   "length": 1,
+   "review_item": "N0521",
+   "state_id": "dc040a31efbe430e52602e72cf9a4e9a9cde4e4b116dcb5b375017ad1a820e47"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 3,
+   "input_index": 185,
+   "length": 3,
+   "review_item": "N0522",
+   "state_id": "2787adedfc83503d54f486f66b61a36b750873b96d0f11f8cd8f9473fa0476b0"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2129,
+   "length": 2,
+   "review_item": "N0523",
+   "state_id": "aecc913c14ae8c2dbc26ab0418cb187675ebb28b0d1a719cebc1bc33e8e3005c"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 3098,
+   "length": 2,
+   "review_item": "N0526",
+   "state_id": "0352c0f405874661cf65373486cc4084080998a6414e98d0987c6ada23678798"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 3251,
+   "length": 1,
+   "review_item": "N0527",
+   "state_id": "6d406cb5d03b707ce247683a979d998f51344737ca25ce4b8bac0276d9340878"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 7605,
+   "length": 4,
+   "review_item": "N0530",
+   "state_id": "2aef5a0f9d89268c2076948e66d8f15ead45174959f0707ec3fada6da825850e"
+  },
+  {
+   "classes": [
+    "casing",
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 226,
+   "length": 2,
+   "review_item": "N0532",
+   "state_id": "f8a80ab4436083ab77af1a4060acb17241ea39a668abc083fec1e51636594c02"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 6492,
+   "length": 2,
+   "review_item": "N0534",
+   "state_id": "1698a5652a01d854043ca4335eeba8d2dc726246699f147e3d2f7ded2108d2e4"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 770,
+   "length": 3,
+   "review_item": "N0538",
+   "state_id": "5934ba30e9c6a1382c6ecaaf42fb78be95524645fa3eb1b50d771c744a1fd8c9"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 3259,
+   "length": 3,
+   "review_item": "N0539",
+   "state_id": "aeb54a5ffe68c9eb7401cc9241fbbca14d9474a7368be162d1fb0c1991bc2dcf"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 2609,
+   "length": 2,
+   "review_item": "N0545",
+   "state_id": "b9b12e6dbdba28f5b79324db5c181247ee544b933a9ac9f2b86285cc9ec00264"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 987,
+   "length": 1,
+   "review_item": "N0549",
+   "state_id": "7228981cc80e5a580661a9f31f8da31f4a9abb53f3f509f61de1c51484d928f0"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 2,
+   "input_index": 3020,
+   "length": 2,
+   "review_item": "N0551",
+   "state_id": "59550be44fe0100b2fb983583bc3719e8302f5c2c573933f41c7cb9c94cfc52e"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 569,
+   "length": 2,
+   "review_item": "N0552",
+   "state_id": "4c56efbc0da22c3fe249981f0b2351a7c595fccd3dcd33a25cee1115d3dad513"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 3,
+   "input_index": 10313,
+   "length": 3,
+   "review_item": "N0554",
+   "state_id": "2318b8bae9fa87417212bb1963389941bc9bee7427390862291d868305bd45f5"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 3,
+   "input_index": 115,
+   "length": 3,
+   "review_item": "N0558",
+   "state_id": "f32045f16742c2aba18b1be6bbe53c74f94cb847695a29a8a92218f4d7e5e278"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 1,
+   "input_index": 10260,
+   "length": 1,
+   "review_item": "N0567",
+   "state_id": "4910774a77fdcf2f90941f8dddb30d33980c0117c61bee3650cbc28c934a2e74"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 6938,
+   "length": 2,
+   "review_item": "N0568",
+   "state_id": "40cf92885273391505fc09d66185c9bf665bb0723ff0c30c72aad62efe78d5f8"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 842,
+   "length": 2,
+   "review_item": "N0572",
+   "state_id": "0d2740ea68cdbb4c21d292f9aabb5af3bb7bc7a02cc14a12f5c3a4c6e91e6f58"
+  },
+  {
+   "classes": [
+    "B"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 3,
+   "input_index": 10311,
+   "length": 3,
+   "review_item": "N0574",
+   "state_id": "17e8b12f8fa0e3598ac2a0ecb815e4465e87641cb1d0b3b457f1734b29e520f4"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 6194,
+   "length": 2,
+   "review_item": "N0576",
+   "state_id": "4c716d318675c038bb54d655e1f23db67c07d9597c43bc9a0adfab41a003f082"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 2896,
+   "length": 3,
+   "review_item": "N0578",
+   "state_id": "08f6c18e6d7ff1da25fd9f6f09d217ee9214419270f9707c5c0ecae96bd6ee1c"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 2,
+   "input_index": 838,
+   "length": 2,
+   "review_item": "N0582",
+   "state_id": "1f36f67b30a80e2c55260e99b79ad9938eb8f21d02c71ac5d49a041807374095"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "sberquad_train_free",
+   "first_defective_move": 2,
+   "input_index": 95,
+   "length": 2,
+   "review_item": "N0586",
+   "state_id": "2168b05289094693557dba76bb44521dfe88323187660f05fffcf3e9923d7702"
+  },
+  {
+   "classes": [
+    "other"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 4,
+   "input_index": 403,
+   "length": 4,
+   "review_item": "N0587",
+   "state_id": "fe80971a4188741425861ca4367260bf177973b83c01b07cb3402efbdb431176"
+  },
+  {
+   "classes": [
+    "casing"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 549,
+   "length": 3,
+   "review_item": "N0592",
+   "state_id": "f18d5ce419087d5336f41cd7ac7b6d36e9e9cc6233d7e5493615d277ec56381a"
+  },
+  {
+   "classes": [
+    "A"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 842,
+   "length": 2,
+   "review_item": "N0597",
+   "state_id": "bf030d2521b8f49d5d9533172c7f2d7400ded5cb901b01e51415e44839476055"
+  },
+  {
+   "classes": [
+    "V"
+   ],
+   "corpus": "sberquad_val_eval",
+   "first_defective_move": 1,
+   "input_index": 2609,
+   "length": 2,
+   "review_item": "N0598",
+   "state_id": "00c1f8b5a143ffae1c56bc3e393dc432c53ff9724fcb289ce21850df5dcfb75e"
+  },
+  {
+   "classes": [
+    "casing",
+    "V"
+   ],
+   "corpus": "xquad_ru",
+   "first_defective_move": 1,
+   "input_index": 226,
+   "length": 2,
+   "review_item": "N0599",
+   "state_id": "dfac1622192f91a315da2cc97f19588b52bd4a77c78ad553743c6013cc1ddad3"
+  }
+ ],
+ "overlaps": {
+  "A+casing": 2,
+  "B+casing": 2,
+  "V+casing": 2
+ },
+ "rule": "each label 'defective move' of the review of NIR-3 is assigned to the classes A, B, V by the mechanism of its first defective step as its note describes it (research/method.md §18.3–18.5); a note naming two mechanisms enters both classes; 'casing' is the regression set of the casing rule; the rest is 'other'",
+ "schema": "nir4_detector_classes",
+ "sources": {
+  "outputs/nir3/eval/review/key.json": "f32b539883e607a2be9738130ad40dedcd7efb4afa01be46eaf2e07cfbe1682c",
+  "outputs/nir3/eval/review/labels.jsonl": "4b63533e7d5bed25548209d3cf44132b1053dbd2a333133c0e32dfe73a3ff730",
+  "outputs/nir3/recase_regression.json": "0ee7ef571e13022628e8d316945cf59cd20d9d2705c71bf41b5c627fb4fc9359"
+ },
+ "task": "Задача 9"
+}
