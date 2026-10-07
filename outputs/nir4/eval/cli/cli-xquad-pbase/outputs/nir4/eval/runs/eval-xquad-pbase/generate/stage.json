@@ -1,0 +1,65 @@
+{
+ "checkpoint": {
+  "generator": "complete"
+ },
+ "code": {
+  "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+  "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+  "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+  "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+  "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+  "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+  "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+  "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+  "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+  "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+  "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+  "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+  "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+  "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+  "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+  "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+  "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+  "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+  "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+  "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+  "scripts/generate_ext.py": "6f4efadfd213d0baf42d5a2d74b1d2e13d69a747740181ca1f922b9222cb09b7",
+  "scripts/generate_qa.py": "f33979693ccde3dd991fd58adc2af199fba9e1909e5ddd00794ab70d1194d302"
+ },
+ "counts": {
+  "allowed_exported": 424,
+  "candidate_states": {
+   "ALLOW": 424,
+   "DEFER": 459,
+   "REJECT": 2456
+  },
+  "checker_failures": 0,
+  "generator_records": 1190,
+  "questions": 1190,
+  "sources_with_allow": 275
+ },
+ "device": null,
+ "finished_utc": "2026-10-07T13:00:20+00:00",
+ "inputs": {
+  "data/xquad_ru.jsonl": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c"
+ },
+ "outputs": {
+  "outputs/nir4/eval/runs/eval-xquad-pbase/generate/checker.json": "dd9f15ab246b120c880cac9db455c163f61e2446b99b0fcf45b0ba7dac8c978f",
+  "outputs/nir4/eval/runs/eval-xquad-pbase/generate/input.jsonl": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+  "outputs/nir4/eval/runs/eval-xquad-pbase/generate/run.allowed.jsonl": "92d70af31748b46b88547cc14eb72c2999dc81262a9da6cf81f4359c06f1a5a7",
+  "outputs/nir4/eval/runs/eval-xquad-pbase/generate/run.jsonl": "d2ec7b26895dc27bdac94f118f1cfcf256cd0a34088ecfd4b2e68343424e5d28",
+  "outputs/nir4/eval/runs/eval-xquad-pbase/generate/run.manifest.json": "786210d290a07d15f47b5501438bb01104656564917d72536f8d12ec7086f7c8"
+ },
+ "progress": {
+  "done": 1190,
+  "total": 1190
+ },
+ "run": "eval-xquad-pbase",
+ "schema": "nir4_stage",
+ "seconds": 13.21,
+ "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+ "stage": "generate",
+ "started_utc": "2026-10-07T13:00:07+00:00",
+ "status": "complete"
+}

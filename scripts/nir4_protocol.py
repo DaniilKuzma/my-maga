@@ -22,6 +22,19 @@ freeze   — once, before any run of the protocol: hashes of the protocol, code 
 verify [--weights] — differences between the frozen part and the project; prints "intact" when there are none.
 revise --path P --task T --reason R — record a code revision of P (a changed or a new code file) in the addenda:
            after the freeze the code changes only as a documented revision (kind "code_revision").
+Задача 23 (added after the freeze by code_revision):
+preflight   — before the first run: the forecast against the budget and the decision on the reduction (by the forecast
+              only, §5), the state of the card and of the disk -> addenda kind "forecast"; the twins of §4 on the
+              demonstration corpus in another run directory of the same root and under another root -> addenda kind
+              "protocol_deviation" (the twin runs the settings file of its run under its own root).
+register R  — a run through the interface, complete to `report`: its settings against the frozen ones, the job of the
+              queue (attempts, the snapshots of the card), every stage (status, seconds, counts, records), the model
+              calls, `scripts/nir4.py verify`, the openings of texts -> addenda kind "run".
+twin R      — the copy of the prediction cache of the new model into the root of the twin of R (the cache is not a
+              result; the twin must not ask the model again).
+equivalence — П4 (§8): the records of the stages generate … packet of every run and its twin, the model calls of the
+              twins, the machine time of the task -> outputs/nir4/eval/equivalence.json; addenda kinds "equivalence"
+              and "machine_time".
 Only counts are printed; the texts of the evaluation corpora are not read.
 """
 from __future__ import annotations
@@ -31,8 +44,12 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -192,7 +209,8 @@ CANDIDATES = [
     ("gaussalgo/xlm-roberta-large_extractive-QA_en-cs", [], "XLM-R large, SQuAD 1.1 and Czech SQAD 3.0"),
     ("GreenMap/xlm-roberta-large-qa-ru-product-specs", ["derived", "sberquad_or_xquad"],
      "base AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru (SberQuAD)"),
-    ("TatarNLPWorld/xlm-roberta-large-tatar-toponyms-qa", ["derived"], "fine-tuned from deepset/xlm-roberta-large-squad2"),
+    ("TatarNLPWorld/xlm-roberta-large-tatar-toponyms-qa", ["derived"],
+     "fine-tuned from deepset/xlm-roberta-large-squad2"),
     ("abletobetable/mdeberta-ru-qa", ["derived", "no_data"],
      "card links timpal0l/mdeberta-v3-base-squad2"),
     ("abletobetable/deberta-ru-qa", ["no_data"], ""),
@@ -213,8 +231,8 @@ CANDIDATES = [
 SEARCHES = ["pipeline_tag=question-answering, filter=ru, by downloads (80)",
             "pipeline_tag=question-answering, filter=multilingual, by downloads (80)",
             "pipeline_tag=question-answering, by downloads (80)",
-            "pipeline_tag=question-answering, search: mmbert, eurobert, rembert, xlm-v, mdeberta, infoxlm, labse, tydi, "
-            "mlqa, multilingual-e5, xlm-roberta-large-squad, rubert, sbert_large, ruRoberta, xlmr, bert-multi, "
+            "pipeline_tag=question-answering, search: mmbert, eurobert, rembert, xlm-v, mdeberta, infoxlm, labse, "
+            "tydi, mlqa, multilingual-e5, xlm-roberta-large-squad, rubert, sbert_large, ruRoberta, xlmr, bert-multi, "
             "distilbert-multi, multilingual (25 each)"]
 
 
@@ -334,7 +352,8 @@ def model_check(download=False):
     nir3_answers, nir2_answers = reader.predict(pairs), models.Reader.predict(reader, pairs)
     synthetic = [{"question": q, "expected_part": part, "answer": a["text"], "start": a["start"], "end": a["end"],
                   "offsets_consistent": a["empty"] or SYNTHETIC[a["start"]:a["end"]] == a["text"],
-                  "found": part in a["text"], "nir2_adapter_same_span": (a["start"], a["end"]) == (b["start"], b["end"])}
+                  "found": part in a["text"],
+                  "nir2_adapter_same_span": (a["start"], a["end"]) == (b["start"], b["end"])}
                  for (q, part), a, b in zip(SYNTHETIC_QUESTIONS, nir3_answers, nir2_answers)]
     rows = nir2_models.timing_rows()  # 100 questions of the dev part in the hash order of NIR-2
     timed = [(r["context"], r["question"]) for r in rows]
@@ -359,7 +378,8 @@ def model_check(download=False):
     tokenizer = tokenizer_check(dev)
     document = {
         "schema": "nir4_model_check", "task": TASK, "written_at_utc": now(), "model": MODEL,
-        "record": relative(registry.record_path(MODEL)), "record_sha256": digest(registry.record_path(MODEL).read_bytes()),
+        "record": relative(registry.record_path(MODEL)),
+        "record_sha256": digest(registry.record_path(MODEL).read_bytes()),
         "hf_id": record["hf_id"], "revision": record["revision"], "parameters": record["parameters"],
         "files_equal_hub": hub, "device": models.device_info("cuda"), "gpu_before": gpu_before,
         "gpu_after": pipeline.gpu_state(), "load_seconds": round(loaded - started, 2), "synthetic": synthetic,
@@ -440,7 +460,8 @@ def fa_summary(states, corpus, labelled, questions):
             "labelled": len(selected), "labels": dict(sorted(Counter(label for label, _ in selected).items())),
             "share": {"lower": round(lower / weight, 4) if weight else None,
                       "upper": round(upper / weight, 4) if weight else None},
-            "per_100_questions": {"lower": round(100 * lower / questions, 3), "upper": round(100 * upper / questions, 3)},
+            "per_100_questions": {"lower": round(100 * lower / questions, 3),
+                                  "upper": round(100 * upper / questions, 3)},
             "weighted": {"labelled": round(weight, 3), "lower": round(lower, 3), "upper": round(upper, 3)}}
 
 
@@ -536,7 +557,8 @@ def write_settings():
 
 
 def settings_files():
-    """{name: {file, file_sha256, settings_sha256}} of the stored settings files, normalized again by the current code."""
+    """{name: {file, file_sha256, settings_sha256}} of the stored settings files, normalized again by the current
+    code."""
     index = json.loads((SETTINGS_DIR / "index.json").read_text(encoding="utf8"))
     result = {}
     for name, entry in index.items():
@@ -568,21 +590,23 @@ def forecast():
         first = sum(cpu.values()) + model + strict_parse  # P-strict first: the model answers everything once
         second = sum(cpu.values())  # P-base: the answers it shares with P-strict come from the cache
         twins = 2 * sum(cpu.values())  # the command-line twins: everything from the cache
-        per_corpus[corpus] = {"scale": round(scale, 4), "cpu_stages_seconds": cpu, "model_calls": round(calls_sberquad * scale),
+        per_corpus[corpus] = {"scale": round(scale, 4), "cpu_stages_seconds": cpu,
+                              "model_calls": round(calls_sberquad * scale),
                               "model_seconds": model, "p_strict_parse_seconds": strict_parse,
                               "interface_runs_seconds": round(first + second, 1), "twins_seconds": round(twins, 1)}
     interface = sum(v["interface_runs_seconds"] for v in per_corpus.values())
     twins = sum(v["twins_seconds"] for v in per_corpus.values())
     document = {
         "schema": "nir4_forecast", "task": TASK, "written_at_utc": now(),
-        "basis": {"equivalence_run": relative(EQUIVALENCE_RUN), "stage_seconds": {s: stages[s]["seconds"] for s in stages},
+        "basis": {"equivalence_run": relative(EQUIVALENCE_RUN),
+                  "stage_seconds": {s: stages[s]["seconds"] for s in stages},
                   "calls_sberquad": calls_sberquad, "seconds_per_call": per_call, "slowdown_shared_card": slowdown,
                   "p_strict_frame_seconds": frame, "model_check": relative(CHECK)},
         "assumptions": ["the stages scale with the number of questions of the corpus",
                         "model calls: sources + suite pairs + physical queries of S1 at budget 64 + minimization "
                         "(an upper bound for budget 16)",
-                        "the P-strict run of a corpus goes first and asks the model; the P-base run shares the sources, "
-                        "the suite and most states",
+                        "the P-strict run of a corpus goes first and asks the model; the P-base run shares the "
+                        "sources, the suite and most states",
                         "the parse cache of the current core holds the sources of sberquad_val_eval (Задача 13); for "
                         "xquad_ru the parse frame is counted in full"],
         "per_corpus": per_corpus,
@@ -723,10 +747,246 @@ def verify(manifest=MANIFEST, weights=False):
     return problems
 
 
+# ---- Задача 23: runs through the interface, their twins, the registration ----------------------------------------
+
+TASK23 = "Задача 23"
+TWINS = EVAL / "cli"  # the twin of a run: the settings file of the run under the root cli/<twin> (deviation, preflight)
+EQUIVALENCE = EVAL / "equivalence.json"
+STAGES = pipeline.IMPLEMENTED
+COMPARED = PROTOCOL_SETTINGS["reading"]["equivalence_stages"]
+PREDICTION_CACHE = "outputs/nir4/cache/nir3"  # prediction_cache of the frozen settings files (reader nir3)
+
+
+def load_json(path):
+    return json.loads(Path(path).read_text(encoding="utf8"))
+
+
+def run_output(name):
+    return PROTOCOL_SETTINGS["runs"][name]["output"]
+
+
+def twin_root(name):
+    return TWINS / twin(name)
+
+
+def card_and_disk():
+    return {"gpu": pipeline.gpu_state(), "disk_free_gb": round(pipeline.free_gb(ROOT / "outputs"), 1)}
+
+
+def stage_facts(root, output):
+    """{stage: status, seconds, counts, records (paths relative to the run directory), their hash, device, card}."""
+    prefix = f"{output}/"
+    facts = {}
+    for stage in STAGES:
+        path = Path(root) / output / stage / "stage.json"
+        if not path.exists():
+            facts[stage] = None
+            continue
+        manifest = load_json(path)
+        records = {k[len(prefix):] if k.startswith(prefix) else k: v
+                   for k, v in (manifest.get("outputs") or {}).items()}
+        facts[stage] = {"status": manifest["status"], "seconds": manifest.get("seconds"),
+                        "counts": manifest.get("counts"), "progress": manifest.get("progress"),
+                        "records": records, "records_sha256": digest(canonical(records)),
+                        "settings_sha256": manifest.get("settings_sha256"), "device": manifest.get("device"),
+                        "gpu_before": manifest.get("gpu_before")}
+    return facts
+
+
+def model_calls(root, output):
+    """Calls of the model by stage: the runner of the stage test (its invocations), the oracle of search, minimize."""
+    directory = Path(root) / output
+    test = 0
+    for part in ("sources", "run"):
+        path = directory / "test" / part / "run.json"
+        if path.exists():
+            test += sum(i.get("model_calls", 0) for i in load_json(path)["invocations"])
+    calls = {"test": test}
+    for stage in ("search", "minimize"):
+        path = directory / stage / "stage.json"
+        if path.exists():
+            calls[stage] = (load_json(path).get("counts") or {}).get("model_calls")
+    return calls
+
+
+def demo_twins():
+    """The twin of §4 on the demonstration corpus with the stub: the records that differ from the run when the twin is
+    another run directory of the same root, and when it is the same settings file under another root."""
+    base = load_json(ROOT / "nir4/data/demo_settings.json")
+    with tempfile.TemporaryDirectory() as folder:
+        folder = Path(folder)
+        files = {}
+        for name in ("demo-run", "demo-twin"):
+            files[name] = folder / f"{name}.json"
+            files[name].write_text(json.dumps({**base, "name": name, "output": f"outputs/nir4/eval/demo/{name}"}),
+                                   encoding="utf8")
+        for path, root in ((files["demo-run"], folder / "root"), (files["demo-twin"], folder / "root"),
+                           (files["demo-run"], folder / "other")):
+            done = subprocess.run([sys.executable, str(ROOT / "scripts/nir4.py"), "run", str(path), "--until", "packet",
+                                   "--root", str(root)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                                  errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+            if done.returncode:
+                raise SystemExit(f"demonstration run failed: {done.stdout[-500:]}{done.stderr[-500:]}")
+        run = stage_facts(folder / "root", "outputs/nir4/eval/demo/demo-run")
+        same_root = stage_facts(folder / "root", "outputs/nir4/eval/demo/demo-twin")
+        other_root = stage_facts(folder / "other", "outputs/nir4/eval/demo/demo-run")
+
+    def differ(a, b):
+        return {s: sorted(k for k in set(a[s]["records"]) | set(b[s]["records"])
+                          if a[s]["records"].get(k) != b[s]["records"].get(k)) for s in COMPARED}
+    return differ(run, same_root), differ(run, other_root)
+
+
+def preflight():
+    """Before the first run of Задача 23: addenda kinds "forecast" and "protocol_deviation"."""
+    problems = verify()
+    if problems:
+        raise SystemExit("the protocol is not intact: " + "; ".join(problems))
+    if any((ROOT / run_output(name)).exists() for name in RUNS):
+        raise SystemExit("a run of the protocol has begun: the preflight goes before the runs")
+    forecast = load_json(FORECAST)
+    if forecast["reduction_needed"]:
+        raise SystemExit("the forecast exceeds the budget: the reduction rule (§5) is decided first")
+    same_root, other_root = demo_twins()
+    entries = [
+        {"kind": "forecast", "key": TASK23, "forecast_hours": forecast["total_hours"],
+         "budget_hours": PROTOCOL_SETTINGS["machine_time_hours"], "reduction": "none: the forecast is below the budget",
+         "settings": "D = 4, the whole corpora, the frozen settings files", **card_and_disk(),
+         "note": "the card shares time with another load (a game, about 8 GB of video memory); a job starts when at "
+                 "least 3072 MiB are free and the load is recorded; the reduction rule is applied to the forecast "
+                 "only, not to the time under the other load (decision of the user 07.10.2026)"},
+        {"kind": "protocol_deviation", "key": "twins",
+         "protocol": "§4: the twin runs outputs/nir4/eval/settings/cli-<…>.json (another run directory of the same "
+                     "root) with --until packet",
+         "deviation": "the twin runs the settings file of its run, outputs/nir4/eval/settings/eval-<…>.json, with "
+                      "--until packet under its own root outputs/nir4/eval/cli/cli-<…> (scripts/nir4.py --root), "
+                      "with a copy of the prediction cache of the new model there (the cache is not a result)",
+         "reason": "the records of the stage test keep the path of the generator log of their run (nir2/suite.py: "
+                   "suite.jsonl «generator.log», «generator.export»; suite.json «log», «export»), so a twin in "
+                   "another run directory of the same root differs in exactly these files by construction. The "
+                   "settings_sha256 of the twin is the same either way; П4, its definition and its rule do not "
+                   "change; the frozen cli-<…>.json files stay unused",
+         "checked_on_the_demonstration_corpus": {"same_root_other_directory": same_root,
+                                                 "same_settings_other_root": other_root},
+         "decided_before_the_runs": True}]
+    added = add_addenda(entries, TASK23)
+    return {"added": [e["kind"] for e in added], "same_root": same_root, "other_root": other_root}
+
+
+def job_facts(output):
+    """The jobs of the queue whose run directory is `output` (outputs/nir4/jobs.sqlite), the attempts in their logs."""
+    from nir4 import jobs as jobs_module
+    found = []
+    for job in jobs_module.Queue().jobs():
+        if job["output"] != output:
+            continue
+        log = ROOT / job["log"]
+        attempts = [line for line in log.read_text(encoding="utf8", errors="replace").splitlines()
+                    if line.startswith("== задача")] if log.exists() else []
+        found.append({**{k: job.get(k) for k in ("id", "kind", "state", "attempts", "until", "settings_sha256",
+                                                 "needs_gpu", "created_utc", "started_utc", "finished_utc", "device",
+                                                 "exit_code", "error")}, "log_attempts": attempts})
+    return found
+
+
+def register(name):
+    """A run through the interface complete to `report` -> addenda kind "run"."""
+    from scripts import nir4 as cli
+    output = run_output(name)
+    frozen = load_json(MANIFEST)["frozen"]["settings"]["runs"][name]["settings_sha256"]
+    run = pipeline.Run(settings_module.load(ROOT / output / "settings.json"))
+    actual = settings_module.settings_sha256(run.settings)
+    if actual != frozen:
+        raise SystemExit(f"{name}: settings_sha256 {actual[:12]} differs from the frozen {frozen[:12]}")
+    stages = stage_facts(ROOT, output)
+    unfinished = [s for s, f in stages.items() if not f or f["status"] != "complete"]
+    if unfinished:
+        raise SystemExit(f"{name}: stages not complete: {', '.join(unfinished)}")
+    jobs = job_facts(output)
+    if not any(j["kind"] == "pipeline" and j["settings_sha256"] == frozen and j["state"] == "complete" for j in jobs):
+        raise SystemExit(f"{name}: no complete job of the interface with the frozen settings")
+    problems = cli.verify(run)
+    reveals = ROOT / output / "reveals.jsonl"
+    entry = {"kind": "run", "key": name, "corpus": run.settings["corpus"], "profile": run.settings["profile"],
+             "settings_sha256": actual, "settings_equal_frozen": True, "jobs": jobs, "stages": stages,
+             "model_calls": model_calls(ROOT, output),
+             "seconds": round(sum(f["seconds"] or 0 for f in stages.values()), 1),
+             "verify": "intact" if not problems else problems,
+             "reveals": len(reveals.read_text(encoding="utf8").splitlines()) if reveals.exists() else 0}
+    add_addenda([entry], TASK23)
+    return {**{k: entry[k] for k in ("key", "settings_sha256", "seconds", "model_calls", "verify", "reveals")},
+            "attempts": [j["attempts"] for j in jobs]}
+
+
+def twin_cache(name):
+    """The prediction cache of the new model copied into the root of the twin of `name`."""
+    source = ROOT / PREDICTION_CACHE / MODEL
+    target = twin_root(name) / PREDICTION_CACHE / MODEL
+    if not source.exists():
+        raise SystemExit(f"no prediction cache of {MODEL}: {relative(source)}")
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(source, target)
+    files = sorted(p for p in target.rglob("*") if p.is_file())
+    return {"twin_root": relative(twin_root(name)), "cache": relative(target), "files": len(files),
+            "bytes": sum(p.stat().st_size for p in files)}
+
+
+def equivalence():
+    """П4 for the four pairs and the machine time of the task -> equivalence.json, addenda."""
+    registered = {e["key"]: e for e in load_json(MANIFEST)["addenda"] if e["kind"] == "run"}
+    missing = [n for n in RUNS if n not in registered]
+    if missing:
+        raise SystemExit(f"runs not registered: {', '.join(missing)}")
+    pairs = {}
+    for name in RUNS:
+        output = run_output(name)
+        ours, theirs = stage_facts(ROOT, output), stage_facts(twin_root(name), output)
+        stages = {}
+        for stage in COMPARED:
+            if not theirs[stage] or theirs[stage]["status"] != "complete":
+                raise SystemExit(f"twin of {name}: stage {stage} not complete")
+            a, b = ours[stage]["records"], theirs[stage]["records"]
+            stages[stage] = {"records": len(a), "equal": a == b,
+                             "differing": sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))}
+        twin_settings = settings_module.settings_sha256(
+            settings_module.load(twin_root(name) / output / "settings.json"))
+        same_settings = twin_settings == registered[name]["settings_sha256"]
+        pairs[name] = {"run": name, "twin": twin(name), "twin_root": relative(twin_root(name)),
+                       "settings_sha256": registered[name]["settings_sha256"], "twin_settings_sha256": twin_settings,
+                       "stages": stages, "equal": same_settings and all(v["equal"] for v in stages.values()),
+                       "twin_model_calls": model_calls(twin_root(name), output),
+                       "twin_seconds": round(sum((theirs[s] or {}).get("seconds") or 0 for s in COMPARED), 1)}
+    verdict = "confirmed" if all(p["equal"] for p in pairs.values()) else "not_confirmed"
+    interface = sum(registered[n]["seconds"] for n in RUNS)
+    twins = sum(p["twin_seconds"] for p in pairs.values())
+    snapshots = [f["gpu_before"] for n in RUNS for f in registered[n]["stages"].values() if f and f.get("gpu_before")]
+    snapshots += [j["device"]["gpu"] for n in RUNS for j in registered[n]["jobs"]
+                  if isinstance(j.get("device"), dict) and j["device"].get("gpu")]
+    span = (lambda key: [min(s[key] for s in snapshots), max(s[key] for s in snapshots)] if snapshots else None)
+    machine = {"kind": "machine_time", "key": TASK23, "interface_runs_hours": round(interface / 3600, 2),
+               "twins_hours": round(twins / 3600, 2), "total_hours": round((interface + twins) / 3600, 2),
+               "budget_hours": PROTOCOL_SETTINGS["machine_time_hours"],
+               "forecast_hours": load_json(FORECAST)["total_hours"],
+               "card": {"snapshots": len(snapshots), "memory_used_mib": span("memory_used_mib"),
+                        "utilization_percent": span("utilization_percent")},
+               "note": "the time under the other load of the card; it does not change the definitions (§5)",
+               "p4": verdict}
+    document = {"schema": "nir4_equivalence", "task": TASK23, "written_at_utc": now(),
+                "rule": "research/nir4_protocol.md §8, П4; the twins — addenda protocol_deviation «twins»",
+                "verdict": verdict, "pairs": pairs, "machine_time": machine}
+    write_atomic(EQUIVALENCE, dump(document))
+    add_addenda([*({"kind": "equivalence", "key": n, **p} for n, p in pairs.items()), machine], TASK23)
+    hours = {k: machine[k] for k in ("interface_runs_hours", "twins_hours", "total_hours")}
+    return {"verdict": verdict, "hours": hours,
+            "pairs": {n: {"equal": p["equal"], "twin_model_calls": p["twin_model_calls"]} for n, p in pairs.items()}}
+
+
 def main():
     cli = argparse.ArgumentParser(description="Протокол проверки комплекса семестра 4 (research/nir4_protocol.md)")
     commands = cli.add_subparsers(dest="command", required=True)
-    commands.add_parser("choice", help="кандидаты и выбор новой модели → outputs/nir4/eval/model_choice.json (один раз)")
+    commands.add_parser("choice",
+                        help="кандидаты и выбор новой модели → outputs/nir4/eval/model_choice.json (один раз)")
     command = commands.add_parser("model", help="проверка новой модели на GPU → outputs/nir4/eval/model_check.json")
     command.add_argument("--download", action="store_true", help="сначала загрузить закреплённые файлы модели")
     commands.add_parser("baseline", help="числа НИР-3 при настройках протокола → outputs/nir4/eval/baseline.json")
@@ -739,6 +999,12 @@ def main():
     command.add_argument("--path", required=True, help="изменённый файл кода относительно проекта")
     command.add_argument("--task", required=True, help="задача изменения")
     command.add_argument("--reason", required=True, help="почему изменён код")
+    commands.add_parser("preflight", help="Задача 23, до прогонов: прогноз, карта и диск, двойники на демо → addenda")
+    for name, text in (("register", "Задача 23: регистрация прогона через интерфейс → addenda"),
+                       ("twin", "Задача 23: копия кэша предсказаний новой модели в корень двойника")):
+        command = commands.add_parser(name, help=text)
+        command.add_argument("run", choices=list(RUNS), help="прогон протокола")
+    commands.add_parser("equivalence", help="Задача 23: П4 и машинное время → outputs/nir4/eval/equivalence.json")
     args = cli.parse_args()
     if args.command == "choice":
         document = choice()
@@ -761,10 +1027,19 @@ def main():
                                                    "reduction_needed")}, ensure_ascii=False))
     elif args.command == "freeze":
         document = freeze()
-        print(json.dumps({"frozen_sha256": document["frozen_sha256"], "code_files": len(document["frozen"]["code_sha256"]),
+        print(json.dumps({"frozen_sha256": document["frozen_sha256"],
+                          "code_files": len(document["frozen"]["code_sha256"]),
                           "protocol_sha256": document["frozen"]["protocol_sha256"]}, ensure_ascii=False))
     elif args.command == "revise":
         print(json.dumps(revise(args.path, args.task, args.reason), ensure_ascii=False))
+    elif args.command == "preflight":
+        print(json.dumps(preflight(), ensure_ascii=False))
+    elif args.command == "register":
+        print(json.dumps(register(args.run), ensure_ascii=False))
+    elif args.command == "twin":
+        print(json.dumps(twin_cache(args.run), ensure_ascii=False))
+    elif args.command == "equivalence":
+        print(json.dumps(equivalence(), ensure_ascii=False))
     else:
         problems = verify(weights=args.weights)
         print("intact" if not problems else "\n".join(problems))

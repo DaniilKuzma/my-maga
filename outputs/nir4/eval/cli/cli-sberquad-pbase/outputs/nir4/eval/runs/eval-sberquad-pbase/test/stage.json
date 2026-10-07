@@ -1,0 +1,80 @@
+{
+ "checkpoint": {
+  "part": "metrics"
+ },
+ "code": {
+  "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+  "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+  "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+  "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+  "nir2/runner.py": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+  "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+  "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+  "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+  "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+  "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+  "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+  "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+  "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+  "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
+  "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+ },
+ "counts": {
+  "build_errors": 5,
+  "layers": {
+   "ALLOW": 676,
+   "B": 5035,
+   "DEFER": 666
+  },
+  "source_correct": {
+   "ALLOW": 378,
+   "B": 3129,
+   "DEFER": 415
+  },
+  "source_pairs": 3139,
+  "source_questions": 3139,
+  "suite_pairs": 6796,
+  "tests": 5035,
+  "violations": {
+   "ALLOW": 13,
+   "B": 289,
+   "DEFER": 25
+  }
+ },
+ "device": {
+  "cudnn": 92400,
+  "device": "cuda",
+  "driver": "610.62",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "torch": "2.14.0+cu130",
+  "torch_cuda": "13.0"
+ },
+ "finished_utc": "2026-10-07T12:52:06+00:00",
+ "inputs": {
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/generate/checker.json": "d8aa711ceafcb3bbed8bfad0dd4f55ed360b7042efd176bcb8d4a40435d6e0c9",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/generate/input.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/generate/run.allowed.jsonl": "7114d2fec183a58cf2fe262175ca44b1dff0b5117c0993a9daee431fe4c86e27",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/generate/run.jsonl": "6bd82cc5e4b3ab15a1475b52884c11d12bd208d83b279700e95074eb14d26aac",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/generate/run.manifest.json": "2c70897ee2b8b958640013a0d6a6025661f2599290963a5da6e28eeb482d6f54",
+  "outputs/nir4/models/xlmr_base_squad2/model.json": "4dfc13eb4803a2db5d730345980111136cdffbac6b31da11c4ce0cbd56d11185"
+ },
+ "outputs": {
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/test/metrics.json": "bbd5eac11d59f28978ea6ed96a9df71e772ca69f51a79318ff00d6bee46531f4",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/test/run/predictions.jsonl": "6bf496b0c00383b28848d184701d4e200cdd2712a2f0944535b07688ee69b4bb",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/test/sources/predictions.jsonl": "3a28a7a33e67e8af63c1f99ca228ec1413df7acacc3be76b76fc1b41ecedcd5c",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/test/suite.json": "7707329a1192bc15e5432ef7eb371e18790ec7088e7370a4e19361b2b8d3547e",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/test/suite.jsonl": "f7bc46809cbf454815346a17931955fe80f8112c942402aea7e60eca26f70c68"
+ },
+ "progress": {
+  "done": 9935,
+  "total": 9935
+ },
+ "run": "eval-sberquad-pbase",
+ "schema": "nir4_stage",
+ "seconds": 43.89,
+ "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+ "stage": "test",
+ "started_utc": "2026-10-07T12:51:22+00:00",
+ "status": "complete"
+}

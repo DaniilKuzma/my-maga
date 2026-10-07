@@ -111,7 +111,8 @@ def main(argv=None, root=ROOT):
             command.add_argument("--job", metavar="ID", help="задача очереди (nir4/jobs.py), которая запустила прогон")
         command.add_argument("--root", metavar="КАТАЛОГ", help="корень проекта для путей прогона (по умолчанию — "
                                                                "этот проект; очередь и тесты дают другой)")
-    command = commands.add_parser("checks", help="шесть проверок НИР-1–3 и тест снимка (Задача 19)")
+    command = commands.add_parser("checks", help="восемь проверок: шесть НИР-1–3, тест снимка и сверка протокола "
+                                                  "семестра 4 (задачи 19, 23)")
     command.add_argument("--only", nargs="+", metavar="ПРОВЕРКА", choices=list(checks.CHECKS),
                          help="только эти проверки: " + ", ".join(checks.CHECKS))
     command.add_argument("--job", metavar="ID", help="задача очереди (nir4/jobs.py), которая их запустила")
@@ -121,13 +122,14 @@ def main(argv=None, root=ROOT):
     if args.command == "checks":
         if args.job:
             print(f"задача {args.job}: проверки целостности", flush=True)
-        document = checks.run(args.only, Path(args.root) if args.root else Path(root), args.job,
+        document = checks.run(args.only, Path(args.root).resolve() if args.root else Path(root), args.job,
                               say=lambda text: print(text, flush=True))
         failed = [c["name"] for c in document["checks"] if c["status"] != "intact"]
         print(f"не прошли: {', '.join(failed)}" if failed else "все проверки: intact", flush=True)
         return 1 if failed else 0
     try:
-        root = Path(args.root) if args.root else Path(root)
+        # an absolute root: the stages work in it (chdir), so a relative root would move the prediction cache
+        root = Path(args.root).resolve() if args.root else Path(root)
         run = resolve(args.target, root, require_settings=args.command == "run")
         if args.command in ("run", "resume"):
             run.min_free_vram_mib = args.min_free_vram

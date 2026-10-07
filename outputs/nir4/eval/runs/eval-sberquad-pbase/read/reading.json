@@ -1,0 +1,249 @@
+{
+ "bootstrap": {
+  "interval": "percentile 95%",
+  "low_data_below": 20,
+  "resamples": 10000,
+  "seed": 20260924,
+  "unit": "source context"
+ },
+ "chains": {
+  "S1": {
+   "by_budget": {
+    "16": {
+     "budget_spent_without_violation": {
+      "ci95": [
+       0.0455,
+       0.0837
+      ],
+      "value": 0.0635
+     },
+     "ends": {
+      "budget": 49,
+      "space": 706,
+      "strategy": 0,
+      "violation": 17
+     },
+     "q_min": 0,
+     "queries": 3047,
+     "questions_with_violation": 17,
+     "success_share": {
+      "ci95": [
+       0.0126,
+       0.0327
+      ],
+      "value": 0.022
+     },
+     "success_share_chain_questions": {
+      "ci95": [
+       0.0067,
+       0.0404
+      ],
+      "value": 0.0224
+     },
+     "violating_states": 42,
+     "violating_states_per_100_queries": {
+      "ci95": [
+       0.5908,
+       2.3905
+      ],
+      "value": 1.3784
+     }
+    }
+   },
+   "chain_questions": 313,
+   "depth_capped": 0,
+   "queries_to_first_violation": {
+    "mean": 1.6471,
+    "questions": 17
+   },
+   "questions": 3139,
+   "searched": 772,
+   "skipped": {
+    "no_moves": 1113,
+    "source_incorrect": 1254
+   }
+  }
+ },
+ "combo": "R1|P-base",
+ "corpus": "sberquad_val_eval",
+ "definitions": "research/NIR2.md §6; research/method.md §16; research/nir3_protocol.md §6",
+ "kind": "chains",
+ "minimal_chains": {
+  "by_length": {
+   "1": 22
+  },
+  "classes": {
+   "single_step": 22
+  },
+  "deletions_inapplicable": 0,
+  "distinct": 22,
+  "interaction_fully_checked": 0,
+  "interaction_not_fully_checked": 0,
+  "minimizations": 42,
+  "recertified": 22
+ },
+ "model": "xlmr_base_squad2",
+ "review": {
+  "agreement": {
+   "files": {},
+   "pairs": []
+  },
+  "labelled": 0,
+  "missing": 22,
+  "reveals": {
+   "items_revealed_before_label": [],
+   "journal": "reveals.jsonl",
+   "journal_kept": true,
+   "label_time_unknown": 0,
+   "packet_items_revealed": 0,
+   "revealed_before_label": 0,
+   "reveals": 0,
+   "states_revealed": 0
+  },
+  "status": "labels_incomplete"
+ },
+ "schema": "nir4_reading",
+ "single_step": {
+  "layer_differences": {
+   "B - ALLOW": {
+    "consistency_rate": {
+     "ci95": [
+      -0.0944,
+      -0.0494
+     ],
+     "value": -0.0726
+    },
+    "violation_rate": {
+     "ci95": [
+      0.0341,
+      0.0799
+     ],
+     "value": 0.058
+    }
+   },
+   "DEFER - ALLOW": {
+    "consistency_rate": {
+     "ci95": [
+      -0.0558,
+      0.0066
+     ],
+     "value": -0.0251
+    },
+    "violation_rate": {
+     "ci95": [
+      -0.0054,
+      0.0566
+     ],
+     "value": 0.0258
+    }
+   }
+  },
+  "layers": {
+   "ALLOW": {
+    "consistency_rate": {
+     "ci95": [
+      0.9082,
+      0.9529
+     ],
+     "value": 0.932
+    },
+    "contexts": 397,
+    "divergence_of_violations": {
+     "boundary_shift": 11,
+     "empty": 0,
+     "inside_moved_group": 0,
+     "wrong_span": 2
+    },
+    "source_correct": 378,
+    "tests": 676,
+    "violation_rate": {
+     "ci95": [
+      0.0148,
+      0.058
+     ],
+     "value": 0.0344
+    },
+    "violations": 13
+   },
+   "B": {
+    "consistency_rate": {
+     "ci95": [
+      0.8451,
+      0.8735
+     ],
+     "value": 0.8594
+    },
+    "contexts": 1497,
+    "divergence_of_violations": {
+     "boundary_shift": 113,
+     "empty": 75,
+     "inside_moved_group": 18,
+     "wrong_span": 83
+    },
+    "source_correct": 3129,
+    "tests": 5035,
+    "violation_rate": {
+     "ci95": [
+      0.0794,
+      0.106
+     ],
+     "value": 0.0924
+    },
+    "violations": 289
+   },
+   "DEFER": {
+    "consistency_rate": {
+     "ci95": [
+      0.8822,
+      0.9302
+     ],
+     "value": 0.9069
+    },
+    "contexts": 480,
+    "divergence_of_violations": {
+     "boundary_shift": 12,
+     "empty": 6,
+     "inside_moved_group": 2,
+     "wrong_span": 5
+    },
+    "source_correct": 415,
+    "tests": 666,
+    "violation_rate": {
+     "ci95": [
+      0.0385,
+      0.0843
+     ],
+     "value": 0.0602
+    },
+    "violations": 25
+   }
+  },
+  "records_dropped_by_exclusion": 0,
+  "sources": {
+   "contexts": 2468,
+   "correct_share": {
+    "ci95": [
+     0.5827,
+     0.6182
+    ],
+    "value": 0.6005
+   },
+   "em": {
+    "ci95": [
+     0.3947,
+     0.4308
+    ],
+    "value": 0.4126
+   },
+   "f1": {
+    "ci95": [
+     0.7163,
+     0.7401
+    ],
+    "value": 0.7283
+   },
+   "questions": 3139
+  }
+ },
+ "verdicts": null
+}

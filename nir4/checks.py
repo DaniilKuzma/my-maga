@@ -1,8 +1,11 @@
-"""The checks of the integrity of NIR-1–3 and the test of the snapshot (PLAN_NIR4.md, Задача 19; research/NIR4.md §23).
+"""The checks of the integrity of NIR-1–3, the test of the snapshot and the check of the protocol of semester 4
+(PLAN_NIR4.md, задачи 19 и 23; research/NIR4.md §23, §27).
 
-The six checks of the frozen experiments (rule 6 of PLAN_NIR4.md) and the test of the snapshot research/verification.json
-run one after another as separate processes of the interpreter of the project (lists of arguments, no shell), in the
-project itself whatever the root of the queue: they check its frozen files. A check is intact when its process ends
+The six checks of the frozen experiments (rule 6 of PLAN_NIR4.md), the test of the snapshot research/verification.json
+and, since Задача 23 (decision of the user 07.10.2026), the check of the frozen protocol of semester 4
+(scripts/nir4_protocol.py verify, research/nir4_manifest.json) run one after another as separate processes of the
+interpreter of the project (lists of arguments, no shell), in the project itself whatever the root of the queue: they
+check its frozen files. A check is intact when its process ends
 with code 0 and its last line is the expected one («intact», «OK» for the test). The result of a run is the JSON
 <root>/outputs/nir4/logs/checks/<job>.json, rewritten after every check (it is the progress of the job of the queue):
 when it started and ended, the commit, and for every check its command, exit code, status, seconds and the tail of
@@ -34,6 +37,8 @@ CHECKS = {  # name -> (what is checked, arguments of the interpreter, the expect
     "nir2_extension_data": ("данные дополнения НИР-2", ("scripts/nir2_extension.py", "verify-data"), "intact"),
     "nir3_protocol": ("заморозка главного эксперимента НИР-3", ("scripts/nir3_protocol.py", "verify"), "intact"),
     "snapshot": ("тест снимка research/verification.json", ("-m", "unittest", "tests.test_nir3_snapshot"), "OK"),
+    "nir4_protocol": ("заморозка протокола проверки комплекса семестра 4", ("scripts/nir4_protocol.py", "verify"),
+                      "intact"),
 }
 
 

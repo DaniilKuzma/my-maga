@@ -473,5 +473,1473 @@
   }
  },
  "frozen_sha256": "2b205177f1e847ca6bf603bf01436f068b50d4392874b390f1b5ba3d0841f2e7",
- "addenda": []
+ "addenda": [
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T11:39:15.978250+00:00",
+   "path": "nir4/checks.py",
+   "frozen_sha256": "65e3caaf1af5c8afe24010e61790f603bfbd78c383b93f1162e69a50da1ac045",
+   "revised_sha256": "ffd94614d596b01d2349d10a0acd406e674ed0974262173de909f71ef591ab9f",
+   "reason": "решение пользователя 07.10.2026: сверка протокола семестра 4 (scripts/nir4_protocol.py verify) — восьмая проверка страницы «Целостность» и команды checks, чтобы случайное изменение до или после прогонов было видно сразу; прогоны и записи этапов не затрагиваются"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T11:39:16.249072+00:00",
+   "path": "nir4/web/integrity.py",
+   "frozen_sha256": "9b0ba580bbc6e5259c6b2a64140e0e27e86f1e76f7d2028c2bae5ea5f2655e68",
+   "revised_sha256": "eb460fa4b2086dde6de14294ac8aba594eaffa00bf667eb4a86ca0ab37391ce5",
+   "reason": "решение пользователя 07.10.2026: сверка протокола семестра 4 (scripts/nir4_protocol.py verify) — восьмая проверка страницы «Целостность» и команды checks, чтобы случайное изменение до или после прогонов было видно сразу; прогоны и записи этапов не затрагиваются"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T11:39:16.526990+00:00",
+   "path": "nir4/web/templates/integrity.html",
+   "frozen_sha256": "188513c6c4103d3e3c3e76462011f5b0d280a5d35f543308c96213e13b34a547",
+   "revised_sha256": "13c2bf7c50dcd44b1b757ac4b36c593b1a07a91cf6767c00259e0e89a33cbcc5",
+   "reason": "решение пользователя 07.10.2026: сверка протокола семестра 4 (scripts/nir4_protocol.py verify) — восьмая проверка страницы «Целостность» и команды checks, чтобы случайное изменение до или после прогонов было видно сразу; прогоны и записи этапов не затрагиваются"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T11:45:27.210088+00:00",
+   "path": "scripts/nir4_protocol.py",
+   "frozen_sha256": "435dae453632f03a57f9e43b2b1db2a8e26e79b24ced7058179462c94a5a5026",
+   "revised_sha256": "f15aa4d30211a1e4b425febba4b49f4fd9e02f44900e540c105e8a52857c39de",
+   "reason": "команды Задачи 23: preflight (прогноз, карта и диск, двойники на демо — до прогонов), register (регистрация прогона через интерфейс), twin (копия кэша новой модели в корень двойника), equivalence (П4 и машинное время); перенос строк длиннее 120 знаков; функции Задачи 22 и замороженные настройки не менялись"
+  },
+  {
+   "kind": "forecast",
+   "key": "Задача 23",
+   "forecast_hours": 1.07,
+   "budget_hours": 6,
+   "reduction": "none: the forecast is below the budget",
+   "settings": "D = 4, the whole corpora, the frozen settings files",
+   "gpu": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 8773,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 3509,
+    "utilization_percent": 57,
+    "driver": "610.62",
+    "processes": 24
+   },
+   "disk_free_gb": 35.8,
+   "note": "the card shares time with another load (a game, about 8 GB of video memory); a job starts when at least 3072 MiB are free and the load is recorded; the reduction rule is applied to the forecast only, not to the time under the other load (decision of the user 07.10.2026)",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T11:47:54.478239+00:00"
+  },
+  {
+   "kind": "protocol_deviation",
+   "key": "twins",
+   "protocol": "§4: the twin runs outputs/nir4/eval/settings/cli-<…>.json (another run directory of the same root) with --until packet",
+   "deviation": "the twin runs the settings file of its run, outputs/nir4/eval/settings/eval-<…>.json, with --until packet under its own root outputs/nir4/eval/cli/cli-<…> (scripts/nir4.py --root), with a copy of the prediction cache of the new model there (the cache is not a result)",
+   "reason": "the records of the stage test keep the path of the generator log of their run (nir2/suite.py: suite.jsonl «generator.log», «generator.export»; suite.json «log», «export»), so a twin in another run directory of the same root differs in exactly these files by construction. The settings_sha256 of the twin is the same either way; П4, its definition and its rule do not change; the frozen cli-<…>.json files stay unused",
+   "checked_on_the_demonstration_corpus": {
+    "same_root_other_directory": {
+     "generate": [],
+     "test": [
+      "test/suite.json",
+      "test/suite.jsonl"
+     ],
+     "search": [],
+     "minimize": [],
+     "packet": []
+    },
+    "same_settings_other_root": {
+     "generate": [],
+     "test": [],
+     "search": [],
+     "minimize": [],
+     "packet": []
+    }
+   },
+   "decided_before_the_runs": true,
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T11:47:54.478239+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "eval-sberquad-pstrict",
+   "corpus": "sberquad_val_eval",
+   "profile": "P-strict",
+   "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+   "settings_equal_frozen": true,
+   "jobs": [
+    {
+     "id": "j20261007T114916-c40a56c8",
+     "kind": "pipeline",
+     "state": "complete",
+     "attempts": 4,
+     "until": "report",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+     "needs_gpu": 1,
+     "created_utc": "2026-10-07T11:49:16+00:00",
+     "started_utc": "2026-10-07T12:01:46+00:00",
+     "finished_utc": "2026-10-07T12:11:20+00:00",
+     "device": {
+      "device": "cuda",
+      "disk_free_gb": 35.6,
+      "gpu": {
+       "driver": "610.62",
+       "gpu": "NVIDIA GeForce RTX 4070",
+       "memory_free_mib": 3456,
+       "memory_total_mib": 12282,
+       "memory_used_mib": 8826,
+       "processes": 25,
+       "utilization_percent": 52
+      }
+     },
+     "exit_code": 0,
+     "error": null,
+     "log_attempts": [
+      "== задача j20261007T114916-c40a56c8, попытка 1, 2026-10-07T11:49:16+00:00",
+      "== задача j20261007T114916-c40a56c8, попытка 2, 2026-10-07T11:52:48+00:00",
+      "== задача j20261007T114916-c40a56c8, попытка 3, 2026-10-07T11:55:24+00:00",
+      "== задача j20261007T114916-c40a56c8, попытка 4, 2026-10-07T12:01:46+00:00"
+     ]
+    }
+   ],
+   "stages": {
+    "generate": {
+     "status": "complete",
+     "seconds": 82.2,
+     "counts": {
+      "allowed_exported": 676,
+      "candidate_states": {
+       "ALLOW": 676,
+       "DEFER": 666,
+       "REJECT": 4074
+      },
+      "checker_failures": 0,
+      "generator_records": 3139,
+      "questions": 3139,
+      "sources_with_allow": 426
+     },
+     "progress": {
+      "done": 3139,
+      "total": 3139
+     },
+     "records": {
+      "generate/checker.json": "d8aa711ceafcb3bbed8bfad0dd4f55ed360b7042efd176bcb8d4a40435d6e0c9",
+      "generate/input.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+      "generate/run.allowed.jsonl": "7114d2fec183a58cf2fe262175ca44b1dff0b5117c0993a9daee431fe4c86e27",
+      "generate/run.jsonl": "6bd82cc5e4b3ab15a1475b52884c11d12bd208d83b279700e95074eb14d26aac",
+      "generate/run.manifest.json": "2c70897ee2b8b958640013a0d6a6025661f2599290963a5da6e28eeb482d6f54"
+     },
+     "records_sha256": "7acd711b2593368d5b9874f52eeff5e035f495bd5cbfc213fde29e11cc1798dc",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+     "device": null,
+     "gpu_before": null
+    },
+    "test": {
+     "status": "complete",
+     "seconds": 183.98,
+     "counts": {
+      "build_errors": 5,
+      "layers": {
+       "ALLOW": 676,
+       "B": 5035,
+       "DEFER": 666
+      },
+      "source_correct": {
+       "ALLOW": 378,
+       "B": 3129,
+       "DEFER": 415
+      },
+      "source_pairs": 3139,
+      "source_questions": 3139,
+      "suite_pairs": 6796,
+      "tests": 5035,
+      "violations": {
+       "ALLOW": 13,
+       "B": 289,
+       "DEFER": 25
+      }
+     },
+     "progress": {
+      "done": 9935,
+      "total": 9935
+     },
+     "records": {
+      "test/metrics.json": "bbd5eac11d59f28978ea6ed96a9df71e772ca69f51a79318ff00d6bee46531f4",
+      "test/run/predictions.jsonl": "6bf496b0c00383b28848d184701d4e200cdd2712a2f0944535b07688ee69b4bb",
+      "test/sources/predictions.jsonl": "3a28a7a33e67e8af63c1f99ca228ec1413df7acacc3be76b76fc1b41ecedcd5c",
+      "test/suite.json": "72d5828324d74d1ed87061eec4942954db301ff43684489d22a142d34345f158",
+      "test/suite.jsonl": "dbe29dd7684a2f431b423cf4e011b41d52fe92ed4c5587bf3dc9c8f9cc33f629"
+     },
+     "records_sha256": "665d11de179781663ef411f90d3156bfe484474bc3c50dc368ee57620a984ed0",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": {
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "memory_free_mib": 3492,
+      "memory_total_mib": 12282,
+      "memory_used_mib": 8790,
+      "processes": 24,
+      "utilization_percent": 53
+     }
+    },
+    "search": {
+     "status": "complete",
+     "seconds": 890.38,
+     "counts": {
+      "cache_hits": 0,
+      "model_calls": 3614,
+      "questions": 3139,
+      "summary": {
+       "R1|P-strict|S1": {
+        "depth_capped": 0,
+        "queries": 2556,
+        "records": 3139,
+        "searched": 685,
+        "skipped_no_moves": 1200,
+        "skipped_source_incorrect": 1254,
+        "violations": 30,
+        "with_violation": 14
+       }
+      },
+      "violating_states": 30
+     },
+     "progress": {
+      "done": 3139,
+      "total": 3139
+     },
+     "records": {
+      "search/search_run.json": "e844d85f9d8573c643ad19249ff57587dbb4f098190176f258a17fec6583f38f",
+      "search/searches.jsonl": "b46b044998ffc5b1e3a64fc3cf143ebea1653abe935539b5d11263268f0740f5",
+      "search/spaces.jsonl": "40de804b83f310c3c936d22ab035751cee3ba62044ff38ff0d98fb4c9b099574",
+      "search/states.jsonl": "1ccb04aaebd8bcd3cf64c34b5f7674c3e494c5b683b5fbd1bfdb9429bd2c13b5"
+     },
+     "records_sha256": "6efe0b870a7a3eddf7dc6f58b89cb0e1abd926ec2fc000f7b08780cf8a245ab7",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": {
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "memory_free_mib": 3491,
+      "memory_total_mib": 12282,
+      "memory_used_mib": 8791,
+      "processes": 25,
+      "utilization_percent": 48
+     }
+    },
+    "minimize": {
+     "status": "complete",
+     "seconds": 6.76,
+     "counts": {
+      "cache_hits": 111,
+      "classes": {
+       "single_step": 30
+      },
+      "lengths": {
+       "1": 30
+      },
+      "minimal_states": 16,
+      "minimizations": 30,
+      "model_calls": 0,
+      "questions": 14,
+      "recertified": 30,
+      "records_repeated": 14
+     },
+     "progress": {
+      "done": 14,
+      "total": 14
+     },
+     "records": {
+      "minimize/minimal_states.jsonl": "4cee05f7fde238bb39c970b498408204d1a3031b9609c0c2101f44c40f111d56",
+      "minimize/minimizations.jsonl": "1a744e2b1ab8067ba1e150c8911d06c7fa78d1f5604df8ceb26cecc42ce761be"
+     },
+     "records_sha256": "7818493d911f5b960a1d4edc8634f5430e954be31501db7b5c39a7a4148ba97e",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": null
+    },
+    "packet": {
+     "status": "complete",
+     "seconds": 6.13,
+     "counts": {
+      "cap": 100,
+      "groups": {
+       "sberquad_val_eval|1|no_defer": 16
+      },
+      "items": 16,
+      "selected": 16
+     },
+     "progress": {
+      "done": 16,
+      "total": 16
+     },
+     "records": {
+      "packet/key.json": "9a58243cb8ec2ef5dcb4717fcda9bfeebb7bb9856bf803ed2ca883bf651c8292",
+      "packet/labels.template.jsonl": "1e62ad06e4953828fae69ecc25b76ad9226a3d628315668589b6565beb3a16fb",
+      "packet/packet.jsonl": "f167c61b6ae09d2fc27ec88bf44235a272997ce05bab8937d07662bc145831fa"
+     },
+     "records_sha256": "6b4efcae4cb049c32a084a695f62981b802b9c66c7f6b91c23e6d9fdf5af6e9d",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+     "device": null,
+     "gpu_before": null
+    },
+    "read": {
+     "status": "complete",
+     "seconds": 1.57,
+     "counts": {
+      "review": "labels_incomplete"
+     },
+     "progress": {
+      "done": 0,
+      "total": null
+     },
+     "records": {
+      "read/reading.json": "1778eb7c254a4bce880f3ffb38f08f0eddf5e12003c00c7bc8764a2f634b7cd7"
+     },
+     "records_sha256": "852be6745464bcad096d3d8a3ad1e1d3bdf0382227458479e62381df66d67c32",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+     "device": null,
+     "gpu_before": null
+    },
+    "report": {
+     "status": "complete",
+     "seconds": 0.24,
+     "counts": {
+      "critical_chains": 16,
+      "review": "labels_incomplete"
+     },
+     "progress": {
+      "done": 0,
+      "total": null
+     },
+     "records": {
+      "report.json": "b154dc806239d4d5760e7a6333ae997d600b45642ac0b526ec2e758a866fbda7",
+      "report.md": "886fe9b36177856fd36b8cdac91bc1f305f3c88a8db06295f60ed4aedaa42851"
+     },
+     "records_sha256": "e64490db0e4404fb8f0beddc3502dff9313a95bad42f157caab76abef2c77689",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+     "device": null,
+     "gpu_before": null
+    }
+   },
+   "model_calls": {
+    "test": 8174,
+    "search": 3614,
+    "minimize": 0
+   },
+   "seconds": 1171.3,
+   "verify": "intact",
+   "reveals": 0,
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T12:11:44.153957+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "eval-sberquad-pbase",
+   "corpus": "sberquad_val_eval",
+   "profile": "P-base",
+   "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+   "settings_equal_frozen": true,
+   "jobs": [
+    {
+     "id": "j20261007T121233-409bf09f",
+     "kind": "pipeline",
+     "state": "complete",
+     "attempts": 1,
+     "until": "report",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+     "needs_gpu": 1,
+     "created_utc": "2026-10-07T12:12:33+00:00",
+     "started_utc": "2026-10-07T12:12:34+00:00",
+     "finished_utc": "2026-10-07T12:18:42+00:00",
+     "device": {
+      "device": "cuda",
+      "disk_free_gb": 35.6,
+      "gpu": {
+       "driver": "610.62",
+       "gpu": "NVIDIA GeForce RTX 4070",
+       "memory_free_mib": 3487,
+       "memory_total_mib": 12282,
+       "memory_used_mib": 8795,
+       "processes": 25,
+       "utilization_percent": 46
+      }
+     },
+     "exit_code": 0,
+     "error": null,
+     "log_attempts": [
+      "== задача j20261007T121233-409bf09f, попытка 1, 2026-10-07T12:12:34+00:00"
+     ]
+    }
+   ],
+   "stages": {
+    "generate": {
+     "status": "complete",
+     "seconds": 24.73,
+     "counts": {
+      "allowed_exported": 676,
+      "candidate_states": {
+       "ALLOW": 676,
+       "DEFER": 666,
+       "REJECT": 4074
+      },
+      "checker_failures": 0,
+      "generator_records": 3139,
+      "questions": 3139,
+      "sources_with_allow": 426
+     },
+     "progress": {
+      "done": 3139,
+      "total": 3139
+     },
+     "records": {
+      "generate/checker.json": "d8aa711ceafcb3bbed8bfad0dd4f55ed360b7042efd176bcb8d4a40435d6e0c9",
+      "generate/input.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+      "generate/run.allowed.jsonl": "7114d2fec183a58cf2fe262175ca44b1dff0b5117c0993a9daee431fe4c86e27",
+      "generate/run.jsonl": "6bd82cc5e4b3ab15a1475b52884c11d12bd208d83b279700e95074eb14d26aac",
+      "generate/run.manifest.json": "2c70897ee2b8b958640013a0d6a6025661f2599290963a5da6e28eeb482d6f54"
+     },
+     "records_sha256": "7acd711b2593368d5b9874f52eeff5e035f495bd5cbfc213fde29e11cc1798dc",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+     "device": null,
+     "gpu_before": null
+    },
+    "test": {
+     "status": "complete",
+     "seconds": 44.06,
+     "counts": {
+      "build_errors": 5,
+      "layers": {
+       "ALLOW": 676,
+       "B": 5035,
+       "DEFER": 666
+      },
+      "source_correct": {
+       "ALLOW": 378,
+       "B": 3129,
+       "DEFER": 415
+      },
+      "source_pairs": 3139,
+      "source_questions": 3139,
+      "suite_pairs": 6796,
+      "tests": 5035,
+      "violations": {
+       "ALLOW": 13,
+       "B": 289,
+       "DEFER": 25
+      }
+     },
+     "progress": {
+      "done": 9935,
+      "total": 9935
+     },
+     "records": {
+      "test/metrics.json": "bbd5eac11d59f28978ea6ed96a9df71e772ca69f51a79318ff00d6bee46531f4",
+      "test/run/predictions.jsonl": "6bf496b0c00383b28848d184701d4e200cdd2712a2f0944535b07688ee69b4bb",
+      "test/sources/predictions.jsonl": "3a28a7a33e67e8af63c1f99ca228ec1413df7acacc3be76b76fc1b41ecedcd5c",
+      "test/suite.json": "7707329a1192bc15e5432ef7eb371e18790ec7088e7370a4e19361b2b8d3547e",
+      "test/suite.jsonl": "f7bc46809cbf454815346a17931955fe80f8112c942402aea7e60eca26f70c68"
+     },
+     "records_sha256": "fa9bb40add2e8c310500246d800cd1f08153e0637cfb805771ee1cadc5238d94",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": null
+    },
+    "search": {
+     "status": "complete",
+     "seconds": 289.33,
+     "counts": {
+      "cache_hits": 5538,
+      "model_calls": 648,
+      "questions": 3139,
+      "summary": {
+       "R1|P-base|S1": {
+        "depth_capped": 0,
+        "queries": 3047,
+        "records": 3139,
+        "searched": 772,
+        "skipped_no_moves": 1113,
+        "skipped_source_incorrect": 1254,
+        "violations": 42,
+        "with_violation": 17
+       }
+      },
+      "violating_states": 42
+     },
+     "progress": {
+      "done": 3139,
+      "total": 3139
+     },
+     "records": {
+      "search/search_run.json": "614939c4f6c3ffa8bf4870898d11ba95f36e1e7ca3e21b48e767f4c6c18f1ace",
+      "search/searches.jsonl": "714d8e197c292cd5215a32e0e83816f4f7d280f4df0c715af11f20b6f5c87716",
+      "search/spaces.jsonl": "a2d62d559248ad48ed9be6870966d37471eed17a07b7fa50acf98fe88541d432",
+      "search/states.jsonl": "5aa4ec76ed3ebd7177e7ecdc15342021e7e0c07c671e5f7eeeaca7057d023c86"
+     },
+     "records_sha256": "fe32d5cae581d1ded87e412deac3be721e31b4a341ccbb93cb5f1de63c46ac80",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": {
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "memory_free_mib": 3513,
+      "memory_total_mib": 12282,
+      "memory_used_mib": 8769,
+      "processes": 25,
+      "utilization_percent": 45
+     }
+    },
+    "minimize": {
+     "status": "complete",
+     "seconds": 2.27,
+     "counts": {
+      "cache_hits": 154,
+      "classes": {
+       "single_step": 42
+      },
+      "lengths": {
+       "1": 42
+      },
+      "minimal_states": 22,
+      "minimizations": 42,
+      "model_calls": 0,
+      "questions": 17,
+      "recertified": 42,
+      "records_repeated": 17
+     },
+     "progress": {
+      "done": 17,
+      "total": 17
+     },
+     "records": {
+      "minimize/minimal_states.jsonl": "785ed4a947670ffb79bdc50a3fb9c2bbb116a0146f665134264e6e26c1bb2754",
+      "minimize/minimizations.jsonl": "59401c858fb890f086e014ee8b46e1aeaf0d7e4c29d7839e2407e417945ff61f"
+     },
+     "records_sha256": "39262d3b1b9ccd752eae1cf54581975a3d8f089e852335e17b2b72eefa58e6e1",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": null
+    },
+    "packet": {
+     "status": "complete",
+     "seconds": 1.73,
+     "counts": {
+      "cap": 100,
+      "groups": {
+       "sberquad_val_eval|1|no_defer": 22
+      },
+      "items": 22,
+      "selected": 22
+     },
+     "progress": {
+      "done": 22,
+      "total": 22
+     },
+     "records": {
+      "packet/key.json": "87bc828188ca6239cfff37f97b86e26889451a07b5c61e60d678db18515744e3",
+      "packet/labels.template.jsonl": "02f928e3e8cce258632c5a5752f8745d83b186af632d31b3219857097a918410",
+      "packet/packet.jsonl": "3799d3eceb4b0312c918febe71bbbe5b750f0f8b4393fa032dffd8fe94b22561"
+     },
+     "records_sha256": "5c6c7d78f749cb0090bbd2699bf5da04df8a073c8abba03b97be4639881ca034",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+     "device": null,
+     "gpu_before": null
+    },
+    "read": {
+     "status": "complete",
+     "seconds": 1.6,
+     "counts": {
+      "review": "labels_incomplete"
+     },
+     "progress": {
+      "done": 0,
+      "total": null
+     },
+     "records": {
+      "read/reading.json": "c78cd35cad7cd3691fff0bb695fd09faa469b2544f47f8ea21f811e739683195"
+     },
+     "records_sha256": "4a0995ffbe810173c74c903e551b9c31ba53d6d40ccee06f5c436f73741a2aed",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+     "device": null,
+     "gpu_before": null
+    },
+    "report": {
+     "status": "complete",
+     "seconds": 0.24,
+     "counts": {
+      "critical_chains": 22,
+      "review": "labels_incomplete"
+     },
+     "progress": {
+      "done": 0,
+      "total": null
+     },
+     "records": {
+      "report.json": "89f598b5c27b601c11ea45ce20f212e5f5b62048188da92a6654b5767458c0f9",
+      "report.md": "74dd2a188094c1c06fdd4b0d26149ee1b93b3fc18c726342f2b56aabccf9596c"
+     },
+     "records_sha256": "3a0e6ad1364120d70ccf27c8cefc29ffb1d429d963714af55d3b7eebce935ef6",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+     "device": null,
+     "gpu_before": null
+    }
+   },
+   "model_calls": {
+    "test": 0,
+    "search": 648,
+    "minimize": 0
+   },
+   "seconds": 364.0,
+   "verify": "intact",
+   "reveals": 0,
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T12:19:02.733282+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "eval-xquad-pstrict",
+   "corpus": "xquad_ru",
+   "profile": "P-strict",
+   "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+   "settings_equal_frozen": true,
+   "jobs": [
+    {
+     "id": "j20261007T121936-4a8ea88f",
+     "kind": "pipeline",
+     "state": "complete",
+     "attempts": 3,
+     "until": "report",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+     "needs_gpu": 1,
+     "created_utc": "2026-10-07T12:19:36+00:00",
+     "started_utc": "2026-10-07T12:23:13+00:00",
+     "finished_utc": "2026-10-07T12:28:32+00:00",
+     "device": {
+      "device": "cuda",
+      "disk_free_gb": 35.3,
+      "gpu": {
+       "driver": "610.62",
+       "gpu": "NVIDIA GeForce RTX 4070",
+       "memory_free_mib": 3501,
+       "memory_total_mib": 12282,
+       "memory_used_mib": 8781,
+       "processes": 25,
+       "utilization_percent": 40
+      }
+     },
+     "exit_code": 0,
+     "error": null,
+     "log_attempts": [
+      "== задача j20261007T121936-4a8ea88f, попытка 1, 2026-10-07T12:19:38+00:00",
+      "== задача j20261007T121936-4a8ea88f, попытка 2, 2026-10-07T12:21:48+00:00",
+      "== задача j20261007T121936-4a8ea88f, попытка 3, 2026-10-07T12:23:13+00:00"
+     ]
+    }
+   ],
+   "stages": {
+    "generate": {
+     "status": "complete",
+     "seconds": 63.3,
+     "counts": {
+      "allowed_exported": 424,
+      "candidate_states": {
+       "ALLOW": 424,
+       "DEFER": 459,
+       "REJECT": 2456
+      },
+      "checker_failures": 0,
+      "generator_records": 1190,
+      "questions": 1190,
+      "sources_with_allow": 275
+     },
+     "progress": {
+      "done": 1190,
+      "total": 1190
+     },
+     "records": {
+      "generate/checker.json": "dd9f15ab246b120c880cac9db455c163f61e2446b99b0fcf45b0ba7dac8c978f",
+      "generate/input.jsonl": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+      "generate/run.allowed.jsonl": "92d70af31748b46b88547cc14eb72c2999dc81262a9da6cf81f4359c06f1a5a7",
+      "generate/run.jsonl": "d2ec7b26895dc27bdac94f118f1cfcf256cd0a34088ecfd4b2e68343424e5d28",
+      "generate/run.manifest.json": "786210d290a07d15f47b5501438bb01104656564917d72536f8d12ec7086f7c8"
+     },
+     "records_sha256": "caeb4b0832f415590edf3b1712f0b587c6bc8b4f580fd20328af3dcf1fa77bdd",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+     "device": null,
+     "gpu_before": null
+    },
+    "test": {
+     "status": "complete",
+     "seconds": 88.41,
+     "counts": {
+      "build_errors": 2,
+      "layers": {
+       "ALLOW": 424,
+       "B": 3196,
+       "DEFER": 459
+      },
+      "source_correct": {
+       "ALLOW": 229,
+       "B": 1764,
+       "DEFER": 252
+      },
+      "source_pairs": 1185,
+      "source_questions": 1190,
+      "suite_pairs": 4093,
+      "tests": 3196,
+      "violations": {
+       "ALLOW": 11,
+       "B": 189,
+       "DEFER": 5
+      }
+     },
+     "progress": {
+      "done": 5278,
+      "total": 5278
+     },
+     "records": {
+      "test/metrics.json": "8dc55247428e05066abea4acd15e009f6dd4ad941c6adfea295fbfc4cc73501c",
+      "test/run/predictions.jsonl": "d54c1001ec6e150fa5f48636b05221d3d9f4f0afc50049560a49617a51441a10",
+      "test/sources/predictions.jsonl": "42af8705284fefcd7873618f45fb83cda787c3c9789ed1f1a7f718bf7c0ece3b",
+      "test/suite.json": "674ae3c5ba42f6e0ed75611a5a46314c2a9ae92a005d28150ae658882be4f7ff",
+      "test/suite.jsonl": "cfc4fc3228f9d41471e7cc0f2b21fea66a0708cb32e476e68ab34b0cd4344ea0"
+     },
+     "records_sha256": "967ba1394b561727bc11febe94aeb4df36ed1478c04f25af34df3f9d9c01488c",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": {
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "memory_free_mib": 3506,
+      "memory_total_mib": 12282,
+      "memory_used_mib": 8776,
+      "processes": 25,
+      "utilization_percent": 45
+     }
+    },
+    "search": {
+     "status": "complete",
+     "seconds": 299.67,
+     "counts": {
+      "cache_hits": 20,
+      "model_calls": 2753,
+      "questions": 1190,
+      "summary": {
+       "R1|P-strict|S1": {
+        "depth_capped": 0,
+        "queries": 1583,
+        "records": 1190,
+        "searched": 384,
+        "skipped_no_moves": 270,
+        "skipped_source_incorrect": 536,
+        "violations": 34,
+        "with_violation": 13
+       }
+      },
+      "violating_states": 34
+     },
+     "progress": {
+      "done": 1190,
+      "total": 1190
+     },
+     "records": {
+      "search/search_run.json": "c47f2f65d7aa926963e7e343ef2d29ed02dd2938e0a848f15cddddd4f79ba474",
+      "search/searches.jsonl": "d9630363ae769bc99b4532ee97d87d845c278fcbb7112df358be0264b8528acf",
+      "search/spaces.jsonl": "7dd412774311ef43279a43069c5589a7ef02890c452b14f6ca348ea506b35901",
+      "search/states.jsonl": "49a3b398443a0564a1d24b4cac57b2c2683c8c69729618d7dd3b41c79a84184f"
+     },
+     "records_sha256": "8085d5427ff7aa92913da653f29d25e9ee915b1613c9cfb29fa9b855b9a49f94",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": {
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "memory_free_mib": 3511,
+      "memory_total_mib": 12282,
+      "memory_used_mib": 8771,
+      "processes": 25,
+      "utilization_percent": 38
+     }
+    },
+    "minimize": {
+     "status": "complete",
+     "seconds": 9.73,
+     "counts": {
+      "cache_hits": 157,
+      "classes": {
+       "interaction": 4,
+       "single_step": 30
+      },
+      "lengths": {
+       "1": 30,
+       "2": 4
+      },
+      "minimal_states": 17,
+      "minimizations": 34,
+      "model_calls": 0,
+      "questions": 13,
+      "recertified": 34,
+      "records_repeated": 13
+     },
+     "progress": {
+      "done": 13,
+      "total": 13
+     },
+     "records": {
+      "minimize/minimal_states.jsonl": "ac65ada4954201f68f843606c9e702f06c3c0f79d49489876fb49d376b3492fb",
+      "minimize/minimizations.jsonl": "0d3317b604668d43338a2b2e8832d8d5390010fabd36ad24206952ff42ddb0f2"
+     },
+     "records_sha256": "8e97793d745af7d08d72bee8b1f796eca95f4e2e6d09fa9f9a1edf02a149b063",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": null
+    },
+    "packet": {
+     "status": "complete",
+     "seconds": 6.64,
+     "counts": {
+      "cap": 100,
+      "groups": {
+       "xquad_ru|1|no_defer": 15,
+       "xquad_ru|2|no_defer": 2
+      },
+      "items": 17,
+      "selected": 17
+     },
+     "progress": {
+      "done": 17,
+      "total": 17
+     },
+     "records": {
+      "packet/key.json": "b05b4bd6981ffb1ac68fced0f7c8defd804d9ce04203bd3213b66d1d939bf352",
+      "packet/labels.template.jsonl": "e9f91edde0e8f5f95c4582a9c6384ca0cd8f050c1102ee068e64a7d3ecb567d3",
+      "packet/packet.jsonl": "a812aca59afb97984f5ab24f197b1b513a44409a501e1e11b80f67ae5e22a71c"
+     },
+     "records_sha256": "8d6fe6ddfa1f4bbcd5cd8df6d7c8f8b3957a3fadbd9d113237a54d064613620f",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+     "device": null,
+     "gpu_before": null
+    },
+    "read": {
+     "status": "complete",
+     "seconds": 0.38,
+     "counts": {
+      "review": "labels_incomplete"
+     },
+     "progress": {
+      "done": 0,
+      "total": null
+     },
+     "records": {
+      "read/reading.json": "164d1fa4a5a0197f17721b63f653200f992f6931c7f1f1099076d3c84a959586"
+     },
+     "records_sha256": "cee0d782f086bb0a5ce0d23509c7cd9509fa0fff20ba7b16f0e024e75ba969c4",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+     "device": null,
+     "gpu_before": null
+    },
+    "report": {
+     "status": "complete",
+     "seconds": 0.2,
+     "counts": {
+      "critical_chains": 17,
+      "review": "labels_incomplete"
+     },
+     "progress": {
+      "done": 0,
+      "total": null
+     },
+     "records": {
+      "report.json": "10c0831ed8d04f53fbb2ce744d2322877d08a86dd436d087848b17f27bb7c70e",
+      "report.md": "04288669a475c0c8967d49089d4ae9ee401da251148420c78504ee4d36080e79"
+     },
+     "records_sha256": "af8481b75a5999afc7fd0faf5097199cbbd829d3c85227251d8490a7b8739658",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+     "device": null,
+     "gpu_before": null
+    }
+   },
+   "model_calls": {
+    "test": 4371,
+    "search": 2753,
+    "minimize": 0
+   },
+   "seconds": 468.3,
+   "verify": "intact",
+   "reveals": 0,
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T12:29:04.562582+00:00"
+  },
+  {
+   "kind": "run",
+   "key": "eval-xquad-pbase",
+   "corpus": "xquad_ru",
+   "profile": "P-base",
+   "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+   "settings_equal_frozen": true,
+   "jobs": [
+    {
+     "id": "j20261007T122929-30394101",
+     "kind": "pipeline",
+     "state": "complete",
+     "attempts": 1,
+     "until": "report",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+     "needs_gpu": 1,
+     "created_utc": "2026-10-07T12:29:29+00:00",
+     "started_utc": "2026-10-07T12:29:30+00:00",
+     "finished_utc": "2026-10-07T12:34:06+00:00",
+     "device": {
+      "device": "cuda",
+      "disk_free_gb": 35.3,
+      "gpu": {
+       "driver": "610.62",
+       "gpu": "NVIDIA GeForce RTX 4070",
+       "memory_free_mib": 3525,
+       "memory_total_mib": 12282,
+       "memory_used_mib": 8757,
+       "processes": 25,
+       "utilization_percent": 56
+      }
+     },
+     "exit_code": 0,
+     "error": null,
+     "log_attempts": [
+      "== задача j20261007T122929-30394101, попытка 1, 2026-10-07T12:29:30+00:00"
+     ]
+    }
+   ],
+   "stages": {
+    "generate": {
+     "status": "complete",
+     "seconds": 36.82,
+     "counts": {
+      "allowed_exported": 424,
+      "candidate_states": {
+       "ALLOW": 424,
+       "DEFER": 459,
+       "REJECT": 2456
+      },
+      "checker_failures": 0,
+      "generator_records": 1190,
+      "questions": 1190,
+      "sources_with_allow": 275
+     },
+     "progress": {
+      "done": 1190,
+      "total": 1190
+     },
+     "records": {
+      "generate/checker.json": "dd9f15ab246b120c880cac9db455c163f61e2446b99b0fcf45b0ba7dac8c978f",
+      "generate/input.jsonl": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+      "generate/run.allowed.jsonl": "92d70af31748b46b88547cc14eb72c2999dc81262a9da6cf81f4359c06f1a5a7",
+      "generate/run.jsonl": "d2ec7b26895dc27bdac94f118f1cfcf256cd0a34088ecfd4b2e68343424e5d28",
+      "generate/run.manifest.json": "786210d290a07d15f47b5501438bb01104656564917d72536f8d12ec7086f7c8"
+     },
+     "records_sha256": "caeb4b0832f415590edf3b1712f0b587c6bc8b4f580fd20328af3dcf1fa77bdd",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+     "device": null,
+     "gpu_before": null
+    },
+    "test": {
+     "status": "complete",
+     "seconds": 13.18,
+     "counts": {
+      "build_errors": 2,
+      "layers": {
+       "ALLOW": 424,
+       "B": 3196,
+       "DEFER": 459
+      },
+      "source_correct": {
+       "ALLOW": 229,
+       "B": 1764,
+       "DEFER": 252
+      },
+      "source_pairs": 1185,
+      "source_questions": 1190,
+      "suite_pairs": 4093,
+      "tests": 3196,
+      "violations": {
+       "ALLOW": 11,
+       "B": 189,
+       "DEFER": 5
+      }
+     },
+     "progress": {
+      "done": 5278,
+      "total": 5278
+     },
+     "records": {
+      "test/metrics.json": "8dc55247428e05066abea4acd15e009f6dd4ad941c6adfea295fbfc4cc73501c",
+      "test/run/predictions.jsonl": "d54c1001ec6e150fa5f48636b05221d3d9f4f0afc50049560a49617a51441a10",
+      "test/sources/predictions.jsonl": "42af8705284fefcd7873618f45fb83cda787c3c9789ed1f1a7f718bf7c0ece3b",
+      "test/suite.json": "d8a2feb9fcec2d19695055eb6233205d5ee2948844448b2b68e7c50ff8726e23",
+      "test/suite.jsonl": "3fd81fd741c412d0df9553458d9fa68b0cbb1ff3f8768b7fa8da6ffe51b06c3a"
+     },
+     "records_sha256": "c0ad750fcc01f016813704953ac6ff4be9fa7e27971a01f07e4491f018046e21",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": null
+    },
+    "search": {
+     "status": "complete",
+     "seconds": 212.83,
+     "counts": {
+      "cache_hits": 2687,
+      "model_calls": 371,
+      "questions": 1190,
+      "summary": {
+       "R1|P-base|S1": {
+        "depth_capped": 0,
+        "queries": 1868,
+        "records": 1190,
+        "searched": 403,
+        "skipped_no_moves": 251,
+        "skipped_source_incorrect": 536,
+        "violations": 50,
+        "with_violation": 15
+       }
+      },
+      "violating_states": 50
+     },
+     "progress": {
+      "done": 1190,
+      "total": 1190
+     },
+     "records": {
+      "search/search_run.json": "491aa1fb03596fbe112be2f72ce0297343c26e77099560e2157a8ed39eb3fa7f",
+      "search/searches.jsonl": "3ec29e22ad811522b1994e7a605287c61627e27f61236da85276dadb7e524a9c",
+      "search/spaces.jsonl": "1f0399bce523af7ddf9fc0939359357b8f99660f443a1b4c3b2517330fba497a",
+      "search/states.jsonl": "a2a62400f2e2fe7395672dcc8794e43e645966f665e5d66bedcaf01061f373c1"
+     },
+     "records_sha256": "e1b5fdb36fbf9c66a606c4c1cdcd600c7632890e16e1ddd61b10b26570fc8543",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": {
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "memory_free_mib": 3531,
+      "memory_total_mib": 12282,
+      "memory_used_mib": 8751,
+      "processes": 25,
+      "utilization_percent": 57
+     }
+    },
+    "minimize": {
+     "status": "complete",
+     "seconds": 4.71,
+     "counts": {
+      "cache_hits": 228,
+      "classes": {
+       "interaction": 7,
+       "single_step": 43
+      },
+      "lengths": {
+       "1": 43,
+       "2": 7
+      },
+      "minimal_states": 22,
+      "minimizations": 50,
+      "model_calls": 0,
+      "questions": 15,
+      "recertified": 50,
+      "records_repeated": 15
+     },
+     "progress": {
+      "done": 15,
+      "total": 15
+     },
+     "records": {
+      "minimize/minimal_states.jsonl": "d9875b249957ab17b26d3821906fb8f2a90b5b69ad501cae528773283fd0b742",
+      "minimize/minimizations.jsonl": "b0d7bcdf3894a56e680bbcfaad611fbdf235d77de7eca442bf1dc27aab20e0e9"
+     },
+     "records_sha256": "c8055ce7fcc5127f610f5e52859375c14388065566113920fa2127d08e54ba61",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+     "device": {
+      "cudnn": 92400,
+      "device": "cuda",
+      "driver": "610.62",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0"
+     },
+     "gpu_before": null
+    },
+    "packet": {
+     "status": "complete",
+     "seconds": 4.51,
+     "counts": {
+      "cap": 100,
+      "groups": {
+       "xquad_ru|1|no_defer": 18,
+       "xquad_ru|2|no_defer": 4
+      },
+      "items": 22,
+      "selected": 22
+     },
+     "progress": {
+      "done": 22,
+      "total": 22
+     },
+     "records": {
+      "packet/key.json": "8b7bc7b1ab4885dcc34a13fa6d899d58c4d06c79ead82a37fb2a0d646e278e69",
+      "packet/labels.template.jsonl": "f31268e1b04344337735d8291a2f2c1cbe04fba01fe92b0290b5a0645ea8ad11",
+      "packet/packet.jsonl": "aa22a099d14a0a2c8fef1d9098e892817b631f8b8d70769e117b7b12997dd661"
+     },
+     "records_sha256": "5b7c79321d09d83fe53f0edc46155bbdef3a2abd77c9281f03fddfa6a650632a",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+     "device": null,
+     "gpu_before": null
+    },
+    "read": {
+     "status": "complete",
+     "seconds": 0.56,
+     "counts": {
+      "review": "labels_incomplete"
+     },
+     "progress": {
+      "done": 0,
+      "total": null
+     },
+     "records": {
+      "read/reading.json": "8f0259e0cdc81951b650235829eed3b24fc0994687971034f22c944698094be3"
+     },
+     "records_sha256": "1f88a137a9cf05f59d8bf8cd90195f05392be6b6628d50f003f2425abb4d1ac4",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+     "device": null,
+     "gpu_before": null
+    },
+    "report": {
+     "status": "complete",
+     "seconds": 0.19,
+     "counts": {
+      "critical_chains": 22,
+      "review": "labels_incomplete"
+     },
+     "progress": {
+      "done": 0,
+      "total": null
+     },
+     "records": {
+      "report.json": "501ef9bc4d059b87c37a30382c8e0a4b81a3765f78a26f2c342c55e4badc0ee9",
+      "report.md": "6ab1b1e81b0ad643959052bd164b20a114f48933c467c78142bc12f0feba6350"
+     },
+     "records_sha256": "1e88afcb219e8e48861491c1c102c2b4f8f4aef0d24b31566a232857f423ecb6",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+     "device": null,
+     "gpu_before": null
+    }
+   },
+   "model_calls": {
+    "test": 0,
+    "search": 371,
+    "minimize": 0
+   },
+   "seconds": 272.8,
+   "verify": "intact",
+   "reveals": 0,
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T12:34:22.304887+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T12:41:01.422645+00:00",
+   "path": "scripts/nir4.py",
+   "frozen_sha256": "7303f4a1c06decab283fffe7205afe26bae11a91d378174446fd2d4ea6df4eeb",
+   "revised_sha256": "7e5626bbccc1a37fc3928a0985e7e30c946a5b29ed8a3299a97fd28b2376ba91",
+   "reason": "дефект, найденный двойниками Задачи 23: относительный --root не приводился к абсолютному пути; этапы работают в корне (chdir), поэтому кэш предсказаний прогона уходил в <корень>/<корень>/outputs/nir4/cache и двойник не находил скопированные ответы (первая попытка двойников 12:34–12:38 UTC спросила модель о 3139 и 1185 исходниках, ответы совпали с прогонами через интерфейс, затем этап test остановлен проверкой карты; корни двойников удалены и собраны заново); заодно справка команды checks — восемь проверок; код этапов не менялся"
+  },
+  {
+   "kind": "equivalence",
+   "key": "eval-sberquad-pstrict",
+   "run": "eval-sberquad-pstrict",
+   "twin": "cli-sberquad-pstrict",
+   "twin_root": "outputs/nir4/eval/cli/cli-sberquad-pstrict",
+   "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+   "twin_settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+   "stages": {
+    "generate": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "test": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "search": {
+     "records": 4,
+     "equal": true,
+     "differing": []
+    },
+    "minimize": {
+     "records": 2,
+     "equal": true,
+     "differing": []
+    },
+    "packet": {
+     "records": 3,
+     "equal": true,
+     "differing": []
+    }
+   },
+   "equal": true,
+   "twin_model_calls": {
+    "test": 0,
+    "search": 0,
+    "minimize": 0
+   },
+   "twin_seconds": 580.7,
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T13:04:41.631839+00:00"
+  },
+  {
+   "kind": "equivalence",
+   "key": "eval-sberquad-pbase",
+   "run": "eval-sberquad-pbase",
+   "twin": "cli-sberquad-pbase",
+   "twin_root": "outputs/nir4/eval/cli/cli-sberquad-pbase",
+   "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+   "twin_settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+   "stages": {
+    "generate": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "test": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "search": {
+     "records": 4,
+     "equal": true,
+     "differing": []
+    },
+    "minimize": {
+     "records": 2,
+     "equal": true,
+     "differing": []
+    },
+    "packet": {
+     "records": 3,
+     "equal": true,
+     "differing": []
+    }
+   },
+   "equal": true,
+   "twin_model_calls": {
+    "test": 0,
+    "search": 0,
+    "minimize": 0
+   },
+   "twin_seconds": 288.2,
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T13:04:41.631839+00:00"
+  },
+  {
+   "kind": "equivalence",
+   "key": "eval-xquad-pstrict",
+   "run": "eval-xquad-pstrict",
+   "twin": "cli-xquad-pstrict",
+   "twin_root": "outputs/nir4/eval/cli/cli-xquad-pstrict",
+   "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+   "twin_settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+   "stages": {
+    "generate": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "test": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "search": {
+     "records": 4,
+     "equal": true,
+     "differing": []
+    },
+    "minimize": {
+     "records": 2,
+     "equal": true,
+     "differing": []
+    },
+    "packet": {
+     "records": 3,
+     "equal": true,
+     "differing": []
+    }
+   },
+   "equal": true,
+   "twin_model_calls": {
+    "test": 0,
+    "search": 0,
+    "minimize": 0
+   },
+   "twin_seconds": 260.4,
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T13:04:41.631839+00:00"
+  },
+  {
+   "kind": "equivalence",
+   "key": "eval-xquad-pbase",
+   "run": "eval-xquad-pbase",
+   "twin": "cli-xquad-pbase",
+   "twin_root": "outputs/nir4/eval/cli/cli-xquad-pbase",
+   "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+   "twin_settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+   "stages": {
+    "generate": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "test": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "search": {
+     "records": 4,
+     "equal": true,
+     "differing": []
+    },
+    "minimize": {
+     "records": 2,
+     "equal": true,
+     "differing": []
+    },
+    "packet": {
+     "records": 3,
+     "equal": true,
+     "differing": []
+    }
+   },
+   "equal": true,
+   "twin_model_calls": {
+    "test": 0,
+    "search": 0,
+    "minimize": 0
+   },
+   "twin_seconds": 258.6,
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T13:04:41.631839+00:00"
+  },
+  {
+   "kind": "machine_time",
+   "key": "Задача 23",
+   "interface_runs_hours": 0.63,
+   "twins_hours": 0.39,
+   "total_hours": 1.02,
+   "budget_hours": 6,
+   "forecast_hours": 1.07,
+   "card": {
+    "snapshots": 10,
+    "memory_used_mib": [
+     8751,
+     8826
+    ],
+    "utilization_percent": [
+     38,
+     57
+    ]
+   },
+   "note": "the time under the other load of the card; it does not change the definitions (§5)",
+   "p4": "confirmed",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T13:04:41.631839+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 23",
+   "recorded_at_utc": "2026-10-07T13:05:46.765775+00:00",
+   "path": "nir4/web/templates/integrity.html",
+   "frozen_sha256": "188513c6c4103d3e3c3e76462011f5b0d280a5d35f543308c96213e13b34a547",
+   "revised_sha256": "36b79b671c4d2661a98401df617bdf4dddcdc6c6e7897a3bdc8ed10c7fd19fa4",
+   "reason": "заголовок раздела проверок — восемь проверок (после первой ревизии шаблона в нём оставалось «Проверки НИР-1–3 и тест снимка»)"
+  }
+ ]
 }

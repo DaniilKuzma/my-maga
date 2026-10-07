@@ -241,5 +241,34 @@ class BasisTest(unittest.TestCase):
         self.assertIn("6 ч", text)
 
 
+class RunsTest(unittest.TestCase):
+    """Задача 23: the twins and the registration of the runs."""
+
+    def test_twins_on_the_demonstration_corpus(self):
+        same_root, other_root = protocol.demo_twins()
+        self.assertEqual(same_root, {"generate": [], "test": ["test/suite.json", "test/suite.jsonl"], "search": [],
+                                     "minimize": [], "packet": []})
+        self.assertEqual(other_root, {stage: [] for stage in protocol.COMPARED})
+
+    def test_the_addenda_of_the_runs(self):
+        addenda = load(protocol.MANIFEST)["addenda"]
+        kinds = [e["kind"] for e in addenda]
+        if "run" not in kinds:
+            self.skipTest("no run of the protocol is registered yet")
+        first_run = kinds.index("run")
+        self.assertLess(kinds.index("forecast"), first_run)
+        self.assertLess(kinds.index("protocol_deviation"), first_run)
+        frozen = load(protocol.MANIFEST)["frozen"]["settings"]["runs"]
+        for entry in (e for e in addenda if e["kind"] == "run"):
+            self.assertEqual(entry["settings_sha256"], frozen[entry["key"]]["settings_sha256"])
+            self.assertEqual((entry["verify"], entry["reveals"]), ("intact", 0))
+            self.assertTrue(all(f["status"] == "complete" for f in entry["stages"].values()))
+            self.assertTrue(any(j["kind"] == "pipeline" and j["state"] == "complete" for j in entry["jobs"]))
+        if "equivalence" in kinds:
+            document = load(protocol.EQUIVALENCE)
+            self.assertEqual(sorted(document["pairs"]), sorted(protocol.RUNS))
+            self.assertEqual(document["verdict"] == "confirmed", all(p["equal"] for p in document["pairs"].values()))
+
+
 if __name__ == "__main__":
     unittest.main()

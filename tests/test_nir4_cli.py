@@ -125,6 +125,22 @@ class CommandLineTest(unittest.TestCase):
         self.assertEqual(call(["verify", str(directory)], root)[:2], (0, "intact\n"))
 
 
+@unittest.skipUnless(HAS_ENGINES, "natasha or ufal.udpipe not installed")
+class RelativeRootTest(unittest.TestCase):
+    """Задача 23: a relative --root is made absolute. The stages work in the root (chdir), so before the fix the
+    prediction cache of a run went to <root>/<root>/outputs/nir4/cache and a twin did not find the copied answers."""
+
+    def test_a_relative_root(self):
+        from contextlib import chdir
+        with tempfile.TemporaryDirectory() as folder, chdir(folder):
+            code, out, err = call(["run", str(DEMO), "--until", "test", "--root", "twin"], registry.ROOT)
+            self.assertEqual(code, 0, err)
+            root = Path(folder) / "twin"
+            self.assertTrue((root / "outputs/nir4/runs/demo/test/stage.json").exists())
+            self.assertTrue(any((root / "outputs/nir4/cache").rglob("chunk-*.jsonl")))
+            self.assertFalse((root / "twin").exists())
+
+
 class ErrorsTest(unittest.TestCase):
     def test_messages(self):
         with tempfile.TemporaryDirectory() as temp:

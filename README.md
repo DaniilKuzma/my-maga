@@ -266,7 +266,7 @@ python scripts/nir3_snapshot.py                # тесты, шесть пров
 ```powershell
 .venv\Scripts\python.exe -m nir4.web                                      # интерфейс: http://127.0.0.1:8000/
 .venv\Scripts\python.exe scripts/nir4.py run nir4/data/demo_settings.json   # тот же прогон из командной строки
-.venv\Scripts\python.exe scripts/nir4.py checks                            # шесть проверок НИР-1–3 и тест снимка
+.venv\Scripts\python.exe scripts/nir4.py checks                            # шесть проверок НИР-1–3, тест снимка и сверка протокола семестра 4
 .venv\Scripts\python.exe scripts/nir4_install_check.py check               # установка с нуля и сверка
 ```
 

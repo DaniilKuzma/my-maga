@@ -1,0 +1,195 @@
+{
+ "schema": "nir4_equivalence",
+ "task": "Задача 23",
+ "written_at_utc": "2026-10-07T13:04:41.627801+00:00",
+ "rule": "research/nir4_protocol.md §8, П4; the twins — addenda protocol_deviation «twins»",
+ "verdict": "confirmed",
+ "pairs": {
+  "eval-sberquad-pstrict": {
+   "run": "eval-sberquad-pstrict",
+   "twin": "cli-sberquad-pstrict",
+   "twin_root": "outputs/nir4/eval/cli/cli-sberquad-pstrict",
+   "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+   "twin_settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+   "stages": {
+    "generate": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "test": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "search": {
+     "records": 4,
+     "equal": true,
+     "differing": []
+    },
+    "minimize": {
+     "records": 2,
+     "equal": true,
+     "differing": []
+    },
+    "packet": {
+     "records": 3,
+     "equal": true,
+     "differing": []
+    }
+   },
+   "equal": true,
+   "twin_model_calls": {
+    "test": 0,
+    "search": 0,
+    "minimize": 0
+   },
+   "twin_seconds": 580.7
+  },
+  "eval-sberquad-pbase": {
+   "run": "eval-sberquad-pbase",
+   "twin": "cli-sberquad-pbase",
+   "twin_root": "outputs/nir4/eval/cli/cli-sberquad-pbase",
+   "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+   "twin_settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+   "stages": {
+    "generate": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "test": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "search": {
+     "records": 4,
+     "equal": true,
+     "differing": []
+    },
+    "minimize": {
+     "records": 2,
+     "equal": true,
+     "differing": []
+    },
+    "packet": {
+     "records": 3,
+     "equal": true,
+     "differing": []
+    }
+   },
+   "equal": true,
+   "twin_model_calls": {
+    "test": 0,
+    "search": 0,
+    "minimize": 0
+   },
+   "twin_seconds": 288.2
+  },
+  "eval-xquad-pstrict": {
+   "run": "eval-xquad-pstrict",
+   "twin": "cli-xquad-pstrict",
+   "twin_root": "outputs/nir4/eval/cli/cli-xquad-pstrict",
+   "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+   "twin_settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+   "stages": {
+    "generate": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "test": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "search": {
+     "records": 4,
+     "equal": true,
+     "differing": []
+    },
+    "minimize": {
+     "records": 2,
+     "equal": true,
+     "differing": []
+    },
+    "packet": {
+     "records": 3,
+     "equal": true,
+     "differing": []
+    }
+   },
+   "equal": true,
+   "twin_model_calls": {
+    "test": 0,
+    "search": 0,
+    "minimize": 0
+   },
+   "twin_seconds": 260.4
+  },
+  "eval-xquad-pbase": {
+   "run": "eval-xquad-pbase",
+   "twin": "cli-xquad-pbase",
+   "twin_root": "outputs/nir4/eval/cli/cli-xquad-pbase",
+   "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+   "twin_settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+   "stages": {
+    "generate": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "test": {
+     "records": 5,
+     "equal": true,
+     "differing": []
+    },
+    "search": {
+     "records": 4,
+     "equal": true,
+     "differing": []
+    },
+    "minimize": {
+     "records": 2,
+     "equal": true,
+     "differing": []
+    },
+    "packet": {
+     "records": 3,
+     "equal": true,
+     "differing": []
+    }
+   },
+   "equal": true,
+   "twin_model_calls": {
+    "test": 0,
+    "search": 0,
+    "minimize": 0
+   },
+   "twin_seconds": 258.6
+  }
+ },
+ "machine_time": {
+  "kind": "machine_time",
+  "key": "Задача 23",
+  "interface_runs_hours": 0.63,
+  "twins_hours": 0.39,
+  "total_hours": 1.02,
+  "budget_hours": 6,
+  "forecast_hours": 1.07,
+  "card": {
+   "snapshots": 10,
+   "memory_used_mib": [
+    8751,
+    8826
+   ],
+   "utilization_percent": [
+    38,
+    57
+   ]
+  },
+  "note": "the time under the other load of the card; it does not change the definitions (§5)",
+  "p4": "confirmed"
+ }
+}

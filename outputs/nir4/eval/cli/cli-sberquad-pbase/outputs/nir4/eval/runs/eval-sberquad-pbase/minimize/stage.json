@@ -1,0 +1,90 @@
+{
+ "checkpoint": {
+  "questions": 17
+ },
+ "code": {
+  "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+  "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+  "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+  "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+  "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+  "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+  "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+  "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+  "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+  "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+  "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+  "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+  "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+  "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+  "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+  "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+  "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+  "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+  "nir3/chain.py": "9d2c1501eadf442ba5ee3765ea99acf770c3fb5fa81c19423e8733a747cb2b99",
+  "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+  "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+  "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+  "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+  "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+  "nir3/profiles.py": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+  "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+  "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+  "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+  "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+  "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+  "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+  "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+  "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+  "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+  "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+  "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+ },
+ "counts": {
+  "cache_hits": 154,
+  "classes": {
+   "single_step": 42
+  },
+  "lengths": {
+   "1": 42
+  },
+  "minimal_states": 22,
+  "minimizations": 42,
+  "model_calls": 0,
+  "questions": 17,
+  "recertified": 42,
+  "records_repeated": 17
+ },
+ "device": {
+  "cudnn": 92400,
+  "device": "cuda",
+  "driver": "610.62",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "torch": "2.14.0+cu130",
+  "torch_cuda": "13.0"
+ },
+ "finished_utc": "2026-10-07T12:55:42+00:00",
+ "inputs": {
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/search/search_run.json": "614939c4f6c3ffa8bf4870898d11ba95f36e1e7ca3e21b48e767f4c6c18f1ace",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/search/searches.jsonl": "714d8e197c292cd5215a32e0e83816f4f7d280f4df0c715af11f20b6f5c87716",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/search/spaces.jsonl": "a2d62d559248ad48ed9be6870966d37471eed17a07b7fa50acf98fe88541d432",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/search/states.jsonl": "5aa4ec76ed3ebd7177e7ecdc15342021e7e0c07c671e5f7eeeaca7057d023c86"
+ },
+ "outputs": {
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/minimize/minimal_states.jsonl": "785ed4a947670ffb79bdc50a3fb9c2bbb116a0146f665134264e6e26c1bb2754",
+  "outputs/nir4/eval/runs/eval-sberquad-pbase/minimize/minimizations.jsonl": "59401c858fb890f086e014ee8b46e1aeaf0d7e4c29d7839e2407e417945ff61f"
+ },
+ "progress": {
+  "done": 17,
+  "total": 17
+ },
+ "run": "eval-sberquad-pbase",
+ "schema": "nir4_stage",
+ "seconds": 1.91,
+ "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+ "stage": "minimize",
+ "started_utc": "2026-10-07T12:55:40+00:00",
+ "status": "complete"
+}

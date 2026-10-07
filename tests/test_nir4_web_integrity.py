@@ -58,7 +58,8 @@ class ChecksTest(unittest.TestCase):
 
     def test_names_and_the_rule_of_a_pass(self):
         self.assertEqual(checks.names(), list(checks.CHECKS))
-        self.assertEqual(len(checks.CHECKS), 7)
+        self.assertEqual(len(checks.CHECKS), 8)  # six of NIR-1–3, the snapshot, the protocol of semester 4
+        self.assertEqual(list(checks.CHECKS)[-1], "nir4_protocol")
         self.assertEqual(checks.names(["snapshot", "nir1_core"]), ["nir1_core", "snapshot"])  # the fixed order
         for wrong in (["nothing"], ["nir1_core", "nir1_core"]):
             with self.assertRaises(checks.ChecksError):
@@ -167,7 +168,7 @@ class PageTest(unittest.TestCase):
     def test_checks_on_the_page(self):
         page = self.client.get("/integrity").text
         self.assertIn('<a href="/integrity" class="current">Целостность</a>', page)
-        self.assertEqual(page.count("не запускалась"), 7)
+        self.assertEqual(page.count("не запускалась"), 8)
         for name, (title, arguments, _) in checks.CHECKS.items():
             self.assertIn(f"<code>{name}</code>", page)
             self.assertIn("python " + " ".join(arguments), page)
@@ -185,7 +186,7 @@ class PageTest(unittest.TestCase):
         self.queue.tick()
         page = self.client.get("/integrity").text
         self.assertIn("✓ intact", page)
-        self.assertEqual(page.count("не запускалась"), 6)
+        self.assertEqual(page.count("не запускалась"), 7)
         self.assertNotIn("every 2s", self.client.get("/integrity/checks").text)
         listing = self.client.get("/runs/jobs").text
         self.assertIn("проверки", listing)

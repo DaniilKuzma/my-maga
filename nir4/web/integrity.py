@@ -1,6 +1,7 @@
 """The page «Целостность» (PLAN_NIR4.md, Задача 19; research/NIR4.md §23).
 
-The six checks of NIR-1–3 and the test of the snapshot: their newest results (nir4/checks.py, the result files of the
+The eight checks — the six of NIR-1–3, the test of the snapshot and the check of the protocol of semester 4 (Задача 23):
+their newest results (nir4/checks.py, the result files of the
 jobs under outputs/nir4/logs/checks/) and a button that queues a job of the kind `checks` — the page itself runs
 nothing. The manifests of NIR-1–3 and of semester 4 (research/*_manifest.json; research/nir4_manifest.json appears
 with the protocol of Задача 22), their journals — addenda by kind, the patches of the frozen core (post_freeze_patches
@@ -163,8 +164,8 @@ def router(queue, templates):
             job = queue.submit(None, kind="checks")
         except jobs_module.JobError as error:
             return templates.TemplateResponse(request, "_notice.html", {"error": str(error)})
-        return templates.TemplateResponse(request, "_notice.html",
-                                          {"message": f"задача {job['id']} поставлена: шесть проверок и тест снимка"},
+        message = f"задача {job['id']} поставлена: шесть проверок НИР-1–3, тест снимка и сверка протокола семестра 4"
+        return templates.TemplateResponse(request, "_notice.html", {"message": message},
                                           headers={"HX-Trigger": "jobs-changed"})
 
     @routes.get("/integrity/document", response_class=HTMLResponse)

@@ -56,3 +56,7 @@ outputs/nir4/**/minimizations.jsonl
 outputs/nir4/**/minimal_states.jsonl
 outputs/nir4/detectors/dev/
 outputs/nir4/detectors/eval/
+# Семестр 4, Задача 23: корни двойников командной строки (протокол §4, addenda protocol_deviation «twins»): копия кэша
+# предсказаний новой модели и пакеты разбора, совпадающие с пакетами прогонов через интерфейс
+outputs/nir4/eval/cli/*/outputs/nir4/cache/
+outputs/nir4/eval/cli/**/packet/
