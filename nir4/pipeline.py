@@ -32,6 +32,7 @@ from __future__ import annotations
 from collections import Counter
 from contextlib import chdir
 from datetime import datetime, timezone
+import gc
 import json
 import os
 from pathlib import Path
@@ -150,6 +151,58 @@ def require_gpu(s, minimum=MIN_FREE_VRAM_MIB):
     return state
 
 
+# One loaded reader per process (decision of the user 07.10.2026, research/NIR4.md §30): the stages of one invocation
+# (test on the sources and on the suite, search, minimize) share it. Before, every lazy reader loaded its own copy of
+# the model, and the check of the card before the second load counted the memory of this very process (§27). The
+# check now runs before the one load; a reader of another kind or model replaces the loaded one, released first.
+LOADED = {}
+
+
+def release_reader():
+    """Drop the reader loaded in this process and return its memory to the card."""
+    if not LOADED:
+        return
+    LOADED.clear()
+    gc.collect()
+    try:
+        import torch
+    except ImportError:
+        return
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+
+def process_reader(s, kind, stage, rows=()):
+    """A lazy reader of the model of `s` for `stage`: on the first pair it must answer, the reader already loaded in
+    this process if it is of the same model, kind and device (Stage.note_reused_reader); otherwise the loaded one is
+    released, the card checked (Stage.check_gpu) and the model loaded. The stub (no GPU; its answers depend on the rows
+    of the corpus) is loaded for every reader, as before."""
+    key = (s["model"], kind, s["device"])
+
+    def load():
+        if not registry.needs_gpu(s["model"]):
+            stage.check_gpu()
+            return registry.make_reader(s["model"], kind, s["device"], rows)
+        if key in LOADED:
+            stage.note_reused_reader()
+            return LOADED[key]
+        release_reader()
+        stage.check_gpu()
+        LOADED[key] = registry.make_reader(s["model"], kind, s["device"], rows)
+        return LOADED[key]
+
+    return registry.LazyReader(load)
+
+
+def oracle_of(s, run, stage, rows=()):
+    """registry.oracle with the reader of process_reader (the NIR-3 adapter): the oracle of NIR-3 for the stages search
+    and minimize, its cache under the prediction cache of the run."""
+    from nir3 import oracle as nir3_oracle
+    reader = process_reader(s, "nir3", stage, rows)
+    return nir3_oracle.Oracle(s["model"], s["device"], cache_dir=run.cache, reader=reader,
+                              identity=registry.oracle_identity(s["model"]))
+
+
 class Run:
     """One run: normalized settings, its directory under `root` (the project unless tests give another one)."""
 
@@ -253,6 +306,14 @@ class Stage:
         """require_gpu right before the model is loaded (never for answers from the cache); the state of the card goes
         into the manifest (gpu_before)."""
         self.manifest["gpu_before"] = require_gpu(self.run.settings, self.run.min_free_vram_mib)
+        self.write()
+
+    def note_reused_reader(self):
+        """The stage answers with the reader this process has already loaded (process_reader): the state of the card
+        is recorded without the requirement — its memory includes the loaded model itself."""
+        s = self.run.settings
+        self.manifest["gpu_before"] = gpu_state() if registry.needs_gpu(s["model"]) and s["device"] == "cuda" else None
+        self.manifest["reader_reused"] = True
         self.write()
 
     def elapsed(self):
@@ -600,8 +661,7 @@ def test(run):
         suite.write(tests, summary, stage.dir)
     built = json.loads((stage.dir / "suite.json").read_text(encoding="utf8"))
     rows = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()
-    factory = lambda: registry.LazyReader(  # noqa: E731
-        lambda: registry.make_reader(s["model"], s["reader"], s["device"], rows), stage.check_gpu).get()
+    factory = lambda: process_reader(s, s["reader"], stage, rows).get()  # noqa: E731
     source_input = generated.dir / "input.jsonl"
     source_pairs = len(pairs_of(source_input, "sources"))
     suite_pairs = len(pairs_of(stage.dir / "suite.jsonl", "suite")) if built["tests"] else 0
@@ -723,7 +783,7 @@ def search_stage(run):
     keep_lines(spaces_path, lambda r: r["input_index"] in done)
     excluded = registry.excluded_contexts(s["model"], s["corpus"])
     sources = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()  # the stub needs them
-    model_oracle = registry.oracle(s["model"], s["device"], run.cache, sources, before_load=stage.check_gpu)
+    model_oracle = oracle_of(s, run, stage, sources)
     parse, second = engines(s)
     pending = [(i, row) for i, row in rows if i not in done]
     with states_path.open("a", encoding="utf8") as out_states, spaces_path.open("a", encoding="utf8") as out_spaces, \
@@ -823,8 +883,7 @@ def minimize_stage(run):
     done = nir3_eval.done_minimized(out)
     rows = dict(enumerate(registry.rows_of(s["corpus"])))
     excluded = registry.excluded_contexts(s["model"], s["corpus"])
-    model_oracle = registry.oracle(s["model"], s["device"], run.cache, list(rows.values()),
-                                   before_load=stage.check_gpu)
+    model_oracle = oracle_of(s, run, stage, list(rows.values()))
     parse, second = engines(s)
     pending = [(i, records) for i, records in questions if i not in done]
     with out_states.open("a", encoding="utf8") as states_out, out.open("a", encoding="utf8") as lines_out:

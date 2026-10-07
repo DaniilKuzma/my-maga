@@ -1999,6 +1999,60 @@
    "decided_before_the_labels": false,
    "task": "Задача 24",
    "recorded_at_utc": "2026-10-07T14:23:02.606425+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 25",
+   "recorded_at_utc": "2026-10-07T17:33:42.381805+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "1ed72ef5ffd81de2929a54c99887c98492556a46c46bf0cb0d1e5bd5d8c16321",
+   "reason": "one loaded reader per process (decision of the user 07.10.2026): the stages test, search and minimize of one invocation share the reader of the model instead of loading it again; the card is checked only before the one load, a reader of another kind or model replaces the loaded one after its release. Before, the check before the second load counted the memory of this very process (research/NIR4.md §27). The records of the runs of Задача 23 are not recomputed: their stage manifests keep the previous code hash, which this entry names as frozen_sha256"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 25",
+   "recorded_at_utc": "2026-10-07T17:40:54.041581+00:00",
+   "path": "scripts/nir4_install_check.py",
+   "frozen_sha256": "035bfdda7fe818358a2e1316161360856f81dc002fca432309f02995d9f02f29",
+   "revised_sha256": "1f961ffb5140eaf407b9e02dffd104a81cd2b64c2b9f339b3e0b9c2fceff89ea",
+   "reason": "option --result: the check of the clean installation of Задача 25 writes outputs/nir4/handover/clean_install.json, because outputs/nir4/clean_install.json of Задача 20 is a frozen basis of the protocol of semester 4 (research/nir4_protocol.md §10); the default is unchanged"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 25",
+   "recorded_at_utc": "2026-10-07T17:40:54.423442+00:00",
+   "path": "scripts/nir4_snapshot.py",
+   "frozen_sha256": null,
+   "revised_sha256": "04c1410d151aeaf9fcbfbe30e1804d329142baad57db789bb18c1768d6e7b079",
+   "reason": "new script: the verification snapshot of semester 4 (research/verification.json): the unittest suite, the eight checks, the checks of the frozen protocols with the weights, the hashes of documents, code, data and results of outputs/nir4/; the snapshot of NIR-3 archived once in history_2026_10_04_nir3"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 25",
+   "recorded_at_utc": "2026-10-07T17:40:54.774973+00:00",
+   "path": "nir4/checks.py",
+   "frozen_sha256": "65e3caaf1af5c8afe24010e61790f603bfbd78c383b93f1162e69a50da1ac045",
+   "revised_sha256": "59cf582359b325ce7ced6b21a34a6af829179798cb9d2be166e82b0230c683bf",
+   "reason": "the check snapshot runs the two tests of research/verification.json: tests.test_nir3_snapshot (the snapshot of NIR-3, kept in its history since Задача 25) and tests.test_nir4_snapshot (the snapshot of semester 4); still eight checks"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 25",
+   "recorded_at_utc": "2026-10-07T17:40:55.138913+00:00",
+   "path": "nir4/web/templates/integrity.html",
+   "frozen_sha256": "188513c6c4103d3e3c3e76462011f5b0d280a5d35f543308c96213e13b34a547",
+   "revised_sha256": "c18edafd88656182b8603725fdf62f19446c7fc1594811d52ed6df51ba081d9a",
+   "reason": "the page names the phase of the snapshot instead of «Новый снимок — Задача 25»"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 25",
+   "recorded_at_utc": "2026-10-07T18:39:54.564896+00:00",
+   "path": "scripts/nir4_snapshot.py",
+   "frozen_sha256": null,
+   "revised_sha256": "4e18aacb1073608417672becee254edcf6417453dab77d4afceff8fdea28fa15",
+   "reason": "errors=replace when reading the output of the subprocesses: the stdout of the unittest run holds a line in the code page of the console (the log of the test server), and its reader thread raised UnicodeDecodeError (harmless: that stdout is not used; the snapshot written before is unchanged)"
   }
  ]
 }

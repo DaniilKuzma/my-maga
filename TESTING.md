@@ -15,7 +15,7 @@ python -m venv .venv
 .venv\Scripts\python.exe scripts/nir2_models.py download    # веса моделей в .cache/nir2_models, хеши сверяются с outputs/nir2/models/*/model.json
 ```
 
-`-X utf8` обязателен: в файлах зависимостей комментарии по-русски в UTF-8, а pip 23.2.1 без режима UTF-8 читает их в кодировке локали Windows (cp1251) и останавливается с `UnicodeDecodeError` (найдено проверкой чистой установки, `scripts/nir4_install_check.py`, Задача 20 семестра 4). Проверка установки с нуля: `python scripts/nir4_install_check.py check` (результат — `outputs/nir4/clean_install.json`).
+`-X utf8` обязателен: в файлах зависимостей комментарии по-русски в UTF-8, а pip 23.2.1 без режима UTF-8 читает их в кодировке локали Windows (cp1251) и останавливается с `UnicodeDecodeError` (найдено проверкой чистой установки, `scripts/nir4_install_check.py`, Задача 20 семестра 4). Проверка установки с нуля: `python scripts/nir4_install_check.py check` (результат — `outputs/nir4/clean_install.json`; проверка Задачи 25 — `--result outputs/nir4/handover/clean_install.json`, потому что файл Задачи 20 заморожен протоколом семестра 4).
 
 `requirements-qa.txt` ставит `torch==2.14.0+cu130` с индекса PyTorch, а также `transformers`, `sentencepiece` и `protobuf` с закреплёнными версиями. Модели генератора (Natasha) ставятся из `requirements-lock.txt`.
 
@@ -196,7 +196,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 
 # Задача 23: передача и снимок
 .venv\Scripts\python.exe scripts/nir3_eval.py handoff     # регрессионный набор правила регистра recase -> outputs/nir3/recase_regression.json
-.venv\Scripts\python.exe scripts/nir3_snapshot.py         # тесты, шесть проверок и хеши НИР-3 -> research/verification.json (снимок НИР-2 — в истории)
+.venv\Scripts\python.exe scripts/nir3_snapshot.py         # тесты, шесть проверок и хеши НИР-3 -> research/verification.json (снимок НИР-2 — в истории); с 07.10.2026 снимок НИР-3 в истории, а запуск поверх снимка семестра 4 останавливается
 
 # Сжатый кэш разборов (правило 8 PLAN_NIR3.md)
 .venv\Scripts\python.exe scripts/nir3_parse_cache.py migrate   # перенос несжатых записей НИР-1/НИР-2 в сжатые
@@ -240,7 +240,8 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir2_extension.py verify-data   # данные дополнения: intact
 .venv\Scripts\python.exe scripts/nir3_protocol.py verify       # заморозка главного эксперимента НИР-3: intact
 .venv\Scripts\python.exe scripts/nir2_snapshot.py            # снимок НИР-2 (главный эксперимент и дополнение); с 04.10.2026 он в истории verification.json, а запуск поверх снимка НИР-3 останавливается
-.venv\Scripts\python.exe scripts/nir3_snapshot.py            # снимок НИР-3: тесты, шесть проверок, хеши файлов -> research/verification.json
+.venv\Scripts\python.exe scripts/nir3_snapshot.py            # снимок НИР-3: тесты, шесть проверок, хеши файлов; с 07.10.2026 он в истории verification.json (history_2026_10_04_nir3), тест tests/test_nir3_snapshot.py сверяет его там
+.venv\Scripts\python.exe scripts/nir4_snapshot.py write      # снимок семестра 4: тесты, восемь проверок, проверки протоколов с весами, хеши -> research/verification.json (≈ 25 мин)
 .venv\Scripts\python.exe scripts/nir2_smoke.py run           # сквозной прогон на train-рангах 1–100, ресурсы
 .venv\Scripts\python.exe scripts/nir2_smoke.py pilot         # сверка с пилотом НИР-1 (mbert_squad1)
 .venv\Scripts\python.exe scripts/nir2_attachment.py dev      # детекторы привязки на dev-части
@@ -368,6 +369,14 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 
 ```powershell
 .venv\Scripts\python.exe scripts/nir4_protocol.py read                          # П1–П3 и описательное чтение -> outputs/nir4/eval/reading.json, addenda (reading)
+```
+
+Передача (Задача 25, `research/NIR4.md` §30): исправление проверки карты — один загруженный читатель на процесс (`nir4/pipeline.py`, тест `tests/test_nir4_cli.py::GpuTest::test_one_reader_per_process`); эталон демонстрационного прогона снят заново; чистая установка и снимок:
+
+```powershell
+.venv\Scripts\python.exe scripts/nir4_install_check.py reference                # эталон демонстрационного прогона после правки кода этапов
+.venv\Scripts\python.exe scripts/nir4_install_check.py check --result outputs/nir4/handover/clean_install.json   # ≈ 25 мин
+.venv\Scripts\python.exe scripts/nir4_snapshot.py write                         # тесты, восемь проверок, проверки с весами, хеши -> research/verification.json
 ```
 
 **Веб-интерфейс: руководство по запуску** (блок 5, `research/NIR4.md` §19–23). Сервер слушает только `127.0.0.1`; страницы не обращаются к внешним адресам — HTMX 2.0.4 и свои стили лежат в проекте (`nir4/web/static/`, хеш и лицензия HTMX — в `htmx.json`).

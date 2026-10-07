@@ -16,6 +16,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+from nir3 import oracle as nir3_oracle
 from nir4 import pipeline, registry, report, settings
 from scripts import nir4 as cli
 
@@ -217,6 +218,52 @@ class GpuTest(unittest.TestCase):
         reader.predict_with_signal([("Текст.", "Вопрос?")], [[("Текст", 0)]])
         reader.predict([("Текст.", "Вопрос?")])
         self.assertEqual((events, reader.loaded), (["check", "load"], True))
+
+    def test_one_reader_per_process(self):
+        """The defect of Задача 23 (research/NIR4.md §27, §30): after the first load less than the minimum is free,
+        because this very process holds the model. The next reader of the same kind does not load it again and does
+        not refuse; a reader of another kind releases the loaded one, then the card is checked and it is loaded."""
+        model = settings.normalize({**json.loads(DEMO.read_text(encoding="utf8")), "model": "mbert_squad1",
+                                    "device": "cuda"})
+        free = {"gpu": "x", "memory_used_mib": 8800, "memory_total_mib": 12282, "memory_free_mib": 3482,
+                "utilization_percent": 50, "driver": "1", "processes": 1}
+        held = {**free, "memory_used_mib": 11000, "memory_free_mib": 1282, "processes": 2}
+        card, loads = [free], []
+        release = pipeline.release_reader
+
+        def load(name, kind, device, rows):
+            loads.append(kind)
+            card[0] = held  # the process now holds the model
+            return registry.StubReader()
+
+        def release_and_free():
+            release()
+            card[0] = free
+
+        self.addCleanup(pipeline.release_reader)
+        with tempfile.TemporaryDirectory() as temp, mock.patch.object(registry, "make_reader", load), \
+                mock.patch.object(pipeline, "gpu_state", lambda: card[0]), \
+                mock.patch.object(pipeline, "release_reader", release_and_free):
+            run = pipeline.Run(model, temp).open()
+            stage = run.stage("test")
+            stage.begin({}, {})
+            first = pipeline.process_reader(model, "nir3", stage).get()  # the sources
+            self.assertEqual((loads, stage.manifest["gpu_before"]), (["nir3"], free))
+            with self.assertRaisesRegex(pipeline.PipelineError, "карта занята: свободно 1282"):
+                stage.check_gpu()  # what a second load used to meet
+            self.assertIs(pipeline.process_reader(model, "nir3", stage).get(), first)  # the suite
+            search = run.stage("search")
+            search.begin({}, {})
+            oracle = pipeline.oracle_of(model, run, search)
+            self.assertIsInstance(oracle, nir3_oracle.Oracle)
+            self.assertIs(pipeline.process_reader(model, "nir3", search).get(), first)
+            recorded = json.loads(search.path.read_text(encoding="utf8"))
+            self.assertEqual((recorded["gpu_before"], recorded["reader_reused"]), (held, True))
+            self.assertEqual(loads, ["nir3"])
+            other = pipeline.process_reader(model, "nir2", stage).get()  # another kind: the loaded one released
+            self.assertIsNot(other, first)
+            self.assertEqual((loads, list(pipeline.LOADED)), (["nir3", "nir2"], [("mbert_squad1", "nir2", "cuda")]))
+            self.assertEqual(stage.manifest["gpu_before"], free)
 
 
 @unittest.skipUnless(HAS_ENGINES, "natasha or ufal.udpipe not installed")

@@ -1,6 +1,6 @@
 """Clean installation of the complex (PLAN_NIR4.md, Задача 20; research/NIR4.md §24).
 
-  python scripts/nir4_install_check.py check [--workdir DIR] [--keep] [--tests all|nir4|none]
+  python scripts/nir4_install_check.py check [--workdir DIR] [--keep] [--tests all|nir4|none] [--result FILE]
   python scripts/nir4_install_check.py reference
 
 check:
@@ -15,8 +15,10 @@ check:
    new interpreter too);
 4. the demonstration run of the pipeline with the stub (nir4/data/demo_settings.json, every stage, a temporary root),
    its stage records compared with the stored reference nir4/data/demo_reference.json;
-5. the result — outputs/nir4/clean_install.json (with the SHA-256 of the three files of pins); the environment and
-   the temporary root are removed unless --keep.
+5. the result — outputs/nir4/clean_install.json (with the SHA-256 of the three files of pins), or the file of --result:
+   the check of Задача 25 writes outputs/nir4/handover/clean_install.json, because the file of Задача 20 is a frozen
+   basis of the protocol of semester 4 (research/nir4_protocol.md §10); the environment and the temporary root are
+   removed unless --keep.
 
 reference: the demonstration run in the working environment, written to nir4/data/demo_reference.json — for every
 stage up to read the hashes of its code and of its outputs. The code hashes tell whether the reference is current: a
@@ -47,6 +49,7 @@ from scripts.audit_sberquad import digest  # noqa: E402
 
 PINS = ("requirements-lock.txt", "requirements-qa.txt", "requirements-web.txt")
 RESULT = Path("outputs/nir4/clean_install.json")
+HANDOVER = Path("outputs/nir4/handover/clean_install.json")  # the check of Задача 25 (--result)
 REFERENCE = Path("nir4/data/demo_reference.json")
 DEMO = Path("nir4/data/demo_settings.json")
 STAGES = ("generate", "test", "search", "minimize", "packet", "read")  # report holds its time: not compared
@@ -214,7 +217,7 @@ def make_reference():
     return 0
 
 
-def check(workdir=None, keep=False, tests="all"):
+def check(workdir=None, keep=False, tests="all", result_path=RESULT):
     reference = json.loads((ROOT / REFERENCE).read_text(encoding="utf-8"))
     stale = stale_stages(reference)
     if stale:
@@ -243,7 +246,7 @@ def check(workdir=None, keep=False, tests="all"):
                                       "seconds": seconds, "tail": output[-TAIL:] if code else output[-600:]}
         print(f"установка: {'ok' if code == 0 else 'ошибка'} ({seconds} с)", flush=True)
         if code:
-            return finish(result, temp, keep)
+            return finish(result, temp, keep, result_path)
         code, output, seconds = run_logged([python, "-m", "pip", "check"], logs / "check.log", environment())
         result["steps"]["pip_check"] = {"ok": code == 0, "output": output.strip()[-TAIL:]}
         code, output, _ = run_logged([python, "-m", "pip", "freeze"], logs / "freeze.log", environment())
@@ -272,21 +275,21 @@ def check(workdir=None, keep=False, tests="all"):
                                    "tail": output[-TAIL:] if problems else None}
         print(f"демонстрационный прогон: {'совпал с эталоном' if not problems else '; '.join(problems)} "
               f"({seconds} с)", flush=True)
-        return finish(result, temp, keep)
+        return finish(result, temp, keep, result_path)
     except BaseException:
         if not keep:
             shutil.rmtree(temp, ignore_errors=True)
         raise
 
 
-def finish(result, temp, keep):
+def finish(result, temp, keep, result_path=RESULT):
     steps = result["steps"]
     result["ok"] = all(step.get("ok", step.get("equal", True)) for step in steps.values()) and \
         all(name in steps for name in ("venv", "install", "pip_check", "freeze", "demo"))
-    pipeline.write_atomic(ROOT / RESULT, pipeline.dump(result))
+    pipeline.write_atomic(ROOT / result_path, pipeline.dump(result))
     if not keep:
         shutil.rmtree(temp, ignore_errors=True)
-    print(f"итог: {'ok' if result['ok'] else 'есть ошибки'} -> {RESULT.as_posix()}")
+    print(f"итог: {'ok' if result['ok'] else 'есть ошибки'} -> {Path(result_path).as_posix()}")
     return 0 if result["ok"] else 1
 
 
@@ -306,11 +309,13 @@ def main(argv=None):
     run.add_argument("--workdir", help="где создать временный каталог (по умолчанию — системный)")
     run.add_argument("--keep", action="store_true", help="не удалять окружение и журналы")
     run.add_argument("--tests", choices=("all", "nir4", "none"), default="all", help="какие тесты запускать")
+    run.add_argument("--result", default=RESULT.as_posix(),
+                     help="файл результата относительно проекта (по умолчанию — outputs/nir4/clean_install.json)")
     commands.add_parser("reference", help="эталон демонстрационного прогона в рабочем окружении")
     args = cli.parse_args(argv)
     if args.command == "reference":
         return make_reference()
-    return check(args.workdir, args.keep, args.tests)
+    return check(args.workdir, args.keep, args.tests, Path(args.result))
 
 
 if __name__ == "__main__":

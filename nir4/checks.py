@@ -36,7 +36,10 @@ CHECKS = {  # name -> (what is checked, arguments of the interpreter, the expect
                                 "intact"),
     "nir2_extension_data": ("данные дополнения НИР-2", ("scripts/nir2_extension.py", "verify-data"), "intact"),
     "nir3_protocol": ("заморозка главного эксперимента НИР-3", ("scripts/nir3_protocol.py", "verify"), "intact"),
-    "snapshot": ("тест снимка research/verification.json", ("-m", "unittest", "tests.test_nir3_snapshot"), "OK"),
+    # since Задача 25 the test of the snapshot is the two tests of research/verification.json: that of NIR-3 (kept in
+    # its history) and that of semester 4 (scripts/nir4_snapshot.py)
+    "snapshot": ("тест снимка research/verification.json (НИР-3 и семестр 4)",
+                 ("-m", "unittest", "tests.test_nir3_snapshot", "tests.test_nir4_snapshot"), "OK"),
     "nir4_protocol": ("заморозка протокола проверки комплекса семестра 4", ("scripts/nir4_protocol.py", "verify"),
                       "intact"),
 }

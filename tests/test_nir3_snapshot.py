@@ -1,15 +1,19 @@
-"""Verification snapshot of NIR-3 (PLAN_NIR3.md, Задача 23; scripts/nir3_snapshot.py)."""
+"""Verification snapshot of NIR-3 (PLAN_NIR3.md, Задача 23; scripts/nir3_snapshot.py). Since the snapshot of semester 4
+(PLAN_NIR4.md, Задача 25; scripts/nir4_snapshot.py) it is kept in the history of research/verification.json and is
+checked there."""
 import json
 import os
 import unittest
 
-from scripts import nir2_snapshot, nir3_snapshot as snapshot
+from scripts import nir2_snapshot, nir3_snapshot as snapshot, nir4_snapshot
 from scripts.audit_sberquad import digest
 
 
 class SnapshotTest(unittest.TestCase):
     def setUp(self):
-        self.document = json.loads(snapshot.VERIFICATION.read_text(encoding="utf8"))
+        self.whole = json.loads(snapshot.VERIFICATION.read_text(encoding="utf8"))
+        self.archived = self.whole.get("phase") == nir4_snapshot.PHASE
+        self.document = self.whole[nir4_snapshot.ARCHIVE] if self.archived else self.whole
 
     def written(self):
         if self.document.get("phase") != snapshot.PHASE:
@@ -18,16 +22,16 @@ class SnapshotTest(unittest.TestCase):
     def test_history_is_kept(self):
         for key in ("clean_install", "history_2026_09_22", "history_2026_09_24_phase_a",
                     nir2_snapshot.ARCHIVE, nir2_snapshot.MAIN_ARCHIVE):
-            self.assertIn(key, self.document)
+            self.assertIn(key, self.whole)
         self.written()
-        archived = self.document[snapshot.ARCHIVE]
+        archived = self.whole[snapshot.ARCHIVE]
         self.assertEqual(archived["phase"], nir2_snapshot.PHASE)
         self.assertEqual(set(archived["checks"].values()), {"intact"})
         self.assertTrue(archived["tests"]["ok"])
 
     def test_results_of_nir2_did_not_change(self):
         self.written()
-        archived = self.document[snapshot.ARCHIVE]["files"]
+        archived = self.whole[snapshot.ARCHIVE]["files"]
         for path in nir2_snapshot.DATA + nir2_snapshot.RESULTS:
             self.assertEqual(digest((snapshot.ROOT / path).read_bytes()), archived[path], path)
 
@@ -36,7 +40,7 @@ class SnapshotTest(unittest.TestCase):
         addenda of the NIR-3 manifest after the snapshot was taken (the mechanism of verify; semester 4, PLAN_NIR4.md
         Задача 8 revised scripts/nir3_protocol.py this way)."""
         self.written()
-        if os.environ.get(snapshot.RUNNING):
+        if os.environ.get(snapshot.RUNNING) and not self.archived:
             self.skipTest("run by scripts/nir3_snapshot.py: the stored snapshot is being replaced")
         self.assertTrue(self.document["tests"]["ok"])
         self.assertEqual(self.document["tests"]["failed"], 0)

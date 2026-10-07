@@ -82,10 +82,11 @@ python -m nir4.web --port 8765 --root $env:TEMP\nir4-web
 ```powershell
 python scripts/nir4_install_check.py check
 python scripts/nir4_install_check.py check --tests nir4 --keep
+python scripts/nir4_install_check.py check --result outputs/nir4/handover/clean_install.json
 python scripts/nir4_install_check.py reference
 ```
 
-`check` — новое окружение во временном каталоге (`--workdir` — где), установка трёх файлов зависимостей, `pip check`, сверка `pip freeze` с закреплениями, тесты новым интерпретатором при скрытой карте (`--tests all|nir4|none`), демонстрационный прогон против эталона; итог — `outputs/nir4/clean_install.json`; `--keep` оставляет окружение. `reference` — заново снять эталон демонстрационного прогона `nir4/data/demo_reference.json` (после правки кода этапов).
+`check` — новое окружение во временном каталоге (`--workdir` — где), установка трёх файлов зависимостей, `pip check`, сверка `pip freeze` с закреплениями, тесты новым интерпретатором при скрытой карте (`--tests all|nir4|none`), демонстрационный прогон против эталона; итог — `outputs/nir4/clean_install.json` или файл `--result` (проверка Задачи 25 — `outputs/nir4/handover/clean_install.json`: файл Задачи 20 заморожен протоколом семестра 4); `--keep` оставляет окружение. `reference` — заново снять эталон демонстрационного прогона `nir4/data/demo_reference.json` (после правки кода этапов).
 
 ## Скрипты задач семестра (воспроизведение)
 
@@ -98,5 +99,6 @@ python scripts/nir4_install_check.py reference
 | `scripts/nir4_detectors.py` | `classes`, `dev`, `eval-frame`, `sample`, `reproduce`, `open-key`, `read` | детекторы риска: разработка, воспроизведение, выборка и чтение приёмки (задачи 9–13, §13–17) |
 | `scripts/nir4_minimize.py` | `prepare`, `interaction` | повторный вывод подцепочек R2 на цепочках НИР-3 (Задача 14, §18) |
 | `scripts/nir4_protocol.py` | `choice`, `model`, `baseline`, `settings`, `forecast`, `freeze`, `verify`, `revise`, `preflight`, `register`, `twin`, `equivalence`, `read` | протокол проверки комплекса: выбор и проверка новой модели, исходные числа НИР-3, файлы настроек прогонов, прогноз времени, заморозка и сверка (Задача 22, `research/nir4_protocol.md`, `NIR4.md` §26); до прогонов, регистрация прогонов, двойники и П4 (Задача 23, §27); чтение П1–П3 после разбора (Задача 24, §28) |
+| `scripts/nir4_snapshot.py` | `write` | снимок проверки `research/verification.json`: полный набор тестов, восемь проверок, проверки протоколов с весами моделей, хеши документов, кода, данных и результатов `outputs/nir4/`; снимок НИР-3 уходит в историю (Задача 25, §30) |
 
 Справка любой команды — `python scripts/<скрипт>.py <команда> --help`.

@@ -79,7 +79,14 @@ class ReferenceTest(unittest.TestCase):
 class ResultTest(unittest.TestCase):
     @unittest.skipIf(os.environ.get(check.RUNNING) == "1", "идёт проверка установки: её результат ещё пишется")
     def test_the_stored_clean_installation(self):
-        result = json.loads((ROOT / check.RESULT).read_text(encoding="utf-8"))
+        """The check of Задача 20 (a frozen basis of the protocol) and, once written, that of Задача 25."""
+        for path in (check.RESULT, check.HANDOVER):
+            if (ROOT / path).exists() or path == check.RESULT:
+                with self.subTest(path=path.as_posix()):
+                    self.stored(path)
+
+    def stored(self, path):
+        result = json.loads((ROOT / path).read_text(encoding="utf-8"))
         self.assertTrue(result["ok"])
         self.assertEqual(result["pins"], {f: digest((ROOT / f).read_bytes()) for f in check.PINS},
                          "файлы закреплений изменились: python scripts/nir4_install_check.py check")
