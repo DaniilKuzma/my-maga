@@ -1,0 +1,131 @@
+{
+ "schema": "nir4_model_check",
+ "task": "Задача 22",
+ "written_at_utc": "2026-10-07T09:26:15.602977+00:00",
+ "model": "xlmr_base_squad2",
+ "record": "outputs/nir4/models/xlmr_base_squad2/model.json",
+ "record_sha256": "4dfc13eb4803a2db5d730345980111136cdffbac6b31da11c4ce0cbd56d11185",
+ "hf_id": "deepset/xlm-roberta-base-squad2",
+ "revision": "a5fab9908c8d856e8c583fd41ba6d92444e46477",
+ "parameters": 277455108,
+ "files_equal_hub": {
+  "README.md": {
+   "kind": "git_blob_sha1",
+   "hub": "f259f1c45a0069fa1d9fa4631b2b526247a7d8d4",
+   "local": "f259f1c45a0069fa1d9fa4631b2b526247a7d8d4",
+   "equal": true
+  },
+  "config.json": {
+   "kind": "git_blob_sha1",
+   "hub": "29c05db048e20efaa873c18d0a321b8eafe0c2a9",
+   "local": "29c05db048e20efaa873c18d0a321b8eafe0c2a9",
+   "equal": true
+  },
+  "model.safetensors": {
+   "kind": "lfs_sha256",
+   "hub": "b3b3953828b8bc7794dc785ab29fb35d1efc988531633dd7bcf871728f883dd1",
+   "local": "b3b3953828b8bc7794dc785ab29fb35d1efc988531633dd7bcf871728f883dd1",
+   "equal": true
+  },
+  "sentencepiece.bpe.model": {
+   "kind": "lfs_sha256",
+   "hub": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+   "local": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+   "equal": true
+  },
+  "special_tokens_map.json": {
+   "kind": "git_blob_sha1",
+   "hub": "6cd1d9021e10d47aed59399af6b0e30312b46ca4",
+   "local": "6cd1d9021e10d47aed59399af6b0e30312b46ca4",
+   "equal": true
+  },
+  "tokenizer_config.json": {
+   "kind": "git_blob_sha1",
+   "hub": "716c99719ef143bc426aac25d0c843c52a1bac8f",
+   "local": "716c99719ef143bc426aac25d0c843c52a1bac8f",
+   "equal": true
+  }
+ },
+ "device": {
+  "device": "cuda",
+  "torch": "2.14.0+cu130",
+  "torch_cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "cudnn": 92400,
+  "driver": "610.62"
+ },
+ "gpu_before": {
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "memory_used_mib": 7994,
+  "memory_total_mib": 12282,
+  "memory_free_mib": 4288,
+  "utilization_percent": 50,
+  "driver": "610.62",
+  "processes": 24
+ },
+ "gpu_after": {
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "memory_used_mib": 9993,
+  "memory_total_mib": 12282,
+  "memory_free_mib": 2289,
+  "utilization_percent": 40,
+  "driver": "610.62",
+  "processes": 25
+ },
+ "load_seconds": 8.59,
+ "synthetic": [
+  {
+   "question": "В каком году родился Пушкин?",
+   "expected_part": "1799",
+   "answer": "1799",
+   "start": 32,
+   "end": 36,
+   "offsets_consistent": true,
+   "found": true,
+   "nir2_adapter_same_span": true
+  },
+  {
+   "question": "Куда поступил Пушкин в 1811 году?",
+   "expected_part": "лице",
+   "answer": "Царскосельский лицей",
+   "start": 78,
+   "end": 98,
+   "offsets_consistent": true,
+   "found": true,
+   "nir2_adapter_same_span": true
+  }
+ ],
+ "tokenizer": {
+  "reference": "xlmr_large_sberquad",
+  "checked": true,
+  "same_sentencepiece_file": true,
+  "pairs": 773,
+  "pairs_differing": 0,
+  "fast": true,
+  "warning": "transformers 5 warns of an «incorrect regex pattern» (Mistral) when it converts the tokenizer, as for xlmr_large_squad2 in research/NIR2.md §9: a false alarm of its heuristic, checked against tokenizer.json"
+ },
+ "timing": {
+  "input": "data/sberquad_val_dev.jsonl",
+  "seed": "nir2-timing-2026-09-27",
+  "questions": 100,
+  "batch_questions": 8,
+  "adapter": "nir3",
+  "seconds_per_question": 0.017,
+  "peak_vram_mib": 1180
+ },
+ "dev": {
+  "input": "data/sberquad_val_dev.jsonl",
+  "questions": 773,
+  "adapter": "nir3",
+  "batch_questions": 32,
+  "seconds": 9.0,
+  "em": 0.4269,
+  "f1": 0.7287,
+  "correct": 0.5964,
+  "empty_answers": 46,
+  "peak_vram_mib": 1468,
+  "note": "descriptive, development data (research/NIR2.md §6.2 for EM, F1 and «верно»)"
+ },
+ "fits_12_gb": true,
+ "fits_beside_other_load": true
+}

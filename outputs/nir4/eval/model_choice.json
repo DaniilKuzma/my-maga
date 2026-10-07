@@ -1,0 +1,1464 @@
+{
+ "schema": "nir4_model_choice",
+ "task": "Задача 22",
+ "written_at_utc": "2026-10-07T09:24:14.371271+00:00",
+ "conditions": {
+  "used": "a model (or a diagnostic model) of NIR-2 or NIR-3",
+  "not_russian": "the base model was not pretrained on Russian text (one language: English or Korean)",
+  "derived": "fine-tuned or distilled from a model of NIR-2 or NIR-3",
+  "sberquad_or_xquad": "fine-tuned on SberQuAD or XQuAD (by the card, its metadata or its base model)",
+  "no_data": "the card does not name the fine-tuning data",
+  "no_license": "no license in the metadata of the card (the license tag of Hugging Face)",
+  "not_safetensors": "weights only in a pickle format (pytorch_model.bin, tf_model.h5): loading would unpickle",
+  "custom_code": "needs code of the repository (trust_remote_code)"
+ },
+ "rule": "admissible: no condition failed; chosen: the admissible candidate with the most downloads on Hugging Face at the moment of the choice (the practical case: the model a user of the complex is most likely to test)",
+ "searches": [
+  "pipeline_tag=question-answering, filter=ru, by downloads (80)",
+  "pipeline_tag=question-answering, filter=multilingual, by downloads (80)",
+  "pipeline_tag=question-answering, by downloads (80)",
+  "pipeline_tag=question-answering, search: mmbert, eurobert, rembert, xlm-v, mdeberta, infoxlm, labse, tydi, mlqa, multilingual-e5, xlm-roberta-large-squad, rubert, sbert_large, ruRoberta, xlmr, bert-multi, distilbert-multi, multilingual (25 each)"
+ ],
+ "candidates": [
+  {
+   "model": "timpal0l/mdeberta-v3-base-squad2",
+   "failed": [
+    "used"
+   ],
+   "judged": [
+    "used"
+   ],
+   "admissible": false,
+   "note": "mdeberta_squad2 of NIR-2",
+   "hub": {
+    "sha": "08d6e89c7a6557f967db2e1021f7f640483400ed",
+    "downloads": 78855,
+    "last_modified": "2024-11-26 17:14:50+00:00",
+    "license": "mit",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": [
+     "microsoft/mdeberta-v3-base"
+    ],
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "added_tokens.json",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "deepset/xlm-roberta-large-squad2",
+   "failed": [
+    "used"
+   ],
+   "judged": [
+    "used"
+   ],
+   "admissible": false,
+   "note": "xlmr_large_squad2 of NIR-2",
+   "hub": {
+    "sha": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+    "downloads": 11612,
+    "last_modified": "2024-09-26 10:53:55+00:00",
+    "license": "cc-by-4.0",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "sentencepiece.bpe.model",
+     "special_tokens_map.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "salti/bert-base-multilingual-cased-finetuned-squad",
+   "failed": [
+    "used",
+    "no_license"
+   ],
+   "judged": [
+    "used"
+   ],
+   "admissible": false,
+   "note": "mbert_squad1 of NIR-2",
+   "hub": {
+    "sha": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+    "downloads": 137,
+    "last_modified": "2023-11-21 11:08:02+00:00",
+    "license": null,
+    "datasets": [
+     "squad",
+     "arcd",
+     "xquad"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "flax_model.msgpack",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tf_model.h5",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "mrm8488/bert-multi-cased-finedtuned-xquad-tydiqa-goldp",
+   "failed": [
+    "used",
+    "sberquad_or_xquad",
+    "no_license"
+   ],
+   "judged": [
+    "used",
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "mbert_tydiqa of NIR-2; base fine-tuned on XQuAD",
+   "hub": {
+    "sha": "6fac158b985c7799ceed04ace0f070ccafd052b1",
+    "downloads": 329,
+    "last_modified": "2023-03-22 23:24:53+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "eval_resuts.txt",
+     "flax_model.msgpack",
+     "model.safetensors",
+     "nbest_predictions_.json",
+     "predictions_.json",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru",
+   "failed": [
+    "used",
+    "sberquad_or_xquad",
+    "not_safetensors"
+   ],
+   "judged": [
+    "used",
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "xlmr_large_sberquad of NIR-2; SberQuAD",
+   "hub": {
+    "sha": "6cc14366f0cc95428a695d30594a93dd6935d800",
+    "downloads": 223,
+    "last_modified": "2022-07-19 15:33:20+00:00",
+    "license": "apache-2.0",
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "pytorch_model.bin",
+     "sentencepiece.bpe.model",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "MilyaShams/rubert-russian-qa-sberquad",
+   "failed": [
+    "used",
+    "sberquad_or_xquad"
+   ],
+   "judged": [
+    "used",
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "diagnostic model of NIR-2; SberQuAD",
+   "hub": {
+    "sha": "e91859a0f4e34ce2208074dd14b94d7c932614cf",
+    "downloads": 40,
+    "last_modified": "2024-10-04 14:58:31+00:00",
+    "license": "apache-2.0",
+    "datasets": [
+     "kuznetsoffandrey/sberquad"
+    ],
+    "base_model": [
+     "DeepPavlov/rubert-base-cased"
+    ],
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "Den4ikAI/rubert_large_squad_2",
+   "failed": [
+    "used",
+    "no_data",
+    "not_safetensors"
+   ],
+   "judged": [
+    "used",
+    "no_data"
+   ],
+   "admissible": false,
+   "note": "positive control of NIR-2 §9.1",
+   "hub": {
+    "sha": "05c8a6b571ddcc1f9c6c93a3f92f728211edb986",
+    "downloads": 68,
+    "last_modified": "2022-10-02 11:03:11+00:00",
+    "license": "mit",
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "added_tokens.json",
+     "config.json",
+     "nbest_predictions_.json",
+     "predictions_.json",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "ahotrod/electra_large_discriminator_squad2_512",
+   "failed": [
+    "not_russian",
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "English ELECTRA",
+   "hub": {
+    "sha": "fe230d41e74248eceb366a91e4f8572f358f201c",
+    "downloads": 498548,
+    "last_modified": "2020-12-11 21:31:42+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "electra_large_squad2_512.sh",
+     "nvidia-smi.png",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tensorboard_learning_rate.png",
+     "tensorboard_loss.png",
+     "tf_model.h5",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "deepset/roberta-base-squad2",
+   "failed": [
+    "not_russian"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "English RoBERTa",
+   "hub": {
+    "sha": "adc3b06f79f797d1c575d5479d6f5efe54a9e3b4",
+    "downloads": 486780,
+    "last_modified": "2024-09-24 15:48:47+00:00",
+    "license": "cc-by-4.0",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": [
+     "FacebookAI/roberta-base"
+    ],
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "flax_model.msgpack",
+     "merges.txt",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "rust_model.ot",
+     "special_tokens_map.json",
+     "tf_model.h5",
+     "tokenizer_config.json",
+     "vocab.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "deepset/bert-large-uncased-whole-word-masking-squad2",
+   "failed": [
+    "not_russian"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "English BERT",
+   "hub": {
+    "sha": "0a489d6caaf651c1983e8ecd8a418c7f65993d72",
+    "downloads": 203374,
+    "last_modified": "2024-09-24 15:54:10+00:00",
+    "license": "cc-by-4.0",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "added_tokens.json",
+     "config.json",
+     "flax_model.msgpack",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "saved_model.tar.gz",
+     "special_tokens_map.json",
+     "tf_model.h5",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "distilbert/distilbert-base-cased-distilled-squad",
+   "failed": [
+    "not_russian"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "English DistilBERT",
+   "hub": {
+    "sha": "564e9b582944a57a3e586bbb98fd6f0a4118db7f",
+    "downloads": 198893,
+    "last_modified": "2024-05-06 13:46:31+00:00",
+    "license": "apache-2.0",
+    "datasets": [
+     "squad"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "openvino_model.bin",
+     "openvino_model.xml",
+     "pytorch_model.bin",
+     "rust_model.ot",
+     "saved_model.tar.gz",
+     "tf_model.h5",
+     "tfjs.tar.gz",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "deepset/tinyroberta-squad2",
+   "failed": [
+    "not_russian"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "English RoBERTa",
+   "hub": {
+    "sha": "12b287c9df677e28b07f0a023850dba68c997dbf",
+    "downloads": 197882,
+    "last_modified": "2024-09-26 09:12:41+00:00",
+    "license": "cc-by-4.0",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "merges.txt",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "vocab.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "monologg/koelectra-small-v2-distilled-korquad-384",
+   "failed": [
+    "not_russian",
+    "no_license"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "Korean ELECTRA",
+   "hub": {
+    "sha": "256efd8763caf2d3936e141107f113e2ab51f653",
+    "downloads": 162178,
+    "last_modified": "2023-06-12 12:30:35+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "config.json",
+     "model.safetensors",
+     "model.tflite",
+     "model_8bits.tflite",
+     "model_fp16.tflite",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "monologg/koelectra-base-v3-finetuned-korquad",
+   "failed": [
+    "not_russian",
+    "no_license"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "Korean ELECTRA",
+   "hub": {
+    "sha": "ad4097ba1dc9904a22c3df71cafe6431e23f8914",
+    "downloads": 97145,
+    "last_modified": "2023-06-12 12:29:43+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "deepset/bert-base-cased-squad2",
+   "failed": [
+    "not_russian"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "English BERT",
+   "hub": {
+    "sha": "d378e310c8000d824954c1e76c943a0581b49f0c",
+    "downloads": 65110,
+    "last_modified": "2024-09-24 15:42:28+00:00",
+    "license": "cc-by-4.0",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "flax_model.msgpack",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "saved_model.tar.gz",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "tau/splinter-base",
+   "failed": [
+    "not_russian",
+    "not_safetensors"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "English Splinter",
+   "hub": {
+    "sha": "d6bc929405a27b7502bbab767f615c89b0e52373",
+    "downloads": 55583,
+    "last_modified": "2021-08-17 14:09:19+00:00",
+    "license": "apache-2.0",
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "google-bert/bert-large-cased-whole-word-masking-finetuned-squad",
+   "failed": [
+    "not_russian"
+   ],
+   "judged": [
+    "not_russian"
+   ],
+   "admissible": false,
+   "note": "English BERT",
+   "hub": {
+    "sha": "de462ace242f74c8c469e35697b4d3a47c77d084",
+    "downloads": 49911,
+    "last_modified": "2024-02-19 11:06:38+00:00",
+    "license": "apache-2.0",
+    "datasets": [
+     "bookcorpus",
+     "wikipedia"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "flax_model.msgpack",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "rust_model.ot",
+     "saved_model.tar.gz",
+     "tf_model.h5",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "deepset/xlm-roberta-base-squad2",
+   "failed": [],
+   "judged": [],
+   "admissible": true,
+   "note": "XLM-R base, SQuAD 2.0; in NIR-2 not taken for the limit of five models (the large one of the same publisher was), admissible",
+   "hub": {
+    "sha": "a5fab9908c8d856e8c583fd41ba6d92444e46477",
+    "downloads": 44640,
+    "last_modified": "2024-09-26 09:33:03+00:00",
+    "license": "cc-by-4.0",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "sentencepiece.bpe.model",
+     "special_tokens_map.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "deepset/xlm-roberta-base-squad2-distilled",
+   "failed": [
+    "derived"
+   ],
+   "judged": [
+    "derived"
+   ],
+   "admissible": false,
+   "note": "teacher deepset/xlm-roberta-large-squad2 (card)",
+   "hub": {
+    "sha": "c1bbfe57bc3335c37960a48c5628ba26d7e9e3b7",
+    "downloads": 2553,
+    "last_modified": "2024-09-26 10:51:58+00:00",
+    "license": "mit",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "sentencepiece.bpe.model",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "Shobhank-iiitdwd/Distilled-xlm-RoBERTa-base-squad2-QA",
+   "failed": [
+    "derived",
+    "not_safetensors"
+   ],
+   "judged": [
+    "derived"
+   ],
+   "admissible": false,
+   "note": "the card and the weight file size of deepset/xlm-roberta-base-squad2-distilled",
+   "hub": {
+    "sha": "6c6eeca0669536451074c02f0b15527a3c147b7f",
+    "downloads": 7,
+    "last_modified": "2022-12-27 12:21:19+00:00",
+    "license": "mit",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "index.gitattributes",
+     "pytorch_model.bin",
+     "sentencepiece.bpe.model",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "mrm8488/bert-multi-cased-finetuned-xquadv1",
+   "failed": [
+    "sberquad_or_xquad",
+    "no_license"
+   ],
+   "judged": [
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "XQuAD",
+   "hub": {
+    "sha": "610161fac355eac3e06ac622d376e178a948a5d0",
+    "downloads": 757,
+    "last_modified": "2023-03-19 09:03:39+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "flax_model.msgpack",
+     "model.safetensors",
+     "nbest_predictions_.json",
+     "predictions_.json",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "mrm8488/bert-multi-uncased-finetuned-xquadv1",
+   "failed": [
+    "sberquad_or_xquad",
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "XQuAD",
+   "hub": {
+    "sha": "8b382d045c4e64a3efef66f5e0962ff05bedc30a",
+    "downloads": 38,
+    "last_modified": "2021-05-20 00:31:20+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "flax_model.msgpack",
+     "nbest_predictions_.json",
+     "predictions_.json",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "mrm8488/distilbert-multi-finetuned-for-xqua-on-tydiqa",
+   "failed": [
+    "sberquad_or_xquad",
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "XQuAD",
+   "hub": {
+    "sha": "cac4cc86e68b6722812fa1627141489a5200cd87",
+    "downloads": 54,
+    "last_modified": "2020-12-11 21:53:48+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "nbest_predictions_.json",
+     "predictions_.json",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "alon-albalak/xlm-roberta-large-xquad",
+   "failed": [
+    "sberquad_or_xquad",
+    "no_license"
+   ],
+   "judged": [
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "XQuAD",
+   "hub": {
+    "sha": "cb6585154a139ce8505980f2233f798f9fa206ce",
+    "downloads": 361,
+    "last_modified": "2023-07-01 00:31:00+00:00",
+    "license": null,
+    "datasets": [
+     "xquad"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "sentencepiece.bpe.model",
+     "tokenizer.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "alon-albalak/xlm-roberta-base-xquad",
+   "failed": [
+    "sberquad_or_xquad",
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "XQuAD",
+   "hub": {
+    "sha": "309f3157de9312876bcd0d893af373c6fabec648",
+    "downloads": 140,
+    "last_modified": "2021-11-05 20:24:39+00:00",
+    "license": null,
+    "datasets": [
+     "xquad"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "pytorch_model.bin",
+     "sentencepiece.bpe.model",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "alon-albalak/bert-base-multilingual-xquad",
+   "failed": [
+    "sberquad_or_xquad",
+    "no_license"
+   ],
+   "judged": [
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "XQuAD",
+   "hub": {
+    "sha": "8731dd1ec1a87a6c2d4144fe402bd992ef702204",
+    "downloads": 85,
+    "last_modified": "2023-07-01 00:30:37+00:00",
+    "license": null,
+    "datasets": [
+     "xquad"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "Sindhu/rembert-squad2",
+   "failed": [
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [],
+   "admissible": false,
+   "note": "RemBERT, SQuAD 2.0",
+   "hub": {
+    "sha": "51a7532be77e3a279fc74e4cc891bac955ef1efc",
+    "downloads": 381,
+    "last_modified": "2022-01-30 18:35:08+00:00",
+    "license": null,
+    "datasets": [
+     "squad2"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "pytorch_model.bin",
+     "sentencepiece.model",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "deutsche-telekom/bert-multi-english-german-squad2",
+   "failed": [],
+   "judged": [],
+   "admissible": true,
+   "note": "mBERT, SQuAD 2.0 and German deQuAD 2.0, MIT",
+   "hub": {
+    "sha": "5111b462dee79e37b10425b7d5b4bd5eafa8e7fd",
+    "downloads": 85,
+    "last_modified": "2023-04-27 19:29:46+00:00",
+    "license": "mit",
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "gaussalgo/xlm-roberta-large_extractive-QA_en-cs",
+   "failed": [
+    "no_license"
+   ],
+   "judged": [],
+   "admissible": false,
+   "note": "XLM-R large, SQuAD 1.1 and Czech SQAD 3.0",
+   "hub": {
+    "sha": "24bff279e249728016f69b5abaa0a653ef3679d3",
+    "downloads": 49,
+    "last_modified": "2023-03-21 21:34:35+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "parse_czech_squad.py",
+     "pytorch_model.bin",
+     "sentencepiece.bpe.model",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "train_roberta_extractive_qa.py"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "GreenMap/xlm-roberta-large-qa-ru-product-specs",
+   "failed": [
+    "derived",
+    "sberquad_or_xquad"
+   ],
+   "judged": [
+    "derived",
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "base AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru (SberQuAD)",
+   "hub": {
+    "sha": "d4cb2ffd10833cbf863a4e5e2e2ab5be22fc62d2",
+    "downloads": 289,
+    "last_modified": "2026-04-24 08:47:31+00:00",
+    "license": "apache-2.0",
+    "datasets": null,
+    "base_model": [
+     "AlexKay/xlm-roberta-large-qa-multilingual-finedtuned-ru"
+    ],
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "sentencepiece.bpe.model",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "TatarNLPWorld/xlm-roberta-large-tatar-toponyms-qa",
+   "failed": [
+    "derived"
+   ],
+   "judged": [
+    "derived"
+   ],
+   "admissible": false,
+   "note": "fine-tuned from deepset/xlm-roberta-large-squad2",
+   "hub": {
+    "sha": "6eb38d03466028d133d268141f21705bb0df5c09",
+    "downloads": 16,
+    "last_modified": "2026-03-10 11:23:34+00:00",
+    "license": "cc-by-sa-4.0",
+    "datasets": [
+     "TatarNLPWorld/tatarstan-toponyms-qa",
+     "TatarNLPWorld/tatarstan-toponyms"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "abletobetable/mdeberta-ru-qa",
+   "failed": [
+    "derived",
+    "no_data",
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [
+    "derived",
+    "no_data"
+   ],
+   "admissible": false,
+   "note": "card links timpal0l/mdeberta-v3-base-squad2",
+   "hub": {
+    "sha": "007330ed58cc16ccfaec315b9d03e6f8f0ee8302",
+    "downloads": 15,
+    "last_modified": "2023-04-24 16:05:16+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     ".gitignore",
+     "README.md",
+     "config.json",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "abletobetable/deberta-ru-qa",
+   "failed": [
+    "no_data",
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [
+    "no_data"
+   ],
+   "admissible": false,
+   "note": "",
+   "hub": {
+    "sha": "606da961d070a39426f14e7be32eb0e82d162bc1",
+    "downloads": 14,
+    "last_modified": "2023-04-23 04:54:14+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "pytorch_model.bin"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "AndrewChar/model-QA-5-epoch-RU",
+   "failed": [
+    "sberquad_or_xquad",
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [
+    "sberquad_or_xquad"
+   ],
+   "admissible": false,
+   "note": "dataset: sberquad",
+   "hub": {
+    "sha": "f11caf9b13c71759fe68edab2114f46018ef4c97",
+    "downloads": 46,
+    "last_modified": "2022-11-29 19:36:19+00:00",
+    "license": null,
+    "datasets": [
+     "sberquad"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "special_tokens_map.json",
+     "tf_model.h5",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "saket12-hf/xlm-roberta-base-finetuned-squad2",
+   "failed": [],
+   "judged": [],
+   "admissible": true,
+   "note": "XLM-R base, SQuAD 2.0, MIT; the usage examples of the card name another model",
+   "hub": {
+    "sha": "841ba20fc066c5fce4a9816a3f82adbdee86b273",
+    "downloads": 27,
+    "last_modified": "2023-09-07 11:10:22+00:00",
+    "license": "mit",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": "xlm-roberta-base",
+    "files": [
+     ".gitattributes",
+     ".gitignore",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "runs/Aug03_21-29-03_79af820847ff/events.out.tfevents.1691098153.79af820847ff.199.0",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "training_args.bin"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "takehika/xlm-roberta-en-squadv2-qa",
+   "failed": [],
+   "judged": [],
+   "admissible": true,
+   "note": "XLM-R base, SQuAD 2.0, CC-BY-SA-4.0",
+   "hub": {
+    "sha": "66caf7e206d9391cab5cf31c059a1c76faf406fc",
+    "downloads": 10,
+    "last_modified": "2025-12-25 08:38:57+00:00",
+    "license": "cc-by-sa-4.0",
+    "datasets": [
+     "rajpurkar/squad_v2"
+    ],
+    "base_model": "xlm-roberta-base",
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "sjrhuschlee/mdeberta-v3-base-squad2",
+   "failed": [],
+   "judged": [],
+   "admissible": true,
+   "note": "mDeBERTa-v3 base, SQuAD 2.0, MIT",
+   "hub": {
+    "sha": "53ee43f0145b6a1f3a455b76ab8f922dc905eb6a",
+    "downloads": 34,
+    "last_modified": "2025-10-15 07:16:40+00:00",
+    "license": "mit",
+    "datasets": [
+     "squad_v2",
+     "squad"
+    ],
+    "base_model": [
+     "microsoft/mdeberta-v3-base"
+    ],
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "added_tokens.json",
+     "config.json",
+     "model.safetensors",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "spm.model",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "jidoren/mmbert-squad-v2",
+   "failed": [
+    "no_data",
+    "no_license"
+   ],
+   "judged": [
+    "no_data"
+   ],
+   "admissible": false,
+   "note": "mmBERT; the card is a usage snippet only",
+   "hub": {
+    "sha": "84dc8c55fe85327ef7ee537c322255f5244cfb16",
+    "downloads": 59,
+    "last_modified": "2026-09-15 15:22:42+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "model.safetensors",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": true
+   }
+  },
+  {
+   "model": "acul3/infoxlm-large-squad",
+   "failed": [
+    "no_data",
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [
+    "no_data"
+   ],
+   "admissible": false,
+   "note": "no card",
+   "hub": {
+    "sha": "46a7dd085e6d5b74918c2064e2b0eb97906db89d",
+    "downloads": 115,
+    "last_modified": "2022-06-22 23:44:33+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "config.json",
+     "pytorch_model.bin",
+     "sample_input.pkl",
+     "sentencepiece.bpe.model",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "sinequa/answer-finder-v1-L-multilingual",
+   "failed": [
+    "no_data",
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [
+    "no_data"
+   ],
+   "admissible": false,
+   "note": "English, French, German, Spanish",
+   "hub": {
+    "sha": "3910d9fa4885e0123c3537f4df6087c237f2dc5a",
+    "downloads": 219,
+    "last_modified": "2025-08-07 14:37:11+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "pytorch_model.bin",
+     "tokenizer.json"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "henryk/bert-base-multilingual-cased-finetuned-polish-squad2",
+   "failed": [
+    "no_license",
+    "not_safetensors"
+   ],
+   "judged": [],
+   "admissible": false,
+   "note": "mBERT, machine-translated Polish SQuAD 2.0",
+   "hub": {
+    "sha": "f4d5b523b23dbe9c3bc4741755832ef1451fe5ce",
+    "downloads": 41,
+    "last_modified": "2021-05-19 19:05:33+00:00",
+    "license": null,
+    "datasets": null,
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     "README.md",
+     "config.json",
+     "flax_model.msgpack",
+     "nbest_predictions_.json",
+     "null_odds_.json",
+     "predictions_.json",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "monakth/distilbert-base-multilingual-cased-finetuned-squad",
+   "failed": [
+    "not_safetensors"
+   ],
+   "judged": [],
+   "admissible": false,
+   "note": "DistilmBERT, SQuAD, Apache-2.0",
+   "hub": {
+    "sha": "fea0df574e2a88a8c1b592c008b4393f6dd64fcb",
+    "downloads": 107,
+    "last_modified": "2022-09-25 19:18:13+00:00",
+    "license": "apache-2.0",
+    "datasets": [
+     "squad"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     ".gitignore",
+     "README.md",
+     "config.json",
+     "pytorch_model.bin",
+     "runs/Sep25_16-02-39_d94f2042e25c/1664121813.3140664/events.out.tfevents.1664121813.d94f2042e25c.69.1",
+     "runs/Sep25_16-02-39_d94f2042e25c/events.out.tfevents.1664121813.d94f2042e25c.69.0",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  },
+  {
+   "model": "monakth/distilbert-base-multilingual-cased-squadv2",
+   "failed": [
+    "not_safetensors"
+   ],
+   "judged": [],
+   "admissible": false,
+   "note": "DistilmBERT, SQuAD 2.0, Apache-2.0",
+   "hub": {
+    "sha": "ff87d8e5ff6d513105633dfdf10eaf6d3050dfb5",
+    "downloads": 17,
+    "last_modified": "2022-11-14 00:24:33+00:00",
+    "license": "apache-2.0",
+    "datasets": [
+     "squad_v2"
+    ],
+    "base_model": null,
+    "files": [
+     ".gitattributes",
+     ".gitignore",
+     "README.md",
+     "config.json",
+     "pytorch_model.bin",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "training_args.bin",
+     "vocab.txt"
+    ],
+    "safetensors": false
+   }
+  }
+ ],
+ "admissible": [
+  "deepset/xlm-roberta-base-squad2",
+  "deutsche-telekom/bert-multi-english-german-squad2",
+  "sjrhuschlee/mdeberta-v3-base-squad2",
+  "saket12-hf/xlm-roberta-base-finetuned-squad2",
+  "takehika/xlm-roberta-en-squadv2-qa"
+ ],
+ "chosen": {
+  "model": "deepset/xlm-roberta-base-squad2",
+  "revision": "a5fab9908c8d856e8c583fd41ba6d92444e46477",
+  "registry_name": "xlmr_base_squad2",
+  "downloads": 44640
+ },
+ "fallback": {
+  "model": "mdeberta_ctrl_20261002",
+  "used": false
+ }
+}

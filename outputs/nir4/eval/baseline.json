@@ -1,0 +1,826 @@
+{
+ "schema": "nir4_baseline",
+ "task": "Задача 22",
+ "written_at_utc": "2026-10-07T09:26:57.379734+00:00",
+ "settings": {
+  "mode": "R1",
+  "strategy": "S1",
+  "budget": 16,
+  "profiles": [
+   "P-strict",
+   "P-base"
+  ],
+  "corpora": [
+   "sberquad_val_eval",
+   "xquad_ru"
+  ],
+  "models": {
+   "sberquad_val_eval": [
+    "mbert_squad1",
+    "xlmr_large_squad2",
+    "mdeberta_squad2",
+    "mbert_tydiqa",
+    "mdeberta_ctrl"
+   ],
+   "xquad_ru": [
+    "mbert_squad1",
+    "xlmr_large_squad2",
+    "mdeberta_squad2",
+    "xlmr_large_sberquad",
+    "mdeberta_ctrl"
+   ]
+  }
+ },
+ "sources": {
+  "outputs/nir3/eval/review/key.json": "f32b539883e607a2be9738130ad40dedcd7efb4afa01be46eaf2e07cfbe1682c",
+  "outputs/nir3/eval/review/labels.jsonl": "4b63533e7d5bed25548209d3cf44132b1053dbd2a333133c0e32dfe73a3ff730",
+  "outputs/nir3/eval/review/summary.json": "e1278b27e86c7a78e76687e90a853c43643fdb32239bf3665b230e2e28e94982",
+  "outputs/nir3/eval/review/reading.json": "8abcc13a9138ba6ef517c6707f8e5586f3bb47412b95ae6d79bece07ef45f642"
+ },
+ "rule": "states: the distinct minimal states of the violations that S1 found within the first 16 queries in R1 / profile (records of NIR-3, before the patch of the core); a label and the weight 1 / inclusion probability of the review of NIR-3 for the selected states; false alarm (lower): defective_move or source_defect, upper: plus ambiguous; per 100 questions: 100 x the weighted false alarms / the questions of the corpus (of the two corpora for two_corpora)",
+ "nir3_review_states": {
+  "sberquad_train_free": 1318,
+  "sberquad_val_eval": 385,
+  "xquad_ru": 328
+ },
+ "by_model": {
+  "sberquad_val_eval": {
+   "P-strict": {
+    "mbert_squad1": {
+     "states": 18,
+     "length_1": 17,
+     "labelled": 9,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 2,
+      "sound": 6
+     },
+     "share": {
+      "lower": 0.2356,
+      "upper": 0.3533
+     },
+     "per_100_questions": {
+      "lower": 0.13,
+      "upper": 0.195
+     },
+     "weighted": {
+      "labelled": 17.314,
+      "lower": 4.078,
+      "upper": 6.118
+     },
+     "searched": 666
+    },
+    "xlmr_large_squad2": {
+     "states": 36,
+     "length_1": 32,
+     "labelled": 14,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 1,
+      "sound": 12
+     },
+     "share": {
+      "lower": 0.0836,
+      "upper": 0.1672
+     },
+     "per_100_questions": {
+      "lower": 0.065,
+      "upper": 0.13
+     },
+     "weighted": {
+      "labelled": 24.392,
+      "lower": 2.039,
+      "upper": 4.078
+     },
+     "searched": 697
+    },
+    "mdeberta_squad2": {
+     "states": 15,
+     "length_1": 15,
+     "labelled": 8,
+     "labels": {
+      "ambiguous": 1,
+      "sound": 7
+     },
+     "share": {
+      "lower": 0.0,
+      "upper": 0.125
+     },
+     "per_100_questions": {
+      "lower": 0.0,
+      "upper": 0.065
+     },
+     "weighted": {
+      "labelled": 16.314,
+      "lower": 0,
+      "upper": 2.039
+     },
+     "searched": 719
+    },
+    "mbert_tydiqa": {
+     "states": 24,
+     "length_1": 23,
+     "labelled": 16,
+     "labels": {
+      "sound": 16
+     },
+     "share": {
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "per_100_questions": {
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "weighted": {
+      "labelled": 31.588,
+      "lower": 0,
+      "upper": 0
+     },
+     "searched": 600
+    },
+    "mdeberta_ctrl": {
+     "states": 14,
+     "length_1": 12,
+     "labelled": 11,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 1,
+      "sound": 9
+     },
+     "share": {
+      "lower": 0.1002,
+      "upper": 0.2004
+     },
+     "per_100_questions": {
+      "lower": 0.065,
+      "upper": 0.13
+     },
+     "weighted": {
+      "labelled": 20.353,
+      "lower": 2.039,
+      "upper": 4.078
+     },
+     "searched": 944
+    }
+   },
+   "P-base": {
+    "mbert_squad1": {
+     "states": 21,
+     "length_1": 20,
+     "labelled": 10,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 2,
+      "sound": 7
+     },
+     "share": {
+      "lower": 0.2107,
+      "upper": 0.3161
+     },
+     "per_100_questions": {
+      "lower": 0.13,
+      "upper": 0.195
+     },
+     "weighted": {
+      "labelled": 19.353,
+      "lower": 4.078,
+      "upper": 6.118
+     },
+     "searched": 750
+    },
+    "xlmr_large_squad2": {
+     "states": 48,
+     "length_1": 43,
+     "labelled": 19,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 1,
+      "sound": 17
+     },
+     "share": {
+      "lower": 0.0608,
+      "upper": 0.1216
+     },
+     "per_100_questions": {
+      "lower": 0.065,
+      "upper": 0.13
+     },
+     "weighted": {
+      "labelled": 33.549,
+      "lower": 2.039,
+      "upper": 4.078
+     },
+     "searched": 793
+    },
+    "mdeberta_squad2": {
+     "states": 18,
+     "length_1": 18,
+     "labelled": 9,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 1,
+      "sound": 7
+     },
+     "share": {
+      "lower": 0.1111,
+      "upper": 0.2222
+     },
+     "per_100_questions": {
+      "lower": 0.065,
+      "upper": 0.13
+     },
+     "weighted": {
+      "labelled": 18.353,
+      "lower": 2.039,
+      "upper": 4.078
+     },
+     "searched": 811
+    },
+    "mbert_tydiqa": {
+     "states": 29,
+     "length_1": 27,
+     "labelled": 19,
+     "labels": {
+      "sound": 19
+     },
+     "share": {
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "per_100_questions": {
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "weighted": {
+      "labelled": 36.667,
+      "lower": 0,
+      "upper": 0
+     },
+     "searched": 668
+    },
+    "mdeberta_ctrl": {
+     "states": 16,
+     "length_1": 14,
+     "labelled": 11,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 1,
+      "sound": 9
+     },
+     "share": {
+      "lower": 0.1002,
+      "upper": 0.2004
+     },
+     "per_100_questions": {
+      "lower": 0.065,
+      "upper": 0.13
+     },
+     "weighted": {
+      "labelled": 20.353,
+      "lower": 2.039,
+      "upper": 4.078
+     },
+     "searched": 1051
+    }
+   }
+  },
+  "xquad_ru": {
+   "P-strict": {
+    "mbert_squad1": {
+     "states": 29,
+     "length_1": 28,
+     "labelled": 22,
+     "labels": {
+      "defective_move": 1,
+      "sound": 21
+     },
+     "share": {
+      "lower": 0.0461,
+      "upper": 0.0461
+     },
+     "per_100_questions": {
+      "lower": 0.122,
+      "upper": 0.122
+     },
+     "weighted": {
+      "labelled": 31.471,
+      "lower": 1.451,
+      "upper": 1.451
+     },
+     "searched": 431
+    },
+    "xlmr_large_squad2": {
+     "states": 11,
+     "length_1": 11,
+     "labelled": 6,
+     "labels": {
+      "defective_move": 1,
+      "sound": 5
+     },
+     "share": {
+      "lower": 0.1667,
+      "upper": 0.1667
+     },
+     "per_100_questions": {
+      "lower": 0.122,
+      "upper": 0.122
+     },
+     "weighted": {
+      "labelled": 8.706,
+      "lower": 1.451,
+      "upper": 1.451
+     },
+     "searched": 451
+    },
+    "mdeberta_squad2": {
+     "states": 13,
+     "length_1": 13,
+     "labelled": 8,
+     "labels": {
+      "defective_move": 1,
+      "sound": 7
+     },
+     "share": {
+      "lower": 0.125,
+      "upper": 0.125
+     },
+     "per_100_questions": {
+      "lower": 0.122,
+      "upper": 0.122
+     },
+     "weighted": {
+      "labelled": 11.608,
+      "lower": 1.451,
+      "upper": 1.451
+     },
+     "searched": 424
+    },
+    "xlmr_large_sberquad": {
+     "states": 11,
+     "length_1": 11,
+     "labelled": 8,
+     "labels": {
+      "sound": 8
+     },
+     "share": {
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "per_100_questions": {
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "weighted": {
+      "labelled": 11.608,
+      "lower": 0,
+      "upper": 0
+     },
+     "searched": 407
+    },
+    "mdeberta_ctrl": {
+     "states": 13,
+     "length_1": 9,
+     "labelled": 11,
+     "labels": {
+      "defective_move": 3,
+      "sound": 8
+     },
+     "share": {
+      "lower": 0.2756,
+      "upper": 0.2756
+     },
+     "per_100_questions": {
+      "lower": 0.328,
+      "upper": 0.328
+     },
+     "weighted": {
+      "labelled": 14.157,
+      "lower": 3.902,
+      "upper": 3.902
+     },
+     "searched": 383
+    }
+   },
+   "P-base": {
+    "mbert_squad1": {
+     "states": 30,
+     "length_1": 29,
+     "labelled": 23,
+     "labels": {
+      "defective_move": 1,
+      "sound": 22
+     },
+     "share": {
+      "lower": 0.0441,
+      "upper": 0.0441
+     },
+     "per_100_questions": {
+      "lower": 0.122,
+      "upper": 0.122
+     },
+     "weighted": {
+      "labelled": 32.922,
+      "lower": 1.451,
+      "upper": 1.451
+     },
+     "searched": 454
+    },
+    "xlmr_large_squad2": {
+     "states": 16,
+     "length_1": 14,
+     "labelled": 9,
+     "labels": {
+      "defective_move": 2,
+      "sound": 7
+     },
+     "share": {
+      "lower": 0.2387,
+      "upper": 0.2387
+     },
+     "per_100_questions": {
+      "lower": 0.244,
+      "upper": 0.244
+     },
+     "weighted": {
+      "labelled": 12.157,
+      "lower": 2.902,
+      "upper": 2.902
+     },
+     "searched": 475
+    },
+    "mdeberta_squad2": {
+     "states": 14,
+     "length_1": 13,
+     "labelled": 9,
+     "labels": {
+      "defective_move": 1,
+      "sound": 8
+     },
+     "share": {
+      "lower": 0.1151,
+      "upper": 0.1151
+     },
+     "per_100_questions": {
+      "lower": 0.122,
+      "upper": 0.122
+     },
+     "weighted": {
+      "labelled": 12.608,
+      "lower": 1.451,
+      "upper": 1.451
+     },
+     "searched": 446
+    },
+    "xlmr_large_sberquad": {
+     "states": 11,
+     "length_1": 11,
+     "labelled": 8,
+     "labels": {
+      "sound": 8
+     },
+     "share": {
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "per_100_questions": {
+      "lower": 0.0,
+      "upper": 0.0
+     },
+     "weighted": {
+      "labelled": 11.608,
+      "lower": 0,
+      "upper": 0
+     },
+     "searched": 428
+    },
+    "mdeberta_ctrl": {
+     "states": 15,
+     "length_1": 10,
+     "labelled": 12,
+     "labels": {
+      "defective_move": 3,
+      "sound": 9
+     },
+     "share": {
+      "lower": 0.2574,
+      "upper": 0.2574
+     },
+     "per_100_questions": {
+      "lower": 0.328,
+      "upper": 0.328
+     },
+     "weighted": {
+      "labelled": 15.157,
+      "lower": 3.902,
+      "upper": 3.902
+     },
+     "searched": 410
+    }
+   }
+  }
+ },
+ "pooled": {
+  "sberquad_val_eval": {
+   "P-strict": {
+    "observations_state_model": 58,
+    "distinct_states": 92,
+    "share_lower": 0.0742,
+    "union": {
+     "states": 92,
+     "length_1": 84,
+     "labelled": 51,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 4,
+      "sound": 46
+     },
+     "share": {
+      "lower": 0.0852,
+      "upper": 0.1066
+     },
+     "per_100_questions": {
+      "lower": 0.26,
+      "upper": 0.325
+     },
+     "weighted": {
+      "labelled": 95.686,
+      "lower": 8.157,
+      "upper": 10.196
+     }
+    }
+   },
+   "P-base": {
+    "observations_state_model": 68,
+    "distinct_states": 110,
+    "share_lower": 0.0795,
+    "union": {
+     "states": 110,
+     "length_1": 100,
+     "labelled": 60,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 5,
+      "sound": 54
+     },
+     "share": {
+      "lower": 0.0911,
+      "upper": 0.1093
+     },
+     "per_100_questions": {
+      "lower": 0.325,
+      "upper": 0.39
+     },
+     "weighted": {
+      "labelled": 111.961,
+      "lower": 10.196,
+      "upper": 12.235
+     }
+    }
+   }
+  },
+  "xquad_ru": {
+   "P-strict": {
+    "observations_state_model": 55,
+    "distinct_states": 69,
+    "share_lower": 0.1064,
+    "union": {
+     "states": 69,
+     "length_1": 64,
+     "labelled": 49,
+     "labels": {
+      "defective_move": 4,
+      "sound": 45
+     },
+     "share": {
+      "lower": 0.0778,
+      "upper": 0.0778
+     },
+     "per_100_questions": {
+      "lower": 0.45,
+      "upper": 0.45
+     },
+     "weighted": {
+      "labelled": 68.843,
+      "lower": 5.353,
+      "upper": 5.353
+     }
+    }
+   },
+   "P-base": {
+    "observations_state_model": 61,
+    "distinct_states": 78,
+    "share_lower": 0.1149,
+    "union": {
+     "states": 78,
+     "length_1": 69,
+     "labelled": 55,
+     "labels": {
+      "defective_move": 5,
+      "sound": 50
+     },
+     "share": {
+      "lower": 0.0898,
+      "upper": 0.0898
+     },
+     "per_100_questions": {
+      "lower": 0.572,
+      "upper": 0.572
+     },
+     "weighted": {
+      "labelled": 75.745,
+      "lower": 6.804,
+      "upper": 6.804
+     }
+    }
+   }
+  }
+ },
+ "two_corpora": {
+  "questions": 4329,
+  "models": [
+   "mbert_squad1",
+   "xlmr_large_squad2",
+   "mdeberta_squad2",
+   "mdeberta_ctrl"
+  ],
+  "by_profile": {
+   "P-strict": {
+    "mbert_squad1": {
+     "states": 47,
+     "labelled": 31,
+     "share": {
+      "lower": 0.1133,
+      "upper": 0.1552
+     },
+     "per_100_questions": {
+      "lower": 0.128,
+      "upper": 0.175
+     }
+    },
+    "xlmr_large_squad2": {
+     "states": 47,
+     "labelled": 20,
+     "share": {
+      "lower": 0.1054,
+      "upper": 0.167
+     },
+     "per_100_questions": {
+      "lower": 0.081,
+      "upper": 0.128
+     }
+    },
+    "mdeberta_squad2": {
+     "states": 28,
+     "labelled": 16,
+     "share": {
+      "lower": 0.052,
+      "upper": 0.125
+     },
+     "per_100_questions": {
+      "lower": 0.034,
+      "upper": 0.081
+     }
+    },
+    "mdeberta_ctrl": {
+     "states": 27,
+     "labelled": 22,
+     "share": {
+      "lower": 0.1722,
+      "upper": 0.2312
+     },
+     "per_100_questions": {
+      "lower": 0.137,
+      "upper": 0.184
+     }
+    }
+   },
+   "P-base": {
+    "mbert_squad1": {
+     "states": 51,
+     "labelled": 33,
+     "share": {
+      "lower": 0.1058,
+      "upper": 0.1448
+     },
+     "per_100_questions": {
+      "lower": 0.128,
+      "upper": 0.175
+     }
+    },
+    "xlmr_large_squad2": {
+     "states": 64,
+     "labelled": 28,
+     "share": {
+      "lower": 0.1081,
+      "upper": 0.1527
+     },
+     "per_100_questions": {
+      "lower": 0.114,
+      "upper": 0.161
+     }
+    },
+    "mdeberta_squad2": {
+     "states": 32,
+     "labelled": 18,
+     "share": {
+      "lower": 0.1127,
+      "upper": 0.1786
+     },
+     "per_100_questions": {
+      "lower": 0.081,
+      "upper": 0.128
+     }
+    },
+    "mdeberta_ctrl": {
+     "states": 31,
+     "labelled": 23,
+     "share": {
+      "lower": 0.1673,
+      "upper": 0.2247
+     },
+     "per_100_questions": {
+      "lower": 0.137,
+      "upper": 0.184
+     }
+    }
+   }
+  }
+ },
+ "nir3_published": {
+  "per_100_questions": {
+   "P-strict": {
+    "lower": 0.298,
+    "upper": 0.312,
+    "states": 247
+   },
+   "P-base": {
+    "lower": 0.629,
+    "upper": 0.643,
+    "states": 303
+   }
+  },
+  "questions": 14757,
+  "p_strict_minus_p_base": {
+   "lower": {
+    "a": {
+     "value": 0.1156,
+     "n": 1459,
+     "events": 168.64705756175164,
+     "ci95": [
+      0.0695,
+      0.1703
+     ]
+    },
+    "b": {
+     "value": 0.072,
+     "n": 1213,
+     "events": 87.35294294350649,
+     "ci95": [
+      0.0322,
+      0.121
+     ]
+    },
+    "difference": {
+     "value": -0.0436,
+     "ci95": [
+      -0.0788,
+      -0.0144
+     ]
+    }
+   },
+   "upper": {
+    "a": {
+     "value": 0.1268,
+     "n": 1459,
+     "events": 184.96077025687893,
+     "ci95": [
+      0.0772,
+      0.1857
+     ]
+    },
+    "b": {
+     "value": 0.0855,
+     "n": 1213,
+     "events": 103.66665563863378,
+     "ci95": [
+      0.0403,
+      0.1416
+     ]
+    },
+    "difference": {
+     "value": -0.0413,
+     "ci95": [
+      -0.0768,
+      -0.0122
+     ]
+    }
+   },
+   "observations": [
+    586,
+    483
+   ],
+   "verdict": "below_0"
+  }
+ }
+}

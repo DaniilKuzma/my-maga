@@ -1,0 +1,245 @@
+"""Protocol of the check of the complex (PLAN_NIR4.md, Задача 22; research/nir4_protocol.md, scripts/nir4_protocol.py):
+the freeze and its verification, the settings files of the runs, the choice and the check of the new model, its place
+in the registry, the numbers of NIR-3 at the settings of the protocol and the numbers the protocol text quotes."""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from nir2 import models
+from nir4 import registry, settings
+from scripts import nir4_protocol as protocol
+from scripts.audit_sberquad import canonical, digest
+
+ROOT = protocol.ROOT
+MODEL = protocol.MODEL
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def cuda():
+    try:
+        import torch
+        return torch.cuda.is_available()
+    except ImportError:
+        return False
+
+
+def weights():
+    try:
+        return not registry.new_files_changed(MODEL)
+    except registry.RegistryError:
+        return False
+
+
+def decimal(value, digits):
+    return f"{value:.{digits}f}".replace(".", ",")
+
+
+class ManifestTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.document = load(protocol.MANIFEST)
+
+    def test_frozen_and_intact(self):
+        self.assertEqual(self.document["schema"], "nir4_manifest")
+        self.assertEqual(digest(canonical(self.document["frozen"])), self.document["frozen_sha256"])
+        self.assertEqual(protocol.verify(), [])
+
+    def test_what_is_frozen(self):
+        frozen = self.document["frozen"]
+        for path in ("nir4/pipeline.py", "nir4/registry.py", "nir4/settings.py", "nir4/review.py", "nir4/jobs.py",
+                     "nir4/detectors/coordination.py", "nir4/web/app.py", "nir4/web/static/htmx.min.js",
+                     "nir4/web/static/review-keys.js", "scripts/nir4.py", "scripts/nir4_protocol.py",
+                     "nir1/families.py", "nir2/runner.py", "nir3/search.py", "scripts/audit_sberquad.py"):
+            self.assertIn(path, frozen["code_sha256"], path)
+        self.assertTrue(any(p.startswith("nir4/web/templates/") for p in frozen["code_sha256"]))
+        self.assertEqual(sorted(frozen["data_sha256"]), sorted(protocol.DATA))
+        self.assertEqual(sorted(frozen["basis_sha256"]), sorted(protocol.BASIS))
+        self.assertEqual(frozen["protocol_sha256"], digest(protocol.PROTOCOL.read_bytes()))
+        self.assertEqual(frozen["model"]["hf_id"], registry.NEW[MODEL]["hf_id"])
+        self.assertEqual(frozen["model"]["revision"], registry.NEW[MODEL]["revision"])
+        self.assertEqual(frozen["environment"]["requirements_web_sha256"],
+                         digest((ROOT / "requirements-web.txt").read_bytes()))
+        self.assertEqual(sorted(frozen["manifests"]), sorted(protocol.EARLIER_MANIFESTS))
+        self.assertEqual(frozen["settings"]["protocol"]["review"]["new_labels_limit"], 300)
+
+    def test_changes_are_found_and_revisions_accepted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "manifest.json"
+            edited = copy.deepcopy(self.document)
+            edited["frozen"]["data_sha256"]["data/xquad_ru.jsonl"] = "0" * 64
+            path.write_text(json.dumps(edited, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(protocol.verify(path), ["frozen part edited after freezing",
+                                                     "data changed: data/xquad_ru.jsonl"])
+            changed = copy.deepcopy(self.document)
+            changed["frozen"]["code_sha256"]["nir4/jobs.py"] = "0" * 64
+            del changed["frozen"]["code_sha256"]["nir4/reveals.py"]
+            changed["frozen_sha256"] = digest(canonical(changed["frozen"]))
+            path.write_text(json.dumps(changed, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(protocol.verify(path), ["code changed: nir4/jobs.py", "code changed: nir4/reveals.py"])
+            entry = protocol.revise("nir4/jobs.py", "тест", "документированная правка", manifest=path)
+            self.assertEqual((entry["kind"], entry["frozen_sha256"]), ("code_revision", "0" * 64))
+            protocol.revise("nir4/reveals.py", "тест", "новый файл после заморозки", manifest=path)
+            self.assertEqual(protocol.verify(path), [])
+            settled = load(path)
+            settled["frozen"]["settings"]["protocol"]["review"]["new_labels_limit"] = 600
+            settled["frozen_sha256"] = digest(canonical(settled["frozen"]))
+            path.write_text(json.dumps(settled, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(protocol.verify(path), ["settings changed"])
+
+    def test_the_basis_is_not_rewritten_after_the_freeze(self):
+        for step in (protocol.baseline, protocol.write_settings, protocol.forecast, protocol.choice):
+            with self.assertRaisesRegex(SystemExit, "is frozen"):
+                step()
+        with self.assertRaisesRegex(SystemExit, "is frozen"):
+            protocol.model_check(download=False)
+
+
+class SettingsTest(unittest.TestCase):
+    def test_runs_and_twins(self):
+        index = load(protocol.SETTINGS_DIR / "index.json")
+        self.assertEqual(set(index), set(protocol.RUNS) | {protocol.twin(n) for n in protocol.RUNS})
+        self.assertEqual(list(protocol.RUNS), ["eval-sberquad-pstrict", "eval-sberquad-pbase", "eval-xquad-pstrict",
+                                               "eval-xquad-pbase"])
+        for name, (corpus, profile) in protocol.RUNS.items():
+            ui = settings.load(ROOT / index[name]["file"])
+            cli = settings.load(ROOT / index[protocol.twin(name)]["file"])
+            self.assertEqual(settings.settings_sha256(ui), index[name]["settings_sha256"])
+            self.assertEqual(settings.settings_sha256(cli), settings.settings_sha256(ui))
+            self.assertEqual((ui["model"], ui["corpus"], ui["profile"]), (MODEL, corpus, profile))
+            self.assertEqual(ui["output"], f"outputs/nir4/eval/runs/{name}")
+            self.assertEqual(cli["output"], f"outputs/nir4/eval/cli/{protocol.twin(name)}")
+            expected = {"output", "review"} | ({"profile"} if profile != settings.DEFAULTS["profile"] else set())
+            self.assertEqual(set(settings.deviations(ui)), expected)
+            self.assertEqual(ui["review"], {**settings.DEFAULTS["review"], "new_labels_limit": protocol.PER_RUN})
+            self.assertEqual((ui["kind"], ui["chain_mode"], ui["strategies"], ui["budgets"], ui["depth"]),
+                             ("chains", "R1", ["S1"], [16], 4))
+        self.assertEqual(protocol.PER_RUN * len(protocol.RUNS), protocol.LABELS_LIMIT)
+        self.assertEqual(settings.DEFAULTS["profile"], "P-strict")
+
+    def test_frozen_settings_files(self):
+        frozen = load(protocol.MANIFEST)["frozen"]["settings"]["runs"]
+        self.assertEqual(frozen, protocol.settings_files())
+
+
+class ModelTest(unittest.TestCase):
+    def test_choice(self):
+        document = load(protocol.CHOICE)
+        rows = document["candidates"]
+        self.assertEqual(len(rows), len(protocol.CANDIDATES))
+        for row in rows:
+            self.assertTrue(set(row["failed"]) <= set(protocol.CONDITIONS), row["model"])
+            self.assertEqual("no_license" in row["failed"], row["hub"]["license"] is None, row["model"])
+            self.assertEqual("not_safetensors" in row["failed"], not row["hub"]["safetensors"], row["model"])
+            self.assertEqual(row["admissible"], not row["failed"])
+        admissible = [r for r in rows if r["admissible"]]
+        chosen = max(admissible, key=lambda r: r["hub"]["downloads"])
+        self.assertEqual(document["chosen"]["model"], chosen["model"])
+        self.assertEqual((chosen["model"], chosen["hub"]["sha"]),
+                         (registry.NEW[MODEL]["hf_id"], registry.NEW[MODEL]["revision"]))
+        self.assertTrue(all(r["failed"] for r in rows if r["hub"]["downloads"] > chosen["hub"]["downloads"]))
+        used = {r["model"] for r in rows if "used" in r["failed"]}
+        self.assertTrue({spec["hf_id"] for spec in [*models.MODELS.values(), *models.DIAGNOSTIC.values()]} <= used)
+        self.assertFalse(document["fallback"]["used"])
+
+    def test_registry(self):
+        self.assertEqual(registry.origin(MODEL), "nir4")
+        self.assertNotIn(MODEL, models.MODELS)  # nir2/models.py is not changed and not extended
+        self.assertTrue(registry.needs_gpu(MODEL))
+        self.assertEqual([c for c in registry.CORPORA if registry.admitted(MODEL, c)[0]],
+                         ["demo", "sberquad_val_dev", "sberquad_val_eval", "xquad_ru"])
+        self.assertEqual(registry.excluded_contexts(MODEL, "sberquad_val_eval"), set())
+        record, spec = registry.record(MODEL), registry.NEW[MODEL]
+        self.assertEqual({k: record[k] for k in spec if k != "files"}, {k: v for k, v in spec.items() if k != "files"})
+        self.assertEqual(sorted(record["files"]), sorted(spec["files"]))
+        self.assertEqual((record["settings_sha256"], record["registry"]), (models.settings_sha256(), "nir4"))
+        self.assertEqual(registry.record_path(MODEL), ROOT / "outputs/nir4/models" / MODEL / "model.json")
+        self.assertEqual(registry.runner_identity(MODEL, "nir3")["revision"], spec["revision"])
+        self.assertEqual(registry.oracle_identity(MODEL)["model"], MODEL)
+        with self.assertRaisesRegex(settings.SettingsError, "sberquad_train_free"):
+            settings.normalize({"schema": "nir4_settings", "name": "e-a", "model": MODEL,
+                                "corpus": "sberquad_train_free"})
+        with self.assertRaisesRegex(registry.RegistryError, "новая модель"):
+            registry.download("mbert_squad1")
+
+    def test_check(self):
+        check = load(protocol.CHECK)
+        self.assertEqual(check["record_sha256"], digest(registry.record_path(MODEL).read_bytes()))
+        self.assertEqual(sorted(check["files_equal_hub"]), sorted(registry.NEW[MODEL]["files"]))
+        self.assertTrue(all(v["equal"] for v in check["files_equal_hub"].values()))
+        self.assertEqual((check["tokenizer"]["pairs"], check["tokenizer"]["pairs_differing"]), (773, 0))
+        self.assertTrue(check["tokenizer"]["same_sentencepiece_file"])
+        self.assertTrue(all(s["found"] and s["offsets_consistent"] and s["nir2_adapter_same_span"]
+                            for s in check["synthetic"]))
+        self.assertTrue(check["fits_beside_other_load"])
+        self.assertEqual(check["dev"]["questions"], 773)
+
+    @unittest.skipUnless(cuda() and weights(), "CUDA or the files of the new model not available")
+    def test_reader_on_the_gpu(self):
+        reader = registry.make_reader(MODEL, "nir3", "cuda")
+        pairs = [(protocol.SYNTHETIC, q) for q, _ in protocol.SYNTHETIC_QUESTIONS]
+        answers = reader.predict(pairs)
+        for (_, part), answer in zip(protocol.SYNTHETIC_QUESTIONS, answers):
+            self.assertIn(part, answer["text"])
+            self.assertEqual(protocol.SYNTHETIC[answer["start"]:answer["end"]], answer["text"])
+        golds = [[("1799", protocol.SYNTHETIC.index("1799"))], [("лицей", protocol.SYNTHETIC.index("лицей"))]]
+        with_signal = reader.predict_with_signal(pairs, golds)
+        self.assertEqual([a for a, _ in with_signal], answers)
+        self.assertTrue(all(s is not None and "margin" in s for _, s in with_signal))
+        old = models.Reader.predict(reader, pairs)
+        self.assertEqual([(a["start"], a["end"]) for a in old], [(a["start"], a["end"]) for a in answers])
+
+
+class BasisTest(unittest.TestCase):
+    def test_baseline(self):
+        baseline = load(protocol.BASELINE)
+        for path, value in baseline["sources"].items():
+            self.assertEqual(digest((ROOT / path).read_bytes()), value, path)
+        summary = load(ROOT / "outputs/nir3/eval/review/summary.json")
+        for profile in protocol.PROFILES:
+            self.assertEqual(baseline["nir3_published"]["per_100_questions"][profile],
+                             summary["false_alarms_per_100_questions"][profile])
+        total = baseline["two_corpora"]["questions"]
+        self.assertEqual(total, 4329)
+        for profile, by_model in baseline["two_corpora"]["by_profile"].items():
+            for model, facts in by_model.items():
+                parts = [baseline["by_model"][c][profile][model] for c in protocol.CORPORA]
+                self.assertEqual(facts["states"], sum(p["states"] for p in parts))
+                lower = sum(p["weighted"]["lower"] for p in parts)
+                self.assertAlmostEqual(facts["per_100_questions"]["lower"], round(100 * lower / total, 3), places=2)
+
+    def test_numbers_of_the_protocol_text(self):
+        text = protocol.PROTOCOL.read_text(encoding="utf-8")
+        index = load(protocol.SETTINGS_DIR / "index.json")
+        for name in protocol.RUNS:
+            self.assertIn(f"`{name}`", text)
+            self.assertIn(f"`{protocol.twin(name)}`", text)
+            self.assertIn(index[name]["settings_sha256"][:12], text)
+        self.assertIn(registry.NEW[MODEL]["revision"], text)
+        self.assertIn(registry.NEW[MODEL]["hf_id"], text)
+        choice = load(protocol.CHOICE)
+        self.assertIn(f"Рассмотрено {len(choice['candidates'])} кандидата", text)
+        self.assertIn(f"Не допущены {len(choice['candidates']) - len(choice['admissible'])}", text)
+        check = load(protocol.CHECK)
+        self.assertIn(f"пик видеопамяти — {check['dev']['peak_vram_mib']} МиБ", text)
+        self.assertIn(f"F1 {decimal(check['dev']['f1'], 3)}", text)
+        forecast = load(protocol.FORECAST)
+        self.assertFalse(forecast["reduction_needed"])
+        self.assertIn(f"**{decimal(forecast['total_hours'], 2)} ч**", text)
+        two = load(protocol.BASELINE)["two_corpora"]["by_profile"]
+        for profile in protocol.PROFILES:
+            values = [m["per_100_questions"]["lower"] for m in two[profile].values()]
+            self.assertIn(f"{profile} — {decimal(min(values), 3)}–{decimal(max(values), 3)}", text)
+        self.assertIn("не больше **75** элементов", text)
+        self.assertIn("**Предел новых меток — 300**", text)
+        self.assertIn("6 ч", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

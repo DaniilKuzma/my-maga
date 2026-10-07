@@ -1,0 +1,62 @@
+{
+ "kind": "chains",
+ "chain_mode": "R1",
+ "profile": "P-strict",
+ "strategies": [
+  "S1"
+ ],
+ "budgets": [
+  16
+ ],
+ "depth": 4,
+ "depth_cap": 1000,
+ "seed": 0,
+ "strategy_params": {
+  "S1": {
+   "tries": 32
+  },
+  "S4": {
+   "beam": 4
+  }
+ },
+ "k_int": 4,
+ "generator": {
+  "candidates": "all",
+  "positions": "clause",
+  "families": [
+   "time_group_move",
+   "argument_group_move",
+   "source_group_move",
+   "place_group_move",
+   "adverbial_clause_swap"
+  ],
+  "casing": "strict",
+  "parser_check": "none",
+  "locality": "none",
+  "attachment_guards": "none",
+  "guards": []
+ },
+ "reader": "nir3",
+ "sample": {
+  "fraction": 1.0,
+  "seed": "nir4-sample",
+  "limit": null
+ },
+ "device": "cuda",
+ "prediction_cache": "outputs/nir4/cache/nir3",
+ "review": {
+  "cap_per_group": 100,
+  "new_labels_limit": 75,
+  "order_seed": "nir4-review"
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20260924
+ },
+ "min_free_disk_gb": 20,
+ "output": "outputs/nir4/eval/runs/eval-sberquad-pstrict",
+ "schema": "nir4_settings",
+ "name": "eval-sberquad-pstrict",
+ "model": "xlmr_base_squad2",
+ "corpus": "sberquad_val_eval"
+}

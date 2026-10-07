@@ -274,7 +274,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 {"schema": "nir4_settings", "name": "demo", "model": "stub", "corpus": "demo", "device": "cpu"}
 ```
 
-Модели — реестр `nir4/registry.py`: пять моделей НИР-2, `mdeberta_ctrl` и две её копии НИР-3, подставная `stub` (только `demo` и `sberquad_val_dev`, `"device": "cpu"`). Корпуса — `demo`, `sberquad_val_dev`, `sberquad_val_eval`, `xquad_ru`, `sberquad_train_free` (E_A); допуск модели к корпусу — по её записи `model.json`, как в НИР-2 и НИР-3. Тексты оценочных корпусов не печатаются: только счётчики.
+Модели — реестр `nir4/registry.py`: пять моделей НИР-2, `mdeberta_ctrl` и две её копии НИР-3, новая модель протокола семестра 4 `xlmr_base_squad2` (`deepset/xlm-roberta-base-squad2`; файлы — `python scripts/nir4_protocol.py model --download`), подставная `stub` (только `demo` и `sberquad_val_dev`, `"device": "cpu"`). Корпуса — `demo`, `sberquad_val_dev`, `sberquad_val_eval`, `xquad_ru`, `sberquad_train_free` (E_A); допуск модели к корпусу — по её записи `model.json`, как в НИР-2 и НИР-3. Тексты оценочных корпусов не печатаются: только счётчики.
 
 **Продолжение и проверки.**
 - Каждый этап пишет `stage.json` (`nir4_stage`): хеши входов, кода и выходов, статус, прогресс, контрольную точку, время. Завершённый этап не повторяется. Остановленный (Ctrl+C, сбой) продолжается той же командой или `resume`. Если изменились настройки, входы или код, этап отказывается работать в том же каталоге: новый прогон — в другой `output`.
@@ -339,6 +339,20 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 Итог приёмки: ни один детектор не принят, профиль по умолчанию — P-strict (`research/NIR4.md` §17). Детекторы включаются опцией настроек конвейера `"generator": {"guards": ["predicate_attachment", "group_integrity", "coordination"]}` (любое подмножество): на этапе `test` они переводят тесты ALLOW генератора в DEFER (размеченный журнал — `<прогон>/test/guarded/`), на этапах `search`, `minimize`, `packet` — допущенные ходы.
 
 Записи `dev` по вопросам (`outputs/nir4/detectors/dev/layer1.jsonl`, без текстов) в репозиторий не входят: они воспроизводятся, их хеш — в `dev.json`. Тест `tests/test_nir4_detectors.py` проверяет, что `dev.json` и `reproduction.json` сделаны текущим кодом детекторов.
+
+**Протокол проверки комплекса** (блок 7, `research/nir4_protocol.md`; основания — `outputs/nir4/eval/`):
+
+```powershell
+.venv\Scripts\python.exe scripts/nir4_protocol.py choice              # один раз: кандидаты с фактами Hugging Face, выбор новой модели -> model_choice.json
+.venv\Scripts\python.exe scripts/nir4_protocol.py model --download    # GPU: файлы модели (один раз), хеши Hugging Face, токенизатор, время, dev -> model_check.json
+.venv\Scripts\python.exe scripts/nir4_protocol.py baseline            # числа НИР-3 при настройках протокола, без текстов -> baseline.json (≈ 30 с)
+.venv\Scripts\python.exe scripts/nir4_protocol.py settings            # файлы настроек четырёх прогонов и двойников -> settings/
+.venv\Scripts\python.exe scripts/nir4_protocol.py forecast            # прогноз машинного времени -> forecast.json
+.venv\Scripts\python.exe scripts/nir4_protocol.py freeze              # один раз, до прогонов -> research/nir4_manifest.json
+.venv\Scripts\python.exe scripts/nir4_protocol.py verify              # intact; --weights сверяет и веса новой модели
+```
+
+После заморозки код меняется только записью `code_revision`: `scripts/nir4_protocol.py revise --path ФАЙЛ --task "Задача N" --reason ПРИЧИНА`.
 
 **Веб-интерфейс: руководство по запуску** (блок 5, `research/NIR4.md` §19–23). Сервер слушает только `127.0.0.1`; страницы не обращаются к внешним адресам — HTMX 2.0.4 и свои стили лежат в проекте (`nir4/web/static/`, хеш и лицензия HTMX — в `htmx.json`).
 

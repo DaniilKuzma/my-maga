@@ -1,0 +1,102 @@
+{
+ "eval-sberquad-pstrict": {
+  "file": "outputs/nir4/eval/settings/eval-sberquad-pstrict.json",
+  "corpus": "sberquad_val_eval",
+  "profile": "P-strict",
+  "interface": true,
+  "twin": "cli-sberquad-pstrict",
+  "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+  "deviations": [
+   "output",
+   "review"
+  ]
+ },
+ "cli-sberquad-pstrict": {
+  "file": "outputs/nir4/eval/settings/cli-sberquad-pstrict.json",
+  "corpus": "sberquad_val_eval",
+  "profile": "P-strict",
+  "interface": false,
+  "twin": null,
+  "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
+  "deviations": [
+   "output",
+   "review"
+  ]
+ },
+ "eval-sberquad-pbase": {
+  "file": "outputs/nir4/eval/settings/eval-sberquad-pbase.json",
+  "corpus": "sberquad_val_eval",
+  "profile": "P-base",
+  "interface": true,
+  "twin": "cli-sberquad-pbase",
+  "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+  "deviations": [
+   "output",
+   "profile",
+   "review"
+  ]
+ },
+ "cli-sberquad-pbase": {
+  "file": "outputs/nir4/eval/settings/cli-sberquad-pbase.json",
+  "corpus": "sberquad_val_eval",
+  "profile": "P-base",
+  "interface": false,
+  "twin": null,
+  "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2",
+  "deviations": [
+   "output",
+   "profile",
+   "review"
+  ]
+ },
+ "eval-xquad-pstrict": {
+  "file": "outputs/nir4/eval/settings/eval-xquad-pstrict.json",
+  "corpus": "xquad_ru",
+  "profile": "P-strict",
+  "interface": true,
+  "twin": "cli-xquad-pstrict",
+  "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+  "deviations": [
+   "output",
+   "review"
+  ]
+ },
+ "cli-xquad-pstrict": {
+  "file": "outputs/nir4/eval/settings/cli-xquad-pstrict.json",
+  "corpus": "xquad_ru",
+  "profile": "P-strict",
+  "interface": false,
+  "twin": null,
+  "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
+  "deviations": [
+   "output",
+   "review"
+  ]
+ },
+ "eval-xquad-pbase": {
+  "file": "outputs/nir4/eval/settings/eval-xquad-pbase.json",
+  "corpus": "xquad_ru",
+  "profile": "P-base",
+  "interface": true,
+  "twin": "cli-xquad-pbase",
+  "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+  "deviations": [
+   "output",
+   "profile",
+   "review"
+  ]
+ },
+ "cli-xquad-pbase": {
+  "file": "outputs/nir4/eval/settings/cli-xquad-pbase.json",
+  "corpus": "xquad_ru",
+  "profile": "P-base",
+  "interface": false,
+  "twin": null,
+  "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
+  "deviations": [
+   "output",
+   "profile",
+   "review"
+  ]
+ }
+}

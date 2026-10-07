@@ -1,0 +1,69 @@
+{
+ "schema": "nir2_model",
+ "name": "xlmr_base_squad2",
+ "registry": "nir4",
+ "hf_id": "deepset/xlm-roberta-base-squad2",
+ "revision": "a5fab9908c8d856e8c583fd41ba6d92444e46477",
+ "abstains": true,
+ "origin": "multilingual XLM-RoBERTa base, English SQuAD 2.0 with no-answer questions",
+ "license": "CC-BY-4.0",
+ "finetuning_data": "SQuAD 2.0 train (card: 'Training data: SQuAD 2.0'; eval data: SQuAD 2.0 dev set, German MLQA, German XQuAD)",
+ "sberquad_splits_trained": [],
+ "sberquad_metrics": true,
+ "xquad_metrics": true,
+ "excluded_contexts": {},
+ "sberquad_evidence": {
+  "card_config_script": "SberQuAD is not among the fine-tuning data named in the card",
+  "membership_check": "not applicable (no SberQuAD in fine-tuning)",
+  "decision": "admitted"
+ },
+ "may_have_seen": "CommonCrawl CC-100 in XLM-R pretraining (may contain the Wikipedia texts of SberQuAD and XQuAD, no QA labels); SQuAD 2.0 train. German XQuAD used by the publisher for evaluation only; XQuAD is a translation of SQuAD v1.1 dev, not train",
+ "chosen_by": "research/nir4_protocol.md §3 (outputs/nir4/eval/model_choice.json)",
+ "files": {
+  "config.json": {
+   "sha256": "ca7df357689e66661e1ca8011eeea04d9981114e8f4989e8b89f79b78f931bda",
+   "bytes": 605
+  },
+  "model.safetensors": {
+   "sha256": "b3b3953828b8bc7794dc785ab29fb35d1efc988531633dd7bcf871728f883dd1",
+   "bytes": 1109846632
+  },
+  "sentencepiece.bpe.model": {
+   "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+   "bytes": 5069051
+  },
+  "tokenizer_config.json": {
+   "sha256": "7a33226d4265e3989cc6341666af179d0cc710136f4059aae0dd8c0797cba556",
+   "bytes": 79
+  },
+  "special_tokens_map.json": {
+   "sha256": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+   "bytes": 150
+  },
+  "README.md": {
+   "sha256": "c8eca2ff38b3e009236cad2fe0d8ee36ab81da7e5756862ca5308a4174a3b9a3",
+   "bytes": 6187
+  }
+ },
+ "diagnostic_only": false,
+ "parameters": 277455108,
+ "settings": {
+  "max_length": 384,
+  "stride": 128,
+  "n_best": 20,
+  "max_answer_tokens": 64,
+  "padding": "max_length",
+  "null_threshold": 0.0,
+  "dtype": "float32",
+  "tf32": false
+ },
+ "settings_sha256": "98fb6fbd277e5a6cb824eb132a1788eafe35aa5b1271de6f015ac0a8518107f3",
+ "url": "https://huggingface.co/deepset/xlm-roberta-base-squad2/tree/a5fab9908c8d856e8c583fd41ba6d92444e46477",
+ "packages": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "1.33.0"
+ }
+}

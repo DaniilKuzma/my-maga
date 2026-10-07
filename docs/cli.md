@@ -97,5 +97,6 @@ python scripts/nir4_install_check.py reference
 | `scripts/nir4_patch.py` | `before`, `regression`, `register` | патч правила регистра ядра НИР-1: регрессия и регистрация в манифестах (задачи 7–8, §11–12) |
 | `scripts/nir4_detectors.py` | `classes`, `dev`, `eval-frame`, `sample`, `reproduce`, `open-key`, `read` | детекторы риска: разработка, воспроизведение, выборка и чтение приёмки (задачи 9–13, §13–17) |
 | `scripts/nir4_minimize.py` | `prepare`, `interaction` | повторный вывод подцепочек R2 на цепочках НИР-3 (Задача 14, §18) |
+| `scripts/nir4_protocol.py` | `choice`, `model`, `baseline`, `settings`, `forecast`, `freeze`, `verify`, `revise` | протокол проверки комплекса: выбор и проверка новой модели, исходные числа НИР-3, файлы настроек прогонов, прогноз времени, заморозка и сверка (Задача 22, `research/nir4_protocol.md`, `NIR4.md` §26) |
 
 Справка любой команды — `python scripts/<скрипт>.py <команда> --help`.

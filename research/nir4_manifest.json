@@ -1,0 +1,477 @@
+{
+ "schema": "nir4_manifest",
+ "task": "Задача 22",
+ "frozen_at_utc": "2026-10-07T09:34:55.588685+00:00",
+ "frozen": {
+  "protocol_sha256": "07f4672b5b65d992ffb27a3d81965a202c9b3c81d2afe0515ce1195cde9fb491",
+  "code_sha256": {
+   "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+   "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+   "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+   "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+   "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+   "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+   "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+   "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+   "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+   "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+   "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+   "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+   "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+   "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+   "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+   "nir2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "nir2/data.py": "2526fd9f6bc76d90b077779994e44eb0c06e1066e621931451c0cad31c7c13ce",
+   "nir2/extension.py": "6af8aa0197fe41f74dd8ea58301b1ad32e64984015919993ec382e464ee44d87",
+   "nir2/extension_reading.py": "1170d63348672b4a10635f176793840453415e7ccb18b20e09632c5d894f8baf",
+   "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+   "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+   "nir2/ner.py": "d9738aa4c07fd422b5b15fdc5423d0c422d0faa7f06af7f992f4432100fba13d",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "nir2/reading.py": "d2b143049e2b27f81b4b297d2284081e979ae61dbb9e1ad9b17d0013e07d6892",
+   "nir2/runner.py": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+   "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+   "nir2/triage.py": "81471ef5a659f8a63c60affa58d727e5edec26c32f27c1f4122e8cfd0134daab",
+   "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+   "nir3/chain.py": "9d2c1501eadf442ba5ee3765ea99acf770c3fb5fa81c19423e8733a747cb2b99",
+   "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+   "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+   "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+   "nir3/oracle.py": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+   "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+   "nir3/profiles.py": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+   "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+   "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+   "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+   "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+   "nir4/checks.py": "65e3caaf1af5c8afe24010e61790f603bfbd78c383b93f1162e69a50da1ac045",
+   "nir4/demo.py": "cd4c80a99c4a65b29299ec08e98723150508232fa1e6afbfb79adf728255f951",
+   "nir4/detectors/__init__.py": "a8892b5ff77a8e8cbfb02339ad16bb96a7ce68e6363d6f9ab888a486fd17d353",
+   "nir4/detectors/coordination.py": "512e8350cba96dabef0228a3cc81ac4cc4f864bea6fb71818a77a70f797a6908",
+   "nir4/detectors/group_integrity.py": "7079526ec297dca20236d10370e81c84332b0058fad7ba822083222da103df5a",
+   "nir4/detectors/predicate_attachment.py": "478c76e30a3cb13e2830116f197313f1c7cc0a91d19b4e14c9ddefbf5c025542",
+   "nir4/jobs.py": "fd7f60f2374aaffd35b2e4bcc473d33b91ff9c59b4c96407c219c2d43a734d71",
+   "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+   "nir4/pipeline.py": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "nir4/reading.py": "8d249254268a7c47ca441a1162935e9412812a5264f7e0441bf0fdd39a94aa96",
+   "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+   "nir4/report.py": "2b5ec9b5cafc5efbe5295e7673d52f511676cf397896ac555fae22e1dc5e4dd2",
+   "nir4/reveals.py": "eb7d62170e9b59e85d46bbdceee5a48ea6defe52013229636cabc1c7998a3e97",
+   "nir4/review.py": "14965d15c417e79e75035d554ecbde90362f313f53208a7e14dcf1419e43d157",
+   "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "nir4/web/__init__.py": "efa107d1b58f79df8fec789deb0040aa5daefc25bafd027d1ac0bde6338e3367",
+   "nir4/web/__main__.py": "f4f8ae645ea786a5d582e03d2efb6715838fb79dd7e621dc9d4c4b822fd774a9",
+   "nir4/web/app.py": "c216b0efe89d4be67263e7e59cd0a1782154f081cf045de893beaf26bc5059d7",
+   "nir4/web/integrity.py": "9b0ba580bbc6e5259c6b2a64140e0e27e86f1e76f7d2028c2bae5ea5f2655e68",
+   "nir4/web/results.py": "f17a91772e557bea4ead9db56c872fb820ec3110cb13b7551a14db498081b5f9",
+   "nir4/web/review.py": "bf7f56e5372154aea9145a466f133611b503bbb20aaa344fbbb2354c68a12ec5",
+   "nir4/web/runs.py": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "nir4/web/static/htmx.LICENSE": "d3d2456f76414f2456104660ebd65aff1c04cd7966b942bdabd63f3cdb316a38",
+   "nir4/web/static/htmx.json": "740eac224eba68d6889c9441cf799464e39a552ed6498e595f15e145826394d2",
+   "nir4/web/static/htmx.min.js": "e209dda5c8235479f3166defc7750e1dbcd5a5c1808b7792fc2e6733768fb447",
+   "nir4/web/static/review-keys.js": "88e2c86ad762fac75154b3144b08c0bb9a29171d56cad1cfa9c491b78ab8211e",
+   "nir4/web/static/style.css": "2a02dc2b1bde1618ea7179fa723317f1d3cf1f97a09d447c9f1e33e8fcab29ed",
+   "nir4/web/templates/_chains.html": "3c6fcb5cf111dd2fcbd4bdc8e2780bef3094653629cb15e23263c847a8e73d49",
+   "nir4/web/templates/_check.html": "6387920a50dc7353e7c7f45771e9ec058f3b23d858f4e45127c5df1c7e8a22ef",
+   "nir4/web/templates/_form.html": "8c14cd5b307108ca7a27f7f876bb1aa26c0b28ff50a6aa2a1290f00593bdd134",
+   "nir4/web/templates/_integrity_checks.html": "f2f2698e609740a05c6bea26bad1d75f2b2ae961db01e016c97e0057f934724c",
+   "nir4/web/templates/_job_state.html": "75bf2d892abe220e4bc59c372de06d9c352b014e2f674df6c5c71c7eb5879cc3",
+   "nir4/web/templates/_jobs.html": "d9a70e058996324b6a5efa9a94f11418cee1a69da38106cd9d9cbbc0b08e316d",
+   "nir4/web/templates/_log.html": "9aa818ba58a63197b5b3a1c886c42747f21ae1c697f51149b993bcf52c69ed07",
+   "nir4/web/templates/_notice.html": "7c79511969cf10fef25b1a6cd6298306a500c27c3ae3b1f46565cea50e137f12",
+   "nir4/web/templates/_widgets.html": "999aa39a0e3cc31f429c0b02ea72157e7395dcd3593c1b7dc8fca17b0d762920",
+   "nir4/web/templates/base.html": "ba96ff273fa05da594fd739cc12c777842f428e0ee309450a16e722fa552f418",
+   "nir4/web/templates/chain.html": "fe970a1924df2857cfdf6b56ad2e3c711b76adc47d9b1f7296a7fb4950bff15d",
+   "nir4/web/templates/index.html": "b130fd16be79bd0f809ab8832c7474ed7dfcd703c763b928e24f1c7d808776d8",
+   "nir4/web/templates/integrity.html": "188513c6c4103d3e3c3e76462011f5b0d280a5d35f543308c96213e13b34a547",
+   "nir4/web/templates/integrity_document.html": "8108e566e147cd9ed276d9c08f1402744e5b00c858c9f851c3999ce7c347273c",
+   "nir4/web/templates/job.html": "c27582e9422b6fbe98d85d797b0e279d8f8be5d2cab98a50361793defd2df98b",
+   "nir4/web/templates/result.html": "9b65427ce4a5b74072f2da4522a1eb0a656ee9f544b3c95991cc309bacef9e7d",
+   "nir4/web/templates/results.html": "6f887d5d4d5ad304a327a0c71c6032325c7e8e8b3bee049eb3825af48e59ba2a",
+   "nir4/web/templates/review_item.html": "ba5d10f072c5b409c72427dbe73d14f0a42ba97f5665dd31fa6fbe40a19b3b6d",
+   "nir4/web/templates/review_list.html": "9b9679d5f5e1be303629bf987ae37b510cc649b9198c1d86fd6af7e37c50d43e",
+   "nir4/web/templates/review_packet.html": "e9d020a4e2191b81cd56603a3d77ab335bbccd72ae5340f70b91093000ce232f",
+   "nir4/web/templates/runs.html": "1667a524b4ccffff73d089bf846f1d4ce4f871cc3a1d9de4150b282dc5aafc13",
+   "nir4/web/views.py": "92720ab7fc5459fea1d8873bff641bac302a50429a82ed9b16b4efc2cc273a76",
+   "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+   "scripts/baseline_answer_check.py": "056e5daf3b931bdd24c1363b9eb6d98c63963022930daf88d9c3bdcdc4937948",
+   "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+   "scripts/generate_ext.py": "6f4efadfd213d0baf42d5a2d74b1d2e13d69a747740181ca1f922b9222cb09b7",
+   "scripts/generate_qa.py": "f33979693ccde3dd991fd58adc2af199fba9e1909e5ddd00794ab70d1194d302",
+   "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
+   "scripts/nir2_attachment.py": "826d55b9768cd4d29e91a76f94f6a36318e57c5509bacef76544fb58eb3be0e3",
+   "scripts/nir2_data.py": "81f93a67c94bb12067233900a753b4b5df131d2f8acadf715cd1bc64428d8170",
+   "scripts/nir2_eval.py": "d0e5b47afde6786b49008bd205a0a35f44d622ba5c2587878c37343bc55456af",
+   "scripts/nir2_extension.py": "c952fc64dfcc7f164f220c6c5e98dc7d4e2bdc2059d61303a08e7feb23eafe21",
+   "scripts/nir2_models.py": "938c09a1175cc3e66b86759d07c8c392e1080aea1f7335977a251bc4b3939eca",
+   "scripts/nir2_ner.py": "599c59f41df83c5d317aed42786d8f34ba280c6d611f832a9c51552a472ae3f5",
+   "scripts/nir2_patch.py": "0fb206eb04dc56d4caf0d56a35d1e3f5ed3d1b8e2636f51a6b8de8099cde9450",
+   "scripts/nir2_protocol.py": "0ade94a64e889baaba553ca4f6a7e4b59c5a3f11c843c272f0e28335e18a35fe",
+   "scripts/nir2_review.py": "fe099d4ee2b1723a2114ad2f1af7831f0db81224eb20e9b95f8638bb091a6199",
+   "scripts/nir2_run.py": "aa5c58725883b0781cb959680fda33fa7a30ffef5684f5798f29e04eb975dbb3",
+   "scripts/nir2_smoke.py": "93da23cd541fc7f44a34db13bb8bfde8c5d7775650af7626d03a44672ad1cc2f",
+   "scripts/nir2_snapshot.py": "be95e618a32ab3c45b283a54f306008fd47aeb1fbfc9b3f5eb33bea098792817",
+   "scripts/nir2_suite.py": "a93d311e4949fe9fd5dcc3585a11dd320e42c3bba49383e2e2dd24001676aef5",
+   "scripts/nir2_summary.py": "194c02581ed498eb85d93c735b744b575859f2a92be320384d8e14485360b935",
+   "scripts/nir2_train.py": "dbd061bcbd881ba4694d03c00159f3fb63ac7813782c517350bc0845b3a16a34",
+   "scripts/nir3_adapter.py": "228ebd69caefe27b116b18d764312f381c03ca88b02100f99a09b07cbfaf8189",
+   "scripts/nir3_chain.py": "555ac2adfb4be236804adb78ea59f2d7b0716ffcee7a56410df3104f442b5008",
+   "scripts/nir3_ctrl_seeds.py": "7de45b63b5510ace8a4c19813d1dacaf3125b0163a15373d8654a9bd85800027",
+   "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+   "scripts/nir3_minimize.py": "0033dcf4f1da249305c21ea1fea899e1f3595184c9b5cbc7b0e7c2a80ae8e372",
+   "scripts/nir3_moves.py": "7b8df299c398205b561aaca85a189cd393dc99ba448eeacbea5466fe432093b1",
+   "scripts/nir3_oracle.py": "4e68646f255a5e20e2bdd81c8d6851eb3fc20f0ad9c694421b0738734711b509",
+   "scripts/nir3_parse_cache.py": "802aa6380fbc5405f1ff1ceb8fe6bec6b91c6742489c84e68b30c5c5055964c8",
+   "scripts/nir3_protocol.py": "390dcfdca78ce580d2bec5a9c7dd92ff7c3fa8f3fba45c0ac567d6f548cc1d88",
+   "scripts/nir3_regression.py": "ebde89830a57d507b7aa95a7713f637c43fdaeb37a0c3f0a7effcea9e402a51e",
+   "scripts/nir3_resources.py": "020b4caa195b50745d307000d662a8eb1d9e223c1697cf97474746f9e0b75876",
+   "scripts/nir3_search.py": "9772aaf1bf9c69ff426d64fd88099eb3c42bbec174a292906c8d287e8c26c097",
+   "scripts/nir3_snapshot.py": "d9c4c4b16949882ebab4f60c6bfd2d29b1b7377ccc8368c772f3c30ed4d27f65",
+   "scripts/nir3_spaces.py": "e5a98ae06cea75750fd933908c6d5b69dc2c9b4e106adb9a53e1f971534aff1f",
+   "scripts/nir3_swap_quality.py": "bf6178ed099fb33ba341a63f965d456824e0f63179c4fe8ff8032453b3692f55",
+   "scripts/nir3_swaps.py": "a265e51661b0c5aac93c849f0da13553197875a2f0577da2386e4468c4ac6d1c",
+   "scripts/nir4.py": "7303f4a1c06decab283fffe7205afe26bae11a91d378174446fd2d4ea6df4eeb",
+   "scripts/nir4_detectors.py": "33d9d43e19b078fcf8534f7c5567fffc7b715222edc867aa9b6e68265c852878",
+   "scripts/nir4_equivalence.py": "888c12e9f2f3b111eea243b63b267cb6545aa64884f0e856012ba4565dd9aeb3",
+   "scripts/nir4_install_check.py": "035bfdda7fe818358a2e1316161360856f81dc002fca432309f02995d9f02f29",
+   "scripts/nir4_minimize.py": "0bf26d8e3b9d16a6d75b3f2efba3d2357070ea731ca7972633c47679f7767cf5",
+   "scripts/nir4_patch.py": "e03dda4bdf4ba11e4d8e746ead8886a900100b5c02bd3cc917c47c72a8645913",
+   "scripts/nir4_protocol.py": "435dae453632f03a57f9e43b2b1db2a8e26e79b24ced7058179462c94a5a5026",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52",
+   "scripts/review_selection.py": "492768b9bc38b659280cdbdc9bbb183d80643c3cc04c20af4264dbeef326597d"
+  },
+  "model": {
+   "name": "xlmr_base_squad2",
+   "record": "outputs/nir4/models/xlmr_base_squad2/model.json",
+   "record_sha256": "4dfc13eb4803a2db5d730345980111136cdffbac6b31da11c4ce0cbd56d11185",
+   "hf_id": "deepset/xlm-roberta-base-squad2",
+   "revision": "a5fab9908c8d856e8c583fd41ba6d92444e46477",
+   "files_sha256": {
+    "config.json": "ca7df357689e66661e1ca8011eeea04d9981114e8f4989e8b89f79b78f931bda",
+    "model.safetensors": "b3b3953828b8bc7794dc785ab29fb35d1efc988531633dd7bcf871728f883dd1",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "tokenizer_config.json": "7a33226d4265e3989cc6341666af179d0cc710136f4059aae0dd8c0797cba556",
+    "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+    "README.md": "c8eca2ff38b3e009236cad2fe0d8ee36ab81da7e5756862ca5308a4174a3b9a3"
+   },
+   "sberquad_metrics": true,
+   "xquad_metrics": true,
+   "excluded_contexts": {},
+   "abstains": true
+  },
+  "data_sha256": {
+   "data/sberquad_val_eval.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+   "data/xquad_ru.jsonl": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c",
+   "data/sberquad_val_dev.jsonl": "67befae1e1413238e921afab42e476aba87accc946414182e6996a523b45098a"
+  },
+  "basis_sha256": {
+   "outputs/nir4/eval/model_choice.json": "f845524f32b862dc5fe1e6b3cf73b23df72c3d85ed07ef4982f799cc0ca9fa7a",
+   "outputs/nir4/eval/model_check.json": "90d3d0dff01e6ea6f7c2678ef2b4f0d6abf656da080f4cfd7a8a4cf20ee6e319",
+   "outputs/nir4/eval/baseline.json": "99c1dd1e2ed0dfff26b2bc8bc78f913df25083c60b02c042c72a269de3f1115e",
+   "outputs/nir4/eval/forecast.json": "89659164b408f81607c907c9be9fd03d5a263066fa7aa7a7d0badf239aaae8dd",
+   "outputs/nir4/equivalence.json": "35c54c1a49626741e3ac81cb93dd6771c9a8f8352604ad04289966f1f84912fb",
+   "outputs/nir4/recase/regression.json": "0f8e2a02f86726a56e4e5eb467d336371b6d8464d73259626ea7dd0c75d3cb7e",
+   "outputs/nir4/detectors/acceptance/acceptance.json": "faadc48e085257d1699dad85477aa85d4502469f82c262cfec3a807411c98f54",
+   "outputs/nir4/detectors/eval.json": "24fe79f692100ec652ebccd9eafcee150e845756ba2fd8396e7c0d7ba890fa96",
+   "outputs/nir4/minimize/interaction.json": "321aa7fb20f900ef056e2c138fc02d67c578d67a11b5fda2b6d5c8b4d19ab0aa",
+   "outputs/nir4/clean_install.json": "888d07e2e5bcf772eefb71fe795d69c4d3d07beb0c8c2ddc6085896c14309c8d",
+   "outputs/nir3/eval/review/key.json": "f32b539883e607a2be9738130ad40dedcd7efb4afa01be46eaf2e07cfbe1682c",
+   "outputs/nir3/eval/review/labels.jsonl": "4b63533e7d5bed25548209d3cf44132b1053dbd2a333133c0e32dfe73a3ff730",
+   "outputs/nir3/eval/review/summary.json": "e1278b27e86c7a78e76687e90a853c43643fdb32239bf3665b230e2e28e94982",
+   "outputs/nir3/eval/review/reading.json": "8abcc13a9138ba6ef517c6707f8e5586f3bb47412b95ae6d79bece07ef45f642"
+  },
+  "settings": {
+   "protocol": {
+    "model": "xlmr_base_squad2",
+    "fallback": "mdeberta_ctrl_20261002",
+    "fallback_used": false,
+    "corpora": {
+     "sberquad_val_eval": {
+      "file": "data/sberquad_val_eval.jsonl",
+      "questions": 3139,
+      "contexts": 2468
+     },
+     "xquad_ru": {
+      "file": "data/xquad_ru.jsonl",
+      "questions": 1190,
+      "contexts": 240
+     }
+    },
+    "profiles": {
+     "default": "P-strict",
+     "compared": "P-base"
+    },
+    "runs": {
+     "eval-sberquad-pstrict": {
+      "corpus": "sberquad_val_eval",
+      "profile": "P-strict",
+      "output": "outputs/nir4/eval/runs/eval-sberquad-pstrict",
+      "twin": "cli-sberquad-pstrict",
+      "twin_output": "outputs/nir4/eval/cli/cli-sberquad-pstrict"
+     },
+     "eval-sberquad-pbase": {
+      "corpus": "sberquad_val_eval",
+      "profile": "P-base",
+      "output": "outputs/nir4/eval/runs/eval-sberquad-pbase",
+      "twin": "cli-sberquad-pbase",
+      "twin_output": "outputs/nir4/eval/cli/cli-sberquad-pbase"
+     },
+     "eval-xquad-pstrict": {
+      "corpus": "xquad_ru",
+      "profile": "P-strict",
+      "output": "outputs/nir4/eval/runs/eval-xquad-pstrict",
+      "twin": "cli-xquad-pstrict",
+      "twin_output": "outputs/nir4/eval/cli/cli-xquad-pstrict"
+     },
+     "eval-xquad-pbase": {
+      "corpus": "xquad_ru",
+      "profile": "P-base",
+      "output": "outputs/nir4/eval/runs/eval-xquad-pbase",
+      "twin": "cli-xquad-pbase",
+      "twin_output": "outputs/nir4/eval/cli/cli-xquad-pbase"
+     }
+    },
+    "defaults": "research/NIR3.md §30.7, nir4/settings.py::DEFAULTS: R1, S1 (N_try 32, seed 0), budget 16, D = 4, cap 1000, K_int 4, generator S2, reader nir3, the whole corpus",
+    "deviations": [
+     "profile P-base in the compared runs",
+     "review.new_labels_limit = 75",
+     "output under outputs/nir4/eval/"
+    ],
+    "review": {
+     "new_labels_limit_per_run": 75,
+     "new_labels_limit": 300,
+     "cap_per_group": 100,
+     "order_seed": "nir4-review",
+     "rubric": "research/nir3_protocol.md §9, research/NIR3.md §29",
+     "reviewer": "assistant",
+     "independent": false,
+     "order": [
+      "eval-sberquad-pstrict",
+      "eval-sberquad-pbase",
+      "eval-xquad-pstrict",
+      "eval-xquad-pbase"
+     ],
+     "texts_opened_before_labels": "none (reveals.jsonl of the runs)"
+    },
+    "reading": {
+     "main": "share of false alarms among the violations of minimal chains, P-strict - P-base, lower bound, the two corpora together",
+     "observation": "a distinct minimal state of a run, the label of its packet, weight 1 / inclusion probability",
+     "bootstrap": {
+      "unit": "context_cluster",
+      "resamples": 10000,
+      "seed": 20260924,
+      "percentiles": [
+       2.5,
+       97.5
+      ]
+     },
+     "low_data": 20,
+     "few_events": 5,
+     "per_100_questions": 4329,
+     "nir3_per_100": {
+      "P-strict": [
+       0.298,
+       0.312
+      ],
+      "P-base": [
+       0.629,
+       0.643
+      ],
+      "source": "outputs/nir3/eval/review/summary.json (research/NIR3.md §29.1)"
+     },
+     "detector_filter": [
+      "predicate_attachment",
+      "group_integrity",
+      "coordination"
+     ],
+     "equivalence_stages": [
+      "generate",
+      "test",
+      "search",
+      "minimize",
+      "packet"
+     ]
+    },
+    "machine_time_hours": 6,
+    "stop_factor": 2,
+    "reduction": [
+     "D = 3 in every run",
+     "sample.fraction 1/2, then 1/4, of the contexts of sberquad_val_eval (seed nir4-sample); xquad_ru whole"
+    ],
+    "min_free_disk_gb": 20,
+    "min_free_vram_mib": 3072
+   },
+   "runs": {
+    "eval-sberquad-pstrict": {
+     "file": "outputs/nir4/eval/settings/eval-sberquad-pstrict.json",
+     "file_sha256": "18f637dd2a795b58b33083cf335c6288298ff5ac4f452168210d4c281134f1fd",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec"
+    },
+    "cli-sberquad-pstrict": {
+     "file": "outputs/nir4/eval/settings/cli-sberquad-pstrict.json",
+     "file_sha256": "36809edd08f78fe52ccd36e0acda903b9a87eedc6c6effe48c035f95d23e8efc",
+     "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec"
+    },
+    "eval-sberquad-pbase": {
+     "file": "outputs/nir4/eval/settings/eval-sberquad-pbase.json",
+     "file_sha256": "4a6b513e5647e918e23e3c929db0f23c782906647a739bf74e49bed9f303bce3",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2"
+    },
+    "cli-sberquad-pbase": {
+     "file": "outputs/nir4/eval/settings/cli-sberquad-pbase.json",
+     "file_sha256": "d642ed230a4de0890f98f844bbb4ceb76011cb09589031fc2a901290e24d6516",
+     "settings_sha256": "409bf09f0c82b6e8878333cdcfa159d3f6c0cf666cab1e96d02e5863c8bfd2e2"
+    },
+    "eval-xquad-pstrict": {
+     "file": "outputs/nir4/eval/settings/eval-xquad-pstrict.json",
+     "file_sha256": "1dccd49b3ba60ce2a08aae01567dc6da384de1df310e1f4016a197a779d823cc",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1"
+    },
+    "cli-xquad-pstrict": {
+     "file": "outputs/nir4/eval/settings/cli-xquad-pstrict.json",
+     "file_sha256": "c3a0fefd79b49c3d347fa4961a2939bc824467e35dba15496bc961ad13c85b88",
+     "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1"
+    },
+    "eval-xquad-pbase": {
+     "file": "outputs/nir4/eval/settings/eval-xquad-pbase.json",
+     "file_sha256": "1f3f1c9657ccb14d2c8baf583f656b40b374233c0a19304b907eeeddcc770106",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374"
+    },
+    "cli-xquad-pbase": {
+     "file": "outputs/nir4/eval/settings/cli-xquad-pbase.json",
+     "file_sha256": "f0e1b8d1fa106ece123f26c14af76f4d41f433591f4b577f2e47a01891f5d35a",
+     "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374"
+    }
+   },
+   "defaults": {
+    "kind": "chains",
+    "chain_mode": "R1",
+    "profile": "P-strict",
+    "strategies": [
+     "S1"
+    ],
+    "budgets": [
+     16
+    ],
+    "depth": 4,
+    "depth_cap": 1000,
+    "seed": 0,
+    "strategy_params": {
+     "S1": {
+      "tries": 32
+     },
+     "S4": {
+      "beam": 4
+     }
+    },
+    "k_int": 4,
+    "generator": {
+     "candidates": "all",
+     "positions": "clause",
+     "families": [
+      "time_group_move",
+      "argument_group_move",
+      "source_group_move",
+      "place_group_move",
+      "adverbial_clause_swap"
+     ],
+     "casing": "strict",
+     "parser_check": "none",
+     "locality": "none",
+     "attachment_guards": "none",
+     "guards": []
+    },
+    "reader": "nir3",
+    "sample": {
+     "fraction": 1.0,
+     "seed": "nir4-sample",
+     "limit": null
+    },
+    "device": "cuda",
+    "prediction_cache": null,
+    "review": {
+     "cap_per_group": 100,
+     "new_labels_limit": 600,
+     "order_seed": "nir4-review"
+    },
+    "bootstrap": {
+     "resamples": 10000,
+     "seed": 20260924
+    },
+    "min_free_disk_gb": 20,
+    "output": null
+   },
+   "adapter": {
+    "max_length": 384,
+    "stride": 128,
+    "n_best": 20,
+    "max_answer_tokens": 64,
+    "padding": "max_length",
+    "null_threshold": 0.0,
+    "dtype": "float32",
+    "tf32": false,
+    "windows": "manual_token_slices"
+   },
+   "adapter_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+   "bootstrap": {
+    "seed": 20260924,
+    "resamples": 10000,
+    "low_data": 20
+   },
+   "pipeline": {
+    "min_free_vram_mib": 3072,
+    "runner_chunk": 256
+   }
+  },
+  "environment": {
+   "python": "3.12.1",
+   "packages": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "tokenizers": "0.23.2",
+    "safetensors": "0.8.0",
+    "sentencepiece": "0.2.2",
+    "protobuf": "7.36.2",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.3.5",
+    "natasha": "1.6.0",
+    "razdel": "0.5.0",
+    "navec": "0.10.0",
+    "slovnet": "0.6.0",
+    "pymorphy3": "2.0.6",
+    "pyarrow": "24.0.0"
+   },
+   "requirements_lock_sha256": "284d7ea71907659461a8b1bb7e8db5a3a59982162aa427375990362882178e11",
+   "requirements_qa_sha256": "c40e872b87c39e2246478b281ef0a003a2a978af687d7ad8074de936f5bf7dcf",
+   "generator_models": {
+    "navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca",
+    "slovnet_morph_news_v1.tar": "54812762a641c742dbfa9c950c4b53bbb469301983077ed01b9f074643d540d3",
+    "slovnet_syntax_news_v1.tar": "0759ce82eaac4430f5b4ac27b2444aa6e4b6501ca38c2f45d62467265383d85e",
+    "russian-syntagrus-ud-2.5-191206.udpipe": "16894d425ee328ace668a9d2f7ea5ff945468247d146333e8688f9200fa114e2"
+   },
+   "requirements_web_sha256": "ea900028729e26f6019d65e433b6c0e9d55cc565226288f48f7d4b4cc991dfc0",
+   "web_packages": {
+    "fastapi": "0.142.2",
+    "starlette": "1.7.0",
+    "pydantic": "2.13.5",
+    "pydantic_core": "2.46.5",
+    "uvicorn": "0.54.0",
+    "python-multipart": "0.0.32",
+    "jinja2": "3.1.6",
+    "httpx": "0.28.1",
+    "anyio": "4.15.1"
+   }
+  },
+  "manifests": {
+   "research/admissibility_manifest.json": "321051519cddae68305ed41a53dbf879b4cba9e5a4384ca84f95c42d79904e24",
+   "research/generator_evaluation_manifest.json": "f60662245d687284abc4e550317bcd76be25be20c9bd52be05b8672b5fc08ad3",
+   "research/main_experiment_manifest.json": "9934bac3c1de2fa4437b9072f8ac51c587886a6dd34b6a3bf63c923ced734bba",
+   "research/nir2_manifest.json": "0481188430e85ec8cd213761fbeadf2132100681441e4899c0d828a0e54551d0",
+   "research/nir2_extension_manifest.json": "76fa9c18604bd60e6427b5aff486854ce547025fc8a0c8c571d2edfabf2ef286",
+   "research/nir3_manifest.json": "135c5e86429c4ddddb0a7360506bebc4fd9c91ffc8a87d54c50204ff7ebe8ad0"
+  }
+ },
+ "frozen_sha256": "2b205177f1e847ca6bf603bf01436f068b50d4392874b390f1b5ba3d0841f2e7",
+ "addenda": []
+}

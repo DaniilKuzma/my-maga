@@ -200,7 +200,11 @@ class PageTest(unittest.TestCase):
             self.assertIn(f"<code>{row['name']}</code>", page)
             if row["exists"]:
                 self.assertIn(row["sha256"][:12], page)
-        self.assertIn("ещё нет: появится с протоколом Задачи 22", page)  # research/nir4_manifest.json
+        if (ROOT / "research/nir4_manifest.json").exists():  # frozen with the protocol of Задача 22
+            self.assertIn('href="/integrity/document?name=nir4_manifest.json"', page)
+            self.assertNotIn("ещё нет: появится с протоколом Задачи 22", page)
+        else:
+            self.assertIn("ещё нет: появится с протоколом Задачи 22", page)
         main = json.loads((ROOT / "research/main_experiment_manifest.json").read_text(encoding="utf-8"))
         patches = [e for e in main["addenda"] if e["kind"] == "post_freeze_patches"]
         self.assertEqual(len(integrity.patch_rows(ROOT)), len(patches))
@@ -227,7 +231,11 @@ class PageTest(unittest.TestCase):
         first = (ROOT / "research/nir3_protocol.md").read_text(encoding="utf-8").splitlines()[0]
         self.assertIn(str(escape(first)), protocol)
         self.assertEqual(self.client.get("/integrity/document", params={"name": "verification.json"}).status_code, 200)
-        for name in ("../README.md", "nir4_manifest.json", "settings.json", "research/nir3_manifest.json"):
+        if (ROOT / "research/nir4_manifest.json").exists():
+            self.assertEqual(self.client.get("/integrity/document", params={"name": "nir4_manifest.json"}).status_code,
+                             200)
+            self.assertIn("research/nir4_protocol.md", self.client.get("/integrity").text)
+        for name in ("../README.md", "nir5_manifest.json", "settings.json", "research/nir3_manifest.json"):
             self.assertEqual(self.client.get("/integrity/document", params={"name": name}).status_code, 404, name)
         self.assertEqual(self.client.post("/integrity/document", params={"name": "nir3_manifest.json"},
                                           headers=HX).status_code, 405)

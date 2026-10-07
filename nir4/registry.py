@@ -1,8 +1,11 @@
 """Registry of the complex (PLAN_NIR4.md, Задача 2; research/NIR4.md §4.2): models, corpora, admission, readers.
 
 Models: the five of NIR-2 (nir2.models.MODELS), the control model mdeberta_ctrl and its two copies of NIR-3
-(Задача 22), and the fake model `stub` for tests without the GPU. nir2/models.py is not changed: the facts of a model
-are read from its record model.json (revision, admission, excluded contexts), the copies from outputs/nir3/ctrl_seeds/.
+(Задача 22), the new model of the protocol of semester 4 (NEW, PLAN_NIR4.md Задача 22; research/nir4_protocol.md §3)
+and the fake model `stub` for tests without the GPU. nir2/models.py is not changed: the facts of a model are read from
+its record model.json (revision, admission, excluded contexts), the copies from outputs/nir3/ctrl_seeds/, the new model
+from outputs/nir4/models/ (its files under .cache/nir4_models/, downloaded once at the pinned revision by `download`;
+its reader loads it without entering the registry of nir2/models.py).
 
 Admission (NIR-2 §6.9, §9.1; protocol of NIR-3 §3): SberQuAD validation (dev and eval) by `sberquad_metrics` of the
 record, XQuAD by `xquad_metrics`, E_A for the five models of the NIR-3 protocol; the demonstration corpus for every
@@ -29,6 +32,31 @@ COPIES = ("mdeberta_ctrl_20261002", "mdeberta_ctrl_20261003")  # scripts/nir3_ct
 COPY_RECORDS = ROOT / "outputs/nir3/ctrl_seeds/models"
 READERS = ("nir3", "nir2")
 
+# The new model of the protocol of semester 4, chosen by the admission rules of NIR-2 (research/NIR2.md §9; the rule of
+# the choice and the candidates — research/nir4_protocol.md §3, outputs/nir4/eval/model_choice.json). Card facts read
+# on 07.10.2026 at the pinned revision (the hash of its README.md is in model.json). The fields are those of the
+# records of nir2/models.py, so the record has the same form.
+NEW_RECORDS = ROOT / "outputs/nir4/models"
+NEW_CACHE = ROOT / ".cache/nir4_models"
+NEW = {
+    "xlmr_base_squad2": {
+        "hf_id": "deepset/xlm-roberta-base-squad2",
+        "revision": "a5fab9908c8d856e8c583fd41ba6d92444e46477",
+        "files": ["config.json", "model.safetensors", "sentencepiece.bpe.model", "tokenizer_config.json",
+                  "special_tokens_map.json", "README.md"],
+        "abstains": True, "origin": "multilingual XLM-RoBERTa base, English SQuAD 2.0 with no-answer questions",
+        "license": "CC-BY-4.0",
+        "finetuning_data": "SQuAD 2.0 train (card: 'Training data: SQuAD 2.0'; eval data: SQuAD 2.0 dev set, German "
+                           "MLQA, German XQuAD)",
+        "sberquad_splits_trained": [], "sberquad_metrics": True, "xquad_metrics": True, "excluded_contexts": {},
+        "sberquad_evidence": models.NO_SBERQUAD,
+        "may_have_seen": "CommonCrawl CC-100 in XLM-R pretraining (may contain the Wikipedia texts of SberQuAD and "
+                         "XQuAD, no QA labels); SQuAD 2.0 train. German XQuAD used by the publisher for evaluation "
+                         "only; XQuAD is a translation of SQuAD v1.1 dev, not train",
+        "chosen_by": "research/nir4_protocol.md §3 (outputs/nir4/eval/model_choice.json)",
+    },
+}
+
 STUB = "stub"
 STUB_SETTINGS = {"rule": "tests/test_nir3_search.py::FakeReader", "wrong": "int(sha256(context)[-1], 16) < 4",
                  "margin": "round(int(sha256(context)[:4], 16) / 65535 - 0.5, 4)", "sources": "contexts of the corpus"}
@@ -54,7 +82,7 @@ class RegistryError(ValueError):
 # ---- models ------------------------------------------------------------------------------------------------
 
 def model_names():
-    return [*models.MODELS, *models.TRAINED, *COPIES, STUB]
+    return [*models.MODELS, *models.TRAINED, *COPIES, *NEW, STUB]
 
 
 def origin(name):
@@ -66,12 +94,17 @@ def origin(name):
         return "nir2_trained"
     if name in COPIES:
         return "nir3_copy"
+    if name in NEW:
+        return "nir4"
     raise RegistryError(f"неизвестная модель {name!r}; есть: {', '.join(model_names())}")
 
 
 def record_path(name):
-    if origin(name) == "stub":
+    kind = origin(name)
+    if kind == "stub":
         return None
+    if kind == "nir4":
+        return NEW_RECORDS / name / "model.json"
     return COPY_RECORDS / name / "model.json" if name in COPIES else models.record_path(name)
 
 
@@ -191,6 +224,8 @@ def make_reader(name, reader="nir3", device="cuda", rows=()):
     stub, which needs the rows of the corpus (their contexts are the sources it always answers correctly)."""
     if origin(name) == "stub":
         return StubReader(rows)
+    if origin(name) == "nir4":
+        return new_reader(name, reader, device)
     if origin(name) == "nir3_copy":
         from scripts import nir3_ctrl_seeds
         nir3_ctrl_seeds.register()  # the copies in the registry of nir2/models.py for this process, as in NIR-3
@@ -198,6 +233,86 @@ def make_reader(name, reader="nir3", device="cuda", rows=()):
         from nir3 import adapter
         return adapter.Reader(name, device)
     return models.Reader(name, device)
+
+
+# ---- the new model of semester 4 ---------------------------------------------------------------------------
+
+def new_dir(name):
+    spec = NEW[name]
+    return NEW_CACHE / f"{spec['hf_id'].replace('/', '__')}@{spec['revision'][:12]}"
+
+
+def new_files_changed(name):
+    """The files of the new model whose SHA-256 differs from its record (a missing file counts as changed)."""
+    recorded = record(name)["files"]
+    directory = new_dir(name)
+    return [f for f, facts in recorded.items()
+            if not (directory / f).exists() or digest((directory / f).read_bytes()) != facts["sha256"]]
+
+
+def download(name):
+    """The pinned files of the new model once, and its record outputs/nir4/models/<name>/model.json in the form of the
+    records of nir2/models.py::download. A second call checks the files against the record and does not rewrite it."""
+    from huggingface_hub import hf_hub_download
+    if origin(name) != "nir4":
+        raise RegistryError(f"{name}: загружается только новая модель семестра 4 ({', '.join(NEW)})")
+    spec, directory = NEW[name], new_dir(name)
+    for file in spec["files"]:
+        hf_hub_download(spec["hf_id"], file, revision=spec["revision"], local_dir=directory)
+    files = {f: {"sha256": digest((directory / f).read_bytes()), "bytes": (directory / f).stat().st_size}
+             for f in spec["files"]}
+    path = record_path(name)
+    if path.exists():
+        previous = json.loads(path.read_text(encoding="utf8"))
+        if previous["files"] != files:
+            raise RegistryError(f"{name}: файлы модели отличаются от записанных")
+        return previous
+    document = {"schema": "nir2_model", "name": name, "registry": "nir4",
+                **{k: v for k, v in spec.items() if k != "files"}, "files": files, "diagnostic_only": False,
+                "parameters": models.parameter_count(directory), "settings": models.SETTINGS,
+                "settings_sha256": models.settings_sha256(),
+                "url": f"https://huggingface.co/{spec['hf_id']}/tree/{spec['revision']}",
+                "packages": models.packages()}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes((json.dumps(document, ensure_ascii=False, indent=1) + "\n").encode("utf8"))
+    return document
+
+
+def load_new(reader, name, device):
+    """nir2.models.Reader.__init__ for the new model: the files checked against its record, the spec and the directory
+    of this registry. The adapters and their settings are those of NIR-2 and NIR-3 unchanged."""
+    import torch
+    from transformers import AutoModelForQuestionAnswering, AutoTokenizer
+    changed = new_files_changed(name)
+    if changed:
+        raise RegistryError(f"{name}: файлы модели изменены или отсутствуют: {changed} "
+                            "(python scripts/nir4_protocol.py model --download)")
+    reader.name, reader.spec, reader.torch = name, record(name), torch
+    reader.device = models.pick_device(device)
+    torch.backends.cuda.matmul.allow_tf32 = models.SETTINGS["tf32"]
+    torch.backends.cudnn.allow_tf32 = models.SETTINGS["tf32"]
+    directory = new_dir(name)
+    reader.tokenizer = AutoTokenizer.from_pretrained(directory)
+    if not reader.tokenizer.is_fast:
+        raise RegistryError(f"{name}: для смещений символов нужен быстрый токенизатор")
+    reader.model = AutoModelForQuestionAnswering.from_pretrained(directory, dtype=torch.float32).eval()
+    reader.model.to(reader.device)
+    reader.batch = models.BATCH_WINDOWS[reader.device]
+
+
+def new_reader(name, reader="nir3", device="cuda"):
+    """The reader of the new model: the adapter of NIR-3 (or of NIR-2) on its own files."""
+    from nir3 import adapter
+
+    class Nir3Reader(adapter.Reader):
+        def __init__(self, name, device="cuda"):
+            load_new(self, name, device)
+
+    class Nir2Reader(models.Reader):
+        def __init__(self, name, device="cuda"):
+            load_new(self, name, device)
+
+    return (Nir3Reader if reader == "nir3" else Nir2Reader)(name, device)
 
 
 class StubReader:

@@ -90,7 +90,8 @@ class CommandsTest(unittest.TestCase):
 
     def test_the_table_of_the_scripts_of_the_semester(self):
         rows = re.findall(r"^\| `(scripts/nir4_\w+\.py)` \| ([^|]+) \|", text("cli.md"), re.M)
-        self.assertEqual(len(rows), 4)
+        scripts = {p.relative_to(ROOT).as_posix() for p in ROOT.glob("scripts/nir4_*.py")}
+        self.assertEqual(sorted(s for s, _ in rows), sorted(scripts - {"scripts/nir4_install_check.py"}))  # own section
         for script, commands in rows:
             code, known = subcommands(script)
             self.assertEqual(code, 0, script)
