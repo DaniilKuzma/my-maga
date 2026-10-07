@@ -1,0 +1,729 @@
+{
+ "cap": 100,
+ "corpus": "xquad_ru",
+ "groups": {
+  "xquad_ru|1|no_defer": {
+   "inclusion_probability": 1.0,
+   "items": 18,
+   "selected": 18
+  },
+  "xquad_ru|2|no_defer": {
+   "inclusion_probability": 1.0,
+   "items": 4,
+   "selected": 4
+  }
+ },
+ "items": [
+  {
+   "class": "single_step",
+   "context_cluster": "56bf1de88dde5888b6828321524fc32090b138eb0c652fa9f2ce58d40478f661",
+   "corpus": "xquad_ru",
+   "families": [
+    "time_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 555,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "0fadbc00e5325d12b1cad32afbf26d0ee9d65668c73fc62aad50815c26d804e7",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "before_predicate_block"
+   ],
+   "review_item": "N0022",
+   "selected": true,
+   "state_id": "0fadbc00e5325d12b1cad32afbf26d0ee9d65668c73fc62aad50815c26d804e7"
+  },
+  {
+   "class": "interaction",
+   "context_cluster": "3e43012ee68762b1b562606717a29d0479c599540fbad0954bb122c75794af0c",
+   "corpus": "xquad_ru",
+   "families": [
+    "time_group_move",
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": true,
+   "generator_statuses": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "group": "xquad_ru|2|no_defer",
+   "input_index": 929,
+   "kind": "chain",
+   "length": 2,
+   "origin": [
+    "12e276fb15c559dfdc8275821e09f80d8174533e4f695d7bfe972d88b375ccac",
+    [
+     0,
+     1
+    ]
+   ],
+   "positions": [
+    "after_predicate_block",
+    "sentence_start"
+   ],
+   "review_item": "N0001",
+   "selected": true,
+   "state_id": "12e276fb15c559dfdc8275821e09f80d8174533e4f695d7bfe972d88b375ccac"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "6a708410800fff63f9e1d0c543e34dbf4d8696551e69549f6046155f1e916ba6",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 167,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "278087c9d2fdefb22f82357b905ffe97abbe8407e2d1f10b6e2598d101c3f6e1",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "sentence_start"
+   ],
+   "review_item": "N0020",
+   "selected": true,
+   "state_id": "278087c9d2fdefb22f82357b905ffe97abbe8407e2d1f10b6e2598d101c3f6e1"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "6a2c2d0437043771af460dc8405cb4bc10bd6eab8df4d2023cb48b05a6f2ad86",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 73,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "344b60c0fc223ac3f107e988a549f2a6b96caf70bdcd90f68e97e8cb3247aea4",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "sentence_start"
+   ],
+   "review_item": "N0003",
+   "selected": true,
+   "state_id": "344b60c0fc223ac3f107e988a549f2a6b96caf70bdcd90f68e97e8cb3247aea4"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "cd842a5953f780f991c0fcf5d03b860c6567cee4d5e2e791a99321b838771442",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 98,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "364ed94dd95752dada5dcf37ca7115944a96538b47e35823daae0bb7f2a28d37",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "sentence_start"
+   ],
+   "review_item": "N0002",
+   "selected": true,
+   "state_id": "364ed94dd95752dada5dcf37ca7115944a96538b47e35823daae0bb7f2a28d37"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "ae41c7419803935bac0a8324652c0282cd0bfaf38c0fafec199058d95e74d312",
+   "corpus": "xquad_ru",
+   "families": [
+    "place_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 1101,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "378d4407780216821a4c8cc54a0a34b65cf59ba06e02708ff9792ee7b6c036bb",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "after_predicate_block"
+   ],
+   "review_item": "N0011",
+   "selected": true,
+   "state_id": "378d4407780216821a4c8cc54a0a34b65cf59ba06e02708ff9792ee7b6c036bb"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "corpus": "xquad_ru",
+   "families": [
+    "place_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 1112,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "4295ae5701bc7b4a23d7c7612d5dd55faf38732c5343e69fabebe30a1ba69679",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "after_predicate_block"
+   ],
+   "review_item": "N0013",
+   "selected": true,
+   "state_id": "4295ae5701bc7b4a23d7c7612d5dd55faf38732c5343e69fabebe30a1ba69679"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "56bf1de88dde5888b6828321524fc32090b138eb0c652fa9f2ce58d40478f661",
+   "corpus": "xquad_ru",
+   "families": [
+    "time_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 555,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "4c604f9a7d025980effd2430c3ace31d4b79e3b799f5ac4a522c70ff617a227f",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "after_predicate_block"
+   ],
+   "review_item": "N0007",
+   "selected": true,
+   "state_id": "4c604f9a7d025980effd2430c3ace31d4b79e3b799f5ac4a522c70ff617a227f"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "b95a29d9e83853ba7591b8444874580fa67105c0f66ecfe6085a7503dec0bcdd",
+   "corpus": "xquad_ru",
+   "families": [
+    "time_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 275,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "68ff9c4e6bb36b9732f7153dceca8ac0489bfedc5cd73e9e2834c6f08d7d8eed",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "clause_start"
+   ],
+   "review_item": "N0017",
+   "selected": true,
+   "state_id": "68ff9c4e6bb36b9732f7153dceca8ac0489bfedc5cd73e9e2834c6f08d7d8eed"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "56bf1de88dde5888b6828321524fc32090b138eb0c652fa9f2ce58d40478f661",
+   "corpus": "xquad_ru",
+   "families": [
+    "place_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 555,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "526de20c8fe0ad69b1572f70aff0575c7f9a3d8214396c0f36133a13d2de3324",
+    [
+     1
+    ]
+   ],
+   "positions": [
+    "sentence_start"
+   ],
+   "review_item": "N0018",
+   "selected": true,
+   "state_id": "81c3125d7b2a22f7f74cc057f6165d998635f128c6eaa9b532a8325f7f69dd87"
+  },
+  {
+   "class": "interaction",
+   "context_cluster": "be45e4b73d512c8b941b979873f80c37c48655c536600b5181bf88adccbf2aaa",
+   "corpus": "xquad_ru",
+   "families": [
+    "time_group_move",
+    "time_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": true,
+   "generator_statuses": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "group": "xquad_ru|2|no_defer",
+   "input_index": 838,
+   "kind": "chain",
+   "length": 2,
+   "origin": [
+    "00ece0f9a67a310bc6a4bc149cf7a013bb93b75c638c40f3e84dda7f0a4d4659",
+    [
+     0,
+     2
+    ]
+   ],
+   "positions": [
+    "before_head",
+    "before_head"
+   ],
+   "review_item": "N0014",
+   "selected": true,
+   "state_id": "892675aecba0b30282b1e3490a6c9a5d6ab76d1e49575156073759b7784c6141"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "be45e4b73d512c8b941b979873f80c37c48655c536600b5181bf88adccbf2aaa",
+   "corpus": "xquad_ru",
+   "families": [
+    "time_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 838,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "2e6f646c0afb6315fa2643523aa29e9f0943c3a58e5e1fd9ad6b4959bc7326ec",
+    [
+     1
+    ]
+   ],
+   "positions": [
+    "after_predicate_block"
+   ],
+   "review_item": "N0019",
+   "selected": true,
+   "state_id": "9153e35bcb369be19aaf7b396baea9178f95ca934fb48e9466eae18b7189be78"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "58008731feb162f0f67f001bd326d442e29e4a5da9c8fa0ff4f28d3cbaf8ffa2",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 742,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "96a2032a551de6c822e22f904c71550e43713916877c067de37adb446225ad30",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "clause_start"
+   ],
+   "review_item": "N0009",
+   "selected": true,
+   "state_id": "96a2032a551de6c822e22f904c71550e43713916877c067de37adb446225ad30"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "0a511328b3e44e6b3e717d3854921025d1546c951f76dd2ca76732981360afcf",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 798,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "9c8a70b86e075648d05b53899da35ea0b62b18355366ebffcf1193bb0c83c33d",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "clause_start"
+   ],
+   "review_item": "N0006",
+   "selected": true,
+   "state_id": "9c8a70b86e075648d05b53899da35ea0b62b18355366ebffcf1193bb0c83c33d"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "ae41c7419803935bac0a8324652c0282cd0bfaf38c0fafec199058d95e74d312",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 1101,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "3f47a0f221f531128d6cabcb1901e3a6947ea38d06a9e1f3c51266f91e1795a6",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "sentence_start"
+   ],
+   "review_item": "N0004",
+   "selected": true,
+   "state_id": "a2e002cc212613ad5e3118d17b73381305c14bb6e5df0abd0719d8a6f4bd452d"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "30350e07eb24d34fe9ffb382e1d66873d1b90eaef1fe980b0271776cef3b1cf1",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 141,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "c0cc6661b95909663afae08dd5649f0132e799666bf7d0e45b7c25a48d011bfd",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "sentence_start"
+   ],
+   "review_item": "N0021",
+   "selected": true,
+   "state_id": "c0cc6661b95909663afae08dd5649f0132e799666bf7d0e45b7c25a48d011bfd"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "b9e2d1f72a0c9843d6957bc6586e5747f29daf664db3f51a45a08986abed1ff8",
+   "corpus": "xquad_ru",
+   "families": [
+    "time_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 525,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "c8572975aaecc3575f70f1f0f7710270e6cf5f8799bfc6bf62e2890d57fa4542",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "clause_start"
+   ],
+   "review_item": "N0010",
+   "selected": true,
+   "state_id": "c8572975aaecc3575f70f1f0f7710270e6cf5f8799bfc6bf62e2890d57fa4542"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "b01507fc2d8eebfe71a51914129d9b0a66a488cbbee76afce80ddb32b167d7dc",
+   "corpus": "xquad_ru",
+   "families": [
+    "place_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 691,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "8281ca108b779b816bc8f28651723c9dc5adc5a20f9838413bf827537f742ad2",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "sentence_start"
+   ],
+   "review_item": "N0016",
+   "selected": true,
+   "state_id": "d4e8ab146c9613091b2edc0ab61c3299bd692399e76d86f7f8c8ea8a11ba5fa5"
+  },
+  {
+   "class": "interaction",
+   "context_cluster": "1a9a99f398228f4a349d03e7d4e00f850dc86d25e25dbc14be008dab8de61c79",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move",
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": true,
+   "generator_statuses": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "group": "xquad_ru|2|no_defer",
+   "input_index": 1161,
+   "kind": "chain",
+   "length": 2,
+   "origin": [
+    "d6e3122ccb6ece5e32991e52dc80ce8f2b7f944c9cdbfea339df201a294927d8",
+    [
+     0,
+     1
+    ]
+   ],
+   "positions": [
+    "sentence_start",
+    "sentence_start"
+   ],
+   "review_item": "N0012",
+   "selected": true,
+   "state_id": "d6e3122ccb6ece5e32991e52dc80ce8f2b7f944c9cdbfea339df201a294927d8"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "97876d45c4e47d721183da80f06a8909080e3d30f004467fa1ec8c2030ff0c3b",
+   "corpus": "xquad_ru",
+   "families": [
+    "place_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 1112,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "dfa73b54d5e4cb5914d732cfe897203f82f8e06ea3ce2169a9159e180f3ae379",
+    [
+     0
+    ]
+   ],
+   "positions": [
+    "before_predicate_block"
+   ],
+   "review_item": "N0008",
+   "selected": true,
+   "state_id": "dfa73b54d5e4cb5914d732cfe897203f82f8e06ea3ce2169a9159e180f3ae379"
+  },
+  {
+   "class": "single_step",
+   "context_cluster": "6a2c2d0437043771af460dc8405cb4bc10bd6eab8df4d2023cb48b05a6f2ad86",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": null,
+   "generator_statuses": [
+    "ALLOW"
+   ],
+   "group": "xquad_ru|1|no_defer",
+   "input_index": 73,
+   "kind": "chain",
+   "length": 1,
+   "origin": [
+    "194a7f978dd563d76db3012a2c13b2f36a715d621f93bf54b0b7de15c405c69f",
+    [
+     1
+    ]
+   ],
+   "positions": [
+    "sentence_start"
+   ],
+   "review_item": "N0015",
+   "selected": true,
+   "state_id": "edd11f277dbc3b9296480610fbcc55aca37b0f83fa516b9cb13137c32ca64817"
+  },
+  {
+   "class": "interaction",
+   "context_cluster": "1a9a99f398228f4a349d03e7d4e00f850dc86d25e25dbc14be008dab8de61c79",
+   "corpus": "xquad_ru",
+   "families": [
+    "argument_group_move",
+    "time_group_move"
+   ],
+   "found": [
+    "S1"
+   ],
+   "fully_checked": true,
+   "generator_statuses": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "group": "xquad_ru|2|no_defer",
+   "input_index": 1161,
+   "kind": "chain",
+   "length": 2,
+   "origin": [
+    "642569a2560403921d29300089c9fb83f6a3eab9bcbb5ae4ec7f5164ed277ecf",
+    [
+     0,
+     2
+    ]
+   ],
+   "positions": [
+    "sentence_start",
+    "after_predicate_block"
+   ],
+   "review_item": "N0005",
+   "selected": true,
+   "state_id": "f9fe614469127913496ae055ad6568840d2e8bc62c51dbd81b300e9ba8faa7dd"
+  }
+ ],
+ "kind": "chains",
+ "mode": "R1",
+ "model": "xlmr_base_squad2",
+ "new_labels": 22,
+ "packet_sha256": "aa22a099d14a0a2c8fef1d9098e892817b631f8b8d70769e117b7b12997dd661",
+ "profile": "P-base",
+ "review": {
+  "cap_per_group": 100,
+  "new_labels_limit": 75,
+  "order_seed": "nir4-review"
+ },
+ "rules": "research/nir3_protocol.md §9 (без переноса прежних меток)",
+ "schema": "nir4_review_key"
+}

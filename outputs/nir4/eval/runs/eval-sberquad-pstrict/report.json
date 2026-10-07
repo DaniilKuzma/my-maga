@@ -58,7 +58,7 @@
   }
  },
  "code": {
-  "commit": "53d0a17372b39f92f5b6e227e77216a6886bf2a3",
+  "commit": "bbc37bfd87473c22eb8be687c74f531c408ccb3f",
   "nir4_sha256": {
    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
    "nir4/checks.py": "ffd94614d596b01d2349d10a0acd406e674ed0974262173de909f71ef591ab9f",
@@ -89,7 +89,7 @@
   },
   "sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf"
  },
- "created_utc": "2026-10-07T12:11:18+00:00",
+ "created_utc": "2026-10-07T14:19:30+00:00",
  "critical_chains": [
   {
    "budget": 16,
@@ -455,19 +455,77 @@
    }
   },
   "items": 16,
-  "key_opened": false,
-  "labelled": 0,
+  "key_opened": true,
+  "labelled": 16,
   "labels": "outputs/nir4/eval/runs/eval-sberquad-pstrict/packet/labels.jsonl",
-  "missing": 16,
+  "missing": 0,
   "selected": 16
  },
  "review": {
   "agreement": {
-   "files": {},
+   "files": {
+    "labels.jsonl": 16
+   },
    "pairs": []
   },
-  "labelled": 0,
-  "missing": 16,
+  "all": {
+   "labels": {
+    "defective_move": 2,
+    "sound": 14
+   },
+   "lower": {
+    "ci95": [
+     0.0,
+     0.3125
+    ],
+    "low_data": true,
+    "value": 0.125
+   },
+   "observations": 16,
+   "upper": {
+    "ci95": [
+     0.0,
+     0.3125
+    ],
+    "low_data": true,
+    "value": 0.125
+   }
+  },
+  "by_length": {
+   "1": {
+    "labels": {
+     "defective_move": 2,
+     "sound": 14
+    },
+    "lower": {
+     "ci95": [
+      0.0,
+      0.3125
+     ],
+     "low_data": true,
+     "value": 0.125
+    },
+    "observations": 16,
+    "upper": {
+     "ci95": [
+      0.0,
+      0.3125
+     ],
+     "low_data": true,
+     "value": 0.125
+    }
+   },
+   "2+": {
+    "labels": {},
+    "lower": null,
+    "observations": 0,
+    "upper": null
+   }
+  },
+  "independent": [
+   false
+  ],
+  "labelled": 16,
   "reveals": {
    "items_revealed_before_label": [],
    "journal": "reveals.jsonl",
@@ -478,7 +536,10 @@
    "reveals": 0,
    "states_revealed": 0
   },
-  "status": "labels_incomplete"
+  "reviewers": {
+   "assistant": 16
+  },
+  "status": "complete"
  },
  "run": {
   "name": "eval-sberquad-pstrict",
@@ -813,13 +874,13 @@
   },
   {
    "counts": {
-    "review": "labels_incomplete"
+    "review": "complete"
    },
    "progress": {
     "done": 0,
     "total": null
    },
-   "seconds": 1.57,
+   "seconds": 1.79,
    "stage": "read",
    "status": "complete"
   }
@@ -829,12 +890,12 @@
    "generate": 82.2,
    "minimize": 6.76,
    "packet": 6.13,
-   "read": 1.57,
+   "read": 1.79,
    "search": 890.38,
    "test": 183.98
   },
-  "finished_utc": "2026-10-07T12:11:18+00:00",
-  "seconds": 1171.02,
+  "finished_utc": "2026-10-07T14:19:30+00:00",
+  "seconds": 1171.24,
   "started_utc": "2026-10-07T11:49:16+00:00"
  },
  "verdicts": null

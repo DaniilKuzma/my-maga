@@ -364,6 +364,12 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/nir4_protocol.py equivalence                   # П4 и машинное время -> outputs/nir4/eval/equivalence.json
 ```
 
+Разбор и чтение (Задача 24, `research/NIR4.md` §28): метки четырёх пакетов — на странице «Разбор» (оценщик `assistant`), затем «Открыть ключ» и «Пересчитать чтение и отчёт» у каждого пакета; после этого:
+
+```powershell
+.venv\Scripts\python.exe scripts/nir4_protocol.py read                          # П1–П3 и описательное чтение -> outputs/nir4/eval/reading.json, addenda (reading)
+```
+
 **Веб-интерфейс: руководство по запуску** (блок 5, `research/NIR4.md` §19–23). Сервер слушает только `127.0.0.1`; страницы не обращаются к внешним адресам — HTMX 2.0.4 и свои стили лежат в проекте (`nir4/web/static/`, хеш и лицензия HTMX — в `htmx.json`).
 
 1. **Установка** (один раз; версии закреплены, уже закреплённые пакеты не сдвигаются):

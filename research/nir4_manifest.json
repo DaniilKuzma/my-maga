@@ -1940,6 +1940,65 @@
    "frozen_sha256": "188513c6c4103d3e3c3e76462011f5b0d280a5d35f543308c96213e13b34a547",
    "revised_sha256": "36b79b671c4d2661a98401df617bdf4dddcdc6c6e7897a3bdc8ed10c7fd19fa4",
    "reason": "заголовок раздела проверок — восемь проверок (после первой ревизии шаблона в нём оставалось «Проверки НИР-1–3 и тест снимка»)"
+  },
+  {
+   "kind": "protocol_deviation",
+   "key": "key_read_before_labels",
+   "what": "while writing the reading code of Задача 24, before any label, the assistant printed the structure of outputs/nir4/eval/runs/eval-xquad-pbase/packet/key.json: the fields of one item — N0022: corpus xquad_ru, family time_group_move, position before_predicate_block, length 1, class single_step, found by S1, generator status ALLOW, its state_id and context hash — and the groups of the packet (xquad_ru|1|no_defer 18, xquad_ru|2|no_defer 4, inclusion probabilities 1)",
+   "protocol": "§7: the key of a packet is opened only after all its labels",
+   "effect": "N0022 of eval-xquad-pbase is listed in the reading; the family and the position are visible from the step on the page of the item anyway; the model, the corpus and the profile of a packet are known from its run (per-run packets, §7); the format of the key is taken from nir4/review.py from here on",
+   "decided_before_the_labels": true,
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-07T13:47:35.822031+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-07T13:49:21.252473+00:00",
+   "path": "scripts/nir4_protocol.py",
+   "frozen_sha256": "435dae453632f03a57f9e43b2b1db2a8e26e79b24ced7058179462c94a5a5026",
+   "revised_sha256": "ecb119a93f2b2f1f57a45676947d14d1f74a57488e2ba4e1b9273fe2e29f08c0",
+   "reason": "команда read — чтение П1–П3 и описательных показателей по §6 и §8 протокола (наблюдения пакетов, доли ложных тревог с бутстрепом по контекстам, правило П1 с «мало данных» и «мало событий», фильтр детекторов на цепочках P-strict после открытия ключей, ложные тревоги на 100 вопросов рядом с числами НИР-3, согласие повторных меток и с метками НИР-3, раскрытия текстов); записана до первой метки"
+  },
+  {
+   "kind": "reading",
+   "key": "Задача 24",
+   "reading_sha256": "121278583cf34d34a66ab027378aed54972f48cd0290bc75dd0ce0f08f9e342d",
+   "labels_sha256": {
+    "eval-sberquad-pstrict": "92b75196fde850ffa68c240b698aafcd6bdf0a5d62619770dd6fc1bc1caf8ddb",
+    "eval-sberquad-pbase": "d42254abbc81d20f88cbbe526d854e7d1910e1ad15565134b441f44ea39f2444",
+    "eval-xquad-pstrict": "dc1ecce5ff0d87b9ce3fd626e27be1ee07575dc16b754f11f61b9106feb441a8",
+    "eval-xquad-pbase": "ce63dfcdbd87bd47c6f83d9b4adca69f2eb698a6c38b6d037601c44ffde31f8e"
+   },
+   "p1": "not_confirmed",
+   "p1_difference_lower": {
+    "value": -0.0758,
+    "ci95": [
+     -0.1882,
+     0.0091
+    ]
+   },
+   "p2_removed": [
+    9,
+    33
+   ],
+   "p3_lower": {
+    "P-strict": 0.116,
+    "P-base": 0.231
+   },
+   "observations": 77,
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-07T14:20:30.955014+00:00"
+  },
+  {
+   "kind": "protocol_deviation",
+   "key": "duplicates_labelled_with_reference",
+   "what": "33 minimal states are common to the packets P-strict and P-base of one corpus (every P-strict state is also a P-base state: 16 of 16 on sberquad_val_eval, 17 of 17 on xquad_ru). The packets were labelled in the order of the runs; while labelling the P-base packets the assistant recognised the common states and labelled 26 of 33 with reference to its own label in the P-strict packet: on sberquad_val_eval 14 of 16 notes of P-base repeat the note of P-strict word for word, on xquad_ru 12 of 17 notes name the P-strict item ('как N00xx пакета xquad P-strict'). The label files were not opened; the reference was from the memory of the session",
+   "protocol": "§7: a state common to the packets P-strict and P-base of one corpus is labelled in each packet anew, without reference to its label in the other packet",
+   "effect": "noticed after the reading was registered (reading.json lists the deviations known at that time). The numbers of П1–П3 are computed by the rules from the labels as written; the agreement of the repeated labels (33 of 33) is not informative and is not read; the difference of П1 comes only from the 11 P-base states that are not P-strict states (5 false alarms) because the labels of the common states are equal on both sides",
+   "decided_before_the_labels": false,
+   "task": "Задача 24",
+   "recorded_at_utc": "2026-10-07T14:23:02.606425+00:00"
   }
  ]
 }

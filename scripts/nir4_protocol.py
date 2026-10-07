@@ -35,6 +35,10 @@ twin R      — the copy of the prediction cache of the new model into the root 
 equivalence — П4 (§8): the records of the stages generate … packet of every run and its twin, the model calls of the
               twins, the machine time of the task -> outputs/nir4/eval/equivalence.json; addenda kinds "equivalence"
               and "machine_time".
+Задача 24 (added by code_revision):
+read        — after the labels of the four packets and the opening of their keys: П1–П3 and the descriptive reading of
+              §8 (the detector flags of the P-strict chains are computed here, after the keys) -> outputs/nir4/eval/
+              reading.json; addenda kind "reading".
 Only counts are printed; the texts of the evaluation corpora are not read.
 """
 from __future__ import annotations
@@ -982,6 +986,201 @@ def equivalence():
             "pairs": {n: {"equal": p["equal"], "twin_model_calls": p["twin_model_calls"]} for n, p in pairs.items()}}
 
 
+# ---- Задача 24: the reading of the protocol (§8) -----------------------------------------------------------------
+
+TASK24 = "Задача 24"
+READING = EVAL / "reading.json"
+LOW_DATA = PROTOCOL_SETTINGS["reading"]["low_data"]
+FEW_EVENTS = PROTOCOL_SETTINGS["reading"]["few_events"]
+VERDICTS = {"below_0": "confirmed", "above_0": "refuted", "contains_0": "not_confirmed",
+            "insufficient_data": "insufficient_data"}
+
+
+def observations_of(name):
+    """The labelled minimal states of a run (§6): one per distinct state, its label of labels.jsonl, the weight
+    1 / inclusion probability of its group by key.json; the key must be opened (all labels written)."""
+    from nir4 import review
+    directory = ROOT / run_output(name) / "packet"
+    if not (directory / "key_opened.json").exists():
+        raise SystemExit(f"{name}: the key of the packet is not opened (all labels first)")
+    labels, missing = review.read_labels(directory)
+    if missing:
+        raise SystemExit(f"{name}: items without a label: {len(missing)}")
+    key = load_json(directory / "key.json")
+    probability = {g: v["inclusion_probability"] for g, v in key["groups"].items()}
+    corpus, profile = RUNS[name]
+    result = []
+    for item in key["items"]:
+        if not item["selected"]:
+            continue
+        label = labels[item["review_item"]]
+        result.append({"run": name, "corpus": corpus, "profile": profile, "state_id": item["state_id"],
+                       "item": item["review_item"], "context": item["context_cluster"],
+                       "input_index": item["input_index"], "length": item["length"], "class": item["class"],
+                       "fully_checked": item["fully_checked"], "label": label["label"], "move": label.get("move"),
+                       "reviewer": label["reviewer"], "independent": label["independent"],
+                       "weight": 1 / probability[item["group"]]})
+    return result
+
+
+def false_alarm(observation, bound="lower"):
+    return observation["label"] in (FALSE_ALARM if bound == "lower" else FALSE_ALARM + ("ambiguous",))
+
+
+def compare(a, b):
+    """b − a of the shares of false alarms (lower and upper bound) on one resampling of the contexts of a and b
+    (scripts/nir3_eval.py::fa_compare), with the number of distinct states with a false alarm on both sides."""
+    from nir3 import reading
+    from scripts import nir3_eval
+    boot = reading.Bootstrap([o["context"] for o in a + b])
+    result = nir3_eval.fa_compare(boot, a, b)
+    result.pop("verdict", None)
+    result["false_alarm_states"] = len({(o["corpus"], o["state_id"]) for o in a + b if false_alarm(o)})
+    return result
+
+
+def verdict_p1(result):
+    """The rule of П1 (§8): «the share of false alarms of P-strict is lower than of P-base»."""
+    from nir3 import reading
+    if min(result["observations"]) < LOW_DATA:
+        return "insufficient_data"
+    if result["false_alarm_states"] < FEW_EVENTS:
+        return "insufficient_data_few_events"
+    return VERDICTS[reading.sign(result["lower"]["difference"]["ci95"])]
+
+
+def per_100(observations, questions):
+    lower = sum(o["weight"] for o in observations if false_alarm(o))
+    upper = sum(o["weight"] for o in observations if false_alarm(o, "upper"))
+    return {"lower": round(100 * lower / questions, 3), "upper": round(100 * upper / questions, 3),
+            "states": len(observations)}
+
+
+def detector_flags(observations):
+    """{state_id: {detector: [codes]}} of the minimal chains of the P-strict runs: every step checked by the three
+    detectors on the text its move was enumerated on (R1: the source; scripts/nir4_detectors.py::derive_steps,
+    codes_of — the path of the reproduction of Задача 10–12)."""
+    from scripts import nir3_eval, nir4_detectors
+    names = tuple(PROTOCOL_SETTINGS["reading"]["detector_filter"])
+    nir4_detectors.init_worker(names)
+    rows = {c: nir3_eval.rows_of(c) for c in CORPORA}
+    flags = {}
+    for name in (n for n, (_, profile) in RUNS.items() if profile == "P-strict"):
+        wanted = {o["state_id"] for o in observations if o["run"] == name}
+        exports = {}
+        path = ROOT / run_output(name) / "minimize" / "minimal_states.jsonl"
+        for line in path.read_text(encoding="utf8").splitlines():
+            if line.strip():
+                export = json.loads(line)
+                if export["chain"]["state_id"] in wanted:
+                    exports[export["chain"]["state_id"]] = export
+        for state_id in sorted(wanted):
+            steps, error = nir4_detectors.derive_steps(exports[state_id], rows)
+            if error:
+                raise SystemExit(f"{name}: {state_id[:12]}: {error}")
+            codes = {}
+            for text, move, _ in steps:
+                for detector, found in nir4_detectors.codes_of(text, [move])[move["move_id"]].items():
+                    if found:
+                        codes.setdefault(detector, []).extend(found)
+            flags[(name, state_id)] = {d: sorted(set(c)) for d, c in sorted(codes.items())}
+    return flags
+
+
+def agreement_of(pairs):
+    from nir4 import review
+    if not pairs:
+        return {"common": 0}
+    first, second = [a for a, _ in pairs], [b for _, b in pairs]
+    return {"common": len(pairs), "agreement": round(sum(a == b for a, b in pairs) / len(pairs), 4),
+            "kappa": review.kappa(first, second)}
+
+
+def read_protocol():
+    """П1–П3 and the descriptive reading of §8 -> outputs/nir4/eval/reading.json; addenda kind "reading"."""
+    from nir4 import review
+    observations = [o for name in RUNS for o in observations_of(name)]
+    by_profile = {p: [o for o in observations if o["profile"] == p] for p in PROFILES}
+    p1 = compare(by_profile["P-base"], by_profile["P-strict"])
+    p1["verdict"] = verdict_p1(p1)
+    p1_by_corpus = {c: compare([o for o in by_profile["P-base"] if o["corpus"] == c],
+                               [o for o in by_profile["P-strict"] if o["corpus"] == c]) for c in CORPORA}
+    flags = detector_flags(observations)
+    strict = by_profile["P-strict"]
+    removed = [o for o in strict if flags[(o["run"], o["state_id"])]]
+    kept = [o for o in strict if not flags[(o["run"], o["state_id"])]]
+    p2 = {"observations": len(strict), "removed": len(removed), "kept": len(kept),
+          "removed_share": round(len(removed) / len(strict), 4) if strict else None,
+          "removed_minus_kept": compare(kept, removed) if removed and kept else None,
+          "by_detector": {d: {"flagged": sum(1 for o in strict if d in flags[(o["run"], o["state_id"])]),
+                              "false_alarms": sum(1 for o in strict if d in flags[(o["run"], o["state_id"])]
+                                                  and false_alarm(o))}
+                          for d in PROTOCOL_SETTINGS["reading"]["detector_filter"]},
+          "codes": dict(sorted(Counter(c for o in strict for codes in flags[(o["run"], o["state_id"])].values()
+                                       for c in codes).items())),
+          "states": [{"run": o["run"], "item": o["item"], "flags": flags[(o["run"], o["state_id"])],
+                      "label": o["label"]} for o in removed]}
+    questions = PROTOCOL_SETTINGS["reading"]["per_100_questions"]
+    baseline = load_json(BASELINE)
+    p3 = {"questions": questions,
+          "by_profile": {p: {"both": per_100(by_profile[p], questions),
+                             **{c: per_100([o for o in by_profile[p] if o["corpus"] == c],
+                                           PROTOCOL_SETTINGS["corpora"][c]["questions"]) for c in CORPORA}}
+                         for p in PROFILES},
+          "nir3_published": baseline["nir3_published"]["per_100_questions"],
+          "nir3_at_the_settings_of_the_protocol": {p: {m: v["per_100_questions"] for m, v in models_.items()}
+                                                   for p, models_ in baseline["two_corpora"]["by_profile"].items()},
+          "note": "descriptive: another model, NIR-3 numbers before the patch of the core (§8)"}
+    duplicates = []
+    for corpus in CORPORA:
+        strict_labels = {o["state_id"]: o["label"] for o in observations if o["corpus"] == corpus
+                         and o["profile"] == "P-strict"}
+        base_labels = {o["state_id"]: o["label"] for o in observations if o["corpus"] == corpus
+                       and o["profile"] == "P-base"}
+        duplicates += [(strict_labels[s], base_labels[s]) for s in sorted(set(strict_labels) & set(base_labels))]
+    nir3_labels_, _ = nir3_labels()
+    with_nir3 = [(o["label"], nir3_labels_[(o["corpus"], o["state_id"])][0]) for o in observations
+                 if nir3_labels_.get((o["corpus"], o["state_id"]), (None,))[0]]
+    reveals = {}
+    for name in RUNS:
+        run = pipeline.Run(settings_module.load(ROOT / run_output(name) / "settings.json"))
+        check = review.reveal_check(run)
+        reveals[name] = {k: check[k] for k in ("reveals", "packet_items_revealed", "revealed_before_label",
+                                               "label_time_unknown")}
+    labels_by_run = {name: dict(sorted(Counter(o["label"] for o in observations if o["run"] == name).items()))
+                     for name in RUNS}
+    document = {
+        "schema": "nir4_protocol_reading", "task": TASK24, "written_at_utc": now(),
+        "rules": "research/nir4_protocol.md §6, §8", "independent": False, "reviewer": "assistant",
+        "observations": len(observations), "labels_by_run": labels_by_run,
+        "labels_by_length": {str(n): dict(sorted(Counter(o["label"] for o in observations
+                                                          if min(o["length"], 3) == n).items())) for n in (1, 2, 3)},
+        "p1": {**p1, "statement": "the share of false alarms of P-strict is lower than of P-base",
+               "difference": "P-strict - P-base", "by_corpus": p1_by_corpus},
+        "p2": p2, "p3": p3,
+        "duplicates_strict_base": agreement_of(duplicates), "agreement_with_nir3": agreement_of(with_nir3),
+        "interaction_sound_fully_checked": sum(1 for o in observations if o["class"] == "interaction"
+                                               and o["fully_checked"] and o["label"] == "sound"),
+        "interaction": sum(1 for o in observations if o["class"] == "interaction"),
+        "reveals": reveals,
+        "deviations": [e["key"] for e in load_json(MANIFEST)["addenda"] if e["kind"] == "protocol_deviation"],
+        "labels_sha256": {name: digest((ROOT / run_output(name) / "packet/labels.jsonl").read_bytes())
+                          for name in RUNS}}
+    write_atomic(READING, dump(document))
+    entry = {"kind": "reading", "key": TASK24, "reading_sha256": digest(READING.read_bytes()),
+             "labels_sha256": document["labels_sha256"], "p1": p1["verdict"],
+             "p1_difference_lower": p1["lower"]["difference"], "p2_removed": [len(removed), len(strict)],
+             "p3_lower": {p: p3["by_profile"][p]["both"]["lower"] for p in PROFILES},
+             "observations": len(observations)}
+    add_addenda([entry], TASK24)
+    return {"p1": {"verdict": p1["verdict"], "observations": p1["observations"],
+                   "false_alarm_states": p1["false_alarm_states"],
+                   "shares_lower": [p1["lower"]["a"]["value"] if p1["lower"]["a"] else None,
+                                    p1["lower"]["b"]["value"] if p1["lower"]["b"] else None],
+                   "difference_lower": p1["lower"]["difference"]},
+            "p2": {k: p2[k] for k in ("observations", "removed", "kept")},
+            "p3_lower": entry["p3_lower"], "reveals": reveals}
+
 def main():
     cli = argparse.ArgumentParser(description="Протокол проверки комплекса семестра 4 (research/nir4_protocol.md)")
     commands = cli.add_subparsers(dest="command", required=True)
@@ -1005,6 +1204,7 @@ def main():
         command = commands.add_parser(name, help=text)
         command.add_argument("run", choices=list(RUNS), help="прогон протокола")
     commands.add_parser("equivalence", help="Задача 23: П4 и машинное время → outputs/nir4/eval/equivalence.json")
+    commands.add_parser("read", help="Задача 24: П1–П3 и описательное чтение → outputs/nir4/eval/reading.json")
     args = cli.parse_args()
     if args.command == "choice":
         document = choice()
@@ -1040,6 +1240,8 @@ def main():
         print(json.dumps(twin_cache(args.run), ensure_ascii=False))
     elif args.command == "equivalence":
         print(json.dumps(equivalence(), ensure_ascii=False))
+    elif args.command == "read":
+        print(json.dumps(read_protocol(), ensure_ascii=False))
     else:
         problems = verify(weights=args.weights)
         print("intact" if not problems else "\n".join(problems))

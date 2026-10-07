@@ -270,5 +270,99 @@ class RunsTest(unittest.TestCase):
             self.assertEqual(document["verdict"] == "confirmed", all(p["equal"] for p in document["pairs"].values()))
 
 
+class ReadingRulesTest(unittest.TestCase):
+    """Задача 24: the rules of §8 on synthetic observations (one model: an observation is a distinct state)."""
+
+    @staticmethod
+    def observations(profile, labels, corpus="sberquad_val_eval", offset=0, weight=1.0):
+        return [{"run": profile, "corpus": corpus, "profile": profile, "state_id": f"{corpus}-{offset + i}",
+                 "context": f"{corpus}-c{(offset + i) % 40}", "label": label, "weight": weight}
+                for i, label in enumerate(labels)]
+
+    def test_verdict_of_p1(self):
+        sound, bad = "sound", "defective_move"
+        base = self.observations("P-base", [bad] * 30 + [sound] * 30)
+        strict = self.observations("P-strict", [sound] * 60, offset=100)
+        result = protocol.compare(base, strict)
+        self.assertEqual(result["observations"], [60, 60])
+        self.assertEqual(result["false_alarm_states"], 30)
+        self.assertEqual(result["lower"]["difference"]["value"], -0.5)
+        self.assertEqual(protocol.verdict_p1(result), "confirmed")
+        self.assertEqual(protocol.verdict_p1(protocol.compare(strict, base)), "refuted")
+        same = protocol.compare(self.observations("P-base", [bad, sound] * 30),
+                                self.observations("P-strict", [bad, sound] * 30, offset=200))
+        self.assertEqual(protocol.verdict_p1(same), "not_confirmed")
+        few = protocol.compare(self.observations("P-base", [bad] * 4 + [sound] * 40),
+                               self.observations("P-strict", [sound] * 44, offset=300))
+        self.assertEqual(protocol.verdict_p1(few), "insufficient_data_few_events")
+        small = protocol.compare(self.observations("P-base", [bad] * 10 + [sound] * 9),
+                                 self.observations("P-strict", [sound] * 40, offset=400))
+        self.assertEqual(protocol.verdict_p1(small), "insufficient_data")
+
+    def test_false_alarms_per_100_questions(self):
+        observations = self.observations("P-base", ["defective_move", "source_defect", "ambiguous", "sound"],
+                                         weight=2.0)
+        self.assertEqual(protocol.per_100(observations, 400), {"lower": 1.0, "upper": 1.5, "states": 4})
+        self.assertEqual(protocol.agreement_of([("sound", "sound"), ("sound", "defective_move")])["agreement"], 0.5)
+        self.assertEqual(protocol.agreement_of([]), {"common": 0})
+
+
+@unittest.skipUnless(protocol.READING.exists(), "the reading of Задача 24 is not written")
+class ReadingTest(unittest.TestCase):
+    """Задача 24: the registered reading is the reading of the labels in the packets (keys opened, labels of the
+    assistant), and П1 and П3 recomputed from them give the same numbers."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.reading = load(protocol.READING)
+        cls.addenda = load(protocol.MANIFEST)["addenda"]
+
+    def test_registered_reading(self):
+        entries = [e for e in self.addenda if e["kind"] == "reading"]
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["reading_sha256"], digest(protocol.READING.read_bytes()))
+        self.assertEqual(entries[0]["p1"], self.reading["p1"]["verdict"])
+        self.assertEqual(self.reading["independent"], False)
+        keys, stack = set(), [self.reading]
+        while stack:
+            value = stack.pop()
+            if isinstance(value, dict):
+                keys |= set(value)
+                stack.extend(value.values())
+            elif isinstance(value, list):
+                stack.extend(value)
+        self.assertFalse(keys & {"text", "context", "question", "answers", "sentence"})
+        deviations = {e["key"] for e in self.addenda if e["kind"] == "protocol_deviation"}
+        self.assertLessEqual(set(self.reading["deviations"]), deviations)
+        self.assertIn("duplicates_labelled_with_reference", deviations)
+
+    def test_labels_of_the_packets(self):
+        for name in protocol.RUNS:
+            directory = ROOT / protocol.run_output(name) / "packet"
+            labels = (directory / "labels.jsonl").read_bytes()
+            self.assertEqual(self.reading["labels_sha256"][name], digest(labels))
+            opened = load(directory / "key_opened.json")
+            rows = [json.loads(line) for line in labels.decode("utf8").splitlines() if line.strip()]
+            items = (directory / "packet.jsonl").read_text(encoding="utf8").splitlines()
+            self.assertEqual(len(rows), len([line for line in items if line.strip()]))
+            self.assertEqual(opened["labels"], len(rows))
+            self.assertEqual({(r["reviewer"], r["independent"]) for r in rows}, {("assistant", False)})
+            self.assertEqual(sum(self.reading["labels_by_run"][name].values()), len(rows))
+        self.assertTrue(all(not v["revealed_before_label"] for v in self.reading["reveals"].values()))
+
+    def test_p1_and_p3_recomputed(self):
+        observations = [o for name in protocol.RUNS for o in protocol.observations_of(name)]
+        self.assertEqual(len(observations), self.reading["observations"])
+        by_profile = {p: [o for o in observations if o["profile"] == p] for p in protocol.PROFILES}
+        p1 = protocol.compare(by_profile["P-base"], by_profile["P-strict"])
+        self.assertEqual(protocol.verdict_p1(p1), self.reading["p1"]["verdict"])
+        self.assertEqual(p1["lower"], self.reading["p1"]["lower"])
+        self.assertEqual(p1["observations"], self.reading["p1"]["observations"])
+        questions = self.reading["p3"]["questions"]
+        for profile in protocol.PROFILES:
+            self.assertEqual(protocol.per_100(by_profile[profile], questions),
+                             self.reading["p3"]["by_profile"][profile]["both"])
+
+
 if __name__ == "__main__":
     unittest.main()

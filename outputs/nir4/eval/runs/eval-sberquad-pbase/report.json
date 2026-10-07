@@ -58,7 +58,7 @@
   }
  },
  "code": {
-  "commit": "53d0a17372b39f92f5b6e227e77216a6886bf2a3",
+  "commit": "bbc37bfd87473c22eb8be687c74f531c408ccb3f",
   "nir4_sha256": {
    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
    "nir4/checks.py": "ffd94614d596b01d2349d10a0acd406e674ed0974262173de909f71ef591ab9f",
@@ -89,7 +89,7 @@
   },
   "sha256": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf"
  },
- "created_utc": "2026-10-07T12:18:40+00:00",
+ "created_utc": "2026-10-07T14:19:10+00:00",
  "critical_chains": [
   {
    "budget": 16,
@@ -550,19 +550,73 @@
    }
   },
   "items": 22,
-  "key_opened": false,
-  "labelled": 0,
+  "key_opened": true,
+  "labelled": 22,
   "labels": "outputs/nir4/eval/runs/eval-sberquad-pbase/packet/labels.jsonl",
-  "missing": 22,
+  "missing": 0,
   "selected": 22
  },
  "review": {
   "agreement": {
-   "files": {},
+   "files": {
+    "labels.jsonl": 22
+   },
    "pairs": []
   },
-  "labelled": 0,
-  "missing": 22,
+  "all": {
+   "labels": {
+    "defective_move": 5,
+    "sound": 17
+   },
+   "lower": {
+    "ci95": [
+     0.08,
+     0.4286
+    ],
+    "value": 0.2273
+   },
+   "observations": 22,
+   "upper": {
+    "ci95": [
+     0.08,
+     0.4286
+    ],
+    "value": 0.2273
+   }
+  },
+  "by_length": {
+   "1": {
+    "labels": {
+     "defective_move": 5,
+     "sound": 17
+    },
+    "lower": {
+     "ci95": [
+      0.08,
+      0.4286
+     ],
+     "value": 0.2273
+    },
+    "observations": 22,
+    "upper": {
+     "ci95": [
+      0.08,
+      0.4286
+     ],
+     "value": 0.2273
+    }
+   },
+   "2+": {
+    "labels": {},
+    "lower": null,
+    "observations": 0,
+    "upper": null
+   }
+  },
+  "independent": [
+   false
+  ],
+  "labelled": 22,
   "reveals": {
    "items_revealed_before_label": [],
    "journal": "reveals.jsonl",
@@ -573,7 +627,10 @@
    "reveals": 0,
    "states_revealed": 0
   },
-  "status": "labels_incomplete"
+  "reviewers": {
+   "assistant": 22
+  },
+  "status": "complete"
  },
  "run": {
   "name": "eval-sberquad-pbase",
@@ -908,13 +965,13 @@
   },
   {
    "counts": {
-    "review": "labels_incomplete"
+    "review": "complete"
    },
    "progress": {
     "done": 0,
     "total": null
    },
-   "seconds": 1.6,
+   "seconds": 2.18,
    "stage": "read",
    "status": "complete"
   }
@@ -924,12 +981,12 @@
    "generate": 24.73,
    "minimize": 2.27,
    "packet": 1.73,
-   "read": 1.6,
+   "read": 2.18,
    "search": 289.33,
    "test": 44.06
   },
-  "finished_utc": "2026-10-07T12:18:40+00:00",
-  "seconds": 363.72,
+  "finished_utc": "2026-10-07T14:19:10+00:00",
+  "seconds": 364.3,
   "started_utc": "2026-10-07T12:12:35+00:00"
  },
  "verdicts": null

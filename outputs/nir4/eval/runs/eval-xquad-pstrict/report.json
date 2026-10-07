@@ -58,7 +58,7 @@
   }
  },
  "code": {
-  "commit": "53d0a17372b39f92f5b6e227e77216a6886bf2a3",
+  "commit": "bbc37bfd87473c22eb8be687c74f531c408ccb3f",
   "nir4_sha256": {
    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
    "nir4/checks.py": "ffd94614d596b01d2349d10a0acd406e674ed0974262173de909f71ef591ab9f",
@@ -89,7 +89,7 @@
   },
   "sha256": "b9e6b4f8de134deef4f664caec51d00b580993d6b36de70774bf6ba37c83188c"
  },
- "created_utc": "2026-10-07T12:28:30+00:00",
+ "created_utc": "2026-10-07T14:19:47+00:00",
  "critical_chains": [
   {
    "budget": 16,
@@ -483,19 +483,93 @@
    }
   },
   "items": 17,
-  "key_opened": false,
-  "labelled": 0,
+  "key_opened": true,
+  "labelled": 17,
   "labels": "outputs/nir4/eval/runs/eval-xquad-pstrict/packet/labels.jsonl",
-  "missing": 17,
+  "missing": 0,
   "selected": 17
  },
  "review": {
   "agreement": {
-   "files": {},
+   "files": {
+    "labels.jsonl": 17
+   },
    "pairs": []
   },
-  "labelled": 0,
-  "missing": 17,
+  "all": {
+   "labels": {
+    "defective_move": 3,
+    "sound": 14
+   },
+   "lower": {
+    "ci95": [
+     0.0,
+     0.4211
+    ],
+    "low_data": true,
+    "value": 0.1765
+   },
+   "observations": 17,
+   "upper": {
+    "ci95": [
+     0.0,
+     0.4211
+    ],
+    "low_data": true,
+    "value": 0.1765
+   }
+  },
+  "by_length": {
+   "1": {
+    "labels": {
+     "defective_move": 3,
+     "sound": 12
+    },
+    "lower": {
+     "ci95": [
+      0.0,
+      0.4667
+     ],
+     "low_data": true,
+     "value": 0.2
+    },
+    "observations": 15,
+    "upper": {
+     "ci95": [
+      0.0,
+      0.4667
+     ],
+     "low_data": true,
+     "value": 0.2
+    }
+   },
+   "2+": {
+    "labels": {
+     "sound": 2
+    },
+    "lower": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "low_data": true,
+     "value": 0.0
+    },
+    "observations": 2,
+    "upper": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "low_data": true,
+     "value": 0.0
+    }
+   }
+  },
+  "independent": [
+   false
+  ],
+  "labelled": 17,
   "reveals": {
    "items_revealed_before_label": [],
    "journal": "reveals.jsonl",
@@ -506,7 +580,10 @@
    "reveals": 0,
    "states_revealed": 0
   },
-  "status": "labels_incomplete"
+  "reviewers": {
+   "assistant": 17
+  },
+  "status": "complete"
  },
  "run": {
   "name": "eval-xquad-pstrict",
@@ -844,13 +921,13 @@
   },
   {
    "counts": {
-    "review": "labels_incomplete"
+    "review": "complete"
    },
    "progress": {
     "done": 0,
     "total": null
    },
-   "seconds": 0.38,
+   "seconds": 0.57,
    "stage": "read",
    "status": "complete"
   }
@@ -860,12 +937,12 @@
    "generate": 63.3,
    "minimize": 9.73,
    "packet": 6.64,
-   "read": 0.38,
+   "read": 0.57,
    "search": 299.67,
    "test": 88.41
   },
-  "finished_utc": "2026-10-07T12:28:30+00:00",
-  "seconds": 468.13,
+  "finished_utc": "2026-10-07T14:19:47+00:00",
+  "seconds": 468.32,
   "started_utc": "2026-10-07T12:19:38+00:00"
  },
  "verdicts": null

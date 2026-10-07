@@ -47,14 +47,17 @@
   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
  },
  "counts": {
-  "review": "labels_incomplete"
+  "review": "complete"
  },
  "device": null,
- "finished_utc": "2026-10-07T12:28:30+00:00",
+ "finished_utc": "2026-10-07T14:19:47+00:00",
  "inputs": {
   "outputs/nir4/eval/runs/eval-xquad-pstrict/minimize/minimal_states.jsonl": "ac65ada4954201f68f843606c9e702f06c3c0f79d49489876fb49d376b3492fb",
   "outputs/nir4/eval/runs/eval-xquad-pstrict/minimize/minimizations.jsonl": "0d3317b604668d43338a2b2e8832d8d5390010fabd36ad24206952ff42ddb0f2",
   "outputs/nir4/eval/runs/eval-xquad-pstrict/packet/key.json": "b05b4bd6981ffb1ac68fced0f7c8defd804d9ce04203bd3213b66d1d939bf352",
+  "outputs/nir4/eval/runs/eval-xquad-pstrict/packet/key_opened.json": "4494107cd83ae2a49f5d8c6f8b4daae02a4a7839b815a66d244f3d2f82463311",
+  "outputs/nir4/eval/runs/eval-xquad-pstrict/packet/labels.jsonl": "dc1ecce5ff0d87b9ce3fd626e27be1ee07575dc16b754f11f61b9106feb441a8",
+  "outputs/nir4/eval/runs/eval-xquad-pstrict/packet/labels.log.jsonl": "fc40dcd4d12a44b994e5e270bec119bfac95c401a3989b3edf20d1b9ccf24688",
   "outputs/nir4/eval/runs/eval-xquad-pstrict/packet/labels.template.jsonl": "e9f91edde0e8f5f95c4582a9c6384ca0cd8f050c1102ee068e64a7d3ecb567d3",
   "outputs/nir4/eval/runs/eval-xquad-pstrict/packet/packet.jsonl": "a812aca59afb97984f5ab24f197b1b513a44409a501e1e11b80f67ae5e22a71c",
   "outputs/nir4/eval/runs/eval-xquad-pstrict/search/search_run.json": "c47f2f65d7aa926963e7e343ef2d29ed02dd2938e0a848f15cddddd4f79ba474",
@@ -68,7 +71,7 @@
   "outputs/nir4/eval/runs/eval-xquad-pstrict/test/suite.jsonl": "cfc4fc3228f9d41471e7cc0f2b21fea66a0708cb32e476e68ab34b0cd4344ea0"
  },
  "outputs": {
-  "outputs/nir4/eval/runs/eval-xquad-pstrict/read/reading.json": "164d1fa4a5a0197f17721b63f653200f992f6931c7f1f1099076d3c84a959586"
+  "outputs/nir4/eval/runs/eval-xquad-pstrict/read/reading.json": "dc0dbe8f6d4b8ca1cc3d2b9508e207abdd103aa55fe8c7790f709d54be958523"
  },
  "progress": {
   "done": 0,
@@ -76,9 +79,9 @@
  },
  "run": "eval-xquad-pstrict",
  "schema": "nir4_stage",
- "seconds": 0.38,
+ "seconds": 0.57,
  "settings_sha256": "4a8ea88fed86cea77332518905622768d1ad366bcb45e5e5f460bd6d4b8d75e1",
  "stage": "read",
- "started_utc": "2026-10-07T12:28:30+00:00",
+ "started_utc": "2026-10-07T14:19:46+00:00",
  "status": "complete"
 }

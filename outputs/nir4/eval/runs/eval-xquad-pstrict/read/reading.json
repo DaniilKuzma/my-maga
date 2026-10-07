@@ -87,11 +87,85 @@
  "model": "xlmr_base_squad2",
  "review": {
   "agreement": {
-   "files": {},
+   "files": {
+    "labels.jsonl": 17
+   },
    "pairs": []
   },
-  "labelled": 0,
-  "missing": 17,
+  "all": {
+   "labels": {
+    "defective_move": 3,
+    "sound": 14
+   },
+   "lower": {
+    "ci95": [
+     0.0,
+     0.4211
+    ],
+    "low_data": true,
+    "value": 0.1765
+   },
+   "observations": 17,
+   "upper": {
+    "ci95": [
+     0.0,
+     0.4211
+    ],
+    "low_data": true,
+    "value": 0.1765
+   }
+  },
+  "by_length": {
+   "1": {
+    "labels": {
+     "defective_move": 3,
+     "sound": 12
+    },
+    "lower": {
+     "ci95": [
+      0.0,
+      0.4667
+     ],
+     "low_data": true,
+     "value": 0.2
+    },
+    "observations": 15,
+    "upper": {
+     "ci95": [
+      0.0,
+      0.4667
+     ],
+     "low_data": true,
+     "value": 0.2
+    }
+   },
+   "2+": {
+    "labels": {
+     "sound": 2
+    },
+    "lower": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "low_data": true,
+     "value": 0.0
+    },
+    "observations": 2,
+    "upper": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "low_data": true,
+     "value": 0.0
+    }
+   }
+  },
+  "independent": [
+   false
+  ],
+  "labelled": 17,
   "reveals": {
    "items_revealed_before_label": [],
    "journal": "reveals.jsonl",
@@ -102,7 +176,10 @@
    "reveals": 0,
    "states_revealed": 0
   },
-  "status": "labels_incomplete"
+  "reviewers": {
+   "assistant": 17
+  },
+  "status": "complete"
  },
  "schema": "nir4_reading",
  "single_step": {

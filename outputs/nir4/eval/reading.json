@@ -1,0 +1,547 @@
+{
+ "schema": "nir4_protocol_reading",
+ "task": "Задача 24",
+ "written_at_utc": "2026-10-07T14:20:30.940208+00:00",
+ "rules": "research/nir4_protocol.md §6, §8",
+ "independent": false,
+ "reviewer": "assistant",
+ "observations": 77,
+ "labels_by_run": {
+  "eval-sberquad-pstrict": {
+   "defective_move": 2,
+   "sound": 14
+  },
+  "eval-sberquad-pbase": {
+   "defective_move": 5,
+   "sound": 17
+  },
+  "eval-xquad-pstrict": {
+   "defective_move": 3,
+   "sound": 14
+  },
+  "eval-xquad-pbase": {
+   "defective_move": 5,
+   "sound": 17
+  }
+ },
+ "labels_by_length": {
+  "1": {
+   "defective_move": 13,
+   "sound": 58
+  },
+  "2": {
+   "defective_move": 2,
+   "sound": 4
+  },
+  "3": {}
+ },
+ "p1": {
+  "lower": {
+   "a": {
+    "value": 0.2273,
+    "n": 44,
+    "events": 10.0,
+    "ci95": [
+     0.093,
+     0.3778
+    ]
+   },
+   "b": {
+    "value": 0.1515,
+    "n": 33,
+    "events": 5.0,
+    "ci95": [
+     0.0286,
+     0.3125
+    ]
+   },
+   "difference": {
+    "value": -0.0758,
+    "ci95": [
+     -0.1882,
+     0.0091
+    ]
+   }
+  },
+  "upper": {
+   "a": {
+    "value": 0.2273,
+    "n": 44,
+    "events": 10.0,
+    "ci95": [
+     0.093,
+     0.3778
+    ]
+   },
+   "b": {
+    "value": 0.1515,
+    "n": 33,
+    "events": 5.0,
+    "ci95": [
+     0.0286,
+     0.3125
+    ]
+   },
+   "difference": {
+    "value": -0.0758,
+    "ci95": [
+     -0.1882,
+     0.0091
+    ]
+   }
+  },
+  "observations": [
+   44,
+   33
+  ],
+  "false_alarm_states": 10,
+  "verdict": "not_confirmed",
+  "statement": "the share of false alarms of P-strict is lower than of P-base",
+  "difference": "P-strict - P-base",
+  "by_corpus": {
+   "sberquad_val_eval": {
+    "lower": {
+     "a": {
+      "value": 0.2273,
+      "n": 22,
+      "events": 5.0,
+      "ci95": [
+       0.08,
+       0.4286
+      ]
+     },
+     "b": {
+      "value": 0.125,
+      "n": 16,
+      "events": 2.0,
+      "ci95": [
+       0.0,
+       0.3333
+      ]
+     },
+     "difference": {
+      "value": -0.1023,
+      "ci95": [
+       -0.2392,
+       0.0041
+      ]
+     }
+    },
+    "upper": {
+     "a": {
+      "value": 0.2273,
+      "n": 22,
+      "events": 5.0,
+      "ci95": [
+       0.08,
+       0.4286
+      ]
+     },
+     "b": {
+      "value": 0.125,
+      "n": 16,
+      "events": 2.0,
+      "ci95": [
+       0.0,
+       0.3333
+      ]
+     },
+     "difference": {
+      "value": -0.1023,
+      "ci95": [
+       -0.2392,
+       0.0041
+      ]
+     }
+    },
+    "observations": [
+     22,
+     16
+    ],
+    "false_alarm_states": 5
+   },
+   "xquad_ru": {
+    "lower": {
+     "a": {
+      "value": 0.2273,
+      "n": 22,
+      "events": 5.0,
+      "ci95": [
+       0.0,
+       0.4783
+      ]
+     },
+     "b": {
+      "value": 0.1765,
+      "n": 17,
+      "events": 3.0,
+      "ci95": [
+       0.0,
+       0.4286
+      ]
+     },
+     "difference": {
+      "value": -0.0508,
+      "ci95": [
+       -0.24,
+       0.0648
+      ]
+     }
+    },
+    "upper": {
+     "a": {
+      "value": 0.2273,
+      "n": 22,
+      "events": 5.0,
+      "ci95": [
+       0.0,
+       0.4783
+      ]
+     },
+     "b": {
+      "value": 0.1765,
+      "n": 17,
+      "events": 3.0,
+      "ci95": [
+       0.0,
+       0.4286
+      ]
+     },
+     "difference": {
+      "value": -0.0508,
+      "ci95": [
+       -0.24,
+       0.0648
+      ]
+     }
+    },
+    "observations": [
+     22,
+     17
+    ],
+    "false_alarm_states": 5
+   }
+  }
+ },
+ "p2": {
+  "observations": 33,
+  "removed": 9,
+  "kept": 24,
+  "removed_share": 0.2727,
+  "removed_minus_kept": {
+   "lower": {
+    "a": {
+     "value": 0.0833,
+     "n": 24,
+     "events": 2.0,
+     "ci95": [
+      0.0,
+      0.2222
+     ]
+    },
+    "b": {
+     "value": 0.3333,
+     "n": 9,
+     "events": 3.0,
+     "ci95": [
+      0.0,
+      0.6667
+     ]
+    },
+    "difference": {
+     "value": 0.25,
+     "ci95": [
+      -0.04,
+      0.5815
+     ]
+    }
+   },
+   "upper": {
+    "a": {
+     "value": 0.0833,
+     "n": 24,
+     "events": 2.0,
+     "ci95": [
+      0.0,
+      0.2222
+     ]
+    },
+    "b": {
+     "value": 0.3333,
+     "n": 9,
+     "events": 3.0,
+     "ci95": [
+      0.0,
+      0.6667
+     ]
+    },
+    "difference": {
+     "value": 0.25,
+     "ci95": [
+      -0.04,
+      0.5815
+     ]
+    }
+   },
+   "observations": [
+    24,
+    9
+   ],
+   "false_alarm_states": 5
+  },
+  "by_detector": {
+   "predicate_attachment": {
+    "flagged": 2,
+    "false_alarms": 1
+   },
+   "group_integrity": {
+    "flagged": 0,
+    "false_alarms": 0
+   },
+   "coordination": {
+    "flagged": 7,
+    "false_alarms": 2
+   }
+  },
+  "codes": {
+   "conjunct_group": 2,
+   "coordination_scope": 6,
+   "gapping": 1,
+   "host_event_noun": 1,
+   "host_second_parser": 2
+  },
+  "states": [
+   {
+    "run": "eval-sberquad-pstrict",
+    "item": "N0011",
+    "flags": {
+     "predicate_attachment": [
+      "host_event_noun",
+      "host_second_parser"
+     ]
+    },
+    "label": "defective_move"
+   },
+   {
+    "run": "eval-sberquad-pstrict",
+    "item": "N0012",
+    "flags": {
+     "coordination": [
+      "gapping"
+     ]
+    },
+    "label": "sound"
+   },
+   {
+    "run": "eval-sberquad-pstrict",
+    "item": "N0007",
+    "flags": {
+     "coordination": [
+      "conjunct_group",
+      "coordination_scope"
+     ]
+    },
+    "label": "sound"
+   },
+   {
+    "run": "eval-sberquad-pstrict",
+    "item": "N0008",
+    "flags": {
+     "coordination": [
+      "conjunct_group",
+      "coordination_scope"
+     ]
+    },
+    "label": "sound"
+   },
+   {
+    "run": "eval-xquad-pstrict",
+    "item": "N0001",
+    "flags": {
+     "predicate_attachment": [
+      "host_second_parser"
+     ]
+    },
+    "label": "sound"
+   },
+   {
+    "run": "eval-xquad-pstrict",
+    "item": "N0003",
+    "flags": {
+     "coordination": [
+      "coordination_scope"
+     ]
+    },
+    "label": "sound"
+   },
+   {
+    "run": "eval-xquad-pstrict",
+    "item": "N0009",
+    "flags": {
+     "coordination": [
+      "coordination_scope"
+     ]
+    },
+    "label": "defective_move"
+   },
+   {
+    "run": "eval-xquad-pstrict",
+    "item": "N0015",
+    "flags": {
+     "coordination": [
+      "coordination_scope"
+     ]
+    },
+    "label": "sound"
+   },
+   {
+    "run": "eval-xquad-pstrict",
+    "item": "N0012",
+    "flags": {
+     "coordination": [
+      "coordination_scope"
+     ]
+    },
+    "label": "defective_move"
+   }
+  ]
+ },
+ "p3": {
+  "questions": 4329,
+  "by_profile": {
+   "P-strict": {
+    "both": {
+     "lower": 0.116,
+     "upper": 0.116,
+     "states": 33
+    },
+    "sberquad_val_eval": {
+     "lower": 0.064,
+     "upper": 0.064,
+     "states": 16
+    },
+    "xquad_ru": {
+     "lower": 0.252,
+     "upper": 0.252,
+     "states": 17
+    }
+   },
+   "P-base": {
+    "both": {
+     "lower": 0.231,
+     "upper": 0.231,
+     "states": 44
+    },
+    "sberquad_val_eval": {
+     "lower": 0.159,
+     "upper": 0.159,
+     "states": 22
+    },
+    "xquad_ru": {
+     "lower": 0.42,
+     "upper": 0.42,
+     "states": 22
+    }
+   }
+  },
+  "nir3_published": {
+   "P-strict": {
+    "lower": 0.298,
+    "upper": 0.312,
+    "states": 247
+   },
+   "P-base": {
+    "lower": 0.629,
+    "upper": 0.643,
+    "states": 303
+   }
+  },
+  "nir3_at_the_settings_of_the_protocol": {
+   "P-strict": {
+    "mbert_squad1": {
+     "lower": 0.128,
+     "upper": 0.175
+    },
+    "xlmr_large_squad2": {
+     "lower": 0.081,
+     "upper": 0.128
+    },
+    "mdeberta_squad2": {
+     "lower": 0.034,
+     "upper": 0.081
+    },
+    "mdeberta_ctrl": {
+     "lower": 0.137,
+     "upper": 0.184
+    }
+   },
+   "P-base": {
+    "mbert_squad1": {
+     "lower": 0.128,
+     "upper": 0.175
+    },
+    "xlmr_large_squad2": {
+     "lower": 0.114,
+     "upper": 0.161
+    },
+    "mdeberta_squad2": {
+     "lower": 0.081,
+     "upper": 0.128
+    },
+    "mdeberta_ctrl": {
+     "lower": 0.137,
+     "upper": 0.184
+    }
+   }
+  },
+  "note": "descriptive: another model, NIR-3 numbers before the patch of the core (§8)"
+ },
+ "duplicates_strict_base": {
+  "common": 33,
+  "agreement": 1.0,
+  "kappa": 1.0
+ },
+ "agreement_with_nir3": {
+  "common": 12,
+  "agreement": 0.8333,
+  "kappa": 0.7143
+ },
+ "interaction_sound_fully_checked": 4,
+ "interaction": 6,
+ "reveals": {
+  "eval-sberquad-pstrict": {
+   "reveals": 0,
+   "packet_items_revealed": 0,
+   "revealed_before_label": 0,
+   "label_time_unknown": 0
+  },
+  "eval-sberquad-pbase": {
+   "reveals": 0,
+   "packet_items_revealed": 0,
+   "revealed_before_label": 0,
+   "label_time_unknown": 0
+  },
+  "eval-xquad-pstrict": {
+   "reveals": 0,
+   "packet_items_revealed": 0,
+   "revealed_before_label": 0,
+   "label_time_unknown": 0
+  },
+  "eval-xquad-pbase": {
+   "reveals": 0,
+   "packet_items_revealed": 0,
+   "revealed_before_label": 0,
+   "label_time_unknown": 0
+  }
+ },
+ "deviations": [
+  "twins",
+  "key_read_before_labels"
+ ],
+ "labels_sha256": {
+  "eval-sberquad-pstrict": "92b75196fde850ffa68c240b698aafcd6bdf0a5d62619770dd6fc1bc1caf8ddb",
+  "eval-sberquad-pbase": "d42254abbc81d20f88cbbe526d854e7d1910e1ad15565134b441f44ea39f2444",
+  "eval-xquad-pstrict": "dc1ecce5ff0d87b9ce3fd626e27be1ee07575dc16b754f11f61b9106feb441a8",
+  "eval-xquad-pbase": "ce63dfcdbd87bd47c6f83d9b4adca69f2eb698a6c38b6d037601c44ffde31f8e"
+ }
+}

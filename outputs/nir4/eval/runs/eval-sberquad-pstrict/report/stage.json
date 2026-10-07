@@ -49,10 +49,10 @@
  },
  "counts": {
   "critical_chains": 16,
-  "review": "labels_incomplete"
+  "review": "complete"
  },
  "device": null,
- "finished_utc": "2026-10-07T12:11:18+00:00",
+ "finished_utc": "2026-10-07T14:19:30+00:00",
  "inputs": {
   "outputs/nir4/eval/runs/eval-sberquad-pstrict/generate/checker.json": "d8aa711ceafcb3bbed8bfad0dd4f55ed360b7042efd176bcb8d4a40435d6e0c9",
   "outputs/nir4/eval/runs/eval-sberquad-pstrict/generate/input.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
@@ -64,7 +64,7 @@
   "outputs/nir4/eval/runs/eval-sberquad-pstrict/packet/key.json": "9a58243cb8ec2ef5dcb4717fcda9bfeebb7bb9856bf803ed2ca883bf651c8292",
   "outputs/nir4/eval/runs/eval-sberquad-pstrict/packet/labels.template.jsonl": "1e62ad06e4953828fae69ecc25b76ad9226a3d628315668589b6565beb3a16fb",
   "outputs/nir4/eval/runs/eval-sberquad-pstrict/packet/packet.jsonl": "f167c61b6ae09d2fc27ec88bf44235a272997ce05bab8937d07662bc145831fa",
-  "outputs/nir4/eval/runs/eval-sberquad-pstrict/read/reading.json": "1778eb7c254a4bce880f3ffb38f08f0eddf5e12003c00c7bc8764a2f634b7cd7",
+  "outputs/nir4/eval/runs/eval-sberquad-pstrict/read/reading.json": "dac3df8302c2cc2c5f012940032c62997a3de36e9316aca521b116521b2e251f",
   "outputs/nir4/eval/runs/eval-sberquad-pstrict/search/search_run.json": "e844d85f9d8573c643ad19249ff57587dbb4f098190176f258a17fec6583f38f",
   "outputs/nir4/eval/runs/eval-sberquad-pstrict/search/searches.jsonl": "b46b044998ffc5b1e3a64fc3cf143ebea1653abe935539b5d11263268f0740f5",
   "outputs/nir4/eval/runs/eval-sberquad-pstrict/search/spaces.jsonl": "40de804b83f310c3c936d22ab035751cee3ba62044ff38ff0d98fb4c9b099574",
@@ -76,8 +76,8 @@
   "outputs/nir4/eval/runs/eval-sberquad-pstrict/test/suite.jsonl": "dbe29dd7684a2f431b423cf4e011b41d52fe92ed4c5587bf3dc9c8f9cc33f629"
  },
  "outputs": {
-  "outputs/nir4/eval/runs/eval-sberquad-pstrict/report.json": "b154dc806239d4d5760e7a6333ae997d600b45642ac0b526ec2e758a866fbda7",
-  "outputs/nir4/eval/runs/eval-sberquad-pstrict/report.md": "886fe9b36177856fd36b8cdac91bc1f305f3c88a8db06295f60ed4aedaa42851"
+  "outputs/nir4/eval/runs/eval-sberquad-pstrict/report.json": "447f96690a4d79b8e953ec7adc0b709af822ffaf3418623f6438701811cfc50b",
+  "outputs/nir4/eval/runs/eval-sberquad-pstrict/report.md": "7f21a524f981d7798969bfea4a7032f201ed86cba73c809f9086c0690f5ceb3b"
  },
  "progress": {
   "done": 0,
@@ -85,9 +85,9 @@
  },
  "run": "eval-sberquad-pstrict",
  "schema": "nir4_stage",
- "seconds": 0.24,
+ "seconds": 0.29,
  "settings_sha256": "c40a56c814795490815bf73311d06832e2eca59e95a418194bffd4a1b53949ec",
  "stage": "report",
- "started_utc": "2026-10-07T12:11:18+00:00",
+ "started_utc": "2026-10-07T14:19:30+00:00",
  "status": "complete"
 }

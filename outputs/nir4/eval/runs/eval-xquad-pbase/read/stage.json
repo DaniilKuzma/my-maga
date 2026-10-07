@@ -47,14 +47,17 @@
   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
  },
  "counts": {
-  "review": "labels_incomplete"
+  "review": "complete"
  },
  "device": null,
- "finished_utc": "2026-10-07T12:34:03+00:00",
+ "finished_utc": "2026-10-07T14:20:07+00:00",
  "inputs": {
   "outputs/nir4/eval/runs/eval-xquad-pbase/minimize/minimal_states.jsonl": "d9875b249957ab17b26d3821906fb8f2a90b5b69ad501cae528773283fd0b742",
   "outputs/nir4/eval/runs/eval-xquad-pbase/minimize/minimizations.jsonl": "b0d7bcdf3894a56e680bbcfaad611fbdf235d77de7eca442bf1dc27aab20e0e9",
   "outputs/nir4/eval/runs/eval-xquad-pbase/packet/key.json": "8b7bc7b1ab4885dcc34a13fa6d899d58c4d06c79ead82a37fb2a0d646e278e69",
+  "outputs/nir4/eval/runs/eval-xquad-pbase/packet/key_opened.json": "08c1b602e010aad9e4e395ffcd71308f35681f651c77ddbc397e8ac13c44788b",
+  "outputs/nir4/eval/runs/eval-xquad-pbase/packet/labels.jsonl": "ce63dfcdbd87bd47c6f83d9b4adca69f2eb698a6c38b6d037601c44ffde31f8e",
+  "outputs/nir4/eval/runs/eval-xquad-pbase/packet/labels.log.jsonl": "5cb7f999377bc623c804777440d19553401040e6a9307fa6056405eace9c4043",
   "outputs/nir4/eval/runs/eval-xquad-pbase/packet/labels.template.jsonl": "f31268e1b04344337735d8291a2f2c1cbe04fba01fe92b0290b5a0645ea8ad11",
   "outputs/nir4/eval/runs/eval-xquad-pbase/packet/packet.jsonl": "aa22a099d14a0a2c8fef1d9098e892817b631f8b8d70769e117b7b12997dd661",
   "outputs/nir4/eval/runs/eval-xquad-pbase/search/search_run.json": "491aa1fb03596fbe112be2f72ce0297343c26e77099560e2157a8ed39eb3fa7f",
@@ -68,7 +71,7 @@
   "outputs/nir4/eval/runs/eval-xquad-pbase/test/suite.jsonl": "3fd81fd741c412d0df9553458d9fa68b0cbb1ff3f8768b7fa8da6ffe51b06c3a"
  },
  "outputs": {
-  "outputs/nir4/eval/runs/eval-xquad-pbase/read/reading.json": "8f0259e0cdc81951b650235829eed3b24fc0994687971034f22c944698094be3"
+  "outputs/nir4/eval/runs/eval-xquad-pbase/read/reading.json": "34498173914c77377d42dcb8c7821f03e5e92064e2d461cf849eb6afdb9c98ab"
  },
  "progress": {
   "done": 0,
@@ -76,9 +79,9 @@
  },
  "run": "eval-xquad-pbase",
  "schema": "nir4_stage",
- "seconds": 0.56,
+ "seconds": 0.7,
  "settings_sha256": "3039410175d2f9224796af68dc4c71c13addf0ea752f4b5c4db436987e5f7374",
  "stage": "read",
- "started_utc": "2026-10-07T12:34:03+00:00",
+ "started_utc": "2026-10-07T14:20:07+00:00",
  "status": "complete"
 }
