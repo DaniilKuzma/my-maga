@@ -1,0 +1,101 @@
+# Командная строка комплекса
+
+Все команды запускаются из корня проекта интерпретатором `.venv\Scripts\python.exe` (ниже — `python`). Командная строка и веб-интерфейс вызывают один программный слой: прогон, поставленный в интерфейсе, — это та же команда `scripts/nir4.py run`, запущенная очередью. Устройство — `docs/architecture.md`, работа через интерфейс — `docs/user_guide.md`.
+
+## `scripts/nir4.py`
+
+`<run>` — каталог прогона (по умолчанию `outputs/nir4/runs/<имя>`) или его файл настроек. У каждой команды есть `--root КАТАЛОГ`: корень, относительно которого лежат пути прогона (по умолчанию — проект; очередь и тесты дают другой). Печатаются только счётчики, тексты корпусов — никогда.
+
+### `run` — прогон по файлу настроек
+
+```powershell
+python scripts/nir4.py run nir4/data/demo_settings.json
+python scripts/nir4.py run settings.json --until test
+python scripts/nir4.py run settings.json --min-free-vram 4096
+python scripts/nir4.py run nir4/data/demo_settings.json --root $env:TEMP\nir4-demo
+```
+
+Этапы по порядку: `generate`, `test`, `search`, `minimize`, `packet`, `read`, `report`; `--until` — последний этап (по умолчанию `report`). Завершённый этап с теми же настройками, входами и кодом не повторяется, прерванный продолжается с контрольной точки, изменившийся отказывает (новый прогон — в новый каталог). Перед загрузкой модели на GPU проверяется, что свободно не меньше `--min-free-vram` МиБ (по умолчанию 3072); перед каждым этапом — что на диске не меньше `min_free_disk_gb` ГБ. `--job ID` печатает в журнал задачу очереди, которая запустила прогон (его ставит очередь).
+
+### `resume` — продолжить прогон
+
+```powershell
+python scripts/nir4.py resume outputs/nir4/runs/demo
+python scripts/nir4.py resume outputs/nir4/runs/demo --until read
+```
+
+Те же флаги, что у `run`; настройки берутся из `settings.json` каталога. После открытия ключа разбора `resume` пересчитывает `read` и `report`.
+
+### `status` — состояние этапов
+
+```powershell
+python scripts/nir4.py status outputs/nir4/runs/demo
+```
+
+Для каждого этапа — состояние, сделано / всего, секунды.
+
+### `report` — отчёт прогона
+
+```powershell
+python scripts/nir4.py report outputs/nir4/runs/demo
+```
+
+Пишет `report.json` и `report.md` в каталог прогона (этап `report`).
+
+### `verify` — сверка записей с хешами
+
+```powershell
+python scripts/nir4.py verify outputs/nir4/runs/demo
+```
+
+Сверяет выходы завершённых этапов с хешами их манифестов и `report.md` с отрисовкой `report.json`; печатает `intact` или список расхождений (код выхода 1).
+
+### `open-key` — открыть ключ разбора
+
+```powershell
+python scripts/nir4.py open-key outputs/nir4/runs/demo
+```
+
+Только когда у всех элементов пакета есть метка в `packet/labels.jsonl`; после этого — `resume`, чтобы пересчитать чтение и отчёт.
+
+### `checks` — проверки целостности
+
+```powershell
+python scripts/nir4.py checks
+python scripts/nir4.py checks --only nir1_core snapshot
+```
+
+Шесть проверок заморозки НИР-1–3 и тест снимка: `nir1_core`, `nir2_data`, `nir2_protocol`, `nir2_extension_protocol`, `nir2_extension_data`, `nir3_protocol`, `snapshot`. Проверяется всегда этот проект; результат — `<root>/outputs/nir4/logs/checks/<id>.json`. Код выхода 1, если хоть одна проверка не прошла. `--job ID` — задача очереди (ставит страница «Целостность»).
+
+## `python -m nir4.web` — веб-интерфейс
+
+```powershell
+python -m nir4.web
+python -m nir4.web --port 8765
+python -m nir4.web --port 8765 --root $env:TEMP\nir4-web
+```
+
+Слушает только `127.0.0.1` (по умолчанию порт 8000). `--root` — корень реестра задач и прогонов (по умолчанию — проект).
+
+## `scripts/nir4_install_check.py` — чистая установка
+
+```powershell
+python scripts/nir4_install_check.py check
+python scripts/nir4_install_check.py check --tests nir4 --keep
+python scripts/nir4_install_check.py reference
+```
+
+`check` — новое окружение во временном каталоге (`--workdir` — где), установка трёх файлов зависимостей, `pip check`, сверка `pip freeze` с закреплениями, тесты новым интерпретатором при скрытой карте (`--tests all|nir4|none`), демонстрационный прогон против эталона; итог — `outputs/nir4/clean_install.json`; `--keep` оставляет окружение. `reference` — заново снять эталон демонстрационного прогона `nir4/data/demo_reference.json` (после правки кода этапов).
+
+## Скрипты задач семестра (воспроизведение)
+
+Они воспроизводят измерения семестра на своих данных; на оценочных корпусах — только по своим правилам (`research/NIR4.md`).
+
+| Скрипт | Команды | Что делает |
+|---|---|---|
+| `scripts/nir4_equivalence.py` | `prepare`, `run`, `compare` | эквивалентность конвейера записям НИР-2 и НИР-3 (Задача 6, `NIR4.md` §10) |
+| `scripts/nir4_patch.py` | `before`, `regression`, `register` | патч правила регистра ядра НИР-1: регрессия и регистрация в манифестах (задачи 7–8, §11–12) |
+| `scripts/nir4_detectors.py` | `classes`, `dev`, `eval-frame`, `sample`, `reproduce`, `open-key`, `read` | детекторы риска: разработка, воспроизведение, выборка и чтение приёмки (задачи 9–13, §13–17) |
+| `scripts/nir4_minimize.py` | `prepare`, `interaction` | повторный вывод подцепочек R2 на цепочках НИР-3 (Задача 14, §18) |
+
+Справка любой команды — `python scripts/<скрипт>.py <команда> --help`.
