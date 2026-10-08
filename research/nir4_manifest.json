@@ -4288,6 +4288,262 @@
    "tests_discovered": 928,
    "task": "Исправления по ревью, Задача 18, дополнение",
    "recorded_at_utc": "2026-10-08T18:34:15.060676+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 19",
+   "recorded_at_utc": "2026-10-08T18:38:14.164913+00:00",
+   "path": "scripts/review_fixes.py",
+   "frozen_sha256": null,
+   "revised_sha256": "e455dfa10aed7e3483125276b5788f0c1a141da82357ce6f9ef1f81f21e2e478",
+   "reason": "REVIEW.md, находка 5: команда c2-budget — по сохранённым searches.jsonl НИР-3 при бюджетах 8, 16, 32, 64 доля вопросов «пространство больше бюджета» с тождественными записями S3 и S4, остаток бюджета после слоя 1, совпадение агрегатов S4 − S1 и S3 − S1 reading.json; только счётчики, запись c2_budget_8"
+  },
+  {
+   "kind": "correction",
+   "key": "c2_budget_8",
+   "finding": "REVIEW.md, 5",
+   "remark": "at the budget of Ц2 (B = 8) S3 and S4 query the layer of depth 1 first and have little room to be directed: their records are equal on most questions whose space exceeds the budget, and the two comparisons of the protocol (S4 − S1, S3 − S1) nearly coincide; «the directed strategies are not better than the random one» holds for this budget",
+   "verdict": "Ц2 does not change",
+   "budget_8": {
+    "sberquad_val_eval|R1|P-base": {
+     "share": [
+      0.7167,
+      0.8
+     ],
+     "room_mean": [
+      2.3829,
+      2.4188
+     ],
+     "room_zero_share": [
+      0.1624,
+      0.2
+     ],
+     "aggregates_equal": [
+      4,
+      5
+     ]
+    },
+    "sberquad_val_eval|R2|P-wide": {
+     "share": [
+      0.86,
+      0.8934
+     ],
+     "room_mean": [
+      2.6281,
+      2.7386
+     ],
+     "room_zero_share": [
+      0.1867,
+      0.2035
+     ],
+     "aggregates_equal": [
+      5,
+      5
+     ]
+    },
+    "xquad_ru|R1|P-base": {
+     "share": [
+      0.725,
+      0.8052
+     ],
+     "room_mean": [
+      2.425,
+      2.5455
+     ],
+     "room_zero_share": [
+      0.2179,
+      0.25
+     ],
+     "aggregates_equal": [
+      4,
+      5
+     ]
+    },
+    "xquad_ru|R2|P-wide": {
+     "share": [
+      0.8902,
+      0.9125
+     ],
+     "room_mean": [
+      2.2013,
+      2.311
+     ],
+     "room_zero_share": [
+      0.2112,
+      0.2547
+     ],
+     "aggregates_equal": [
+      5,
+      5
+     ]
+    },
+    "sberquad_train_free|R1|P-base": {
+     "share": [
+      0.8599,
+      0.8897
+     ],
+     "room_mean": [
+      2.132,
+      2.3023
+     ],
+     "room_zero_share": [
+      0.1576,
+      0.1971
+     ],
+     "aggregates_equal": [
+      5,
+      5
+     ]
+    },
+    "sberquad_train_free|R2|P-wide": {
+     "share": [
+      0.8747,
+      0.8928
+     ],
+     "room_mean": [
+      2.5214,
+      2.636
+     ],
+     "room_zero_share": [
+      0.1941,
+      0.2265
+     ],
+     "aggregates_equal": [
+      0,
+      5
+     ]
+    }
+   },
+   "budget_16": {
+    "sberquad_val_eval|R1|P-base": {
+     "share": [
+      0.3889,
+      0.4889
+     ],
+     "room_mean": [
+      8.2909,
+      8.5
+     ],
+     "room_zero_share": [
+      0.0,
+      0.0235
+     ],
+     "aggregates_equal": [
+      5,
+      5
+     ]
+    },
+    "sberquad_val_eval|R2|P-wide": {
+     "share": [
+      0.4763,
+      0.5358
+     ],
+     "room_mean": [
+      9.2542,
+      9.4109
+     ],
+     "room_zero_share": [
+      0.0209,
+      0.0316
+     ],
+     "aggregates_equal": [
+      2,
+      5
+     ]
+    },
+    "xquad_ru|R1|P-base": {
+     "share": [
+      0.48,
+      0.6538
+     ],
+     "room_mean": [
+      7.4615,
+      8.52
+     ],
+     "room_zero_share": [
+      0.0,
+      0.0
+     ],
+     "aggregates_equal": [
+      5,
+      5
+     ]
+    },
+    "xquad_ru|R2|P-wide": {
+     "share": [
+      0.5316,
+      0.5731
+     ],
+     "room_mean": [
+      9.0115,
+      9.3094
+     ],
+     "room_zero_share": [
+      0.0081,
+      0.0192
+     ],
+     "aggregates_equal": [
+      2,
+      5
+     ]
+    },
+    "sberquad_train_free|R1|P-base": {
+     "share": [
+      0.3836,
+      0.4194
+     ],
+     "room_mean": [
+      8.9866,
+      9.1371
+     ],
+     "room_zero_share": [
+      0.008,
+      0.0108
+     ],
+     "aggregates_equal": [
+      2,
+      5
+     ]
+    },
+    "sberquad_train_free|R2|P-wide": {
+     "share": [
+      0.5324,
+      0.5945
+     ],
+     "room_mean": [
+      9.2046,
+      9.4951
+     ],
+     "room_zero_share": [
+      0.0146,
+      0.0186
+     ],
+     "aggregates_equal": [
+      2,
+      5
+     ]
+    }
+   },
+   "file": "outputs/nir4/review_fixes/c2_budget.json",
+   "files_sha256": {
+    "outputs/nir4/review_fixes/c2_budget.json": "c91ad66fca62c0917e4015587c3455f486f60a67c33631380d0516cfedd4a1eb"
+   },
+   "task": "Исправления по ревью, Задача 19",
+   "recorded_at_utc": "2026-10-08T18:38:49.746610+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Исправления по ревью, Задача 19",
+   "reason": "Исправления по ревью, Задача 19: REVIEW.md, находка 5: README — сноска ² к строке Ц2; TESTING.md — команда c2-budget; research/NIR4.md §31.10; тест C2BudgetTest",
+   "files_sha256": {
+    "README.md": "06b9755218205c7a758b7708cc002f93d95f645c965cce55b03a14f48b4bfdf6",
+    "TESTING.md": "ec80360a3043c2bc45f7a03bcfc806c9738415d3d21d6a187bb73ec4e0a481ce",
+    "research/NIR4.md": "459702139f2bfec423edbd3d0eadd214464576f2eeebe9dbd7a34c8de554cbf4",
+    "tests/test_review_fixes.py": "cf29db972f8a0826aeba26e0434c96623d049033b58c5f1919e5833caad5383e"
+   },
+   "tests_discovered": 929,
+   "task": "Исправления по ревью, Задача 19",
+   "recorded_at_utc": "2026-10-08T18:41:24.926878+00:00"
   }
  ]
 }

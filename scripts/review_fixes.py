@@ -39,6 +39,12 @@ reading-recheck [--output FILE] [--register] — Задача 18 (REVIEW.md, fin
            readings and records, against the registered words -> outputs/nir4/review_fixes/reading_recheck.json (verdict
            words and counts only); the conclusions and readings of NIR-2 and NIR-3 are not rewritten. --register adds the
            entry kind "correction", key "reading_vocabulary" with files_sha256 of the file.
+c2-budget [--output FILE] [--register] — Задача 19 (REVIEW.md, finding 5): over the saved searches.jsonl of NIR-3
+           (three corpora, the models of the protocol, R1 / P-base and R2 / P-wide) at the budgets 8, 16, 32, 64: the
+           questions whose space exceeds the budget with equal records of S3 and S4, the room of the budget after the layer
+           of depth 1 and its zero share; the equality of the aggregates S4 − S1 and S3 − S1 of outputs/nir3/reading.json
+           -> outputs/nir4/review_fixes/c2_budget.json (counts only). --register adds the entry kind "correction", key
+           "c2_budget_8". The verdict of Ц2 does not change.
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -613,6 +619,128 @@ def register_recheck(document, output=RECHECK):
     return nir4_protocol.add_addenda([entry], f"{TASK}, Задача 18")
 
 
+# ---- Задача 19: the structural remark to Ц2 -----------------------------------------------------------------------
+
+C2_BUDGET = ROOT / "outputs/nir4/review_fixes/c2_budget.json"
+DIRECTED = ("S3", "S4")
+
+
+def directed_records(path, combos):
+    """{strategy: {combo: {index: (queries, [(query_index, state_id)])}}} of the searched questions of S3 and S4 in a
+    searches.jsonl (the run of the largest budget: a smaller budget is its prefix)."""
+    found = {s: {c: {} for c in combos} for s in DIRECTED}
+    with open(path, encoding="utf8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            combo = f"{r['mode']}|{r['profile']}"
+            if r["strategy"] in DIRECTED and combo in combos and r["searched"]:
+                found[r["strategy"]][combo][r["input_index"]] = (
+                    r["queries"], sorted((v["query_index"], v["state_id"]) for v in r["violations"]))
+    return found
+
+
+def same_at(a, b, budget, states=True):
+    """Two records equal at a budget: the queries spent within it and the violations queried within it (their query
+    indices and states; with states=False the query indices only, as the replica of REVIEW.md, finding 5)."""
+    def cut(run):
+        return min(run[0], budget), [v if states else v[0] for v in run[1] if v[0] <= budget]
+    return cut(a) == cut(b)
+
+
+def budget_counts(s3, s4, layers, budgets):
+    """Per budget, over the questions searched by S3 and S4 whose space S(D) has more states than the budget: how many
+    have S3 and S4 records equal at it, and the room of the budget after the layer of depth 1 (S3 and S4 first query
+    every state of depth 1: the room is B − |S(1)|, at least 0)."""
+    out = {}
+    for budget in budgets:
+        over = sorted(i for i in s3 if i in s4 and sum(layers[i]) > budget)
+        same = sum(same_at(s3[i], s4[i], budget) for i in over)
+        same_q = sum(same_at(s3[i], s4[i], budget, states=False) for i in over)
+        rooms = [max(0, budget - layers[i][0]) for i in over]
+        out[str(budget)] = {"over_budget": len(over), "s3_equals_s4": same,
+                            "s3_equals_s4_share": round(same / len(over), 4) if over else None,
+                            "s3_equals_s4_by_query_index": same_q,
+                            "room_mean": round(sum(rooms) / len(rooms), 4) if rooms else None,
+                            "room_zero": sum(r == 0 for r in rooms),
+                            "room_zero_share": round(sum(r == 0 for r in rooms) / len(rooms), 4) if rooms else None}
+    return out
+
+
+def c2_budget(output=C2_BUDGET, corpora=None):
+    """Задача 19 (REVIEW.md, finding 5): counts of the saved searches of NIR-3 at the budgets of the protocol and the
+    equality of the aggregates S4 − S1 and S3 − S1 of outputs/nir3/reading.json -> output (counts only)."""
+    from scripts import nir3_eval as ev
+    combos = (ev.SETTINGS["main_combo"], ev.SETTINGS["second_combo"])
+    stored = json.loads((ROOT / "outputs/nir3/reading.json").read_text(encoding="utf8"))
+    parts = []
+    for corpus in corpora or ev.EVAL:
+        layers = {r["input_index"]: {c: r["combos"][c]["layers"] for c in combos}
+                  for r in ev.done_of(ev.OUTPUT / "spaces" / f"{corpus}.jsonl").values()}
+        for model in ev.SETTINGS["corpora"][corpus]["models"]:
+            found = directed_records(ev.RUNS / corpus / model / "searches.jsonl", combos)
+            for combo in combos:
+                parts.append({"corpus": corpus, "model": model, "combo": combo,
+                              "budgets": budget_counts(found["S3"][combo], found["S4"][combo],
+                                                       {i: v[combo] for i, v in layers.items()}, ev.BUDGETS)})
+    aggregates = []
+    for corpus in corpora or ev.EVAL:
+        for combo in combos:
+            comparisons = stored["corpora"][corpus]["c2"][combo]["comparisons"]
+            for budget in ev.BUDGETS:
+                equal, models_ = 0, 0
+                for model, entry in comparisons["S4 - S1"]["per_model"].items():
+                    a = entry["budgets"][str(budget)]["over_budget"]["difference"]
+                    b = comparisons["S3 - S1"]["per_model"][model]["budgets"][str(budget)]["over_budget"]["difference"]
+                    models_ += 1
+                    equal += a == b
+                aggregates.append({"corpus": corpus, "combo": combo, "budget": budget, "models": models_,
+                                   "s4_minus_s1_equals_s3_minus_s1": equal})
+    document = {"schema": "review_fixes_c2_budget", "task": "Задача 19", "written_at_utc": nir4_protocol.now(),
+                "finding": "REVIEW.md, 5", "budget_of_c2": ev.SETTINGS["reading"]["c2_budget"],
+                "rules": {"same_at": same_at.__doc__, "budget_counts": budget_counts.__doc__,
+                          "aggregates": "the difference (value and ci95) of S4 − S1 and of S3 − S1 at a budget, per "
+                                        "model, in outputs/nir3/reading.json"},
+                "per_model": parts, "aggregates": aggregates}
+    if output:
+        Path(output).parent.mkdir(parents=True, exist_ok=True)
+        nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def c2_summary(document, budget=8):
+    """{corpus|combo: ranges over the models at a budget} of a c2_budget document."""
+    out = {}
+    for part in document["per_model"]:
+        entry = part["budgets"][str(budget)]
+        key = f"{part['corpus']}|{part['combo']}"
+        out.setdefault(key, {"share": [], "room_mean": [], "room_zero_share": []})
+        for field, name in (("s3_equals_s4_share", "share"), ("room_mean", "room_mean"),
+                            ("room_zero_share", "room_zero_share")):
+            out[key][name].append(entry[field])
+    ranges = {k: {n: [min(v), max(v)] for n, v in fields.items()} for k, fields in out.items()}
+    for item in document["aggregates"]:
+        if item["budget"] == budget:
+            ranges[f"{item['corpus']}|{item['combo']}"]["aggregates_equal"] = [item["s4_minus_s1_equals_s3_minus_s1"],
+                                                                              item["models"]]
+    return ranges
+
+
+def register_c2(document, output=C2_BUDGET):
+    """The addenda entry kind "correction", key "c2_budget_8" with the ranges at B = 8 and the hash of the file."""
+    path = Path(output).relative_to(ROOT).as_posix()
+    entry = {"kind": "correction", "key": "c2_budget_8", "finding": "REVIEW.md, 5",
+             "remark": "at the budget of Ц2 (B = 8) S3 and S4 query the layer of depth 1 first and have little room to "
+                       "be directed: their records are equal on most questions whose space exceeds the budget, and the "
+                       "two comparisons of the protocol (S4 − S1, S3 − S1) nearly coincide; «the directed strategies are "
+                       "not better than the random one» holds for this budget",
+             "verdict": "Ц2 does not change", "budget_8": c2_summary(document, 8),
+             "budget_16": c2_summary(document, 16),
+             "file": path, "files_sha256": {path: digest(Path(output).read_bytes())}}
+    return nir4_protocol.add_addenda([entry], f"{TASK}, Задача 19")
+
+
 # ---- Задача 13: the documents and the tests after the snapshot ----------------------------------------------------
 
 DOCUMENTS_KIND = "documents"
@@ -707,8 +835,18 @@ def main(argv=None):
                                                           "записанных (только слова и счётчики)")
     command.add_argument("--output", default=str(RECHECK), help="файл результата")
     command.add_argument("--register", action="store_true", help="запись addenda reading_vocabulary с хешем файла")
+    command = commands.add_parser("c2-budget", help="Задача 19: S3 и S4 при бюджетах протокола по сохранённым поискам "
+                                                    "НИР-3 (только счётчики)")
+    command.add_argument("--output", default=str(C2_BUDGET), help="файл результата")
+    command.add_argument("--register", action="store_true", help="запись addenda c2_budget_8 с хешем файла")
     args = cli.parse_args(argv)
-    if args.command == "reading-recheck":
+    if args.command == "c2-budget":
+        document = c2_budget(Path(args.output))
+        if args.register:
+            register_c2(document, Path(args.output))
+        print(json.dumps({"budget_8": c2_summary(document, 8), "budget_16": c2_summary(document, 16)},
+                         ensure_ascii=False, indent=1))
+    elif args.command == "reading-recheck":
         document = reading_recheck(Path(args.output))
         if args.register:
             register_recheck(document, Path(args.output))

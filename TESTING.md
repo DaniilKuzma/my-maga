@@ -491,3 +491,9 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 ```powershell
 .venv\Scripts\python.exe scripts/review_fixes.py reading-recheck   # -> outputs/nir4/review_fixes/reading_recheck.json; --register — запись addenda
 ```
+
+Задача 19 (находка 5): структурная оговорка к Ц2 — по сохранённым `searches.jsonl` НИР-3 при бюджетах 8, 16, 32, 64 доля вопросов «пространство больше бюджета» с тождественными записями S3 и S4, остаток бюджета после слоя глубины 1 и совпадение агрегатов S4 − S1 и S3 − S1 `reading.json` (≈ 35 с; только счётчики; `tests/test_review_fixes.py::C2BudgetTest` — синтетика двух вопросов):
+
+```powershell
+.venv\Scripts\python.exe scripts/review_fixes.py c2-budget   # -> outputs/nir4/review_fixes/c2_budget.json; --register — запись addenda c2_budget_8
+```

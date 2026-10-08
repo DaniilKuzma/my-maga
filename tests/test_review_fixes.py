@@ -176,6 +176,41 @@ class ReadingRecheckTest(unittest.TestCase):
         self.assertNotIn("below_0", {r["interval"] for r in rows})
 
 
+class C2BudgetTest(unittest.TestCase):
+    """Задача 19 (REVIEW.md, finding 5): S3 and S4 at the budgets of the protocol on synthetic records of two questions
+    with known answers."""
+
+    @staticmethod
+    def record(strategy, index, queries, violations, combo=("R2", "P-wide"), searched=True):
+        return {"strategy": strategy, "input_index": index, "mode": combo[0], "profile": combo[1],
+                "searched": searched, "queries": queries,
+                "violations": [{"query_index": q, "state_id": s} for q, s in violations]}
+
+    def test_two_questions(self):
+        records = [  # question 0: equal within 8, apart after; question 1: apart within 8; question 2: not searched
+            self.record("S3", 0, 12, [(3, "a"), (10, "b")]), self.record("S4", 0, 20, [(3, "a"), (11, "c")]),
+            self.record("S3", 1, 9, [(7, "d")]), self.record("S4", 1, 9, [(7, "e")]),
+            self.record("S3", 2, 0, [], searched=False), self.record("S1", 0, 8, [(1, "f")]),
+            self.record("S3", 3, 5, [], combo=("R1", "P-base"))]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "searches.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf8")
+            found = review_fixes.directed_records(path, ("R2|P-wide",))
+        s3, s4 = found["S3"]["R2|P-wide"], found["S4"]["R2|P-wide"]
+        self.assertEqual(sorted(s3), [0, 1])
+        self.assertTrue(review_fixes.same_at(s3[0], s4[0], 8))
+        self.assertFalse(review_fixes.same_at(s3[0], s4[0], 16))   # 12 against 16 queries, other violations after 8
+        self.assertFalse(review_fixes.same_at(s3[1], s4[1], 8))    # the same query index, another state
+        self.assertTrue(review_fixes.same_at(s3[1], s4[1], 8, states=False))
+        layers = {0: [10, 30, 0, 0], 1: [5, 20, 0, 0]}  # |S(1)| 10 and 5: room at 8 is 0 and 3
+        counts = review_fixes.budget_counts(s3, s4, layers, (8, 16, 32))
+        self.assertEqual(counts["8"], {"over_budget": 2, "s3_equals_s4": 1, "s3_equals_s4_share": 0.5,
+                                       "s3_equals_s4_by_query_index": 2, "room_mean": 1.5, "room_zero": 1,
+                                       "room_zero_share": 0.5})
+        self.assertEqual((counts["16"]["over_budget"], counts["16"]["room_mean"]), (2, 8.5))
+        self.assertEqual(counts["32"]["over_budget"], 1)  # 40 and 25 states: only question 0 exceeds 32
+
+
 class CacheLegacyPlanTest(unittest.TestCase):
     """Задача 5: the plan of cache-legacy on a copy of a part of the cache tree in a temporary root."""
 
