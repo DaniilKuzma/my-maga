@@ -208,6 +208,43 @@ class EarlierManifestsTest(unittest.TestCase):
         self.assertIn("manifest changed: research/admissibility_manifest.json", self.problems())
 
 
+class DefinitionsTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 14 (REVIEW.md, finding 8): the definitions under the hash of the last entry
+    «definitions»; a change is found by verify."""
+
+    def test_definitions_under_their_hash(self):
+        document = load(protocol.MANIFEST)
+        entries = [e for e in document["addenda"] if e.get("kind") == protocol.DEFINITIONS_KIND]
+        self.assertTrue(entries, "the definitions are recorded")
+        self.assertEqual(sorted(entries[-1]["definitions_sha256"]), sorted(protocol.DEFINITIONS))
+        self.assertEqual(protocol.definitions_problems(document), [])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "manifest.json"
+            changed = copy.deepcopy(document)
+            last = [e for e in changed["addenda"] if e.get("kind") == protocol.DEFINITIONS_KIND][-1]
+            last["definitions_sha256"]["research/method.md"] = "0" * 64
+            path.write_text(json.dumps(changed, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(protocol.verify(path), ["definitions changed: research/method.md"])
+            # a later entry with the current hashes accepts the files again
+            changed["addenda"].append({**last, "key": "method_md-x", "definitions_sha256": {
+                p: digest((ROOT / p).read_bytes()) for p in protocol.DEFINITIONS}})
+            path.write_text(json.dumps(changed, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(protocol.verify(path), [])
+            without = {**document, "addenda": [e for e in document["addenda"]
+                                               if e.get("kind") != protocol.DEFINITIONS_KIND]}
+            self.assertEqual(protocol.definitions_problems(without), [])  # before the first record nothing is pinned
+
+    def test_record_definitions(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "manifest.json"
+            path.write_bytes(protocol.MANIFEST.read_bytes())
+            before = len([e for e in load(path)["addenda"] if e.get("kind") == protocol.DEFINITIONS_KIND])
+            added = protocol.record_definitions("тест", "тест", manifest=path)
+            self.assertEqual(added[0]["key"], f"method_md-{before + 1}" if before else "method_md")
+            self.assertEqual(added[0]["definitions_sha256"],
+                             {p: digest((ROOT / p).read_bytes()) for p in protocol.DEFINITIONS})
+
+
 class SettingsTest(unittest.TestCase):
     def test_runs_and_twins(self):
         index = load(protocol.SETTINGS_DIR / "index.json")

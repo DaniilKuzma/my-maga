@@ -4047,6 +4047,49 @@
    "frozen_sha256": null,
    "revised_sha256": "96f0ccf706481c95fec1c63cfa4c1ebe089533c1656da2272a20e9d56334d3c0",
    "reason": "переменная NIR4_SNAPSHOT_CHECKING после восьми проверок восстанавливается, а не удаляется: тест порядка (OrderTest), вызывающий snapshot() внутри настоящей проверки snapshot, стирал её для следующего теста снимка"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 14",
+   "recorded_at_utc": "2026-10-08T14:53:10.949281+00:00",
+   "path": "scripts/nir4_protocol.py",
+   "frozen_sha256": "435dae453632f03a57f9e43b2b1db2a8e26e79b24ced7058179462c94a5a5026",
+   "revised_sha256": "a8914a34f5fb15fe1d2da8c0ff6e4db7c5588902e805a95292e596bf297beae9",
+   "reason": "REVIEW.md, находка 8: research/method.md (определения цепочек, патча регистра, детекторов, R2) не входил в замороженную часть ни одного протокола; теперь verify сверяет research/method.md и research/NIR2.md с последней записью addenda definitions (definitions_problems), новая запись — record_definitions"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 14",
+   "recorded_at_utc": "2026-10-08T14:53:11.205964+00:00",
+   "path": "scripts/review_fixes.py",
+   "frozen_sha256": null,
+   "revised_sha256": "c32d7fb18c590e4051a3c58f99c1b3cdc126866b9808012a51f88ecc96e5aaa4",
+   "reason": "команда definitions — запись addenda definitions с хешами research/method.md и research/NIR2.md и причиной"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md",
+   "definitions_sha256": {
+    "research/method.md": "85fc6402cf36b589b895301fc74ef8cbd2b899176a39e17603952460a30194f5",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 14: первая запись определений до правок документов плана исправлений: research/method.md (§16–19) и research/NIR2.md (§6) в том виде, в каком их читали протоколы НИР-2, НИР-3 и семестра 4; файлы не менялись с коммита последней правки (git)",
+   "task": "Исправления по ревью, Задача 14",
+   "recorded_at_utc": "2026-10-08T14:53:11.486441+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Исправления по ревью, Задача 14",
+   "reason": "Исправления по ревью, Задача 14: определения под хешем: docs/architecture.md §5, research/NIR4.md §31.8 и «Состояние», TESTING.md; тест DefinitionsTest в tests/test_nir4_protocol.py",
+   "files_sha256": {
+    "TESTING.md": "ae9cf4cbbc0eda751b99652332dc7ca7ff17f68b591f4b600b9f21e4a793bfb5",
+    "research/NIR4.md": "a5e2288c09891092ab1ddc3d18a34f9f4357de20311cd5cb5fd9a0dc8d4624ae",
+    "docs/architecture.md": "45051064427ddb51da1a6eaf923a9ab55dd7f5c6314db3d6b102020ac9514159",
+    "tests/test_nir4_protocol.py": "6e0be859dc524386a6e4b73e00609875b95c6ca3256ceb690b53b2172cc3cf43"
+   },
+   "tests_discovered": 916,
+   "task": "Исправления по ревью, Задача 14",
+   "recorded_at_utc": "2026-10-08T14:55:45.365924+00:00"
   }
  ]
 }

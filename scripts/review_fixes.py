@@ -31,6 +31,9 @@ documents --task T --reason R — Задача 13 (decision of the user 08.10.20
            tests change only with an addenda entry of kind "documents" — one per task, with every document and test it
            changed (files_sha256) and the number of tests discovered; the test of the snapshot takes the last entry of
            a path recorded after its checked_at_utc.
+definitions --task T --reason R — Задача 14: an addenda entry of kind "definitions" with the SHA-256 of
+           research/method.md and research/NIR2.md; scripts/nir4_protocol.py verify compares them with the last one, so
+           a definition changes only by a new entry with its reason.
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -575,8 +578,15 @@ def main(argv=None):
     command = commands.add_parser("documents", help="запись addenda с документами и тестами, изменёнными после снимка")
     command.add_argument("--task", required=True, help="задача плана исправлений, например «Задача 14»")
     command.add_argument("--reason", required=True, help="что изменено в документах и тестах")
+    command = commands.add_parser("definitions", help="записать хеши определений (research/method.md, NIR2.md)")
+    command.add_argument("--task", required=True, help="задача плана исправлений, например «Задача 14»")
+    command.add_argument("--reason", required=True, help="почему записываются (или изменены) определения")
     args = cli.parse_args(argv)
-    if args.command == "documents":
+    if args.command == "definitions":
+        added = nir4_protocol.record_definitions(f"{args.task}: {args.reason}", f"{TASK}, {args.task}")
+        print(json.dumps([{k: e[k] for k in ("key", "definitions_sha256")} for e in added], ensure_ascii=False,
+                         indent=1))
+    elif args.command == "documents":
         print(json.dumps(register_documents(f"{TASK}, {args.task}", args.reason), ensure_ascii=False, indent=1))
     elif args.command == "cache-legacy":
         print(json.dumps(cache_legacy(Path(args.root), args.register), ensure_ascii=False, indent=1))

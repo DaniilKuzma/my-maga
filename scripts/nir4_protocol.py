@@ -21,7 +21,8 @@ freeze   — once, before any run of the protocol: hashes of the protocol, code 
            addenda for later records).
 verify [--weights] — differences between the frozen part and the project; prints "intact" when there are none. The
            manifests of NIR-2, of its extension and of NIR-3 may have grown only by code revisions of shared code also
-           registered here (earlier_manifest_problems; added after the freeze by code_revision, PLAN_REVIEW_FIXES.md).
+           registered here (earlier_manifest_problems; added after the freeze by code_revision, PLAN_REVIEW_FIXES.md);
+           the definitions (research/method.md, research/NIR2.md) as in the last addenda entry "definitions" (Задача 14).
 revise --path P --task T --reason R — record a code revision of P (a changed or a new code file) in the addenda:
            after the freeze the code changes only as a documented revision (kind "code_revision").
 Задача 23 (added after the freeze by code_revision):
@@ -736,6 +737,32 @@ def earlier_manifest_problems(path, frozen_sha256, document, code=None, label=No
     return problems
 
 
+# The definitions the protocols read (REVIEW.md, finding 8; PLAN_REVIEW_FIXES.md, Задача 14): research/method.md (§16–19 —
+# chains, the patch of the case, the detectors, R2) and research/NIR2.md (§6 — the measures; the whole file). They change
+# only by a new addenda entry of kind "definitions" with the reason; verify compares them with the last one.
+DEFINITIONS = ["research/method.md", "research/NIR2.md"]
+DEFINITIONS_KIND = "definitions"
+
+
+def definitions_problems(document, root=ROOT):
+    """The definitions that differ from the last entry "definitions" of the addenda (none before the first)."""
+    entries = [e for e in document["addenda"] if e.get("kind") == DEFINITIONS_KIND]
+    if not entries:
+        return []
+    pinned = entries[-1]["definitions_sha256"]
+    return [f"definitions changed: {path}" for path, value in pinned.items()
+            if not (Path(root) / path).is_file() or digest((Path(root) / path).read_bytes()) != value]
+
+
+def record_definitions(reason, task, manifest=MANIFEST):
+    """A new entry "definitions" with the SHA-256 of the definitions now (key method_md, then method_md-2, …)."""
+    document = json.loads(Path(manifest).read_text(encoding="utf8"))
+    count = sum(1 for e in document["addenda"] if e.get("kind") == DEFINITIONS_KIND)
+    entry = {"kind": DEFINITIONS_KIND, "key": "method_md" if count == 0 else f"method_md-{count + 1}",
+             "definitions_sha256": {p: digest((ROOT / p).read_bytes()) for p in DEFINITIONS}, "reason": reason}
+    return add_addenda([entry], task, manifest=manifest)
+
+
 def earlier_manifests_problems(document, root=ROOT, code=None):
     """Problems of the six earlier manifests against `document` (the manifest of semester 4) under `root`: the
     manifests of NIR-1 by their file hash, the revisable ones by earlier_manifest_problems."""
@@ -816,6 +843,7 @@ def verify(manifest=MANIFEST, weights=False):
             if now_environment[group].get(name) != value:
                 problems.append(f"package changed: {name}")
     problems.extend(earlier_manifests_problems(document))
+    problems.extend(definitions_problems(document))
     return problems
 
 

@@ -469,3 +469,5 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 ```powershell
 .venv\Scripts\python.exe scripts/review_fixes.py documents --task "Задача N" --reason ЧТО_ИЗМЕНЕНО
 ```
+
+Задача 14: определения под хешем — `scripts/nir4_protocol.py verify` сверяет `research/method.md` и `research/NIR2.md` с последней записью `addenda` `definitions` (`tests/test_nir4_protocol.py::DefinitionsTest`); новая запись — `scripts/review_fixes.py definitions --task "Задача N" --reason ПРИЧИНА`.
