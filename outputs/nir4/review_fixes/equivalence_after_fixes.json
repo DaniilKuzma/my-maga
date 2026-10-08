@@ -1,0 +1,1038 @@
+{
+ "schema": "review_fixes_equivalence_after_fixes",
+ "task": "Задача 21",
+ "written_at_utc": "2026-10-08T19:15:24.937083+00:00",
+ "model": "mbert_squad1",
+ "corpus": "sberquad_val_eval",
+ "settings": {
+  "kind": "chains",
+  "chain_mode": "R1",
+  "profile": "P-base",
+  "strategies": [
+   "S1"
+  ],
+  "budgets": [
+   8,
+   16,
+   32,
+   64
+  ],
+  "depth": 4,
+  "depth_cap": 1000,
+  "seed": 0,
+  "strategy_params": {
+   "S1": {
+    "tries": 32
+   },
+   "S4": {
+    "beam": 4
+   }
+  },
+  "k_int": 4,
+  "generator": {
+   "candidates": "all",
+   "positions": "clause",
+   "families": [
+    "time_group_move",
+    "argument_group_move",
+    "source_group_move",
+    "place_group_move",
+    "adverbial_clause_swap"
+   ],
+   "casing": "strict",
+   "parser_check": "none",
+   "locality": "none",
+   "attachment_guards": "none",
+   "guards": []
+  },
+  "reader": "nir2",
+  "sample": {
+   "fraction": 1.0,
+   "seed": "nir4-sample",
+   "limit": null
+  },
+  "device": "cuda",
+  "prediction_cache": "outputs/nir4/cache/equivalence",
+  "review": {
+   "cap_per_group": 100,
+   "new_labels_limit": 600,
+   "order_seed": "nir4-review"
+  },
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 20260924
+  },
+  "min_free_disk_gb": 20,
+  "output": "outputs/nir4/review_fixes/equivalence_run",
+  "schema": "nir4_settings",
+  "name": "equivalence",
+  "model": "mbert_squad1",
+  "corpus": "sberquad_val_eval"
+ },
+ "settings_sha256": "7485ad594c528c045f58716f94b72043287412b27d6c2c1167635888fecac28a",
+ "run": "outputs/nir4/review_fixes/equivalence_run",
+ "run_in_git": false,
+ "chain": [
+  "Задача 6 of semester 4: the pipeline equals the records of NIR-2 and NIR-3 on the untouched core (outputs/nir4/equivalence.json)",
+  "semester 4 Задача 8: the documented patch recase_2026_10_05 of the core — the differences from the records of NIR-2 and NIR-3 below are its differences",
+  "the review fixes: the run of the corrected code equals the run of the code before them"
+ ],
+ "stages": {
+  "generate": {
+   "outputs": {
+    "outputs/nir4/review_fixes/equivalence_run/generate/checker.json": "d8aa711ceafcb3bbed8bfad0dd4f55ed360b7042efd176bcb8d4a40435d6e0c9",
+    "outputs/nir4/review_fixes/equivalence_run/generate/input.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+    "outputs/nir4/review_fixes/equivalence_run/generate/run.allowed.jsonl": "7114d2fec183a58cf2fe262175ca44b1dff0b5117c0993a9daee431fe4c86e27",
+    "outputs/nir4/review_fixes/equivalence_run/generate/run.jsonl": "6bd82cc5e4b3ab15a1475b52884c11d12bd208d83b279700e95074eb14d26aac",
+    "outputs/nir4/review_fixes/equivalence_run/generate/run.manifest.json": "2c70897ee2b8b958640013a0d6a6025661f2599290963a5da6e28eeb482d6f54"
+   },
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/pipeline.py": "8c623d5c2d128e3905d401b02bd0558739fe3f44a1b2aec1e4a6a54d095b67f8",
+    "nir4/registry.py": "c9b4d0e4706432054d278b3468b7913daeb6de1f17fd3c93153fe5813cda30ac",
+    "nir4/settings.py": "cd0ebff778198da4da688a6a378cebb3f0cd251e92530f7d22c7134f6ddd7800",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/generate_ext.py": "6f4efadfd213d0baf42d5a2d74b1d2e13d69a747740181ca1f922b9222cb09b7",
+    "scripts/generate_qa.py": "f33979693ccde3dd991fd58adc2af199fba9e1909e5ddd00794ab70d1194d302"
+   },
+   "seconds": 14.72
+  },
+  "test": {
+   "outputs": {
+    "outputs/nir4/review_fixes/equivalence_run/test/metrics.json": "55a134b2e3a0ad1d9892298ab4760a434d740680cb0e83ad092cddacfaef7adf",
+    "outputs/nir4/review_fixes/equivalence_run/test/run/predictions.jsonl": "b0f5dab5af482ece005b19e6e446c9af0ceb3b3ad34e147fcd5617b05f3f4668",
+    "outputs/nir4/review_fixes/equivalence_run/test/sources/predictions.jsonl": "1be5776712120c18c4d7ca9bda8c7d04013d3844f6ebf4fcc409fc32f3a7a0bb",
+    "outputs/nir4/review_fixes/equivalence_run/test/suite.json": "f4d8ef9d4e86230c9740abf83f16df13144144803a7317c1ebf8d754490ad849",
+    "outputs/nir4/review_fixes/equivalence_run/test/suite.jsonl": "db900d68f742407042081588ac8867e5fbf9bf9463c70e9a893148c37594d457"
+   },
+   "code": {
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir2/extension.py": "6af8aa0197fe41f74dd8ea58301b1ad32e64984015919993ec382e464ee44d87",
+    "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir2/runner.py": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/pipeline.py": "8c623d5c2d128e3905d401b02bd0558739fe3f44a1b2aec1e4a6a54d095b67f8",
+    "nir4/registry.py": "c9b4d0e4706432054d278b3468b7913daeb6de1f17fd3c93153fe5813cda30ac",
+    "nir4/settings.py": "cd0ebff778198da4da688a6a378cebb3f0cd251e92530f7d22c7134f6ddd7800",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
+    "scripts/nir3_ctrl_seeds.py": "1f1a1d22e638b2b2a7397a45380311e55e0918fbc3e09ba86d8a83ae1d8075dc",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "seconds": 31.68
+  },
+  "search": {
+   "outputs": {
+    "outputs/nir4/review_fixes/equivalence_run/search/search_run.json": "1802bc8bb48e86358159d9cc27f9efbef4676ab54cbdd79a047fe77170da5609",
+    "outputs/nir4/review_fixes/equivalence_run/search/searches.jsonl": "4de21af557756b6d46d3f23e017f78416b8a16c65acd937f78ca8de8f3eb1df7",
+    "outputs/nir4/review_fixes/equivalence_run/search/spaces.jsonl": "a2d62d559248ad48ed9be6870966d37471eed17a07b7fa50acf98fe88541d432",
+    "outputs/nir4/review_fixes/equivalence_run/search/states.jsonl": "a716e68126b7ef255807df22b39cef7c2d57512fa9cc9917285b17913e230d57"
+   },
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir2/extension.py": "6af8aa0197fe41f74dd8ea58301b1ad32e64984015919993ec382e464ee44d87",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir2/runner.py": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/chain.py": "92b45272cb01a1d12a2c3911a4384960b3b76c8b96a61c28f7903805eec61568",
+    "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+    "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/oracle.py": "6acddfb6c4227846f722e5c4d4ccc9265a1669456844fc8ae30f0a032970078b",
+    "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+    "nir3/profiles.py": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+    "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+    "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+    "nir4/pipeline.py": "8c623d5c2d128e3905d401b02bd0558739fe3f44a1b2aec1e4a6a54d095b67f8",
+    "nir4/registry.py": "c9b4d0e4706432054d278b3468b7913daeb6de1f17fd3c93153fe5813cda30ac",
+    "nir4/settings.py": "cd0ebff778198da4da688a6a378cebb3f0cd251e92530f7d22c7134f6ddd7800",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/nir3_ctrl_seeds.py": "1f1a1d22e638b2b2a7397a45380311e55e0918fbc3e09ba86d8a83ae1d8075dc",
+    "scripts/nir3_eval.py": "e455c8139d569ccae304fee64a82aefd88134469386c69143136fd650d606bd7",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "seconds": 375.47
+  },
+  "minimize": {
+   "outputs": {
+    "outputs/nir4/review_fixes/equivalence_run/minimize/minimal_states.jsonl": "75ce2f6affef582b58be26f06471bf4b8cc2f695401269a6d619ed7171bee8cb",
+    "outputs/nir4/review_fixes/equivalence_run/minimize/minimizations.jsonl": "3847449f7f43e645dc81e8a13e45307813688e658532f992b9ad51500e6dd0b5"
+   },
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir2/extension.py": "6af8aa0197fe41f74dd8ea58301b1ad32e64984015919993ec382e464ee44d87",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir2/runner.py": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/chain.py": "92b45272cb01a1d12a2c3911a4384960b3b76c8b96a61c28f7903805eec61568",
+    "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+    "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/oracle.py": "6acddfb6c4227846f722e5c4d4ccc9265a1669456844fc8ae30f0a032970078b",
+    "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+    "nir3/profiles.py": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+    "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+    "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+    "nir4/pipeline.py": "8c623d5c2d128e3905d401b02bd0558739fe3f44a1b2aec1e4a6a54d095b67f8",
+    "nir4/registry.py": "c9b4d0e4706432054d278b3468b7913daeb6de1f17fd3c93153fe5813cda30ac",
+    "nir4/settings.py": "cd0ebff778198da4da688a6a378cebb3f0cd251e92530f7d22c7134f6ddd7800",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/nir3_ctrl_seeds.py": "1f1a1d22e638b2b2a7397a45380311e55e0918fbc3e09ba86d8a83ae1d8075dc",
+    "scripts/nir3_eval.py": "e455c8139d569ccae304fee64a82aefd88134469386c69143136fd650d606bd7",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "seconds": 4.18
+  }
+ },
+ "model_calls": {
+  "corrected": {
+   "test": 0,
+   "search": 0,
+   "minimize": 0
+  },
+  "pre_review": {
+   "test": 0,
+   "search": 0,
+   "minimize": 0
+  }
+ },
+ "against_nir2_nir3": {
+  "nir2": {
+   "generator_log": {
+    "ours": 3139,
+    "theirs": 3139,
+    "matched": 3139,
+    "only_ours": 0,
+    "only_theirs": 0,
+    "differing": 61,
+    "fields": {
+     "candidates": 61,
+     "decision.explanations": 56,
+     "decision.reason_codes": 56,
+     "decision.status": 4
+    },
+    "examples": [
+     {
+      "key": "1077",
+      "fields": [
+       "candidates",
+       "decision.explanations",
+       "decision.reason_codes"
+      ]
+     },
+     {
+      "key": "1152",
+      "fields": [
+       "candidates",
+       "decision.explanations",
+       "decision.reason_codes"
+      ]
+     },
+     {
+      "key": "1163",
+      "fields": [
+       "candidates",
+       "decision.explanations",
+       "decision.reason_codes"
+      ]
+     },
+     {
+      "key": "1375",
+      "fields": [
+       "candidates",
+       "decision.explanations",
+       "decision.reason_codes"
+      ]
+     },
+     {
+      "key": "1437",
+      "fields": [
+       "candidates",
+       "decision.explanations",
+       "decision.reason_codes"
+      ]
+     }
+    ],
+    "equal": false
+   },
+   "generator_export_bytes_equal": false,
+   "generator_manifest_fields_differing": [
+    "code_sha256.nir1/families.py",
+    "code_sha256.nir1/generator.py",
+    "code_sha256.scripts/audit_sberquad.py"
+   ],
+   "test_ids_in_order_equal": false,
+   "suite_records": {
+    "ours": 5035,
+    "theirs": 5035,
+    "matched": 4923,
+    "only_ours": 112,
+    "only_theirs": 112,
+    "differing": 0,
+    "fields": {},
+    "examples": [],
+    "equal": false
+   },
+   "suite_generator_fields_differing": [
+    "export",
+    "log",
+    "manifest_sha256",
+    "run_sha256"
+   ],
+   "suite_layers_equal": false,
+   "suite_summary_fields_differing": [
+    "generator_manifest_sha256",
+    "generator_run_sha256",
+    "joined_export_log",
+    "layers.ALLOW.by_family.argument_group_move",
+    "layers.ALLOW.by_family_any_derivation_overlapping.argument_group_move",
+    "layers.ALLOW.by_position.sentence_start",
+    "layers.ALLOW.by_status.ALLOW",
+    "layers.ALLOW.contexts",
+    "layers.ALLOW.source_questions",
+    "layers.ALLOW.tests",
+    "layers.B.by_reason_code.capitalization_conflict",
+    "layers.B.by_reason_code.uncertain_capital",
+    "layers.B.by_reason_code.uncertain_lowercase",
+    "layers.B.by_status.ALLOW",
+    "layers.B.by_status.DEFER",
+    "layers.DEFER.by_family.argument_group_move",
+    "layers.DEFER.by_family_any_derivation_overlapping.argument_group_move",
+    "layers.DEFER.by_position.sentence_start",
+    "layers.DEFER.by_reason_code.capitalization_conflict",
+    "layers.DEFER.by_reason_code.uncertain_capital",
+    "layers.DEFER.by_reason_code.uncertain_lowercase",
+    "layers.DEFER.by_status.DEFER",
+    "layers.DEFER.contexts",
+    "layers.DEFER.source_questions",
+    "layers.DEFER.tests",
+    "suite_sha256"
+   ],
+   "predictions_bytes_equal": false,
+   "predictions": {
+    "ours": 5035,
+    "theirs": 5035,
+    "matched": 4923,
+    "only_ours": 112,
+    "only_theirs": 112,
+    "differing": 0,
+    "fields": {},
+    "examples": [],
+    "equal": false
+   },
+   "violation_rates": {
+    "ALLOW": {
+     "ours": {
+      "ci95": [
+       0.017,
+       0.0573
+      ],
+      "value": 0.0353
+     },
+     "theirs": {
+      "ci95": [
+       0.0169,
+       0.0569
+      ],
+      "value": 0.0351
+     },
+     "violations": [
+      13,
+      13
+     ],
+     "group_equal": false,
+     "fields_differing": [
+      "both_correct_share.ci95",
+      "both_correct_share.value",
+      "by_family.argument_group_move.both_correct_share.ci95",
+      "by_family.argument_group_move.both_correct_share.value",
+      "by_family.argument_group_move.consistency_rate.ci95",
+      "by_family.argument_group_move.consistency_rate.value",
+      "by_family.argument_group_move.contexts",
+      "by_family.argument_group_move.degradation.ci95",
+      "by_family.argument_group_move.degradation.value",
+      "by_family.argument_group_move.divergence_of_inconsistent.improved",
+      "by_family.argument_group_move.improved",
+      "by_family.argument_group_move.improved_rate.ci95",
+      "by_family.argument_group_move.improved_rate.value",
+      "by_family.argument_group_move.inconsistent",
+      "by_family.argument_group_move.source_correct",
+      "by_family.argument_group_move.source_em.ci95",
+      "by_family.argument_group_move.source_em.value",
+      "by_family.argument_group_move.source_f1.ci95",
+      "by_family.argument_group_move.source_f1.value",
+      "by_family.argument_group_move.source_incorrect",
+      "by_family.argument_group_move.test_em.ci95",
+      "by_family.argument_group_move.test_em.value",
+      "by_family.argument_group_move.test_f1.ci95",
+      "by_family.argument_group_move.test_f1.value",
+      "by_family.argument_group_move.tests",
+      "by_family.argument_group_move.violation_rate.ci95",
+      "by_family.argument_group_move.violation_rate.value",
+      "by_position.sentence_start.both_correct_share.ci95",
+      "by_position.sentence_start.both_correct_share.value",
+      "by_position.sentence_start.consistency_rate.ci95",
+      "by_position.sentence_start.consistency_rate.value",
+      "by_position.sentence_start.contexts",
+      "by_position.sentence_start.degradation.ci95",
+      "by_position.sentence_start.degradation.value",
+      "by_position.sentence_start.divergence_of_inconsistent.improved",
+      "by_position.sentence_start.improved",
+      "by_position.sentence_start.improved_rate.ci95",
+      "by_position.sentence_start.improved_rate.value",
+      "by_position.sentence_start.inconsistent",
+      "by_position.sentence_start.source_correct",
+      "by_position.sentence_start.source_em.ci95",
+      "by_position.sentence_start.source_em.value",
+      "by_position.sentence_start.source_f1.ci95",
+      "by_position.sentence_start.source_f1.value",
+      "by_position.sentence_start.source_incorrect",
+      "by_position.sentence_start.test_em.ci95",
+      "by_position.sentence_start.test_em.value",
+      "by_position.sentence_start.test_f1.ci95",
+      "by_position.sentence_start.test_f1.value",
+      "by_position.sentence_start.tests",
+      "by_position.sentence_start.violation_rate.ci95",
+      "by_position.sentence_start.violation_rate.value",
+      "consistency_rate.ci95",
+      "consistency_rate.value",
+      "contexts",
+      "degradation.ci95",
+      "degradation.value",
+      "divergence_of_inconsistent.improved",
+      "family_differences.argument_group_move - adverbial_clause_swap.consistency_rate.ci95",
+      "family_differences.argument_group_move - adverbial_clause_swap.consistency_rate.value",
+      "family_differences.argument_group_move - adverbial_clause_swap.violation_rate.ci95",
+      "family_differences.argument_group_move - adverbial_clause_swap.violation_rate.value",
+      "family_differences.place_group_move - argument_group_move.consistency_rate.ci95",
+      "family_differences.place_group_move - argument_group_move.consistency_rate.value",
+      "family_differences.place_group_move - argument_group_move.violation_rate.ci95",
+      "family_differences.place_group_move - argument_group_move.violation_rate.value",
+      "family_differences.source_group_move - argument_group_move.consistency_rate.ci95",
+      "family_differences.source_group_move - argument_group_move.consistency_rate.value",
+      "family_differences.time_group_move - argument_group_move.consistency_rate.ci95",
+      "family_differences.time_group_move - argument_group_move.consistency_rate.value",
+      "family_differences.time_group_move - argument_group_move.violation_rate.ci95",
+      "family_differences.time_group_move - argument_group_move.violation_rate.value",
+      "improved",
+      "improved_rate.ci95",
+      "improved_rate.value",
+      "inconsistent",
+      "source_correct",
+      "source_em.ci95",
+      "source_em.value",
+      "source_f1.ci95",
+      "source_f1.value",
+      "source_incorrect",
+      "test_em.ci95",
+      "test_em.value",
+      "test_f1.ci95",
+      "test_f1.value",
+      "tests",
+      "violation_rate.ci95",
+      "violation_rate.value"
+     ]
+    },
+    "B": {
+     "ours": {
+      "ci95": [
+       0.0812,
+       0.106
+      ],
+      "value": 0.0934
+     },
+     "theirs": {
+      "ci95": [
+       0.0796,
+       0.1039
+      ],
+      "value": 0.0915
+     },
+     "violations": [
+      288,
+      282
+     ],
+     "group_equal": false,
+     "fields_differing": [
+      "both_correct_share.ci95",
+      "both_correct_share.value",
+      "by_family.argument_group_move.both_correct_share.ci95",
+      "by_family.argument_group_move.both_correct_share.value",
+      "by_family.argument_group_move.consistency_rate.ci95",
+      "by_family.argument_group_move.consistency_rate.value",
+      "by_family.argument_group_move.degradation.ci95",
+      "by_family.argument_group_move.degradation.value",
+      "by_family.argument_group_move.divergence_of_inconsistent.boundary_shift",
+      "by_family.argument_group_move.divergence_of_inconsistent.improved",
+      "by_family.argument_group_move.divergence_of_inconsistent.inside_moved_group",
+      "by_family.argument_group_move.divergence_of_inconsistent.wrong_span",
+      "by_family.argument_group_move.divergence_of_violations.boundary_shift",
+      "by_family.argument_group_move.divergence_of_violations.inside_moved_group",
+      "by_family.argument_group_move.divergence_of_violations.wrong_span",
+      "by_family.argument_group_move.improved",
+      "by_family.argument_group_move.improved_rate.ci95",
+      "by_family.argument_group_move.improved_rate.value",
+      "by_family.argument_group_move.inconsistent",
+      "by_family.argument_group_move.test_em.ci95",
+      "by_family.argument_group_move.test_em.value",
+      "by_family.argument_group_move.test_f1.ci95",
+      "by_family.argument_group_move.test_f1.value",
+      "by_family.argument_group_move.violation_rate.ci95",
+      "by_family.argument_group_move.violation_rate.value",
+      "by_family.argument_group_move.violations",
+      "by_position.sentence_start.both_correct_share.ci95",
+      "by_position.sentence_start.both_correct_share.value",
+      "by_position.sentence_start.consistency_rate.ci95",
+      "by_position.sentence_start.consistency_rate.value",
+      "by_position.sentence_start.degradation.ci95",
+      "by_position.sentence_start.degradation.value",
+      "by_position.sentence_start.divergence_of_inconsistent.boundary_shift",
+      "by_position.sentence_start.divergence_of_inconsistent.improved",
+      "by_position.sentence_start.divergence_of_inconsistent.inside_moved_group",
+      "by_position.sentence_start.divergence_of_inconsistent.wrong_span",
+      "by_position.sentence_start.divergence_of_violations.boundary_shift",
+      "by_position.sentence_start.divergence_of_violations.inside_moved_group",
+      "by_position.sentence_start.divergence_of_violations.wrong_span",
+      "by_position.sentence_start.improved",
+      "by_position.sentence_start.improved_rate.ci95",
+      "by_position.sentence_start.improved_rate.value",
+      "by_position.sentence_start.inconsistent",
+      "by_position.sentence_start.test_em.ci95",
+      "by_position.sentence_start.test_em.value",
+      "by_position.sentence_start.test_f1.ci95",
+      "by_position.sentence_start.test_f1.value",
+      "by_position.sentence_start.violation_rate.ci95",
+      "by_position.sentence_start.violation_rate.value",
+      "by_position.sentence_start.violations",
+      "consistency_rate.ci95",
+      "consistency_rate.value",
+      "degradation.ci95",
+      "degradation.value",
+      "divergence_of_inconsistent.boundary_shift",
+      "divergence_of_inconsistent.improved",
+      "divergence_of_inconsistent.inside_moved_group",
+      "divergence_of_inconsistent.wrong_span",
+      "divergence_of_violations.boundary_shift",
+      "divergence_of_violations.inside_moved_group",
+      "divergence_of_violations.wrong_span",
+      "family_differences.argument_group_move - adverbial_clause_swap.consistency_rate.ci95",
+      "family_differences.argument_group_move - adverbial_clause_swap.consistency_rate.value",
+      "family_differences.argument_group_move - adverbial_clause_swap.violation_rate.ci95",
+      "family_differences.argument_group_move - adverbial_clause_swap.violation_rate.value",
+      "family_differences.place_group_move - argument_group_move.consistency_rate.ci95",
+      "family_differences.place_group_move - argument_group_move.consistency_rate.value",
+      "family_differences.place_group_move - argument_group_move.violation_rate.ci95",
+      "family_differences.place_group_move - argument_group_move.violation_rate.value",
+      "family_differences.source_group_move - argument_group_move.consistency_rate.ci95",
+      "family_differences.source_group_move - argument_group_move.consistency_rate.value",
+      "family_differences.source_group_move - argument_group_move.violation_rate.ci95",
+      "family_differences.source_group_move - argument_group_move.violation_rate.value",
+      "family_differences.time_group_move - argument_group_move.consistency_rate.ci95",
+      "family_differences.time_group_move - argument_group_move.consistency_rate.value",
+      "family_differences.time_group_move - argument_group_move.violation_rate.ci95",
+      "family_differences.time_group_move - argument_group_move.violation_rate.value",
+      "improved",
+      "improved_rate.ci95",
+      "improved_rate.value",
+      "inconsistent",
+      "test_em.ci95",
+      "test_em.value",
+      "test_f1.ci95",
+      "test_f1.value",
+      "violation_rate.ci95",
+      "violation_rate.value",
+      "violations"
+     ]
+    },
+    "DEFER": {
+     "ours": {
+      "ci95": [
+       0.0235,
+       0.0631
+      ],
+      "value": 0.0421
+     },
+     "theirs": {
+      "ci95": [
+       0.022,
+       0.0604
+      ],
+      "value": 0.0398
+     },
+     "violations": [
+      17,
+      16
+     ],
+     "group_equal": false,
+     "fields_differing": [
+      "both_correct_share.ci95",
+      "both_correct_share.value",
+      "by_family.argument_group_move.both_correct_share.ci95",
+      "by_family.argument_group_move.both_correct_share.value",
+      "by_family.argument_group_move.consistency_rate.ci95",
+      "by_family.argument_group_move.consistency_rate.value",
+      "by_family.argument_group_move.contexts",
+      "by_family.argument_group_move.degradation.ci95",
+      "by_family.argument_group_move.degradation.value",
+      "by_family.argument_group_move.divergence_of_inconsistent.boundary_shift",
+      "by_family.argument_group_move.divergence_of_inconsistent.improved",
+      "by_family.argument_group_move.divergence_of_violations.boundary_shift",
+      "by_family.argument_group_move.improved",
+      "by_family.argument_group_move.improved_rate.ci95",
+      "by_family.argument_group_move.improved_rate.value",
+      "by_family.argument_group_move.inconsistent",
+      "by_family.argument_group_move.source_correct",
+      "by_family.argument_group_move.source_em.ci95",
+      "by_family.argument_group_move.source_em.value",
+      "by_family.argument_group_move.source_f1.ci95",
+      "by_family.argument_group_move.source_f1.value",
+      "by_family.argument_group_move.source_incorrect",
+      "by_family.argument_group_move.test_em.ci95",
+      "by_family.argument_group_move.test_em.value",
+      "by_family.argument_group_move.test_f1.ci95",
+      "by_family.argument_group_move.test_f1.value",
+      "by_family.argument_group_move.tests",
+      "by_family.argument_group_move.violation_rate.ci95",
+      "by_family.argument_group_move.violation_rate.value",
+      "by_family.argument_group_move.violations",
+      "by_position.sentence_start.both_correct_share.ci95",
+      "by_position.sentence_start.both_correct_share.value",
+      "by_position.sentence_start.consistency_rate.ci95",
+      "by_position.sentence_start.consistency_rate.value",
+      "by_position.sentence_start.contexts",
+      "by_position.sentence_start.degradation.ci95",
+      "by_position.sentence_start.degradation.value",
+      "by_position.sentence_start.divergence_of_inconsistent.boundary_shift",
+      "by_position.sentence_start.divergence_of_inconsistent.improved",
+      "by_position.sentence_start.divergence_of_violations.boundary_shift",
+      "by_position.sentence_start.improved",
+      "by_position.sentence_start.improved_rate.ci95",
+      "by_position.sentence_start.improved_rate.value",
+      "by_position.sentence_start.inconsistent",
+      "by_position.sentence_start.source_correct",
+      "by_position.sentence_start.source_em.ci95",
+      "by_position.sentence_start.source_em.value",
+      "by_position.sentence_start.source_f1.ci95",
+      "by_position.sentence_start.source_f1.value",
+      "by_position.sentence_start.source_incorrect",
+      "by_position.sentence_start.test_em.ci95",
+      "by_position.sentence_start.test_em.value",
+      "by_position.sentence_start.test_f1.ci95",
+      "by_position.sentence_start.test_f1.value",
+      "by_position.sentence_start.tests",
+      "by_position.sentence_start.violation_rate.ci95",
+      "by_position.sentence_start.violation_rate.value",
+      "by_position.sentence_start.violations",
+      "consistency_rate.ci95",
+      "consistency_rate.value",
+      "contexts",
+      "degradation.ci95",
+      "degradation.value",
+      "divergence_of_inconsistent.boundary_shift",
+      "divergence_of_inconsistent.improved",
+      "divergence_of_violations.boundary_shift",
+      "family_differences.argument_group_move - adverbial_clause_swap.consistency_rate.ci95",
+      "family_differences.argument_group_move - adverbial_clause_swap.consistency_rate.value",
+      "family_differences.argument_group_move - adverbial_clause_swap.violation_rate.ci95",
+      "family_differences.argument_group_move - adverbial_clause_swap.violation_rate.value",
+      "family_differences.place_group_move - argument_group_move.consistency_rate.ci95",
+      "family_differences.place_group_move - argument_group_move.consistency_rate.value",
+      "family_differences.place_group_move - argument_group_move.violation_rate.ci95",
+      "family_differences.place_group_move - argument_group_move.violation_rate.value",
+      "family_differences.source_group_move - argument_group_move.consistency_rate.ci95",
+      "family_differences.source_group_move - argument_group_move.consistency_rate.value",
+      "family_differences.source_group_move - argument_group_move.violation_rate.ci95",
+      "family_differences.source_group_move - argument_group_move.violation_rate.value",
+      "family_differences.time_group_move - argument_group_move.consistency_rate.ci95",
+      "family_differences.time_group_move - argument_group_move.consistency_rate.value",
+      "family_differences.time_group_move - argument_group_move.violation_rate.ci95",
+      "family_differences.time_group_move - argument_group_move.violation_rate.value",
+      "improved",
+      "improved_rate.ci95",
+      "improved_rate.value",
+      "inconsistent",
+      "source_correct",
+      "source_em.ci95",
+      "source_em.value",
+      "source_f1.ci95",
+      "source_f1.value",
+      "source_incorrect",
+      "test_em.ci95",
+      "test_em.value",
+      "test_f1.ci95",
+      "test_f1.value",
+      "tests",
+      "violation_rate.ci95",
+      "violation_rate.value",
+      "violations"
+     ]
+    }
+   },
+   "model_calls": 0,
+   "fingerprint_fields_differing": [
+    "code.nir2/models.py",
+    "code.nir2/runner.py",
+    "input_sha256"
+   ]
+  },
+  "nir3": {
+   "searches": {
+    "ours": 3139,
+    "theirs": 3139,
+    "lines_equal_in_order": false,
+    "differing_lines": 21,
+    "records": {
+     "ours": 3139,
+     "theirs": 3139,
+     "matched": 3139,
+     "only_ours": 0,
+     "only_theirs": 0,
+     "differing": 21,
+     "fields": {
+      "queried_sha256": 10,
+      "queries": 10,
+      "queries_by_depth.1": 10,
+      "queries_by_depth.2": 6,
+      "queries_by_depth.3": 1,
+      "searched": 3,
+      "skip_reason": 3,
+      "space.complete": 3,
+      "space.merged": 6,
+      "space.moves": 21,
+      "space.moves_answer_sentence": 4,
+      "space.moves_refused": 10,
+      "space.moves_rejected": 21,
+      "space.states_generated": 10,
+      "stopped_by": 3
+     },
+     "examples": [
+      {
+       "key": "1452",
+       "fields": [
+        "queried_sha256",
+        "queries",
+        "queries_by_depth.1",
+        "searched",
+        "skip_reason",
+        "space.complete",
+        "space.moves",
+        "space.moves_answer_sentence",
+        "space.moves_refused",
+        "space.moves_rejected",
+        "space.states_generated",
+        "stopped_by"
+       ]
+      },
+      {
+       "key": "1535",
+       "fields": [
+        "space.moves",
+        "space.moves_rejected"
+       ]
+      },
+      {
+       "key": "1537",
+       "fields": [
+        "space.moves",
+        "space.moves_rejected"
+       ]
+      },
+      {
+       "key": "1792",
+       "fields": [
+        "space.moves",
+        "space.moves_answer_sentence",
+        "space.moves_rejected"
+       ]
+      },
+      {
+       "key": "1793",
+       "fields": [
+        "space.moves",
+        "space.moves_rejected"
+       ]
+      }
+     ],
+     "equal": false
+    }
+   },
+   "states": {
+    "ours": 76,
+    "found_in_nir3": 76
+   },
+   "min": {
+    "ours": 76,
+    "theirs": 76,
+    "matched": 76,
+    "only_ours": 0,
+    "only_theirs": 0,
+    "differing": 0,
+    "fields": {},
+    "examples": [],
+    "equal": true,
+    "note": "NIR-3 minimized the violations of S0–S4; ours are those of S1: only_theirs is expected"
+   },
+   "qmin": {
+    "ours": 16,
+    "theirs": 16,
+    "matched": 16,
+    "only_ours": 0,
+    "only_theirs": 0,
+    "differing": 0,
+    "fields": {},
+    "examples": [],
+    "equal": true
+   },
+   "done": {
+    "ours": 16,
+    "within_nir3": 16
+   },
+   "minimal_states": {
+    "ours": 23,
+    "found_in_nir3": 23
+   },
+   "model_calls": {
+    "search": 0,
+    "minimize": 0
+   }
+  },
+  "mismatches": [
+   "НИР-2: записи генератора (без полей хешей кода)",
+   "НИР-2: экспорт ALLOW генератора",
+   "НИР-2: тесты набора (без полей путей генератора)",
+   "НИР-2: предсказания",
+   "НИР-2: метрики слоя ALLOW",
+   "НИР-2: метрики слоя B",
+   "НИР-2: метрики слоя DEFER",
+   "НИР-3: записи поиска"
+  ],
+  "explained_differences": [
+   {
+    "difference": "run.json fingerprint: code nir2/models.py",
+    "documented": true,
+    "reason": "code_revision of research/nir2_manifest.json (Задача 21): f52f68a49a31 -> bae90ac010ec"
+   },
+   {
+    "difference": "run.json fingerprint: code nir2/runner.py",
+    "documented": true,
+    "reason": "code_revision of research/nir2_manifest.json (Исправления по ревью, Задача 5): acbfa83823e8 -> 404d4378f3b1"
+   },
+   {
+    "difference": "run.json fingerprint: input_sha256",
+    "reason": "hash of suite.jsonl (paths)"
+   }
+  ],
+  "generator_by_reason_codes": {
+   "differing_records": 61,
+   "explained_by_the_case_rule": 61,
+   "codes_added": {
+    "uncertain_capital": 182,
+    "uncertain_lowercase": 178,
+    "different_clause": 1,
+    "crossed_boundary": 1,
+    "reference_group": 1
+   },
+   "codes_removed": {
+    "capitalization_conflict": 87,
+    "uncertain_lowercase": 4
+   },
+   "decisions_changed": {
+    "ALLOW -> DEFER": 4
+   },
+   "case_codes": [
+    "capitalization_conflict",
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "patch": "recase_2026_10_05 (post_freeze_patches of research/main_experiment_manifest.json, semester 4 Задача 8): after the run of Задача 6 on the untouched core"
+  },
+  "violating_and_minimal_states_equal": true,
+  "explained_by_the_patch": true
+ },
+ "against_pre_review": {
+  "outputs": {
+   "generate": {
+    "generate/checker.json": "bytes",
+    "generate/input.jsonl": "bytes",
+    "generate/run.allowed.jsonl": "bytes",
+    "generate/run.jsonl": "bytes",
+    "generate/run.manifest.json": "bytes"
+   },
+   "test": {
+    "test/metrics.json": "bytes",
+    "test/run/predictions.jsonl": "bytes",
+    "test/sources/predictions.jsonl": "bytes",
+    "test/suite.json": "bytes",
+    "test/suite.jsonl": "bytes"
+   },
+   "search": {
+    "search/search_run.json": "hash_of_line_endings",
+    "search/searches.jsonl": "line_endings",
+    "search/spaces.jsonl": "bytes",
+    "search/states.jsonl": "bytes"
+   },
+   "minimize": {
+    "minimize/minimal_states.jsonl": "bytes",
+    "minimize/minimizations.jsonl": "line_endings"
+   }
+  },
+  "stage_fields": {
+   "generate": [],
+   "test": [],
+   "search": [],
+   "minimize": []
+  },
+  "equal": true,
+  "allowed": "the code hashes and cache_directory of stage.json, the times; the CRLF of search/searches.jsonl, minimize/minimizations.jsonl of the former code and the hashes of these files",
+  "commit": "7e1d7d1",
+  "run": "a clone of the project at the commit in a scratch directory, the cache of the former layout copied, the loading of a model refused (scripts at the commit)"
+ },
+ "against_task_6_run": {
+  "file": "outputs/nir4/equivalence.json",
+  "run": "outputs/nir4/equivalence/run",
+  "outputs": {
+   "generate": {
+    "generate/checker.json": "differs",
+    "generate/input.jsonl": "bytes",
+    "generate/run.allowed.jsonl": "differs",
+    "generate/run.jsonl": "differs",
+    "generate/run.manifest.json": "differs"
+   },
+   "test": {
+    "test/metrics.json": "differs",
+    "test/run/predictions.jsonl": "differs",
+    "test/sources/predictions.jsonl": "bytes",
+    "test/suite.json": "differs",
+    "test/suite.jsonl": "differs"
+   },
+   "search": {
+    "search/search_run.json": "differs",
+    "search/searches.jsonl": "differs",
+    "search/spaces.jsonl": "differs",
+    "search/states.jsonl": "bytes"
+   },
+   "minimize": {
+    "minimize/minimal_states.jsonl": "bytes",
+    "minimize/minimizations.jsonl": "differs"
+   }
+  },
+  "code_changed": {
+   "generate": [
+    "nir1/families.py",
+    "nir1/generator.py",
+    "nir4/pipeline.py",
+    "nir4/registry.py",
+    "nir4/settings.py",
+    "scripts/audit_sberquad.py"
+   ],
+   "test": [
+    "nir2/extension.py",
+    "nir2/runner.py",
+    "nir4/pipeline.py",
+    "nir4/registry.py",
+    "nir4/settings.py",
+    "scripts/audit_sberquad.py",
+    "scripts/nir3_ctrl_seeds.py"
+   ],
+   "search": [
+    "nir1/families.py",
+    "nir1/generator.py",
+    "nir2/extension.py",
+    "nir2/runner.py",
+    "nir2/suite.py",
+    "nir3/chain.py",
+    "nir3/oracle.py",
+    "nir4/minimize.py",
+    "nir4/pipeline.py",
+    "nir4/registry.py",
+    "nir4/settings.py",
+    "scripts/audit_sberquad.py",
+    "scripts/nir3_ctrl_seeds.py",
+    "scripts/nir3_eval.py"
+   ],
+   "minimize": [
+    "nir1/families.py",
+    "nir1/generator.py",
+    "nir2/extension.py",
+    "nir2/runner.py",
+    "nir2/suite.py",
+    "nir3/chain.py",
+    "nir3/oracle.py",
+    "nir4/minimize.py",
+    "nir4/pipeline.py",
+    "nir4/registry.py",
+    "nir4/settings.py",
+    "scripts/audit_sberquad.py",
+    "scripts/nir3_ctrl_seeds.py",
+    "scripts/nir3_eval.py"
+   ]
+  },
+  "note": "descriptive: the run of Задача 6 was on the core before the patch"
+ },
+ "problems": [],
+ "equal": true
+}

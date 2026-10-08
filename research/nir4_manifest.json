@@ -4560,6 +4560,75 @@
    "tests_discovered": 929,
    "task": "Исправления по ревью, Задача 20",
    "recorded_at_utc": "2026-10-08T18:49:34.616408+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 21",
+   "recorded_at_utc": "2026-10-08T19:15:18.931011+00:00",
+   "path": "scripts/review_fixes.py",
+   "frozen_sha256": null,
+   "revised_sha256": "98a3402a989d313ba68ff2181272212d15ea2b094ffdddd9fefdd4f3bf08b46b",
+   "reason": "команда equivalence-after-fixes: прогон эквивалентности Задачи 6 семестра 4 исправленным кодом в новый каталог прогона из кэша (загрузка модели запрещена); сверки с записями НИР-2/НИР-3 (отличия генератора по кодам причин — патч регистра recase_2026_10_05) и с тем же прогоном кода до ревью (коммит 7e1d7d1, решение пользователя 08.10.2026), описательно — с прогоном Задачи 6; запись equivalence_after_fixes"
+  },
+  {
+   "kind": "review_fix",
+   "key": "equivalence_after_fixes",
+   "decision": "of the user 08.10.2026: two comparisons — with the records of NIR-2 and NIR-3 (differences broken down by reason codes) and with the run of the code before the review fixes (records equal)",
+   "what": "the equivalence run of Задача 6 of semester 4 (mbert_squad1, sberquad_val_eval, generate … minimize) by the corrected code in a new run directory, the answers from the prediction cache",
+   "equal": true,
+   "problems": [],
+   "model_calls": {
+    "corrected": {
+     "test": 0,
+     "search": 0,
+     "minimize": 0
+    },
+    "pre_review": {
+     "test": 0,
+     "search": 0,
+     "minimize": 0
+    }
+   },
+   "against_pre_review": {
+    "commit": "7e1d7d1",
+    "equal": true,
+    "outputs": {
+     "bytes": 13,
+     "hash_of_line_endings": 1,
+     "line_endings": 2
+    }
+   },
+   "against_nir2_nir3": {
+    "differing_records": 61,
+    "explained_by_the_case_rule": 61,
+    "decisions_changed": {
+     "ALLOW -> DEFER": 4
+    },
+    "violating_and_minimal_states_equal": true
+   },
+   "run": "outputs/nir4/review_fixes/equivalence_run",
+   "run_in_git": false,
+   "former": "outputs/nir4/equivalence.json is not changed",
+   "file": "outputs/nir4/review_fixes/equivalence_after_fixes.json",
+   "files_sha256": {
+    "outputs/nir4/review_fixes/equivalence_after_fixes.json": "d4b060277a4305c52c3cddade956da067091e4d969449f5f4e02d148cc4172a4"
+   },
+   "task": "Исправления по ревью, Задача 21",
+   "recorded_at_utc": "2026-10-08T19:15:24.964258+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Исправления по ревью, Задача 21",
+   "reason": "Исправления по ревью, Задача 21: эквивалентность на исправленном движке: research/NIR4.md §31.11; docs/cli.md и TESTING.md — команда equivalence-after-fixes; тесты AgainstPreReviewTest, AgainstFormerRunTest",
+   "files_sha256": {
+    "TESTING.md": "d990ff666241e4daa45e263b64fe755fe6a8e188ddc12981e14c9af413be55f8",
+    "research/NIR4.md": "a4440743d70ddc042406c029785315d278006aa627e27a5c029939aecd13d83b",
+    "docs/cli.md": "419c92c6b6345e2d681fb0eb8b8d82f14bfe926ad39cb20b922747e77351b5f7",
+    "tests/test_review_fixes.py": "049c77d796a3b8152fe58c1785ca349d4f2eb0ec3eb4cdab88cbff0a2e58ee7e"
+   },
+   "tests_discovered": 932,
+   "task": "Исправления по ревью, Задача 21",
+   "recorded_at_utc": "2026-10-08T19:16:54.789151+00:00"
   }
  ]
 }

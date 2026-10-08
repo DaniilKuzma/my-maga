@@ -211,6 +211,73 @@ class C2BudgetTest(unittest.TestCase):
         self.assertEqual(counts["32"]["over_budget"], 1)  # 40 and 25 states: only question 0 exceeds 32
 
 
+class AgainstFormerRunTest(unittest.TestCase):
+    """Задача 21: the outputs of the equivalence run against the run of Задача 6 — equal bytes, equal with CRLF for LF
+    (the appended JSONL of Задача 4), or different; the stages whose code changed."""
+
+    def test_bytes_line_endings_and_differences(self):
+        with tempfile.TemporaryDirectory() as temp:
+            ours, theirs = Path(temp) / "ours", Path(temp) / "theirs"
+            files = {"same.json": (b'{"a": 1}\n', b'{"a": 1}\n'), "lines.jsonl": (b"x\ny\n", b"x\r\ny\r\n"),
+                     "other.jsonl": (b"x\n", b"z\n")}
+            for stage in review_fixes.EQUIVALENCE_STAGES:
+                for root, side in ((ours, 0), (theirs, 1)):
+                    (root / stage).mkdir(parents=True)
+                    outputs = {}
+                    for name, data in files.items():
+                        path = f"{stage}/{name}"
+                        (root / path).write_bytes(data[side])
+                        outputs[path] = digest(data[side])
+                    code = {"nir3/chain.py": "new" if side == 0 and stage == "search" else "old"}
+                    (root / stage / "stage.json").write_text(json.dumps({"outputs": outputs, "code": code}),
+                                                             encoding="utf8")
+            outputs, code = review_fixes.against_former_run(ours, theirs)
+        self.assertEqual(outputs["search"], {"search/lines.jsonl": "line_endings", "search/other.jsonl": "differs",
+                                             "search/same.json": "bytes"})
+        self.assertEqual(code, {"generate": [], "test": [], "search": ["nir3/chain.py"], "minimize": []})
+
+
+class AgainstPreReviewTest(unittest.TestCase):
+    """Задача 21 (decision of the user 08.10.2026): the run of the corrected code against the run of the code before
+    the review — equal outputs; only the CRLF of searches/minimizations of the former code and the hashes of them, and
+    the code hashes, cache_directory and times of stage.json may differ."""
+
+    def runs(self, temp, crlf_old=True, other_change=False):
+        new, old = Path(temp) / "new", Path(temp) / "old"
+        lines = b'{"q": 1}\n{"q": 2}\n'
+        for root, is_old in ((new, False), (old, True)):
+            files = {"search/searches.jsonl": lines.replace(b"\n", b"\r\n") if is_old and crlf_old else lines,
+                     "search/states.jsonl": b'{"s": 1}\n' + (b'{"x": 1}\n' if is_old and other_change else b""),
+                     "minimize/minimizations.jsonl": b'{"m": 1}\n', "generate/run.jsonl": b"{}\n",
+                     "test/suite.jsonl": b"{}\n"}
+            files["search/search_run.json"] = json.dumps({"searches_sha256": digest(files["search/searches.jsonl"])})\
+                .encode("utf8")
+            for path, data in files.items():
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_bytes(data)
+            for stage in review_fixes.EQUIVALENCE_STAGES:
+                outputs = {f"outputs/run/{p}": digest(d) for p, d in files.items() if p.startswith(stage + "/")}
+                document = {"outputs": outputs, "status": "complete", "code": {"a.py": "old" if is_old else "new"},
+                            "seconds": 1.0 if is_old else 2.0}
+                if not is_old and stage == "search":
+                    document["cache_directory"] = "outputs/nir4/cache/x/y"
+                (root / stage / "stage.json").write_text(json.dumps(document), encoding="utf8")
+        return new, old
+
+    def test_equal_but_for_the_allowed_fields(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result = review_fixes.against_pre_review(*self.runs(temp))
+        self.assertTrue(result["equal"], result)
+        self.assertEqual(result["outputs"]["search"]["search/searches.jsonl"], "line_endings")
+        self.assertEqual(result["outputs"]["search"]["search/search_run.json"], "hash_of_line_endings")
+
+    def test_another_difference_is_not_equal(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result = review_fixes.against_pre_review(*self.runs(temp, other_change=True))
+        self.assertFalse(result["equal"])
+        self.assertEqual(result["outputs"]["search"]["search/states.jsonl"], "differs")
+
+
 class CacheLegacyPlanTest(unittest.TestCase):
     """Задача 5: the plan of cache-legacy on a copy of a part of the cache tree in a temporary root."""
 

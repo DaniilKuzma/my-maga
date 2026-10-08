@@ -422,7 +422,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 
 ## Исправления по ревью (08.10.2026)
 
-Находки независимого ревью — `REVIEW.md`, план исправлений — `PLAN_REVIEW_FIXES.md`, решения и числа — `research/NIR4.md` §31, сводка по задачам — `research/PROGRESS_REPORT.md`, раздел «Исправления по ревью». Команды — `scripts/review_fixes.py` (все восемь с назначением — `docs/cli.md`, раздел `scripts/review_fixes.py`), тесты — `tests/test_review_fixes.py`; задачи 7–11 (очередь и веб-слой) команд не добавляют — их проверяют тесты, перечисленные ниже.
+Находки независимого ревью — `REVIEW.md`, план исправлений — `PLAN_REVIEW_FIXES.md`, решения и числа — `research/NIR4.md` §31, сводка по задачам — `research/PROGRESS_REPORT.md`, раздел «Исправления по ревью». Команды — `scripts/review_fixes.py` (все девять с назначением — `docs/cli.md`, раздел `scripts/review_fixes.py`), тесты — `tests/test_review_fixes.py`; задачи 7–11 (очередь и веб-слой) команд не добавляют — их проверяют тесты, перечисленные ниже.
 
 ```powershell
 # Задача 1: ревизия кода, замороженного несколькими манифестами (НИР-2, дополнение, НИР-3, семестр 4) — одна команда
@@ -496,4 +496,10 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 
 ```powershell
 .venv\Scripts\python.exe scripts/review_fixes.py c2-budget   # -> outputs/nir4/review_fixes/c2_budget.json; --register — запись addenda c2_budget_8
+```
+
+Задача 21: эквивалентность Задачи 6 на исправленном движке из кэша (≈ 7 мин, загрузка модели запрещена). Сверки: с записями НИР-2 и НИР-3 — отличия генератора разбираются по кодам причин (патч регистра `recase_2026_10_05` пришёл после Задачи 6); с тем же прогоном кода до ревью — записи равны, кроме хешей кода, CRLF прежнего кода и `cache_directory` (`tests/test_review_fixes.py::AgainstPreReviewTest`, `AgainstFormerRunTest`). Прогон кода до ревью делается в клоне на коммите `7e1d7d1` с копией `outputs/nir4/cache/equivalence/` и тем же кэшем разборов (каталожное соединение `.cache/parses`), см. `research/NIR4.md` §31.11:
+
+```powershell
+.venv\Scripts\python.exe scripts/review_fixes.py equivalence-after-fixes --run --register --pre-review КАТАЛОГ_ПРОГОНА_В_КЛОНЕ
 ```

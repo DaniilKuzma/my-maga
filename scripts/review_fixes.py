@@ -45,6 +45,12 @@ c2-budget [--output FILE] [--register] — Задача 19 (REVIEW.md, finding 5
            of depth 1 and its zero share; the equality of the aggregates S4 − S1 and S3 − S1 of outputs/nir3/reading.json
            -> outputs/nir4/review_fixes/c2_budget.json (counts only). --register adds the entry kind "correction", key
            "c2_budget_8". The verdict of Ц2 does not change.
+equivalence-after-fixes [--run] [--register] — Задача 21: the equivalence run of Задача 6 of semester 4 (mbert_squad1,
+           sberquad_val_eval, generate … minimize) by the corrected code in outputs/nir4/review_fixes/equivalence_run/
+           (not in git), the loading of a model refused: every answer from the prediction cache; compared with the records of NIR-2 and
+           NIR-3 by the logic of scripts/nir4_equivalence.py compare and with the run of Задача 6 (equal bytes or line
+           endings only) -> outputs/nir4/review_fixes/equivalence_after_fixes.json. --register adds the entry kind
+           "review_fix", key "equivalence_after_fixes". outputs/nir4/equivalence.json is not changed.
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -741,6 +747,258 @@ def register_c2(document, output=C2_BUDGET):
     return nir4_protocol.add_addenda([entry], f"{TASK}, Задача 19")
 
 
+# ---- Задача 21: the equivalence of Задача 6 of semester 4 on the corrected engine --------------------------------
+
+EQUIVALENCE_AFTER = ROOT / "outputs/nir4/review_fixes/equivalence_after_fixes.json"
+EQUIVALENCE_RUN = "outputs/nir4/review_fixes/equivalence_run"  # the run directory, not in git (.gitignore)
+FORMER_RUN = ROOT / "outputs/nir4/equivalence/run"
+EQUIVALENCE_STAGES = ("generate", "test", "search", "minimize")
+
+
+def equivalence_settings():
+    """The settings of Задача 6 (scripts/nir4_equivalence.py::SETTINGS) with the new run directory; the prediction cache
+    is the same: its directories of the former layout are read by their entries cache_legacy (Задача 5)."""
+    from scripts import nir4_equivalence as eq
+    from nir4 import settings
+    return settings.normalize({**eq.SETTINGS, "output": EQUIVALENCE_RUN})
+
+
+class ModelNeeded(SystemExit):
+    pass
+
+
+def refuse_model(*args, **kwargs):
+    raise ModelNeeded("an answer is missing from the prediction cache: the model would be loaded — stopped "
+                      "(PLAN_REVIEW_FIXES.md, rule 6)")
+
+
+def run_equivalence():
+    """The stages generate … minimize of the equivalence run; every answer must come from the prediction cache: the
+    loading of a model (nir4/registry.py::make_reader, the only way the stages load one) is refused, so a missing answer
+    stops the stage (PLAN_REVIEW_FIXES.md, rule 6). The card stays visible: the stage test records its name (device_info)
+    as in Задача 6 without loading a model."""
+    from nir4 import pipeline, registry
+    registry.make_reader = refuse_model
+    target = pipeline.Run(equivalence_settings()).open()
+    done = {}
+    for name in EQUIVALENCE_STAGES:
+        manifest = pipeline.STAGES[name](target)
+        done[name] = manifest["status"]
+        print(f"{name}: {manifest['status']} {manifest['seconds']} с", flush=True)
+        if manifest["status"] != "complete":
+            raise SystemExit(f"the stage {name} is not complete")
+    return done
+
+
+def inside(path, stage):
+    """The path of an output inside its run directory: from the directory of its stage on."""
+    parts = Path(path).parts
+    return Path(*parts[len(parts) - 1 - parts[::-1].index(stage):]).as_posix()
+
+
+def against_former_run(directory, former=FORMER_RUN):
+    """{stage: {output: how it equals the output of the run of Задача 6}} — "bytes", "line_endings" (equal with CRLF
+    for LF, Задача 4) or "differs"; and the stages whose code hash changed."""
+    outputs, code = {}, {}
+    for stage in EQUIVALENCE_STAGES:
+        ours = json.loads((directory / stage / "stage.json").read_text(encoding="utf8"))
+        theirs = json.loads((former / stage / "stage.json").read_text(encoding="utf8"))
+        code[stage] = sorted(p for p in set(ours["code"]) | set(theirs["code"])
+                             if ours["code"].get(p) != theirs["code"].get(p))
+        outputs[stage] = {}
+        # the outputs are named by their path in the project, the run directory included: matched by the path inside
+        # the run directory
+        former_by = {inside(p, stage): v for p, v in theirs["outputs"].items()}
+        for path, value in sorted(ours["outputs"].items()):
+            path = inside(path, stage)
+            former_value = former_by.get(path)
+            if value == former_value:
+                outputs[stage][path] = "bytes"
+                continue
+            data = (directory / path).read_bytes() if (directory / path).is_file() else None
+            crlf = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n") if data is not None else None
+            outputs[stage][path] = "line_endings" if crlf is not None and digest(crlf) == former_value else "differs"
+    return outputs, code
+
+
+LINE_ENDING_OUTPUTS = ("search/searches.jsonl", "minimize/minimizations.jsonl")  # appended with CRLF before Задача 4
+STAGE_TIMES = ("started_utc", "finished_utc", "seconds")
+ALLOWED_STAGE_FIELDS = ("code", "cache_directory")  # decision of the user 08.10.2026
+
+
+def against_pre_review(directory, other):
+    """The run of the corrected code against the same run of the code before the review fixes (decision of the user
+    08.10.2026): every output of every stage byte for byte equal, except the appended JSONL of the former code with
+    CRLF (Задача 4) and the hashes of them; stage.json equal except the times, the code hashes and cache_directory.
+    -> {"outputs": {stage: {output: how}}, "stage_fields": {stage: [fields that differ otherwise]}, "equal": bool}."""
+    outputs, fields, swapped = {}, {}, {}
+    for stage in EQUIVALENCE_STAGES:
+        ours = json.loads((directory / stage / "stage.json").read_text(encoding="utf8"))
+        outputs[stage] = {}
+        for path in sorted(ours["outputs"]):
+            name = inside(path, stage)
+            a, b = (directory / name).read_bytes(), (other / name).read_bytes()
+            if a == b:
+                outputs[stage][name] = "bytes"
+            elif name in LINE_ENDING_OUTPUTS and a.replace(b"\n", b"\r\n") == b and b"\r\n" not in a:
+                outputs[stage][name] = "line_endings"
+                swapped[digest(a)] = digest(b)
+            else:
+                outputs[stage][name] = "differs"
+    for stage in EQUIVALENCE_STAGES:  # the hashes of the CRLF files, where an output or a stage.json names them
+        for name, how in outputs[stage].items():
+            if how == "differs":
+                text = (directory / name).read_text(encoding="utf8")
+                for new, old in swapped.items():
+                    text = text.replace(new, old)
+                if text.encode("utf8") == (other / name).read_bytes():
+                    outputs[stage][name] = "hash_of_line_endings"
+                    # its own hash, named by stage.json, follows the line endings too
+                    swapped[digest((directory / name).read_bytes())] = digest((other / name).read_bytes())
+
+    def normalized(document):
+        text = json.dumps({k: v for k, v in document.items() if k not in STAGE_TIMES + ALLOWED_STAGE_FIELDS},
+                          sort_keys=True, ensure_ascii=False)
+        for new, old in swapped.items():
+            text = text.replace(new, old)
+        return json.loads(text)
+    for stage in EQUIVALENCE_STAGES:
+        ours = normalized(json.loads((directory / stage / "stage.json").read_text(encoding="utf8")))
+        theirs = normalized(json.loads((other / stage / "stage.json").read_text(encoding="utf8")))
+        from scripts import nir4_equivalence as eq
+        fields[stage] = eq.differing_fields(ours, theirs)
+    equal = all(how != "differs" for items in outputs.values() for how in items.values()) and \
+        not any(fields.values())
+    return {"outputs": outputs, "stage_fields": fields, "equal": equal,
+            "allowed": "the code hashes and cache_directory of stage.json, the times; the CRLF of "
+                       f"{', '.join(LINE_ENDING_OUTPUTS)} of the former code and the hashes of these files"}
+
+
+CASE_CODES = {"capitalization_conflict", "uncertain_capital", "uncertain_lowercase"}  # method.md §17
+
+
+def recase_breakdown(directory):
+    """The generator records of the run that differ from those of NIR-2: the reason codes added and removed, the
+    decisions that changed, and how many records change a code of the case rule (method.md §17, the patch
+    recase_2026_10_05 of the core, semester 4 Задача 8) — such a record is explained by the patch."""
+    from scripts import nir4_equivalence as eq
+
+    def records(path):
+        return {json.loads(line)["input_index"]: json.loads(line) for line in eq.lines_of(path)}
+    ours, theirs = records(directory / "generate/run.jsonl"), records(eq.NIR2["generator"] / "run.jsonl")
+    added, removed, statuses, explained, differing = Counter(), Counter(), Counter(), 0, 0
+    for index in sorted(set(ours) & set(theirs)):
+        a = {k: v for k, v in ours[index].items() if k not in eq.CODE_FIELDS}
+        b = {k: v for k, v in theirs[index].items() if k not in eq.CODE_FIELDS}
+        if a == b:
+            continue
+        differing += 1
+
+        def codes(record):
+            return Counter(c for candidate in record.get("candidates", [])
+                           for c in candidate.get("decision", {}).get("reason_codes", [])) + \
+                Counter(record["decision"].get("reason_codes", []))
+        plus, minus = codes(a) - codes(b), codes(b) - codes(a)
+        added.update(plus)
+        removed.update(minus)
+        if a["decision"].get("status") != b["decision"].get("status"):
+            statuses[f"{b['decision'].get('status')} -> {a['decision'].get('status')}"] += 1
+        explained += bool((set(plus) | set(minus)) & CASE_CODES)
+    return {"differing_records": differing, "explained_by_the_case_rule": explained,
+            "codes_added": dict(added.most_common()), "codes_removed": dict(removed.most_common()),
+            "decisions_changed": dict(statuses), "case_codes": sorted(CASE_CODES),
+            "patch": "recase_2026_10_05 (post_freeze_patches of research/main_experiment_manifest.json, semester 4 "
+                     "Задача 8): after the run of Задача 6 on the untouched core"}
+
+
+PRE_REVIEW_COMMIT = "7e1d7d1"  # HEAD of the review (REVIEW.md): semester 4 complete, the core with recase_2026_10_05
+
+
+def pre_review_calls(other):
+    """The model calls of the stages of the run of the code before the review (stage.json counts, run.json)."""
+    test = json.loads((other / "test/run/run.json").read_text(encoding="utf8"))
+    return {"test": sum(i["model_calls"] for i in test["invocations"]),
+            **{s: json.loads((other / s / "stage.json").read_text(encoding="utf8"))["counts"]["model_calls"]
+               for s in ("search", "minimize")}}
+
+
+def equivalence_after_fixes(pre_review, output=EQUIVALENCE_AFTER):
+    """Задача 21 (decision of the user 08.10.2026): the run of the corrected code against (1) the records of NIR-2 and
+    NIR-3 by the logic of scripts/nir4_equivalence.py compare, the differences of the generator broken down by reason
+    codes (the patch of the case rule came after Задача 6); (2) the same run of the code before the review fixes
+    (`pre_review` — its run directory in a clone at PRE_REVIEW_COMMIT), equal but for the allowed fields; (3) the run of
+    Задача 6, descriptively. The model calls of both runs must be 0 -> output."""
+    from scripts import nir4_equivalence as eq
+    from nir4 import settings
+    s = equivalence_settings()
+    directory, other = ROOT / s["output"], Path(pre_review)
+    stages = {n: json.loads((directory / n / "stage.json").read_text(encoding="utf8")) for n in EQUIVALENCE_STAGES}
+    if any(m["status"] != "complete" for m in stages.values()):
+        raise SystemExit("the run is not complete: python scripts/review_fixes.py equivalence-after-fixes --run")
+    nir2, nir3 = eq.nir2_part(directory), eq.nir3_part(directory)
+    calls = {"corrected": {"test": nir2["model_calls"], **nir3["model_calls"]}, "pre_review": pre_review_calls(other)}
+    breakdown = recase_breakdown(directory)
+    states_equal = (nir3["states"]["found_in_nir3"] == nir3["states"]["ours"]
+                    and nir3["minimal_states"]["found_in_nir3"] == nir3["minimal_states"]["ours"]
+                    and not nir3["min"]["differing"] and not nir3["min"]["only_ours"] and nir3["qmin"]["equal"])
+    explained = eq.explanations(nir2)
+    nir_part = {"nir2": nir2, "nir3": nir3, "mismatches": eq.mismatches(nir2, nir3),
+                "explained_differences": explained, "generator_by_reason_codes": breakdown,
+                "violating_and_minimal_states_equal": states_equal,
+                "explained_by_the_patch": breakdown["explained_by_the_case_rule"] == breakdown["differing_records"]
+                and all(e.get("documented", True) for e in explained)}
+    pre = against_pre_review(directory, other)
+    pre.update({"commit": PRE_REVIEW_COMMIT, "run": "a clone of the project at the commit in a scratch directory, the "
+                "cache of the former layout copied, the loading of a model refused (scripts at the commit)"})
+    outputs, code = against_former_run(directory)
+    problems = [f"вызовы модели: {calls}"] if any(v for part in calls.values() for v in part.values()) else []
+    problems += [] if pre["equal"] else ["отличается от прогона кода до ревью"]
+    problems += [] if nir_part["explained_by_the_patch"] else ["отличия от НИР-2 не объяснены патчем регистра"]
+    problems += [] if states_equal else ["нарушающие или минимальные состояния отличаются от НИР-3"]
+    document = {"schema": "review_fixes_equivalence_after_fixes", "task": "Задача 21",
+                "written_at_utc": nir4_protocol.now(), "model": eq.MODEL, "corpus": eq.CORPUS, "settings": s,
+                "settings_sha256": settings.settings_sha256(s), "run": s["output"], "run_in_git": False,
+                "chain": ["Задача 6 of semester 4: the pipeline equals the records of NIR-2 and NIR-3 on the untouched "
+                          "core (outputs/nir4/equivalence.json)",
+                          "semester 4 Задача 8: the documented patch recase_2026_10_05 of the core — the differences "
+                          "from the records of NIR-2 and NIR-3 below are its differences",
+                          "the review fixes: the run of the corrected code equals the run of the code before them"],
+                "stages": {n: {"outputs": m["outputs"], "code": m["code"], "seconds": m["seconds"]}
+                           for n, m in stages.items()},
+                "model_calls": calls, "against_nir2_nir3": nir_part, "against_pre_review": pre,
+                "against_task_6_run": {"file": "outputs/nir4/equivalence.json",
+                                       "run": FORMER_RUN.relative_to(ROOT).as_posix(), "outputs": outputs,
+                                       "code_changed": code,
+                                       "note": "descriptive: the run of Задача 6 was on the core before the patch"},
+                "problems": problems, "equal": not problems}
+    Path(output).parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def register_equivalence(document, output=EQUIVALENCE_AFTER):
+    """The addenda entry kind "review_fix", key "equivalence_after_fixes" with the hash of the file."""
+    path = Path(output).relative_to(ROOT).as_posix()
+    pre = document["against_pre_review"]
+    reasons = document["against_nir2_nir3"]["generator_by_reason_codes"]
+    entry = {"kind": "review_fix", "key": "equivalence_after_fixes",
+             "decision": "of the user 08.10.2026: two comparisons — with the records of NIR-2 and NIR-3 (differences "
+                         "broken down by reason codes) and with the run of the code before the review fixes (records "
+                         "equal)",
+             "what": "the equivalence run of Задача 6 of semester 4 (mbert_squad1, sberquad_val_eval, generate … "
+                     "minimize) by the corrected code in a new run directory, the answers from the prediction cache",
+             "equal": document["equal"], "problems": document["problems"], "model_calls": document["model_calls"],
+             "against_pre_review": {"commit": pre["commit"], "equal": pre["equal"],
+                                    "outputs": dict(Counter(h for i in pre["outputs"].values() for h in i.values()))},
+             "against_nir2_nir3": {k: reasons[k] for k in ("differing_records", "explained_by_the_case_rule",
+                                                           "decisions_changed")}
+             | {"violating_and_minimal_states_equal":
+                document["against_nir2_nir3"]["violating_and_minimal_states_equal"]},
+             "run": document["run"], "run_in_git": False, "former": "outputs/nir4/equivalence.json is not changed",
+             "file": path, "files_sha256": {path: digest(Path(output).read_bytes())}}
+    return nir4_protocol.add_addenda([entry], f"{TASK}, Задача 21")
+
+
 # ---- Задача 13: the documents and the tests after the snapshot ----------------------------------------------------
 
 DOCUMENTS_KIND = "documents"
@@ -839,8 +1097,22 @@ def main(argv=None):
                                                     "НИР-3 (только счётчики)")
     command.add_argument("--output", default=str(C2_BUDGET), help="файл результата")
     command.add_argument("--register", action="store_true", help="запись addenda c2_budget_8 с хешем файла")
+    command = commands.add_parser("equivalence-after-fixes", help="Задача 21: эквивалентность Задачи 6 исправленным "
+                                                                  "кодом из кэша, без GPU")
+    command.add_argument("--run", action="store_true", help="сначала выполнить этапы generate … minimize")
+    command.add_argument("--pre-review", required=True, help="каталог того же прогона кода до ревью (клон на коммите "
+                                                             "7e1d7d1): outputs/nir4/review_fixes/equivalence_run клона")
+    command.add_argument("--register", action="store_true", help="запись addenda equivalence_after_fixes с хешем файла")
     args = cli.parse_args(argv)
-    if args.command == "c2-budget":
+    if args.command == "equivalence-after-fixes":
+        if args.run:
+            run_equivalence()
+        document = equivalence_after_fixes(Path(args.pre_review))
+        if args.register:
+            register_equivalence(document)
+        print(json.dumps({"equal": document["equal"], "problems": document["problems"],
+                          "model_calls": document["model_calls"]}, ensure_ascii=False, indent=1))
+    elif args.command == "c2-budget":
         document = c2_budget(Path(args.output))
         if args.register:
             register_c2(document, Path(args.output))
