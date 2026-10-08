@@ -12,11 +12,20 @@ reference --task T — the reference of the demonstration run made again (script
            after a change of the code of the stages (decision of the user 08.10.2026): the outputs of every stage must
            be byte for byte those of the former reference, else the former file is put back and the command stops; the
            new file is recorded by `revise` with the task and the stages whose code hash changed.
-Only paths and hashes are printed.
+scan-r1-case [--output FILE] — REVIEW.md, finding 1 (Задача 3): every R1 move of the stored spaces of the protocol of
+           NIR-3 (outputs/nir3/eval/runs/spaces/<corpus>/<index>.pkl.z, the moves of the source) and every move record of
+           the R1 states of the records (states.jsonl, minimal_states.jsonl of NIR-3, of its dev runs, of the runs of
+           semester 4, their twins and the equivalence run) checked for the sign of the defect: a case change of the move
+           outside its window by the former formula (by the map only). Counts only -> outputs/nir4/review_fixes/
+           r1_case_scan.json; no text is printed or written. --register adds the entry kind "correction", key
+           "r1_case_window" to the addenda of the manifest of semester 4 with the counts and files_sha256 of the file
+           (the test of the snapshot accepts a result file written after the snapshot by files_sha256 of an entry).
+Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import sys
@@ -25,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts import nir2_protocol, nir3_protocol, nir4_protocol  # noqa: E402
+from scripts.audit_sberquad import digest  # noqa: E402
 
 TASK = "Исправления по ревью"
 # manifest -> its code list (a new file of the list is frozen by the manifest as well); semester 4 first
@@ -107,6 +117,162 @@ def reference(task):
             "revised_sha256": entry["revised_sha256"], "manifests": list(entry["manifests"])}
 
 
+# ---- Задача 3: the scan of the records for the defect of the window of R1 -------------------------------------------
+
+SCAN = ROOT / "outputs/nir4/review_fixes/r1_case_scan.json"
+SPACES = ROOT / "outputs/nir3/eval/runs/spaces"
+STATE_FILES = ("states.jsonl", "minimal_states.jsonl")
+STATE_ROOTS = ("outputs/nir3/eval/runs", "outputs/nir3/search/dev", "outputs/nir3/minimize/dev",
+               "outputs/nir4/eval/runs", "outputs/nir4/eval/cli", "outputs/nir4/equivalence/run")
+
+
+def former_window(move, source):
+    """[L, R) of the source by nir3/chain.py::window before Задача 2: by the map only (None: the map is the identity)."""
+    from nir3 import chain
+    step = chain.positions_of(move["character_map"])
+    delta = len(move["context"]) - len(source)
+    left = [i for i in range(len(source)) if step.get(i) != i]
+    right = [i for i in range(len(source)) if step.get(i) != i + delta]
+    return (left[0], right[-1] + 1) if left else None
+
+
+def move_affected(move, source):
+    """A move of the source with a case change outside its former window (the sign of the defect)."""
+    window_ = former_window(move, source)
+    return window_ is not None and any(not window_[0] <= c["source_index"] < window_[1]
+                                       for c in move["capitalization_changes"])
+
+
+def record_affected(record):
+    """(affected, start) of a move record of an R1 state written by the former code: its window in the coordinates of
+    the text it was applied to starts at the first character its step moves (the former window starts at the first
+    character the move moves), and has the length of the recorded window; a case record of the step outside it is the
+    sign of the defect."""
+    from nir3 import chain
+    certificate = record["step_certificate"]
+    step = chain.positions_of(certificate["character_map"])
+    limit = max(step, default=-1) + 2
+    at = next(p for p in range(limit + 1) if step.get(p) != p)
+    if "window" not in record:  # records written before the window was recorded (the swaps, NIR-3 Задача 14в): the
+        # case of a character that keeps its place changes only at the start of a sentence, left of the move
+        return any(c["source_index"] < at for c in certificate["capitalization_changes"]), at
+    begin, end = record["window"]
+    return any(not at <= c["source_index"] < at + end - begin for c in certificate["capitalization_changes"]), at
+
+
+def scan_spaces(corpus, directory=SPACES):
+    """Counts of the R1 moves of the stored spaces of a corpus: per combination and distinct per question."""
+    from scripts import nir3_eval  # noqa: F401  (the classes of the pickled spaces)
+    import pickle
+    import zlib
+    by_combo, distinct, affected_distinct, questions = Counter(), 0, 0, 0
+    affected_combo = Counter()
+    for path in sorted((Path(directory) / corpus).glob("*.pkl.z"), key=lambda p: int(p.name.split(".")[0])):
+        spaces_ = pickle.loads(zlib.decompress(path.read_bytes()))
+        questions += 1
+        seen = {}
+        for key, space in spaces_.items():
+            if space.mode != "R1":
+                continue
+            context = space.source["context"]
+            for move in space.source_moves:
+                if move.get("family") == "sentence_swap":
+                    continue
+                by_combo[key] += 1
+                hit = move_affected(move, context)
+                affected_combo[key] += hit
+                seen[move["move_id"]] = seen.get(move["move_id"], False) or hit
+        distinct += len(seen)
+        affected_distinct += sum(seen.values())
+    return {"kind": "spaces", "corpus": corpus, "questions": questions, "moves_by_combo": dict(sorted(by_combo.items())),
+            "affected_by_combo": dict(sorted(affected_combo.items())), "distinct_moves": distinct,
+            "affected_distinct_moves": affected_distinct}
+
+
+def scan_states(path):
+    """Counts of the R1 states of a file of exports and of their move records (swaps are not moves of a window)."""
+    states = records = affected_records = affected_states = first_checked = first_mismatch = without_window = 0
+    with open(path, encoding="utf8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            chain_ = json.loads(line)["chain"]
+            if chain_["mode"] != "R1":
+                continue
+            states += 1
+            hit_state, swapped = False, False
+            for record in chain_["moves"]:
+                if record.get("family") == "sentence_swap":
+                    swapped = True
+                    continue
+                records += 1
+                without_window += "window" not in record
+                hit, at = record_affected(record)
+                affected_records += hit
+                hit_state = hit_state or hit
+                if record["step"] == 1 and not swapped and "window" in record:  # applied to the source: the start is the recorded one
+                    first_checked += 1
+                    first_mismatch += at != record["window"][0]
+            affected_states += hit_state
+    return {"states": states, "move_records": records, "records_without_window": without_window,
+            "affected_records": affected_records,
+            "affected_states": affected_states, "first_steps_checked": first_checked,
+            "first_steps_start_mismatch": first_mismatch}
+
+
+def state_files(root=ROOT):
+    found = []
+    for base in STATE_ROOTS:
+        for name in STATE_FILES:
+            found += sorted((Path(root) / base).rglob(name))
+    return [p for p in found if SPACES not in p.parents]
+
+
+def scan_r1_case(output=SCAN, corpora=None):
+    from nir3 import search  # noqa: F401
+    corpora = corpora or sorted(p.name for p in SPACES.iterdir() if p.is_dir())
+    spaces_ = [scan_spaces(c) for c in corpora]
+    files = []
+    for path in state_files():
+        files.append({"kind": path.name.split(".")[0], "file": path.relative_to(ROOT).as_posix(), **scan_states(path)})
+    totals = {"space_moves": sum(sum(s["moves_by_combo"].values()) for s in spaces_),
+              "space_distinct_moves": sum(s["distinct_moves"] for s in spaces_),
+              "space_affected_moves": sum(sum(s["affected_by_combo"].values()) for s in spaces_),
+              "space_affected_distinct_moves": sum(s["affected_distinct_moves"] for s in spaces_),
+              "state_files": len(files), "states": sum(f["states"] for f in files),
+              "move_records": sum(f["move_records"] for f in files),
+              "records_without_window": sum(f["records_without_window"] for f in files),
+              "affected_records": sum(f["affected_records"] for f in files),
+              "affected_states": sum(f["affected_states"] for f in files),
+              "first_steps_start_mismatch": sum(f["first_steps_start_mismatch"] for f in files)}
+    document = {"schema": "review_fixes_r1_case_scan", "task": "Задача 3", "written_at_utc": nir4_protocol.now(),
+                "finding": "REVIEW.md, 1", "rule": former_window.__doc__ + " " + move_affected.__doc__,
+                "records_rule": record_affected.__doc__, "spaces": spaces_, "state_files": files, "totals": totals}
+    if output:
+        Path(output).parent.mkdir(parents=True, exist_ok=True)
+        nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def register_scan(document, output=SCAN):
+    """The addenda entry of the scan (kind "correction", key "r1_case_window") with the hash of its file."""
+    path = Path(output).relative_to(ROOT).as_posix()
+    totals = document["totals"]
+    entry = {"kind": "correction", "key": "r1_case_window", "finding": "REVIEW.md, 1",
+             "fix": "nir3/chain.py (Задача 2): the window of an R1 move holds a character that keeps its place but "
+                    "changes; a change outside the window is refused; one R1 move equals the single-step test",
+             "scan": "scripts/review_fixes.py scan-r1-case: the sign of the defect — a case change of an R1 move "
+                     "outside its window by the former formula (by the map only)",
+             "space_distinct_moves": totals["space_distinct_moves"], "space_moves": totals["space_moves"],
+             "space_affected_moves": totals["space_affected_moves"], "states": totals["states"],
+             "move_records": totals["move_records"], "affected_states": totals["affected_states"],
+             "affected_records": totals["affected_records"],
+             "conclusion": "no record of NIR-3 and of semester 4 is affected; their verdicts do not change"
+             if not (totals["space_affected_moves"] or totals["affected_records"]) else "records affected",
+             "file": path, "files_sha256": {path: digest(Path(output).read_bytes())}}
+    return nir4_protocol.add_addenda([entry], f"{TASK}, Задача 3")
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(dest="command", required=True)
@@ -117,8 +283,18 @@ def main(argv=None):
     command = commands.add_parser("reference", help="переснять эталон демонстрации после правки кода этапов: выходы "
                                                     "должны совпасть с прежними; запись code_revision")
     command.add_argument("--task", required=True, help="задача плана исправлений, например «Задача 2»")
+    command = commands.add_parser("scan-r1-case", help="скан записей на дефект окна R1 (только счётчики)")
+    command.add_argument("--output", default=str(SCAN), help="файл результата")
+    command.add_argument("--register", action="store_true", help="запись addenda r1_case_window с хешем файла")
     args = cli.parse_args(argv)
-    if args.command == "revise":
+    if args.command == "scan-r1-case":
+        document = scan_r1_case(Path(args.output))
+        if args.register:
+            register_scan(document, Path(args.output))
+        print(json.dumps({"spaces": [{k: s[k] for k in ("corpus", "questions", "distinct_moves",
+                                                        "affected_distinct_moves")} for s in document["spaces"]],
+                          "totals": document["totals"]}, ensure_ascii=False, indent=1))
+    elif args.command == "revise":
         print(json.dumps(revise(args.path, f"{TASK}, {args.task}", args.reason), ensure_ascii=False, indent=1))
     elif args.command == "reference":
         print(json.dumps(reference(f"{TASK}, {args.task}"), ensure_ascii=False, indent=1))

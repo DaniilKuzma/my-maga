@@ -37,17 +37,37 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(set(self.document["checks"].values()), {"intact"})
         self.assertEqual(set(self.document["weights"].values()), {"intact"})
         manifest = json.loads((snapshot.ROOT / "research/nir4_manifest.json").read_text(encoding="utf8"))
-        revised = {}
+        revised, recorded = {}, {}
         for entry in manifest["addenda"]:
-            if entry.get("kind") == "code_revision" and entry["recorded_at_utc"] > self.document["checked_at_utc"]:
+            if entry["recorded_at_utc"] <= self.document["checked_at_utc"]:
+                continue
+            if entry.get("kind") == "code_revision":
                 revised.setdefault(entry["path"], set()).add(entry["revised_sha256"])
+            for path, value in (entry.get("files_sha256") or {}).items():
+                recorded.setdefault(path, set()).add(value)
         code = set(snapshot.code_files())
         for path in snapshot.code_files() + snapshot.DATA + snapshot.result_files():
             actual = digest((snapshot.ROOT / path).read_bytes())
             if path in code and actual != self.document["files"].get(path):
                 self.assertIn(actual, revised.get(path, set()), f"{path}: changed without a documented revision")
                 continue
+            if path not in code and path not in self.document["files"]:
+                # a result written after the snapshot (fixes of the review, PLAN_REVIEW_FIXES.md, Задача 3; decision of
+                # the user 08.10.2026): accepted only by files_sha256 of an addenda entry recorded after the snapshot
+                self.assertIn(actual, recorded.get(path, set()), f"{path}: no addenda entry with this hash")
+                continue
             self.assertEqual(self.document["files"].get(path), actual, path)
+
+    def test_new_result_files_need_an_entry(self):
+        """A file outside the snapshot is accepted only with the hash an entry recorded after the snapshot gives."""
+        self.written()
+        manifest = json.loads((snapshot.ROOT / "research/nir4_manifest.json").read_text(encoding="utf8"))
+        later = [e for e in manifest["addenda"] if e["recorded_at_utc"] > self.document["checked_at_utc"]
+                 and e.get("files_sha256")]
+        for entry in later:
+            for path, value in entry["files_sha256"].items():
+                self.assertTrue((snapshot.ROOT / path).is_file(), path)
+                self.assertNotIn(path, self.document["files"], f"{path}: a file of the snapshot is checked strictly")
 
     def test_key_numbers_are_those_of_the_results(self):
         """As recomputed now; the addenda may only have grown since the snapshot (revisions recorded after it)."""

@@ -2098,6 +2098,36 @@
    "frozen_sha256": null,
    "revised_sha256": "650de3c2d018df3b9b1c1b973b44aca22229161f68c6b3ad1918ec3238ed3ee4",
    "reason": "решение пользователя 08.10.2026: эталон демонстрации переснимается в каждой задаче, где меняется код этапов, с записью code_revision в манифесте семестра 4; revise принимает файлы nir4/data/ (код для теста снимка) — запись в манифест семестра 4; новая команда reference переснимает эталон, требует побайтного равенства выходов с прежним и записывает этапы со сменившимся хешем кода"
+  },
+  {
+   "kind": "correction",
+   "key": "r1_case_window",
+   "finding": "REVIEW.md, 1",
+   "fix": "nir3/chain.py (Задача 2): the window of an R1 move holds a character that keeps its place but changes; a change outside the window is refused; one R1 move equals the single-step test",
+   "scan": "scripts/review_fixes.py scan-r1-case: the sign of the defect — a case change of an R1 move outside its window by the former formula (by the map only)",
+   "space_distinct_moves": 114096,
+   "space_moves": 342288,
+   "space_affected_moves": 0,
+   "states": 20101,
+   "move_records": 46431,
+   "affected_states": 0,
+   "affected_records": 0,
+   "conclusion": "no record of NIR-3 and of semester 4 is affected; their verdicts do not change",
+   "file": "outputs/nir4/review_fixes/r1_case_scan.json",
+   "files_sha256": {
+    "outputs/nir4/review_fixes/r1_case_scan.json": "30f7d9792fb85c5ea0c9a46dae7062cf2034bf184ce4433973021490b996a4a2"
+   },
+   "task": "Исправления по ревью, Задача 3",
+   "recorded_at_utc": "2026-10-08T10:27:27.550206+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 3",
+   "recorded_at_utc": "2026-10-08T10:27:54.319577+00:00",
+   "path": "scripts/review_fixes.py",
+   "frozen_sha256": null,
+   "revised_sha256": "6f5488f2c51a42771a56a05c7ec1c5c1db5dd94857c1a468e64c426b2cdc8a1a",
+   "reason": "REVIEW.md, находка 1: команда scan-r1-case — скан ходов R1 сохранённых пространств и записей состояний R1 на признак дефекта окна (запись регистра вне окна по прежней формуле), только счётчики → outputs/nir4/review_fixes/r1_case_scan.json; --register — запись addenda r1_case_window с files_sha256 файла"
   }
  ]
 }

@@ -167,7 +167,7 @@ class EarlierManifestsTest(unittest.TestCase):
                                            "freeze of semester 4"])
 
     def test_an_unregistered_revision_is_refused(self):
-        self.append(self.NIR3, self.revision("nir3/chain.py"))
+        self.append(self.NIR3, self.revision("nir3/chain.py", revised="3" * 64))  # a hash no entry registers
         self.assertEqual(self.problems(), [f"manifest changed: {self.NIR3}: revision of nir3/chain.py not registered "
                                            "for semester 4"])
         self.append(self.NIR4, self.revision("nir3/chain.py", revised="1" * 64))

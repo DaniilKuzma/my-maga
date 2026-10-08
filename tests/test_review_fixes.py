@@ -83,5 +83,63 @@ class ReferenceTest(unittest.TestCase):
         self.assertIn("packet", review_fixes.compare_references(old, new)[1])
 
 
+class ScanR1CaseTest(unittest.TestCase):
+    """Задача 3: the sign of the defect of the window of R1 on the synthetic move of Задача 2 (tests/test_nir3_chain.py)
+    and on its control, where the sentence begins with a capital letter and the case does not change."""
+
+    @classmethod
+    def setUpClass(cls):
+        from tests.test_nir3_chain import LOWER, lower_case_move
+        cls.source, cls.move = LOWER, lower_case_move()
+        from nir1.generator import compact_mapping
+        from scripts import audit_sberquad as engine
+        text = LOWER["context"].replace(". он", ". Он")
+        context, positions, case = engine.move_with_map(text, 27, 35, 19, 16,
+                                                        [{"text": "Он", "pos": "PRON", "start": 16, "end": 18}])
+        cls.control_source = {**LOWER, "context": text}
+        cls.control = {**cls.move, "context": context, "character_map": compact_mapping(positions),
+                       "capitalization_changes": case}
+
+    def former_record(self, move):
+        """A move record as the former code wrote it: the window by the map only, the step of the source."""
+        return {"move_id": move["move_id"], "family": move["family"], "step": 1, "window": [19, 36],
+                "step_certificate": {"character_map": move["character_map"],
+                                     "capitalization_changes": move["capitalization_changes"]}}
+
+    def test_moves(self):
+        self.assertEqual(review_fixes.former_window(self.move, self.source["context"]), (19, 36))
+        self.assertTrue(review_fixes.move_affected(self.move, self.source["context"]))
+        self.assertEqual(self.control["capitalization_changes"], [])
+        self.assertFalse(review_fixes.move_affected(self.control, self.control_source["context"]))
+
+    def test_records(self):
+        self.assertEqual(review_fixes.record_affected(self.former_record(self.move)), (True, 19))
+        self.assertEqual(review_fixes.record_affected(self.former_record(self.control)), (False, 19))
+        without = {k: v for k, v in self.former_record(self.move).items() if k != "window"}
+        self.assertEqual(review_fixes.record_affected(without), (True, 19))
+
+    def test_a_synthetic_space_and_state_file(self):
+        import pickle
+        from types import SimpleNamespace
+        import zlib
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder) / "synthetic"
+            directory.mkdir()
+            spaces_ = {key: SimpleNamespace(mode=key[:2], source=self.source, source_moves=[self.move, self.control])
+                       for key in ("R1|P-base", "R1|P-wide", "R2|P-base")}
+            (directory / "0.pkl.z").write_bytes(zlib.compress(pickle.dumps(spaces_)))
+            found = review_fixes.scan_spaces("synthetic", directory=folder)
+            self.assertEqual((found["questions"], found["distinct_moves"], found["affected_distinct_moves"]), (1, 1, 1))
+            self.assertEqual(found["affected_by_combo"], {"R1|P-base": 1, "R1|P-wide": 1})
+            states = Path(folder) / "states.jsonl"
+            lines = [{"chain": {"mode": "R1", "moves": [self.former_record(m)]}} for m in (self.move, self.control)]
+            lines.append({"chain": {"mode": "R2", "moves": [self.former_record(self.move)]}})
+            states.write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+            self.assertEqual(review_fixes.scan_states(states),
+                             {"states": 2, "move_records": 2, "records_without_window": 0, "affected_records": 1,
+                              "affected_states": 1,
+                              "first_steps_checked": 2, "first_steps_start_mismatch": 0})
+
+
 if __name__ == "__main__":
     unittest.main()
