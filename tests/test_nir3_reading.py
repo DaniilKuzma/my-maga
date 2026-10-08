@@ -50,6 +50,25 @@ def synthetic(questions=60, contexts=30):
     return data
 
 
+class KnownIntervalTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 15 (REVIEW.md, finding 9): the share of 20 events in 40 contexts of one observation
+    each — its 95 % interval about [0.35; 0.65] (Binomial(40, 0.5) / 40); the percentiles 25–75 or 0.05–99.95 fail."""
+
+    def test_known_interval(self):
+        contexts = [f"c{i:02d}" for i in range(40)]
+        boot = reading.Bootstrap(contexts)  # the seed and resamples of the protocol
+        num = boot.vector([(c, 1.0 if i < 20 else 0.0) for i, c in enumerate(contexts)])
+        den = boot.vector([(c, 1.0) for c in contexts])
+        share = boot.ratio(num, den)
+        low, high = share["ci95"]
+        self.assertTrue(0.30 < low < 0.40 and 0.60 < high < 0.70, (low, high))
+        self.assertEqual((share["value"], share["n"], share["events"]), (0.5, 40, 20.0))
+        self.assertAlmostEqual(low, 0.35, delta=1e-9)  # regression: seed 20260924, 10 000 resamples
+        self.assertAlmostEqual(high, 0.65, delta=1e-9)
+        difference = boot.paired(den * 0, num, den)  # the same share as a paired difference from zero
+        self.assertEqual(difference["ci95"], [0.35, 0.65])
+
+
 class ReadTest(unittest.TestCase):
     def test_c1(self):
         data = synthetic()

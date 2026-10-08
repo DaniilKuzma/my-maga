@@ -471,3 +471,5 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 ```
 
 Задача 14: определения под хешем — `scripts/nir4_protocol.py verify` сверяет `research/method.md` и `research/NIR2.md` с последней записью `addenda` `definitions` (`tests/test_nir4_protocol.py::DefinitionsTest`); новая запись — `scripts/review_fixes.py definitions --task "Задача N" --reason ПРИЧИНА`.
+
+Задача 15: интервалы бутстрепа закреплены числом — `tests/test_nir2_metrics.py::KnownIntervalTest`, `tests/test_nir3_reading.py::KnownIntervalTest`. Случай: 40 контекстов по одному наблюдению, 20 нарушений и 20 без; доля на перевыборке распределена как Binomial(40; 0,5)/40, 95 % интервал — [0,35; 0,65] (границы проверяются как 0,30 < low < 0,40, 0,60 < high < 0,70 и литералом при семени 20260924 и 10 000 перевыборок). Перцентили 25–75 дают [0,45; 0,55], 0,05–99,95 — [0,25; 0,75]: обе подмены роняют оба теста.

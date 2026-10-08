@@ -168,6 +168,24 @@ class GroupTest(unittest.TestCase):
         self.assertGreater(entry["ci95"][0], 0)
 
 
+class KnownIntervalTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 15 (REVIEW.md, finding 9): 40 contexts with one test each, 20 violations and 20
+    without — the resampled share is Binomial(40, 0.5) / 40, so its 95 % interval (percentiles 2.5–97.5) lies about
+    [0.35; 0.65]; percentiles 25–75 would give about [0.45; 0.55], 0.05–99.95 about [0.25; 0.75]."""
+
+    def test_known_interval(self):
+        contexts = [f"c{i:02d}" for i in range(40)]
+        rows = [record(c, c, violation=i < 20, consistent=i >= 20, divergence="wrong_span" if i < 20 else None)
+                for i, c in enumerate(contexts)]
+        result, _ = metrics.group(metrics.Corpus(set(contexts)), rows)  # the seed and resamples of the protocol
+        low, high = result["violation_rate"]["ci95"]
+        self.assertTrue(0.30 < low < 0.40 and 0.60 < high < 0.70, (low, high))
+        self.assertEqual(result["violation_rate"]["value"], 0.5)
+        # regression: the interval of the seed 20260924 and 10 000 resamples
+        self.assertAlmostEqual(low, 0.35, delta=1e-9)
+        self.assertAlmostEqual(high, 0.65, delta=1e-9)
+
+
 class AdmissionAndHardTest(unittest.TestCase):
     def test_admission_and_excluded_contexts(self):
         rows = [record("t1", "8bf7f9628c15df3a669afcda7abf30054add9504be833be8374f271e8963ddde"),
