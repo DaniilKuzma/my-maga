@@ -3889,6 +3889,24 @@
    "frozen_sha256": null,
    "revised_sha256": "279e12cc05922b2bf372afde2736f01bbf707a6fe2c9967b22a2b701cf764977",
    "reason": "Исправления по ревью, Задача 11: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py, nir4/settings.py; minimize: nir4/pipeline.py, nir4/settings.py; packet: nir4/pipeline.py, nir4/settings.py; read: nir4/pipeline.py, nir4/settings.py; search: nir4/pipeline.py, nir4/settings.py; test: nir4/pipeline.py, nir4/settings.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 12",
+   "recorded_at_utc": "2026-10-08T12:48:24.099092+00:00",
+   "path": "nir4/checks.py",
+   "frozen_sha256": "65e3caaf1af5c8afe24010e61790f603bfbd78c383b93f1162e69a50da1ac045",
+   "revised_sha256": "785bc3d1d9b13cfce920eda7b8c6a0259079e5cbbae80a7703c454c4939d475b",
+   "reason": "REVIEW.md, находка 7: passed принимал любую строку «OK (…)», в том числе OK (skipped=N), — так проверка snapshot снимка 07.10.2026 записана intact при трёх пропущенных тестах; теперь для ожидания OK пропуски не допускаются, число пропущенных тестов пишется в результат проверки (skipped)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 12",
+   "recorded_at_utc": "2026-10-08T12:48:24.365950+00:00",
+   "path": "scripts/nir4_snapshot.py",
+   "frozen_sha256": null,
+   "revised_sha256": "0562684a1157e72bf787c8cb5737be5e28cb0e78508cf02bd306fc5ce2502d17",
+   "reason": "REVIEW.md, находка 7: восемь проверок шли до записи нового снимка, и тест снимка пропускал свои проверки; теперь порядок — тесты, проверки с весами и хеши, запись снимка с checks: null (checks_after_write), восемь проверок под переменной NIR4_SNAPSHOT_CHECKING (тест снимка проверяет записанный снимок), повторная запись с их результатами"
   }
  ]
 }

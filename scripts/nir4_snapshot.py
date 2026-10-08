@@ -2,11 +2,13 @@
 
   python scripts/nir4_snapshot.py write
 
-Runs the whole unittest suite and the eight checks of the complex (nir4/checks.py: the six checks of NIR-1–3, the test
-of the snapshot and the check of the protocol of semester 4), then the checks of the frozen protocols with the weights
-of the models (nir2_protocol.py verify --weights, with --extension, nir3_protocol.py verify --weights,
-nir4_protocol.py verify --weights). It hashes the documents, the code, the data and the result files of semester 4
-(outputs/nir4/ as kept in the repository) and writes the snapshot at the top of research/verification.json. The
+Runs the whole unittest suite and the checks of the frozen protocols with the weights of the models
+(nir2_protocol.py verify --weights, with --extension, nir3_protocol.py verify --weights, nir4_protocol.py verify
+--weights), hashes the documents, the code, the data and the result files of semester 4 (outputs/nir4/ as kept in the
+repository) and writes the snapshot at the top of research/verification.json with "checks": null; then it runs the eight
+checks of the complex (nir4/checks.py: the six checks of NIR-1–3, the test of the snapshot — now of this snapshot, not
+skipped — and the check of the protocol of semester 4) and writes the snapshot again with them ("checks_after_write";
+the fixes of the review, Задача 12). The
 snapshot of NIR-3 is archived once in "history_2026_10_04_nir3", where tests/test_nir3_snapshot.py goes on reading
 it; "clean_install" and the older history entries are kept as they are. Running it again replaces the top snapshot.
 Only counts and hashes are written; the texts of the corpora are not read.
@@ -34,6 +36,7 @@ PHASE = "Semester 4 completed (PLAN_NIR4.md, tasks 1–25)"
 NIR3_PHASE = nir3_snapshot.PHASE
 ARCHIVE = "history_2026_10_04_nir3"
 RUNNING = "NIR4_SNAPSHOT_RUNNING"  # set for the test run: the stored snapshot is about to be replaced
+CHECKING = "NIR4_SNAPSHOT_CHECKING"  # set for the eight checks: the snapshot is written, its checks are being run
 DOCUMENTS = ["README.md", "TESTING.md", "PLAN_NIR4.md", "research/NIR4.md", "research/nir4_protocol.md",
              "research/nir4_manifest.json", "research/method.md", "docs/architecture.md", "docs/user_guide.md",
              "docs/cli.md", "requirements-lock.txt", "requirements-qa.txt", "requirements-web.txt"]
@@ -149,14 +152,8 @@ def results():
         "clean_install": clean, "summary": "research/NIR4.md §28–30; research/PROGRESS_REPORT.md, Семестр 4"}
 
 
-def snapshot():
-    now = datetime.now(timezone.utc).isoformat()
-    head = git("rev-parse", "HEAD").strip()
-    document = json.loads(VERIFICATION.read_text(encoding="utf8"))
-    tests = unit_tests()
-    new = {"checked_at_utc": now, "phase": PHASE, "base_commit": head, "tests": tests, "checks": eight_checks(),
-           "weights": weight_checks(), "nir4_remaining_percent": 0, "nir4": results(),
-           "files": {p: digest((ROOT / p).read_bytes()) for p in DOCUMENTS + code_files() + DATA + result_files()}}
+def write(new, document):
+    """The snapshot `new` at the top of research/verification.json, the history kept (`document` — the file before)."""
     top = {k: v for k, v in document.items() if not k.startswith("history_") and k != "clean_install"}
     history = {k: v for k, v in document.items() if k.startswith("history_")}
     if top.get("phase") == NIR3_PHASE:
@@ -167,6 +164,27 @@ def snapshot():
         raise SystemExit(f"unexpected top snapshot: {top.get('phase')}")
     output = {**new, "clean_install": document["clean_install"], **history}
     write_atomic(VERIFICATION, json.dumps(output, ensure_ascii=False, indent=1) + "\n")
+
+
+def snapshot():
+    """The order (REVIEW.md, finding 7; PLAN_REVIEW_FIXES.md, Задача 12): the tests, the checks with the weights and the
+    hashes; the snapshot written with checks null; the eight checks — so the test of the snapshot checks this snapshot
+    instead of skipping (the variable CHECKING tells it the checks are being run); the snapshot written again with them
+    (checks_after_write)."""
+    now = datetime.now(timezone.utc).isoformat()
+    head = git("rev-parse", "HEAD").strip()
+    document = json.loads(VERIFICATION.read_text(encoding="utf8"))
+    tests = unit_tests()
+    new = {"checked_at_utc": now, "phase": PHASE, "base_commit": head, "tests": tests, "checks": None,
+           "checks_after_write": True, "weights": weight_checks(), "nir4_remaining_percent": 0, "nir4": results(),
+           "files": {p: digest((ROOT / p).read_bytes()) for p in DOCUMENTS + code_files() + DATA + result_files()}}
+    write(new, document)
+    os.environ[CHECKING] = "1"
+    try:
+        new["checks"] = eight_checks()
+    finally:
+        os.environ.pop(CHECKING, None)
+    write(new, json.loads(VERIFICATION.read_text(encoding="utf8")))
     return new
 
 

@@ -6,7 +6,8 @@ and, since Задача 23 (decision of the user 07.10.2026), the check of the f
 (scripts/nir4_protocol.py verify, research/nir4_manifest.json) run one after another as separate processes of the
 interpreter of the project (lists of arguments, no shell), in the project itself whatever the root of the queue: they
 check its frozen files. A check is intact when its process ends
-with code 0 and its last line is the expected one («intact», «OK» for the test). The result of a run is the JSON
+with code 0 and its last line is the expected one («intact», «OK» for the test — without skipped tests since the
+fixes of the review, Задача 12; the number of skipped tests is kept in the result). The result of a run is the JSON
 <root>/outputs/nir4/logs/checks/<job>.json, rewritten after every check (it is the progress of the job of the queue):
 when it started and ended, the commit, and for every check its command, exit code, status, seconds and the tail of
 its output. Only the page «Целостность» and the job of the queue start them; nothing in a request becomes a command.
@@ -17,6 +18,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -64,9 +66,21 @@ def names(chosen=None):
     return [n for n in CHECKS if n in chosen]
 
 
+def skipped_of(output):
+    """The number of tests unittest skipped (its last line «OK (skipped=N)» or «FAILED (…, skipped=N)»), 0 without."""
+    found = re.search(r"skipped=(\d+)", output.strip().splitlines()[-1] if output.strip() else "")
+    return int(found.group(1)) if found else 0
+
+
 def passed(code, output, expected):
+    """Whether a check passed: exit code 0 and the expected last line. For the tests (expected «OK») a run with skipped
+    tests does not pass: a skipped test checks nothing (REVIEW.md, finding 7; PLAN_REVIEW_FIXES.md, Задача 12)."""
     last = output.strip().splitlines()[-1].strip() if output.strip() else ""
-    return code == 0 and (last == expected or (expected == "OK" and last.startswith("OK (")))
+    if code != 0:
+        return False
+    if expected == "OK":
+        return (last == "OK" or last.startswith("OK (")) and skipped_of(output) == 0
+    return last == expected
 
 
 def git_commit(project):
@@ -99,7 +113,8 @@ def run(chosen=None, root=None, job=None, python=None, project=ROOT, say=print):
         output = (done.stdout or "") + (done.stderr or "")
         entry = {"name": name, "title": title, "command": "python " + " ".join(arguments), "expected": expected,
                  "exit_code": done.returncode, "status": "intact" if passed(done.returncode, output, expected)
-                 else "failed", "seconds": round(time.perf_counter() - started, 1),
+                 else "failed", "skipped": skipped_of(output) if expected == "OK" else None,
+                 "seconds": round(time.perf_counter() - started, 1),
                  "output_tail": output.strip()[-TAIL:], "finished_utc": now()}
         document["checks"].append(entry)
         pipeline.write_atomic(path, pipeline.dump(document))

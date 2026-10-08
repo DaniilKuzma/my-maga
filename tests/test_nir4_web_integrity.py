@@ -67,7 +67,14 @@ class ChecksTest(unittest.TestCase):
         self.assertTrue(checks.passed(0, "...\nintact\n", "intact"))
         self.assertFalse(checks.passed(1, "intact", "intact"))
         self.assertFalse(checks.passed(0, "intact\nlater line", "intact"))
-        self.assertTrue(checks.passed(0, "Ran 3 tests\n\nOK (skipped=1)", "OK"))
+        # a skipped test checks nothing (REVIEW.md, finding 7; PLAN_REVIEW_FIXES.md, Задача 12)
+        self.assertFalse(checks.passed(0, "Ran 3 tests\n\nOK (skipped=1)", "OK"))
+        self.assertFalse(checks.passed(0, "Ran 6 tests\n\nOK (skipped=3)", "OK"))
+        self.assertTrue(checks.passed(0, "Ran 3 tests\n\nOK", "OK"))
+        self.assertTrue(checks.passed(0, "Ran 3 tests\n\nOK (skipped=0)", "OK"))
+        self.assertFalse(checks.passed(1, "Ran 3 tests\n\nFAILED (failures=1)", "OK"))
+        self.assertEqual([checks.skipped_of(t) for t in ("OK (skipped=3)", "OK", "FAILED (failures=1, skipped=2)")],
+                         [3, 0, 2])
 
     def test_a_run_writes_its_result(self):
         broken = ("сломанная проверка", ("-c", "import sys; print('not intact'); sys.exit(1)"), "intact")

@@ -33,8 +33,13 @@ class SnapshotTest(unittest.TestCase):
             self.skipTest("run by scripts/nir4_snapshot.py: the stored snapshot is being replaced")
         self.assertTrue(self.document["tests"]["ok"])
         self.assertEqual((self.document["tests"]["failed"], self.document["tests"]["errors"]), (0, 0))
-        self.assertEqual(len(self.document["checks"]), 8)
-        self.assertEqual(set(self.document["checks"].values()), {"intact"})
+        if self.document["checks"] is None:
+            # written before its checks (PLAN_REVIEW_FIXES.md, Задача 12): only while scripts/nir4_snapshot.py runs them
+            self.assertTrue(self.document.get("checks_after_write") and os.environ.get(snapshot.CHECKING),
+                            "a snapshot without its eight checks")
+        else:
+            self.assertEqual(len(self.document["checks"]), 8)
+            self.assertEqual(set(self.document["checks"].values()), {"intact"})
         self.assertEqual(set(self.document["weights"].values()), {"intact"})
         manifest = json.loads((snapshot.ROOT / "research/nir4_manifest.json").read_text(encoding="utf8"))
         revised, recorded = {}, {}
@@ -77,6 +82,38 @@ class SnapshotTest(unittest.TestCase):
             self.assertLessEqual(stored.pop(key), current.pop(key), key)
         self.assertEqual(stored, current)
         self.assertEqual(self.document["nir4_remaining_percent"], 0)
+
+
+class OrderTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 12 (REVIEW.md, finding 7): the eight checks run after the snapshot is written, so
+    the test of the snapshot checks it instead of skipping; then the snapshot is written again with the checks."""
+
+    def test_checks_after_the_snapshot_is_written(self):
+        import shutil
+        import tempfile
+        from unittest import mock
+        seen = {}
+
+        def eight_checks():
+            stored = json.loads(path.read_text(encoding="utf8"))
+            seen.update(checks=stored["checks"], after=stored.get("checks_after_write"),
+                        variable=os.environ.get(snapshot.CHECKING), phase=stored["phase"])
+            return {name: "intact" for name in ("a", "b")}
+        with tempfile.TemporaryDirectory() as folder:
+            path = __import__("pathlib").Path(folder) / "verification.json"
+            shutil.copyfile(snapshot.VERIFICATION, path)
+            with mock.patch.object(snapshot, "VERIFICATION", path), \
+                    mock.patch.object(snapshot, "unit_tests", lambda: {"ok": True, "failed": 0, "errors": 0}), \
+                    mock.patch.object(snapshot, "weight_checks", lambda: {"w": "intact"}), \
+                    mock.patch.object(snapshot, "eight_checks", eight_checks):
+                new = snapshot.snapshot()
+            stored = json.loads(path.read_text(encoding="utf8"))
+        self.assertEqual(seen, {"checks": None, "after": True, "variable": "1", "phase": snapshot.PHASE})
+        self.assertIsNone(os.environ.get(snapshot.CHECKING))
+        self.assertEqual((stored["checks"], stored["checks_after_write"]), ({"a": "intact", "b": "intact"}, True))
+        self.assertEqual(stored["checked_at_utc"], new["checked_at_utc"])
+        for key in ("clean_install", nir3_snapshot.ARCHIVE):
+            self.assertIn(key, stored)
 
 
 if __name__ == "__main__":
