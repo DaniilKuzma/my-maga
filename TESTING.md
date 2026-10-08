@@ -459,3 +459,5 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 Задача 9: один сервер на корень — `tests/test_nir4_web.py::ServerLockTest` (блокировка, второе приложение, второй настоящий процесс `python -m nir4.web`).
 
 Задача 10: журнал раскрытий пишут только POST-действия страниц — `tests/test_nir4_web_results.py` (`test_reveals_are_journaled`, `test_evaluation_texts_only_on_request`), `tests/test_nir4_web_review.py::test_openings_before_labels_are_reported`.
+
+Задача 11: числа форм и схема настроек — `tests/test_nir4_web_runs.py::PageTest::test_numbers_that_are_not_numbers`, `tests/test_nir4_web_review.py::test_a_move_that_is_not_a_number`, `tests/test_nir4_settings.py::test_numbers_are_finite`.

@@ -186,7 +186,10 @@ def router(queue, templates):
         _, run = packet_or_404(values["packet"])
         directory = run.stage("packet").dir
         reviewer = values["reviewer"].strip()
-        move = int(values["move"]) if values["move"].strip().isdigit() else None
+        # the number of the move: ASCII digits, at most 18; anything else goes to write_label as typed, and it
+        # answers with its message (PLAN_REVIEW_FIXES.md, Задача 11)
+        move_text = values["move"].strip()
+        move = int(move_text) if re.fullmatch(r"[0-9]{1,18}", move_text) else (move_text or None)
         label = values["label"] or ("defective_move" if move is not None else "")
         try:
             written = review_module.write_label(directory, values["item"], label, move, values["note"], reviewer)

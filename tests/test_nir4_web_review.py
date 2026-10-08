@@ -88,6 +88,18 @@ class ReviewTest(unittest.TestCase):
 
     # ---- pages -------------------------------------------------------------------------------------------
 
+    def test_a_move_that_is_not_a_number(self):
+        """PLAN_REVIEW_FIXES.md, Задача 11: «²» or 5000 digits as the number of a move — the message of write_label,
+        not an error 500; nothing is written."""
+        _, packet, _, items = self.packet()
+        labels = self.runs["demo-review"].stage("packet").dir / "labels.jsonl"
+        before = labels.read_bytes() if labels.exists() else None
+        for move in ("²", "9" * 5000, "٣", "-1"):
+            response = self.label(packet, items[0]["item"], "defective_move", move=move)
+            self.assertEqual(response.status_code, 200, move[:12])
+            self.assertNotIn("HX-Redirect", response.headers)
+        self.assertEqual(labels.read_bytes() if labels.exists() else None, before)
+
     def test_packets_are_listed_by_their_hash(self):
         _, packet, key, items = self.packet()
         found = web_review.packets(self.root, results.discover(self.root))

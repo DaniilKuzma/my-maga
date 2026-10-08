@@ -3835,6 +3835,60 @@
    "frozen_sha256": "fe970a1924df2857cfdf6b56ad2e3c711b76adc47d9b1f7296a7fb4950bff15d",
    "revised_sha256": "81569f77a267912775baea2df82dc28392e7cdcee0010dcdc1169246e896871e",
    "reason": "REVIEW.md, находка 11: раскрытие текстов (GET /results/chain?show=1) и выгрузка записи (GET /results/record) писали в журнал раскрытий из GET без HX-Request/Origin — предзагрузка или чужая страница могла дать ложное «раскрыт до метки»; теперь журнал пишут только POST /results/reveal и POST /results/record с from_the_pages (hx-post с hx-confirm, ответ — HX-Redirect), GET ничего не пишет и показывает тексты оценочного корпуса или отдаёт запись только для состояния, раскрытие которого уже в журнале; формат журнала прежний"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 11",
+   "recorded_at_utc": "2026-10-08T12:29:33.198173+00:00",
+   "path": "nir4/web/runs.py",
+   "frozen_sha256": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "revised_sha256": "688915ea8c3e1ea09649bfbe75d962654142975774312a53758b12c8a42ec1b9",
+   "reason": "REVIEW.md, находка 12 (а, б): числа форм разбирались через \\d/isdigit без предела длины — «²», 5000 цифр давали HTTP 500, а inf проходил схему и попадал в файл настроек как нестандартный Infinity; теперь числа форм — только ASCII-цифры, не больше 18 (дробные — с запятой или точкой и экспонентой до 3 цифр), иначе значение остаётся строкой и отвечает схема или write_label; схема требует конечных чисел (settings.finite), настройки пишутся settings.dumps с allow_nan=False"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 11",
+   "recorded_at_utc": "2026-10-08T12:29:33.460644+00:00",
+   "path": "nir4/web/review.py",
+   "frozen_sha256": "bf7f56e5372154aea9145a466f133611b503bbb20aaa344fbbb2354c68a12ec5",
+   "revised_sha256": "4880cc5100673e4aefab9db3933b477677ef0ad66be1de7bdaa0a38960c21a7d",
+   "reason": "REVIEW.md, находка 12 (а, б): числа форм разбирались через \\d/isdigit без предела длины — «²», 5000 цифр давали HTTP 500, а inf проходил схему и попадал в файл настроек как нестандартный Infinity; теперь числа форм — только ASCII-цифры, не больше 18 (дробные — с запятой или точкой и экспонентой до 3 цифр), иначе значение остаётся строкой и отвечает схема или write_label; схема требует конечных чисел (settings.finite), настройки пишутся settings.dumps с allow_nan=False"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 11",
+   "recorded_at_utc": "2026-10-08T12:29:33.717496+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "cd0ebff778198da4da688a6a378cebb3f0cd251e92530f7d22c7134f6ddd7800",
+   "reason": "REVIEW.md, находка 12 (а, б): числа форм разбирались через \\d/isdigit без предела длины — «²», 5000 цифр давали HTTP 500, а inf проходил схему и попадал в файл настроек как нестандартный Infinity; теперь числа форм — только ASCII-цифры, не больше 18 (дробные — с запятой или точкой и экспонентой до 3 цифр), иначе значение остаётся строкой и отвечает схема или write_label; схема требует конечных чисел (settings.finite), настройки пишутся settings.dumps с allow_nan=False"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 11",
+   "recorded_at_utc": "2026-10-08T12:29:33.982765+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "8c623d5c2d128e3905d401b02bd0558739fe3f44a1b2aec1e4a6a54d095b67f8",
+   "reason": "REVIEW.md, находка 12 (а, б): числа форм разбирались через \\d/isdigit без предела длины — «²», 5000 цифр давали HTTP 500, а inf проходил схему и попадал в файл настроек как нестандартный Infinity; теперь числа форм — только ASCII-цифры, не больше 18 (дробные — с запятой или точкой и экспонентой до 3 цифр), иначе значение остаётся строкой и отвечает схема или write_label; схема требует конечных чисел (settings.finite), настройки пишутся settings.dumps с allow_nan=False"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 11",
+   "recorded_at_utc": "2026-10-08T12:29:34.246817+00:00",
+   "path": "nir4/jobs.py",
+   "frozen_sha256": "fd7f60f2374aaffd35b2e4bcc473d33b91ff9c59b4c96407c219c2d43a734d71",
+   "revised_sha256": "734015eb58c6cfb0a3bc328e6d2b8b4bf55eb548682f903dc6b08dd176402921",
+   "reason": "REVIEW.md, находка 12 (а, б): числа форм разбирались через \\d/isdigit без предела длины — «²», 5000 цифр давали HTTP 500, а inf проходил схему и попадал в файл настроек как нестандартный Infinity; теперь числа форм — только ASCII-цифры, не больше 18 (дробные — с запятой или точкой и экспонентой до 3 цифр), иначе значение остаётся строкой и отвечает схема или write_label; схема требует конечных чисел (settings.finite), настройки пишутся settings.dumps с allow_nan=False"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 11",
+   "recorded_at_utc": "2026-10-08T12:29:57.145547+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "279e12cc05922b2bf372afde2736f01bbf707a6fe2c9967b22a2b701cf764977",
+   "reason": "Исправления по ревью, Задача 11: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py, nir4/settings.py; minimize: nir4/pipeline.py, nir4/settings.py; packet: nir4/pipeline.py, nir4/settings.py; read: nir4/pipeline.py, nir4/settings.py; search: nir4/pipeline.py, nir4/settings.py; test: nir4/pipeline.py, nir4/settings.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
   }
  ]
 }

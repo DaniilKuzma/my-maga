@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import difflib
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 
@@ -99,6 +100,16 @@ def unknown(where, keys, known):
 
 def is_int(value):
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def finite(value):
+    """A number that is not a bool, infinity or NaN (REVIEW.md, finding 12; PLAN_REVIEW_FIXES.md, Задача 11)."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def dumps(normalized):
+    """The JSON of normalized settings: standard JSON only (allow_nan=False — no Infinity or NaN in a file)."""
+    return json.dumps(normalized, ensure_ascii=False, sort_keys=True, indent=1, allow_nan=False) + "\n"
 
 
 def integer(problems, field, value, low=None, high=None):
@@ -231,7 +242,7 @@ def normalize(value):
     choice(problems, "reader", result["reader"], registry.READERS)
     sample = result["sample"] = merged(problems, "sample", result["sample"], DEFAULTS["sample"])
     fraction = sample["fraction"]
-    if not (isinstance(fraction, (int, float)) and not isinstance(fraction, bool) and 0 < fraction <= 1):
+    if not (finite(fraction) and 0 < fraction <= 1):
         problems.append(f"поле `sample.fraction`: значение {show(fraction)} — нужно число больше 0 и не больше 1")
     if not (isinstance(sample["seed"], str) and sample["seed"]):
         problems.append(f"поле `sample.seed`: значение {show(sample['seed'])} — нужна непустая строка")
@@ -249,8 +260,8 @@ def normalize(value):
     integer(problems, "bootstrap.resamples", boot["resamples"], 1)
     integer(problems, "bootstrap.seed", boot["seed"], 0)
     free = result["min_free_disk_gb"]
-    if not (isinstance(free, (int, float)) and not isinstance(free, bool) and free >= 0):
-        problems.append(f"поле `min_free_disk_gb`: значение {show(free)} — нужно число ≥ 0")
+    if not (finite(free) and free >= 0):
+        problems.append(f"поле `min_free_disk_gb`: значение {show(free)} — нужно конечное число ≥ 0")
     if result["prediction_cache"] is None:
         result["prediction_cache"] = f"{OUTPUT_ROOT}/cache/{result['reader']}"
     else:

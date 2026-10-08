@@ -236,7 +236,7 @@ class Run:
         else:
             if self.dir.exists() and any(self.dir.iterdir()):
                 raise PipelineError(f"каталог {self.relative(self.dir)} не пуст и не является прогоном")
-            write_atomic(path, dump(self.settings))
+            write_atomic(path, settings_module.dumps(self.settings))
         return self
 
     def stage(self, name):

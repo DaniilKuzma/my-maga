@@ -66,6 +66,20 @@ class NormalizeTest(unittest.TestCase):
         settings.normalize(value)
         self.assertEqual(value["generator"], {"families": ["place_group_move", "time_group_move"]})
 
+    def test_numbers_are_finite(self):
+        """PLAN_REVIEW_FIXES.md, Задача 11: infinity and NaN are refused; the settings are written as standard JSON."""
+        base = json.loads(DEMO.read_text(encoding="utf-8"))
+        for field, value in (("min_free_disk_gb", float("inf")), ("min_free_disk_gb", float("nan")),
+                             ("min_free_disk_gb", float("-inf")), ("sample", {"fraction": float("inf")}),
+                             ("sample", {"fraction": float("nan")})):
+            with self.assertRaises(settings.SettingsError, msg=(field, value)) as caught:
+                settings.normalize({**base, field: value})
+            self.assertTrue(any(f"`{field}" in p for p in caught.exception.problems), caught.exception.problems)
+        normalized = settings.normalize({**base, "min_free_disk_gb": 12.5})
+        self.assertEqual(json.loads(settings.dumps(normalized)), normalized)
+        with self.assertRaises(ValueError):
+            settings.dumps({**normalized, "min_free_disk_gb": float("inf")})
+
     def test_paths_inside_the_project(self):
         ok = settings.normalize({**MINIMAL, "prediction_cache": "outputs\\nir3\\cache", "output": "outputs/nir4/a/b"})
         self.assertEqual((ok["prediction_cache"], ok["output"]), ("outputs/nir3/cache", "outputs/nir4/a/b"))

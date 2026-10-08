@@ -28,7 +28,12 @@ from nir4.web.views import STAGE_STATUS, UNITS, duration, job_view, stages_of
 from scripts.audit_sberquad import digest
 
 JOB_ID = re.compile(r"j\d{8}T\d{6}-[0-9a-f]{8}(-\d{1,2})?")
-INT = re.compile(r"[+-]?\d+")
+# ASCII digits only and at most 18 of them (REVIEW.md, finding 12; PLAN_REVIEW_FIXES.md, Задача 11): «²», digits of
+# other scripts, 5000 digits or «inf» stay text, and the schema reports them instead of an error 500
+INT = re.compile(r"[+-]?[0-9]{1,18}")
+# the form shows small fractions as Python does (1e-09): an exponent of at most 3 digits is read too; 1e400 gives
+# infinity, which the schema refuses (nir4/settings.py::finite)
+DECIMAL = re.compile(r"[+-]?[0-9]{1,18}([.,][0-9]{1,18})?([eE][+-]?[0-9]{1,3})?")
 UPLOAD_LIMIT = 64 * 1024  # bytes of an uploaded settings file
 LOCAL_HOSTS = ("127.0.0.1", "localhost")
 
@@ -160,10 +165,9 @@ def number(text):
     text = text.strip()
     if INT.fullmatch(text):
         return int(text)
-    try:
+    if DECIMAL.fullmatch(text):
         return float(text.replace(",", "."))
-    except ValueError:
-        return text
+    return text
 
 
 def parse(form):

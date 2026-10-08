@@ -197,6 +197,26 @@ class PageTest(unittest.TestCase):
         self.assertIn("Задач пока нет", text)
         self.assertFalse(EXTERNAL.findall(text))
 
+    def test_numbers_that_are_not_numbers(self):
+        """PLAN_REVIEW_FIXES.md, Задача 11 (REVIEW.md, finding 12): a field that is not a number of ASCII digits (at most
+        18) stays text and the schema answers with its message; no error 500, no Infinity in a settings file."""
+        cases = [("depth", "9" * 5000), ("depth", "²"), ("depth", "٣"), ("bootstrap.resamples", "9" * 5000),
+                 ("budgets", "16, " + "9" * 5000), ("sample.limit", "1e400"), ("min_free_disk_gb", "inf"),
+                 ("min_free_disk_gb", "nan"), ("min_free_disk_gb", "1e400"), ("min_free_disk_gb", "9" * 5000),
+                 ("sample.fraction", "inf"), ("sample.fraction", "nan")]
+        for field, text in cases:
+            data = form_data(DEMO)
+            data[field] = [text]
+            for path in ("/runs/check", "/runs/submit"):
+                response = self.post(path, data)
+                self.assertEqual(response.status_code, 200, (path, field, text[:12]))
+                self.assertIn("Настройки не прошли проверку", response.text, (path, field, text[:12]))
+                self.assertIn(f"`{field}", response.text, (path, field, text[:12]))
+        self.assertEqual(self.queue.jobs(), [])
+        decimal = form_data(DEMO)
+        decimal["min_free_disk_gb"] = ["12,5"]
+        self.assertIn("Настройки прошли проверку", self.post("/runs/check", decimal).text)
+
     def test_check_shows_the_messages_of_the_schema(self):
         bad = form_data({**DEMO, "name": "", "device": "cuda"})
         text = self.post("/runs/check", bad).text

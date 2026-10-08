@@ -491,7 +491,7 @@ class Queue:
         try:
             self.logs.mkdir(parents=True, exist_ok=True)
             settings_path = self.logs / f"{job['id']}.settings.json"
-            pipeline.write_atomic(settings_path, pipeline.dump(job["settings"]))
+            pipeline.write_atomic(settings_path, settings_module.dumps(job["settings"]))
             with open(log, "ab") as stream:
                 stream.write(f"== задача {job['id']}, попытка {attempt}, {now()}\n".encode("utf8"))
             env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
