@@ -5,7 +5,8 @@
 Runs the whole unittest suite and the checks of the frozen protocols with the weights of the models
 (nir2_protocol.py verify --weights, with --extension, nir3_protocol.py verify --weights, nir4_protocol.py verify
 --weights), hashes the documents, the code, the data and the result files of semester 4 (outputs/nir4/ as kept in the
-repository) and writes the snapshot at the top of research/verification.json with "checks": null; then it runs the eight
+repository) and the tests (tests/*.py, with the number unittest discovers), and writes the snapshot at the top of
+research/verification.json with "checks": null; then it runs the eight
 checks of the complex (nir4/checks.py: the six checks of NIR-1–3, the test of the snapshot — now of this snapshot, not
 skipped — and the check of the protocol of semester 4) and writes the snapshot again with them ("checks_after_write";
 the fixes of the review, Задача 12). The
@@ -47,6 +48,7 @@ WEIGHTS = (("nir2_protocol_verify_weights", ["scripts/nir2_protocol.py", "verify
            ("nir3_protocol_verify_weights", ["scripts/nir3_protocol.py", "verify", "--weights"]),
            ("nir4_protocol_verify_weights", ["scripts/nir4_protocol.py", "verify", "--weights"]))
 CORE_PATCH = "recase_2026_10_05"
+MANIFEST = "research/nir4_manifest.json"
 
 
 def git(*arguments):
@@ -72,6 +74,29 @@ def code_files():
 
 def result_files():
     return kept("outputs/nir4")
+
+
+def test_files():
+    """The test suite (tests/*.py): a test changed after the snapshot needs its entry (PLAN_REVIEW_FIXES.md, Задача 13)."""
+    return sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "tests").glob("*.py"))
+
+
+def manifest_at(path, moment):
+    """SHA-256 of a manifest with its addenda cut to the entries recorded until `moment`, written as the scripts write
+    it (JSON, indent 1): the manifest as it was at a snapshot, whatever was appended later."""
+    document = json.loads((ROOT / path).read_text(encoding="utf8"))
+    limit = datetime.fromisoformat(moment)
+    cut = {**document, "addenda": [e for e in document["addenda"]
+                                   if datetime.fromisoformat(e["recorded_at_utc"]) <= limit]}
+    return digest((json.dumps(cut, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
+
+
+def discovered():
+    """The number of tests unittest discovers in tests/ (countTestCases, in a separate interpreter)."""
+    code, out, err = run(["-c", "import unittest; print(unittest.defaultTestLoader.discover('tests').countTestCases())"])
+    if code:
+        raise SystemExit(f"the discovery of the tests failed: {err[-500:]}")
+    return int(out.strip().splitlines()[-1])
 
 
 def run(command, timeout=7200, env=None):
@@ -174,16 +199,23 @@ def snapshot():
     now = datetime.now(timezone.utc).isoformat()
     head = git("rev-parse", "HEAD").strip()
     document = json.loads(VERIFICATION.read_text(encoding="utf8"))
-    tests = unit_tests()
+    tests = {**unit_tests(), "discovered": discovered()}
+    files = DOCUMENTS + code_files() + DATA + result_files() + test_files()
     new = {"checked_at_utc": now, "phase": PHASE, "base_commit": head, "tests": tests, "checks": None,
            "checks_after_write": True, "weights": weight_checks(), "nir4_remaining_percent": 0, "nir4": results(),
-           "files": {p: digest((ROOT / p).read_bytes()) for p in DOCUMENTS + code_files() + DATA + result_files()}}
+           "files": {p: digest((ROOT / p).read_bytes()) for p in files},
+           # the manifest of semester 4 grows by its addenda: the test compares it cut to the entries until the snapshot
+           "manifest_sha256_at_snapshot": manifest_at(MANIFEST, now)}
     write(new, document)
+    previous = os.environ.get(CHECKING)  # kept: a test of the snapshot may call this inside the checks themselves
     os.environ[CHECKING] = "1"
     try:
         new["checks"] = eight_checks()
     finally:
-        os.environ.pop(CHECKING, None)
+        if previous is None:
+            os.environ.pop(CHECKING, None)
+        else:
+            os.environ[CHECKING] = previous
     write(new, json.loads(VERIFICATION.read_text(encoding="utf8")))
     return new
 

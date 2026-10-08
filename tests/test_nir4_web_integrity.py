@@ -9,6 +9,7 @@ every check, queues the job by its button, lists the manifests, the patches of t
 code as they are in the manifests, opens only the documents of its list, and changes nothing. No GPU, no network.
 """
 import json
+import os
 import re
 import tempfile
 import time
@@ -22,6 +23,7 @@ from markupsafe import escape
 from nir4 import checks, jobs
 from nir4.web import create_app, integrity
 from nir4.web.views import job_view
+from scripts import nir4_snapshot
 
 ROOT = jobs.ROOT
 HX = {"HX-Request": "true"}
@@ -150,7 +152,10 @@ class CheckJobsTest(unittest.TestCase):
 
     def test_a_real_job_of_two_checks(self):
         queue = jobs.Queue(root=self.root / "real")
-        job = queue.submit({"checks": ["nir1_core", "snapshot"]}, kind="checks")
+        # while scripts/nir4_snapshot.py runs the suite the stored snapshot is being replaced, and the test of the
+        # snapshot skips — a skip is not intact (PLAN_REVIEW_FIXES.md, Задача 12): another check takes its place
+        second = "nir2_protocol" if os.environ.get(nir4_snapshot.RUNNING) else "snapshot"
+        job = queue.submit({"checks": ["nir1_core", second]}, kind="checks")
         done = wait(queue, job["id"])
         self.assertEqual(done["state"], "complete", done["error"])
         self.assertEqual(done["progress"]["checks"]["done"], 2)

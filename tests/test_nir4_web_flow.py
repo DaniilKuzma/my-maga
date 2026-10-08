@@ -9,6 +9,7 @@ attribute with a scheme or «//», no frame, no url() of an external address in 
 call of its own in the scripts (nir4/web/static/review-keys.js included; htmx.min.js has no address).
 """
 import json
+import os
 import re
 import tempfile
 import time
@@ -21,6 +22,7 @@ from fastapi.testclient import TestClient
 
 from nir4 import checks, jobs
 from nir4.web import create_app, runs
+from scripts import nir4_snapshot
 
 ROOT = jobs.ROOT
 BASE = "http://127.0.0.1"
@@ -141,8 +143,16 @@ class FlowTest(unittest.TestCase):
         self.assertIn("поставлена", self.client.post("/integrity/run", headers=HX).text)
         [check_job] = [j for j in self.queue.jobs() if j["kind"] == "checks"]
         checked = wait(self.queue, check_job["id"])
-        self.assertEqual(checked["state"], "complete", checked["error"])
-        self.assertEqual(self.get("/integrity").count("✓ intact"), len(checks.CHECKS))
+        if os.environ.get(nir4_snapshot.RUNNING):
+            # the run of the suite by scripts/nir4_snapshot.py: the stored snapshot is being replaced and the test of
+            # the snapshot skips, which is not intact (PLAN_REVIEW_FIXES.md, Задача 12); every other check passes
+            statuses = {c["name"]: c["status"] for c in self.queue.checks_result(checked)["checks"]}
+            self.assertEqual(sorted(statuses), sorted(checks.CHECKS))
+            self.assertEqual({n: s for n, s in statuses.items() if n != "snapshot"},
+                             {n: "intact" for n in checks.CHECKS if n != "snapshot"})
+        else:
+            self.assertEqual(checked["state"], "complete", checked["error"])
+            self.assertEqual(self.get("/integrity").count("✓ intact"), len(checks.CHECKS))
         # 6. every page reachable from the main page, and the static files: no external address
         self.no_external_address()
 

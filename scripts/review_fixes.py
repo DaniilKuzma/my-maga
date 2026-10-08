@@ -27,6 +27,10 @@ cache-legacy [--root R] [--register] — Задача 5: the directories of the 
            revisions), the basis of their equivalence with the current code; printed as a plan, with --register — the
            addenda entries cache_legacy (one per directory) and review_fix «prediction_cache_directory». Nothing is
            renamed or moved (decision of the user 08.10.2026).
+documents --task T --reason R — Задача 13 (decision of the user 08.10.2026): after the snapshot the documents and the
+           tests change only with an addenda entry of kind "documents" — one per task, with every document and test it
+           changed (files_sha256) and the number of tests discovered; the test of the snapshot takes the last entry of
+           a path recorded after its checked_at_utc.
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -484,6 +488,72 @@ def cache_legacy(root=ROOT, register=False):
                      for e in plan], "unknown": unknown}
 
 
+# ---- Задача 13: the documents and the tests after the snapshot ----------------------------------------------------
+
+DOCUMENTS_KIND = "documents"
+
+
+def after_snapshot(moment, document=None):
+    """The addenda of the manifest of semester 4 recorded after `moment`, in their order."""
+    from datetime import datetime
+    document = document or load(ROOT / NIR4_MANIFEST)
+    limit = datetime.fromisoformat(moment)
+    return [e for e in document["addenda"] if datetime.fromisoformat(e["recorded_at_utc"]) > limit]
+
+
+def last_recorded(entries):
+    """{path: SHA-256} of the files_sha256 of the entries, the last entry for a path counting."""
+    found = {}
+    for entry in entries:
+        found.update(entry.get("files_sha256") or {})
+    return found
+
+
+def document_files():
+    """{path: (the snapshot, its SHA-256 there)} of the documents and tests the snapshots hold: those of semester 4
+    (documents without its manifest, tests) and the documents of NIR-3 that only its snapshot holds (not its
+    manifest)."""
+    from scripts import nir3_snapshot, nir4_snapshot
+    verification = json.loads(nir4_snapshot.VERIFICATION.read_text(encoding="utf8"))
+    top, archived = verification, verification[nir4_snapshot.ARCHIVE]
+    files = {p: (top, top["files"].get(p)) for p in nir4_snapshot.DOCUMENTS + nir4_snapshot.test_files()
+             if p != nir4_snapshot.MANIFEST}
+    files.update({p: (archived, archived["files"].get(p)) for p in nir3_snapshot.DOCUMENTS
+                  if p not in nir4_snapshot.DOCUMENTS and p != "research/nir3_manifest.json"})
+    return files, top
+
+
+def changed_documents():
+    """({path: current SHA-256} of the documents and tests that differ from their snapshot and from their last entry
+    after it, the number of tests discovered now, the number expected)."""
+    from scripts import nir4_snapshot
+    files, top = document_files()
+    changed = {}
+    for path, (snapshot, stored) in files.items():
+        current = digest((ROOT / path).read_bytes()) if (ROOT / path).is_file() else None
+        expected = last_recorded(after_snapshot(snapshot["checked_at_utc"])).get(path, stored)
+        if current != expected:
+            changed[path] = current
+    entries = [e for e in after_snapshot(top["checked_at_utc"]) if "tests_discovered" in e]
+    expected_tests = entries[-1]["tests_discovered"] if entries else top["tests"].get("discovered")
+    return changed, nir4_snapshot.discovered(), expected_tests
+
+
+def register_documents(task, reason):
+    """One addenda entry of kind "documents" for a task (decision of the user 08.10.2026): the documents and tests it
+    changed after the snapshot, with their SHA-256, and the number of tests discovered; nothing when nothing changed."""
+    changed, count, expected = changed_documents()
+    if any(value is None for value in changed.values()):
+        raise SystemExit(f"documents or tests of the snapshot are missing: {[p for p, v in changed.items() if v is None]}")
+    if not changed and count == expected:
+        return {"registered": False, "changed": {}, "tests_discovered": count}
+    entry = {"kind": DOCUMENTS_KIND, "key": task, "reason": f"{task}: {reason}", "files_sha256": changed,
+             "tests_discovered": count}
+    if nir4_protocol.add_addenda([entry], task) == []:
+        raise SystemExit(f"the addenda already hold the entry of {task}: one entry per task")
+    return {"registered": True, "changed": sorted(changed), "tests_discovered": count}
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(dest="command", required=True)
@@ -502,8 +572,13 @@ def main(argv=None):
     command = commands.add_parser("cache-legacy", help="записи cache_legacy каталогов кэша прежней раскладки")
     command.add_argument("--root", default=str(ROOT), help="корень, в котором искать каталоги кэша")
     command.add_argument("--register", action="store_true", help="записать в addenda (иначе — только план)")
+    command = commands.add_parser("documents", help="запись addenda с документами и тестами, изменёнными после снимка")
+    command.add_argument("--task", required=True, help="задача плана исправлений, например «Задача 14»")
+    command.add_argument("--reason", required=True, help="что изменено в документах и тестах")
     args = cli.parse_args(argv)
-    if args.command == "cache-legacy":
+    if args.command == "documents":
+        print(json.dumps(register_documents(f"{TASK}, {args.task}", args.reason), ensure_ascii=False, indent=1))
+    elif args.command == "cache-legacy":
         print(json.dumps(cache_legacy(Path(args.root), args.register), ensure_ascii=False, indent=1))
     elif args.command == "scan-r1-case":
         document = scan_r1_case(Path(args.output))

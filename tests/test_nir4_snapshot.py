@@ -1,4 +1,5 @@
 """Verification snapshot of semester 4 (PLAN_NIR4.md, Задача 25; scripts/nir4_snapshot.py)."""
+from datetime import datetime
 import json
 import os
 import unittest
@@ -24,10 +25,18 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(set(archived["checks"].values()), {"intact"})
         self.assertTrue(archived["tests"]["ok"])
 
+    def later(self):
+        """The addenda of the manifest of semester 4 recorded after the snapshot, in their order."""
+        manifest = json.loads((snapshot.ROOT / snapshot.MANIFEST).read_text(encoding="utf8"))
+        moment = datetime.fromisoformat(self.document["checked_at_utc"])
+        return [e for e in manifest["addenda"] if datetime.fromisoformat(e["recorded_at_utc"]) > moment]
+
     def test_snapshot_matches_the_files(self):
-        """Tests, the eight checks and the checks with the weights passed; documents, data and results as in the
-        snapshot; a code file as in the snapshot or as a code revision documented in the addenda of the manifest of
-        semester 4 after the snapshot was taken."""
+        """Tests, the eight checks and the checks with the weights passed; every file of the snapshot as in it, or:
+        a code file — as a code revision recorded after the snapshot; a document or a test (PLAN_REVIEW_FIXES.md,
+        Задача 13, decision of the user 08.10.2026) — as the last addenda entry of its path recorded after it
+        (files_sha256); a result written after the snapshot — the same; the manifest of semester 4 — as it was at the
+        snapshot (its addenda cut to the entries until checked_at_utc)."""
         self.written()
         if os.environ.get(snapshot.RUNNING):
             self.skipTest("run by scripts/nir4_snapshot.py: the stored snapshot is being replaced")
@@ -41,38 +50,60 @@ class SnapshotTest(unittest.TestCase):
             self.assertEqual(len(self.document["checks"]), 8)
             self.assertEqual(set(self.document["checks"].values()), {"intact"})
         self.assertEqual(set(self.document["weights"].values()), {"intact"})
-        manifest = json.loads((snapshot.ROOT / "research/nir4_manifest.json").read_text(encoding="utf8"))
         revised, recorded = {}, {}
-        for entry in manifest["addenda"]:
-            if entry["recorded_at_utc"] <= self.document["checked_at_utc"]:
-                continue
+        for entry in self.later():
             if entry.get("kind") == "code_revision":
                 revised.setdefault(entry["path"], set()).add(entry["revised_sha256"])
-            for path, value in (entry.get("files_sha256") or {}).items():
-                recorded.setdefault(path, set()).add(value)
-        code = set(snapshot.code_files())
-        for path in snapshot.code_files() + snapshot.DATA + snapshot.result_files():
-            actual = digest((snapshot.ROOT / path).read_bytes())
-            if path in code and actual != self.document["files"].get(path):
+            recorded.update(entry.get("files_sha256") or {})  # the last entry of a path counts
+        code, files = set(snapshot.code_files()), self.document["files"]
+        documents = set(snapshot.DOCUMENTS) - {snapshot.MANIFEST}
+        tests = set(snapshot.test_files()) | {p for p in files if p.startswith("tests/")}
+        self.assertEqual(snapshot.manifest_at(snapshot.MANIFEST, self.document["checked_at_utc"]),
+                         self.document["manifest_sha256_at_snapshot"], "the manifest of semester 4 until the snapshot")
+        for path in sorted(set(snapshot.code_files()) | documents | tests | set(snapshot.DATA)
+                           | set(snapshot.result_files())):
+            actual = digest((snapshot.ROOT / path).read_bytes()) if (snapshot.ROOT / path).is_file() else None
+            if path in code and actual != files.get(path):
                 self.assertIn(actual, revised.get(path, set()), f"{path}: changed without a documented revision")
-                continue
-            if path not in code and path not in self.document["files"]:
-                # a result written after the snapshot (fixes of the review, PLAN_REVIEW_FIXES.md, Задача 3; decision of
-                # the user 08.10.2026): accepted only by files_sha256 of an addenda entry recorded after the snapshot
-                self.assertIn(actual, recorded.get(path, set()), f"{path}: no addenda entry with this hash")
-                continue
-            self.assertEqual(self.document["files"].get(path), actual, path)
+            elif path in documents or path in tests:
+                self.assertEqual(actual, recorded.get(path, files.get(path)),
+                                 f"{path}: a document or a test changed without its entry (review_fixes.py documents)")
+            elif path not in files:
+                # a result written after the snapshot (PLAN_REVIEW_FIXES.md, Задача 3): by files_sha256 of an entry
+                self.assertEqual(actual, recorded.get(path), f"{path}: no addenda entry with this hash")
+            else:
+                self.assertEqual(files[path], actual, path)
+
+    def test_the_tests_of_the_snapshot(self):
+        """The snapshot counts the tests it ran and the tests unittest discovers; the count now is that of the snapshot,
+        or of the last entry recorded after it (tests_discovered)."""
+        self.written()
+        if os.environ.get(snapshot.RUNNING):
+            self.skipTest("run by scripts/nir4_snapshot.py: the stored snapshot is being replaced")
+        tests = self.document["tests"]
+        self.assertEqual(tests["run"], tests["discovered"])  # a skipped test is run (and counted) by unittest
+        entries = [e for e in self.later() if "tests_discovered" in e]
+        expected = entries[-1]["tests_discovered"] if entries else tests["discovered"]
+        found = snapshot.discovered()  # as the snapshot counts them (tests/ is not a package)
+        self.assertEqual(found, expected, "tests added or removed without an entry (review_fixes.py documents)")
+        self.assertTrue(set(snapshot.test_files()) <= set(self.document["files"]) | set(self.recorded_paths()))
+
+    def recorded_paths(self):
+        return {p for e in self.later() for p in (e.get("files_sha256") or {})}
 
     def test_new_result_files_need_an_entry(self):
-        """A file outside the snapshot is accepted only with the hash an entry recorded after the snapshot gives."""
+        """Entries after the snapshot name files that exist; an entry of documents names only documents and tests; any
+        other entry only files outside the snapshot (a result of the snapshot is checked strictly)."""
         self.written()
-        manifest = json.loads((snapshot.ROOT / "research/nir4_manifest.json").read_text(encoding="utf8"))
-        later = [e for e in manifest["addenda"] if e["recorded_at_utc"] > self.document["checked_at_utc"]
-                 and e.get("files_sha256")]
-        for entry in later:
-            for path, value in entry["files_sha256"].items():
+        documents = set(snapshot.DOCUMENTS) - {snapshot.MANIFEST}
+        for entry in self.later():
+            for path, value in (entry.get("files_sha256") or {}).items():
                 self.assertTrue((snapshot.ROOT / path).is_file(), path)
-                self.assertNotIn(path, self.document["files"], f"{path}: a file of the snapshot is checked strictly")
+                if entry.get("kind") == "documents":
+                    nir3_only = path in nir3_snapshot.DOCUMENTS
+                    self.assertTrue(path in documents or path.startswith("tests/") or nir3_only, path)
+                else:
+                    self.assertNotIn(path, self.document["files"], f"{path}: a file of the snapshot is checked strictly")
 
     def test_key_numbers_are_those_of_the_results(self):
         """As recomputed now; the addenda may only have grown since the snapshot (revisions recorded after it)."""
@@ -99,6 +130,7 @@ class OrderTest(unittest.TestCase):
             seen.update(checks=stored["checks"], after=stored.get("checks_after_write"),
                         variable=os.environ.get(snapshot.CHECKING), phase=stored["phase"])
             return {name: "intact" for name in ("a", "b")}
+        before = os.environ.get(snapshot.CHECKING)  # set when the checks of a real snapshot run this test
         with tempfile.TemporaryDirectory() as folder:
             path = __import__("pathlib").Path(folder) / "verification.json"
             shutil.copyfile(snapshot.VERIFICATION, path)
@@ -109,7 +141,7 @@ class OrderTest(unittest.TestCase):
                 new = snapshot.snapshot()
             stored = json.loads(path.read_text(encoding="utf8"))
         self.assertEqual(seen, {"checks": None, "after": True, "variable": "1", "phase": snapshot.PHASE})
-        self.assertIsNone(os.environ.get(snapshot.CHECKING))
+        self.assertEqual(os.environ.get(snapshot.CHECKING), before)  # restored, not removed
         self.assertEqual((stored["checks"], stored["checks_after_write"]), ({"a": "intact", "b": "intact"}, True))
         self.assertEqual(stored["checked_at_utc"], new["checked_at_utc"])
         for key in ("clean_install", nir3_snapshot.ARCHIVE):

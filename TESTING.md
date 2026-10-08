@@ -463,3 +463,9 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 Задача 11: числа форм и схема настроек — `tests/test_nir4_web_runs.py::PageTest::test_numbers_that_are_not_numbers`, `tests/test_nir4_web_review.py::test_a_move_that_is_not_a_number`, `tests/test_nir4_settings.py::test_numbers_are_finite`.
 
 Задача 12: проверка с ожиданием «OK» не проходит при пропущенных тестах (`tests/test_nir4_web_integrity.py`); `scripts/nir4_snapshot.py write` пишет снимок с `checks: null`, затем запускает восемь проверок — тест снимка проверяет записанный снимок — и пишет снимок ещё раз (`tests/test_nir4_snapshot.py::OrderTest`).
+
+Задача 13: тест снимка сверяет все файлы снимка — код (по `code_revision`), документы и `tests/*.py` (по последней записи `files_sha256` после снимка), данные, результаты, манифест семестра 4 (усечённым хешем `manifest_sha256_at_snapshot`) и число тестов (`tests.discovered`). После снимка изменённые документы и тесты регистрируются одной записью на задачу:
+
+```powershell
+.venv\Scripts\python.exe scripts/review_fixes.py documents --task "Задача N" --reason ЧТО_ИЗМЕНЕНО
+```

@@ -1,6 +1,7 @@
 """Verification snapshot of NIR-3 (PLAN_NIR3.md, Задача 23; scripts/nir3_snapshot.py). Since the snapshot of semester 4
 (PLAN_NIR4.md, Задача 25; scripts/nir4_snapshot.py) it is kept in the history of research/verification.json and is
 checked there."""
+from datetime import datetime
 import json
 import os
 import unittest
@@ -58,6 +59,26 @@ class SnapshotTest(unittest.TestCase):
                 self.assertIn(actual, revised.get(path, set()), f"{path}: changed without a documented revision")
                 continue
             self.assertEqual(self.document["files"][path], actual, path)
+
+    def test_documents_of_nir3(self):
+        """PLAN_REVIEW_FIXES.md, Задача 13: the documents of the snapshot of NIR-3 — its manifest as it was then (the
+        addenda cut to the entries until the snapshot); a document the snapshot of semester 4 holds is checked there;
+        any other as in the snapshot of NIR-3 or as the last entry files_sha256 of the manifest of semester 4 recorded
+        after it."""
+        self.written()
+        moment = datetime.fromisoformat(self.document["checked_at_utc"])
+        later = json.loads((snapshot.ROOT / nir4_snapshot.MANIFEST).read_text(encoding="utf8"))["addenda"]
+        recorded = {}
+        for entry in later:
+            if datetime.fromisoformat(entry["recorded_at_utc"]) > moment:
+                recorded.update(entry.get("files_sha256") or {})
+        for path in snapshot.DOCUMENTS:
+            if path == "research/nir3_manifest.json":
+                self.assertEqual(nir4_snapshot.manifest_at(path, self.document["checked_at_utc"]),
+                                 self.document["files"][path], path)
+            elif path not in nir4_snapshot.DOCUMENTS:
+                actual = digest((snapshot.ROOT / path).read_bytes())
+                self.assertEqual(actual, recorded.get(path, self.document["files"][path]), path)
 
 
 if __name__ == "__main__":
