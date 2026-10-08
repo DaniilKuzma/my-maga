@@ -20,6 +20,31 @@ SOURCE = {"id": "t1", "context": "Итак, Пётр пришёл домой.", 
           "answers": {"text": ["Пётр"], "answer_start": [6]}}
 
 
+COMMAS = {"id": "t3", "context": "Вчера Пётр пришёл в Москву. Потом он работал в Твери.", "question": "Кто пришёл?",
+          "answers": {"text": ["Пётр"], "answer_start": [6]}}
+
+
+def comma_move(sentence_index):
+    """An R1 move of source_group_move that inserts a comma (nir1/families.py::move_source, «A G.» -> «G, A.»): the
+    group «в Москву» of the first sentence or «в Твери» of the second one moves to the start of its sentence."""
+    from nir1 import families
+    from nir1.generator import compact_mapping
+    from scripts import audit_sberquad as engine
+    text = COMMAS["context"]
+    sent_start, begin, end, first = ((0, 18, 26, {"text": "Вчера", "pos": "ADV", "start": 0, "end": 5}),
+                                     (28, 45, 52, {"text": "Потом", "pos": "ADV", "start": 28, "end": 33}))[sentence_index]
+    context, positions, case, punctuation, _ = families.move_source(text, begin, end, sent_start, [first])
+    mapped = engine.transfer_answer(context, positions, 6, "Пётр")
+    return {"move_id": f"comma{sentence_index}", "base": chain.digest(chain.canonical(COMMAS)),
+            "sentence_index": sentence_index, "answer_sentence": sentence_index == 0, "family": "source_group_move",
+            "position": "sentence_start", "group": {"text": text[begin:end], "start": begin, "end": end,
+                                                    "relation": "obl", "token_ids": [0]},
+            "destination_original_offset": sent_start, "context": context, "character_map": compact_mapping(positions),
+            "capitalization_changes": case, "punctuation_changes": punctuation,
+            "answers": {"text": [mapped["text"]], "answer_start": [mapped["start"]]},
+            "decision": {"status": "ALLOW", "reason_codes": []}, "profile_checks": None}
+
+
 def record(sentence=0):
     return {"move_id": "m", "step": 1, "sentence_index": sentence, "status": "ALLOW"}
 
@@ -51,6 +76,24 @@ class ComposeTest(unittest.TestCase):
         self.assertEqual((state.deleted, state.inserted), ({4}, set()))
         self.assertEqual(check_qa_export.validate(state.export()), 1)
         self.assertEqual(state.depth, 3)
+
+    def test_an_inserted_comma_is_carried_by_a_later_step(self):
+        """PLAN_REVIEW_FIXES.md, Задача 16 (REVIEW.md, finding 9): two R1 moves of nir1/families.py::move_source that
+        insert a comma each («A G.» -> «G, A.»); the move of the earlier sentence, applied second, adds a character
+        before the comma of the first step, whose position must move with it (compose: {step[j] for j in inserted})."""
+        first, second = comma_move(0), comma_move(1)
+        self.assertEqual([m["punctuation_changes"] for m in (first, second)],
+                         [[{"change": "inserted", "target_index": 8, "char": ","}],
+                          [{"change": "inserted", "target_index": 35, "char": ","}]])
+        one = chain.apply_r1(chain.State.initial(COMMAS, "synthetic"), second)
+        self.assertEqual(one.inserted, {35})
+        two = chain.apply_r1(one, first)
+        self.assertEqual(two.context, "В Москву, вчера Пётр пришёл. В Твери, потом он работал.")
+        self.assertEqual(two.inserted, {8, 36})
+        exported = two.export()
+        self.assertEqual(check_qa_export.validate(exported), 1)
+        self.assertEqual(exported["punctuation_changes"], [{"change": "inserted", "target_index": 8, "char": ","},
+                                                           {"change": "inserted", "target_index": 36, "char": ","}])
 
     def test_case_changes_are_composed_from_the_map(self):
         state = chain.State.initial(SOURCE, "synthetic")
