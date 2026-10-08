@@ -88,6 +88,32 @@ python scripts/nir4_install_check.py reference
 
 `check` — новое окружение Python при сохранённых кэшах: окружение создаётся заново во временном каталоге (`--workdir` — где), а веса моделей, выгрузка SberQuAD, кэш разборов и модель UDPipe остаются в `.cache/` проекта, и итог записывает, какие из них были (`caches`); на клоне без `.cache/` тесты, которым он нужен, пропускаются (исправления по ревью, Задача 17). Шаги: установка трёх файлов зависимостей, `pip check`, сверка `pip freeze` с закреплениями, тесты новым интерпретатором при скрытой карте (`--tests all|nir4|none`), демонстрационный прогон против эталона; итог — `outputs/nir4/clean_install.json` или файл `--result` (проверка Задачи 25 — `outputs/nir4/handover/clean_install.json`: файл Задачи 20 заморожен протоколом семестра 4); `--keep` оставляет окружение. `reference` — заново снять эталон демонстрационного прогона `nir4/data/demo_reference.json` (после правки кода этапов).
 
+## `scripts/review_fixes.py` — исправления по ревью
+
+```powershell
+python scripts/review_fixes.py revise --path nir3/chain.py --task "Задача 2" --reason ПРИЧИНА
+python scripts/review_fixes.py reference --task "Задача 2"
+python scripts/review_fixes.py reference --task "Задача 4" --line-endings
+python scripts/review_fixes.py scan-r1-case --register
+python scripts/review_fixes.py cache-legacy --register
+python scripts/review_fixes.py documents --task "Задача 13" --reason ЧТО_ИЗМЕНЕНО
+python scripts/review_fixes.py definitions --task "Задача 14" --reason ПРИЧИНА
+python scripts/review_fixes.py reading-recheck --register
+python scripts/review_fixes.py c2-budget --register
+```
+
+Команды плана исправлений по независимому ревью (`REVIEW.md`, `PLAN_REVIEW_FIXES.md`; решения и числа — `research/NIR4.md` §31). Печатают и пишут только пути, хеши и счётчики.
+- `revise` — ревизия замороженного кода: запись `code_revision` во все манифесты, которые замораживают путь (НИР-2, дополнение, НИР-3, семестр 4; файлы `nir4/data/` — в манифест семестра 4). Пути ядра НИР-1 отвергаются.
+- `reference` — после правки кода этапов эталон демонстрационного прогона снимается заново; выходы этапов должны совпасть с прежними байт в байт (иначе прежний эталон возвращается), новый файл регистрируется `revise`. `--line-endings` — сверка выходов `search` и `minimize` построчно (Задача 4).
+- `scan-r1-case` — скан записей на дефект окна хода R1 (Задача 3) → `outputs/nir4/review_fixes/r1_case_scan.json`.
+- `cache-legacy` — каталоги кэша предсказаний прежней раскладки и их записи `cache_legacy`, без которых они не читаются (Задача 5).
+- `documents` — одна запись `addenda` на задачу со всеми документами и тестами, изменёнными после снимка, и числом тестов (Задача 13): без неё тест снимка не принимает изменённый документ.
+- `definitions` — хеши `research/method.md` и `research/NIR2.md` (Задача 14); `scripts/nir4_protocol.py verify` сверяет их с последней записью.
+- `reading-recheck` — вердикты В3–В5 НИР-2 и дополнения и Ц6 НИР-3 исправленным кодом против записанных, без перезаписи (Задача 18) → `outputs/nir4/review_fixes/reading_recheck.json`.
+- `c2-budget` — S3 и S4 при бюджетах протокола по сохранённым поискам НИР-3 (Задача 19) → `outputs/nir4/review_fixes/c2_budget.json`.
+
+`--register` пишет запись `addenda` с `files_sha256` файла результата: тест снимка принимает новый файл в `outputs/nir4/` только по такой записи.
+
 ## Скрипты задач семестра (воспроизведение)
 
 Они воспроизводят измерения семестра на своих данных; на оценочных корпусах — только по своим правилам (`research/NIR4.md`).

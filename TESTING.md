@@ -422,7 +422,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 
 ## Исправления по ревью (08.10.2026)
 
-Находки независимого ревью — `REVIEW.md`, план исправлений — `PLAN_REVIEW_FIXES.md`, решения и числа — `research/NIR4.md` §31, сводка по задачам — `research/PROGRESS_REPORT.md`, раздел «Исправления по ревью». Команды — `scripts/review_fixes.py`, тесты — `tests/test_review_fixes.py`.
+Находки независимого ревью — `REVIEW.md`, план исправлений — `PLAN_REVIEW_FIXES.md`, решения и числа — `research/NIR4.md` §31, сводка по задачам — `research/PROGRESS_REPORT.md`, раздел «Исправления по ревью». Команды — `scripts/review_fixes.py` (все восемь с назначением — `docs/cli.md`, раздел `scripts/review_fixes.py`), тесты — `tests/test_review_fixes.py`; задачи 7–11 (очередь и веб-слой) команд не добавляют — их проверяют тесты, перечисленные ниже.
 
 ```powershell
 # Задача 1: ревизия кода, замороженного несколькими манифестами (НИР-2, дополнение, НИР-3, семестр 4) — одна команда
