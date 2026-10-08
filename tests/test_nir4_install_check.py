@@ -53,6 +53,39 @@ class PinsTest(unittest.TestCase):
                                                         "tests.test_x.A.test_b: CUDA not available"])
 
 
+class CachesTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 17 (REVIEW.md, finding 13): the check is a new Python environment with the caches
+    kept, and its result records which caches were present."""
+
+    def test_the_caches_are_those_of_the_code(self):
+        from nir1.second_parser import DEFAULT_MODEL
+        from nir2 import data, extension, models
+        from nir4 import pipeline, registry
+        from scripts import audit_sberquad as audit
+        caches = {name: (ROOT / directory, file and ROOT / file) for name, (directory, file) in check.CACHES.items()}
+        self.assertEqual(caches["udpipe"], (DEFAULT_MODEL.parent, DEFAULT_MODEL))
+        self.assertEqual(caches["sberquad_audit"], (data.CACHE, data.CACHE / f"train-{audit.REVISION}.parquet"))
+        self.assertEqual(caches["parses"][0], pipeline.PARSE_CACHE)
+        self.assertEqual(caches["weights_nir2"][0], models.CACHE)
+        self.assertEqual(caches["weights_nir4"][0], registry.NEW_CACHE)
+        self.assertEqual(caches["weights_trained"][0], (ROOT / extension.TRAINING["weights_dir"]).parent)
+
+    def test_the_state_of_the_caches(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp)
+            self.assertEqual({s["present"] for s in check.cache_state(project).values()}, {False})  # a clone
+            self.assertEqual({s["entries"] for s in check.cache_state(project).values()}, {0})
+            (project / ".cache/udpipe").mkdir(parents=True)
+            (project / ".cache/udpipe/model.json").write_text("{}", encoding="utf-8")
+            (project / ".cache/parses/abc").mkdir(parents=True)
+            state = check.cache_state(project)
+            self.assertEqual(state["udpipe"], {"path": ".cache/udpipe", "present": False, "entries": 1})  # no model
+            self.assertEqual(state["parses"], {"path": ".cache/parses", "present": True, "entries": 1})
+            (project / check.CACHES["udpipe"][1]).write_bytes(b"model")
+            self.assertTrue(check.cache_state(project)["udpipe"]["present"])
+        self.assertEqual(check.CHECK, "новое окружение Python при сохранённых кэшах")
+
+
 class ReferenceTest(unittest.TestCase):
     def setUp(self):
         self.reference = json.loads((ROOT / check.REFERENCE).read_text(encoding="utf-8"))

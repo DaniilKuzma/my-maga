@@ -13,10 +13,17 @@ import unittest
 from scripts import generate_qa
 from scripts import main_experiment as experiment
 from scripts.audit_sberquad import canonical, digest
+from tests import needs
 
 ROOT = experiment.ROOT
 QA = {"id": 1, "title": "t", "context": "В 1900 году Макс Планк установил закон излучения.",
       "question": "Когда Планк установил закон?", "answers": {"text": ["В 1900 году"], "answer_start": [0]}}
+
+
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (ROOT / ".cache").mkdir(exist_ok=True)
 
 
 class NullLineResumeTest(unittest.TestCase):
@@ -45,6 +52,8 @@ class NullLineResumeTest(unittest.TestCase):
                 generate_qa.load_checkpoints(directory, [QA], "r")
 
 
+# verify hashes the UDPipe model of .cache/udpipe (main_experiment.py::environment), which a clone does not have
+@needs.udpipe
 class VerifyTest(unittest.TestCase):
     def setUp(self):
         self.document = json.loads(experiment.MANIFEST.read_text(encoding="utf8"))

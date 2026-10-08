@@ -9,6 +9,7 @@ import unittest
 from nir2 import models, runner
 from nir3 import adapter
 from scripts import nir3_regression as regression
+from tests import needs
 
 SUMMARY = regression.OUTPUT / "summary.json"
 FILLER = "Погода в тот день была тёплой, и жители долго гуляли по широкой набережной. "
@@ -52,7 +53,7 @@ class RulesTest(unittest.TestCase):
         self.assertEqual(regression.excluded_contexts("xquad_ru", "mdeberta_ctrl"), set())
 
 
-@unittest.skipUnless((models.model_dir("mdeberta_squad2") / "tokenizer.json").exists(), "mdeberta tokenizer missing")
+@needs.need((models.model_dir("mdeberta_squad2") / "tokenizer.json").relative_to(needs.ROOT).as_posix())
 class GeometryTest(unittest.TestCase):
     def test_windows_and_the_part_seen_by_nir2(self):
         tokenizer = regression.tokenizer_of("mdeberta_squad2")

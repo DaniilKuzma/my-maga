@@ -12,6 +12,7 @@ import unittest
 
 from nir3 import chain, profiles
 from scripts import nir3_spaces as spaces
+from tests import needs
 
 HAS_PARSERS = (importlib.util.find_spec("natasha") is not None
                and importlib.util.find_spec("ufal") is not None)
@@ -45,6 +46,7 @@ class SummaryTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
+@needs.udpipe
 class QuestionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

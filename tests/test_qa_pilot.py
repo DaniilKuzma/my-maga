@@ -9,6 +9,7 @@ import unittest
 
 from scripts import qa_pilot as pilot
 from scripts.audit_sberquad import digest
+from tests import needs
 
 ROOT = pilot.ROOT
 HAS_MODEL = (importlib.util.find_spec("torch") is not None and importlib.util.find_spec("transformers") is not None
@@ -47,6 +48,7 @@ class SpanTest(unittest.TestCase):
 
 
 class SourceQuestionsTest(unittest.TestCase):
+    @needs.main_runs
     def test_only_questions_with_an_m2_candidate(self):
         rows = pilot.source_questions()
         self.assertEqual(len({(r["corpus"], r["input_index"]) for r in rows}), len(rows))
@@ -80,7 +82,8 @@ class OriginalsTest(unittest.TestCase):
             self.assertEqual(len(lines), facts["questions"])
             self.assertAlmostEqual(sum(line["em"] for line in lines) / len(lines), facts["em"]["value"], places=4)
 
-    @unittest.skipUnless(HAS_MODEL, "requirements-qa.txt or the pinned model is not installed")
+    @unittest.skipUnless(HAS_MODEL, needs.reason((pilot.MODEL_DIR / "model.safetensors").relative_to(needs.ROOT)
+                                                 .as_posix()) or "requirements-qa.txt is not installed")
     def test_saved_predictions_are_reproduced(self):
         path = pilot.OUTPUT / "originals/xquad.jsonl"
         if not path.exists():
@@ -115,6 +118,7 @@ class ClassMetricsTest(unittest.TestCase):
         self.assertEqual(pilot.read_h1(metrics, {"ci95": [-0.3, -0.1]}), "refuted")
 
 
+@needs.main_runs
 class TestsRunTest(unittest.TestCase):
     """З31: the saved test predictions follow the protocol definitions; the summary is reproduced."""
 
@@ -164,6 +168,7 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(pilot.prior_label(review("QUESTIONABLE", "REVIEW")), "ambiguous")
         self.assertEqual(pilot.prior_label(review("OK", "PLAUSIBLE")), "model_error")
 
+    @needs.main_runs
     def test_packet_key_labels_and_summary(self):
         directory = pilot.REVIEW
         if not (directory / "reviews.json").exists():

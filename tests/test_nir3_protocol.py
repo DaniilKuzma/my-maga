@@ -16,6 +16,7 @@ from scripts import nir3_protocol as protocol
 from scripts import nir3_resources as res
 from scripts.audit_sberquad import canonical, digest
 from tests.test_nir3_search import FakeReader, fake_oracle
+from tests import needs
 
 HAS_NATASHA = importlib.util.find_spec("natasha") is not None
 ROOT = protocol.ROOT
@@ -89,6 +90,7 @@ class FreezeTest(unittest.TestCase):
         self.document = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))
         self.frozen = self.document["frozen"]
 
+    @needs.udpipe
     def test_manifest_is_sealed_and_intact(self):
         self.assertEqual(digest(canonical(self.frozen)), self.document["frozen_sha256"])
         self.assertEqual(self.frozen["protocol_sha256"], digest(protocol.PROTOCOL.read_bytes()))
@@ -118,6 +120,7 @@ class FreezeTest(unittest.TestCase):
         self.assertEqual((choice["depth"], choice["budget_max"], choice["beam"], choice["fraction"]),
                          (p["depth"], max(p["budgets"]), p["strategies"]["S4"]["beam"], p["sample"]["fraction"]))
 
+    @needs.need(needs.EXTENSION_SOURCES_A)
     def test_admission(self):
         corpora = self.frozen["settings"]["protocol"]["corpora"]
         self.assertTrue(all(len(c["models"]) == 5 for c in corpora.values()))
@@ -135,6 +138,7 @@ class FreezeTest(unittest.TestCase):
             path.write_text(json.dumps(document, ensure_ascii=False), encoding="utf8")
             return action(path)
 
+    @needs.udpipe
     def test_code_changes_need_a_documented_revision(self):
         path = "nir3/search.py"
         changed = json.loads(json.dumps(self.document))
@@ -152,6 +156,7 @@ class FreezeTest(unittest.TestCase):
         self.assertIn(f"code changed: {path}", self.with_copy(missing, protocol.verify))
         self.assertNotIn(f"code changed: {path}", self.with_copy(missing, revised))
 
+    @needs.udpipe
     def test_sealed_part_and_addenda(self):
         edited = json.loads(json.dumps(self.document))
         edited["frozen"]["settings"]["protocol"]["depth"] = 3

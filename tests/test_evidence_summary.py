@@ -4,9 +4,11 @@ import unittest
 
 from scripts import audit_sberquad as audit
 from scripts.summarize_evidence import build, method_summary
+from tests import needs
 
 
 class EvidenceTests(unittest.TestCase):
+    @needs.need(needs.QUALITY_RUN)
     def test_saved_summary_reproduces_without_pooling_generators(self):
         actual = build()
         saved = json.loads((audit.ROOT / "outputs/evidence/summary.json").read_text(encoding="utf8"))

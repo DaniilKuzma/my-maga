@@ -10,6 +10,7 @@ from nir1.ext.locality import CODE, LocalityGenerator, agreement_chains, localit
 from nir1.generator import Generator
 from scripts import audit_sberquad as audit
 from scripts.check_qa_export import validate
+from tests import needs
 
 ROOT = audit.ROOT
 FIVE = ("time_group_move", "argument_group_move", "source_group_move", "place_group_move", "adverbial_clause_swap")
@@ -175,6 +176,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
+@needs.need("outputs/locality/fresh/M2/run.jsonl", "outputs/locality/fresh/M2_B/run.jsonl")
 class FreshCheckTest(unittest.TestCase):
     """З29: registered data, runs, selection, reviews and the part (б) summary are reproducible."""
 

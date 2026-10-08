@@ -23,6 +23,7 @@ from fastapi.testclient import TestClient
 from nir4 import checks, jobs
 from nir4.web import create_app, runs
 from scripts import nir4_snapshot
+from tests import needs
 
 ROOT = jobs.ROOT
 BASE = "http://127.0.0.1"
@@ -99,6 +100,7 @@ class FlowTest(unittest.TestCase):
         self.assertIsNotNone(found, pattern)
         return found.group(1).replace("&amp;", "&")
 
+    @needs.udpipe
     def test_from_a_job_to_the_report_and_no_external_address(self):
         # 1. a job from the form of «Прогоны», run to the end by the queue
         submitted = self.client.post("/runs/submit", data=form_data(SETTINGS, "report"), headers=HX)

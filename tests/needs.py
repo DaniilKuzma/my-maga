@@ -1,0 +1,114 @@
+"""Files a test needs that are not in git (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17; decision of the user
+08.10.2026).
+
+A clone of the repository has neither .cache/ (the weights of the models, the pinned SberQuAD download, the UDPipe model,
+the parses) nor the files of outputs/ that .gitignore leaves out (the heavy records of runs: reproducible by their
+scripts, their hashes are recorded in the manifests). One rule for every test: it is skipped only because such a file
+is missing, and the reason names the file and the command that brings it; a missing file of this kind never ends a test
+in FileNotFoundError. A file in git is never a reason to skip (tests/test_needs.py checks that every path named here is
+ignored by git and every command names a script of the project).
+
+Not a test module (tests/test*.py): the tests import it as `from tests import needs`.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+REVISION = "deb870ee29b280657470f2c3851e9b23899fdbc3"  # = scripts/audit_sberquad.py::REVISION (tests/test_needs.py)
+UDPIPE = ".cache/udpipe/russian-syntagrus-ud-2.5-191206.udpipe"  # = nir1/second_parser.py::DEFAULT_MODEL
+UDPIPE_URL = ("https://raw.githubusercontent.com/jwijffels/udpipe.models.ud.2.5/"  # = nir1/second_parser.py::MODEL_URL
+              "17d6bbfb7f138f9ba2cf04692f15d892becf0246/inst/udpipe-ud-2.5-191206/russian-syntagrus-ud-2.5-191206.udpipe")
+SBERQUAD = f".cache/sberquad-audit/train-{REVISION}.parquet"
+SBERQUAD_SHA256 = f".cache/sberquad-audit/train-{REVISION}.sha256"
+
+# what brings a file (a path, or a prefix of the paths): the longest matching prefix counts
+COMMANDS = {
+    UDPIPE: f"curl -L -o {UDPIPE} {UDPIPE_URL} (README.md; the hash is checked when it is opened)",
+    ".cache/sberquad-audit/": "python scripts/audit_sberquad.py --output .cache/audit_pilot.jsonl --report "
+                              ".cache/audit.md (downloads the pinned parquet and its .sha256)",
+    ".cache/sberquad-audit/validation-": "python scripts/nir2_data.py verify (the rebuild downloads the pinned sources "
+                                         "once and checks their hashes)",
+    ".cache/sberquad-audit/test-": "python scripts/nir2_data.py verify (the rebuild downloads the pinned sources once "
+                                   "and checks their hashes)",
+    ".cache/xquad/": "python scripts/nir2_data.py verify (the rebuild downloads the pinned sources once and checks their "
+                     "hashes)",
+    ".cache/parses/": "python scripts/nir3_spaces.py dev (parses of the dev part into the parse cache)",
+    ".cache/qa_model/salti__": "python scripts/qa_pilot.py model (the model of the QA pilot, README.md)",
+    ".cache/qa_model/": "python scripts/nir2_train.py train (GPU; the trained control model)",
+    ".cache/nir4_models/": "python scripts/nir4_protocol.py model --download (the new model of semester 4)",
+    ".cache/nir2_models/": "python scripts/nir2_models.py download",
+    "outputs/main_experiment/": "python scripts/main_experiment.py run sberquad --task З18 and run xquad --task З19 "
+                                "(the runs of the main experiment; their hashes are in the addenda of "
+                                "research/main_experiment_manifest.json)",
+    "outputs/locality/fresh/": "python scripts/locality_experiment.py fresh",
+    "outputs/confirmation/": "python scripts/confirm_parsers.py run",
+    "outputs/parser_evaluation/": "python scripts/evaluate_parsers.py",
+    "outputs/quality/": "python scripts/generate_qa.py outputs/quality/input.jsonl --output outputs/quality/run.jsonl "
+                        "(its identity — outputs/quality/run.manifest.json)",
+    "outputs/nir2/extension/suites/": "python scripts/nir2_extension.py suites",
+    "outputs/nir4/detectors/dev/": "python scripts/nir4_detectors.py dev",
+    "outputs/nir4/detectors/eval/": "python scripts/nir4_detectors.py eval-frame",
+    "outputs/nir3/cache/": "python scripts/nir3_regression.py runs and the runs of scripts/nir3_eval.py (GPU; the "
+                           "prediction cache of NIR-3)",
+}
+
+
+def command_of(path):
+    """The command of the longest prefix of COMMANDS the path starts with."""
+    found = [prefix for prefix in COMMANDS if path.startswith(prefix)]
+    if not found:
+        raise KeyError(f"{path}: no command brings it (tests/needs.py, COMMANDS)")
+    return COMMANDS[max(found, key=len)]
+
+
+def missing(*paths):
+    """The paths (relative to the project) that do not exist."""
+    return [p for p in paths if not (ROOT / p).exists()]
+
+
+def reason(*paths):
+    """«missing (not in git): <files> — <command>», the missing paths grouped by their command."""
+    groups = {}
+    for path in missing(*paths):
+        groups.setdefault(command_of(path), []).append(path)
+    return "; ".join(f"missing (not in git): {', '.join(found)} — {command}" for command, found in groups.items())
+
+
+def need(*paths):
+    """A decorator of a test or a class: skipped while any of the paths is missing."""
+    for path in paths:
+        command_of(path)  # every path has its command
+    return unittest.skipIf(bool(missing(*paths)), reason(*paths))
+
+
+def require(*paths):
+    """In a test, setUp or setUpClass: skip it while any of the paths is missing."""
+    for path in paths:
+        command_of(path)
+    if missing(*paths):
+        raise unittest.SkipTest(reason(*paths))
+
+
+def weights(name):
+    """The files of the weights of a model of the registry of NIR-2 (nir2/models.py), relative to the project."""
+    from nir2 import models
+    recorded = json.loads(models.record_path(name).read_text(encoding="utf8"))["files"]
+    return [(models.model_dir(name) / f).relative_to(ROOT).as_posix() for f in recorded]
+
+
+def main_experiment_runs():
+    """The run files of the main experiment registered in its manifest (addenda of kind "run")."""
+    document = json.loads((ROOT / "research/main_experiment_manifest.json").read_text(encoding="utf8"))
+    return [a["path"] for a in document["addenda"] if a.get("kind") == "run"]
+
+
+udpipe = need(UDPIPE)  # P-strict, the second parser, and environment() of the verifications hash it
+sberquad = need(SBERQUAD, SBERQUAD_SHA256)
+main_runs = need(*main_experiment_runs())
+QUALITY_RUN = "outputs/quality/run.jsonl"
+EXTENSION_SUITE = "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl"
+EXTENSION_SOURCES_A = "outputs/nir2/extension/suites/sberquad_train_free_a/sources.jsonl"

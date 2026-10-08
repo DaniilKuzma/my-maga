@@ -8,6 +8,7 @@ from unittest import mock
 from nir2 import data, extension
 from scripts import nir2_protocol as protocol
 from scripts.audit_sberquad import canonical, digest
+from tests import needs
 
 
 class RulesTest(unittest.TestCase):
@@ -86,6 +87,7 @@ class FreezeTest(unittest.TestCase):
     def setUp(self):
         self.document = json.loads(protocol.EXT_MANIFEST.read_text(encoding="utf8"))
 
+    @needs.udpipe
     def test_sealed_and_intact(self):
         frozen = self.document["frozen"]
         self.assertEqual(digest(canonical(frozen)), self.document["frozen_sha256"])
@@ -110,6 +112,7 @@ class FreezeTest(unittest.TestCase):
                 last = json.loads(copy.read_text(encoding="utf8"))["addenda"][-1]
                 self.assertEqual((last["kind"], last["path"]), ("code_revision", "nir2/extension.py"))
 
+    @needs.udpipe
     def test_a_changed_nir2_manifest_is_reported(self):
         changed = json.loads(json.dumps(self.document))
         changed["frozen"]["nir2_manifest_frozen_sha256"] = "0" * 64
@@ -165,6 +168,7 @@ def _script():
 
 
 @unittest.skipUnless((extension.OUTPUT / "suites/counts.json").exists(), "extension suites not built")
+@needs.need(needs.EXTENSION_SUITE)
 class SuitesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -212,6 +216,7 @@ class SuitesTest(unittest.TestCase):
 
 
 @unittest.skipUnless((extension.OUTPUT / "runs.json").exists(), "extension runs not done")
+@needs.need(needs.EXTENSION_SUITE)
 class RunsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

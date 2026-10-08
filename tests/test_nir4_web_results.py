@@ -22,6 +22,7 @@ from fastapi.testclient import TestClient
 from nir4 import jobs, pipeline, registry, report, reveals, settings
 from nir4.web import create_app, results
 from nir4.web.views import job_view
+from tests import needs
 
 ROOT = jobs.ROOT
 BASE = "http://127.0.0.1"
@@ -41,6 +42,7 @@ def texts_in(page):
            [row["question"] for row in DEMO_ROWS if row["question"] in page]
 
 
+@needs.udpipe
 class ResultsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

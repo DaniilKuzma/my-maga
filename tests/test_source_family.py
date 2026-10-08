@@ -15,6 +15,12 @@ from scripts.generate_qa import fingerprint
 FAMILIES = ("time_group_move", "argument_group_move", "source_group_move")
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (audit.ROOT / ".cache").mkdir(exist_ok=True)
+
+
 def diagnostic_cases():
     document = json.loads((audit.ROOT / "data/diagnostic_cases.json").read_text(encoding="utf8"))
     return [c for c in document["cases"] if c["family"] == "source_group_move"]

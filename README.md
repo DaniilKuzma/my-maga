@@ -25,7 +25,7 @@ python -m venv .venv
 - Python 3.12, только CPU, без обучения.
 - `requirements-lock.txt` — полный закреплённый набор; `requirements-audit.txt` — прямые зависимости.
 - Модель UDPipe для режима `--parser-check subtree` лежит в `.cache/udpipe/`. На другой машине загрузите `MODEL_URL` из `nir1/second_parser.py` в путь `DEFAULT_MODEL`; SHA-256 проверяется при открытии. Модель 45,9 МБ, [условия CC BY-NC-SA](https://ufal.mff.cuni.cz/udpipe/1/models).
-- Проверка чистой установки — `research/verification.json`, раздел `clean_install`; комплекса семестра 4 — `scripts/nir4_install_check.py check`, результат — `outputs/nir4/clean_install.json`.
+- Проверка чистой установки — `research/verification.json`, раздел `clean_install`; комплекса семестра 4 — `scripts/nir4_install_check.py check` (новое окружение Python при сохранённых кэшах: веса моделей, выгрузка SberQuAD, кэш разборов и модель UDPipe остаются в `.cache/`, итог записывает, какие из них были (`caches`); на клоне без `.cache/` тесты, которым он нужен, пропускаются), результат — `outputs/nir4/clean_install.json`.
 - `-X utf8` обязателен: в файлах зависимостей комментарии по-русски в UTF-8, а pip 23.2.1 без режима UTF-8 читает их в кодировке локали Windows (cp1251) и останавливается с `UnicodeDecodeError` (найдено проверкой чистой установки, `scripts/nir4_install_check.py`, Задача 20 семестра 4).
 - Замороженное ядро НИР-1 — тег git `nir1-frozen`. После него в НИР-2 (Задача 9а) исправлены две краевые ошибки ядра (`load_checkpoints` при строке `null`, `jsonl_lines` при U+2028 внутри JSON-строки); патчи записаны в `post_freeze_patches` манифеста главного эксперимента, `main_experiment.py verify` их принимает, демонстрации и ранги 1–100 перегенерированы без изменений записей (`scripts/nir2_patch.py`).
 - Пилот с QA-моделью (З30–З32) требует torch (CPU) и transformers. Они ставятся отдельно и не меняют основное окружение: `.venv/Scripts/python.exe -X utf8 -m pip install -c requirements-lock.txt -r requirements-qa.txt`. Модель загружается командой `python scripts/qa_pilot.py model` (709 МБ, в `.cache/qa_model/`). Без этих пакетов тесты с моделью пропускаются.
@@ -269,7 +269,7 @@ python scripts/nir3_snapshot.py                # тесты, шесть пров
 .venv\Scripts\python.exe -m nir4.web                                      # интерфейс: http://127.0.0.1:8000/
 .venv\Scripts\python.exe scripts/nir4.py run nir4/data/demo_settings.json   # тот же прогон из командной строки
 .venv\Scripts\python.exe scripts/nir4.py checks                            # шесть проверок НИР-1–3, тест снимка и сверка протокола семестра 4
-.venv\Scripts\python.exe scripts/nir4_install_check.py check               # установка с нуля и сверка
+.venv\Scripts\python.exe scripts/nir4_install_check.py check               # новое окружение Python при сохранённых кэшах и сверка
 .venv\Scripts\python.exe scripts/nir4_snapshot.py write                     # снимок проверки -> research/verification.json (≈ 25 мин)
 ```
 
@@ -279,7 +279,7 @@ python scripts/nir3_snapshot.py                # тесты, шесть пров
 - три детектора риска для крупнейших классов брака разбора НИР-3 по правилу, записанному до приёмки, не приняты (доля дефектных среди помеченных ниже 0,5), остались опцией `generator.guards`; профиль по умолчанию — P-strict (§17);
 - минимизация с повторным выводом подцепочек R2 (§18; уточнение к Ц4 — в сноске к таблице НИР-3 выше);
 - локальный веб-интерфейс: очередь задач, «Прогоны», «Результаты», «Разбор», «Целостность» (§19–23);
-- проверка чистой установки (§24);
+- проверка установки — новое окружение Python при сохранённых кэшах `.cache/` (§24);
 - проверка комплекса по замороженному протоколу на новой модели `xlmr_base_squad2` (`deepset/xlm-roberta-base-squad2`), четыре прогона через веб-интерфейс и разбор 77 минимальных цепочек (§26–28):
   - П4 — подтверждено: прогон через интерфейс и его двойник командной строки дали одни записи пяти этапов;
   - П1 — не подтверждено: доля ложных тревог у P-strict 0,152, у P-base 0,227, разность −0,076 [−0,188; 0,009];

@@ -9,6 +9,7 @@ from scripts.audit_sberquad import (
     ROOT, REVISION, attach_review, canonical, decisions, digest, initial_word_case, move_with_map,
     select_rows, source_disposition, temporal_group, transfer_answer, validate_answer,
 )
+from tests import needs
 
 
 def segments(text):
@@ -226,8 +227,7 @@ class SavedCorpusIntegrity(unittest.TestCase):
 
     def test_pinned_source_records_preserved_exactly(self):
         cache = ROOT / f".cache/sberquad-audit/train-{REVISION}.parquet"
-        if not cache.exists():
-            self.skipTest("Pinned download not cached")
+        needs.require(needs.SBERQUAD)
         import pyarrow.parquet as pq
         rows = pq.read_table(cache).to_pylist()
         selected, _ = select_rows(rows, 50)

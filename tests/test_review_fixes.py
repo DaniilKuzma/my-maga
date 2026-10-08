@@ -9,6 +9,7 @@ import unittest
 
 from scripts import review_fixes
 from scripts.audit_sberquad import digest
+from tests import needs
 
 ROOT = review_fixes.ROOT
 NIR4, NIR2, EXTENSION, NIR3 = review_fixes.MANIFESTS
@@ -171,8 +172,7 @@ class CacheLegacyPlanTest(unittest.TestCase):
         import shutil
         sources = ["outputs/nir3/cache/xlmr_large_sberquad/2ddc82556bed99b3",
                    "outputs/nir3/cache/xlmr_large_sberquad/e40d4799afa9698b"]
-        if not all((ROOT / s).is_dir() for s in sources):
-            self.skipTest("the caches of NIR-3 are not in this checkout")
+        needs.require(*sources)
         with tempfile.TemporaryDirectory() as temp:
             for source in sources:
                 shutil.copytree(ROOT / source, Path(temp) / source)  # copy2: the dates of the chunks are kept

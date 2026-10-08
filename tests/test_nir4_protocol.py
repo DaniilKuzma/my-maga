@@ -13,6 +13,7 @@ from nir2 import models
 from nir4 import registry, settings
 from scripts import nir4_protocol as protocol
 from scripts.audit_sberquad import canonical, digest
+from tests import needs
 
 ROOT = protocol.ROOT
 MODEL = protocol.MODEL
@@ -46,6 +47,7 @@ class ManifestTest(unittest.TestCase):
     def setUpClass(cls):
         cls.document = load(protocol.MANIFEST)
 
+    @needs.udpipe
     def test_frozen_and_intact(self):
         self.assertEqual(self.document["schema"], "nir4_manifest")
         self.assertEqual(digest(canonical(self.document["frozen"])), self.document["frozen_sha256"])
@@ -69,6 +71,7 @@ class ManifestTest(unittest.TestCase):
         self.assertEqual(sorted(frozen["manifests"]), sorted(protocol.EARLIER_MANIFESTS))
         self.assertEqual(frozen["settings"]["protocol"]["review"]["new_labels_limit"], 300)
 
+    @needs.udpipe
     def test_changes_are_found_and_revisions_accepted(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "manifest.json"
@@ -212,6 +215,7 @@ class DefinitionsTest(unittest.TestCase):
     """PLAN_REVIEW_FIXES.md, Задача 14 (REVIEW.md, finding 8): the definitions under the hash of the last entry
     «definitions»; a change is found by verify."""
 
+    @needs.udpipe
     def test_definitions_under_their_hash(self):
         document = load(protocol.MANIFEST)
         entries = [e for e in document["addenda"] if e.get("kind") == protocol.DEFINITIONS_KIND]
@@ -388,6 +392,7 @@ class BasisTest(unittest.TestCase):
 class RunsTest(unittest.TestCase):
     """Задача 23: the twins and the registration of the runs."""
 
+    @needs.udpipe
     def test_twins_on_the_demonstration_corpus(self):
         same_root, other_root = protocol.demo_twins()
         self.assertEqual(same_root, {"generate": [], "test": ["test/suite.json", "test/suite.jsonl"], "search": [],

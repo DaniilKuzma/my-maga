@@ -10,6 +10,7 @@ from nir1.second_parser import DEFAULT_MODEL, compare_group
 from nir1.udpipe_adapter import UDPipeParser
 from scripts import audit_sberquad as audit
 from scripts.evaluate_parsers import filtered_decision, load_prefix, method_candidates, review_key
+from tests import needs
 
 
 class AgreementTests(unittest.TestCase):
@@ -24,7 +25,7 @@ class AgreementTests(unittest.TestCase):
             self.assertEqual(candidate, original)
 
 
-@unittest.skipUnless(DEFAULT_MODEL.exists(), "Optional UDPipe model is not installed")
+@needs.udpipe
 class AdapterTests(unittest.TestCase):
     def test_uses_no_natasha_morphology_or_dependencies_and_preserves_boundaries(self):
         with patch("natasha.NewsMorphTagger", side_effect=AssertionError("Natasha morphology used")), \
@@ -43,6 +44,7 @@ class AdapterTests(unittest.TestCase):
             self.assertEqual(record["input_check"]["sentence_index"], 1)
 
 
+@needs.need("outputs/parser_evaluation/run.jsonl")
 class FreshCorpusEvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

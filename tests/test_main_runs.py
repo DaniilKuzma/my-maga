@@ -7,6 +7,7 @@ import unittest
 
 from scripts import main_experiment as experiment
 from scripts.audit_sberquad import digest
+from tests import needs
 
 ROOT = experiment.ROOT
 
@@ -25,6 +26,7 @@ class MainRunsTest(unittest.TestCase):
             methods = [r["method"] for r in self.runs if r["corpus"] == corpus]
             self.assertEqual(sorted(methods), sorted(experiment.METHODS), corpus)
 
+    @needs.main_runs
     def test_runs_are_intact_frozen_complete_and_certified(self):
         for run in self.runs:
             label = f"{run['corpus']} {run['method']}"
@@ -44,6 +46,7 @@ class MainRunsTest(unittest.TestCase):
             self.assertEqual(run["checker"]["cli_exit_code"], 0, label)
             self.assertEqual(run["checker"]["records"], run["statistics"]["candidate_states"].get("ALLOW", 0), label)
 
+    @needs.main_runs
     def test_recorded_statistics_are_recomputed(self):
         for run in self.runs:
             self.assertEqual(experiment.run_statistics(ROOT / run["path"]), run["statistics"],

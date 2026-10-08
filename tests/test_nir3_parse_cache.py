@@ -18,6 +18,7 @@ from nir3 import moves as mv, parse_cache
 from scripts import audit_sberquad as engine
 from scripts import nir3_parse_cache as script
 from scripts import nir3_spaces as spaces
+from tests import needs
 
 FINGERPRINT = "c" * 64
 TEXTS = ["Москва — столица России. В ней живёт больше двенадцати миллионов человек.",
@@ -186,6 +187,8 @@ class SavedTest(unittest.TestCase):
         self.assertGreater(first["migrated"], 0)
         self.assertEqual(first["unreadable"] + first["invalid"], 0)
         self.assertGreater(first["ratio"], 1)
+        # the parses of this environment lie in .cache/parses, which a clone does not have
+        needs.require((mv.PARSE_CACHE / first["fingerprint"][:16]).relative_to(needs.ROOT).as_posix())
         cache = parse_cache.CompressedParseCache(mv.PARSE_CACHE, first["fingerprint"])
         parser = engine.Parser()
         rows = spaces.rows_of(spaces.DEV)[:5]

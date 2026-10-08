@@ -17,6 +17,7 @@ from nir4.detectors import Context, coordination as cd, group_integrity as gi, p
 from nir4.pipeline import code_hashes
 from scripts import nir4_detectors as script
 from scripts.audit_sberquad import digest
+from tests import needs
 
 HAS_PARSERS = (importlib.util.find_spec("natasha") is not None
                and importlib.util.find_spec("ufal") is not None)
@@ -433,6 +434,7 @@ class ApplyTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
+@needs.udpipe
 class RealParsersTest(unittest.TestCase):
     """Two artificial sentences on the parsers of the generator and of P-strict."""
 
@@ -472,6 +474,7 @@ class RealParsersTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
+@needs.udpipe
 class PipelineOptionTest(unittest.TestCase):
     """generator.guards of the pipeline: the detectors mark the moves of S(D) after the profile (Задача 13)."""
 
@@ -505,6 +508,7 @@ class PipelineOptionTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
+@needs.udpipe
 class TestStageGuardsTest(unittest.TestCase):
     """generator.guards on the stage test (Задача 14): the tests of the generator ALLOW → DEFER as the moves of S(D)."""
 
@@ -611,8 +615,7 @@ class AcceptanceTest(unittest.TestCase):
         self.assertFalse({i["context_cluster"] for i in self.key["items"]} & (nir2 | nir3))
 
     def test_halves_are_rebuilt_from_the_frame(self):
-        if not script.layer_path(script.EVAL).exists():
-            self.skipTest("run scripts/nir4_detectors.py eval-frame (the records are not in git)")
+        needs.require(script.layer_path(script.EVAL).relative_to(needs.ROOT).as_posix())
         document, records, _ = script.eval_frame()
         self.assertEqual(document["records"]["sha256"], self.key["frame"]["records_sha256"])
         halves, frame = script.select_halves(records, tuple(self.key["detectors"]))
@@ -653,8 +656,7 @@ class SavedCountersTest(unittest.TestCase):
         self.assertEqual(document["corpus_sha256"], digest(script.DEV_FILE.read_bytes()))
         counts = document["counts"]
         self.assertEqual((counts["questions"], counts["layer1_states"]), (773, 590))
-        if not script.LAYER.exists():
-            self.skipTest("run scripts/nir4_detectors.py dev (the records are not in git)")
+        needs.require(script.LAYER.relative_to(needs.ROOT).as_posix())
         self.assertEqual(digest(script.LAYER.read_bytes()), document["records"]["sha256"])
         records = script.read_jsonl(script.LAYER)
         self.assertEqual(script.dev_summary(records, tuple(document["detectors"])), counts)

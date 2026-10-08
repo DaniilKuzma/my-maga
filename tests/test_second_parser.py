@@ -5,6 +5,7 @@ from pathlib import Path
 
 from nir1.second_parser import SecondParser, decode_conllu, tree_valid, compare_group, DEFAULT_MODEL
 from scripts import audit_sberquad as audit
+from tests import needs
 
 
 class AlignmentTests(unittest.TestCase):
@@ -34,7 +35,7 @@ class AlignmentTests(unittest.TestCase):
             decode_conllu(self.conllu.replace("\t1\tdiscourse", "\t3\tdiscourse"), self.tokens)
 
 
-@unittest.skipUnless(DEFAULT_MODEL.exists(), "Optional UDPipe model is not installed")
+@needs.udpipe
 class ModelTests(unittest.TestCase):
     def test_repeated_diagnostic_parse_reproduces_every_saved_tree(self):
         parser = SecondParser()

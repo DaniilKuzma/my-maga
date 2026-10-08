@@ -4,6 +4,9 @@ import unittest
 from nir1.generator import Generator
 from nir1.quality import common_readings, inspect_candidate
 from scripts import audit_sberquad as audit
+from tests import needs
+
+AUDIT_PARQUET = audit.ROOT / needs.SBERQUAD
 
 
 class QualityTests(unittest.TestCase):
@@ -65,11 +68,13 @@ class QualityTests(unittest.TestCase):
 
 
 class SavedQualityExperiment(unittest.TestCase):
+    @needs.sberquad
+    @needs.need(needs.QUALITY_RUN)
     def test_exact_fresh_fifty_and_unchanged_texts_after_checks(self):
         import pyarrow.parquet as pq
         directory = audit.ROOT / "outputs/quality"
         records = [json.loads(s) for s in (directory / "run.jsonl").read_text(encoding="utf8").splitlines()]
-        rows = pq.read_table(audit.ROOT / f".cache/sberquad-audit/train-{audit.REVISION}.parquet").to_pylist()
+        rows = pq.read_table(AUDIT_PARQUET).to_pylist()
         selected, _ = audit.select_rows(rows, 250)
         self.assertEqual([r["source"] for r in records], selected[200:250])
         for r in records:
@@ -81,6 +86,7 @@ class SavedQualityExperiment(unittest.TestCase):
                 if c["decision"]["status"] == "ALLOW":
                     self.assertEqual(c["context"][c["answer"]["start"]:c["answer"]["end"]], c["answer"]["text"])
 
+    @needs.need(needs.QUALITY_RUN)
     def test_manifest_and_reviews_match_saved_results(self):
         directory = audit.ROOT / "outputs/quality"
         selection = json.loads((directory / "selection.json").read_text(encoding="utf8"))

@@ -15,6 +15,12 @@ from scripts.generate_qa import iter_checkpoints, load_checkpoints, save_views
 ROOT = audit.ROOT
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (ROOT / ".cache").mkdir(exist_ok=True)
+
+
 def legacy_read_sources(path, input_format="auto"):
     """read_sources before З14 (whole file in memory), kept here as the reference behaviour."""
     if input_format == "auto":

@@ -21,6 +21,7 @@ from markupsafe import escape
 
 from nir4 import jobs, pipeline, registry, report, reveals, review, settings
 from nir4.web import create_app, results, review as web_review
+from tests import needs
 
 BASE = "http://127.0.0.1"
 HX = {"HX-Request": "true"}
@@ -37,6 +38,7 @@ class FakeProcess:
         return None
 
 
+@needs.udpipe
 class ReviewTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

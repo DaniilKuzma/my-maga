@@ -12,6 +12,12 @@ from scripts import audit_sberquad as audit
 from scripts.generate_qa import fingerprint
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (audit.ROOT / ".cache").mkdir(exist_ok=True)
+
+
 def corpus_source(source_id):
     for name in ["sberquad_pilot.jsonl", "sberquad_validation.jsonl"]:
         for line in (audit.ROOT / "data" / name).read_text(encoding="utf8").splitlines():

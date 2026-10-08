@@ -17,7 +17,7 @@ python -m venv .venv
 
 `-X utf8` обязателен: в файлах зависимостей комментарии по-русски, и без режима UTF-8 pip читает их в кодировке Windows и останавливается. Веса моделей скачиваются командой `python scripts/nir2_models.py download` (в `.cache/nir2_models/`, хеши сверяются).
 
-Проверить, что всё ставится с нуля и работает:
+Проверить, что всё ставится в новое окружение Python и работает (кэши `.cache/` — веса, выгрузка SberQuAD, разборы, модель UDPipe — при этом сохраняются):
 
 ```powershell
 .venv\Scripts\python.exe scripts/nir4_install_check.py check

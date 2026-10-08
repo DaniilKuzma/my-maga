@@ -13,6 +13,7 @@ import unittest
 
 from nir2 import models, oracle, runner
 from scripts.audit_sberquad import canonical, digest
+from tests import needs
 
 ROOT = runner.ROOT
 
@@ -258,11 +259,12 @@ class AdmissionTest(unittest.TestCase):
             runner.admitted("mbert_squad1", "sberquad_train")
 
 
+# the weights lie in .cache/, which a clone does not have: missing files are a skip, not FileNotFoundError
 MBERT = (importlib.util.find_spec("torch") is not None and models.record_path("mbert_squad1").exists()
-         and not models.verify_files("mbert_squad1"))
+         and not needs.missing(*needs.weights("mbert_squad1")) and not models.verify_files("mbert_squad1"))
 
 
-@unittest.skipUnless(MBERT, "mBERT not downloaded")
+@unittest.skipUnless(MBERT, needs.reason(*needs.weights("mbert_squad1")) or "mBERT not downloaded")
 class CliTest(unittest.TestCase):
     def test_cli_run_on_three_pilot_sources_matches_the_pilot(self):
         from scripts import qa_pilot as pilot

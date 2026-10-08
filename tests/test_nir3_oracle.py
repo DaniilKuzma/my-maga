@@ -12,12 +12,15 @@ from pathlib import Path
 
 from nir2 import models
 from nir3 import oracle, signal
+from tests import needs
 
 HAS_TORCH = importlib.util.find_spec("torch") is not None and importlib.util.find_spec("transformers") is not None
 
 
 def ready(name):
-    return HAS_TORCH and models.record_path(name).exists() and not models.verify_files(name)
+    # the weights lie in .cache/, which a clone does not have: missing files are a skip, not FileNotFoundError
+    return (HAS_TORCH and models.record_path(name).exists() and not needs.missing(*needs.weights(name))
+            and not models.verify_files(name))
 
 
 CONTEXT = "Пушкин родился в 1799 году в Москве"
@@ -148,7 +151,6 @@ class OracleTest(unittest.TestCase):
         self.assertEqual(session.queried_sha256(), oracle.digest(oracle.canonical(["s0", "s1", "s2"])))
 
 
-@unittest.skipUnless(ready("mbert_squad1"), "mBERT not downloaded")
 class CacheDirectoryTest(unittest.TestCase):
     """PLAN_REVIEW_FIXES.md, Задача 5: the hash of the adapter code is a part of the directory of the oracle cache, not
     of the key; the directory of the former layout (the identity alone) is read only by its entry cache_legacy."""
@@ -180,6 +182,8 @@ class CacheDirectoryTest(unittest.TestCase):
             self.assertEqual((registered.calls, registered.legacy["status"]), (0, "read"))
 
 
+# placed above CacheDirectoryTest by Задача 5 by mistake (found by the run on a clone, Задача 17)
+@unittest.skipUnless(ready("mbert_squad1"), needs.reason(*needs.weights("mbert_squad1")) or "mBERT not downloaded")
 class RealModelTest(unittest.TestCase):
     def test_signal_agrees_with_the_answers(self):
         from nir2 import oracle as nir2_oracle

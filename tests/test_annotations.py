@@ -17,6 +17,12 @@ from scripts.generate_qa import save_views
 TEXT = "Карл Линней родился в 1707 году. Карл Линней жил в Швеции."
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (audit.ROOT / ".cache").mkdir(exist_ok=True)
+
+
 def source():
     return {"id": "same-id", "context": TEXT, "question": "Кто родился в 1707 году?",
             "answers": {"text": ["Карл Линней", "Карл Линней", "Линней", "Карл Линней"],

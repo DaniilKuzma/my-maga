@@ -19,6 +19,7 @@ from unittest import mock
 from nir3 import oracle as nir3_oracle
 from nir4 import pipeline, registry, report, settings
 from scripts import nir4 as cli
+from tests import needs
 
 HAS_ENGINES = importlib.util.find_spec("natasha") is not None and importlib.util.find_spec("ufal") is not None
 DEMO = registry.ROOT / "nir4/data/demo_settings.json"
@@ -32,6 +33,7 @@ def call(argv, root):
 
 
 @unittest.skipUnless(HAS_ENGINES, "natasha or ufal.udpipe not installed")
+@needs.udpipe
 class CommandLineTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -127,6 +129,7 @@ class CommandLineTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_ENGINES, "natasha or ufal.udpipe not installed")
+@needs.udpipe
 class RelativeRootTest(unittest.TestCase):
     """Задача 23: a relative --root is made absolute. The stages work in the root (chdir), so before the fix the
     prediction cache of a run went to <root>/<root>/outputs/nir4/cache and a twin did not find the copied answers."""
@@ -267,6 +270,7 @@ class GpuTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_ENGINES, "natasha or ufal.udpipe not installed")
+@needs.udpipe
 class CardOnlyBeforeLoadingTest(unittest.TestCase):
     def test_the_card_is_checked_only_when_a_model_is_loaded(self):
         calls = []

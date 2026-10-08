@@ -6,6 +6,12 @@ import unittest
 from scripts.measure_resources import ROOT, median, run_measured
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (ROOT / ".cache").mkdir(exist_ok=True)
+
+
 class MeasureResourcesTest(unittest.TestCase):
     def test_peak_is_reported_by_the_real_interpreter(self):
         # A venv python.exe on Windows is a launcher; its own peak (a few MB) would hide the models.

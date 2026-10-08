@@ -10,6 +10,13 @@ from unittest.mock import Mock, patch
 from nir1.generator import Generator
 from scripts import audit_sberquad as audit
 from scripts.generate_qa import fingerprint
+from tests import needs
+
+
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (audit.ROOT / ".cache").mkdir(exist_ok=True)
 
 
 def saved_records():
@@ -17,6 +24,7 @@ def saved_records():
 
 
 class ParserCheckTests(unittest.TestCase):
+    @needs.need("outputs/confirmation/run.jsonl")
     def test_filter_replays_every_saved_candidate_without_mutating_text_or_mapping(self):
         count = 0
         for record in saved_records():
@@ -55,6 +63,8 @@ class ParserCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Generator(parser_check="attachment")
 
+    # the fingerprint of the checked mode hashes the UDPipe model of .cache/udpipe, which a clone does not have
+    @needs.udpipe
     def test_optional_model_is_fingerprinted_and_required_only_when_selected(self):
         source = audit.ROOT / "data/generator_demo.jsonl"
         baseline = fingerprint(source, [])
@@ -66,6 +76,7 @@ class ParserCheckTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "model missing"):
                 fingerprint(source, [], "subtree")
 
+    @needs.need("outputs/confirmation/run.jsonl")
     def test_real_parser_integration_matches_frozen_cases(self):
         generator = Generator(parser_check="subtree")
         for record in saved_records():
@@ -81,6 +92,7 @@ class ParserCheckTests(unittest.TestCase):
                 for field in ["context", "answer", "character_map"]:
                     self.assertEqual(new[field], old[field])
 
+    @needs.need("outputs/confirmation/run.jsonl")
     def test_cli_resume_export_and_mode_change(self):
         records = saved_records()
         rejected = next(r["source"] for r in records if r["source"]["id"] == 18754)

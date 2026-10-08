@@ -6,8 +6,10 @@ from scripts import audit_sberquad as audit
 from scripts import main_experiment as experiment
 from scripts import review_selection as selection
 from scripts.audit_sberquad import canonical, digest
+from tests import needs
 
 ROOT = audit.ROOT
+AUDIT_SHA256 = ROOT / needs.SBERQUAD_SHA256
 
 
 class FreezeTest(unittest.TestCase):
@@ -16,6 +18,8 @@ class FreezeTest(unittest.TestCase):
         cls.document = json.loads(experiment.MANIFEST.read_text(encoding="utf8"))
         cls.frozen = cls.document["frozen"]
 
+    # verify hashes the UDPipe model of .cache/udpipe (main_experiment.py::environment), which a clone does not have
+    @needs.udpipe
     def test_code_environment_models_and_protocol_are_unchanged(self):
         self.assertEqual(experiment.verify(), [])
 
@@ -28,14 +32,16 @@ class FreezeTest(unittest.TestCase):
         for method, spec in self.frozen["methods"].items():
             self.assertEqual(spec["arguments"], experiment.METHODS[method])
         self.assertEqual(self.frozen["data"]["sberquad"]["ranks"], [501, 1500])
-        self.assertEqual(self.frozen["data"]["sberquad"]["sha256"],
-                         (ROOT / f".cache/sberquad-audit/train-{audit.REVISION}.sha256").read_text().strip())
         self.assertEqual(self.frozen["data"]["xquad"]["revision"], "51adfef1c1287aab1d2d91b5bead9bcfb9c68583")
         review = self.frozen["review"]
         self.assertEqual((review["seed"], review["main_size"], review["stratum_caps"], review["control_sizes"]),
                          (selection.SEED, selection.MAIN_SIZE, selection.STRATUM_CAPS, selection.CONTROL_SIZES))
         self.assertFalse(review["independent"])
         self.assertIn("scripts/review_selection.py", self.frozen["code_sha256"])
+
+    @needs.sberquad
+    def test_the_frozen_corpus_is_the_cached_download(self):
+        self.assertEqual(self.frozen["data"]["sberquad"]["sha256"], AUDIT_SHA256.read_text().strip())
 
     def test_protocol_states_the_frozen_settings(self):
         text = experiment.PROTOCOL.read_text(encoding="utf8")

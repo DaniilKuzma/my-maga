@@ -15,6 +15,7 @@ import unittest
 from pathlib import Path
 
 from nir4 import jobs, pipeline, settings
+from tests import needs
 
 ROOT = jobs.ROOT
 DEMO = json.loads((ROOT / "nir4/data/demo_settings.json").read_text(encoding="utf-8"))
@@ -389,6 +390,7 @@ class RealProcessTest(unittest.TestCase):
         self.assertEqual(json.loads((self.root / "outputs/nir4/runs/demo/test/stage.json").read_text(
             encoding="utf-8"))["status"], "complete")
 
+    @needs.udpipe
     def test_stop_and_resume_continue_from_the_checkpoints(self):
         job = self.queue.submit(DEMO, until="minimize")
         self.queue.tick()

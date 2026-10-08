@@ -10,6 +10,12 @@ from scripts import review_selection as rs
 PACKET_FIELDS = {"item", "context", "question", "answers", "new_context", "new_answers"}
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (audit.ROOT / ".cache").mkdir(exist_ok=True)
+
+
 def summary(status, family="time_group_move", cluster="c0"):
     return {"status": status, "derivations": 1, "reason_codes": [], "family": family, "position": "sentence_start",
             "context_cluster": cluster, "source_id": 1, "input_index": 0,

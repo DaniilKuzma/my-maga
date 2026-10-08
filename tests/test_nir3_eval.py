@@ -14,11 +14,13 @@ from unittest import mock
 from nir3 import search
 from scripts import nir3_eval as ev
 from scripts.audit_sberquad import digest
+from tests import needs
 
 HAS_NATASHA = importlib.util.find_spec("natasha") is not None
 
 
 @unittest.skipUnless(HAS_NATASHA, "natasha not installed")
+@needs.udpipe
 class QuestionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -72,6 +74,7 @@ class QuestionTest(unittest.TestCase):
 
 @unittest.skipUnless(HAS_NATASHA, "natasha not installed")
 class RunsTest(unittest.TestCase):
+    @needs.udpipe
     def test_stored_spaces_give_the_runs_of_built_spaces(self):
         from collections import Counter
         from pathlib import Path
@@ -109,6 +112,7 @@ class RunsTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):  # a space unlike Задача 17 stops the build
                 ev.build_question(("sberquad_val_dev", 0, rows[0], changed))
 
+    @needs.udpipe
     def test_minimization_of_a_question(self):
         from collections import Counter
         from pathlib import Path
@@ -223,6 +227,7 @@ SAVED = ev.OUTPUT / "spaces"
 
 @unittest.skipUnless(all((SAVED / f"{c}.json").exists() for c in ev.ORDER), "run scripts/nir3_eval.py spaces")
 class SavedTest(unittest.TestCase):
+    @needs.need(needs.EXTENSION_SOURCES_A)
     def test_saved_spaces(self):
         for corpus in ev.ORDER:
             summary = json.loads((SAVED / f"{corpus}.json").read_text(encoding="utf8"))

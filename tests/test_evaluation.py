@@ -6,6 +6,9 @@ from scripts import audit_sberquad as audit
 from scripts.generate_qa import fingerprint
 from scripts import evaluate_generator as evaluation
 from scripts.prepare_review import build_packet
+from tests import needs
+
+AUDIT_PARQUET = audit.ROOT / needs.SBERQUAD
 
 
 class HoldoutIntegrity(unittest.TestCase):
@@ -13,9 +16,10 @@ class HoldoutIntegrity(unittest.TestCase):
     def setUpClass(cls):
         cls.records = [json.loads(s) for s in evaluation.OUTPUT.read_text(encoding="utf8").splitlines()]
 
+    @needs.sberquad
     def test_sample_is_exact_next_fifty_with_original_annotations(self):
         import pyarrow.parquet as pq
-        rows = pq.read_table(audit.ROOT / f".cache/sberquad-audit/train-{audit.REVISION}.parquet").to_pylist()
+        rows = pq.read_table(AUDIT_PARQUET).to_pylist()
         selected, _ = audit.select_rows(rows, 150)
         self.assertEqual([r["source"] for r in self.records], selected[100:150])
         self.assertEqual(len(self.records), 50)

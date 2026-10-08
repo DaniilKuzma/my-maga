@@ -11,6 +11,7 @@ import unittest
 from unittest import mock
 
 from scripts import nir3_eval as ev
+from tests import needs
 
 HAS_NATASHA = importlib.util.find_spec("natasha") is not None
 
@@ -82,6 +83,7 @@ class ReviewTest(unittest.TestCase):
 
 @unittest.skipUnless(HAS_NATASHA, "natasha not installed")
 class PacketTest(unittest.TestCase):
+    @needs.udpipe
     def test_view_of_a_minimal_chain(self):
         from collections import Counter
         from tests.test_nir3_search import FakeReader, fake_oracle

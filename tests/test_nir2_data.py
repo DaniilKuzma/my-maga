@@ -8,6 +8,7 @@ import unittest
 from nir1.inputs import iter_sources
 from nir2 import data
 from scripts.audit_sberquad import digest
+from tests import needs
 
 ROOT = data.ROOT
 
@@ -92,8 +93,8 @@ class DataFilesTest(unittest.TestCase):
             self.assertEqual(len(row["answers"]["text"]), len(row["answers"]["answer_start"]))
 
 
-@unittest.skipUnless(data.MANIFEST.exists() and all(s["path"].exists() for s in data.sources().values()),
-                     "pinned sources not cached")
+@unittest.skipUnless(data.MANIFEST.exists(), "NIR-2 data not built (python scripts/nir2_data.py build)")
+@needs.need(*(s["path"].relative_to(needs.ROOT).as_posix() for s in data.sources().values()))
 class RebuildTest(unittest.TestCase):
     def test_rebuild_from_pinned_sources_is_identical(self):
         self.assertEqual(data.verify(), [])

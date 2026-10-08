@@ -24,6 +24,7 @@ from nir4 import checks, jobs
 from nir4.web import create_app, integrity
 from nir4.web.views import job_view
 from scripts import nir4_snapshot
+from tests import needs
 
 ROOT = jobs.ROOT
 HX = {"HX-Request": "true"}
@@ -78,6 +79,7 @@ class ChecksTest(unittest.TestCase):
         self.assertEqual([checks.skipped_of(t) for t in ("OK (skipped=3)", "OK", "FAILED (failures=1, skipped=2)")],
                          [3, 0, 2])
 
+    @needs.udpipe
     def test_a_run_writes_its_result(self):
         broken = ("сломанная проверка", ("-c", "import sys; print('not intact'); sys.exit(1)"), "intact")
         with mock.patch.dict(checks.CHECKS, {"broken": broken}):
@@ -150,6 +152,7 @@ class CheckJobsTest(unittest.TestCase):
         failed = self.queue.get(job["id"])
         self.assertEqual((failed["state"], failed["exit_code"], failed["checkpoint"]), ("failed", 1, "checks"))
 
+    @needs.udpipe
     def test_a_real_job_of_two_checks(self):
         queue = jobs.Queue(root=self.root / "real")
         # while scripts/nir4_snapshot.py runs the suite the stored snapshot is being replaced, and the test of the
@@ -177,6 +180,7 @@ class PageTest(unittest.TestCase):
         self.client.close()
         self.temp.cleanup()
 
+    @needs.udpipe
     def test_checks_on_the_page(self):
         page = self.client.get("/integrity").text
         self.assertIn('<a href="/integrity" class="current">Целостность</a>', page)

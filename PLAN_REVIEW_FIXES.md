@@ -135,10 +135,11 @@
   **Что.** `tests/test_nir3_chain.py::ComposeTest`: шаг 1 — ход с `punctuation_changes` `inserted` (взять запись из `outputs/generator/extended_demo.jsonl` или собрать `move_with_map`), шаг 2 — ход в другом предложении R1; ожидание: `state.inserted` содержит новую позицию вставленной запятой, составной сертификат проходит `check_qa_export.validate`; мутация без `{step[j] …}` в `compose` падает (показать в отчёте).
   **Записать.** Тест; `TESTING.md`.
 
-- [ ] **Задача 17. Тесты на клоне без `.cache/`** *(находка 13; → 29%)*
+- [x] **Задача 17. Тесты на клоне без `.cache/`** *(находка 13; → 29%)*
   **Что.** `tests/test_corpus_integrity.py`, `test_confirmation.py`, `test_main_experiment_freeze.py`, `test_evaluation.py`, `test_quality.py`, `test_placement.py`: `skipUnless` по наличию `.cache/sberquad-audit/train-<rev>.parquet` / `.sha256`. Гейты `HAS_PARSERS` / `HAS_ENGINES` (`test_nir3_profiles.py`, `test_nir4_chains.py`, `test_nir4_cli.py`, `test_nir4_detectors.py`, `test_nir3_recount.py`) дополнить `DEFAULT_MODEL.exists()` из `nir1/second_parser.py`. `scripts/nir4_install_check.py`: записывать в результат, какие кэши присутствовали (`.cache/udpipe`, `.cache/sberquad-audit`, веса), и называть проверку в выводе «новое окружение Python при сохранённых кэшах». `README.md`, `docs/cli.md`, `TESTING.md` — та же формулировка.
   **Проверить.** Запуск затронутых модулей с временно переименованным `.cache` **нельзя** (кэш нужен другим задачам) — вместо этого тест-раннер с подменой путей или `unittest` с переменной окружения, отключающей кэш, показывает пропуски вместо ошибок.
   **Записать.** `code_revision` `scripts/nir4_install_check.py`; документация.
+  *Уточнение 08.10.2026 (решение пользователя в Задаче 17):* полный набор на настоящем клоне показал ещё 17 модулей, падающих без `.cache/`, и тесты, читающие исключённые из git файлы `outputs/`. Гейты поставлены во всех; правило одно — `tests/needs.py`: пропуск только из-за отсутствующего внешнего или воспроизводимого файла, причина называет файл и команду, `FileNotFoundError` из-за такого файла не допускается; в `research/NIR4.md` §31.8 — счёт пропусков на голом клоне по двум причинам и то, что пять `verify` и восемь проверок на голом клоне не работают.
 
 ### Блок 6. Правила чтения и документация (29% → 18%)
 

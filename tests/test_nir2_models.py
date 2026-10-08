@@ -10,12 +10,15 @@ from unittest import mock
 
 from nir2 import models
 from scripts.audit_sberquad import digest
+from tests import needs
 
 HAS_TORCH = importlib.util.find_spec("torch") is not None and importlib.util.find_spec("transformers") is not None
 
 
 def ready(name):
-    return HAS_TORCH and models.record_path(name).exists() and not models.verify_files(name)
+    # the weights lie in .cache/, which a clone does not have: missing files are a skip, not FileNotFoundError
+    return (HAS_TORCH and models.record_path(name).exists() and not needs.missing(*needs.weights(name))
+            and not models.verify_files(name))
 
 
 def cuda():
@@ -151,7 +154,9 @@ class SyntheticAdapterTest(unittest.TestCase):
                     self.check(name, "cuda")
 
 
-@unittest.skipUnless(ready("xlmr_large_squad2") and ready("xlmr_large_sberquad"), "XLM-R models not downloaded")
+@unittest.skipUnless(ready("xlmr_large_squad2") and ready("xlmr_large_sberquad"),
+                     needs.reason(*needs.weights("xlmr_large_squad2"), *needs.weights("xlmr_large_sberquad"))
+                     or "XLM-R models not downloaded")
 class ConvertedTokenizerTest(unittest.TestCase):
     """deepset ships only sentencepiece.bpe.model; the converted fast tokenizer must equal the tokenizer.json of
     the other XLM-R large model (same vocabulary), despite the transformers regex warning."""
@@ -168,7 +173,7 @@ class ConvertedTokenizerTest(unittest.TestCase):
             self.assertEqual(a["offset_mapping"], b["offset_mapping"])
 
 
-@unittest.skipUnless(ready("mbert_squad1"), "mBERT not downloaded")
+@unittest.skipUnless(ready("mbert_squad1"), needs.reason(*needs.weights("mbert_squad1")) or "mBERT not downloaded")
 class PilotReproductionTest(unittest.TestCase):
     """The adapter with the pilot's settings reproduces three saved pilot predictions (spans, not logits)."""
 

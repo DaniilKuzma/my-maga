@@ -7,6 +7,7 @@ import unittest
 from nir2 import metrics, models, oracle, suite
 from scripts import nir2_protocol as protocol
 from scripts.audit_sberquad import canonical, digest
+from tests import needs
 
 ROOT = protocol.ROOT
 
@@ -17,6 +18,7 @@ class FreezeTest(unittest.TestCase):
         self.document = json.loads(protocol.MANIFEST.read_text(encoding="utf8"))
         self.frozen = self.document["frozen"]
 
+    @needs.udpipe
     def test_manifest_is_sealed_and_intact(self):
         self.assertEqual(digest(canonical(self.frozen)), self.document["frozen_sha256"])
         self.assertEqual(self.frozen["protocol_sha256"], digest(protocol.PROTOCOL.read_bytes()))
@@ -56,6 +58,7 @@ class FreezeTest(unittest.TestCase):
             path.write_text(json.dumps(document, ensure_ascii=False), encoding="utf8")
             return protocol.verify(path)
 
+    @needs.udpipe
     def test_code_changes_need_a_documented_revision(self):
         path = "nir2/metrics.py"
         changed = json.loads(json.dumps(self.document))
@@ -67,6 +70,7 @@ class FreezeTest(unittest.TestCase):
                                    "revised_sha256": digest((ROOT / path).read_bytes()), "reason": "test"})
         self.assertNotIn(f"code changed: {path}", self.verify_with(revised))
 
+    @needs.udpipe
     def test_sealed_part_cannot_be_edited(self):
         edited = json.loads(json.dumps(self.document))
         edited["frozen"]["settings"]["protocol"]["review_cap_per_group"] = 150

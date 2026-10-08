@@ -3,6 +3,9 @@ import unittest
 
 from scripts import audit_sberquad as audit
 from scripts import validate_admissibility as validation
+from tests import needs
+
+AUDIT_PARQUET = audit.ROOT / needs.SBERQUAD
 
 
 @unittest.skipUnless((audit.ROOT / "data/sberquad_validation.jsonl").exists(), "Run validation first")
@@ -22,9 +25,10 @@ class FrozenCorpusIntegrity(unittest.TestCase):
         self.assertEqual(self.lock["files"], files)
         self.assertEqual(self.lock["pilot_sha256"], audit.digest((audit.ROOT / "data/sberquad_pilot.jsonl").read_bytes()))
 
+    @needs.sberquad
     def test_next_fifty_exact_records_no_context_overlap(self):
         import pyarrow.parquet as pq
-        rows = pq.read_table(audit.ROOT / f".cache/sberquad-audit/train-{audit.REVISION}.parquet").to_pylist()
+        rows = pq.read_table(AUDIT_PARQUET).to_pylist()
         first100, _ = audit.select_rows(rows, 100)
         self.assertEqual([r["source"] for r in self.records], first100[50:100])
         self.assertEqual([r["rank"] for r in self.records], list(range(51, 101)))

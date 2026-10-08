@@ -4,6 +4,9 @@ import unittest
 
 from scripts import audit_sberquad as audit
 from scripts.confirm_parsers import PROTOCOL, collect, load, overall, select_review
+from tests import needs
+
+AUDIT_PARQUET = audit.ROOT / needs.SBERQUAD
 
 
 class ReviewProtocolTests(unittest.TestCase):
@@ -28,11 +31,12 @@ class ReviewProtocolTests(unittest.TestCase):
 
 
 class ConfirmationEvidenceTests(unittest.TestCase):
+    @needs.sberquad
     def test_fixed_sample_review_coverage_and_unchanged_methods(self):
         import pyarrow.parquet as pq
         directory = audit.ROOT / "outputs/confirmation"
         manifest, records = load(directory)
-        selected, _ = audit.select_rows(pq.read_table(audit.ROOT / f".cache/sberquad-audit/train-{audit.REVISION}.parquet").to_pylist(), 500)
+        selected, _ = audit.select_rows(pq.read_table(AUDIT_PARQUET).to_pylist(), 500)
         self.assertEqual([r["source"] for r in records], selected[300:500])
         earlier = json.loads((audit.ROOT / "outputs/parser_evaluation/manifest.json").read_text(encoding="utf8"))
         self.assertEqual(manifest["identity"]["code_sha256"], earlier["identity"]["code_sha256"])

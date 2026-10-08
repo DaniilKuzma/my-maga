@@ -3,6 +3,9 @@ import unittest
 
 from nir1.placement import PlacementGenerator, clause_owners, predicate_members
 from scripts import audit_sberquad as audit
+from tests import needs
+
+AUDIT_PARQUET = audit.ROOT / needs.SBERQUAD
 
 
 class ClauseTests(unittest.TestCase):
@@ -58,12 +61,13 @@ class RealPlacementTests(unittest.TestCase):
 
 
 class PlacementComparisonIntegrity(unittest.TestCase):
+    @needs.sberquad
     def test_fresh_sample_and_same_groups_with_exact_annotation_transfer(self):
         import pyarrow.parquet as pq
         root = audit.ROOT
         path = root / "outputs/placement/comparison.jsonl"
         records = [json.loads(s) for s in path.read_text(encoding="utf8").splitlines()]
-        source_rows = pq.read_table(root / f".cache/sberquad-audit/train-{audit.REVISION}.parquet").to_pylist()
+        source_rows = pq.read_table(AUDIT_PARQUET).to_pylist()
         selected, _ = audit.select_rows(source_rows, 200)
         self.assertEqual([r["source"] for r in records], selected[150:200])
         manifest = json.loads(path.with_suffix(".manifest.json").read_text(encoding="utf8"))

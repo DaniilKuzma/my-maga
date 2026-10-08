@@ -11,6 +11,7 @@ from scripts import nir2_models
 from scripts import nir2_protocol as protocol
 from scripts import nir2_train as train
 from scripts.audit_sberquad import digest
+from tests import needs
 
 ROOT = train.ROOT
 
@@ -74,7 +75,7 @@ class ScheduleTest(unittest.TestCase):
         self.assertTrue(set(main["pinned_sha256"]) <= set(main["files"]))
 
 
-@unittest.skipUnless((models.model_dir("mdeberta_squad2") / "tokenizer.json").exists(), "mdeberta tokenizer not cached")
+@needs.need((models.model_dir("mdeberta_squad2") / "tokenizer.json").relative_to(needs.ROOT).as_posix())
 class WindowsTest(unittest.TestCase):
     """The tokenizer of mdeberta_squad2 has the vocabulary of the base model."""
 
@@ -183,7 +184,7 @@ class TrainedTest(unittest.TestCase):
         self.assertEqual(r["sanity"]["passed"], r["sanity"]["mean_f1"] >= extension.TRAINING["sanity_threshold_f1"])
         self.assertEqual(r["sanity"]["questions"], 1266)
 
-    @unittest.skipUnless(models.model_dir("mdeberta_ctrl").exists(), "weights not present")
+    @needs.need(*needs.weights("mdeberta_ctrl"))
     def test_weights_are_pinned(self):
         self.assertEqual(models.verify_files("mdeberta_ctrl"), [])
 

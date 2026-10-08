@@ -13,6 +13,12 @@ ROOT = audit.ROOT
 DEMO = ROOT / "data/generator_demo.jsonl"
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (ROOT / ".cache").mkdir(exist_ok=True)
+
+
 class BudgetLogicTest(unittest.TestCase):
     def test_time_budget_with_a_fake_clock(self):
         ticks = iter([0.0, 5.0, 9.99, 10.0])

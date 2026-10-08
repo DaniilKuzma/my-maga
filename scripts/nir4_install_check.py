@@ -24,8 +24,11 @@ reference: the demonstration run in the working environment, written to nir4/dat
 stage up to read the hashes of its code and of its outputs. The code hashes tell whether the reference is current: a
 test compares them with the code of the project (when the code of a stage changes, the reference is made again).
 
-The weights of the models, the caches of parses and of the parsers stay in the project (.cache/); only the Python
-environment is new. The installation needs the network (PyPI and the index of PyTorch), or the cache of pip.
+The check is a new Python environment with the caches kept (новое окружение Python при сохранённых кэшах; REVIEW.md,
+finding 13): the weights of the models, the pinned SberQuAD download, the caches of parses and the UDPipe model stay in
+the project (.cache/), and the result records which of them were present (`caches`). A clone of the repository has no
+.cache/: the tests that need it are skipped there (PLAN_REVIEW_FIXES.md, Задача 17). The installation needs the
+network (PyPI and the index of PyTorch), or the cache of pip.
 """
 from __future__ import annotations
 
@@ -62,6 +65,18 @@ STAGE_CODE = {  # the code of each stage, as the stage itself hashes it (nir4/pi
     "read": lambda s: pipeline.stage_code(reading.READ_CODE, s),
 }
 TAIL = 3000
+CHECK = "новое окружение Python при сохранённых кэшах"  # what the check is (REVIEW.md, finding 13)
+# the caches the check keeps (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17): name -> (directory, the file
+# whose presence makes it present, or None — the directory with at least one entry)
+CACHES = {
+    "udpipe": (".cache/udpipe", ".cache/udpipe/russian-syntagrus-ud-2.5-191206.udpipe"),  # nir1/second_parser.py
+    "sberquad_audit": (".cache/sberquad-audit",  # the pinned download, scripts/audit_sberquad.py, nir2/data.py
+                       ".cache/sberquad-audit/train-deb870ee29b280657470f2c3851e9b23899fdbc3.parquet"),
+    "parses": (".cache/parses", None),  # the parse cache, nir3/moves.py, nir4/pipeline.py
+    "weights_nir2": (".cache/nir2_models", None),  # the weights of the models of NIR-2 and NIR-3, nir2/models.py
+    "weights_nir4": (".cache/nir4_models", None),  # the new model of semester 4, nir4/registry.py
+    "weights_trained": (".cache/qa_model", None),  # the control model and its copies, nir2/extension.py
+}
 RUNNING = "NIR4_INSTALL_CHECK"  # set for the tests of a check: the test of the stored result skips (it is being made)
 
 
@@ -179,6 +194,18 @@ def stale_stages(reference):
     return [name for name in STAGES if reference["stages"][name]["code"] != code[name]]
 
 
+def cache_state(project=ROOT):
+    """{name: {"path", "present", "entries"}} of the caches the check keeps: present — the file of the cache exists
+    (or the directory has an entry); entries — the entries at the top of its directory (0 when it is missing)."""
+    found = {}
+    for name, (directory, file) in CACHES.items():
+        folder = Path(project) / directory
+        entries = sum(1 for _ in folder.iterdir()) if folder.is_dir() else 0
+        found[name] = {"path": directory, "present": (Path(project) / file).is_file() if file else entries > 0,
+                       "entries": entries}
+    return found
+
+
 def run_logged(command, log, env=None, cwd=ROOT):
     started = time.perf_counter()
     with open(log, "w", encoding="utf-8") as stream:
@@ -229,7 +256,10 @@ def check(workdir=None, keep=False, tests="all", result_path=RESULT):
     logs.mkdir()
     result = {"schema": "nir4_clean_install", "checked_at_utc": now(), "commit": git_commit(),
               "platform": sys.platform, "workdir": "временный каталог (удалён)" if not keep else str(temp),
-              "pins": {f: digest((ROOT / f).read_bytes()) for f in PINS}, "steps": {}}
+              "pins": {f: digest((ROOT / f).read_bytes()) for f in PINS}, "check": CHECK, "caches": cache_state(),
+              "steps": {}}
+    kept = [name for name, state in result["caches"].items() if state["present"]]
+    print(f"проверка: {CHECK}; кэши .cache/: {', '.join(kept) or 'нет'}", flush=True)
     try:
         version = subprocess.run([str(base), "--version"], capture_output=True, text=True).stdout.strip()
         code, output, seconds = run_logged([base, "-m", "venv", venv], logs / "venv.log")

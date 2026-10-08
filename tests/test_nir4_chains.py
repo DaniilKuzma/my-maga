@@ -19,6 +19,7 @@ from nir3 import search
 from nir4 import pipeline, review, registry, settings
 from scripts import check_qa_export
 from scripts.audit_sberquad import canonical, digest
+from tests import needs
 
 HAS_NATASHA = importlib.util.find_spec("natasha") is not None
 HAS_UDPIPE = importlib.util.find_spec("ufal") is not None
@@ -28,6 +29,7 @@ HIDDEN = ("model", "strategy", "mode", "profile", "corpus", "status", "generator
 
 
 @unittest.skipUnless(HAS_NATASHA and HAS_UDPIPE, "natasha or ufal.udpipe not installed")
+@needs.udpipe
 class ChainStagesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -198,6 +200,7 @@ class SelectionTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_NATASHA and HAS_UDPIPE, "natasha or ufal.udpipe not installed")
+@needs.udpipe
 class ContinuationTest(unittest.TestCase):
     def test_stopped_search_and_minimize_continue(self):
         with tempfile.TemporaryDirectory() as temp:

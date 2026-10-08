@@ -10,6 +10,7 @@ import numpy as np
 
 from scripts import main_experiment as experiment
 from scripts.audit_sberquad import digest
+from tests import needs
 
 ROOT = experiment.ROOT
 
@@ -81,6 +82,7 @@ class RealSummaryTest(unittest.TestCase):
         cls.runs = {(a["corpus"], a["method"]): a for a in document["addenda"] if a.get("kind") == "run"}
         cls.frozen_sha256 = document["frozen_sha256"]
 
+    @needs.main_runs
     def test_summary_is_reproducible(self):
         rebuilt = json.dumps(experiment.build_summary(), ensure_ascii=False, indent=1) + "\n"
         self.assertEqual(digest(rebuilt), digest(self.saved))

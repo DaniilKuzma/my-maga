@@ -14,6 +14,12 @@ from scripts.generate_qa import fingerprint
 ALBUM = "Новый альбом Боуи был издан 8 января 2016 года."
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (audit.ROOT / ".cache").mkdir(exist_ok=True)
+
+
 def token(text, pos="NOUN", start=0):
     return {"text": text, "pos": pos, "start": start, "stop": start + len(text)}
 

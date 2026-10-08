@@ -12,12 +12,15 @@ import unittest
 from nir2 import models
 from nir3 import adapter
 from scripts import nir3_adapter as cli
+from tests import needs
 
 HAS_TORCH = importlib.util.find_spec("torch") is not None and importlib.util.find_spec("transformers") is not None
 
 
 def ready(name):
-    return HAS_TORCH and models.record_path(name).exists() and not models.verify_files(name)
+    # the weights lie in .cache/, which a clone does not have: missing files are a skip, not FileNotFoundError
+    return (HAS_TORCH and models.record_path(name).exists() and not needs.missing(*needs.weights(name))
+            and not models.verify_files(name))
 
 
 def cuda():

@@ -14,6 +14,12 @@ from scripts.generate_qa import fingerprint
 EXTRA = {"clause_start", "before_predicate_block", "after_predicate_block"}
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (audit.ROOT / ".cache").mkdir(exist_ok=True)
+
+
 def pilot_sources():
     return [json.loads(line)["source"] for line in (audit.ROOT / "data/sberquad_pilot.jsonl").read_text(encoding="utf8").splitlines()]
 

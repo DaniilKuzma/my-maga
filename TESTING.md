@@ -15,7 +15,7 @@ python -m venv .venv
 .venv\Scripts\python.exe scripts/nir2_models.py download    # веса моделей в .cache/nir2_models, хеши сверяются с outputs/nir2/models/*/model.json
 ```
 
-`-X utf8` обязателен: в файлах зависимостей комментарии по-русски в UTF-8, а pip 23.2.1 без режима UTF-8 читает их в кодировке локали Windows (cp1251) и останавливается с `UnicodeDecodeError` (найдено проверкой чистой установки, `scripts/nir4_install_check.py`, Задача 20 семестра 4). Проверка установки с нуля: `python scripts/nir4_install_check.py check` (результат — `outputs/nir4/clean_install.json`; проверка Задачи 25 — `--result outputs/nir4/handover/clean_install.json`, потому что файл Задачи 20 заморожен протоколом семестра 4).
+`-X utf8` обязателен: в файлах зависимостей комментарии по-русски в UTF-8, а pip 23.2.1 без режима UTF-8 читает их в кодировке локали Windows (cp1251) и останавливается с `UnicodeDecodeError` (найдено проверкой чистой установки, `scripts/nir4_install_check.py`, Задача 20 семестра 4). Проверка установки — новое окружение Python при сохранённых кэшах: `python scripts/nir4_install_check.py check` (веса моделей, выгрузка SberQuAD, кэш разборов и модель UDPipe остаются в `.cache/`, итог записывает, какие были, — поле `caches`; результат — `outputs/nir4/clean_install.json`; проверка Задачи 25 — `--result outputs/nir4/handover/clean_install.json`, потому что файл Задачи 20 заморожен протоколом семестра 4).
 
 `requirements-qa.txt` ставит `torch==2.14.0+cu130` с индекса PyTorch, а также `transformers`, `sentencepiece` и `protobuf` с закреплёнными версиями. Модели генератора (Natasha) ставятся из `requirements-lock.txt`.
 
@@ -475,3 +475,13 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 Задача 15: интервалы бутстрепа закреплены числом — `tests/test_nir2_metrics.py::KnownIntervalTest`, `tests/test_nir3_reading.py::KnownIntervalTest`. Случай: 40 контекстов по одному наблюдению, 20 нарушений и 20 без; доля на перевыборке распределена как Binomial(40; 0,5)/40, 95 % интервал — [0,35; 0,65] (границы проверяются как 0,30 < low < 0,40, 0,60 < high < 0,70 и литералом при семени 20260924 и 10 000 перевыборок). Перцентили 25–75 дают [0,45; 0,55], 0,05–99,95 — [0,25; 0,75]: обе подмены роняют оба теста.
 
 Задача 16: перенос вставленной запятой через следующий шаг — `tests/test_nir3_chain.py::ComposeTest::test_an_inserted_comma_is_carried_by_a_later_step` (два хода `source_group_move` со вставкой запятой из `nir1/families.py::move_source`; ход более раннего предложения вторым сдвигает запятую первого шага с 35 на 36). `compose` без `{step[j] …}` роняет этот тест.
+
+Задача 17 (находка 13; расширено решением пользователя 08.10.2026): на клоне без `.cache/` и без файлов `outputs/`, исключённых из git, тесты, которым они нужны, пропускаются, а не падают. Правило одно — `tests/needs.py`: тест пропускается только из-за отсутствующего внешнего или воспроизводимого файла, причина называет файл и команду, которая его приносит (`needs.need(...)` — декоратор, `needs.require(...)` — внутри теста; готовые `needs.udpipe`, `needs.sberquad`, `needs.main_runs`, `needs.weights(имя)` для весов моделей); `FileNotFoundError` из-за такого файла не допускается. `tests/test_needs.py` проверяет правило: каждый путь, который тесты называют через помощник, игнорируется git и не отслеживается, каждая команда называет скрипт проекта, константы равны константам кода. Модули, временные каталоги которых лежат в `.cache/`, создают его в `setUpModule` (12 модулей). Проверка — на настоящем клоне (переименовывать `.cache` нельзя):
+
+```powershell
+git -c core.autocrlf=false clone --config core.autocrlf=false . $env:TEMP\nir-clone
+cd $env:TEMP\nir-clone
+D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integrity tests.test_nir4_cli   # пропуски вместо ошибок
+```
+
+`core.autocrlf=false` — чтобы файлы клона совпали с проектом байт в байт (файлы НИР-1 хранятся с CRLF). Пять `verify` и восемь проверок на голом клоне не работают: сверка окружения (`scripts/main_experiment.py::environment`, ей пользуются все пять) хеширует модель UDPipe из `.cache/udpipe` и падает на `FileNotFoundError`; модели Natasha ставятся пакетами pip и на клоне есть (`research/NIR4.md` §31.8). Проверка установки поэтому идёт при сохранённом `.cache/`. Кэши, которые проверка установки сохраняет и записывает, — `tests/test_nir4_install_check.py::CachesTest`.

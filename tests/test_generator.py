@@ -10,6 +10,12 @@ from scripts import audit_sberquad as audit
 from scripts.generate_qa import load_checkpoints
 
 
+def setUpModule():
+    # the temporary directories of these tests live in .cache/, which a clone does not have
+    # (REVIEW.md, finding 13; PLAN_REVIEW_FIXES.md, Задача 17)
+    (audit.ROOT / ".cache").mkdir(exist_ok=True)
+
+
 class InputAndCheckpointTests(unittest.TestCase):
     def test_invalid_answers_deferred_without_loading_parser(self):
         g = Generator()
