@@ -25,6 +25,7 @@ from nir4.web.views import job_view
 
 ROOT = jobs.ROOT
 BASE = "http://127.0.0.1"
+HX = {"HX-Request": "true"}  # an action of the pages (nir4/web/runs.py::from_the_pages)
 EXTERNAL = re.compile(r"(https?:)?//[a-z0-9.-]+\.[a-z]{2,}", re.I)
 DEMO_ROWS = [json.loads(line) for line in (ROOT / "nir4/data/demo.jsonl").read_text(encoding="utf-8").splitlines()
              if line.strip()]
@@ -65,6 +66,10 @@ class ResultsTest(unittest.TestCase):
         response = self.client.get(path, params=params)
         self.assertEqual(response.status_code, 200, (path, params, response.text[:500]))
         return response
+
+    def post(self, path, headers=HX, **params):
+        """An action of the pages (HTMX marks it); its answer redirects the page (HX-Redirect)."""
+        return self.client.post(path, params=params, headers=headers)
 
     # ---- runs and tables ---------------------------------------------------------------------------------
 
@@ -210,9 +215,16 @@ class ResultsTest(unittest.TestCase):
             self.assertNotIn(question, hidden)
             self.assertEqual(texts_in(hidden), [])
             self.assertNotIn("/results/record", hidden)
-            shown = self.get("/results/chain", run="runs/demo-chains", state=state, show="1").text
+            self.assertIn('hx-post="/results/reveal?', hidden)
+            self.assertNotIn(question, self.get("/results/chain", run="runs/demo-chains", state=state, show="1").text)
+            opened = self.post("/results/reveal", run="runs/demo-chains", state=state)
+            self.assertEqual(opened.status_code, 204)
+            self.assertEqual(opened.headers["HX-Redirect"],
+                             results.run_url("runs/demo-chains", "/results/chain", state=state))
+            shown = self.get("/results/chain", run="runs/demo-chains", state=state).text
             self.assertIn(question, shown)
-            self.assertRegex(shown, r'href="/results/chain\?[^"]*show=1[^"]*">следующая')
+            self.assertNotIn("show=", shown)  # the neighbours show the texts only of opened chains
+            self.assertIn('hx-post="/results/record?', shown)
 
     def test_reveals_are_journaled(self):
         run = self.runs["demo-chains"]
@@ -226,10 +238,25 @@ class ResultsTest(unittest.TestCase):
         with mock.patch.dict(registry.CORPORA["demo"], {"evaluation": True}):
             hidden = self.get("/results/chain", run="runs/demo-chains", state=first).text
             self.assertIn("тексты этой цепочки не раскрывались", hidden)
-            self.assertFalse(journal.exists())  # the hidden page opens nothing
-            shown = self.get("/results/chain", run="runs/demo-chains", state=first, show="1").text
-            self.assertIn("это раскрытие записано", shown)
-            self.get("/results/record", run="runs/demo-chains", state=second)
+            # PLAN_REVIEW_FIXES.md, Задача 10 (REVIEW.md, finding 11): no GET writes the journal
+            self.get("/results/chain", run="runs/demo-chains", state=first, show="1")
+            self.assertEqual(self.client.get("/results/record", params={"run": "runs/demo-chains", "state": first})
+                             .status_code, 403)
+            self.assertFalse(journal.exists())
+            for headers in ({}, {**HX, "Origin": "http://evil.example"}):  # not from the pages of this server
+                self.assertEqual(self.post("/results/reveal", headers=headers, run="runs/demo-chains", state=first)
+                                 .status_code, 403)
+                self.assertEqual(self.post("/results/record", headers=headers, run="runs/demo-chains", state=first)
+                                 .status_code, 403)
+            self.assertFalse(journal.exists())
+            self.assertEqual(self.post("/results/reveal", run="runs/demo-chains", state=first).status_code, 204)
+            shown = self.get("/results/chain", run="runs/demo-chains", state=first).text
+            self.assertIn("они показаны, потому что раскрытие записано", shown)
+            download = self.post("/results/record", run="runs/demo-chains", state=second)
+            self.assertEqual((download.status_code, download.headers["HX-Redirect"]),
+                             (204, results.run_url("runs/demo-chains", "/results/record", state=second)))
+            self.assertEqual(json.loads(self.get("/results/record", run="runs/demo-chains", state=second).content)
+                             ["chain"]["state_id"], second)
             entries = reveals.journal(run.dir)
             self.assertEqual([(e["state_id"], e["what"], e["input_index"]) for e in entries],
                              [(first, "chain", critical[0]["input_index"]),

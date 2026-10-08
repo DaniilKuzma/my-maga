@@ -3817,6 +3817,24 @@
    "frozen_sha256": "f4f8ae645ea786a5d582e03d2efb6715838fb79dd7e621dc9d4c4b822fd774a9",
    "revised_sha256": "47f17371563bcaa426fe016a9da16e2027bbb3a4271640b1d9e9523e4a70b29a",
    "reason": "REVIEW.md, находка 3 (второй экземпляр): ничто не мешало запустить второй сервер на том же корне, и два планировщика делили один реестр задач; теперь сервер с планировщиком держит исключительную блокировку outputs/nir4/jobs.lock (msvcrt.locking, иначе fcntl.flock) с pid держателя, второй python -m nir4.web на том же корне завершается с сообщением о работающем сервере и его pid, блокировка снимается при остановке (и системой при падении процесса)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 10",
+   "recorded_at_utc": "2026-10-08T12:22:45.379676+00:00",
+   "path": "nir4/web/results.py",
+   "frozen_sha256": "f17a91772e557bea4ead9db56c872fb820ec3110cb13b7551a14db498081b5f9",
+   "revised_sha256": "12fbeb73e041907264682d725a0fd2f7f57a75302f80405c8b83ee099959f9a5",
+   "reason": "REVIEW.md, находка 11: раскрытие текстов (GET /results/chain?show=1) и выгрузка записи (GET /results/record) писали в журнал раскрытий из GET без HX-Request/Origin — предзагрузка или чужая страница могла дать ложное «раскрыт до метки»; теперь журнал пишут только POST /results/reveal и POST /results/record с from_the_pages (hx-post с hx-confirm, ответ — HX-Redirect), GET ничего не пишет и показывает тексты оценочного корпуса или отдаёт запись только для состояния, раскрытие которого уже в журнале; формат журнала прежний"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 10",
+   "recorded_at_utc": "2026-10-08T12:22:45.617079+00:00",
+   "path": "nir4/web/templates/chain.html",
+   "frozen_sha256": "fe970a1924df2857cfdf6b56ad2e3c711b76adc47d9b1f7296a7fb4950bff15d",
+   "revised_sha256": "81569f77a267912775baea2df82dc28392e7cdcee0010dcdc1169246e896871e",
+   "reason": "REVIEW.md, находка 11: раскрытие текстов (GET /results/chain?show=1) и выгрузка записи (GET /results/record) писали в журнал раскрытий из GET без HX-Request/Origin — предзагрузка или чужая страница могла дать ложное «раскрыт до метки»; теперь журнал пишут только POST /results/reveal и POST /results/record с from_the_pages (hx-post с hx-confirm, ответ — HX-Redirect), GET ничего не пишет и показывает тексты оценочного корпуса или отдаёт запись только для состояния, раскрытие которого уже в журнале; формат журнала прежний"
   }
  ]
 }

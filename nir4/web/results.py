@@ -18,7 +18,11 @@ source positions by the inverse of the composite map. For a run of kind single_s
 violating tests of the stage test, viewed through their certificate. The texts of the corpora are shown only on the
 page of one chain; for an evaluation corpus only after a separate action of the user (the protocols read those texts
 only at the review), and every such opening — and every download of the record of a chain of an evaluation corpus — is
-written to the journal of the run (nir4/reveals.py: the chain and the time; решение пользователя 06.10.2026).
+written to the journal of the run (nir4/reveals.py: the chain and the time; решение пользователя 06.10.2026). Only
+the POST actions of the pages write the journal (POST /results/reveal — the texts of a chain, POST /results/record — the
+download of its record; both with the HX-Request of the pages, from_the_pages); a GET writes nothing and shows the
+texts of an evaluation corpus, or gives the record, only for a chain whose opening is already in the journal (REVIEW.md,
+finding 11; PLAN_REVIEW_FIXES.md, Задача 10).
 """
 from __future__ import annotations
 
@@ -33,13 +37,14 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, Response
 from markupsafe import Markup
 
 from nir3 import chain as chain_module
 from nir4 import pipeline, registry, report as report_module, reveals, review as review_module, \
     settings as settings_module
+from nir4.web.runs import from_the_pages
 from nir4.web.views import STAGE_STATUS
 
 OUTPUT_ROOT = settings_module.OUTPUT_ROOT
@@ -602,51 +607,82 @@ def router(queue, templates):
         return templates.TemplateResponse(request, "_chains.html",
                                           {"chains": chains_context(run_, run, request.query_params)})
 
-    @routes.get("/results/chain", response_class=HTMLResponse)
-    def chain_view(request: Request, run: str, state: str, show: str = ""):
+    def chain_entry(request, run, state):
+        """(run, its chain `state`, the chains, the filters, the shown chains) or 404."""
         run_ = run_or_404(run)
         if not STATE_ID.fullmatch(state) or not ready_for_chains(run_, stages_of(run_)):
             raise HTTPException(404, "нет такой цепочки")
-        chains, options, chosen, shown = chain_list(run_, request.query_params)
+        chains, _, chosen, shown = chain_list(run_, request.query_params)
         entry = next((c for c in chains if c["state_id"] == state), None)
         if entry is None:
             raise HTTPException(404, "нет такой цепочки")
-        evaluation = registry.CORPORA[run_.settings["corpus"]]["evaluation"]
-        reveal = not evaluation or show == "1"
+        return run_, entry, chosen, shown
+
+    def evaluation_of(run_):
+        return registry.CORPORA[run_.settings["corpus"]]["evaluation"]
+
+    @routes.get("/results/chain", response_class=HTMLResponse)
+    def chain_view(request: Request, run: str, state: str):
+        """The page of a chain. The texts of an evaluation corpus — only when their opening is in the journal (the
+        action POST /results/reveal); the GET itself writes nothing (PLAN_REVIEW_FIXES.md, Задача 10)."""
+        run_, entry, chosen, shown = chain_entry(request, run, state)
+        evaluation = evaluation_of(run_)
+        opened = reveals.of_state(run_.dir, state) if evaluation else []
+        reveal = not evaluation or bool(opened)
         view = chain_page(run_, state) if reveal else None
         if reveal and view is None:
             raise HTTPException(404, "нет записи цепочки")
-        if reveal and evaluation:
-            reveals.record(run_.dir, state, entry["input_index"], "chain")
         ids = [c["state_id"] for c in shown]
         place = ids.index(state) if state in ids else None
-        carried = "1" if evaluation and reveal else None  # an evaluation text once shown stays shown while browsing
 
         def neighbour(i):
             if place is None or not 0 <= i < len(ids):
                 return None
-            return run_url(run, "/results/chain", state=ids[i], show=carried, **chosen)
+            return run_url(run, "/results/chain", state=ids[i], **chosen)
         context = {"page": "results", "key": run, "s": run_.settings, "entry": entry, "view": view,
                    "evaluation": evaluation, "reveal": reveal, "classes": CLASSES, "divergence": DIVERGENCE,
-                   "opened": reveals.of_state(run_.dir, state) if evaluation else [],
+                   "opened": opened,
                    "position": (place + 1) if place is not None else None, "shown": len(ids),
                    "previous": neighbour(place - 1) if place is not None else None,
                    "next": neighbour(place + 1) if place is not None else None,  # in the order of the filtered list
                    "back": run_url(run, "/results/run", **chosen) + "#chains",
-                   "show_url": run_url(run, "/results/chain", state=state, show="1", **chosen),
+                   "reveal_url": run_url(run, "/results/reveal", state=state, **chosen),
                    "record_url": run_url(run, "/results/record", state=state)}
         return templates.TemplateResponse(request, "chain.html", context)
 
+    @routes.post("/results/reveal", dependencies=[Depends(from_the_pages)])
+    def reveal_texts(request: Request, run: str, state: str):
+        """Open the texts of a chain of an evaluation corpus: the opening is journaled, then the page of the chain
+        (HX-Redirect) shows them."""
+        run_, entry, chosen, _ = chain_entry(request, run, state)
+        if evaluation_of(run_):
+            reveals.record(run_.dir, state, entry["input_index"], "chain")
+        return Response(status_code=204,
+                        headers={"HX-Redirect": run_url(run, "/results/chain", state=state, **chosen)})
+
+    @routes.post("/results/record", dependencies=[Depends(from_the_pages)])
+    def record_download(request: Request, run: str, state: str):
+        """The download of the record of a chain with its texts: journaled for an evaluation corpus, then the file
+        (HX-Redirect to the GET of the record, which the browser saves)."""
+        run_, entry, _, _ = chain_entry(request, run, state)
+        if chain_page(run_, state) is None:
+            raise HTTPException(404, "нет записи цепочки")
+        if evaluation_of(run_):
+            reveals.record(run_.dir, state, entry["input_index"], "record")
+        return Response(status_code=204, headers={"HX-Redirect": run_url(run, "/results/record", state=state)})
+
     @routes.get("/results/record")
     def chain_record(run: str, state: str):
+        """The record of a chain as a file; of an evaluation corpus only when its opening is in the journal (the GET
+        writes nothing)."""
         run_ = run_or_404(run)
         if not STATE_ID.fullmatch(state) or not ready_for_chains(run_, stages_of(run_)):
             raise HTTPException(404, "нет такой цепочки")
         view = chain_page(run_, state)
         if view is None:
             raise HTTPException(404, "нет записи цепочки")
-        if registry.CORPORA[run_.settings["corpus"]]["evaluation"]:
-            reveals.record(run_.dir, state, view["record"]["input_index"], "record")
+        if evaluation_of(run_) and not reveals.of_state(run_.dir, state):
+            raise HTTPException(403, "тексты этой цепочки не раскрыты: выгрузка — кнопкой на странице цепочки")
         body = json.dumps(view["record"], ensure_ascii=False, sort_keys=True, indent=1) + "\n"
         return Response(body.encode("utf-8"), media_type="application/json", headers={
             "Content-Disposition": f'attachment; filename="{run_.settings["name"]}-{state[:16]}.json"'})

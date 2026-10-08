@@ -14,12 +14,12 @@
 <h2>{{ "Тест" if s.kind == "single_step" else "Критическая цепочка" }} <code title="{{ entry.state_id }}">{{ entry.state_id[:16] }}…</code></h2>
 <p>Вопрос № {{ entry.input_index }} корпуса <code>{{ s.corpus }}</code>; длина {{ entry.length }}, класс — {{ classes.get(entry.class, entry.class) }}{% if entry.fully_checked is not none %}, подцепочки {{ "проверены полностью" if entry.fully_checked else "проверены не полностью" }}{% endif %}; семейства: {{ entry.families | join(", ") }}; найдена: {{ entry.found | join(", ") }}{% if entry.budget %} при бюджете {{ entry.budget }}{% endif %}.</p>
 
-{% if evaluation %}<p class="muted">Журнал раскрытий: {% if opened %}тексты этой цепочки раскрывались {{ opened | length }} раз(а), первое — {{ opened[0].utc }}{% else %}тексты этой цепочки не раскрывались{% endif %}{% if reveal %} (это раскрытие записано){% endif %}.</p>{% endif %}
+{% if evaluation %}<p class="muted">Журнал раскрытий: {% if opened %}тексты этой цепочки раскрывались {{ opened | length }} раз(а), первое — {{ opened[0].utc }}; они показаны, потому что раскрытие записано{% else %}тексты этой цепочки не раскрывались{% endif %}.</p>{% endif %}
 {% if not reveal %}
 <div class="card hidden-texts">
   <h3>Тексты оценочного корпуса скрыты</h3>
   <p>Корпус <code>{{ s.corpus }}</code> — оценочный. По правилам протоколов его тексты читают только при разборе, поэтому страница показывает их только по отдельному действию. Раскрытие записывается в журнал прогона, и разбор сообщит, если тексты элемента пакета раскрывались до записи его метки.</p>
-  <p><a class="button" href="{{ show_url }}">Показать тексты этой цепочки</a></p>
+  <p><button class="button" hx-post="{{ reveal_url }}" hx-confirm="Раскрыть тексты оценочного корпуса? Раскрытие будет записано в журнал прогона.">Показать тексты этой цепочки</button></p>
 </div>
 {% else %}
 {% set v = view %}
@@ -73,7 +73,7 @@
     </tbody>
   </table>
   </div>
-  <p><a href="{{ record_url }}">Выгрузить запись (JSON, с текстами)</a></p>
+  <p>{% if evaluation %}<button class="button" hx-post="{{ record_url }}" hx-confirm="Выгрузить запись с текстами оценочного корпуса? Выгрузка будет записана в журнал прогона.">Выгрузить запись (JSON, с текстами)</button>{% else %}<a href="{{ record_url }}">Выгрузить запись (JSON, с текстами)</a>{% endif %}</p>
 </section>
 {% endif %}
 {% endblock %}

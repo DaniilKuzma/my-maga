@@ -457,3 +457,5 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 Задача 8: атомарные переходы состояний задач — `tests/test_nir4_jobs.py::AtomicTest` (два планировщика на одном реестре, остановка во время запуска, сбой запуска, `resume` при живом процессе, прерванный запуск).
 
 Задача 9: один сервер на корень — `tests/test_nir4_web.py::ServerLockTest` (блокировка, второе приложение, второй настоящий процесс `python -m nir4.web`).
+
+Задача 10: журнал раскрытий пишут только POST-действия страниц — `tests/test_nir4_web_results.py` (`test_reveals_are_journaled`, `test_evaluation_texts_only_on_request`), `tests/test_nir4_web_review.py::test_openings_before_labels_are_reported`.

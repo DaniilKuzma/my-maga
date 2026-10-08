@@ -234,13 +234,14 @@ class ReviewTest(unittest.TestCase):
         state_of = {i["review_item"]: i["state_id"] for i in key["items"] if i["selected"]}
         first, second, third = (i["item"] for i in items[:3])
         with mock.patch.dict(registry.CORPORA["demo"], {"evaluation": True}):
-            self.client.get("/results/chain", params={"run": "runs/demo-review", "state": state_of[first],
-                                                      "show": "1"})
+            self.client.post("/results/reveal", params={"run": "runs/demo-review", "state": state_of[first]},
+                             headers=HX)
             self.label(packet, first, "sound")  # written after the opening: not blind
             self.label(packet, second, "sound")
-            self.client.get("/results/chain", params={"run": "runs/demo-review", "state": state_of[second],
-                                                      "show": "1"})  # opened after its label: blind
-            self.client.get("/results/record", params={"run": "runs/demo-review", "state": state_of[third]})
+            self.client.post("/results/reveal", params={"run": "runs/demo-review", "state": state_of[second]},
+                             headers=HX)  # opened after its label: blind
+            self.client.post("/results/record", params={"run": "runs/demo-review", "state": state_of[third]},
+                             headers=HX)
             check = review.reveal_check(run)
             self.assertEqual(check["reveals"], 3)
             self.assertEqual(check["packet_items_revealed"], 3)
