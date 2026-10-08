@@ -5,11 +5,14 @@ device and of the disk; the same state as JSON for the pages; the pages «Про
 The documentation pages of FastAPI (/docs, /redoc, /openapi.json) are switched off: they load scripts from external
 addresses. Only the hosts 127.0.0.1 and localhost are answered (a page of another site whose name points at this
 machine gets 400). A background thread calls Queue.tick() every `interval` seconds while the server runs (tests switch
-it off and call tick themselves).
+it off and call tick themselves). While the scheduler runs the server holds the lock of its root
+(outputs/nir4/jobs.lock, ServerLock): a second server on the same root refuses to start (PLAN_REVIEW_FIXES.md,
+Задача 9).
 """
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import os
 from pathlib import Path
 import threading
 
@@ -28,7 +31,7 @@ PORT = 8000
 HERE = Path(__file__).resolve().parent
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
-__all__ = ["HOST", "PORT", "STATE_LABELS", "create_app", "job_view", "state_of"]
+__all__ = ["HOST", "PORT", "STATE_LABELS", "ServerLock", "ServerLockError", "create_app", "job_view", "state_of"]
 
 
 def state_of(queue):
@@ -45,21 +48,90 @@ def scheduler(queue, interval, stop):
             queue.last_error = f"{type(error).__name__}: {error}"
 
 
-def create_app(queue=None, run_scheduler=True, interval=2.0):
+LOCK = Path("outputs/nir4/jobs.lock")
+LOCK_BYTE = 1 << 20  # the locked byte lies past the end of the file: the pid written at its start stays readable
+
+
+class ServerLockError(RuntimeError):
+    pass
+
+
+class ServerLock:
+    """One server with a scheduler per root (REVIEW.md, finding 3; PLAN_REVIEW_FIXES.md, Задача 9): an exclusive lock
+    of <root>/outputs/nir4/jobs.lock for the life of the server (Windows: msvcrt.locking, else fcntl.flock); the file
+    holds the pid of the server. The system drops the lock when the process ends, so a server that crashed leaves no
+    stale lock."""
+
+    def __init__(self, root):
+        self.path = Path(root) / LOCK
+        self.stream = None
+
+    def holder(self):
+        try:
+            return self.path.read_text(encoding="ascii").strip() or "?"
+        except OSError:
+            return "?"
+
+    def acquire(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        stream = open(self.path, "a+b")
+        try:
+            if os.name == "nt":
+                import msvcrt
+                stream.seek(LOCK_BYTE)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            stream.close()
+            raise ServerLockError(f"на корне {self.path.parents[2]} уже работает сервер (pid {self.holder()}); "
+                                  "остановите его или запустите сервер с другим --root") from None
+        stream.seek(0)
+        stream.truncate()
+        stream.write(f"{os.getpid()}\n".encode("ascii"))
+        stream.flush()
+        self.stream = stream
+        return self
+
+    def release(self):
+        if self.stream is None:
+            return
+        try:
+            if os.name == "nt":
+                import msvcrt
+                self.stream.seek(LOCK_BYTE)
+                msvcrt.locking(self.stream.fileno(), msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
+        finally:
+            self.stream.close()
+            self.stream = None
+
+
+def create_app(queue=None, run_scheduler=True, interval=2.0, lock=None):
+    """The application; with the scheduler it holds the lock of the root of the queue while it runs (`lock` — one
+    already taken by `python -m nir4.web`, else it is taken at the start; a second server refuses)."""
     queue = queue or jobs_module.Queue()
     queue.last_error = None
     stop = threading.Event()
 
     @asynccontextmanager
     async def lifespan(app):
-        thread = None
+        thread, own = None, None
         if run_scheduler:
+            if lock is None:
+                own = ServerLock(queue.root).acquire()
             thread = threading.Thread(target=scheduler, args=(queue, interval, stop), daemon=True)
             thread.start()
-        yield
-        stop.set()
-        if thread is not None:
-            thread.join(timeout=interval + 5)
+        try:
+            yield
+        finally:
+            stop.set()
+            if thread is not None:
+                thread.join(timeout=interval + 5)
+            if own is not None:
+                own.release()
 
     app = FastAPI(title="Программный комплекс семестра 4", docs_url=None, redoc_url=None, openapi_url=None,
                   lifespan=lifespan)

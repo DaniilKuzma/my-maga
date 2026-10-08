@@ -93,8 +93,8 @@ class ServerTest(unittest.TestCase):
     def test_only_the_loopback_address(self):
         self.assertEqual(web_app.HOST, "127.0.0.1")
         from nir4.web import __main__ as entry
-        with mock.patch("uvicorn.run") as run:
-            entry.main(["--port", "8123"])
+        with tempfile.TemporaryDirectory() as root, mock.patch("uvicorn.run") as run:
+            entry.main(["--port", "8123", "--root", root])
         self.assertEqual(run.call_args.kwargs["host"], "127.0.0.1")
         self.assertEqual(run.call_args.kwargs["port"], 8123)
 
@@ -102,6 +102,7 @@ class ServerTest(unittest.TestCase):
         class Counting:
             ticks = 0
             last_error = None
+            root = Path(tempfile.mkdtemp())  # the lock of the root (PLAN_REVIEW_FIXES.md, Задача 9)
 
             def tick(self):
                 Counting.ticks += 1
@@ -114,6 +115,68 @@ class ServerTest(unittest.TestCase):
                 time.sleep(0.05)
         self.assertGreaterEqual(Counting.ticks, 4)  # a failed pass does not stop the scheduler
         self.assertEqual(queue.last_error, "RuntimeError: one bad pass")
+
+
+class ServerLockTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 9 (REVIEW.md, finding 3): one server per root."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root, self.other = Path(self.temp.name) / "a", Path(self.temp.name) / "b"
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_the_lock(self):
+        import os
+        first = web_app.ServerLock(self.root).acquire()
+        self.assertEqual((self.root / web_app.LOCK).read_text(encoding="ascii").strip(), str(os.getpid()))
+        with self.assertRaisesRegex(web_app.ServerLockError, f"pid {os.getpid()}"):
+            web_app.ServerLock(self.root).acquire()
+        web_app.ServerLock(self.other).acquire().release()  # another root
+        first.release()
+        web_app.ServerLock(self.root).acquire().release()  # free again
+
+    def test_a_second_application_on_the_same_root(self):
+        queue = jobs.Queue(root=self.root, disk_probe=lambda path: 100.0)
+        with TestClient(create_app(queue, run_scheduler=True, interval=60)):
+            with self.assertRaises(web_app.ServerLockError):
+                with TestClient(create_app(jobs.Queue(root=self.root, disk_probe=lambda path: 100.0),
+                                           run_scheduler=True, interval=60)):
+                    pass
+            other = jobs.Queue(root=self.other, disk_probe=lambda path: 100.0)
+            with TestClient(create_app(other, run_scheduler=True, interval=60),
+                            base_url="http://127.0.0.1") as client:
+                self.assertEqual(client.get("/api/state").status_code, 200)
+        web_app.ServerLock(self.root).acquire().release()  # released when the server stops
+
+    def test_a_second_server_process(self):
+        import socket
+        import subprocess
+        import sys
+
+        def port():
+            with socket.socket() as probe:
+                probe.bind(("127.0.0.1", 0))
+                return probe.getsockname()[1]
+        server = subprocess.Popen([sys.executable, "-m", "nir4.web", "--root", str(self.root), "--port", str(port())],
+                                  cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            lock = self.root / web_app.LOCK
+            deadline = time.time() + 60
+            while time.time() < deadline and not (lock.exists() and lock.read_text(encoding="ascii").strip()):
+                time.sleep(0.2)
+            holder = lock.read_text(encoding="ascii").strip()  # the interpreter (.venv's python.exe starts it)
+            self.assertTrue(jobs.process_created(int(holder)))
+            second = subprocess.run([sys.executable, "-m", "nir4.web", "--root", str(self.root), "--port",
+                                     str(port())], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                                    errors="replace", timeout=120, env={**__import__("os").environ,
+                                                                        "PYTHONIOENCODING": "utf-8"})
+            self.assertEqual(second.returncode, 1)
+            self.assertIn(f"pid {holder}", second.stderr)
+        finally:
+            server.kill()
+            server.wait()
 
 
 class RequirementsTest(unittest.TestCase):
