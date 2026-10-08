@@ -8,7 +8,8 @@ from urllib.parse import urlencode
 
 from nir4 import pipeline, settings as settings_module
 
-STATE_LABELS = {"queued": "в очереди", "running": "выполняется", "stopping": "останавливается",
+STATE_LABELS = {"queued": "в очереди", "starting": "запускается", "running": "выполняется",
+                "stopping": "останавливается",
                 "complete": "завершена", "failed": "ошибка", "stopped": "остановлена"}
 STAGE_STATUS = {"complete": "завершён", "partial": "не завершён", "skipped": "пропущен"}
 # what the progress of a stage counts (nir4/pipeline.py): questions of the sample, distinct (text, question) pairs the

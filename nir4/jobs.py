@@ -14,8 +14,10 @@ min_free_disk_gb on the disk the job does not start and stays queued with the re
 again). Stop ends the process (with its children); the checkpoints of the stages make the continuation possible:
 resume puts the job back into the queue with the same id, and its run continues where it stopped.
 
-States: queued → running → complete / failed / stopped; stopping between the request to stop and the end of the
-process. tick() is the whole scheduler: it refreshes the running jobs and starts what may start; the web server calls
+States: queued → starting → running → complete / failed / stopped; starting — the job is taken by one scheduler
+(a conditional UPDATE) while its process is launched; stopping between the request to stop and the end of the
+process. Every transition is conditional on the state it leaves (PLAN_REVIEW_FIXES.md, Задача 8), and the steps
+that read and then write take the write lock first (BEGIN IMMEDIATE). tick() is the whole scheduler: it refreshes the running jobs and starts what may start; the web server calls
 it in a background thread, tests call it directly.
 
 A job of the kind `checks` (Задача 19) runs the six checks of NIR-1–3 and the test of the snapshot (nir4/checks.py):
@@ -48,8 +50,11 @@ CLI = ROOT / "scripts" / "nir4.py"
 DB = Path("outputs/nir4/jobs.sqlite")
 LOGS = Path("outputs/nir4/logs")
 KINDS = ("pipeline", "checks")
-STATES = ("queued", "running", "stopping", "complete", "failed", "stopped")
-ACTIVE = ("queued", "running", "stopping")
+# starting — the job is taken by one scheduler (a conditional UPDATE) and its process is being launched (REVIEW.md,
+# finding 3; PLAN_REVIEW_FIXES.md, Задача 8)
+STATES = ("queued", "starting", "running", "stopping", "complete", "failed", "stopped")
+ACTIVE = ("queued", "starting", "running", "stopping")
+WORKING = ("starting", "running", "stopping")  # a process is launched or may run: the slot of its device is busy
 MIN_FREE_VRAM_MIB = pipeline.MIN_FREE_VRAM_MIB
 ERROR_TAIL = 2000  # characters of the log kept as the error of a failed job
 RATE_WINDOW = 50  # last checkpoints of the generator its rate is measured on (stage_progress)
@@ -64,6 +69,8 @@ COLUMNS = {"id": "TEXT PRIMARY KEY", "kind": "TEXT", "settings": "TEXT", "settin
            "pid_created": "INTEGER"}
 JSON_COLUMNS = ("settings", "progress", "device")
 LOST = "процесс задачи не найден после перезапуска сервера; продолжите задачу"
+INTERRUPTED = "запуск задачи прерван: сервер остановился до запуска процесса; продолжите задачу"
+STARTING_TIMEOUT = 120  # seconds a job may stay `starting` without a process before it counts as interrupted
 
 
 class JobError(ValueError):
@@ -72,6 +79,13 @@ class JobError(ValueError):
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def seconds_since(moment):
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(moment)).total_seconds()
+    except (TypeError, ValueError):
+        return float("inf")
 
 
 def free_gb(path):
@@ -207,13 +221,25 @@ class Queue:
     # ---- the registry ------------------------------------------------------------------------------------------
 
     @contextmanager
-    def connect(self):
-        """A connection that commits and is closed at once (an open one keeps the file locked on Windows)."""
+    def connect(self, immediate=False):
+        """A connection that commits and is closed at once (an open one keeps the file locked on Windows). With
+        `immediate` the transaction takes the write lock at once (BEGIN IMMEDIATE): what it reads stays true until it
+        writes — for the steps that read and then write (submit, stop, resume)."""
         connection = sqlite3.connect(self.db, timeout=30)
         connection.row_factory = sqlite3.Row
         try:
-            with connection:
-                yield connection
+            if immediate:
+                connection.isolation_level = None
+                connection.execute("BEGIN IMMEDIATE")
+                try:
+                    yield connection
+                except BaseException:
+                    connection.execute("ROLLBACK")
+                    raise
+                connection.execute("COMMIT")
+            else:
+                with connection:
+                    yield connection
         finally:
             connection.close()
 
@@ -224,18 +250,24 @@ class Queue:
             job[key] = json.loads(job[key]) if job[key] is not None else None
         return job
 
-    def get(self, job_id):
-        with self.connect() as db:
-            row = db.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+    def get(self, job_id, db=None):
+        if db is None:
+            with self.connect() as db:
+                return self.get(job_id, db)
+        row = db.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
         if row is None:
             raise JobError(f"задачи {job_id} нет")
         return self.decode(row)
 
-    def jobs(self):
-        with self.connect() as db:
-            return [self.decode(r) for r in db.execute("SELECT * FROM jobs ORDER BY created_utc, id")]
+    def jobs(self, db=None):
+        if db is None:
+            with self.connect() as db:
+                return self.jobs(db)
+        return [self.decode(r) for r in db.execute("SELECT * FROM jobs ORDER BY created_utc, id")]
 
-    def update(self, job_id, **fields):
+    def update(self, job_id, expect=None, db=None, **fields):
+        """Write fields of a job; with `expect` (a state or a tuple of states) only while the job is in one of them —
+        a conditional transition (PLAN_REVIEW_FIXES.md, Задача 8). The number of rows written (0 or 1)."""
         fields["updated_utc"] = now()
         for key in JSON_COLUMNS:
             if key in fields and fields[key] is not None:
@@ -243,9 +275,13 @@ class Queue:
         unknown = set(fields) - set(COLUMNS)
         if unknown:
             raise JobError(f"неизвестные поля задачи: {sorted(unknown)}")
+        expected = (expect,) if isinstance(expect, str) else tuple(expect or ())
+        where = "id = ?" + (f" AND state IN ({', '.join('?' for _ in expected)})" if expected else "")
+        statement = f"UPDATE jobs SET {', '.join(f'{k} = ?' for k in fields)} WHERE {where}"
+        if db is not None:
+            return db.execute(statement, (*fields.values(), job_id, *expected)).rowcount
         with self.connect() as db:
-            db.execute(f"UPDATE jobs SET {', '.join(f'{k} = ?' for k in fields)} WHERE id = ?",
-                       (*fields.values(), job_id))
+            return db.execute(statement, (*fields.values(), job_id, *expected)).rowcount
 
     def submit(self, value, until=None, kind="pipeline"):
         """A new queued job for settings (a JSON object or a normalized one); SettingsError with every problem of the
@@ -262,13 +298,14 @@ class Queue:
         sha = settings_module.settings_sha256(normalized)
         created = now()
         job_id = "j" + created[:19].replace("-", "").replace(":", "") + "-" + sha[:8]
-        busy = [j for j in self.jobs() if j["state"] in ACTIVE and j["output"] == normalized["output"]]
-        if busy:
-            raise JobError(f"каталог прогона {normalized['output']} занят задачей {busy[0]['id']} "
-                           f"({busy[0]['state']})")
-        return self.insert(job_id, {"kind": kind, "settings": normalized, "settings_sha256": sha,
-                                    "run": normalized["name"], "output": normalized["output"], "until": until,
-                                    "needs_gpu": int(normalized["device"] == "cuda")}, created)
+        with self.connect(immediate=True) as db:  # the check and the insert see one state of the registry
+            busy = [j for j in self.jobs(db) if j["state"] in ACTIVE and j["output"] == normalized["output"]]
+            if busy:
+                raise JobError(f"каталог прогона {normalized['output']} занят задачей {busy[0]['id']} "
+                               f"({busy[0]['state']})")
+            return self.insert(job_id, {"kind": kind, "settings": normalized, "settings_sha256": sha,
+                                        "run": normalized["name"], "output": normalized["output"], "until": until,
+                                        "needs_gpu": int(normalized["device"] == "cuda")}, created, db)
 
     def submit_checks(self, value=None):
         """A queued job of the checks of the integrity (all, or {"checks": [names]})."""
@@ -280,17 +317,19 @@ class Queue:
         except checks.ChecksError as error:
             raise JobError(str(error)) from None
         normalized = {"schema": checks.SCHEMA, "checks": chosen}
-        busy = [j for j in self.jobs() if j["state"] in ACTIVE and j["kind"] == "checks"]
-        if busy:
-            raise JobError(f"проверки уже в очереди или идут: задача {busy[0]['id']} ({busy[0]['state']})")
-        created = now()
-        sha = digest(canonical(normalized))
-        job_id = "j" + created[:19].replace("-", "").replace(":", "") + "-" + sha[:8]
-        return self.insert(job_id, {"kind": "checks", "settings": normalized, "settings_sha256": sha, "run": "checks",
-                                    "output": checks.RESULTS.as_posix(), "until": None, "needs_gpu": 0}, created)
+        with self.connect(immediate=True) as db:
+            busy = [j for j in self.jobs(db) if j["state"] in ACTIVE and j["kind"] == "checks"]
+            if busy:
+                raise JobError(f"проверки уже в очереди или идут: задача {busy[0]['id']} ({busy[0]['state']})")
+            created = now()
+            sha = digest(canonical(normalized))
+            job_id = "j" + created[:19].replace("-", "").replace(":", "") + "-" + sha[:8]
+            return self.insert(job_id, {"kind": "checks", "settings": normalized, "settings_sha256": sha,
+                                        "run": "checks", "output": checks.RESULTS.as_posix(), "until": None,
+                                        "needs_gpu": 0}, created, db)
 
-    def insert(self, job_id, facts, created):
-        """Insert a queued job; its id gets -2, -3, … if taken."""
+    def insert(self, job_id, facts, created, db):
+        """Insert a queued job within the transaction `db`; its id gets -2, -3, … if taken."""
         row = {"id": job_id, **facts, "settings": json.dumps(facts["settings"], ensure_ascii=False, sort_keys=True),
                "state": "queued", "pid": None, "exit_code": None, "stage": None, "progress": json.dumps({}),
                "checkpoint": None, "log": (LOGS / f"{job_id}.log").as_posix(), "device": None, "attempts": 0,
@@ -302,10 +341,9 @@ class Queue:
             row["id"] = job_id if number == 1 else f"{job_id}-{number}"
             row["log"] = (LOGS / f"{row['id']}.log").as_posix()
             try:
-                with self.connect() as db:
-                    db.execute(f"INSERT INTO jobs ({', '.join(row)}) VALUES ({', '.join('?' for _ in row)})",
-                               tuple(row.values()))
-                return self.get(row["id"])
+                db.execute(f"INSERT INTO jobs ({', '.join(row)}) VALUES ({', '.join('?' for _ in row)})",
+                           tuple(row.values()))
+                return self.get(row["id"], db)
             except sqlite3.IntegrityError:
                 continue
         raise JobError(f"задача {job_id}: слишком много задач с теми же настройками в одну секунду")
@@ -390,7 +428,7 @@ class Queue:
         # creation time match (REVIEW.md, finding 2; PLAN_REVIEW_FIXES.md, Задача 7)
         running = code is None if process is not None else alive(job["pid"], job.get("pid_created"))
         if running:
-            self.update(job["id"], stage=stage, progress=progress, checkpoint=checkpoint)
+            self.update(job["id"], expect=job["state"], stage=stage, progress=progress, checkpoint=checkpoint)
             return
         self.processes.pop(job["id"], None)
         if job["state"] == "stopping":
@@ -400,8 +438,12 @@ class Queue:
         else:
             state = "failed"
             error = LOST if process is None else (self.log_tail(job) or f"процесс завершился с кодом {code}")
-        self.update(job["id"], state=state, exit_code=code, stage=stage, progress=progress, checkpoint=checkpoint,
-                    error=error, finished_utc=now(), pid=None, pid_created=None)
+        written = self.update(job["id"], expect=job["state"], state=state, exit_code=code, stage=stage,
+                              progress=progress, checkpoint=checkpoint, error=error, finished_utc=now(), pid=None,
+                              pid_created=None)
+        if not written and job["state"] == "running":  # a stop came meanwhile: the process has ended, it is stopped
+            self.update(job["id"], expect="stopping", state="stopped", exit_code=code, stage=stage, progress=progress,
+                        checkpoint=checkpoint, finished_utc=now(), pid=None, pid_created=None)
 
     def refusal(self, job):
         """The reason a queued job may not start now, or None; with the snapshot of the device. The checks write a few
@@ -433,22 +475,43 @@ class Queue:
                 job["until"] or pipeline.IMPLEMENTED[-1], "--root", str(self.root), "--job", job["id"]]
 
     def start(self, job):
+        """Start a queued job: it is taken by a conditional UPDATE (queued → starting), so one scheduler launches it
+        even when two run on one registry; then the process; then running — unless a stop came meanwhile (the
+        process is ended at once). A launch that fails makes the job failed, with the error, without a retry
+        (REVIEW.md, findings 3 and 12; PLAN_REVIEW_FIXES.md, Задача 8)."""
         reason, snapshot = self.refusal(job)
         if reason is not None:
-            self.update(job["id"], error=reason, device=snapshot)
+            self.update(job["id"], expect="queued", error=reason, device=snapshot)
             return False
-        self.logs.mkdir(parents=True, exist_ok=True)
-        settings_path = self.logs / f"{job['id']}.settings.json"
-        pipeline.write_atomic(settings_path, pipeline.dump(job["settings"]))
         attempt = job["attempts"] + 1
+        if not self.update(job["id"], expect="queued", state="starting", attempts=attempt, error=None, device=snapshot,
+                           started_utc=now(), finished_utc=None, exit_code=None):
+            return False  # another scheduler took it, or it was stopped
         log = self.root / job["log"]
-        with open(log, "ab") as stream:
-            stream.write(f"== задача {job['id']}, попытка {attempt}, {now()}\n".encode("utf8"))
-        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
-        process = self.launcher(self.command(job), log, env)
+        try:
+            self.logs.mkdir(parents=True, exist_ok=True)
+            settings_path = self.logs / f"{job['id']}.settings.json"
+            pipeline.write_atomic(settings_path, pipeline.dump(job["settings"]))
+            with open(log, "ab") as stream:
+                stream.write(f"== задача {job['id']}, попытка {attempt}, {now()}\n".encode("utf8"))
+            env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
+            process = self.launcher(self.command(job), log, env)
+        except Exception as error:  # noqa: BLE001 — the job fails with the reason instead of retrying every tick
+            message = f"запуск процесса не удался: {type(error).__name__}: {error}"
+            self.update(job["id"], expect=("starting", "stopping"), state="failed", error=message,
+                        finished_utc=now())
+            try:
+                with open(log, "ab") as stream:
+                    stream.write(f"== {message}\n".encode("utf8"))
+            except OSError:
+                pass
+            return False
         self.processes[job["id"]] = process
-        self.update(job["id"], state="running", pid=process.pid, pid_created=process_created(process.pid),
-                    exit_code=None, attempts=attempt, error=None, device=snapshot, started_utc=now(), finished_utc=None)
+        created = process_created(process.pid)
+        if not self.update(job["id"], expect="starting", state="running", pid=process.pid, pid_created=created):
+            # stopped between the capture and the launch: the job is stopping, its process is ended now
+            self.update(job["id"], pid=process.pid, pid_created=created)
+            self.killer(process.pid, created)
         return True
 
     def tick(self):
@@ -458,8 +521,12 @@ class Queue:
         for job in jobs:
             if job["state"] in ("running", "stopping"):
                 self.refresh(job)
+            elif job["state"] == "starting" and job["id"] not in self.processes and job["pid"] is None \
+                    and seconds_since(job["updated_utc"]) > STARTING_TIMEOUT:
+                # taken by a scheduler that stopped before launching the process (the server ended): nothing runs
+                self.update(job["id"], expect="starting", state="failed", error=INTERRUPTED, finished_utc=now())
         jobs = self.jobs()
-        busy = {j["needs_gpu"] for j in jobs if j["state"] in ("running", "stopping")}
+        busy = {j["needs_gpu"] for j in jobs if j["state"] in WORKING}
         for job in jobs:
             if job["state"] == "queued" and job["needs_gpu"] not in busy:
                 if self.start(job):
@@ -470,30 +537,46 @@ class Queue:
 
     def stop(self, job_id):
         """Stop a job: a queued one at once, a running one by ending its process (then stopped at the next tick)."""
-        job = self.get(job_id)
-        if job["state"] == "queued":
-            self.update(job_id, state="stopped", finished_utc=now())
-        elif job["state"] == "running":
-            if job_id not in self.processes and not alive(job["pid"], job["pid_created"]):
-                # the server was started again and the pid is not the process of the job: nothing is ended
-                self.update(job_id, state="failed", error=LOST, finished_utc=now(), pid=None, pid_created=None)
-                return self.get(job_id)
-            self.update(job_id, state="stopping")
-            self.killer(job["pid"], job["pid_created"])
-        elif job["state"] != "stopping":
-            raise JobError(f"задача {job_id} не выполняется ({job['state']})")
+        for _ in range(10):  # each transition is conditional: if the state changed meanwhile, read it again
+            job = self.get(job_id)
+            if job["state"] == "queued":
+                if self.update(job_id, expect="queued", state="stopped", finished_utc=now()):
+                    break
+            elif job["state"] == "starting":  # its process is being launched: start() ends it after the launch
+                if self.update(job_id, expect="starting", state="stopping"):
+                    break
+            elif job["state"] == "running":
+                if job_id not in self.processes and not alive(job["pid"], job["pid_created"]):
+                    # the server was started again and the pid is not the process of the job: nothing is ended
+                    if self.update(job_id, expect="running", state="failed", error=LOST, finished_utc=now(), pid=None,
+                                   pid_created=None):
+                        break
+                    continue
+                if self.update(job_id, expect="running", state="stopping"):
+                    self.killer(job["pid"], job["pid_created"])
+                    break
+            elif job["state"] == "stopping":
+                break
+            else:
+                raise JobError(f"задача {job_id} не выполняется ({job['state']})")
         return self.get(job_id)
 
     def resume(self, job_id):
         """Put a stopped or failed job back into the queue with the same id; its run continues from its checkpoints."""
-        job = self.get(job_id)
-        if job["state"] not in ("stopped", "failed"):
-            raise JobError(f"продолжить можно остановленную или упавшую задачу, а эта — {job['state']}")
-        busy = [j for j in self.jobs() if j["state"] in ACTIVE and j["output"] == job["output"] and j["id"] != job_id]
-        if busy:
-            raise JobError(f"каталог прогона {job['output']} занят задачей {busy[0]['id']}")
-        self.update(job_id, state="queued", error=None, exit_code=None, finished_utc=None)
-        return self.get(job_id)
+        process = self.processes.get(job_id)
+        with self.connect(immediate=True) as db:
+            job = self.get(job_id, db)
+            if job["state"] not in ("stopped", "failed"):
+                raise JobError(f"продолжить можно остановленную или упавшую задачу, а эта — {job['state']}")
+            if (process is not None and process.poll() is None) or alive(job["pid"], job["pid_created"]):
+                raise JobError(f"процесс задачи {job_id} ещё работает (pid {job['pid'] or process.pid}); дождитесь его "
+                               "завершения")
+            busy = [j for j in self.jobs(db) if j["state"] in ACTIVE and j["output"] == job["output"]
+                    and j["id"] != job_id]
+            if busy:
+                raise JobError(f"каталог прогона {job['output']} занят задачей {busy[0]['id']}")
+            self.update(job_id, db=db, state="queued", error=None, exit_code=None, finished_utc=None)
+            return self.get(job_id, db)
 
     def device(self):
         """The state of the card and of the disk for the main page."""

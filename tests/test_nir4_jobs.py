@@ -194,6 +194,97 @@ class SchedulerTest(unittest.TestCase):
             self.queue.resume(job["id"])
 
 
+class AtomicTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 8 (REVIEW.md, findings 3 and 12): the transitions of a job are conditional on its
+    state, so two schedulers on one registry launch it once, a stop during the launch ends the new process, a failed
+    launch fails the job once, and a job whose process still runs is not resumed."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.killed = []
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def queue(self, launcher):
+        return jobs.Queue(root=self.root, disk_probe=lambda path: 100.0, launcher=launcher,
+                          killer=lambda pid, created: self.killed.append(pid))
+
+    def submit(self, queue, name="atomic"):
+        return queue.submit({**DEMO, "name": name, "output": f"outputs/nir4/runs/{name}"})
+
+    def test_two_schedulers_launch_a_job_once(self):
+        launches = []
+        second = self.queue(lambda command, log, env: launches.append(2) or FakeProcess())
+
+        def first_launcher(command, log, env):
+            launches.append(1)
+            second.tick()  # the other scheduler ticks while the first one launches
+            return FakeProcess()
+        first = self.queue(first_launcher)
+        job = self.submit(first)
+        first.tick()
+        self.assertEqual(launches, [1])
+        self.assertEqual(first.get(job["id"])["state"], "running")
+
+    def test_a_stop_during_the_launch_ends_the_new_process(self):
+        holder = {}
+
+        def launcher(command, log, env):
+            self.assertEqual(holder["queue"].stop(holder["id"])["state"], "stopping")  # taken, not launched yet
+            holder["process"] = FakeProcess()
+            return holder["process"]
+        queue = holder["queue"] = self.queue(launcher)
+        holder["id"] = self.submit(queue)["id"]
+        queue.tick()
+        job = queue.get(holder["id"])
+        self.assertEqual((job["state"], job["pid"]), ("stopping", holder["process"].pid))
+        self.assertEqual(self.killed, [holder["process"].pid])
+        holder["process"].code = 1  # the process is ended
+        queue.tick()
+        self.assertEqual(queue.get(holder["id"])["state"], "stopped")
+
+    def test_a_failed_launch_fails_the_job_once(self):
+        calls = []
+
+        def launcher(command, log, env):
+            calls.append(command)
+            raise OSError("нет такого интерпретатора")
+        queue = self.queue(launcher)
+        job = self.submit(queue)
+        for _ in range(3):
+            queue.tick()
+        failed = queue.get(job["id"])
+        self.assertEqual((failed["state"], failed["attempts"], len(calls)), ("failed", 1, 1))
+        self.assertIn("нет такого интерпретатора", failed["error"])
+        log = (self.root / failed["log"]).read_text(encoding="utf-8")
+        self.assertEqual(log.count("попытка"), 1)
+
+    def test_no_resume_while_the_process_runs(self):
+        queue = self.queue(lambda command, log, env: FakeProcess())
+        job = self.submit(queue)
+        queue.tick()
+        queue.update(job["id"], state="stopped")  # shown stopped while its process still runs (the race of the review)
+        with self.assertRaisesRegex(jobs.JobError, "ещё работает"):
+            queue.resume(job["id"])
+        queue.processes[job["id"]].code = 0
+        self.assertEqual(queue.resume(job["id"])["state"], "queued")
+
+    def test_a_launch_interrupted_by_the_end_of_the_server(self):
+        queue = self.queue(lambda command, log, env: FakeProcess())
+        job = self.submit(queue)
+        queue.update(job["id"], state="starting")
+        queue.tick()
+        self.assertEqual(queue.get(job["id"])["state"], "starting")  # another scheduler may be launching it
+        with queue.connect() as db:
+            db.execute("UPDATE jobs SET updated_utc = ? WHERE id = ?", ("2026-10-08T00:00:00+00:00", job["id"]))
+        queue.tick()
+        stuck = queue.get(job["id"])
+        self.assertEqual((stuck["state"], stuck["error"]), ("failed", jobs.INTERRUPTED))
+        self.assertEqual(queue.resume(job["id"])["state"], "queued")
+
+
 class RestartTest(unittest.TestCase):
     """PLAN_REVIEW_FIXES.md, Задача 7 (REVIEW.md, finding 2): after the server is started again the process of a running
     job is known by its pid and its creation time; a process that only has the pid is not the job's and is not ended."""

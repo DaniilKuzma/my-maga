@@ -1,4 +1,4 @@
-{% set active = job.state in ("queued", "running", "stopping") %}
+{% set active = job.state in ("queued", "starting", "running", "stopping") %}
 <section id="job-state" hx-get="/runs/{{ job.id }}/state" hx-trigger="{% if active %}every 2s, {% endif %}jobs-changed from:body" hx-swap="outerHTML">
   <div class="cards">
     <div class="card">
