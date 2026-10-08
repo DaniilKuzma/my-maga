@@ -64,7 +64,7 @@ class RegistryTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.queue = jobs.Queue(root=self.root, gpu_probe=lambda: FREE_CARD, disk_probe=lambda path: 100.0,
-                                launcher=FakeLauncher(), killer=lambda pid: None)
+                                launcher=FakeLauncher(), killer=lambda pid, created: None)
 
     def tearDown(self):
         self.temp.cleanup()
@@ -121,7 +121,7 @@ class SchedulerTest(unittest.TestCase):
         self.card, self.disk = dict(FREE_CARD), 100.0
         self.launcher, self.killed = FakeLauncher(), []
         self.queue = jobs.Queue(root=self.root, gpu_probe=lambda: self.card, disk_probe=lambda path: self.disk,
-                                launcher=self.launcher, killer=self.killed.append)
+                                launcher=self.launcher, killer=lambda pid, created: self.killed.append(pid))
 
     def tearDown(self):
         self.temp.cleanup()
@@ -194,6 +194,82 @@ class SchedulerTest(unittest.TestCase):
             self.queue.resume(job["id"])
 
 
+class RestartTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 7 (REVIEW.md, finding 2): after the server is started again the process of a running
+    job is known by its pid and its creation time; a process that only has the pid is not the job's and is not ended."""
+
+    def setUp(self):
+        import subprocess
+        import sys
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        self.created = jobs.process_created(self.other.pid)
+        first = jobs.Queue(root=self.root, launcher=FakeLauncher(), killer=lambda pid, created: None,
+                           disk_probe=lambda path: 100.0)
+        self.job = first.submit({**DEMO, "name": "restart", "output": "outputs/nir4/runs/restart"})
+        first.tick()
+        self.assertEqual(first.get(self.job["id"])["state"], "running")
+
+    def tearDown(self):
+        self.other.kill()
+        self.other.wait()
+        self.temp.cleanup()
+
+    def again(self, pid, created):
+        """The server started again: a new queue without the process objects of the former one."""
+        queue = jobs.Queue(root=self.root, disk_probe=lambda path: 100.0, launcher=FakeLauncher())
+        queue.update(self.job["id"], state="running", pid=pid, pid_created=created)
+        return queue
+
+    def test_creation_time(self):
+        self.assertIsNotNone(self.created)
+        self.assertTrue(jobs.alive(self.other.pid, self.created))
+        self.assertFalse(jobs.alive(self.other.pid, self.created + 1))
+        self.assertFalse(jobs.alive(self.other.pid, None))
+        self.assertFalse(jobs.kill_tree(self.other.pid, self.created + 1))
+        self.assertIsNone(self.other.poll())
+
+    def test_another_process_with_the_pid_is_not_the_job(self):
+        queue = self.again(self.other.pid, self.created + 1)  # the pid of the job, now taken by another process
+        queue.tick()
+        job = queue.get(self.job["id"])
+        self.assertEqual((job["state"], job["error"], job["pid"]), ("failed", jobs.LOST, None))
+        queue = self.again(self.other.pid, self.created + 1)
+        stopped = queue.stop(self.job["id"])
+        self.assertEqual((stopped["state"], stopped["error"]), ("failed", jobs.LOST))
+        self.assertIsNone(self.other.poll())  # nothing was ended
+
+    def test_the_process_of_the_job_is_known_and_stopped(self):
+        queue = self.again(self.other.pid, self.created)
+        queue.tick()
+        self.assertEqual(queue.get(self.job["id"])["state"], "running")
+        self.assertEqual(queue.stop(self.job["id"])["state"], "stopping")
+        self.assertIsNotNone(self.other.wait(timeout=30))
+        queue.tick()
+        self.assertEqual(queue.get(self.job["id"])["state"], "stopped")
+
+    def test_a_row_of_the_former_schema(self):
+        import sqlite3
+        old = self.root / "old"
+        (old / jobs.DB).parent.mkdir(parents=True)
+        columns = {k: v for k, v in jobs.COLUMNS.items() if k != "pid_created"}
+        with sqlite3.connect(old / jobs.DB) as db:
+            db.execute(f"CREATE TABLE jobs ({', '.join(f'{k} {v}' for k, v in columns.items())})")
+            row = {**{k: None for k in columns}, "id": "j1", "kind": "pipeline", "state": "running",
+                   "settings": json.dumps(settings.normalize({**DEMO, "name": "old", "output": "outputs/nir4/runs/old"})),
+                   "output": "outputs/nir4/runs/old", "pid": self.other.pid, "needs_gpu": 0, "attempts": 1,
+                   "progress": "{}", "log": "outputs/nir4/logs/j1.log", "created_utc": jobs.now()}
+            db.execute(f"INSERT INTO jobs ({', '.join(row)}) VALUES ({', '.join('?' for _ in row)})", tuple(row.values()))
+        db.close()
+        queue = jobs.Queue(root=old, disk_probe=lambda path: 100.0, launcher=FakeLauncher())
+        self.assertIsNone(queue.get("j1")["pid_created"])
+        queue.tick()
+        job = queue.get("j1")
+        self.assertEqual((job["state"], job["error"]), ("failed", jobs.LOST))
+        self.assertIsNone(self.other.poll())  # the pid without the time: not the job's, not ended
+
+
 @unittest.skipUnless(HAS_NATASHA, "natasha not installed")
 class RealProcessTest(unittest.TestCase):
     """The stub on the demonstration corpus, as a real separate process (no GPU)."""
@@ -206,7 +282,7 @@ class RealProcessTest(unittest.TestCase):
     def tearDown(self):
         for job in self.queue.jobs():
             if job["state"] in ("running", "stopping") and job["pid"]:
-                jobs.kill_tree(job["pid"])
+                jobs.kill_tree(job["pid"], job["pid_created"])
         self.temp.cleanup()
 
     def test_a_job_runs_to_the_end(self):

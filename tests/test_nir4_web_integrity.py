@@ -94,7 +94,7 @@ class CheckJobsTest(unittest.TestCase):
             self.launched.append(command)
             return ExitedProcess(None)
         self.queue = jobs.Queue(root=self.root, gpu_probe=lambda: None, disk_probe=lambda path: 1.0,
-                                launcher=launcher, killer=lambda pid: None)
+                                launcher=launcher, killer=lambda pid, created: None)
 
     def tearDown(self):
         self.temp.cleanup()
@@ -158,7 +158,7 @@ class PageTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.queue = jobs.Queue(root=self.root, gpu_probe=lambda: None, disk_probe=lambda path: 50.0,
-                                launcher=lambda *a: ExitedProcess(None), killer=lambda pid: None)
+                                launcher=lambda *a: ExitedProcess(None), killer=lambda pid, created: None)
         self.client = TestClient(create_app(self.queue, run_scheduler=False), base_url="http://127.0.0.1")
 
     def tearDown(self):

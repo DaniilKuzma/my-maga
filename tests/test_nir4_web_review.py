@@ -48,7 +48,7 @@ class ReviewTest(unittest.TestCase):
             pipeline.run_stages(normalized, root=cls.root)
             cls.runs[value["name"]] = pipeline.Run(normalized, cls.root)
         cls.queue = jobs.Queue(root=cls.root, gpu_probe=lambda: None, disk_probe=lambda path: 50.0,
-                               launcher=lambda *a: FakeProcess(), killer=lambda pid: None)
+                               launcher=lambda *a: FakeProcess(), killer=lambda pid, created: None)
         cls.client = TestClient(create_app(cls.queue, run_scheduler=False), base_url=BASE)
 
     @classmethod

@@ -3754,6 +3754,15 @@
    "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
    "revised_sha256": "3fd04ccdbc137dd3328562613e1b133a85c7d396fe65124784990f5a07da3418",
    "reason": "REVIEW.md, находка 14: списки кода этапов были неполны — в CHAIN_CODE нет nir2/suite.py (certificate_sha256 состояний) и nir2/runner.py (кэш оракула после Задачи 5), в кодах test/search/minimize нет модулей читателей реестра (nir2/extension.py, scripts/nir3_ctrl_seeds.py), код этапа test при generator.guards не содержал модулей ядра, nir3/moves, profiles, parse_cache, которые вызывают детекторы и guard_generator_run; списки дополнены, тест tests/test_nir4_stage_code.py находит используемые модули статически (ast)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 7",
+   "recorded_at_utc": "2026-10-08T11:47:49.424469+00:00",
+   "path": "nir4/jobs.py",
+   "frozen_sha256": "fd7f60f2374aaffd35b2e4bcc473d33b91ff9c59b4c96407c219c2d43a734d71",
+   "revised_sha256": "d2e716714ae524f8fd5a199d1ff9d780659a822ccef5fbd28688612f82bcb8f3",
+   "reason": "REVIEW.md, находка 2: после перезапуска сервера очередь опознавала процесс задачи только по pid — задача с переиспользованным pid вечно «выполнялась», держала слот GPU, а «Остановить» убивало чужое дерево процессов; теперь вместе с pid хранится время создания процесса (столбец pid_created, миграция схемы при открытии), alive и kill_tree действуют только при совпадении, иначе задача — failed «процесс задачи не найден после перезапуска сервера; продолжите задачу», ничего не убивается"
   }
  ]
 }

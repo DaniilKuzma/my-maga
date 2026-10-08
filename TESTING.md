@@ -451,3 +451,5 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 Задача 5: каталог кэша с хешем адаптера и правило каталогов прежней раскладки — `tests/test_nir2_runner.py::CacheDirectoryTest`, `tests/test_nir3_oracle.py::CacheDirectoryTest`, `tests/test_review_fixes.py::CacheLegacyTest` (демонстрационный прогон без вызовов модели только с записями `cache_legacy`), `CacheLegacyPlanTest`.
 
 Задача 6: полнота списков кода этапов — `tests/test_nir4_stage_code.py` (статический анализ использования определений; модуль, который только импортирован, не считается).
+
+Задача 7: процесс задачи после перезапуска сервера — `tests/test_nir4_jobs.py::RestartTest` (настоящий посторонний процесс; pid с другим временем создания не считается задачей и не завершается; строка прежней схемы реестра).

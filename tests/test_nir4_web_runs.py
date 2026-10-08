@@ -169,7 +169,7 @@ class PageTest(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.killed = []
         self.queue = jobs.Queue(root=self.root, gpu_probe=lambda: None, disk_probe=lambda path: 50.0,
-                                launcher=lambda *a: FakeProcess(), killer=self.killed.append)
+                                launcher=lambda *a: FakeProcess(), killer=lambda pid, created: self.killed.append(pid))
         self.client = TestClient(create_app(self.queue, run_scheduler=False), base_url=BASE)
 
     def tearDown(self):
@@ -363,7 +363,7 @@ class EndToEndTest(unittest.TestCase):
     def tearDown(self):
         for job in self.queue.jobs():
             if job["state"] in ("running", "stopping") and job["pid"]:
-                jobs.kill_tree(job["pid"])
+                jobs.kill_tree(job["pid"], job["pid_created"])
         self.temp.cleanup()
 
     def test_form_to_records(self):

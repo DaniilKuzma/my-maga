@@ -58,8 +58,12 @@ COLUMNS = {"id": "TEXT PRIMARY KEY", "kind": "TEXT", "settings": "TEXT", "settin
            "output": "TEXT", "until": "TEXT", "state": "TEXT", "needs_gpu": "INTEGER", "pid": "INTEGER",
            "exit_code": "INTEGER", "stage": "TEXT", "progress": "TEXT", "checkpoint": "TEXT", "log": "TEXT",
            "device": "TEXT", "attempts": "INTEGER", "error": "TEXT", "created_utc": "TEXT", "started_utc": "TEXT",
-           "finished_utc": "TEXT", "updated_utc": "TEXT"}
+           "finished_utc": "TEXT", "updated_utc": "TEXT",
+           # the creation time of the process of the job: with the pid it tells the process from another one that got
+           # the same pid after the end of the job (REVIEW.md, finding 2; PLAN_REVIEW_FIXES.md, Задача 7)
+           "pid_created": "INTEGER"}
 JSON_COLUMNS = ("settings", "progress", "device")
+LOST = "процесс задачи не найден после перезапуска сервера; продолжите задачу"
 
 
 class JobError(ValueError):
@@ -75,28 +79,46 @@ def free_gb(path):
     return measure(path)
 
 
-def alive(pid):
-    """Whether a process with this pid is still running (also one this queue did not start)."""
+def process_created(pid):
+    """The creation time of the running process with this pid — Windows: GetProcessTimes (100 ns since 1601), else the
+    start time of /proc/<pid>/stat (clock ticks since boot) — or None when no such process runs."""
     if not pid:
-        return False
+        return None
     if os.name == "nt":
         import ctypes
-        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
+        from ctypes import wintypes
+        kernel = ctypes.windll.kernel32
+        handle = kernel.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
         if not handle:
-            return False
-        code = ctypes.c_ulong()
-        ok = ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(code))
-        ctypes.windll.kernel32.CloseHandle(handle)
-        return bool(ok) and code.value == 259  # STILL_ACTIVE
+            return None
+        try:
+            code = wintypes.DWORD()
+            if not kernel.GetExitCodeProcess(handle, ctypes.byref(code)) or code.value != 259:  # STILL_ACTIVE
+                return None
+            times = [wintypes.FILETIME() for _ in range(4)]
+            if not kernel.GetProcessTimes(handle, *(ctypes.byref(t) for t in times)):
+                return None
+            return (times[0].dwHighDateTime << 32) | times[0].dwLowDateTime
+        finally:
+            kernel.CloseHandle(handle)
     try:
-        os.kill(int(pid), 0)
-    except OSError:
+        stat = Path(f"/proc/{int(pid)}/stat").read_text()
+        return int(stat.rsplit(")", 1)[1].split()[19])
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def alive(pid, created):
+    """Whether the process of a job still runs: a process with this pid and this creation time. Without the time (a
+    row of the former schema) or with another one the process is not the job's (REVIEW.md, finding 2)."""
+    return bool(pid) and created is not None and process_created(pid) == created
+
+
+def kill_tree(pid, created):
+    """End the process of a job with the processes it started (the generator runs as a child of the pipeline) — only
+    when it is the job's (alive): a process that got the pid of the job is not touched. Whether it was ended."""
+    if not alive(pid, created):
         return False
-    return True
-
-
-def kill_tree(pid):
-    """End a job process with the processes it started (the generator runs as a child of the pipeline)."""
     if os.name == "nt":
         subprocess.run(["taskkill", "/PID", str(int(pid)), "/T", "/F"], capture_output=True, check=False)
     else:
@@ -105,6 +127,7 @@ def kill_tree(pid):
             os.killpg(os.getpgid(int(pid)), signal.SIGTERM)
         except OSError:
             pass
+    return True
 
 
 def generator_checkpoints(directory):
@@ -176,6 +199,10 @@ class Queue:
         self.db.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.execute(f"CREATE TABLE IF NOT EXISTS jobs ({', '.join(f'{k} {v}' for k, v in COLUMNS.items())})")
+            present = {row["name"] for row in db.execute("PRAGMA table_info(jobs)")}
+            for column, kind in COLUMNS.items():  # a registry of a former schema gets the new columns (NULL)
+                if column not in present:
+                    db.execute(f"ALTER TABLE jobs ADD COLUMN {column} {kind}")
 
     # ---- the registry ------------------------------------------------------------------------------------------
 
@@ -268,7 +295,7 @@ class Queue:
                "state": "queued", "pid": None, "exit_code": None, "stage": None, "progress": json.dumps({}),
                "checkpoint": None, "log": (LOGS / f"{job_id}.log").as_posix(), "device": None, "attempts": 0,
                "error": None, "created_utc": created, "started_utc": None, "finished_utc": None,
-               "updated_utc": created}
+               "updated_utc": created, "pid_created": None}
         # the hash of the settings leaves out the name and the directory: the same settings under two names in one
         # second would give one id, so the later job gets the suffix -2, -3, ... (research/NIR4.md §4.4, Задача 15)
         for number in range(1, 100):
@@ -359,7 +386,9 @@ class Queue:
         stage, progress, checkpoint = self.progress_of(job)
         process = self.processes.get(job["id"])
         code = process.poll() if process is not None else None
-        running = code is None if process is not None else alive(job["pid"])
+        # without the process object (the server was started again) the process is the job's only if its pid and its
+        # creation time match (REVIEW.md, finding 2; PLAN_REVIEW_FIXES.md, Задача 7)
+        running = code is None if process is not None else alive(job["pid"], job.get("pid_created"))
         if running:
             self.update(job["id"], stage=stage, progress=progress, checkpoint=checkpoint)
             return
@@ -370,10 +399,9 @@ class Queue:
             state, error = "complete", None
         else:
             state = "failed"
-            error = self.log_tail(job) or (f"процесс завершился с кодом {code}" if code is not None
-                                           else "процесс завершился вне сервера")
+            error = LOST if process is None else (self.log_tail(job) or f"процесс завершился с кодом {code}")
         self.update(job["id"], state=state, exit_code=code, stage=stage, progress=progress, checkpoint=checkpoint,
-                    error=error, finished_utc=now(), pid=None)
+                    error=error, finished_utc=now(), pid=None, pid_created=None)
 
     def refusal(self, job):
         """The reason a queued job may not start now, or None; with the snapshot of the device. The checks write a few
@@ -419,8 +447,8 @@ class Queue:
         env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
         process = self.launcher(self.command(job), log, env)
         self.processes[job["id"]] = process
-        self.update(job["id"], state="running", pid=process.pid, exit_code=None, attempts=attempt, error=None,
-                    device=snapshot, started_utc=now(), finished_utc=None)
+        self.update(job["id"], state="running", pid=process.pid, pid_created=process_created(process.pid),
+                    exit_code=None, attempts=attempt, error=None, device=snapshot, started_utc=now(), finished_utc=None)
         return True
 
     def tick(self):
@@ -446,8 +474,12 @@ class Queue:
         if job["state"] == "queued":
             self.update(job_id, state="stopped", finished_utc=now())
         elif job["state"] == "running":
+            if job_id not in self.processes and not alive(job["pid"], job["pid_created"]):
+                # the server was started again and the pid is not the process of the job: nothing is ended
+                self.update(job_id, state="failed", error=LOST, finished_utc=now(), pid=None, pid_created=None)
+                return self.get(job_id)
             self.update(job_id, state="stopping")
-            self.killer(job["pid"])
+            self.killer(job["pid"], job["pid_created"])
         elif job["state"] != "stopping":
             raise JobError(f"задача {job_id} не выполняется ({job['state']})")
         return self.get(job_id)

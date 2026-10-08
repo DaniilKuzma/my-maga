@@ -83,7 +83,7 @@ class FlowTest(unittest.TestCase):
     def tearDown(self):
         for job in self.queue.jobs():
             if job["state"] in ("running", "stopping") and job["pid"]:
-                jobs.kill_tree(job["pid"])
+                jobs.kill_tree(job["pid"], job["pid_created"])
         self.client.close()
         self.temp.cleanup()
 
