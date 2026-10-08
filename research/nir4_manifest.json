@@ -2053,6 +2053,24 @@
    "frozen_sha256": null,
    "revised_sha256": "4e18aacb1073608417672becee254edcf6417453dab77d4afceff8fdea28fa15",
    "reason": "errors=replace when reading the output of the subprocesses: the stdout of the unittest run holds a line in the code page of the console (the log of the test server), and its reader thread raised UnicodeDecodeError (harmless: that stdout is not used; the snapshot written before is unchanged)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 1",
+   "recorded_at_utc": "2026-10-08T09:50:42.936217+00:00",
+   "path": "scripts/nir4_protocol.py",
+   "frozen_sha256": "435dae453632f03a57f9e43b2b1db2a8e26e79b24ced7058179462c94a5a5026",
+   "revised_sha256": "10f511608f49f66de319731e5a1bb60db097633bd1dd6b3ede087a592b1d92bf",
+   "reason": "REVIEW.md (предпосылка находок 1, 4, 6, 10, 14): verify сверял манифесты НИР-2, дополнения и НИР-3 по хешу файла целиком, и ревизия общего кода в них сломала бы восьмую проверку; теперь earlier_manifest_problems принимает хвост записей code_revision после заморозки семестра 4, согласованных с записями этого манифеста; манифесты НИР-1 — по хешу файла; scripts/review_fixes.py добавлен в код семестра 4 (CODE_PATTERNS)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 1",
+   "recorded_at_utc": "2026-10-08T09:50:43.167129+00:00",
+   "path": "scripts/review_fixes.py",
+   "frozen_sha256": null,
+   "revised_sha256": "3476dd052af511a7dd17aa74117a636795da424d938c6e940e7ccc93e69c6dac",
+   "reason": "новый файл: команда revise регистрирует ревизию кода во всех манифестах, которые его замораживают (НИР-2, дополнение, НИР-3, семестр 4); пути ядра НИР-1 отвергаются"
   }
  ]
 }

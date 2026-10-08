@@ -19,7 +19,9 @@ forecast — the forecast of the machine time of the runs from the stored stages
 freeze   — once, before any run of the protocol: hashes of the protocol, code (with the interface), the new model, data,
            basis, settings and environment -> research/nir4_manifest.json (frozen part sealed by frozen_sha256;
            addenda for later records).
-verify [--weights] — differences between the frozen part and the project; prints "intact" when there are none.
+verify [--weights] — differences between the frozen part and the project; prints "intact" when there are none. The
+           manifests of NIR-2, of its extension and of NIR-3 may have grown only by code revisions of shared code also
+           registered here (earlier_manifest_problems; added after the freeze by code_revision, PLAN_REVIEW_FIXES.md).
 revise --path P --task T --reason R — record a code revision of P (a changed or a new code file) in the addenda:
            after the freeze the code changes only as a documented revision (kind "code_revision").
 Задача 23 (added after the freeze by code_revision):
@@ -625,7 +627,7 @@ def forecast():
 # ---- freeze -------------------------------------------------------------------------------------------------
 
 CODE_PATTERNS = ("nir4/*.py", "nir4/detectors/*.py", "nir4/web/*.py", "nir4/web/templates/*", "nir4/web/static/*",
-                 "scripts/nir4*.py")
+                 "scripts/nir4*.py", "scripts/review_fixes.py")  # the last one: the fixes of the review (08.10.2026)
 DATA = ["data/sberquad_val_eval.jsonl", "data/xquad_ru.jsonl", "data/sberquad_val_dev.jsonl"]
 BASIS = [relative(p) for p in (CHOICE, CHECK, BASELINE, FORECAST)] + [
     "outputs/nir4/equivalence.json", "outputs/nir4/recase/regression.json",
@@ -636,6 +638,11 @@ BASIS = [relative(p) for p in (CHOICE, CHECK, BASELINE, FORECAST)] + [
 EARLIER_MANIFESTS = ["research/admissibility_manifest.json", "research/generator_evaluation_manifest.json",
                      "research/main_experiment_manifest.json", "research/nir2_manifest.json",
                      "research/nir2_extension_manifest.json", "research/nir3_manifest.json"]
+# The manifests of NIR-2, of its extension and of NIR-3 freeze code shared with semester 4 (nir2/, nir3/, scripts/nir2_*,
+# scripts/nir3_*): after the freeze of semester 4 they may grow only by code revisions of that code, also registered here
+# (PLAN_REVIEW_FIXES.md, Задача 1). The manifests of NIR-1 stay pinned by their file hash: its core does not change.
+REVISABLE_MANIFESTS = ["research/nir2_manifest.json", "research/nir2_extension_manifest.json",
+                       "research/nir3_manifest.json"]
 WEB_PACKAGES = ["fastapi", "starlette", "pydantic", "pydantic_core", "uvicorn", "python-multipart", "jinja2", "httpx",
                 "anyio"]
 
@@ -676,6 +683,69 @@ def environment():
 
 def manifests():
     return {path: digest((ROOT / path).read_bytes()) for path in EARLIER_MANIFESTS}
+
+
+def recorded_after(entry, moment):
+    try:
+        return datetime.fromisoformat(entry["recorded_at_utc"]) > datetime.fromisoformat(moment)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def earlier_manifest_problems(path, frozen_sha256, document, code=None, label=None):
+    """Problems of an earlier manifest (NIR-2, its extension, NIR-3) against its file hash frozen in the manifest of
+    semester 4 (`document`). An unchanged file has none. A changed one is accepted only as the same file plus a tail of
+    code revisions: the longest final run of addenda of kind "code_revision" recorded after the freeze of semester 4 is
+    cut off, and the rest, written as the scripts write it (JSON, indent 1), must have the frozen hash; every entry of
+    the tail revises a code file of semester 4 (`code`, code_files()) from the hash of its own frozen part and has a
+    code revision of the same path to the same hash in the addenda of `document` (scripts/review_fixes.py revise
+    writes both). As scripts/nir2_protocol.py::nir1_manifest_problems accepts the documented patches of NIR-1."""
+    label = label or Path(path).as_posix()
+    data = Path(path).read_bytes() if Path(path).exists() else None
+    if data is None:
+        return [f"manifest changed: {label}: missing"]
+    if digest(data) == frozen_sha256:
+        return []
+    try:
+        parsed = json.loads(data.decode("utf-8"))
+        addenda = list(parsed["addenda"])
+        own = parsed["frozen"]["code_sha256"]
+    except (UnicodeDecodeError, ValueError, KeyError, TypeError):
+        return [f"manifest changed: {label}"]
+    start = len(addenda)
+    while start and isinstance(addenda[start - 1], dict) and addenda[start - 1].get("kind") == "code_revision" and \
+            recorded_after(addenda[start - 1], document["frozen_at_utc"]):
+        start -= 1
+    if start == len(addenda):
+        return [f"manifest changed: {label}"]
+    base = {**parsed, "addenda": addenda[:start]}
+    if digest(dump(base).encode("utf-8")) != frozen_sha256:
+        return [f"manifest changed: {label}: more than code revisions after the freeze of semester 4"]
+    code = set(code_files() if code is None else code)
+    registered = {(e.get("path"), e.get("revised_sha256")) for e in document["addenda"]
+                  if e.get("kind") == "code_revision"}
+    problems = []
+    for entry in addenda[start:]:
+        where = entry.get("path")
+        if where not in code:
+            problems.append(f"manifest changed: {label}: revision of {where}, not code of semester 4")
+        elif entry.get("frozen_sha256") != own.get(where):
+            problems.append(f"manifest changed: {label}: revision of {where} not from its frozen hash")
+        elif (where, entry.get("revised_sha256")) not in registered:
+            problems.append(f"manifest changed: {label}: revision of {where} not registered for semester 4")
+    return problems
+
+
+def earlier_manifests_problems(document, root=ROOT, code=None):
+    """Problems of the six earlier manifests against `document` (the manifest of semester 4) under `root`: the
+    manifests of NIR-1 by their file hash, the revisable ones by earlier_manifest_problems."""
+    problems = []
+    for path, value in document["frozen"]["manifests"].items():
+        if path in REVISABLE_MANIFESTS:
+            problems.extend(earlier_manifest_problems(Path(root) / path, value, document, code=code, label=path))
+        elif not (Path(root) / path).exists() or digest((Path(root) / path).read_bytes()) != value:
+            problems.append(f"manifest changed: {path}")
+    return problems
 
 
 def frozen_part():
@@ -745,9 +815,7 @@ def verify(manifest=MANIFEST, weights=False):
         for name, value in frozen["environment"][group].items():
             if now_environment[group].get(name) != value:
                 problems.append(f"package changed: {name}")
-    for path, value in manifests().items():
-        if frozen["manifests"][path] != value:
-            problems.append(f"manifest changed: {path}")
+    problems.extend(earlier_manifests_problems(document))
     return problems
 
 

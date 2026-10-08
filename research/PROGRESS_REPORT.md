@@ -3361,3 +3361,14 @@
 Вопросов к пользователю нет.
 
 До завершения программной части семестра 4 осталось ≈0%
+
+## Исправления по ревью
+
+План — `PLAN_REVIEW_FIXES.md` (23 задачи по находкам `REVIEW.md` от 08.10.2026), решения и числа — `research/NIR4.md` §31.
+
+- 08.10.2026 — Задача 1: сверка протокола семестра 4 принимает ревизии общего кода в манифестах НИР-2, дополнения и НИР-3 — только хвост записей `code_revision` после заморозки семестра 4, согласованных с его манифестом; команда `scripts/review_fixes.py revise` пишет ревизию во все манифесты, которые замораживают путь.
+  - Находки REVIEW.md: предпосылка для 1, 4, 6, 10, 14.
+  - Файлы: `scripts/nir4_protocol.py` (`earlier_manifest_problems`, `earlier_manifests_problems`, `REVISABLE_MANIFESTS`, `scripts/review_fixes.py` в `CODE_PATTERNS`), новый `scripts/review_fixes.py`, тесты `tests/test_nir4_protocol.py` (`EarlierManifestsTest`, 6 тестов, и `test_earlier_manifests_on_the_project`), новый `tests/test_review_fixes.py` (3), `docs/architecture.md` §5, `TESTING.md`, `research/NIR4.md` §31.1; ревизии: `research/nir4_manifest.json` — `code_revision` `scripts/nir4_protocol.py` (`435dae45…` → `10f51160…`) и `scripts/review_fixes.py` (новый, `3476dd05…`); манифесты НИР-2, дополнения, НИР-3 не менялись; addenda: —.
+  - Проверено: `tests.test_review_fixes`, `tests.test_nir4_protocol`, `tests.test_nir4_docs`, `tests.test_nir4_scaffold` — 41 OK; verify ×5 — intact; `scripts/nir4.py checks` — intact (8 из 8, `snapshot` — `OK` без пропусков). На копиях манифестов принимается хвост согласованных ревизий (в том числе две ревизии одного пути); отвергаются запись другого вида, ревизия без записи семестра 4, не от замороженного хеша, не кода семестра 4, правка ранней записи и замороженной части, запись с датой до заморозки, любое изменение манифестов НИР-1.
+  - Не удалось / отложено: —. В коммит вошли и `REVIEW.md`, `PLAN_REVIEW_FIXES.md`, `EXECUTOR_PROMPT_REVIEW.md` (до этого не были в git).
+  - До завершения плана исправлений осталось ≈92%.

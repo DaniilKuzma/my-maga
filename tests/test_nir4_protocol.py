@@ -93,12 +93,119 @@ class ManifestTest(unittest.TestCase):
             path.write_text(json.dumps(settled, ensure_ascii=False), encoding="utf-8")
             self.assertEqual(protocol.verify(path), ["settings changed"])
 
+    def test_earlier_manifests_on_the_project(self):
+        self.assertEqual(protocol.earlier_manifests_problems(self.document), [])
+
     def test_the_basis_is_not_rewritten_after_the_freeze(self):
         for step in (protocol.baseline, protocol.write_settings, protocol.forecast, protocol.choice):
             with self.assertRaisesRegex(SystemExit, "is frozen"):
                 step()
         with self.assertRaisesRegex(SystemExit, "is frozen"):
             protocol.model_check(download=False)
+
+
+class EarlierManifestsTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 1: after the freeze of semester 4 the manifests of NIR-2, of its extension and of
+    NIR-3 may grow only by code revisions of shared code registered for semester 4 too; the manifests of NIR-1 not at
+    all. On copies of the seven manifests in a temporary root."""
+    NIR4 = "research/nir4_manifest.json"
+    NIR3 = "research/nir3_manifest.json"
+    NIR2 = "research/nir2_manifest.json"
+    EXTENSION = "research/nir2_extension_manifest.json"
+    NIR1 = "research/main_experiment_manifest.json"
+
+    def setUp(self):
+        from scripts import review_fixes
+        self.review_fixes = review_fixes
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = Path(self.folder.name)
+        for path in protocol.EARLIER_MANIFESTS + [self.NIR4]:
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / path).read_bytes())
+
+    def tearDown(self):
+        self.folder.cleanup()
+
+    def problems(self):
+        return protocol.earlier_manifests_problems(load(self.root / self.NIR4), root=self.root)
+
+    def edit(self, manifest, change):
+        path = self.root / manifest
+        document = load(path)
+        change(document)
+        path.write_text(protocol.dump(document), encoding="utf-8", newline="\n")
+
+    def append(self, manifest, entry):
+        self.edit(manifest, lambda document: document["addenda"].append(entry))
+
+    def revision(self, path, recorded=None, revised=None, manifest=None):
+        frozen = load(self.root / (manifest or self.NIR3))["frozen"]["code_sha256"].get(path)
+        return {"kind": "code_revision", "task": "тест", "recorded_at_utc": recorded or protocol.now(), "path": path,
+                "frozen_sha256": frozen, "revised_sha256": revised or digest((ROOT / path).read_bytes()),
+                "reason": "тест"}
+
+    def test_a_tail_of_registered_revisions_is_accepted(self):
+        self.assertEqual(self.problems(), [])
+        written = self.review_fixes.revise("nir2/runner.py", "тест", "общий код", root=self.root)
+        self.assertEqual(sorted(written["manifests"]), sorted([self.NIR4, self.NIR2, self.EXTENSION, self.NIR3]))
+        written = self.review_fixes.revise("nir3/chain.py", "тест", "код НИР-3", root=self.root)
+        self.assertEqual(sorted(written["manifests"]), sorted([self.NIR4, self.NIR3]))
+        self.review_fixes.revise("nir3/chain.py", "тест", "вторая ревизия", root=self.root)
+        self.assertEqual(self.problems(), [])
+        self.assertEqual([e["path"] for e in load(self.root / self.NIR3)["addenda"][-3:]],
+                         ["nir2/runner.py", "nir3/chain.py", "nir3/chain.py"])
+
+    def test_another_kind_in_the_tail_is_refused(self):
+        self.review_fixes.revise("nir3/chain.py", "тест", "код НИР-3", root=self.root)
+        self.append(self.NIR3, {"kind": "run", "key": "x", "task": "тест", "recorded_at_utc": protocol.now()})
+        self.assertEqual(self.problems(), [f"manifest changed: {self.NIR3}"])
+        self.edit(self.NIR3, lambda d: d["addenda"].insert(-2, {"kind": "run", "key": "y", "task": "тест",
+                                                                 "recorded_at_utc": protocol.now()}))
+        self.edit(self.NIR3, lambda d: d["addenda"].pop(-1))
+        self.assertEqual(self.problems(), [f"manifest changed: {self.NIR3}: more than code revisions after the "
+                                           "freeze of semester 4"])
+
+    def test_an_unregistered_revision_is_refused(self):
+        self.append(self.NIR3, self.revision("nir3/chain.py"))
+        self.assertEqual(self.problems(), [f"manifest changed: {self.NIR3}: revision of nir3/chain.py not registered "
+                                           "for semester 4"])
+        self.append(self.NIR4, self.revision("nir3/chain.py", revised="1" * 64))
+        self.assertEqual(len(self.problems()), 1)
+
+    def test_a_revision_from_another_hash_or_of_other_code_is_refused(self):
+        self.append(self.NIR4, self.revision("nir3/chain.py", revised="1" * 64))
+        entry = self.revision("nir3/chain.py", revised="1" * 64)
+        entry["frozen_sha256"] = "2" * 64
+        self.append(self.NIR3, entry)
+        self.assertEqual(self.problems(), [f"manifest changed: {self.NIR3}: revision of nir3/chain.py not from its "
+                                           "frozen hash"])
+        self.edit(self.NIR3, lambda d: d["addenda"].pop(-1))
+        self.append(self.NIR3, self.revision("tests/test_nir3_chain.py"))
+        self.append(self.NIR4, self.revision("tests/test_nir3_chain.py"))
+        self.assertEqual(self.problems(), [f"manifest changed: {self.NIR3}: revision of tests/test_nir3_chain.py, not "
+                                           "code of semester 4"])
+
+    def test_an_edited_entry_or_frozen_part_or_a_backdated_revision_is_refused(self):
+        self.review_fixes.revise("nir2/runner.py", "тест", "общий код", root=self.root)
+        self.edit(self.NIR2, lambda d: d["addenda"][0].update(reason=d["addenda"][0].get("reason", "") + "!"))
+        self.edit(self.EXTENSION, lambda d: d["frozen"]["code_sha256"].update({"nir2/runner.py": "0" * 64}))
+        before_the_freeze = self.revision("nir2/runner.py", recorded="2026-10-07T09:00:00+00:00")
+        self.append(self.NIR3, before_the_freeze)
+        tail = ": more than code revisions after the freeze of semester 4"
+        self.assertEqual(self.problems(), [f"manifest changed: {self.NIR2}{tail}",
+                                           f"manifest changed: {self.EXTENSION}{tail}",
+                                           f"manifest changed: {self.NIR3}"])  # the backdated entry ends no tail
+
+    def test_the_manifests_of_nir1_do_not_change(self):
+        self.append(self.NIR4, self.revision("nir2/runner.py", manifest=self.NIR2))
+        self.append(self.NIR1, {**self.revision("nir2/runner.py", manifest=self.NIR2), "frozen_sha256": None})
+        path = self.root / "research/admissibility_manifest.json"
+        path.write_bytes(path.read_bytes() + b"\n")
+        self.assertEqual(self.problems(), ["manifest changed: research/admissibility_manifest.json",
+                                           f"manifest changed: {self.NIR1}"])
+        path.unlink()
+        self.assertIn("manifest changed: research/admissibility_manifest.json", self.problems())
 
 
 class SettingsTest(unittest.TestCase):
