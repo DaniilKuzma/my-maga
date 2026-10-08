@@ -2,7 +2,8 @@
 
 Oracle — one model through the adapter of NIR-3 (nir3/adapter.py): for a QA row (context, question, reference
 annotations) the answer, its EM / F1 / correctness against the references (NIR-2 §6.2–6.3) and the signal of §16.8,
-all from one forward pass. A persistent cache (atomic chunk files under outputs/nir3/cache/<model>/<identity>/)
+all from one forward pass. A persistent cache (atomic chunk files under outputs/nir3/cache/<model>/<identity>/;
+since the fixes of the review the identity of the directory holds the hash of the adapter code, see Oracle)
 is keyed by the model, revision, adapter settings, context, question and references (the signal depends on the
 references); physical model calls and cache hits are counted for resources only.
 
@@ -17,7 +18,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from nir2 import models
+from nir2 import models, runner
 from nir2 import oracle as nir2_oracle
 from nir3 import adapter
 from scripts.audit_sberquad import canonical, digest, write_atomic
@@ -44,17 +45,25 @@ def identity_of(name):
 
 
 class Oracle:
-    def __init__(self, name, device="cuda", cache_dir=CACHE, reader=None, identity=None, chunk=CHUNK):
+    """The cache directory is <cache>/<model>/<SHA-256 of the identity with the hash of the adapter code>[:16]; the key
+    of an entry does not hold the adapter (the records keep their keys). The directory of the former layout (the
+    identity alone) is read only by an entry cache_legacy (nir2/runner.py::read_legacy; PLAN_REVIEW_FIXES.md,
+    Задача 5). `adapter_sha256` — the hash of the code of the adapter: nir3/adapter.py by default, "stub" for the stub
+    of the complex."""
+
+    def __init__(self, name, device="cuda", cache_dir=CACHE, reader=None, identity=None, chunk=CHUNK,
+                 adapter_sha256=None, legacy=None):
         self.name, self.device, self._reader, self.chunk = name, device, reader, chunk
         self.identity = identity or identity_of(name)
-        self.directory = Path(cache_dir) / name / digest(canonical(self.identity))[:16]
-        self.entries, self.pending = {}, []
+        self.adapter_sha256 = adapter_sha256 or digest((ROOT / "nir3/adapter.py").read_bytes())
+        self.legacy_directory = Path(cache_dir) / name / digest(canonical(self.identity))[:16]
+        self.directory = Path(cache_dir) / name / digest(canonical({**self.identity,
+                                                                    "adapter_sha256": self.adapter_sha256}))[:16]
+        self.pending = []
         self.calls = self.hits = 0
+        self.entries, self.legacy = runner.read_legacy(self.legacy_directory, legacy)
         if self.directory.is_dir():
-            for path in sorted(self.directory.glob("chunk-*.jsonl")):
-                for line in path.read_text(encoding="utf8").splitlines():
-                    entry = json.loads(line)
-                    self.entries[entry["key"]] = entry
+            self.entries.update(runner.read_chunks(self.directory)[0])
 
     @property
     def reader(self):

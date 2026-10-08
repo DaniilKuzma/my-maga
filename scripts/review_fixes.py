@@ -21,6 +21,12 @@ scan-r1-case [--output FILE] — REVIEW.md, finding 1 (Задача 3): every R1
            r1_case_scan.json; no text is printed or written. --register adds the entry kind "correction", key
            "r1_case_window" to the addenda of the manifest of semester 4 with the counts and files_sha256 of the file
            (the test of the snapshot accepts a result file written after the snapshot by files_sha256 of an entry).
+cache-legacy [--root R] [--register] — Задача 5: the directories of the prediction caches of the former layout (without
+           the adapter in the path) under R/outputs: the cache (runner or oracle), reader, model, chunks and their
+           composition, the revisions of the adapter that wrote them by the dates of the chunks (git and the code
+           revisions), the basis of their equivalence with the current code; printed as a plan, with --register — the
+           addenda entries cache_legacy (one per directory) and review_fix «prediction_cache_directory». Nothing is
+           renamed or moved (decision of the user 08.10.2026).
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -334,6 +340,150 @@ def register_scan(document, output=SCAN):
     return nir4_protocol.add_addenda([entry], f"{TASK}, Задача 3")
 
 
+# ---- Задача 5: the legacy directories of the prediction caches ---------------------------------------------------
+
+# Why the revisions that wrote a legacy directory are taken as equivalent to the current adapter code (judgements of
+# the assistant from the diffs, independent: false; a model is not run to check them, PLAN_REVIEW_FIXES.md rule 6).
+EQUIVALENCE = {
+    ("nir3/adapter.py", "9732267f"): "commit 7b9ce8d (NIR-3, Задача 11) splits Reader.predict into logits and "
+        "predict_with_signal: the windows (encode), best_span, the best window, the abstention score at CLS and "
+        "models.choose are the same expressions; predict returns the same answers without the signal",
+    ("nir2/models.py", "f52f68a4"): "the revision of NIR-2 Задача 21 adds the registry TRAINED (mdeberta_ctrl) and "
+        "spec_of / model_dir / download for trained models; Reader, its windows, choose and scripts/qa_pilot.py::"
+        "best_span (unchanged since 27.09.2026) are not touched",
+    ("nir2/models.py", None): "chunks written before the first commit of nir2/models.py (28.09.2026 08:18 UTC): the "
+        "code that wrote them is not kept in git, their equivalence is not established; scripts/qa_pilot.py::best_span "
+        "of that time is the current one; their answers (773 keys of mbert_squad1) feed only the development check "
+        "outputs/nir2/runs/task4_check/dev_sources_mbert (dev part, NIR-2 Задача 4), no record of a protocol",
+}
+
+
+def git_history(path):
+    """[(since UTC, content SHA-256, source)] of a file: its commits and the code revisions of the manifests; a
+    content takes the earliest moment any of them shows it."""
+    import subprocess
+    from datetime import datetime, timezone
+    since = {}
+    log = subprocess.run(["git", "-C", str(ROOT), "log", "--format=%H %ct", "--", path], capture_output=True,
+                         text=True, encoding="utf-8").stdout.split()
+    for commit, stamp in zip(log[::2], log[1::2]):
+        data = subprocess.run(["git", "-C", str(ROOT), "show", f"{commit}:{path}"], capture_output=True).stdout
+        moment = datetime.fromtimestamp(int(stamp), timezone.utc)
+        value = digest(data)
+        if value not in since or moment < since[value][0]:
+            since[value] = (moment, f"commit {commit[:7]}")
+    for manifest in MANIFESTS:
+        for entry in load(ROOT / manifest)["addenda"]:
+            if entry.get("kind") == "code_revision" and entry["path"] == path:
+                moment = datetime.fromisoformat(entry["recorded_at_utc"])
+                if entry["revised_sha256"] not in since or moment < since[entry["revised_sha256"]][0]:
+                    since[entry["revised_sha256"]] = (moment, f"code_revision {Path(manifest).name}")
+    return sorted((moment, value, source) for value, (moment, source) in since.items())
+
+
+def classify(model, name):
+    """(cache, reader, adapter file) of a directory <root>/<model>/<name> of the former layout, or None."""
+    from nir2 import models
+    from nir3 import adapter, oracle as nir3_oracle
+    from nir4 import registry
+    from scripts.audit_sberquad import canonical
+    if name == models.settings_sha256()[:16]:
+        return "runner", "nir2", "nir2/models.py"
+    if name == adapter.settings_sha256()[:16]:
+        return "runner", "nir3", "nir3/adapter.py"
+    if name == registry.stub_settings_sha256()[:16]:
+        return "runner", "stub", None
+    try:
+        identity = registry.oracle_identity(model)
+    except Exception:  # a model the registry of the complex does not hold (the copies of the control model)
+        try:
+            identity = nir3_oracle.identity_of(model)
+        except Exception:
+            return None
+    if name == digest(canonical(identity))[:16]:
+        return ("oracle", "stub", None) if identity["model"] == "stub" else ("oracle", "nir3", "nir3/adapter.py")
+    return None
+
+
+def legacy_directories(root=ROOT):
+    """The directories <cache root>/<model>/<name> under root/outputs that hold chunk files directly, with their
+    classification (None: not of the former layout — a directory of the new one or unknown)."""
+    found = []
+    for chunk in sorted((Path(root) / "outputs").rglob("chunk-*.jsonl")):
+        directory = chunk.parent
+        if found and found[-1][0] == directory:
+            continue
+        found.append((directory, classify(directory.parent.name, directory.name)))
+    return found
+
+
+def legacy_entry(directory, kind, root=ROOT):
+    """The addenda entry cache_legacy of a directory: path, model, reader, chunks and their composition, the revisions
+    that wrote the chunks by their dates, the current adapter and the basis of the equivalence."""
+    from datetime import datetime, timezone
+    from nir2 import runner
+    cache, reader, adapter_file = kind
+    _, hashes = runner.read_chunks(directory)
+    moments = sorted(datetime.fromtimestamp((Path(directory) / n).stat().st_mtime, timezone.utc) for n in hashes)
+    current = digest((ROOT / adapter_file).read_bytes()) if adapter_file else "stub"
+    written, basis = [], []
+    if adapter_file:
+        history = git_history(adapter_file)
+        periods = Counter()
+        for moment in moments:
+            earlier = [h for h in history if h[0] <= moment]
+            periods[(earlier[-1][1], earlier[-1][2]) if earlier else (None, "before the first record of the file")] += 1
+        for (value, source), count in sorted(periods.items(), key=lambda x: str(x[0][0])):
+            since = next((h[0].isoformat() for h in history if h[1] == value), None)
+            written.append({"adapter_sha256": value, "since_utc": since, "source": source, "chunks": count})
+            if value != current:
+                basis.append(EQUIVALENCE.get((adapter_file, value[:8] if value else None),
+                                             "no basis recorded: the directory should not be read"))
+    else:
+        written.append({"adapter_sha256": "stub", "chunks": len(hashes)})
+    path = runner.shown(directory)
+    return {"kind": runner.LEGACY_KIND, "key": path, "path": path, "model": Path(directory).parent.name,
+            "cache": cache, "reader": reader, "adapter_file": adapter_file, "current_adapter_sha256": current,
+            "chunks": len(hashes), "composition_sha256": runner.composition_sha256(hashes),
+            "first_chunk_utc": moments[0].isoformat(timespec="seconds"),
+            "last_chunk_utc": moments[-1].isoformat(timespec="seconds"),
+            "written_by": written, "same_as_current": not basis,
+            "equivalence": basis or ["written by the current adapter code"], "independent": False,
+            "rule": "read only while path, chunk count and composition are those of this entry; new chunks go to the "
+                    "directory of the current adapter (PLAN_REVIEW_FIXES.md, Задача 5; decision of the user "
+                    "08.10.2026)"}
+
+
+def cache_legacy(root=ROOT, register=False):
+    """The entries cache_legacy of every legacy directory under root; with register — into the addenda."""
+    plan, unknown = [], []
+    for directory, kind in legacy_directories(root):
+        if kind is None:
+            parent = directory.parent
+            if parent.parent and classify(parent.parent.name, parent.name):
+                continue  # <model>/<settings>/<adapter>: a runner directory of the new layout
+            unknown.append(directory.as_posix())
+            continue
+        plan.append(legacy_entry(directory, kind, root))
+    if register:
+        if unknown:
+            raise SystemExit(f"directories of an unknown layout: {unknown}")
+        added = nir4_protocol.add_addenda(plan, f"{TASK}, Задача 5")
+        summary = {"kind": "review_fix", "key": "prediction_cache_directory", "finding": "REVIEW.md, 4",
+                   "rule": "nir2/runner.py::Cache — <cache>/<model>/<settings[:16]>/<adapter[:8]>; nir3/oracle.py::"
+                           "Oracle — <cache>/<model>/<SHA-256(identity + adapter_sha256)[:16]>; the keys of the entries "
+                           "do not change; a directory of the former layout is read only by its entry cache_legacy",
+                   "decision": "of the user 08.10.2026: the legacy directories are neither renamed nor split",
+                   "directories": len(plan),
+                   "by_cache": dict(Counter(f"{e['cache']}|{e['reader']}" for e in plan)),
+                   "not_of_the_current_adapter": sorted(e["path"] for e in plan if not e["same_as_current"]),
+                   "chunks": sum(e["chunks"] for e in plan)}
+        added += nir4_protocol.add_addenda([summary], f"{TASK}, Задача 5")
+        return {"registered": len(added), "unknown": unknown}
+    return {"plan": [{k: e[k] for k in ("path", "cache", "reader", "chunks", "written_by", "same_as_current")}
+                     for e in plan], "unknown": unknown}
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(dest="command", required=True)
@@ -349,8 +499,13 @@ def main(argv=None):
     command = commands.add_parser("scan-r1-case", help="скан записей на дефект окна R1 (только счётчики)")
     command.add_argument("--output", default=str(SCAN), help="файл результата")
     command.add_argument("--register", action="store_true", help="запись addenda r1_case_window с хешем файла")
+    command = commands.add_parser("cache-legacy", help="записи cache_legacy каталогов кэша прежней раскладки")
+    command.add_argument("--root", default=str(ROOT), help="корень, в котором искать каталоги кэша")
+    command.add_argument("--register", action="store_true", help="записать в addenda (иначе — только план)")
     args = cli.parse_args(argv)
-    if args.command == "scan-r1-case":
+    if args.command == "cache-legacy":
+        print(json.dumps(cache_legacy(Path(args.root), args.register), ensure_ascii=False, indent=1))
+    elif args.command == "scan-r1-case":
         document = scan_r1_case(Path(args.output))
         if args.register:
             register_scan(document, Path(args.output))

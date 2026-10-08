@@ -184,6 +184,17 @@ def runner_identity(name, reader="nir3"):
             "adapter_sha256": digest((ROOT / "nir3/adapter.py").read_bytes())}
 
 
+def adapter_sha256(name, reader="nir3"):
+    """The hash of the code of the adapter the answers of the model come from — a part of the directory of the
+    prediction cache (PLAN_REVIEW_FIXES.md, Задача 5): "stub" for the stub, nir3/adapter.py for the reader nir3,
+    nir2/models.py for the reader nir2."""
+    if reader not in READERS:
+        raise RegistryError(f"неизвестный читатель {reader!r}; есть: {', '.join(READERS)}")
+    if origin(name) == "stub":
+        return "stub"
+    return digest((ROOT / ("nir3/adapter.py" if reader == "nir3" else "nir2/models.py")).read_bytes())
+
+
 class LazyReader:
     """A reader loaded on the first pair it must answer, after `before` (the check of the card): answers taken from the
     cache never load the model."""
@@ -216,7 +227,7 @@ def oracle(name, device="cuda", cache_dir=None, rows=(), before_load=None):
     from nir3 import oracle as nir3_oracle
     reader = LazyReader(lambda: make_reader(name, "nir3", device, rows), before_load)
     return nir3_oracle.Oracle(name, device, cache_dir=cache_dir or nir3_oracle.CACHE, reader=reader,
-                              identity=oracle_identity(name))
+                              identity=oracle_identity(name), adapter_sha256=adapter_sha256(name, "nir3"))
 
 
 def make_reader(name, reader="nir3", device="cuda", rows=()):

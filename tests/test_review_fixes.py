@@ -1,6 +1,7 @@
 """Fixes of the independent review (REVIEW.md; PLAN_REVIEW_FIXES.md; scripts/review_fixes.py)."""
 from __future__ import annotations
 
+import importlib.util
 import json
 from pathlib import Path
 import tempfile
@@ -109,6 +110,86 @@ class LineEndingCheckTest(unittest.TestCase):
         old["stages"]["read"]["outputs"]["r.json"], new["stages"]["read"]["outputs"]["r.json"] = "0" * 64, "1" * 64
         with self.assertRaisesRegex(ValueError, "other stages"):
             review_fixes.line_ending_check(old, new, files)
+
+
+@unittest.skipUnless(importlib.util.find_spec("natasha") is not None, "natasha not installed")
+class CacheLegacyTest(unittest.TestCase):
+    """Задача 5: a demonstration run whose caches are moved to the former layout; another run in the same root asks the
+    model only when the legacy directories have no entry cache_legacy."""
+
+    def test_legacy_directories_of_a_demonstration_run(self):
+        from unittest import mock
+        from nir2 import runner
+        from nir4 import pipeline, registry, settings
+        from scripts.audit_sberquad import canonical
+        base = load(ROOT / "nir4/data/demo_settings.json")
+        first = settings.normalize({**base, "profile": "P-base"})
+        with tempfile.TemporaryDirectory() as temp:
+            pipeline.run_stages(first, "search", root=temp)
+            cache = Path(temp) / first["prediction_cache"] / registry.STUB
+            legacy = []
+            for directory in sorted({p.parent for p in cache.rglob("chunk-*.jsonl")}):
+                if directory.name == "stub":  # <model>/<settings[:16]>/stub: the runner
+                    for chunk in directory.glob("chunk-*.jsonl"):
+                        chunk.rename(directory.parent / chunk.name)
+                    directory.rmdir()
+                    legacy.append(directory.parent)
+                else:  # the oracle: back to the directory of its identity alone
+                    old = cache / digest(canonical(registry.oracle_identity(registry.STUB)))[:16]
+                    directory.rename(old)
+                    legacy.append(old)
+            entries = {}
+            for directory in legacy:
+                _, hashes = runner.read_chunks(directory)
+                entries[runner.shown(directory)] = {"chunks": len(hashes),
+                                                    "composition_sha256": runner.composition_sha256(hashes)}
+
+            def calls(name, entries_):
+                s = settings.normalize({**first, "name": name, "output": f"outputs/nir4/runs/{name}"})
+                with mock.patch.object(runner, "legacy_entries", lambda: entries_):
+                    manifests = pipeline.run_stages(s, "search", root=temp)
+                run_dir = Path(temp) / s["output"]
+                test = sum(i["model_calls"] for part in ("sources", "run")
+                           for i in load(run_dir / "test" / part / "run.json")["invocations"])
+                states = {load(run_dir / "test" / part / "run.json")["cache_legacy"]["status"]
+                          for part in ("sources", "run")}
+                return test, manifests["search"]["counts"]["model_calls"], states, manifests["search"]
+
+            test, search, states, manifest = calls("with-entries", entries)
+            self.assertEqual((test, search, states), (0, 0, {"read"}))
+            self.assertTrue(manifest["cache_directory"].startswith(first["prediction_cache"] + "/stub/"))
+            test, search, states, _ = calls("without-entries", {})
+            self.assertGreater(test, 0)
+            self.assertGreater(search, 0)
+            self.assertEqual(states, {"no_entry"})
+
+
+class CacheLegacyPlanTest(unittest.TestCase):
+    """Задача 5: the plan of cache-legacy on a copy of a part of the cache tree in a temporary root."""
+
+    def test_plan_on_a_copy(self):
+        import shutil
+        sources = ["outputs/nir3/cache/xlmr_large_sberquad/2ddc82556bed99b3",
+                   "outputs/nir3/cache/xlmr_large_sberquad/e40d4799afa9698b"]
+        if not all((ROOT / s).is_dir() for s in sources):
+            self.skipTest("the caches of NIR-3 are not in this checkout")
+        with tempfile.TemporaryDirectory() as temp:
+            for source in sources:
+                shutil.copytree(ROOT / source, Path(temp) / source)  # copy2: the dates of the chunks are kept
+            new = Path(temp) / sources[0] / "ffa3f402"
+            new.mkdir()
+            (new / "chunk-000000.jsonl").write_text("{}\n", encoding="utf-8")  # the new layout: not legacy
+            plan = review_fixes.cache_legacy(Path(temp))
+            self.assertEqual(plan["unknown"], [])
+            rows = {Path(e["path"]).name: e for e in plan["plan"]}
+            self.assertEqual(sorted(rows), ["2ddc82556bed99b3", "e40d4799afa9698b"])
+            runner_row, oracle_row = rows["2ddc82556bed99b3"], rows["e40d4799afa9698b"]
+            self.assertEqual((runner_row["cache"], runner_row["reader"], oracle_row["cache"]), ("runner", "nir3", "oracle"))
+            self.assertEqual([(w["adapter_sha256"][:8], w["chunks"]) for w in runner_row["written_by"]],
+                             [("9732267f", 18)])
+            self.assertFalse(runner_row["same_as_current"])
+            self.assertTrue(oracle_row["same_as_current"])
+            self.assertEqual(sum(1 for _ in (Path(temp) / sources[0]).glob("chunk-*.jsonl")), 18)  # nothing moved
 
 
 class ScanR1CaseTest(unittest.TestCase):

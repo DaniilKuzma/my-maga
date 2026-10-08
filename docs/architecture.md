@@ -57,7 +57,7 @@
 | Что | Где | В git |
 |---|---|---|
 | прогон | `outputs/nir4/runs/<имя>/` (`settings.json`, `<этап>/stage.json` и записи этапов, `report.json`, `report.md`, `reveals.jsonl`) | манифесты и отчёты — да; тяжёлые записи с текстами корпусов (`suite.jsonl`, `predictions.jsonl`, `searches.jsonl`, `states.jsonl`, `minimizations.jsonl`, `minimal_states.jsonl` и др.) — нет (`.gitignore`) |
-| кэш предсказаний | `outputs/nir4/cache/<читатель>/` | нет |
+| кэш предсказаний | `outputs/nir4/cache/<читатель>/`: раннер этапа `test` — `<модель>/<settings_sha256[:16]>/<хеш адаптера[:8]>/`, оракул этапов `search` и `minimize` — `<модель>/<SHA-256 identity вместе с хешем адаптера>[:16]/`; путь — в `run.json` раннера и в поле `cache_directory` манифестов `search` и `minimize`. Каталог прежней раскладки (без хеша адаптера) читается только по записи `addenda` `cache_legacy` манифеста семестра 4, где закреплены его путь и состав чанков (исправления по ревью, Задача 5) | нет |
 | реестр задач, журналы задач, результаты проверок | `outputs/nir4/jobs.sqlite`, `outputs/nir4/logs/<id>.log`, `outputs/nir4/logs/checks/<id>.json` | нет |
 | результаты задач семестра | `outputs/nir4/equivalence.json`, `recase/`, `detectors/`, `minimize/`, `clean_install.json`, `eval/` (протокол проверки комплекса), `handover/` (проверка установки Задачи 25) | да (кроме записей с текстами) |
 | кэши разборов и веса моделей | `.cache/` | нет |

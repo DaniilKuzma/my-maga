@@ -77,18 +77,86 @@ def read_input(path, kind):
 
 # ---- cache -------------------------------------------------------------------------------------------------
 
-class Cache:
-    """Prediction cache of one model and settings: atomic chunk files <dir>/chunk-NNNNNN.jsonl."""
+# The code of the adapter is a part of the directory of a cache (REVIEW.md, finding 4; PLAN_REVIEW_FIXES.md, Задача 5):
+# new chunks go only to the directory of the current adapter. A directory of the former layout (without the adapter)
+# is legacy: it is read only by an addenda entry of kind "cache_legacy" of the manifest of semester 4 that pins its
+# path and its chunks (count and SHA-256 of their composition) and records which revisions wrote it and why they are
+# taken as equivalent (decision of the user 08.10.2026). A directory without such an entry is not read.
+LEGACY_REGISTRY = ROOT / "research/nir4_manifest.json"
+LEGACY_KIND = "cache_legacy"
 
-    def __init__(self, directory, identity):
-        self.directory = Path(directory) / identity["model"] / identity["settings_sha256"][:16]
+
+def adapter_tag(identity, adapter_sha256=None):
+    """The first 8 characters of the hash of the code of the adapter the answers come from: `adapter_sha256` or
+    identity["adapter_sha256"] (the adapter of NIR-3, the stub), else nir2/models.py (the reader of NIR-2)."""
+    value = adapter_sha256 or identity.get("adapter_sha256") or digest((ROOT / "nir2/models.py").read_bytes())
+    return value[:8]
+
+
+def shown(path, base=ROOT):
+    """A path relative to `base`, else to the project, else absolute: the project-relative form names a directory
+    in the cache_legacy entries; run.json takes it relative to the working directory (the root of a run)."""
+    resolved = Path(path).resolve()
+    for start in (Path(base), ROOT):
+        try:
+            return resolved.relative_to(start.resolve()).as_posix()
+        except ValueError:
+            continue
+    return resolved.as_posix()
+
+
+def legacy_entries():
+    """{path: entry} of the addenda entries of kind cache_legacy (the manifest of semester 4)."""
+    if not LEGACY_REGISTRY.exists():
+        return {}
+    document = json.loads(LEGACY_REGISTRY.read_text(encoding="utf-8"))
+    return {e["path"]: e for e in document["addenda"] if e.get("kind") == LEGACY_KIND}
+
+
+def read_chunks(directory):
+    """({key: entry}, {chunk name: SHA-256}) of the chunk files directly in `directory`."""
+    entries, hashes = {}, {}
+    for chunk in sorted(Path(directory).glob("chunk-*.jsonl")):
+        data = chunk.read_bytes()
+        hashes[chunk.name] = digest(data)
+        for line in data.decode("utf-8").splitlines():
+            entry = json.loads(line)
+            entries[entry["key"]] = entry
+    return entries, hashes
+
+
+def composition_sha256(hashes):
+    return digest(canonical(hashes))
+
+
+def read_legacy(directory, entries=None):
+    """({key: entry}, status) of a legacy directory: its entries only when an entry of `entries` (by default
+    legacy_entries()) names its path with the same number and composition of chunks."""
+    if not Path(directory).is_dir():
+        return {}, {"directory": shown(directory), "status": "absent"}
+    found, hashes = read_chunks(directory)
+    if not hashes:
+        return {}, {"directory": shown(directory), "status": "absent"}
+    entry = (legacy_entries() if entries is None else entries).get(shown(directory))
+    status = {"directory": shown(directory), "chunks": len(hashes)}
+    if entry is None:
+        return {}, {**status, "status": "no_entry"}
+    if entry.get("chunks") != len(hashes) or entry.get("composition_sha256") != composition_sha256(hashes):
+        return {}, {**status, "status": "changed"}
+    return found, {**status, "status": "read"}
+
+
+class Cache:
+    """Prediction cache of one model and settings: atomic chunk files <dir>/chunk-NNNNNN.jsonl, where <dir> is
+    <cache>/<model>/<settings_sha256[:16]>/<adapter_tag>; the chunks directly in <cache>/<model>/<settings[:16]> (the
+    former layout) are read by read_legacy. The key does not hold the adapter: the records keep their keys."""
+
+    def __init__(self, directory, identity, adapter_sha256=None, legacy=None):
+        base = Path(directory) / identity["model"] / identity["settings_sha256"][:16]
+        self.directory, self.legacy_directory = base / adapter_tag(identity, adapter_sha256), base
         self.identity = identity
-        self.entries = {}
-        if self.directory.is_dir():
-            for chunk in sorted(self.directory.glob("chunk-*.jsonl")):
-                for line in chunk.read_text(encoding="utf-8").splitlines():
-                    entry = json.loads(line)
-                    self.entries[entry["key"]] = entry
+        self.entries, self.legacy = read_legacy(base, legacy)
+        self.entries.update(read_chunks(self.directory)[0] if self.directory.is_dir() else {})
 
     def key(self, context, question):
         return digest(canonical({"model": self.identity["model"], "revision": self.identity["revision"],
@@ -155,8 +223,9 @@ def admitted(model, corpus):
 
 
 def run(input_path, kind, output, identity, make_reader, corpus, resume=False, budget=None, cache_dir=CACHE,
-        device_info=None, chunk=CHUNK):
-    """Run one model on one input; returns the manifest. `make_reader()` is called only if a pair is missing."""
+        device_info=None, chunk=CHUNK, adapter_sha256=None):
+    """Run one model on one input; returns the manifest. `make_reader()` is called only if a pair is missing. The
+    manifest names the directory of the cache and the state of its legacy directory (PLAN_REVIEW_FIXES.md, Задача 5)."""
     output = Path(output)
     manifest_path, predictions_path = output / "run.json", output / "predictions.jsonl"
     items = read_input(input_path, kind)
@@ -176,7 +245,9 @@ def run(input_path, kind, output, identity, make_reader, corpus, resume=False, b
                     "input_path": Path(input_path).as_posix(), "status": "partial", "invocations": []}
         output.mkdir(parents=True, exist_ok=True)
         write_atomic(manifest_path, json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
-    cache = Cache(cache_dir, identity)
+    cache = Cache(cache_dir, identity, adapter_sha256)
+    manifest.update({"cache_directory": shown(cache.directory, Path.cwd()),
+                     "cache_legacy": {**cache.legacy, "directory": shown(cache.legacy_directory, Path.cwd())}})
     order, seen = [], set()
     for _, pairs in items:
         for pair in pairs:

@@ -195,6 +195,57 @@ class RunnerTest(unittest.TestCase):
         self.assertTrue(all(l["source_correct"] and "test_prediction" not in l for l in lines))
 
 
+class CacheDirectoryTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 5 (REVIEW.md, finding 4): the code of the adapter is a part of the directory of the
+    cache, not of the key; a directory of the former layout is read only by its entry cache_legacy."""
+    IDENTITY = {"model": "fake", "revision": "r", "settings_sha256": "s" * 64}
+
+    def test_adapter_in_the_directory_not_in_the_key(self):
+        with tempfile.TemporaryDirectory() as temp:
+            a = runner.Cache(temp, {**self.IDENTITY, "adapter_sha256": "a" * 64}, legacy={})
+            b = runner.Cache(temp, {**self.IDENTITY, "adapter_sha256": "b" * 64}, legacy={})
+            self.assertNotEqual(a.directory, b.directory)
+            self.assertEqual(a.key("контекст", "вопрос"), b.key("контекст", "вопрос"))
+            self.assertEqual(a.directory.parent, Path(temp) / "fake" / ("s" * 16))
+            self.assertEqual(a.directory.name, "a" * 8)
+            nir2_reader = runner.Cache(temp, self.IDENTITY, legacy={})  # the reader of NIR-2: nir2/models.py
+            self.assertEqual(nir2_reader.directory.name, digest((ROOT / "nir2/models.py").read_bytes())[:8])
+            self.assertEqual(runner.Cache(temp, self.IDENTITY, "stub", legacy={}).directory.name, "stub")
+
+    def test_legacy_directory_only_by_its_entry(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp) / "fake" / ("s" * 16)
+            base.mkdir(parents=True)
+            entry = {"key": "k1", "text": "x", "start": 0, "end": 1, "score": 1.0, "empty": False, "device": "cpu"}
+            (base / "chunk-000000.jsonl").write_text(canonical(entry) + "\n", encoding="utf-8")
+            _, hashes = runner.read_chunks(base)
+            registered = {runner.shown(base): {"chunks": 1, "composition_sha256": runner.composition_sha256(hashes)}}
+            identity = {**self.IDENTITY, "adapter_sha256": "a" * 64}
+            none = runner.Cache(temp, identity, legacy={})
+            self.assertEqual((none.entries, none.legacy["status"]), ({}, "no_entry"))
+            read = runner.Cache(temp, identity, legacy=registered)
+            self.assertEqual((list(read.entries), read.legacy["status"]), (["k1"], "read"))
+            read.add([{**entry, "key": "k2"}])  # new chunks go to the directory of the adapter
+            self.assertEqual(sorted(p.name for p in base.glob("chunk-*.jsonl")), ["chunk-000000.jsonl"])
+            self.assertEqual(sorted(runner.Cache(temp, identity, legacy=registered).entries), ["k1", "k2"])
+            (base / "chunk-000001.jsonl").write_text(canonical({**entry, "key": "k3"}) + "\n", encoding="utf-8")
+            changed = runner.Cache(temp, identity, legacy=registered)
+            self.assertEqual((sorted(changed.entries), changed.legacy["status"]), (["k2"], "changed"))
+
+    def test_the_manifest_names_the_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            source = temp / "sources.jsonl"
+            source.write_text(json.dumps({"id": "1", "context": "Пушкин родился в 1799 году", "question": "Когда?",
+                                          "answers": {"text": ["1799"], "answer_start": [17]}},
+                                         ensure_ascii=False) + "\n", encoding="utf-8")
+            manifest = runner.run(source, "sources", temp / "out", {**self.IDENTITY, "adapter_sha256": "a" * 64},
+                                  FakeReader, "smoke_train_1_100", cache_dir=temp / "cache")
+            self.assertEqual(manifest["cache_directory"], (temp / "cache/fake" / ("s" * 16) / ("a" * 8)).resolve()
+                             .as_posix())
+            self.assertEqual(manifest["cache_legacy"]["status"], "absent")
+
+
 class AdmissionTest(unittest.TestCase):
     def test_corpus_admission_follows_the_registry(self):
         self.assertTrue(runner.admitted("mbert_squad1", "sberquad_val_eval"))

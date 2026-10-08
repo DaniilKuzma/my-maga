@@ -6796,6 +6796,24 @@
    "frozen_sha256": null,
    "revised_sha256": "1f1a1d22e638b2b2a7397a45380311e55e0918fbc3e09ba86d8a83ae1d8075dc",
    "reason": "REVIEW.md, находка 6: дописываемые JSONL этапов открывались без newline и на Windows писались с CRLF вопреки контракту LF (research/NIR4.md §4.1), а после остановки и продолжения файл получал смешанные концы строк; теперь open(\"a\", encoding=\"utf8\", newline=\"\\n\"); прежние файлы не переписываются (addenda jsonl_line_endings)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 5",
+   "recorded_at_utc": "2026-10-08T11:23:03.857278+00:00",
+   "path": "nir2/runner.py",
+   "frozen_sha256": "69dbc509c7eb62c831ea905bbde8fc44963d2bdda93e626a8ccbef8846dae987",
+   "revised_sha256": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+   "reason": "REVIEW.md, находка 4: каталог кэша предсказаний не различал код адаптера — после правки адаптера новый прогон брал ответы старого кода; теперь каталог раннера <кэш>/<модель>/<settings[:16]>/<adapter[:8]>, каталог оракула — хеш identity вместе с adapter_sha256, ключи записей не меняются; каталог прежней раскладки читается только по записи addenda cache_legacy семестра 4 (решение пользователя 08.10.2026); путь каталога — в run.json раннера и в stage.json этапов search и minimize (cache_directory)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 5",
+   "recorded_at_utc": "2026-10-08T11:23:04.130103+00:00",
+   "path": "nir3/oracle.py",
+   "frozen_sha256": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
+   "revised_sha256": "6acddfb6c4227846f722e5c4d4ccc9265a1669456844fc8ae30f0a032970078b",
+   "reason": "REVIEW.md, находка 4: каталог кэша предсказаний не различал код адаптера — после правки адаптера новый прогон брал ответы старого кода; теперь каталог раннера <кэш>/<модель>/<settings[:16]>/<adapter[:8]>, каталог оракула — хеш identity вместе с adapter_sha256, ключи записей не меняются; каталог прежней раскладки читается только по записи addenda cache_legacy семестра 4 (решение пользователя 08.10.2026); путь каталога — в run.json раннера и в stage.json этапов search и minimize (cache_directory)"
   }
  ]
 }

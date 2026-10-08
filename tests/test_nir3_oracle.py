@@ -149,6 +149,37 @@ class OracleTest(unittest.TestCase):
 
 
 @unittest.skipUnless(ready("mbert_squad1"), "mBERT not downloaded")
+class CacheDirectoryTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 5: the hash of the adapter code is a part of the directory of the oracle cache, not
+    of the key; the directory of the former layout (the identity alone) is read only by its entry cache_legacy."""
+
+    def test_directory_and_key(self):
+        with tempfile.TemporaryDirectory() as temp:
+            a = oracle.Oracle("fake", cache_dir=temp, reader=FakeReader(), identity=IDENTITY, adapter_sha256="a" * 64)
+            b = oracle.Oracle("fake", cache_dir=temp, reader=FakeReader(), identity=IDENTITY, adapter_sha256="b" * 64)
+            self.assertNotEqual(a.directory, b.directory)
+            self.assertEqual(a.key(row("1799 Пушкин")), b.key(row("1799 Пушкин")))
+            self.assertEqual(a.legacy_directory, b.legacy_directory)
+            self.assertNotIn(a.directory, (a.legacy_directory,))
+
+    def test_legacy_directory_only_by_its_entry(self):
+        from nir2 import runner
+        with tempfile.TemporaryDirectory() as temp:
+            first = oracle.Oracle("fake", cache_dir=temp, reader=FakeReader(), identity=IDENTITY, chunk=1)
+            first.ask([row("1799 Пушкин")])
+            first.flush()
+            first.directory.rename(first.legacy_directory)  # as the former layout wrote it
+            _, hashes = runner.read_chunks(first.legacy_directory)
+            entry = {runner.shown(first.legacy_directory): {"chunks": len(hashes),
+                                                             "composition_sha256": runner.composition_sha256(hashes)}}
+            unregistered = oracle.Oracle("fake", cache_dir=temp, reader=FakeReader(), identity=IDENTITY, legacy={})
+            unregistered.ask([row("1799 Пушкин")])
+            self.assertEqual((unregistered.calls, unregistered.legacy["status"]), (1, "no_entry"))
+            registered = oracle.Oracle("fake", cache_dir=temp, reader=FakeReader(), identity=IDENTITY, legacy=entry)
+            registered.ask([row("1799 Пушкин")])
+            self.assertEqual((registered.calls, registered.legacy["status"]), (0, "read"))
+
+
 class RealModelTest(unittest.TestCase):
     def test_signal_agrees_with_the_answers(self):
         from nir2 import oracle as nir2_oracle

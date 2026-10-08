@@ -200,7 +200,8 @@ def oracle_of(s, run, stage, rows=()):
     from nir3 import oracle as nir3_oracle
     reader = process_reader(s, "nir3", stage, rows)
     return nir3_oracle.Oracle(s["model"], s["device"], cache_dir=run.cache, reader=reader,
-                              identity=registry.oracle_identity(s["model"]))
+                              identity=registry.oracle_identity(s["model"]),
+                              adapter_sha256=registry.adapter_sha256(s["model"], "nir3"))
 
 
 class Run:
@@ -487,13 +488,14 @@ def model_run(run, stage, kind, input_path, output, reader_factory, offset, over
     if manifest_path.exists() and json.loads(manifest_path.read_text(encoding="utf8"))["status"] == "complete":
         return json.loads(manifest_path.read_text(encoding="utf8"))
     pairs = pairs_of(input_path, kind)
-    cache = runner.Cache(run.cache, identity)
+    adapter = registry.adapter_sha256(s["model"], s["reader"])
+    cache = runner.Cache(run.cache, identity, adapter)
     cached = sum(cache.key(c, q) in cache.entries for c, q in pairs)
     with chdir(run.root):  # run.json keeps the input path: relative, not machine-dependent
         manifest = runner.run(run.relative(input_path), kind, run.relative(output), identity, reader_factory,
                               s["corpus"], resume=manifest_path.exists(), cache_dir=run.cache, chunk=CHUNK,
                               budget=Heartbeat(stage, kind, cached, len(pairs), offset, overall),
-                              device_info=device_info(s["model"], s["device"]))
+                              device_info=device_info(s["model"], s["device"]), adapter_sha256=adapter)
     if manifest["status"] != "complete":
         raise PipelineError(f"прогон модели ({kind}) остановлен; повторите запуск, он продолжит с кэша")
     return manifest
@@ -784,6 +786,7 @@ def search_stage(run):
     excluded = registry.excluded_contexts(s["model"], s["corpus"])
     sources = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()  # the stub needs them
     model_oracle = oracle_of(s, run, stage, sources)
+    stage.manifest["cache_directory"] = run.relative(model_oracle.directory)  # research/NIR4.md §4.3 (08.10.2026)
     parse, second = engines(s)
     pending = [(i, row) for i, row in rows if i not in done]
     # LF whatever the platform: the records are canonical (research/NIR4.md §4.1; PLAN_REVIEW_FIXES.md, Задача 4)
@@ -886,6 +889,7 @@ def minimize_stage(run):
     rows = dict(enumerate(registry.rows_of(s["corpus"])))
     excluded = registry.excluded_contexts(s["model"], s["corpus"])
     model_oracle = oracle_of(s, run, stage, list(rows.values()))
+    stage.manifest["cache_directory"] = run.relative(model_oracle.directory)  # research/NIR4.md §4.3 (08.10.2026)
     parse, second = engines(s)
     pending = [(i, records) for i, records in questions if i not in done]
     with out_states.open("a", encoding="utf8", newline="\n") as states_out, \

@@ -2123,6 +2123,15 @@
     "nir1_manifest_sha256_before": "401aa240c8baf20c8c1da727980e82973976b31e594983104bd0fa2b3cdde632",
     "nir1_manifest_sha256_after": "9934bac3c1de2fa4437b9072f8ac51c587886a6dd34b6a3bf63c923ced734bba"
    }
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 5",
+   "recorded_at_utc": "2026-10-08T11:23:03.850273+00:00",
+   "path": "nir2/runner.py",
+   "frozen_sha256": "acbfa83823e8054d20fcc38579f1547c58812b11122ceb87913a08ebbd2f2e83",
+   "revised_sha256": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+   "reason": "REVIEW.md, находка 4: каталог кэша предсказаний не различал код адаптера — после правки адаптера новый прогон брал ответы старого кода; теперь каталог раннера <кэш>/<модель>/<settings[:16]>/<adapter[:8]>, каталог оракула — хеш identity вместе с adapter_sha256, ключи записей не меняются; каталог прежней раскладки читается только по записи addenda cache_legacy семестра 4 (решение пользователя 08.10.2026); путь каталога — в run.json раннера и в stage.json этапов search и minimize (cache_directory)"
   }
  ]
 }
