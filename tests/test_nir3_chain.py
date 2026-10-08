@@ -79,6 +79,79 @@ class ComposeTest(unittest.TestCase):
         self.assertEqual(exported["id"], f"0:chain:{state.state_id}")
 
 
+LOWER = {"id": "t2", "context": "Он жил в Твери. он работал в Москве долго.", "question": "Где он работал?",
+         "answers": {"text": ["Москве"], "answer_start": [29]}}
+
+
+def lower_case_move():
+    """REVIEW.md, finding 1: the second sentence begins with a lower-case letter (as Natasha splits after «гг.»); the
+    move puts «в Москве» before «работал» and the core raises the first letter of the sentence, which does not move
+    (scripts/audit_sberquad.py::move_with_map, built by hand without Natasha)."""
+    from nir1.generator import compact_mapping
+    from scripts import audit_sberquad as engine
+    text = LOWER["context"]
+    tokens = [{"text": "он", "pos": "PRON", "start": 16, "end": 18}]
+    context, positions, case = engine.move_with_map(text, 27, 35, 19, 16, tokens)
+    mapped = engine.transfer_answer(context, positions, 29, "Москве")
+    return {"move_id": "lower", "base": chain.digest(chain.canonical(LOWER)), "sentence_index": 1,
+            "answer_sentence": True, "family": "place_group_move", "position": "before_predicate",
+            "group": {"text": "в Москве", "start": 27, "end": 35, "relation": "obl", "token_ids": [5, 6]},
+            "destination_original_offset": 19, "context": context, "character_map": compact_mapping(positions),
+            "capitalization_changes": case, "answers": {"text": [mapped["text"]], "answer_start": [mapped["start"]]},
+            "decision": {"status": "ALLOW", "reason_codes": []}, "profile_checks": None}
+
+
+class LowerCaseSentenceTest(unittest.TestCase):
+    """PLAN_REVIEW_FIXES.md, Задача 2: a case change outside the window of the map is a part of the R1 move."""
+
+    def test_single_step_text_and_test_id(self):
+        move = lower_case_move()
+        self.assertEqual(move["context"], "Он жил в Твери. Он в Москве работал долго.")
+        self.assertEqual(chain.window(move, LOWER["context"])[:3], (16, 36, 0))
+        state = chain.apply_r1(chain.State.initial(LOWER, "synthetic"), move)
+        self.assertEqual(state.context, move["context"])
+        certificate = state.certificate()
+        self.assertEqual(certificate["capitalization_changes"], [{"source_index": 16, "from": "о", "to": "О"}])
+        self.assertEqual(state.moves[0]["step_certificate"]["capitalization_changes"],
+                         [{"source_index": 16, "from": "о", "to": "О"}])
+        self.assertEqual(check_qa_export.validate(state.export()), 1)
+        test_id = chain.digest(chain.canonical(["synthetic", state.source_sha256, move["context"],
+                                                move["answers"]["answer_start"]]))
+        self.assertEqual(state.state_id, test_id)
+        self.assertEqual(state.moves[0]["window"], [16, 36])
+
+    def test_a_change_outside_the_window_is_refused(self):
+        move = lower_case_move()
+        move["capitalization_changes"] = move["capitalization_changes"] + [
+            {"source_index": 0, "from": "О", "to": "О"}]
+        with self.assertRaisesRegex(chain.ChainError, "outside the window"):
+            chain.apply_r1(chain.State.initial(LOWER, "synthetic"), move)
+
+    def test_the_window_of_the_map_alone_is_caught(self):
+        """With the former window (by the map only) the move is refused instead of giving a wrong state."""
+        from unittest import mock
+
+        def by_the_map(move, source):
+            step, after = chain.positions_of(move["character_map"]), move["context"]
+            delta = len(after) - len(source)
+            left = [i for i in range(len(source)) if step.get(i) != i]
+            right = [i for i in range(len(source)) if step.get(i) != i + delta]
+            return left[0], right[-1] + 1, delta, step
+        with mock.patch.object(chain, "window", by_the_map):
+            with self.assertRaises(chain.ChainError):
+                chain.apply_r1(chain.State.initial(LOWER, "synthetic"), lower_case_move())
+
+    def test_the_single_step_invariant(self):
+        state = chain.State.initial(LOWER, "synthetic")
+        move = lower_case_move()
+        one = chain.apply_r1(state, move)
+        with self.assertRaisesRegex(chain.ChainError, "single-step"):
+            one.single_step_check({**move, "context": LOWER["context"]})
+        with self.assertRaisesRegex(chain.ChainError, "single-step"):
+            one.single_step_check({**move, "answers": {"text": ["Москве"], "answer_start": [29]}})
+        one.single_step_check(move)
+
+
 class ModeTest(unittest.TestCase):
     def test_mode_rules(self):
         r1 = chain.State.initial(SOURCE, "synthetic", mode="R1")

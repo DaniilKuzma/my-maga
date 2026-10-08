@@ -27,6 +27,7 @@ class ReviseTest(unittest.TestCase):
         self.assertEqual(review_fixes.freezing("nir4/jobs.py"), [NIR4])
         self.assertEqual(review_fixes.freezing("scripts/review_fixes.py"), [NIR4])  # a new file of semester 4
         self.assertEqual(review_fixes.freezing("tests/test_nir3_chain.py"), [])
+        self.assertEqual(review_fixes.freezing("nir4/data/demo_reference.json"), [NIR4])  # code for the snapshot
 
     def test_refused(self):
         for path in ("nir1/generator.py", "nir1/ext/attachment.py", "scripts/audit_sberquad.py",
@@ -59,6 +60,27 @@ class ReviseTest(unittest.TestCase):
                                       "revised_sha256": current, "reason": "причина"})
                 else:
                     self.assertEqual(document, before)
+
+
+class ReferenceTest(unittest.TestCase):
+    """Задача 2 (decision of the user 08.10.2026): the reference of the demonstration is made again after a change of
+    the code of the stages; its outputs must stay the same."""
+
+    def test_the_path_of_the_reference(self):
+        from scripts import nir4_install_check
+        self.assertEqual(review_fixes.REFERENCE, nir4_install_check.REFERENCE.as_posix())
+
+    def test_compare_references(self):
+        old = load(ROOT / review_fixes.REFERENCE)
+        self.assertEqual(review_fixes.compare_references(old, old), ({}, {}))
+        new = json.loads(json.dumps(old))
+        path = sorted(new["stages"]["search"]["code"])[0]
+        new["stages"]["search"]["code"][path] = "0" * 64
+        output = sorted(new["stages"]["read"]["outputs"])[0]
+        new["stages"]["read"]["outputs"][output] = "1" * 64
+        self.assertEqual(review_fixes.compare_references(old, new), ({"search": [path]}, {"read": [output]}))
+        del new["stages"]["packet"]
+        self.assertIn("packet", review_fixes.compare_references(old, new)[1])
 
 
 if __name__ == "__main__":

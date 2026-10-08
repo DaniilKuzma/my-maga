@@ -427,6 +427,10 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 ```powershell
 # Задача 1: ревизия кода, замороженного несколькими манифестами (НИР-2, дополнение, НИР-3, семестр 4) — одна команда
 .venv\Scripts\python.exe scripts/review_fixes.py revise --path nir3/chain.py --task "Задача 2" --reason ПРИЧИНА
+# после правки кода этапов: эталон демонстрации заново, выходы равны прежним байт в байт, запись code_revision (≈ 20 с)
+.venv\Scripts\python.exe scripts/review_fixes.py reference --task "Задача 2"
 ```
 
 Запись уходит во все манифесты, где путь есть в замороженном коде или в списке кода (новый файл); пути ядра НИР-1 команда отвергает. Сверка протокола семестра 4 принимает изменённые манифесты НИР-2, дополнения и НИР-3 только с хвостом таких записей (`tests/test_nir4_protocol.py::EarlierManifestsTest`).
+
+Задача 2 (находка 1): окно хода R1 и смена регистра вне окна — `tests/test_nir3_chain.py::LowerCaseSentenceTest` (без Natasha, ход собран `move_with_map`).

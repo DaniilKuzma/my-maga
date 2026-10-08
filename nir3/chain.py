@@ -129,6 +129,15 @@ class State:
             certificate["punctuation_changes"] = punctuation
         return certificate
 
+    def single_step_check(self, move):
+        """method.md §16.11, always checked by apply_r1 on a state of one R1 move: its text is the text of the move and
+        its answers start where the move puts them, so its state_id is the test_id of NIR-2 (PLAN_REVIEW_FIXES.md,
+        Задача 2)."""
+        if self.context != move["context"]:
+            raise ChainError("R1: the state of one move differs from the single-step text")
+        if move.get("answers") is not None and self.starts != list(move["answers"]["answer_start"]):
+            raise ChainError("R1: the answers of the state of one move differ from the single-step test")
+
     def row(self):
         """The QA row of the state: what the model is asked and what the generator enumerates moves on in R2."""
         return {"context": self.context, "question": self.source["question"], "answers": self.answers()}
@@ -209,12 +218,15 @@ def move_record(move, step, certificate):
 
 
 def window(move, source):
-    """[L, R) of the source: the characters a single-step move reads or changes, and the length change."""
+    """[L, R) of the source: the characters a single-step move reads or changes, and the length change. A character
+    that keeps its place but changes (the case of the first letter of a sentence that began with a lower-case one)
+    belongs to the window as well (REVIEW.md, finding 1; PLAN_REVIEW_FIXES.md, Задача 2)."""
     step = positions_of(move["character_map"])
     after = move["context"]
     delta = len(after) - len(source)
-    left = [i for i in range(len(source)) if step.get(i) != i]
-    right = [i for i in range(len(source)) if step.get(i) != i + delta]
+    changed = {i for i, j in step.items() if after[j] != source[i]}
+    left = [i for i in range(len(source)) if step.get(i) != i or i in changed]
+    right = [i for i in range(len(source)) if step.get(i) != i + delta or i in changed]
     if not left:
         raise ChainError("the move does not change the text")
     begin, end = left[0], right[-1] + 1
@@ -264,6 +276,9 @@ def apply_r1(state, move):
         else:
             step[p] = p + delta
     removed, added = edits(move.get("punctuation_changes"))
+    if (any(not begin <= c["source_index"] < end for c in move["capitalization_changes"])
+            or any(not begin <= i < end for i in removed) or any(not begin <= j < end + delta for j in added)):
+        raise ChainError("a case or comma change of the move lies outside the window")
     removed = [at + i - begin for i in removed]
     added = [at + j - begin for j in added]
     case = [{"source_index": at + c["source_index"] - begin, "from": c["from"], "to": c["to"]}
@@ -271,7 +286,10 @@ def apply_r1(state, move):
     certificate = step_certificate(step, case, removed, added, current, context)
     record = move_record(move, state.depth + 1, certificate)
     record.update(window=[begin, end], source_sentence=sentence)
-    return compose(state, context, step, removed, added, record)
+    result = compose(state, context, step, removed, added, record)
+    if not state.moves:
+        result.single_step_check(move)
+    return result
 
 
 def apply(state, move, max_per_sentence=R2_MAX_PER_SENTENCE):
