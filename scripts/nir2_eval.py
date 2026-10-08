@@ -527,14 +527,15 @@ def review_reading():
 
 MAIN, TRANSFER = "sberquad_val_eval", "xquad_ru"
 CONFIRMED, NOT_CONFIRMED, INSUFFICIENT = "подтверждено", "не подтверждено", "данных недостаточно"
+REFUTED = "опровергнуто"  # protocol §8: an interval below 0 (REVIEW.md, finding 10; PLAN_REVIEW_FIXES.md, Задача 18)
 
 
 def one_sided(verdict):
-    """A claim "the difference is above 0" (protocol §8, general rule): shown -> confirmed; interval below 0 or
-    containing 0 -> not confirmed; low data -> insufficient."""
+    """A claim "the difference is above 0" (protocol §8, general rule): shown -> confirmed; interval below 0 ->
+    refuted; containing 0 -> not confirmed; low data -> insufficient."""
     if verdict in ("insufficient_data", "no_data"):
         return INSUFFICIENT
-    return CONFIRMED if verdict == "above_0" else NOT_CONFIRMED
+    return {"above_0": CONFIRMED, "below_0": REFUTED}.get(verdict, NOT_CONFIRMED)
 
 
 def two_sided(verdict):
@@ -546,7 +547,7 @@ def two_sided(verdict):
 
 def defer_rule(verdict):
     """В5 as worded in protocol §8: above 0 -> confirmed, below 0 -> refuted, otherwise insufficient data."""
-    return {"above_0": CONFIRMED, "below_0": NOT_CONFIRMED}.get(verdict, INSUFFICIENT)
+    return {"above_0": CONFIRMED, "below_0": REFUTED}.get(verdict, INSUFFICIENT)
 
 
 def summary_of(verdicts):
@@ -662,10 +663,10 @@ def conclusions():
                     counts.setdefault(family[item["test_id"]], Counter())[labels[item["test_id"]]["label"]] += 1
         families[corpus] = {f: dict(sorted(c.items())) for f, c in sorted(counts.items())}
     document = {"schema": "nir2_conclusions", "protocol": "research/nir2_protocol.md §8",
-                "mapping": {"one_sided": "above_0 -> подтверждено; below_0 or not shown -> не подтверждено; "
-                                         "low data -> данных недостаточно",
+                "mapping": {"one_sided": "above_0 -> подтверждено; below_0 -> опровергнуто; not shown -> не "
+                                         "подтверждено; low data -> данных недостаточно",
                             "two_sided (В2)": "above_0 or below_0 -> подтверждено; not shown -> не подтверждено",
-                            "В5": "above_0 -> подтверждено; below_0 -> не подтверждено; otherwise -> данных "
+                            "В5": "above_0 -> подтверждено; below_0 -> опровергнуто; otherwise -> данных "
                                   "недостаточно (as worded in the protocol)",
                             "В1": "подтверждено when a pair passes the majority rule on the main corpus",
                             "В4": "per model one_sided; the question: подтверждено when at least 3 models confirm, "

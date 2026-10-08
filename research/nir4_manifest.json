@@ -4196,6 +4196,86 @@
    "tests_discovered": 926,
    "task": "Исправления по ревью, Задача 17",
    "recorded_at_utc": "2026-10-08T18:02:54.818924+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:17:55.231171+00:00",
+   "path": "scripts/nir2_eval.py",
+   "frozen_sha256": "d0e5b47afde6786b49008bd205a0a35f44d622ba5c2587878c37343bc55456af",
+   "revised_sha256": "bc1024114a1b14a0cf21d3923c83f8bd991eeccb3c158e3c3604f9c000b07385",
+   "reason": "REVIEW.md, находка 10: REFUTED («опровергнуто») для интервала ниже 0 в one_sided и defer_rule (nir2_protocol.md §8), прежде «не подтверждено»; описание соответствий в conclusions; записанные conclusions.json не переписываются, пересчёт — outputs/nir4/review_fixes/reading_recheck.json"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:17:55.541047+00:00",
+   "path": "nir2/extension_reading.py",
+   "frozen_sha256": "1170d63348672b4a10635f176793840453415e7ccb18b20e09632c5d894f8baf",
+   "revised_sha256": "fb19b7ed3ad1ce01ef2b28fc1ad3c44a44e559084281324d69aa522124a44d67",
+   "reason": "REVIEW.md, находка 10: REFUTED («опровергнуто») для интервала ниже 0 в one_sided и defer_rule (nir2_extension_protocol.md §8), прежде «не подтверждено»; записанные conclusions.json не переписываются"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:17:55.826942+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+   "revised_sha256": "e455c8139d569ccae304fee64a82aefd88134469386c69143136fd650d606bd7",
+   "reason": "REVIEW.md, находка 10: read_c6 читает разность по правилу малого числа событий протокола (nir3_protocol.md §8 → правило дополнения НИР-2) через nir3/reading.py::share_verdict — сторона с менее чем 5 событиями читается интервалом Уилсона против бутстреп-границы другой; прежде few_events при переносах < 5 и без проверки базы; reading.json не переписывается, пересчёт — reading_recheck.json, вердикты прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:17:56.114390+00:00",
+   "path": "scripts/review_fixes.py",
+   "frozen_sha256": null,
+   "revised_sha256": "e26c10a22cbc6d3cb3fbce28a8f187e8587e6e65847a0d28e9c1c0bdfa909358",
+   "reason": "команда reading-recheck: вердикты В3–В5 НИР-2 и дополнения и Ц6 НИР-3 исправленным кодом против записанных (только слова и счётчики), запись reading_vocabulary"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:18:17.600202+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "bf0fd914d498156d332299a3b0a38a9573cbfd7ee5d23981a3f5518834fe1160",
+   "reason": "Исправления по ревью, Задача 18: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — minimize: scripts/nir3_eval.py; packet: scripts/nir3_eval.py; read: scripts/nir3_eval.py; search: scripts/nir3_eval.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "correction",
+   "key": "reading_vocabulary",
+   "finding": "REVIEW.md, 10",
+   "fix": "scripts/nir2_eval.py, nir2/extension_reading.py: REFUTED for an interval below 0 in one_sided and defer_rule; scripts/nir3_eval.py::read_c6: the small-events rule through share_verdict",
+   "recheck": "scripts/review_fixes.py reading-recheck: the registered words against the corrected code on the stored readings and records, nothing of NIR-2 and NIR-3 rewritten",
+   "rows": 61,
+   "changed": 0,
+   "c6_difference_changed": 0,
+   "conclusion": "the verdicts of NIR-2, of its extension and of NIR-3 do not change",
+   "b4": "В4 has no majority rule in the protocols (nir2_protocol.md §8, nir2_extension_protocol.md §8): its summary over the models is descriptive",
+   "file": "outputs/nir4/review_fixes/reading_recheck.json",
+   "files_sha256": {
+    "outputs/nir4/review_fixes/reading_recheck.json": "c2f2ea1a89c0a2f2a6bd5e30557665f482d31eb9dfc58f7c9a6f79a1b47d16fa"
+   },
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:19:22.975724+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Исправления по ревью, Задача 18",
+   "reason": "Исправления по ревью, Задача 18: REVIEW.md, находка 10: README — строка «В4 на E» описательно; TESTING.md — тесты и команда reading-recheck; research/NIR4.md §31.9; тесты: «опровергнуто» в VerdictWordsTest и MappingTest, ReadTest.test_c6_few_baseline_events, ReadingRecheckTest",
+   "files_sha256": {
+    "README.md": "ee83ec3d7b8ede1c3b31f82500cd362b79b024c721eabaf45473bb2d4cdbd5fd",
+    "TESTING.md": "6f33b8b7d6a04e59e614efecd4c067b3fba630fd21f5ec45b98d119404eec46e",
+    "research/NIR4.md": "ab86d8fca47c3e38e1373bfbd996dd9848305e3a7bd5b35a1d060d0a96ef833a",
+    "tests/test_nir2_eval.py": "b8a5d2a700c0f4ab7c727f9c248ea76dc6e5d7fcebb16156af865925f60c494d",
+    "tests/test_nir2_extension_reading.py": "0fd678f415f803c0e992cd4da1ea7648c66320779551eaa58f944ff59474002c",
+    "tests/test_nir3_reading.py": "715c43bfa1ab52d779cf822a37294dd3f658498f1c68ff0ce2e2f612e045e8c4",
+    "tests/test_review_fixes.py": "5655f9de1ac4ebbf59d9294e8bf212c51767c4b39fb232d7dd464ddb58f3f693"
+   },
+   "tests_discovered": 928,
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:25:22.370471+00:00"
   }
  ]
 }

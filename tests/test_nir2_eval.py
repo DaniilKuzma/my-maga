@@ -332,13 +332,15 @@ class ReviewTest(unittest.TestCase):
 
 class VerdictWordsTest(unittest.TestCase):
     def test_mapping_of_protocol_verdicts(self):
-        c, n, i = evaluation.CONFIRMED, evaluation.NOT_CONFIRMED, evaluation.INSUFFICIENT
+        c, n, i, r = evaluation.CONFIRMED, evaluation.NOT_CONFIRMED, evaluation.INSUFFICIENT, evaluation.REFUTED
+        # an interval below 0 is «опровергнуто» (protocol §8; REVIEW.md, finding 10; PLAN_REVIEW_FIXES.md, Задача 18)
+        self.assertEqual(r, "опровергнуто")
         self.assertEqual([evaluation.one_sided(v) for v in ("above_0", "below_0", "not_shown", "insufficient_data",
-                                                            "no_data")], [c, n, n, i, i])
+                                                            "no_data")], [c, r, n, i, i])
         self.assertEqual([evaluation.two_sided(v) for v in ("above_0", "below_0", "not_shown", "insufficient_data")],
                          [c, c, n, i])
         self.assertEqual([evaluation.defer_rule(v) for v in ("above_0", "below_0", "not_shown", "insufficient_data")],
-                         [c, n, i, i])
+                         [c, r, i, i])
         self.assertEqual(evaluation.summary_of([c, c, c, i]), c)
         self.assertEqual(evaluation.summary_of([i, i, i, n]), i)
         self.assertEqual(evaluation.summary_of([i, n, n, c]), n)

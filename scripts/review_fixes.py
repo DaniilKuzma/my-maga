@@ -34,6 +34,11 @@ documents --task T --reason R — Задача 13 (decision of the user 08.10.20
 definitions --task T --reason R — Задача 14: an addenda entry of kind "definitions" with the SHA-256 of
            research/method.md and research/NIR2.md; scripts/nir4_protocol.py verify compares them with the last one, so
            a definition changes only by a new entry with its reason.
+reading-recheck [--output FILE] [--register] — Задача 18 (REVIEW.md, finding 10): В3, В4, В5 of NIR-2 and of its
+           extension and Ц6 of NIR-3 read again by the corrected code (REFUTED; the small-events rule of Ц6) on the stored
+           readings and records, against the registered words -> outputs/nir4/review_fixes/reading_recheck.json (verdict
+           words and counts only); the conclusions and readings of NIR-2 and NIR-3 are not rewritten. --register adds the
+           entry kind "correction", key "reading_vocabulary" with files_sha256 of the file.
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -491,6 +496,123 @@ def cache_legacy(root=ROOT, register=False):
                      for e in plan], "unknown": unknown}
 
 
+# ---- Задача 18: the reading rules recomputed by the corrected code ----------------------------------------------
+
+RECHECK = ROOT / "outputs/nir4/review_fixes/reading_recheck.json"
+
+
+def recheck_nir2():
+    """В3, В4, В5 of the main experiment of NIR-2 and of its extension: the words of the registered conclusions
+    against the corrected mapping (one_sided, defer_rule, summary_of) of the same stored readings."""
+    from nir2 import extension_reading as er
+    from scripts import nir2_eval as ev, nir2_extension as ext
+    rows = []
+
+    def row(part, question, where, interval, was, now):
+        rows.append({"part": part, "question": question, "where": where, "interval": interval, "was": was,
+                     "now": now, "same": was == now})
+
+    words = json.loads((ev.OUTPUT / "conclusions.json").read_text(encoding="utf8"))["questions"]
+    fa = json.loads((ev.OUTPUT / "false_alarms.json").read_text(encoding="utf8"))["corpora"]
+    read = json.loads((ev.OUTPUT / "reading.json").read_text(encoding="utf8"))["corpora"]
+    for corpus in fa:
+        for key, field in (("allow_vs_B", "B3_allow_vs_B"), ("guards", "B3_guards")):
+            interval = fa[corpus]["reading"][field]["verdict"]
+            row("nir2", "B3", f"{corpus}: {key}", interval, words["B3"][corpus][key], ev.one_sided(interval))
+        interval = fa[corpus]["reading"]["B5_defer_vs_allow"]["verdict"]
+        row("nir2", "B5", corpus, interval, words["B5"][corpus]["verdict"], ev.defer_rule(interval))
+    for corpus in read:
+        for model, t in read[corpus]["B4"]["models"].items():
+            interval = t["most_frequent"]["verdict"]
+            row("nir2", "B4", f"{corpus}: {model}", interval, words["B4"][corpus]["models"][model]["verdict"],
+                ev.one_sided(interval))
+    main = ev.MAIN
+    row("nir2", "B3", "question: allow_vs_B", None, words["B3"]["verdict"]["allow_vs_B"],
+        ev.one_sided(fa[main]["reading"]["B3_allow_vs_B"]["verdict"]))
+    row("nir2", "B3", "question: guards", None, words["B3"]["verdict"]["guards"],
+        ev.one_sided(fa[main]["reading"]["B3_guards"]["verdict"]))
+    row("nir2", "B4", "question", None, words["B4"]["verdict"],
+        ev.summary_of([ev.one_sided(t["most_frequent"]["verdict"]) for t in read[main]["B4"]["models"].values()]))
+    row("nir2", "B5", "question", None, words["B5"]["verdict"],
+        ev.defer_rule(fa[main]["reading"]["B5_defer_vs_allow"]["verdict"]))
+
+    words = json.loads(ext.CONCLUSIONS.read_text(encoding="utf8"))["questions"]
+    f = json.loads(ext.FALSE_ALARMS.read_text(encoding="utf8"))[er.E]
+    e = json.loads(ext.READING.read_text(encoding="utf8"))[er.E]
+    interval = f["reading"]["B3_allow_vs_B"]["verdict"]
+    row("extension", "B3", er.E, interval, words["B3"]["verdict"], er.one_sided(interval))
+    per = {}
+    for model, t in e["B4"]["models"].items():
+        interval = t["most_frequent"]["verdict"]
+        per[model] = er.one_sided(interval)
+        row("extension", "B4", f"{er.E}: {model}", interval, words["B4"]["models"][model]["verdict"], per[model])
+    row("extension", "B4", "question", None, words["B4"]["verdict"], er.summary_of(list(per.values())))
+    interval = f["reading"]["B5_defer_vs_allow"]["verdict"]
+    row("extension", "B5", er.E, interval, words["B5"]["verdict"], er.defer_rule(interval))
+    return rows
+
+
+def recheck_c6(corpora=None):
+    """Ц6 of NIR-3: the verdicts of outputs/nir3/reading.json against read_c6 of the corrected code on the same
+    records (the runs are read, nothing is written); the difference and its interval must be the stored ones."""
+    from scripts import nir3_eval as ev
+    stored = json.loads((ROOT / "outputs/nir3/reading.json").read_text(encoding="utf8"))
+    rows, combos = [], (ev.SETTINGS["main_combo"], ev.SETTINGS["second_combo"])
+    for corpus in corpora or ev.EVAL:
+        data = ev.corpus_data(corpus)
+        for combo in combos:
+            was, now = stored["corpora"][corpus]["c6"][combo], ev.read_c6(data, combo)
+            for model, entry in now["per_model"].items():
+                old = was["per_model"][model]
+                rows.append({"corpus": corpus, "combo": combo, "model": model, "pairs": entry["pairs"],
+                             "transfers": entry.get("transfers"), "was": old["verdict"], "now": entry["verdict"],
+                             "same": old["verdict"] == entry["verdict"],
+                             "same_difference": old.get("difference") == entry.get("difference")})
+            rows.append({"corpus": corpus, "combo": combo, "model": "corpus", "was": was["corpus_verdict"],
+                         "now": now["corpus_verdict"], "same": was["corpus_verdict"] == now["corpus_verdict"]})
+    return rows
+
+
+def reading_recheck(output=RECHECK, corpora=None):
+    """The table «was / now» of Задача 18 -> output (verdict words and counts only, no text)."""
+    nir2 = recheck_nir2()
+    c6 = recheck_c6(corpora)
+    rows = nir2 + c6
+    document = {"schema": "review_fixes_reading_recheck", "task": "Задача 18", "written_at_utc": nir4_protocol.now(),
+                "finding": "REVIEW.md, 10",
+                "rules": {"one_sided, defer_rule": "below_0 -> «опровергнуто» (nir2_protocol.md §8, nir2_extension_"
+                                                   "protocol.md §8); before: «не подтверждено»",
+                          "read_c6": "the small-events rule through nir3/reading.py::share_verdict (nir3_protocol.md "
+                                     "§8); before: «few_events» whenever the transfers had fewer than 5 events, the "
+                                     "baseline side unchecked"},
+                "written_records_untouched": ["outputs/nir2/eval/conclusions.json",
+                                              "outputs/nir2/extension/conclusions.json", "outputs/nir3/reading.json"],
+                "nir2": nir2, "c6": c6,
+                "totals": {"rows": len(rows), "changed": sum(not r["same"] for r in rows),
+                           "c6_difference_changed": sum(not r.get("same_difference", True) for r in c6)}}
+    if output:
+        Path(output).parent.mkdir(parents=True, exist_ok=True)
+        nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def register_recheck(document, output=RECHECK):
+    """The addenda entry kind "correction", key "reading_vocabulary" with the totals and the hash of the file."""
+    path = Path(output).relative_to(ROOT).as_posix()
+    totals = document["totals"]
+    entry = {"kind": "correction", "key": "reading_vocabulary", "finding": "REVIEW.md, 10",
+             "fix": "scripts/nir2_eval.py, nir2/extension_reading.py: REFUTED for an interval below 0 in one_sided and "
+                    "defer_rule; scripts/nir3_eval.py::read_c6: the small-events rule through share_verdict",
+             "recheck": "scripts/review_fixes.py reading-recheck: the registered words against the corrected code on "
+                        "the stored readings and records, nothing of NIR-2 and NIR-3 rewritten",
+             **totals, "conclusion": "the verdicts of NIR-2, of its extension and of NIR-3 do not change"
+             if not totals["changed"] and not totals["c6_difference_changed"] else "verdicts changed",
+             "b4": "В4 has no majority rule in the protocols (nir2_protocol.md §8, nir2_extension_protocol.md §8): its "
+                   "summary over the models is descriptive",
+             "file": path, "files_sha256": {path: digest(Path(output).read_bytes())}}
+    return nir4_protocol.add_addenda([entry], f"{TASK}, Задача 18")
+
+
 # ---- Задача 13: the documents and the tests after the snapshot ----------------------------------------------------
 
 DOCUMENTS_KIND = "documents"
@@ -581,8 +703,18 @@ def main(argv=None):
     command = commands.add_parser("definitions", help="записать хеши определений (research/method.md, NIR2.md)")
     command.add_argument("--task", required=True, help="задача плана исправлений, например «Задача 14»")
     command.add_argument("--reason", required=True, help="почему записываются (или изменены) определения")
+    command = commands.add_parser("reading-recheck", help="Задача 18: вердикты В3–В5 и Ц6 исправленным кодом против "
+                                                          "записанных (только слова и счётчики)")
+    command.add_argument("--output", default=str(RECHECK), help="файл результата")
+    command.add_argument("--register", action="store_true", help="запись addenda reading_vocabulary с хешем файла")
     args = cli.parse_args(argv)
-    if args.command == "definitions":
+    if args.command == "reading-recheck":
+        document = reading_recheck(Path(args.output))
+        if args.register:
+            register_recheck(document, Path(args.output))
+        changed = [r for r in document["nir2"] + document["c6"] if not r["same"]]
+        print(json.dumps({"totals": document["totals"], "changed": changed}, ensure_ascii=False, indent=1))
+    elif args.command == "definitions":
         added = nir4_protocol.record_definitions(f"{args.task}: {args.reason}", f"{TASK}, {args.task}")
         print(json.dumps([{k: e[k] for k in ("key", "definitions_sha256")} for e in added], ensure_ascii=False,
                          indent=1))

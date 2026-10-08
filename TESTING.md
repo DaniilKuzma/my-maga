@@ -485,3 +485,9 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 ```
 
 `core.autocrlf=false` — чтобы файлы клона совпали с проектом байт в байт (файлы НИР-1 хранятся с CRLF). Пять `verify` и восемь проверок на голом клоне не работают: сверка окружения (`scripts/main_experiment.py::environment`, ей пользуются все пять) хеширует модель UDPipe из `.cache/udpipe` и падает на `FileNotFoundError`; модели Natasha ставятся пакетами pip и на клоне есть (`research/NIR4.md` §31.8). Проверка установки поэтому идёт при сохранённом `.cache/`. Кэши, которые проверка установки сохраняет и записывает, — `tests/test_nir4_install_check.py::CachesTest`.
+
+Задача 18 (находка 10): «опровергнуто» для интервала ниже 0 в `one_sided` и `defer_rule` (`tests/test_nir2_eval.py::VerdictWordsTest`, `tests/test_nir2_extension_reading.py::MappingTest`); правило малого числа событий в Ц6 через `nir3/reading.py::share_verdict` (`tests/test_nir3_reading.py::ReadTest::test_c6_few_baseline_events`: у базы 3 события из 60 — при 10 переносах «мало событий», хотя бутстреп разности выше 0; при 15 — «выше 0»). Пересчёт вердиктов исправленным кодом без записи в `outputs/` НИР-2 и НИР-3 (≈ 1 мин; `tests/test_review_fixes.py::ReadingRecheckTest`):
+
+```powershell
+.venv\Scripts\python.exe scripts/review_fixes.py reading-recheck   # -> outputs/nir4/review_fixes/reading_recheck.json; --register — запись addenda
+```

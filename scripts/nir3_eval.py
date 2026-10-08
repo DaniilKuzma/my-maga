@@ -1013,8 +1013,14 @@ def read_c6(data, combo):
         difference = {"value": round(float(point_t - point_b), reading.DIGITS),
                       "ci95": reading.interval(transfer_draws - baseline_draws)}
         transfers = int(t.sum())
-        verdict = ("insufficient_data" if len(pairs) < reading.LOW_DATA else
-                   "few_events" if transfers < reading.SMALL else reading.sign(difference["ci95"]))
+        # the small-events rule of the protocol (§8, the rule of the extension of NIR-2; REVIEW.md, finding 10,
+        # PLAN_REVIEW_FIXES.md Задача 18): a side with fewer than 5 events is read by its Wilson interval against the
+        # bootstrap bound of the other side; the baseline side — the violations of the recipient's S2 on the states
+        # it asked at the depths of the pairs, pooled over these depths
+        baseline = {"events": float(sum(rates[d][1].sum() for d in depths)),
+                    "n": int(sum(rates[d][0].sum() for d in depths)), "ci95": reading.interval(baseline_draws)}
+        transfer = {"events": float(transfers), "n": int(n.sum()), "ci95": reading.interval(transfer_draws)}
+        verdict = reading.share_verdict(baseline, transfer, difference, len(pairs))
         per_model[recipient] = {"pairs": len(pairs), "transfers": transfers,
                                 "transfer_share": {"value": reading.value(t.sum(), n.sum()),
                                                    "ci95": reading.interval(transfer_draws)},

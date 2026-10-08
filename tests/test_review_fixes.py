@@ -165,6 +165,17 @@ class CacheLegacyTest(unittest.TestCase):
             self.assertEqual(states, {"no_entry"})
 
 
+class ReadingRecheckTest(unittest.TestCase):
+    """Задача 18 (REVIEW.md, finding 10): the registered words of В3, В4, В5 of NIR-2 and of its extension are those
+    of the corrected mapping (REFUTED) on the stored readings — no interval of them lies below 0."""
+
+    def test_nir2_words_are_the_registered_ones(self):
+        rows = review_fixes.recheck_nir2()
+        self.assertEqual(len(rows), 25)
+        self.assertEqual([r for r in rows if not r["same"]], [])
+        self.assertNotIn("below_0", {r["interval"] for r in rows})
+
+
 class CacheLegacyPlanTest(unittest.TestCase):
     """Задача 5: the plan of cache-legacy on a copy of a part of the cache tree in a temporary root."""
 

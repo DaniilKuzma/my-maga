@@ -133,6 +133,33 @@ class ReadTest(unittest.TestCase):
         self.assertEqual(result["per_model"]["m1"]["pairs"], 0)  # the source model is not its own recipient
         self.assertEqual(result["corpus_verdict"], "confirmed")
 
+    def test_c6_few_baseline_events(self):
+        """PLAN_REVIEW_FIXES.md, Задача 18 (REVIEW.md, finding 10): with fewer than 5 events on the baseline side the
+        difference is read by the small-events rule (nir3_protocol.md §8): the Wilson interval of the baseline
+        (3 of 60: up to 0.137) against the lower bootstrap bound of the transfer share, not by the bootstrap of the
+        difference."""
+        def m2_of(violated):
+            data = synthetic(questions=60, contexts=30)
+            for m in MODELS:  # S2 asked one state of depth 1 on each question; 3 of them violate
+                data["runs"][m] = {(COMBO, "S2"): {i: run(q=[1] if i in (0, 20, 40) else [], by_depth={"1": 1})
+                                                   for i in range(60)}}
+            data["mins"] = {"m1": [{"type": "min", "combo": COMBO, "input_index": i, "context_cluster": f"c{i % 30}",
+                                    "class": "single_step", "fully_checked": None, "recertified": True,
+                                    "minimal": {"state_id": f"s{i}", "length": 1, "families": ["f"],
+                                                "positions": ["p"], "divergence": "wrong_span"}} for i in range(60)]}
+            data["transfer"] = [{"state_id": f"s{i}", "answers": {m: {"correct": m == "m1" or i >= violated}
+                                                                   for m in MODELS}} for i in range(60)]
+            return ev.read_c6(data, COMBO)["per_model"]["m2"]
+        upper = reading.wilson(3, 60)[1]
+        few = m2_of(10)  # 10 of 60 transferred: the bootstrap of the difference lies above 0, the rule does not show it
+        self.assertEqual((few["pairs"], few["transfers"], few["baseline_share"]), (60, 10, 0.05))
+        self.assertEqual(reading.sign(few["difference"]["ci95"]), "above_0")  # the former reading
+        self.assertLess(few["transfer_share"]["ci95"][0], upper)
+        self.assertEqual(few["verdict"], "few_events")
+        shown = m2_of(15)  # 15 of 60: the lower bound of the transfer share is above the Wilson bound of the baseline
+        self.assertGreater(shown["transfer_share"]["ci95"][0], upper)
+        self.assertEqual(shown["verdict"], "above_0")
+
 
 class ChainsTest(unittest.TestCase):
     def test_c4_and_c5(self):

@@ -487,6 +487,7 @@ def false_alarm_reading(key, labels, allow_ids, seed=metrics.SEED, count=metrics
 # ---- conclusions -------------------------------------------------------------------------------------------
 
 CONFIRMED, NOT_CONFIRMED, INSUFFICIENT = "подтверждено", "не подтверждено", "данных недостаточно"
+REFUTED = "опровергнуто"  # protocol §8: an interval below 0 (REVIEW.md, finding 10; PLAN_REVIEW_FIXES.md, Задача 18)
 FEW = "мало событий"
 
 
@@ -495,7 +496,7 @@ def one_sided(verdict):
         return INSUFFICIENT
     if verdict == "few_events":
         return FEW
-    return CONFIRMED if verdict == "above_0" else NOT_CONFIRMED
+    return {"above_0": CONFIRMED, "below_0": REFUTED}.get(verdict, NOT_CONFIRMED)
 
 
 def two_sided(verdict):
@@ -505,7 +506,7 @@ def two_sided(verdict):
 
 
 def defer_rule(verdict):
-    return {"above_0": CONFIRMED, "below_0": NOT_CONFIRMED}.get(verdict, INSUFFICIENT)
+    return {"above_0": CONFIRMED, "below_0": REFUTED}.get(verdict, INSUFFICIENT)
 
 
 def summary_of(verdicts):
@@ -578,11 +579,11 @@ def conclude(read, fa, hard, labels):
     questions["B6"] = {"corpus": E, **b6, "verdict": CONFIRMED if any(b6[l]["count"] for l in ("S2", "B")) else NOT_CONFIRMED,
                        "verdict_of": "tests violated by at least two models exist on E"}
     return {"schema": "nir2_extension_conclusions", "protocol": "research/nir2_extension_protocol.md §8",
-            "mapping": {"one_sided": "above_0 -> подтверждено; below_0 or not shown -> не подтверждено; low data -> "
-                                     "данных недостаточно; few events -> мало событий",
+            "mapping": {"one_sided": "above_0 -> подтверждено; below_0 -> опровергнуто; not shown -> не подтверждено; "
+                                     "low data -> данных недостаточно; few events -> мало событий",
                         "two_sided (В2′)": "above_0 or below_0 -> подтверждено; not shown -> не подтверждено; low data "
                                            "or few events -> данных недостаточно",
-                        "В5": "above_0 -> подтверждено; below_0 -> не подтверждено; otherwise данных недостаточно",
+                        "В5": "above_0 -> подтверждено; below_0 -> опровергнуто; otherwise данных недостаточно",
                         "В1": "подтверждено when a pair passes the majority rule (few events = not shown)",
                         "В4": "per model one_sided; подтверждено when at least 3 models confirm",
                         "В6": "подтверждено when there are hard tests on E"},

@@ -94,6 +94,10 @@ class MappingTest(unittest.TestCase):
         self.assertEqual(er.two_sided("few_events"), er.INSUFFICIENT)
         self.assertEqual(er.two_sided("below_0"), er.CONFIRMED)
         self.assertEqual(er.defer_rule("not_shown"), er.INSUFFICIENT)
+        # an interval below 0 is «опровергнуто» (protocol §8; REVIEW.md, finding 10; PLAN_REVIEW_FIXES.md, Задача 18)
+        self.assertEqual(er.REFUTED, "опровергнуто")
+        self.assertEqual((er.one_sided("below_0"), er.defer_rule("below_0")), (er.REFUTED, er.REFUTED))
+        self.assertEqual(er.defer_rule("above_0"), er.CONFIRMED)
         self.assertEqual(er.summary_of([er.CONFIRMED] * 3 + [er.FEW]), er.CONFIRMED)
 
 

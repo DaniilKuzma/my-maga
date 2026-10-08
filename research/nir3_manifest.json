@@ -6814,6 +6814,33 @@
    "frozen_sha256": "470e6ea9281f4f6b6df39b43b9c7a6f748b96a81d6471eed48e8aa67d0353bce",
    "revised_sha256": "6acddfb6c4227846f722e5c4d4ccc9265a1669456844fc8ae30f0a032970078b",
    "reason": "REVIEW.md, находка 4: каталог кэша предсказаний не различал код адаптера — после правки адаптера новый прогон брал ответы старого кода; теперь каталог раннера <кэш>/<модель>/<settings[:16]>/<adapter[:8]>, каталог оракула — хеш identity вместе с adapter_sha256, ключи записей не меняются; каталог прежней раскладки читается только по записи addenda cache_legacy семестра 4 (решение пользователя 08.10.2026); путь каталога — в run.json раннера и в stage.json этапов search и minimize (cache_directory)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:17:55.242805+00:00",
+   "path": "scripts/nir2_eval.py",
+   "frozen_sha256": "d0e5b47afde6786b49008bd205a0a35f44d622ba5c2587878c37343bc55456af",
+   "revised_sha256": "bc1024114a1b14a0cf21d3923c83f8bd991eeccb3c158e3c3604f9c000b07385",
+   "reason": "REVIEW.md, находка 10: REFUTED («опровергнуто») для интервала ниже 0 в one_sided и defer_rule (nir2_protocol.md §8), прежде «не подтверждено»; описание соответствий в conclusions; записанные conclusions.json не переписываются, пересчёт — outputs/nir4/review_fixes/reading_recheck.json"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:17:55.553053+00:00",
+   "path": "nir2/extension_reading.py",
+   "frozen_sha256": "1170d63348672b4a10635f176793840453415e7ccb18b20e09632c5d894f8baf",
+   "revised_sha256": "fb19b7ed3ad1ce01ef2b28fc1ad3c44a44e559084281324d69aa522124a44d67",
+   "reason": "REVIEW.md, находка 10: REFUTED («опровергнуто») для интервала ниже 0 в one_sided и defer_rule (nir2_extension_protocol.md §8), прежде «не подтверждено»; записанные conclusions.json не переписываются"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 18",
+   "recorded_at_utc": "2026-10-08T18:17:55.833938+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "e455c8139d569ccae304fee64a82aefd88134469386c69143136fd650d606bd7",
+   "reason": "REVIEW.md, находка 10: read_c6 читает разность по правилу малого числа событий протокола (nir3_protocol.md §8 → правило дополнения НИР-2) через nir3/reading.py::share_verdict — сторона с менее чем 5 событиями читается интервалом Уилсона против бутстреп-границы другой; прежде few_events при переносах < 5 и без проверки базы; reading.json не переписывается, пересчёт — reading_recheck.json, вердикты прежние"
   }
  ]
 }

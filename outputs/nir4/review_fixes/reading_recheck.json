@@ -1,0 +1,627 @@
+{
+ "schema": "review_fixes_reading_recheck",
+ "task": "Задача 18",
+ "written_at_utc": "2026-10-08T18:19:22.960346+00:00",
+ "finding": "REVIEW.md, 10",
+ "rules": {
+  "one_sided, defer_rule": "below_0 -> «опровергнуто» (nir2_protocol.md §8, nir2_extension_protocol.md §8); before: «не подтверждено»",
+  "read_c6": "the small-events rule through nir3/reading.py::share_verdict (nir3_protocol.md §8); before: «few_events» whenever the transfers had fewer than 5 events, the baseline side unchecked"
+ },
+ "written_records_untouched": [
+  "outputs/nir2/eval/conclusions.json",
+  "outputs/nir2/extension/conclusions.json",
+  "outputs/nir3/reading.json"
+ ],
+ "nir2": [
+  {
+   "part": "nir2",
+   "question": "B3",
+   "where": "sberquad_val_eval: allow_vs_B",
+   "interval": "above_0",
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B3",
+   "where": "sberquad_val_eval: guards",
+   "interval": "not_shown",
+   "was": "не подтверждено",
+   "now": "не подтверждено",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B5",
+   "where": "sberquad_val_eval",
+   "interval": "above_0",
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B3",
+   "where": "xquad_ru: allow_vs_B",
+   "interval": "above_0",
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B3",
+   "where": "xquad_ru: guards",
+   "interval": "not_shown",
+   "was": "не подтверждено",
+   "now": "не подтверждено",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B5",
+   "where": "xquad_ru",
+   "interval": "not_shown",
+   "was": "данных недостаточно",
+   "now": "данных недостаточно",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B4",
+   "where": "sberquad_val_eval: mbert_squad1",
+   "interval": "insufficient_data",
+   "was": "данных недостаточно",
+   "now": "данных недостаточно",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B4",
+   "where": "sberquad_val_eval: mbert_tydiqa",
+   "interval": "insufficient_data",
+   "was": "данных недостаточно",
+   "now": "данных недостаточно",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B4",
+   "where": "sberquad_val_eval: mdeberta_squad2",
+   "interval": "insufficient_data",
+   "was": "данных недостаточно",
+   "now": "данных недостаточно",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B4",
+   "where": "sberquad_val_eval: xlmr_large_squad2",
+   "interval": "not_shown",
+   "was": "не подтверждено",
+   "now": "не подтверждено",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B4",
+   "where": "xquad_ru: mbert_squad1",
+   "interval": "insufficient_data",
+   "was": "данных недостаточно",
+   "now": "данных недостаточно",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B4",
+   "where": "xquad_ru: mdeberta_squad2",
+   "interval": "insufficient_data",
+   "was": "данных недостаточно",
+   "now": "данных недостаточно",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B4",
+   "where": "xquad_ru: xlmr_large_sberquad",
+   "interval": "insufficient_data",
+   "was": "данных недостаточно",
+   "now": "данных недостаточно",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B4",
+   "where": "xquad_ru: xlmr_large_squad2",
+   "interval": "insufficient_data",
+   "was": "данных недостаточно",
+   "now": "данных недостаточно",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B3",
+   "where": "question: allow_vs_B",
+   "interval": null,
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B3",
+   "where": "question: guards",
+   "interval": null,
+   "was": "не подтверждено",
+   "now": "не подтверждено",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B4",
+   "where": "question",
+   "interval": null,
+   "was": "данных недостаточно",
+   "now": "данных недостаточно",
+   "same": true
+  },
+  {
+   "part": "nir2",
+   "question": "B5",
+   "where": "question",
+   "interval": null,
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "extension",
+   "question": "B3",
+   "where": "sberquad_train_free",
+   "interval": "above_0",
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "extension",
+   "question": "B4",
+   "where": "sberquad_train_free: mbert_squad1",
+   "interval": "above_0",
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "extension",
+   "question": "B4",
+   "where": "sberquad_train_free: mbert_tydiqa",
+   "interval": "above_0",
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "extension",
+   "question": "B4",
+   "where": "sberquad_train_free: mdeberta_squad2",
+   "interval": "above_0",
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "extension",
+   "question": "B4",
+   "where": "sberquad_train_free: xlmr_large_squad2",
+   "interval": "not_shown",
+   "was": "не подтверждено",
+   "now": "не подтверждено",
+   "same": true
+  },
+  {
+   "part": "extension",
+   "question": "B4",
+   "where": "question",
+   "interval": null,
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  },
+  {
+   "part": "extension",
+   "question": "B5",
+   "where": "sberquad_train_free",
+   "interval": "above_0",
+   "was": "подтверждено",
+   "now": "подтверждено",
+   "same": true
+  }
+ ],
+ "c6": [
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "mbert_squad1",
+   "pairs": 80,
+   "transfers": 12,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "xlmr_large_squad2",
+   "pairs": 71,
+   "transfers": 17,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "mdeberta_squad2",
+   "pairs": 86,
+   "transfers": 9,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "mbert_tydiqa",
+   "pairs": 46,
+   "transfers": 11,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "mdeberta_ctrl",
+   "pairs": 109,
+   "transfers": 9,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "corpus",
+   "was": "confirmed",
+   "now": "confirmed",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "mbert_squad1",
+   "pairs": 236,
+   "transfers": 43,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "xlmr_large_squad2",
+   "pairs": 215,
+   "transfers": 50,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_squad2",
+   "pairs": 250,
+   "transfers": 39,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "mbert_tydiqa",
+   "pairs": 156,
+   "transfers": 36,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_ctrl",
+   "pairs": 320,
+   "transfers": 46,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "corpus",
+   "was": "confirmed",
+   "now": "confirmed",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "mbert_squad1",
+   "pairs": 35,
+   "transfers": 6,
+   "was": "contains_0",
+   "now": "contains_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "xlmr_large_squad2",
+   "pairs": 43,
+   "transfers": 5,
+   "was": "contains_0",
+   "now": "contains_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "mdeberta_squad2",
+   "pairs": 42,
+   "transfers": 2,
+   "was": "few_events",
+   "now": "few_events",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "xlmr_large_sberquad",
+   "pairs": 32,
+   "transfers": 3,
+   "was": "few_events",
+   "now": "few_events",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "mdeberta_ctrl",
+   "pairs": 31,
+   "transfers": 2,
+   "was": "few_events",
+   "now": "few_events",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "corpus",
+   "was": "not_confirmed",
+   "now": "not_confirmed",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "mbert_squad1",
+   "pairs": 150,
+   "transfers": 20,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "xlmr_large_squad2",
+   "pairs": 198,
+   "transfers": 13,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_squad2",
+   "pairs": 184,
+   "transfers": 18,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "xlmr_large_sberquad",
+   "pairs": 155,
+   "transfers": 22,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_ctrl",
+   "pairs": 144,
+   "transfers": 18,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "corpus",
+   "was": "confirmed",
+   "now": "confirmed",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "mbert_squad1",
+   "pairs": 204,
+   "transfers": 19,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "xlmr_large_squad2",
+   "pairs": 246,
+   "transfers": 28,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "mdeberta_squad2",
+   "pairs": 245,
+   "transfers": 23,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "mbert_tydiqa",
+   "pairs": 161,
+   "transfers": 10,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "mdeberta_ctrl",
+   "pairs": 335,
+   "transfers": 25,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "corpus",
+   "was": "confirmed",
+   "now": "confirmed",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "mbert_squad1",
+   "pairs": 660,
+   "transfers": 93,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "xlmr_large_squad2",
+   "pairs": 801,
+   "transfers": 95,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_squad2",
+   "pairs": 802,
+   "transfers": 87,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "mbert_tydiqa",
+   "pairs": 505,
+   "transfers": 89,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_ctrl",
+   "pairs": 1009,
+   "transfers": 86,
+   "was": "above_0",
+   "now": "above_0",
+   "same": true,
+   "same_difference": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "corpus",
+   "was": "confirmed",
+   "now": "confirmed",
+   "same": true
+  }
+ ],
+ "totals": {
+  "rows": 61,
+  "changed": 0,
+  "c6_difference_changed": 0
+ }
+}
