@@ -436,6 +436,8 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 # Задача 5: каталоги кэша прежней раскладки — план (печать) и записи addenda cache_legacy (только они разрешают их чтение)
 .venv\Scripts\python.exe scripts/review_fixes.py cache-legacy
 .venv\Scripts\python.exe scripts/review_fixes.py cache-legacy --register
+# Задача 6: каждый модуль, определения которого использует код этапа, лежит в его списке кода (статически, ast)
+.venv\Scripts\python.exe -m unittest tests.test_nir4_stage_code
 ```
 
 Запись уходит во все манифесты, где путь есть в замороженном коде или в списке кода (новый файл); пути ядра НИР-1 команда отвергает. Сверка протокола семестра 4 принимает изменённые манифесты НИР-2, дополнения и НИР-3 только с хвостом таких записей (`tests/test_nir4_protocol.py::EarlierManifestsTest`).
@@ -447,3 +449,5 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 Задача 4: LF в дописываемых JSONL и продолжение после обрезанной строки — `tests/test_nir4_chains.py::ContinuationTest::test_line_feeds_after_a_cut_line`; построчная сверка эталона — `tests/test_review_fixes.py::LineEndingCheckTest`.
 
 Задача 5: каталог кэша с хешем адаптера и правило каталогов прежней раскладки — `tests/test_nir2_runner.py::CacheDirectoryTest`, `tests/test_nir3_oracle.py::CacheDirectoryTest`, `tests/test_review_fixes.py::CacheLegacyTest` (демонстрационный прогон без вызовов модели только с записями `cache_legacy`), `CacheLegacyPlanTest`.
+
+Задача 6: полнота списков кода этапов — `tests/test_nir4_stage_code.py` (статический анализ использования определений; модуль, который только импортирован, не считается).

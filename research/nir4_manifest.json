@@ -3736,6 +3736,24 @@
    "frozen_sha256": null,
    "revised_sha256": "bf6aa242bc21770f2bc5e1ccfa68004da1ab9c1e270d8a6cb164f4957adee994",
    "reason": "команда cache-legacy: каталоги кэша прежней раскладки — вид, читатель, модель, состав чанков, ревизии адаптера по датам чанков (git и code_revision), основание равносильности; --register пишет addenda cache_legacy и review_fix prediction_cache_directory (решение пользователя 08.10.2026: каталоги не переименовываются и не делятся)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 6",
+   "recorded_at_utc": "2026-10-08T11:40:41.042603+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "12310aafda0d738ea2f5576eb39985d9bac79f901349bbe732b89efeab46e092",
+   "reason": "Исправления по ревью, Задача 6: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py; minimize: nir2/extension.py, nir2/runner.py, nir2/suite.py, nir4/pipeline.py, scripts/nir3_ctrl_seeds.py; packet: nir2/extension.py, nir2/runner.py, nir4/pipeline.py, scripts/nir3_ctrl_seeds.py; read: nir2/extension.py, nir2/runner.py, nir4/pipeline.py, scripts/nir3_ctrl_seeds.py; search: nir2/extension.py, nir2/runner.py, nir2/suite.py, nir4/pipeline.py, scripts/nir3_ctrl_seeds.py; test: nir2/extension.py, nir4/pipeline.py, scripts/nir3_ctrl_seeds.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 6",
+   "recorded_at_utc": "2026-10-08T11:40:52.722643+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "3fd04ccdbc137dd3328562613e1b133a85c7d396fe65124784990f5a07da3418",
+   "reason": "REVIEW.md, находка 14: списки кода этапов были неполны — в CHAIN_CODE нет nir2/suite.py (certificate_sha256 состояний) и nir2/runner.py (кэш оракула после Задачи 5), в кодах test/search/minimize нет модулей читателей реестра (nir2/extension.py, scripts/nir3_ctrl_seeds.py), код этапа test при generator.guards не содержал модулей ядра, nir3/moves, profiles, parse_cache, которые вызывают детекторы и guard_generator_run; списки дополнены, тест tests/test_nir4_stage_code.py находит используемые модули статически (ast)"
   }
  ]
 }

@@ -58,19 +58,25 @@ MIN_FREE_VRAM_MIB = 3072
 WRITE_ATTEMPTS = 20  # renames of an atomic write before giving up (about 10 s in all)
 PROGRESS_SECONDS = 1.0  # stage.json is rewritten for progress at most this often (the records are the checkpoints)
 NIR4_CODE = ("nir4/__init__.py", "nir4/pipeline.py", "nir4/registry.py", "nir4/settings.py")
+# The readers of the registry: the copies of the control model are registered by scripts/nir3_ctrl_seeds.py with the
+# training settings of nir2/extension.py (registry.make_reader; PLAN_REVIEW_FIXES.md, Задача 6)
+READER_CODE = ("nir2/extension.py", "scripts/nir3_ctrl_seeds.py")
+# nir2/suite.py: chain.certificate_sha256 of the states; nir2/runner.py: the legacy caches of the oracle (Задача 5)
 CHAIN_CODE = ("nir1/*.py", "nir1/ext/*.py", "nir2/oracle.py", "nir2/models.py", "nir3/*.py", "scripts/check_qa_export.py",
               "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE,
-              "nir4/minimize.py")
+              "nir4/minimize.py", "nir2/suite.py", "nir2/runner.py", *READER_CODE)
 # the detectors of generator.guards enter the code of a stage only when the option is on (stage_code): runs without it
-# keep the code hashes they had before the detectors were written
-DETECTOR_CODE = ("nir4/detectors/*.py",)
+# keep the code hashes they had before the detectors were written; with it, also the code the detectors and
+# guard_generator_run call (the core, the moves, profiles and parse cache of NIR-3; REVIEW.md, finding 14)
+DETECTOR_CODE = ("nir4/detectors/*.py", "nir1/*.py", "nir1/ext/*.py", "nir3/moves.py", "nir3/profiles.py",
+                 "nir3/parse_cache.py")
 SEARCH_CODE = CHAIN_CODE
 MINIMIZE_CODE = CHAIN_CODE
 GENERATE_CODE = ("nir1/*.py", "nir1/ext/*.py", "scripts/generate_qa.py", "scripts/generate_ext.py",
                  "scripts/audit_sberquad.py", "scripts/check_qa_export.py", *NIR4_CODE)
 TEST_CODE = ("nir2/suite.py", "nir2/runner.py", "nir2/models.py", "nir2/oracle.py", "nir2/metrics.py",
              "nir1/resources.py", "nir3/adapter.py", "nir3/signal.py", "scripts/check_qa_export.py",
-             "scripts/qa_pilot.py", "scripts/main_experiment.py", "scripts/audit_sberquad.py", *NIR4_CODE)
+             "scripts/qa_pilot.py", "scripts/main_experiment.py", "scripts/audit_sberquad.py", *NIR4_CODE, *READER_CODE)
 # run.summary.json stays next to them but is not hashed: it counts the parse-cache hits of the last invocation
 GENERATOR_OUTPUTS = ("input.jsonl", "run.jsonl", "run.allowed.jsonl", "run.manifest.json", "checker.json")
 GENERATOR_DEFAULTS = {"casing": "strict", "parser_check": "none"}  # flags given only when they differ (as in NIR-2)
