@@ -786,8 +786,10 @@ def search_stage(run):
     model_oracle = oracle_of(s, run, stage, sources)
     parse, second = engines(s)
     pending = [(i, row) for i, row in rows if i not in done]
-    with states_path.open("a", encoding="utf8") as out_states, spaces_path.open("a", encoding="utf8") as out_spaces, \
-            searches.open("a", encoding="utf8") as out:
+    # LF whatever the platform: the records are canonical (research/NIR4.md §4.1; PLAN_REVIEW_FIXES.md, Задача 4)
+    with states_path.open("a", encoding="utf8", newline="\n") as out_states, \
+            spaces_path.open("a", encoding="utf8", newline="\n") as out_spaces, \
+            searches.open("a", encoding="utf8", newline="\n") as out:
         for count, (index, row) in enumerate(pending, 1):
             space = build_space(s, index, row, parse, second)
             skip = digest(row["context"]) in excluded
@@ -886,7 +888,8 @@ def minimize_stage(run):
     model_oracle = oracle_of(s, run, stage, list(rows.values()))
     parse, second = engines(s)
     pending = [(i, records) for i, records in questions if i not in done]
-    with out_states.open("a", encoding="utf8") as states_out, out.open("a", encoding="utf8") as lines_out:
+    with out_states.open("a", encoding="utf8", newline="\n") as states_out, \
+            out.open("a", encoding="utf8", newline="\n") as lines_out:  # LF (research/NIR4.md §4.1)
         for count, (index, records) in enumerate(pending, 1):
             space = build_space(s, index, rows[index], parse, second)
             skip = digest(rows[index]["context"]) in excluded

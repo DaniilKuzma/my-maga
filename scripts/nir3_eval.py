@@ -237,7 +237,8 @@ def spaces(corpus, workers=WORKERS, limit=None, directory=OUTPUT / "spaces"):
     started = time.time()
     print(corpus, len(rows), "questions,", len(done), "done before", flush=True)
     if tasks:
-        with multiprocessing.Pool(workers, initializer=init_worker) as pool, path.open("a", encoding="utf8") as out:
+        with multiprocessing.Pool(workers, initializer=init_worker) as pool, \
+                path.open("a", encoding="utf8", newline="\n") as out:
             for count, record in enumerate(pool.imap_unordered(question, tasks), 1):
                 out.write(canonical(record) + "\n")
                 out.flush()
@@ -542,7 +543,8 @@ def run_model(corpus, model, device="cuda"):
     before = gpu_state()
     started, counts = time.time(), Counter()
     print(corpus, model, len(rows), "questions,", len(done), "done before; GPU", before, flush=True)
-    with searches.open("a", encoding="utf8") as out, states.open("a", encoding="utf8") as out_states:
+    with searches.open("a", encoding="utf8", newline="\n") as out, \
+            states.open("a", encoding="utf8", newline="\n") as out_states:  # LF (PLAN_REVIEW_FIXES.md, Задача 4)
         for count, (index, row) in enumerate([(i, r) for i, r in rows if i not in done], 1):
             skip = digest(row["context"]) in excluded
             check = fraction(SEGMENTS_SEED, row["context"]) < SEGMENTS_SHARE
@@ -694,7 +696,8 @@ def minimize_model(corpus, model, device="cuda"):
     parse, second = mv.parser(), profiles.SecondParser()
     started, count, calls = time.time(), 0, Counter()
     print(corpus, model, "minimize,", len(done), "questions done before; GPU", gpu_state(), flush=True)
-    with out.open("a", encoding="utf8") as lines_out, out_states.open("a", encoding="utf8") as states_out:
+    with out.open("a", encoding="utf8", newline="\n") as lines_out, \
+            out_states.open("a", encoding="utf8", newline="\n") as states_out:  # LF (PLAN_REVIEW_FIXES.md)
         for index, records in records_by_question(directory / "searches.jsonl"):
             if index in done or not any(r["violations"] for r in records):
                 continue

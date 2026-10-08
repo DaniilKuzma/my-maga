@@ -431,6 +431,8 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 .venv\Scripts\python.exe scripts/review_fixes.py reference --task "Задача 2"
 # Задача 3: скан записей на дефект окна R1 (только счётчики) -> outputs/nir4/review_fixes/r1_case_scan.json; --register — запись addenda (≈ 4 мин)
 .venv\Scripts\python.exe scripts/review_fixes.py scan-r1-case --register
+# Задача 4: эталон после правки концов строк — выходы search и minimize сверяются с прежними построчно
+.venv\Scripts\python.exe scripts/review_fixes.py reference --task "Задача 4" --line-endings
 ```
 
 Запись уходит во все манифесты, где путь есть в замороженном коде или в списке кода (новый файл); пути ядра НИР-1 команда отвергает. Сверка протокола семестра 4 принимает изменённые манифесты НИР-2, дополнения и НИР-3 только с хвостом таких записей (`tests/test_nir4_protocol.py::EarlierManifestsTest`).
@@ -438,3 +440,5 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 Задача 2 (находка 1): окно хода R1 и смена регистра вне окна — `tests/test_nir3_chain.py::LowerCaseSentenceTest` (без Natasha, ход собран `move_with_map`).
 
 Задача 3: признак дефекта окна R1 на синтетике — `tests/test_review_fixes.py::ScanR1CaseTest`. Новый файл результата в `outputs/nir4/` тест снимка принимает только по `files_sha256` записи `addenda` после снимка (`tests/test_nir4_snapshot.py`).
+
+Задача 4: LF в дописываемых JSONL и продолжение после обрезанной строки — `tests/test_nir4_chains.py::ContinuationTest::test_line_feeds_after_a_cut_line`; построчная сверка эталона — `tests/test_review_fixes.py::LineEndingCheckTest`.

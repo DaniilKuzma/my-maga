@@ -244,7 +244,8 @@ def run_copy(seed, device="cuda"):
     before = ev.gpu_state()
     started, counts = time.time(), Counter()
     print(CORPUS, name, len(rows), "questions,", len(done), "done before; GPU", before, flush=True)
-    with searches.open("a", encoding="utf8") as out, states.open("a", encoding="utf8") as out_states:
+    with searches.open("a", encoding="utf8", newline="\n") as out, \
+            states.open("a", encoding="utf8", newline="\n") as out_states:  # LF (PLAN_REVIEW_FIXES.md, Задача 4)
         for count, (index, row) in enumerate([(i, r) for i, r in rows if i not in done], 1):
             skip = digest(row["context"]) in excluded
             check = ev.fraction(ev.SEGMENTS_SEED, row["context"]) < ev.SEGMENTS_SHARE

@@ -83,6 +83,34 @@ class ReferenceTest(unittest.TestCase):
         self.assertIn("packet", review_fixes.compare_references(old, new)[1])
 
 
+class LineEndingCheckTest(unittest.TestCase):
+    """Задача 4: the outputs of search and minimize may differ from the former reference by line endings only."""
+
+    def references(self, files, former):
+        new = {"stages": {"search": {"outputs": {p: digest(b) for p, b in files.items()}}, "read": {"outputs": {}}}}
+        old = {"stages": {"search": {"outputs": {p: digest(b) for p, b in former.items()}}, "read": {"outputs": {}}}}
+        return old, new
+
+    def test_line_endings_and_the_hash_of_such_a_file(self):
+        lines = b'{"a":1}\n{"b":2}\n'
+        crlf = lines.replace(b"\n", b"\r\n")
+        run = json.dumps({"searches_sha256": digest(lines)}).encode()
+        former_run = json.dumps({"searches_sha256": digest(crlf)}).encode()
+        files = {"s/searches.jsonl": lines, "s/search_run.json": run, "s/states.jsonl": b'{"c":3}\n'}
+        former = {"s/searches.jsonl": crlf, "s/search_run.json": former_run, "s/states.jsonl": b'{"c":3}\n'}
+        old, new = self.references(files, former)
+        self.assertEqual(review_fixes.line_ending_check(old, new, files),
+                         {"s/searches.jsonl": "line_endings", "s/search_run.json": "hash_of_line_endings"})
+        former["s/searches.jsonl"] = b'{"a":1}\r\n{"b":3}\r\n'  # another record
+        old, new = self.references(files, former)
+        with self.assertRaisesRegex(ValueError, "more than line endings"):
+            review_fixes.line_ending_check(old, new, files)
+        old, new = self.references(files, files)
+        old["stages"]["read"]["outputs"]["r.json"], new["stages"]["read"]["outputs"]["r.json"] = "0" * 64, "1" * 64
+        with self.assertRaisesRegex(ValueError, "other stages"):
+            review_fixes.line_ending_check(old, new, files)
+
+
 class ScanR1CaseTest(unittest.TestCase):
     """Задача 3: the sign of the defect of the window of R1 on the synthetic move of Задача 2 (tests/test_nir3_chain.py)
     and on its control, where the sentence begins with a capital letter and the case does not change."""

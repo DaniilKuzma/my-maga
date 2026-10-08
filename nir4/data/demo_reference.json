@@ -1,8 +1,8 @@
 {
- "made_utc": "2026-10-08T10:05:18+00:00",
+ "made_utc": "2026-10-08T10:51:07+00:00",
  "python": "3.12.1",
  "schema": "nir4_demo_reference",
- "seconds": 15.6,
+ "seconds": 15.3,
  "settings": {
   "bootstrap": {
    "resamples": 10000,
@@ -86,7 +86,7 @@
     "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
     "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
     "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
-    "nir4/pipeline.py": "1ed72ef5ffd81de2929a54c99887c98492556a46c46bf0cb0d1e5bd5d8c16321",
+    "nir4/pipeline.py": "bc4d4999d24ed66956dfaa7c15ad61ffb59a0fc890850c880bc87428007e11c5",
     "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
     "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
     "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
@@ -148,12 +148,12 @@
     "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
     "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
     "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
-    "nir4/pipeline.py": "1ed72ef5ffd81de2929a54c99887c98492556a46c46bf0cb0d1e5bd5d8c16321",
+    "nir4/pipeline.py": "bc4d4999d24ed66956dfaa7c15ad61ffb59a0fc890850c880bc87428007e11c5",
     "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
     "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
     "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
     "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
-    "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+    "scripts/nir3_eval.py": "96f3406625e613f4be94595e296fd4261ab0f427789617562c1913517299ab71",
     "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
    },
    "counts": {
@@ -175,7 +175,7 @@
    },
    "outputs": {
     "outputs/nir4/runs/demo/minimize/minimal_states.jsonl": "ca0435601af5381ae070b12e532c7d7786d6dbe9d4ad5815f2bfaff61af78b26",
-    "outputs/nir4/runs/demo/minimize/minimizations.jsonl": "9d2af1b10387b0087f1bea49cb48f5d78ca316279eb771d58aed615535ca847e"
+    "outputs/nir4/runs/demo/minimize/minimizations.jsonl": "bf57e2441f0d5fd326955d6c3ed8ead31f1e08c30b2785631dd113d8453e7459"
    },
    "status": "complete"
   },
@@ -213,14 +213,14 @@
     "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
     "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
     "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
-    "nir4/pipeline.py": "1ed72ef5ffd81de2929a54c99887c98492556a46c46bf0cb0d1e5bd5d8c16321",
+    "nir4/pipeline.py": "bc4d4999d24ed66956dfaa7c15ad61ffb59a0fc890850c880bc87428007e11c5",
     "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
     "nir4/reveals.py": "eb7d62170e9b59e85d46bbdceee5a48ea6defe52013229636cabc1c7998a3e97",
     "nir4/review.py": "14965d15c417e79e75035d554ecbde90362f313f53208a7e14dcf1419e43d157",
     "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
     "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
     "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
-    "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+    "scripts/nir3_eval.py": "96f3406625e613f4be94595e296fd4261ab0f427789617562c1913517299ab71",
     "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
    },
    "counts": {
@@ -274,7 +274,7 @@
     "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
     "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
     "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
-    "nir4/pipeline.py": "1ed72ef5ffd81de2929a54c99887c98492556a46c46bf0cb0d1e5bd5d8c16321",
+    "nir4/pipeline.py": "bc4d4999d24ed66956dfaa7c15ad61ffb59a0fc890850c880bc87428007e11c5",
     "nir4/reading.py": "8d249254268a7c47ca441a1162935e9412812a5264f7e0441bf0fdd39a94aa96",
     "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
     "nir4/reveals.py": "eb7d62170e9b59e85d46bbdceee5a48ea6defe52013229636cabc1c7998a3e97",
@@ -283,7 +283,7 @@
     "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
     "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
     "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
-    "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+    "scripts/nir3_eval.py": "96f3406625e613f4be94595e296fd4261ab0f427789617562c1913517299ab71",
     "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
    },
    "counts": {
@@ -327,12 +327,12 @@
     "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
     "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
     "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
-    "nir4/pipeline.py": "1ed72ef5ffd81de2929a54c99887c98492556a46c46bf0cb0d1e5bd5d8c16321",
+    "nir4/pipeline.py": "bc4d4999d24ed66956dfaa7c15ad61ffb59a0fc890850c880bc87428007e11c5",
     "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
     "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
     "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
     "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
-    "scripts/nir3_eval.py": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+    "scripts/nir3_eval.py": "96f3406625e613f4be94595e296fd4261ab0f427789617562c1913517299ab71",
     "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
    },
    "counts": {
@@ -353,8 +353,8 @@
     "violating_states": 4
    },
    "outputs": {
-    "outputs/nir4/runs/demo/search/search_run.json": "9101df4590d9be881a0ebbe39eb51999908e478bf395231fe77f45ae2193174e",
-    "outputs/nir4/runs/demo/search/searches.jsonl": "f9aa400e662218c1951bd3ca261c39d147b491ff64d05d956164eee7e5009281",
+    "outputs/nir4/runs/demo/search/search_run.json": "bf33ed03bbf3fd74c062b32976ce25a01d221a9227e09bf3cfd36cabdef26bf0",
+    "outputs/nir4/runs/demo/search/searches.jsonl": "c42e245fd3e4b0cecb87570a44997cf256dd5b71d690d592bb6ba4095ff58ea8",
     "outputs/nir4/runs/demo/search/spaces.jsonl": "eb39b7e451a89b97b531541a54815fa0227e88b14f1c974dcd21a28d2316b9ac",
     "outputs/nir4/runs/demo/search/states.jsonl": "ca0435601af5381ae070b12e532c7d7786d6dbe9d4ad5815f2bfaff61af78b26"
    },
@@ -371,7 +371,7 @@
     "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
     "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
     "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
-    "nir4/pipeline.py": "1ed72ef5ffd81de2929a54c99887c98492556a46c46bf0cb0d1e5bd5d8c16321",
+    "nir4/pipeline.py": "bc4d4999d24ed66956dfaa7c15ad61ffb59a0fc890850c880bc87428007e11c5",
     "nir4/registry.py": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
     "nir4/settings.py": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
     "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",

@@ -234,6 +234,43 @@ class ContinuationTest(unittest.TestCase):
                     pipeline.minimize_stage(run)
             self.assertEqual(pipeline.minimize_stage(run)["outputs"], reference["minimize"]["outputs"])
 
+    def test_line_feeds_after_a_cut_line(self):
+        """PLAN_REVIEW_FIXES.md, Задача 4 (REVIEW.md, finding 6): the appended JSONL of search and minimize are written
+        with LF (research/NIR4.md §4.1); a run stopped after its first question with a cut last line, its prefix
+        rewritten on continuation, gives the bytes of the run without a stop."""
+        names = {"search": ("searches.jsonl", "states.jsonl", "spaces.jsonl"),
+                 "minimize": ("minimizations.jsonl", "minimal_states.jsonl")}
+        with tempfile.TemporaryDirectory() as temp:
+            pipeline.run_stages(CHAINS, "minimize", root=Path(temp) / "a")
+            whole = pipeline.Run(CHAINS, Path(temp) / "a").dir
+            run = pipeline.Run(CHAINS, Path(temp) / "b").open()
+            pipeline.generate(run)
+            pipeline.test(run)
+
+            def stopped(stage_function, target, cut):
+                original, calls = getattr(pipeline, target), {"n": 0}
+
+                def once(*args):
+                    calls["n"] += 1
+                    if calls["n"] == 2:
+                        raise RuntimeError("остановка процесса")
+                    return original(*args)
+                with mock.patch.object(pipeline, target, once):
+                    with self.assertRaisesRegex(RuntimeError, "остановка"):
+                        stage_function(run)
+                with open(run.dir / cut, "ab") as stream:  # the process died in the middle of a line
+                    stream.write(b'{"input_index": 99, "cut')
+                stage_function(run)
+
+            stopped(pipeline.search_stage, "build_space", "search/searches.jsonl")
+            stopped(pipeline.minimize_stage, "minimize_question", "minimize/minimizations.jsonl")
+            for stage, files in names.items():
+                for name in files:
+                    ours, theirs = (run.dir / stage / name).read_bytes(), (whole / stage / name).read_bytes()
+                    self.assertEqual(ours.splitlines(), theirs.splitlines(), f"{name}: other records")
+                    self.assertTrue(ours == theirs, f"{name}: the same records, other bytes")
+                    self.assertEqual((ours.count(b"\r\n"), theirs.count(b"\r\n")), (0, 0), name)
+
     def test_excluded_context_is_skipped(self):
         rows = registry.rows_of("demo")
         excluded = {digest(rows[0]["context"])}

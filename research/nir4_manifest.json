@@ -2128,6 +2128,99 @@
    "frozen_sha256": null,
    "revised_sha256": "6f5488f2c51a42771a56a05c7ec1c5c1db5dd94857c1a468e64c426b2cdc8a1a",
    "reason": "REVIEW.md, находка 1: команда scan-r1-case — скан ходов R1 сохранённых пространств и записей состояний R1 на признак дефекта окна (запись регистра вне окна по прежней формуле), только счётчики → outputs/nir4/review_fixes/r1_case_scan.json; --register — запись addenda r1_case_window с files_sha256 файла"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 4",
+   "recorded_at_utc": "2026-10-08T10:51:07.786094+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "7ad8b25c0303b52a2f437e7ab75df40ac5b96162d7c3c9e597d8e3ffc4270ab2",
+   "reason": "Исправления по ревью, Задача 4: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py; minimize: nir4/pipeline.py, scripts/nir3_eval.py; packet: nir4/pipeline.py, scripts/nir3_eval.py; read: nir4/pipeline.py, scripts/nir3_eval.py; search: nir4/pipeline.py, scripts/nir3_eval.py; test: nir4/pipeline.py; выходы этапов search, minimize отличаются только концами строк — 2 файлов равны прежним с CRLF вместо LF, 1 JSON равны прежним с хешем CRLF-формы вместо хеша LF-формы; выходы остальных этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 4",
+   "recorded_at_utc": "2026-10-08T10:51:19.413783+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "bc4d4999d24ed66956dfaa7c15ad61ffb59a0fc890850c880bc87428007e11c5",
+   "reason": "REVIEW.md, находка 6: дописываемые JSONL этапов открывались без newline и на Windows писались с CRLF вопреки контракту LF (research/NIR4.md §4.1), а после остановки и продолжения файл получал смешанные концы строк; теперь open(\"a\", encoding=\"utf8\", newline=\"\\n\"); прежние файлы не переписываются (addenda jsonl_line_endings)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 4",
+   "recorded_at_utc": "2026-10-08T10:51:19.659144+00:00",
+   "path": "scripts/nir3_eval.py",
+   "frozen_sha256": "fd2c91fc4e85f3a12dd6a690da517c3fe876898f679523d1d71f7bcbae13eb32",
+   "revised_sha256": "96f3406625e613f4be94595e296fd4261ab0f427789617562c1913517299ab71",
+   "reason": "REVIEW.md, находка 6: дописываемые JSONL этапов открывались без newline и на Windows писались с CRLF вопреки контракту LF (research/NIR4.md §4.1), а после остановки и продолжения файл получал смешанные концы строк; теперь open(\"a\", encoding=\"utf8\", newline=\"\\n\"); прежние файлы не переписываются (addenda jsonl_line_endings)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 4",
+   "recorded_at_utc": "2026-10-08T10:51:19.928363+00:00",
+   "path": "scripts/nir3_ctrl_seeds.py",
+   "frozen_sha256": "7de45b63b5510ace8a4c19813d1dacaf3125b0163a15373d8654a9bd85800027",
+   "revised_sha256": "1f1a1d22e638b2b2a7397a45380311e55e0918fbc3e09ba86d8a83ae1d8075dc",
+   "reason": "REVIEW.md, находка 6: дописываемые JSONL этапов открывались без newline и на Windows писались с CRLF вопреки контракту LF (research/NIR4.md §4.1), а после остановки и продолжения файл получал смешанные концы строк; теперь open(\"a\", encoding=\"utf8\", newline=\"\\n\"); прежние файлы не переписываются (addenda jsonl_line_endings)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 4",
+   "recorded_at_utc": "2026-10-08T10:51:20.174812+00:00",
+   "path": "scripts/review_fixes.py",
+   "frozen_sha256": null,
+   "revised_sha256": "0c23cb127cb3ef5612fd2bffca7374ac3b7f02b3f4a6c1ae586abdcccce09ea5",
+   "reason": "решение пользователя 08.10.2026: reference --line-endings — выходы search и minimize сверяются с прежним эталоном построчно (line_ending_check: CRLF вместо LF даёт прежний хеш; JSON — с хешем CRLF-формы вместо хеша LF-формы), прочие выходы — байт в байт"
+  },
+  {
+   "kind": "correction",
+   "key": "jsonl_line_endings",
+   "finding": "REVIEW.md, 6",
+   "fix": "nir4/pipeline.py (search: states, spaces, searches; minimize: minimal_states, minimizations), scripts/nir3_eval.py (spaces, searches and states, minimizations and minimal states), scripts/nir3_ctrl_seeds.py (searches, states): open(\"a\", encoding=\"utf8\", newline=\"\n\"); the contract of research/NIR4.md §4.1 (LF) holds for the files of new runs on every platform",
+   "records_before_2026_10_08": "kept as they are, their hashes in stage.json, search_run.json and the addenda of the manifest of NIR-3 stay valid: written on Windows, searches.jsonl and minimizations.jsonl hold CRLF, the files rewritten by keep_lines / write_atomic (states.jsonl, spaces.jsonl, minimal_states.jsonl) hold LF",
+   "files_before": {
+    "outputs/nir3": {
+     "searches.jsonl": {
+      "crlf": 17,
+      "lf": 14
+     },
+     "minimizations.jsonl": {
+      "crlf": 15,
+      "lf": 14
+     },
+     "states.jsonl": {
+      "lf": 31
+     },
+     "minimal_states.jsonl": {
+      "lf": 29
+     }
+    },
+    "outputs/nir4": {
+     "searches.jsonl": {
+      "crlf": 9
+     },
+     "minimizations.jsonl": {
+      "crlf": 9
+     },
+     "states.jsonl": {
+      "lf": 9
+     },
+     "spaces.jsonl": {
+      "lf": 9
+     },
+     "minimal_states.jsonl": {
+      "lf": 9
+     }
+    },
+    "mixed": 0
+   },
+   "test": "tests/test_nir4_chains.py::ContinuationTest::test_line_feeds_after_a_cut_line — before the fix the stopped and continued run gave searches.jsonl with the same records and other bytes; after it the five files equal the run without a stop byte for byte and hold no CRLF",
+   "protocol_runs": "scripts/nir4.py verify of the four runs of the protocol — intact (their files are not touched)",
+   "reference": "nir4/data/demo_reference.json made again with scripts/review_fixes.py reference --line-endings (decision of the user 08.10.2026): searches.jsonl and minimizations.jsonl equal the former ones with CRLF for LF, search_run.json equals the former one with the hash of the CRLF form of searches.jsonl; the other outputs byte for byte",
+   "task": "Исправления по ревью, Задача 4",
+   "recorded_at_utc": "2026-10-08T10:51:47.497727+00:00"
   }
  ]
 }

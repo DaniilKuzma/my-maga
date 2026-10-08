@@ -63,7 +63,7 @@
   **Проверить.** Тест на синтетическом пространстве из Задачи 2: скан находит 1 поражённый ход. Результат на реальных записях — 0.
   **Записать.** Запись `addenda` семестра 4 `kind: "correction"`, `key: "r1_case_window"` со счётчиками и ссылкой на файл; строка в `NIR4.md` §31.2.
 
-- [ ] **Задача 4. LF в дописываемых JSONL** *(находка 6; → 80%)*
+- [x] **Задача 4. LF в дописываемых JSONL** *(находка 6; → 80%)*
   **Что.** Открывать дописываемые файлы с `newline="\n"`: `nir4/pipeline.py` (`states_path`, `spaces_path`, `searches` на этапе `search`; `out_states`, `out` на этапе `minimize`), `scripts/nir3_eval.py` (`searches`/`states` при поиске, `out`/`out_states` при минимизации, `path.open("a", …)` при построении пространств — проверить все `open("a"` в файле). Прежние файлы с CRLF не переписывать: их хеши в `stage.json`, `search_run.json` и `addenda` НИР-3 остаются верными.
   **Проверить.** Тест на демонстрационном корпусе и подставной модели (Windows): после `search` и `minimize` в `searches.jsonl`, `states.jsonl`, `spaces.jsonl`, `minimizations.jsonl`, `minimal_states.jsonl` нет байтов `\r\n`; остановка после первого вопроса и продолжение дают файл, байт в байт равный непрерывному прогону (сценарий из ревью). `scripts/nir4.py verify` четырёх прогонов протокола — `intact` (их файлы не тронуты).
   **Записать.** `code_revision` `nir4/pipeline.py`, `scripts/nir3_eval.py`; `addenda` семестра 4 `kind: "correction"`, `key: "jsonl_line_endings"`: записи до 08.10.2026 хранят CRLF в `searches.jsonl` и `minimizations.jsonl`, их хеши действуют; контракт §4.1 выполняется для файлов новых прогонов. `NIR4.md` §31.3.

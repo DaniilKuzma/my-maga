@@ -11,7 +11,8 @@ revise --path P --task T --reason R — record a code revision of P (relative to
 reference --task T — the reference of the demonstration run made again (scripts/nir4_install_check.py reference)
            after a change of the code of the stages (decision of the user 08.10.2026): the outputs of every stage must
            be byte for byte those of the former reference, else the former file is put back and the command stops; the
-           new file is recorded by `revise` with the task and the stages whose code hash changed.
+           new file is recorded by `revise` with the task and the stages whose code hash changed. --line-endings
+           (Задача 4): the outputs of search and minimize may differ by line endings only (line_ending_check).
 scan-r1-case [--output FILE] — REVIEW.md, finding 1 (Задача 3): every R1 move of the stored spaces of the protocol of
            NIR-3 (outputs/nir3/eval/runs/spaces/<corpus>/<index>.pkl.z, the moves of the source) and every move record of
            the R1 states of the records (states.jsonl, minimal_states.jsonl of NIR-3, of its dev runs, of the runs of
@@ -93,27 +94,87 @@ def compare_references(old, new):
     return code, outputs
 
 
-def reference(task):
-    """The reference of the demonstration run made again, its outputs equal to the former ones, recorded."""
+LINE_ENDING_STAGES = ("search", "minimize")  # Задача 4: their appended JSONL were written with CRLF on Windows
+
+
+def line_ending_check(old, new, files):
+    """Задача 4 (decision of the user 08.10.2026): {output: how it equals the former one} for the outputs of
+    LINE_ENDING_STAGES that differ from the former reference, `files` — {output: bytes of the new run}. An output is
+    equal line by line when its bytes with CRLF for LF have the former hash ("line_endings"); a JSON output that holds
+    the hash of such a file, when the hash of its CRLF form in its place gives the former hash ("hash_of_line_endings").
+    Anything else -> ValueError."""
+    _, differ = compare_references(old, new)
+    if set(differ) - set(LINE_ENDING_STAGES):
+        raise ValueError(f"outputs of other stages differ: {differ}")
+    former = {path: value for stage in differ for path, value in old["stages"][stage]["outputs"].items()}
+    found, swapped = {}, {}
+    paths = [path for stage in differ for path in differ[stage]]
+    for path in paths:
+        crlf = files[path].replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        if digest(crlf) == former.get(path):
+            found[path] = "line_endings"
+            swapped[digest(files[path])] = digest(crlf)
+    for path in paths:
+        if path in found:
+            continue
+        text = files[path].decode("utf-8")
+        for lf, crlf in swapped.items():
+            text = text.replace(lf, crlf)
+        if digest(text.encode("utf-8")) != former.get(path):
+            raise ValueError(f"{path}: differs from the former reference by more than line endings")
+        found[path] = "hash_of_line_endings"
+    return found
+
+
+def reference(task, line_endings=False):
+    """The reference of the demonstration run made again, its outputs equal to the former ones (with line_endings: the
+    outputs of search and minimize equal line by line, line_ending_check), recorded."""
     from scripts import nir4_install_check
+    import tempfile
     path = ROOT / REFERENCE
     before = path.read_bytes()
     old = json.loads(before.decode("utf-8"))
+    files = {}
+    if line_endings:  # the bytes of the outputs: one more demonstration run, its records those of the new reference
+        with tempfile.TemporaryDirectory(prefix="nir4-reference-") as temp:
+            code_, output, _, records = nir4_install_check.demo_run(sys.executable, temp, Path(temp) / "demo.log")
+            if code_:
+                raise SystemExit(f"the demonstration run failed:\n{output[-2000:]}")
+            files = {p: (Path(temp) / p).read_bytes() for stage in LINE_ENDING_STAGES
+                     for p in records[stage]["outputs"]}
     nir4_install_check.make_reference()
     new = load(path)
     code, outputs = compare_references(old, new)
-    if outputs or old["settings_sha256"] != new["settings_sha256"]:
+    equal = {}
+    try:
+        if old["settings_sha256"] != new["settings_sha256"]:
+            raise ValueError("settings differ")
+        if outputs and not line_endings:
+            raise ValueError(str(outputs))
+        if outputs:
+            if any(digest(files[p]) != new["stages"][s]["outputs"][p] for s in LINE_ENDING_STAGES
+                   for p in new["stages"][s]["outputs"]):
+                raise ValueError("the second demonstration run gave other outputs")
+            equal = line_ending_check(old, new, files)
+    except ValueError as error:
         path.write_bytes(before)
-        raise SystemExit(f"outputs of the demonstration differ from the former reference: {outputs}; "
+        raise SystemExit(f"outputs of the demonstration differ from the former reference: {error}; "
                          "the former reference is put back")
     if not code:
         path.write_bytes(before)
         return {"reference": REFERENCE, "code_changed": {}, "recorded": False}
-    changed = "; ".join(f"{stage}: {', '.join(files)}" for stage, files in code.items())
+    changed = "; ".join(f"{stage}: {', '.join(files_)}" for stage, files_ in code.items())
+    if equal:
+        kinds = Counter(equal.values())
+        outputs_text = (f"выходы этапов {', '.join(LINE_ENDING_STAGES)} отличаются только концами строк — "
+                        f"{kinds['line_endings']} файлов равны прежним с CRLF вместо LF, "
+                        f"{kinds['hash_of_line_endings']} JSON равны прежним с хешем CRLF-формы вместо хеша "
+                        "LF-формы; выходы остальных этапов байт в байт равны прежнему эталону")
+    else:
+        outputs_text = f"выходы всех {len(new['stages'])} этапов байт в байт равны прежнему эталону"
     entry = revise(REFERENCE, task, f"{task}: эталон демонстрационного прогона снят заново после правки кода этапов "
-                   f"(scripts/review_fixes.py reference); сменился хеш кода этапов — {changed}; выходы всех "
-                   f"{len(new['stages'])} этапов байт в байт равны прежнему эталону")
-    return {"reference": REFERENCE, "code_changed": code, "outputs_equal": True,
+                   f"(scripts/review_fixes.py reference); сменился хеш кода этапов — {changed}; {outputs_text}")
+    return {"reference": REFERENCE, "code_changed": code, "outputs_equal": not equal, "line_endings": equal,
             "revised_sha256": entry["revised_sha256"], "manifests": list(entry["manifests"])}
 
 
@@ -283,6 +344,8 @@ def main(argv=None):
     command = commands.add_parser("reference", help="переснять эталон демонстрации после правки кода этапов: выходы "
                                                     "должны совпасть с прежними; запись code_revision")
     command.add_argument("--task", required=True, help="задача плана исправлений, например «Задача 2»")
+    command.add_argument("--line-endings", action="store_true",
+                         help="Задача 4: выходы search и minimize равны прежним построчно (CRLF → LF)")
     command = commands.add_parser("scan-r1-case", help="скан записей на дефект окна R1 (только счётчики)")
     command.add_argument("--output", default=str(SCAN), help="файл результата")
     command.add_argument("--register", action="store_true", help="запись addenda r1_case_window с хешем файла")
@@ -297,7 +360,7 @@ def main(argv=None):
     elif args.command == "revise":
         print(json.dumps(revise(args.path, f"{TASK}, {args.task}", args.reason), ensure_ascii=False, indent=1))
     elif args.command == "reference":
-        print(json.dumps(reference(f"{TASK}, {args.task}"), ensure_ascii=False, indent=1))
+        print(json.dumps(reference(f"{TASK}, {args.task}", args.line_endings), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
