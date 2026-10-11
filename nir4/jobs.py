@@ -536,7 +536,8 @@ class Queue:
     # ---- the actions of a user ---------------------------------------------------------------------------------
 
     def stop(self, job_id):
-        """Stop a job: a queued one at once, a running one by ending its process (then stopped at the next tick)."""
+        """Stop a job: a queued one at once, a running one by ending its process (then stopped at the next tick); a
+        stopping one whose process is still alive — by ending it again."""
         for _ in range(10):  # each transition is conditional: if the state changed meanwhile, read it again
             job = self.get(job_id)
             if job["state"] == "queued":
@@ -556,6 +557,12 @@ class Queue:
                     self.killer(job["pid"], job["pid_created"])
                     break
             elif job["state"] == "stopping":
+                # «Остановить» again: a process that outlived the first ending is ended again (its own process, or
+                # after a restart the process of the job by pid and creation time; PLAN_REVIEW_FIXES.md, Задача 24)
+                process = self.processes.get(job_id)
+                if job["pid"] is not None and ((process is not None and process.poll() is None)
+                                               or (process is None and alive(job["pid"], job["pid_created"]))):
+                    self.killer(job["pid"], job["pid_created"])
                 break
             else:
                 raise JobError(f"задача {job_id} не выполняется ({job['state']})")

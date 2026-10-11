@@ -51,6 +51,13 @@ equivalence-after-fixes [--run] [--register] — Задача 21: the equivalenc
            NIR-3 by the logic of scripts/nir4_equivalence.py compare and with the run of Задача 6 (equal bytes or line
            endings only) -> outputs/nir4/review_fixes/equivalence_after_fixes.json. --register adds the entry kind
            "review_fix", key "equivalence_after_fixes". outputs/nir4/equivalence.json is not changed.
+case-codes [--register] — Задача 24: the generator records of the equivalence run that differ from NIR-2 by the
+           strict criterion «only the codes of the case rule», candidate by candidate and for the decision of the record
+           -> outputs/nir4/review_fixes/equivalence_after_fixes_case_codes.json (equivalence_after_fixes.json is not
+           changed); --register — the entry kind "correction", key "equivalence_case_codes".
+c6-baseline [--register] — Задача 24: the events of the baseline side of Ц6, the verdict read again from them
+           -> outputs/nir4/review_fixes/reading_recheck_c6_baseline.json (reading_recheck.json is not changed);
+           --register — the entry kind "correction", key "c6_baseline_events".
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -999,6 +1006,168 @@ def register_equivalence(document, output=EQUIVALENCE_AFTER):
     return nir4_protocol.add_addenda([entry], f"{TASK}, Задача 21")
 
 
+# ---- Задача 24: the remainders of the second check of the review --------------------------------------------------
+
+CASE_CODES_FILE = ROOT / "outputs/nir4/review_fixes/equivalence_after_fixes_case_codes.json"
+DECISION_PARTS = ("decision", "pre_quality_decision", "quality_check")  # the reason codes of a candidate
+CASED_TEXTS = ("context", "answer", "answers", "mapped_answers")  # texts the case rule may recase
+
+
+def cased_view(candidate):
+    """The texts of a candidate without the case of letters; the counts of exact (case-sensitive) occurrences of an
+    answer follow the case and are left out."""
+    def strip(value):
+        if isinstance(value, dict):
+            return {k: strip(v) for k, v in value.items() if k != "exact_occurrences"}
+        if isinstance(value, list):
+            return [strip(v) for v in value]
+        return value.lower() if isinstance(value, str) else value
+    return strip({f: candidate.get(f) for f in CASED_TEXTS})
+C6_BASELINE = ROOT / "outputs/nir4/review_fixes/reading_recheck_c6_baseline.json"
+
+
+def case_codes_strict(directory=None):
+    """The generator records of the equivalence run that differ from those of NIR-2, by the strict criterion «only the
+    codes of the case rule» (method.md §17): for every candidate that differs the reason codes added and removed (its
+    decision, the decision before the quality checks, the quality checks) are codes of the case rule, and its context
+    and answers differ only in the case of letters (the fields that follow from them — capitalization_changes, the
+    hashes, the explanations, the counts of exact occurrences, the reparse of the recased text — are listed); its status
+    may change; the same for the codes of the decision of the record. A record whose decision collects the
+    codes of its candidates (ALLOW -> DEFER) may gain the unchanged codes of a rejected candidate — listed apart."""
+    from scripts import nir4_equivalence as eq
+    directory = Path(directory or ROOT / EQUIVALENCE_RUN)
+
+    def records(path):
+        return {json.loads(line)["input_index"]: json.loads(line) for line in eq.lines_of(path)}
+
+    def codes(decision):
+        return Counter((decision or {}).get("reason_codes", []))
+    ours, theirs = records(directory / "generate/run.jsonl"), records(eq.NIR2["generator"] / "run.jsonl")
+    rows = []
+    for index in sorted(set(ours) & set(theirs)):
+        a = {k: v for k, v in ours[index].items() if k not in eq.CODE_FIELDS}
+        b = {k: v for k, v in theirs[index].items() if k not in eq.CODE_FIELDS}
+        if a == b:
+            continue
+        candidates, candidates_only_case = [], len(a["candidates"]) == len(b["candidates"])
+        for number, (x, y) in enumerate(zip(a["candidates"], b["candidates"])):
+            if x == y:
+                continue
+            plus, minus = Counter(), Counter()
+            for part in DECISION_PARTS:  # the reason codes of every decision of the candidate
+                plus += codes(x.get(part)) - codes(y.get(part))
+                minus += codes(y.get(part)) - codes(x.get(part))
+            texts = cased_view(x) == cased_view(y)
+            only_case = set(plus) | set(minus) <= CASE_CODES and texts
+            candidates_only_case = candidates_only_case and only_case
+            candidates.append({"candidate": number, "status": [y["decision"]["status"], x["decision"]["status"]],
+                               "added": sorted(plus), "removed": sorted(minus), "kept": sorted(
+                                   (codes(x.get("decision")) & codes(y.get("decision")))),
+                               "texts_differ_only_in_case": texts, "fields": eq.differing_fields(x, y),
+                               "only_case_codes": only_case})
+        plus, minus = codes(a["decision"]) - codes(b["decision"]), codes(b["decision"]) - codes(a["decision"])
+        record_only_case = set(plus) | set(minus) <= CASE_CODES
+        rest = {k for k in set(a) | set(b) if k not in ("candidates", "decision") and a.get(k) != b.get(k)}
+        rows.append({"input_index": index, "status": [b["decision"]["status"], a["decision"]["status"]],
+                     "record_added": sorted(plus), "record_removed": sorted(minus),
+                     "record_only_case_codes": record_only_case, "candidates_only_case_codes": candidates_only_case,
+                     "other_fields": sorted(rest), "candidates": candidates})
+    record_exceptions = [r["input_index"] for r in rows if not r["record_only_case_codes"]]
+    document = {"schema": "review_fixes_equivalence_case_codes", "task": "Задача 24", "written_at_utc":
+                nir4_protocol.now(), "of": "outputs/nir4/review_fixes/equivalence_after_fixes.json (Задача 21)",
+                "criterion": case_codes_strict.__doc__, "case_codes": sorted(CASE_CODES),
+                "totals": {"differing_records": len(rows),
+                           "candidates_only_case_codes": sum(r["candidates_only_case_codes"] for r in rows),
+                           "records_only_case_codes": sum(r["record_only_case_codes"] for r in rows),
+                           "record_exceptions": record_exceptions,
+                           "other_fields": sorted({f for r in rows for f in r["other_fields"]}),
+                           "decisions_changed": dict(Counter(" -> ".join(r["status"]) for r in rows
+                                                             if r["status"][0] != r["status"][1]))},
+                "records": rows}
+    return document
+
+
+def c6_baseline(corpora=None):
+    """The events of the baseline side of Ц6 per corpus, combination and recipient model, as read_c6 forms them (the
+    violations of the recipient's S2 on the states asked at the depths of the pairs, pooled), with the transfers; the
+    verdict read again from them by share_verdict must be the stored one (scripts/nir3_eval.py::read_c6)."""
+    import numpy as np
+    from nir3 import reading
+    from scripts import nir3_eval as ev
+    stored = json.loads((ROOT / "outputs/nir3/reading.json").read_text(encoding="utf8"))
+    rows = []
+    for corpus in corpora or ev.EVAL:
+        data = ev.corpus_data(corpus)
+        boot, cluster = data["boot"], data["cluster"]
+        for combo in (ev.SETTINGS["main_combo"], ev.SETTINGS["second_combo"]):
+            chains = ev.minimal_chains(data, combo)
+            by_state = {t["state_id"]: t for t in data["transfer"]}
+            for recipient in data["models"]:
+                s2 = data["runs"][recipient][(combo, "S2")]
+                asked = {int(d) for r in s2.values() if r["searched"] for d, k in r["by_depth"].items() if k}
+                pairs = []
+                for chain_ in chains.values():
+                    sources = chain_["found_by"] - {recipient}
+                    answer = by_state[chain_["state_id"]]["answers"].get(recipient)
+                    run = s2.get(chain_["input_index"])
+                    if not sources or answer is None or run is None or not run["source_correct"] \
+                            or chain_["length"] not in asked:
+                        continue
+                    pairs += [(chain_["context_cluster"], chain_["length"], not answer["correct"])] * len(sources)
+                depths = sorted({d for _, d, _ in pairs})
+                was = stored["corpora"][corpus]["c6"][combo]["per_model"][recipient]
+                row = {"corpus": corpus, "combo": combo, "model": recipient, "pairs": len(pairs),
+                       "transfers": sum(v for _, _, v in pairs), "depths": depths}
+                if pairs:
+                    q = {d: boot.vector((cluster[i], float(r["by_depth"].get(str(d), 0))) for i, r in s2.items()
+                                        if r["searched"]) for d in depths}
+                    v = {d: boot.vector((cluster[i], float(sum(x == d for x in r["d"]))) for i, r in s2.items()
+                                        if r["searched"]) for d in depths}
+                    weights = {d: boot.vector((c, 1.0) for c, dd, _ in pairs if dd == d) for d in depths}
+                    n = boot.vector((c, 1.0) for c, _, _ in pairs)
+                    t = boot.vector((c, float(x)) for c, _, x in pairs)
+                    w = boot.weights
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        transfer_draws = (w @ t) / (w @ n)
+                        baseline_draws = sum(((w @ v[d]) / (w @ q[d])) * (w @ weights[d]) for d in depths) / (w @ n)
+                    baseline = {"events": float(sum(v[d].sum() for d in depths)),
+                                "n": int(sum(q[d].sum() for d in depths)), "ci95": reading.interval(baseline_draws)}
+                    transfer = {"events": float(t.sum()), "n": int(n.sum()), "ci95": reading.interval(transfer_draws)}
+                    verdict = reading.share_verdict(baseline, transfer, was["difference"], len(pairs))
+                    row.update({"baseline_events": int(baseline["events"]), "baseline_states": baseline["n"],
+                                "baseline_side_small": baseline["events"] < reading.SMALL,
+                                "transfer_side_small": transfer["events"] < reading.SMALL,
+                                "verdict": verdict, "stored_verdict": was["verdict"],
+                                "same": verdict == was["verdict"] and len(pairs) == was["pairs"]
+                                and int(t.sum()) == was.get("transfers")})
+                else:
+                    row.update({"verdict": was["verdict"], "stored_verdict": was["verdict"], "same": True})
+                rows.append(row)
+    readable = [r for r in rows if r["pairs"]]
+    return {"schema": "review_fixes_c6_baseline", "task": "Задача 24", "written_at_utc": nir4_protocol.now(),
+            "of": "outputs/nir4/review_fixes/reading_recheck.json (Задача 18), Ц6", "rule": c6_baseline.__doc__,
+            "totals": {"rows": len(rows), "baseline_events_min": min(r["baseline_events"] for r in readable),
+                       "baseline_events_max": max(r["baseline_events"] for r in readable),
+                       "baseline_side_small": sum(r["baseline_side_small"] for r in readable),
+                       "transfer_side_small": sum(r["transfer_side_small"] for r in readable),
+                       "verdicts_as_stored": sum(r["same"] for r in rows)},
+            "rows": rows}
+
+
+def write_remainder(document, output):
+    Path(output).parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def register_remainder(key, document, output, **fields):
+    path = Path(output).relative_to(ROOT).as_posix()
+    entry = {"kind": "correction", "key": key, "finding": "the second check of the review (11.10.2026)",
+             **fields, "totals": document["totals"], "file": path,
+             "files_sha256": {path: digest(Path(output).read_bytes())}}
+    return nir4_protocol.add_addenda([entry], f"{TASK}, Задача 24")
+
+
 # ---- Задача 13: the documents and the tests after the snapshot ----------------------------------------------------
 
 DOCUMENTS_KIND = "documents"
@@ -1103,8 +1272,28 @@ def main(argv=None):
     command.add_argument("--pre-review", required=True, help="каталог того же прогона кода до ревью (клон на коммите "
                                                              "7e1d7d1): outputs/nir4/review_fixes/equivalence_run клона")
     command.add_argument("--register", action="store_true", help="запись addenda equivalence_after_fixes с хешем файла")
+    command = commands.add_parser("case-codes", help="Задача 24: строгий разбор отличий генератора от НИР-2 — только "
+                                                     "коды регистра")
+    command.add_argument("--register", action="store_true", help="запись addenda equivalence_case_codes с хешем файла")
+    command = commands.add_parser("c6-baseline", help="Задача 24: число событий базы Ц6")
+    command.add_argument("--register", action="store_true", help="запись addenda c6_baseline_events с хешем файла")
     args = cli.parse_args(argv)
-    if args.command == "equivalence-after-fixes":
+    if args.command == "case-codes":
+        document = write_remainder(case_codes_strict(), CASE_CODES_FILE)
+        if args.register:
+            register_remainder("equivalence_case_codes", document, CASE_CODES_FILE,
+                               remark="the 61 records that differ from NIR-2 change only codes of the case rule "
+                                      "candidate by candidate; the decision of record 243 (ALLOW -> DEFER) collects "
+                                      "the unchanged codes of its rejected candidate")
+        print(json.dumps(document["totals"], ensure_ascii=False, indent=1))
+    elif args.command == "c6-baseline":
+        document = write_remainder(c6_baseline(), C6_BASELINE)
+        if args.register:
+            register_remainder("c6_baseline_events", document, C6_BASELINE,
+                               remark="the baseline side of Ц6 never has fewer than 5 events; the few-events "
+                                      "verdicts are those of the transfer side")
+        print(json.dumps(document["totals"], ensure_ascii=False, indent=1))
+    elif args.command == "equivalence-after-fixes":
         if args.run:
             run_equivalence()
         document = equivalence_after_fixes(Path(args.pre_review))

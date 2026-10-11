@@ -267,7 +267,9 @@ class PageTest(unittest.TestCase):
                  (b"{\"schema\": ", "ошибка JSON в строке 1"),
                  (b"[1, 2]", "настройки — один JSON-объект"),
                  ("{}".encode("utf-16"), "не в кодировке UTF-8"),
-                 (b" " * (runs.UPLOAD_LIMIT + 1), "больше 64 КБ")]
+                 (b" " * (runs.UPLOAD_LIMIT + 1), "больше 64 КБ"),
+                 # an integer of 5000 digits: ValueError of json.loads, not HTTP 500 (PLAN_REVIEW_FIXES.md, Задача 24)
+                 (('{"depth": ' + "9" * 5000 + "}").encode(), "файл настроек не разбирается")]
         for content, message in cases:
             text = self.post("/runs/upload", files={"settings_file": ("x.json", content, "application/json")}).text
             self.assertIn(message, text, message)

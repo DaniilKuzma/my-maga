@@ -1,0 +1,5004 @@
+{
+ "schema": "review_fixes_equivalence_case_codes",
+ "task": "Задача 24",
+ "written_at_utc": "2026-10-11T07:22:37.775633+00:00",
+ "of": "outputs/nir4/review_fixes/equivalence_after_fixes.json (Задача 21)",
+ "criterion": "The generator records of the equivalence run that differ from those of NIR-2, by the strict criterion «only the\n    codes of the case rule» (method.md §17): for every candidate that differs the reason codes added and removed (its\n    decision, the decision before the quality checks, the quality checks) are codes of the case rule, and its context\n    and answers differ only in the case of letters (the fields that follow from them — capitalization_changes, the\n    hashes, the explanations, the counts of exact occurrences, the reparse of the recased text — are listed); its status\n    may change; the same for the codes of the decision of the record. A record whose decision collects the\n    codes of its candidates (ALLOW -> DEFER) may gain the unchanged codes of a rejected candidate — listed apart.",
+ "case_codes": [
+  "capitalization_conflict",
+  "uncertain_capital",
+  "uncertain_lowercase"
+ ],
+ "totals": {
+  "differing_records": 61,
+  "candidates_only_case_codes": 61,
+  "records_only_case_codes": 60,
+  "record_exceptions": [
+   243
+  ],
+  "other_fields": [],
+  "decisions_changed": {
+   "ALLOW -> DEFER": 4
+  }
+ },
+ "records": [
+  {
+   "input_index": 24,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "DEFER",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "multiple_direct_subjects",
+      "parser_disagreement"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "group_punctuation",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 26,
+   "status": [
+    "ALLOW",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "ALLOW",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "decision.status",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 57,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.feats.Number"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 3,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.feats.Gender",
+      "reparse.group_head.feats.Number",
+      "reparse.group_head.feats.Person",
+      "reparse.group_head.pos"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 74,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "group_punctuation",
+      "morphology",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.head_id",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 92,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "output_check.exact_occurrences",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.feats.Animacy",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.feats.Degree",
+      "reparse.group_head.head_id",
+      "reparse.group_head.pos",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 243,
+   "status": [
+    "ALLOW",
+    "DEFER"
+   ],
+   "record_added": [
+    "crossed_boundary",
+    "different_clause",
+    "reference_group",
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": false,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "ALLOW",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "decision.status",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 252,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "discourse_marker"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.head_id",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 265,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 280,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "group_punctuation"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.expected_parent.head_id",
+      "reparse.group_head.feats.Animacy",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.feats.Degree",
+      "reparse.group_head.feats.Gender",
+      "reparse.group_head.feats.Number",
+      "reparse.group_head.head_id",
+      "reparse.group_head.pos",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "answer_transfer",
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 3,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "answer_transfer",
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.feats.Animacy",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.feats.Degree",
+      "reparse.group_head.head_id",
+      "reparse.group_head.pos",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 286,
+   "status": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "record_added": [],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "DEFER",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 305,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "different_clause",
+      "group_punctuation",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.feats.Animacy",
+      "reparse.group_head.feats.Case"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 496,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "answer_transfer",
+      "group_punctuation",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 532,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "answer_transfer",
+      "different_clause",
+      "group_punctuation"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "answer_transfer",
+      "crossed_boundary",
+      "different_clause",
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 711,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "morphology",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.feats.Number",
+      "reparse.group_head.pos"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "morphology",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 724,
+   "status": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "record_added": [],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "DEFER",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 4,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 5,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 726,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 783,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "group_punctuation"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 798,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 4,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 851,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.feats.Animacy",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.head_id",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 854,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 989,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 993,
+   "status": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "record_added": [],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.expected_parent.head_id",
+      "reparse.group_attachment_agrees",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 3,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1077,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1152,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.head_id",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1163,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 4,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope",
+      "morphology",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1375,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1437,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1452,
+   "status": [
+    "ALLOW",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "ALLOW",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "decision.status",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1492,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1526,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "answer_transfer"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1548,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1706,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "DEFER",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1742,
+   "status": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "record_added": [],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "group_punctuation"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1792,
+   "status": [
+    "ALLOW",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "ALLOW",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "decision.status",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1810,
+   "status": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "record_added": [],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 3,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 4,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1885,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "answer_transfer",
+      "group_punctuation"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "answer_transfer",
+      "different_clause",
+      "group_punctuation"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1928,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "group_punctuation"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1950,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope",
+      "group_punctuation",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.head_id",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.head_id",
+      "reparse.group_head.pos"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1958,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "different_clause",
+      "morphology",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.expected_parent.head_id",
+      "reparse.expected_parent.rel",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 3,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.expected_parent.head_id",
+      "reparse.expected_parent.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1979,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "answer_transfer",
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1988,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "DEFER",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 3,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.feats.Case"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 4,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.feats.Degree",
+      "reparse.group_head.pos"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 1989,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "DEFER",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 3,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.feats.Case"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 4,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.feats.Degree",
+      "reparse.group_head.pos"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2012,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2021,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "answer_transfer",
+      "crossed_boundary",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2089,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2196,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "discourse_marker"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.feats.Animacy",
+      "reparse.group_head.feats.Case",
+      "reparse.group_head.feats.Foreign",
+      "reparse.group_head.feats.Gender",
+      "reparse.group_head.feats.Number",
+      "reparse.group_head.pos"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "discourse_marker"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "discourse_marker",
+      "focus_scope"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2270,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "answer_transfer",
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2303,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_attachment_agrees",
+      "reparse.group_head.head_id",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2547,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "focus_scope",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.expected_parent.head_id",
+      "reparse.expected_parent.rel"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2574,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "answer_transfer",
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2582,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital"
+   ],
+   "record_removed": [
+    "uncertain_lowercase"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital"
+     ],
+     "removed": [
+      "uncertain_lowercase"
+     ],
+     "kept": [
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "reparse.expected_parent.rel"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital"
+     ],
+     "removed": [
+      "uncertain_lowercase"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital"
+     ],
+     "removed": [
+      "uncertain_lowercase"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2617,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "adjacent_modifier_left_behind",
+      "crossed_boundary",
+      "different_clause",
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2625,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "morphology",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 3,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_attachment_agrees",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 4,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "answer_transfer",
+      "crossed_boundary",
+      "different_clause",
+      "focus_scope"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.feats.Case"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2641,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "group_punctuation",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 3,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 4,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "morphology",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2721,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "answer_transfer",
+      "crossed_boundary",
+      "different_clause",
+      "group_punctuation"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2878,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2879,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 1,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "morphology"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.head_id"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2904,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "group_punctuation",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 2921,
+   "status": [
+    "REJECT",
+    "REJECT"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "output_check.exact_occurrences",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 3029,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [
+    "capitalization_conflict"
+   ],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "DEFER",
+      "DEFER"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [
+      "capitalization_conflict"
+     ],
+     "kept": [],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "answer.text",
+      "answers.text",
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "mapped_answers",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "pre_quality_decision.status",
+      "quality_check.evidence.capitalization",
+      "quality_check.reason_codes"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  },
+  {
+   "input_index": 3114,
+   "status": [
+    "DEFER",
+    "DEFER"
+   ],
+   "record_added": [
+    "uncertain_capital",
+    "uncertain_lowercase"
+   ],
+   "record_removed": [],
+   "record_only_case_codes": true,
+   "candidates_only_case_codes": true,
+   "other_fields": [],
+   "candidates": [
+    {
+     "candidate": 0,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 2,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization",
+      "reparse.group_head.head_id",
+      "reparse.group_head.rel"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 4,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "reference_group"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 6,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "adjacent_modifier_left_behind",
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    },
+    {
+     "candidate": 8,
+     "status": [
+      "REJECT",
+      "REJECT"
+     ],
+     "added": [
+      "uncertain_capital",
+      "uncertain_lowercase"
+     ],
+     "removed": [],
+     "kept": [
+      "crossed_boundary",
+      "different_clause",
+      "multiple_direct_subjects"
+     ],
+     "texts_differ_only_in_case": true,
+     "fields": [
+      "capitalization_changes",
+      "context",
+      "context_sha256",
+      "decision.explanations",
+      "decision.reason_codes",
+      "pre_quality_decision.explanations",
+      "pre_quality_decision.reason_codes",
+      "quality_check.evidence.capitalization"
+     ],
+     "only_case_codes": true
+    }
+   ]
+  }
+ ]
+}

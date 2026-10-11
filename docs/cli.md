@@ -101,6 +101,8 @@ python scripts/review_fixes.py definitions --task "Задача 14" --reason П�
 python scripts/review_fixes.py reading-recheck --register
 python scripts/review_fixes.py c2-budget --register
 python scripts/review_fixes.py equivalence-after-fixes --run --register --pre-review КАТАЛОГ
+python scripts/review_fixes.py case-codes --register
+python scripts/review_fixes.py c6-baseline --register
 ```
 
 Команды плана исправлений по независимому ревью (`REVIEW.md`, `PLAN_REVIEW_FIXES.md`; решения и числа — `research/NIR4.md` §31). Печатают и пишут только пути, хеши и счётчики.
@@ -113,6 +115,8 @@ python scripts/review_fixes.py equivalence-after-fixes --run --register --pre-re
 - `reading-recheck` — вердикты В3–В5 НИР-2 и дополнения и Ц6 НИР-3 исправленным кодом против записанных, без перезаписи (Задача 18) → `outputs/nir4/review_fixes/reading_recheck.json`.
 - `c2-budget` — S3 и S4 при бюджетах протокола по сохранённым поискам НИР-3 (Задача 19) → `outputs/nir4/review_fixes/c2_budget.json`.
 - `equivalence-after-fixes` — прогон эквивалентности Задачи 6 исправленным кодом из кэша, загрузка модели запрещена (Задача 21); `--run` — сначала этапы `generate` … `minimize` в `outputs/nir4/review_fixes/equivalence_run/` (не в git); `--pre-review` — каталог того же прогона кода до ревью (клон на коммите `7e1d7d1`). Сверки с записями НИР-2 и НИР-3 и с прогоном до ревью → `outputs/nir4/review_fixes/equivalence_after_fixes.json`.
+- `case-codes` — строгий разбор отличий генератора от НИР-2 в прогоне эквивалентности: только коды регистра, кандидат за кандидатом (Задача 24) → `outputs/nir4/review_fixes/equivalence_after_fixes_case_codes.json`.
+- `c6-baseline` — число событий базовой стороны Ц6 и вердикт, заново прочитанный из него (Задача 24) → `outputs/nir4/review_fixes/reading_recheck_c6_baseline.json`.
 
 `--register` пишет запись `addenda` с `files_sha256` файла результата: тест снимка принимает новый файл в `outputs/nir4/` только по такой записи.
 

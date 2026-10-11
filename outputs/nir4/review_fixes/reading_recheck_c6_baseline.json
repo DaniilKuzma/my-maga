@@ -1,0 +1,598 @@
+{
+ "schema": "review_fixes_c6_baseline",
+ "task": "Задача 24",
+ "written_at_utc": "2026-10-11T07:23:33.523263+00:00",
+ "of": "outputs/nir4/review_fixes/reading_recheck.json (Задача 18), Ц6",
+ "rule": "The events of the baseline side of Ц6 per corpus, combination and recipient model, as read_c6 forms them (the\n    violations of the recipient's S2 on the states asked at the depths of the pairs, pooled), with the transfers; the\n    verdict read again from them by share_verdict must be the stored one (scripts/nir3_eval.py::read_c6).",
+ "totals": {
+  "rows": 30,
+  "baseline_events_min": 19,
+  "baseline_events_max": 1744,
+  "baseline_side_small": 0,
+  "transfer_side_small": 3,
+  "verdicts_as_stored": 30
+ },
+ "rows": [
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "mbert_squad1",
+   "pairs": 80,
+   "transfers": 12,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 63,
+   "baseline_states": 4261,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "xlmr_large_squad2",
+   "pairs": 71,
+   "transfers": 17,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 195,
+   "baseline_states": 4466,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "mdeberta_squad2",
+   "pairs": 86,
+   "transfers": 9,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 58,
+   "baseline_states": 4324,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "mbert_tydiqa",
+   "pairs": 46,
+   "transfers": 11,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 68,
+   "baseline_states": 3726,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R1|P-base",
+   "model": "mdeberta_ctrl",
+   "pairs": 109,
+   "transfers": 9,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 50,
+   "baseline_states": 6316,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "mbert_squad1",
+   "pairs": 236,
+   "transfers": 43,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 290,
+   "baseline_states": 17425,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "xlmr_large_squad2",
+   "pairs": 215,
+   "transfers": 50,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 718,
+   "baseline_states": 20000,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_squad2",
+   "pairs": 250,
+   "transfers": 39,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 277,
+   "baseline_states": 19575,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "mbert_tydiqa",
+   "pairs": 156,
+   "transfers": 36,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 557,
+   "baseline_states": 16981,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_ctrl",
+   "pairs": 320,
+   "transfers": 46,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 313,
+   "baseline_states": 27694,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "mbert_squad1",
+   "pairs": 35,
+   "transfers": 6,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 185,
+   "baseline_states": 3006,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "contains_0",
+   "stored_verdict": "contains_0",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "xlmr_large_squad2",
+   "pairs": 43,
+   "transfers": 5,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 36,
+   "baseline_states": 2930,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "contains_0",
+   "stored_verdict": "contains_0",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "mdeberta_squad2",
+   "pairs": 42,
+   "transfers": 2,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 39,
+   "baseline_states": 2828,
+   "baseline_side_small": false,
+   "transfer_side_small": true,
+   "verdict": "few_events",
+   "stored_verdict": "few_events",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "xlmr_large_sberquad",
+   "pairs": 32,
+   "transfers": 3,
+   "depths": [
+    1,
+    2
+   ],
+   "baseline_events": 19,
+   "baseline_states": 2169,
+   "baseline_side_small": false,
+   "transfer_side_small": true,
+   "verdict": "few_events",
+   "stored_verdict": "few_events",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R1|P-base",
+   "model": "mdeberta_ctrl",
+   "pairs": 31,
+   "transfers": 2,
+   "depths": [
+    1,
+    2
+   ],
+   "baseline_events": 30,
+   "baseline_states": 2189,
+   "baseline_side_small": false,
+   "transfer_side_small": true,
+   "verdict": "few_events",
+   "stored_verdict": "few_events",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "mbert_squad1",
+   "pairs": 150,
+   "transfers": 20,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 437,
+   "baseline_states": 13901,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "xlmr_large_squad2",
+   "pairs": 198,
+   "transfers": 13,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 253,
+   "baseline_states": 12859,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_squad2",
+   "pairs": 184,
+   "transfers": 18,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 271,
+   "baseline_states": 13601,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "xlmr_large_sberquad",
+   "pairs": 155,
+   "transfers": 22,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 232,
+   "baseline_states": 13140,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "xquad_ru",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_ctrl",
+   "pairs": 144,
+   "transfers": 18,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 305,
+   "baseline_states": 12782,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "mbert_squad1",
+   "pairs": 204,
+   "transfers": 19,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 267,
+   "baseline_states": 15073,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "xlmr_large_squad2",
+   "pairs": 246,
+   "transfers": 28,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 353,
+   "baseline_states": 16331,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "mdeberta_squad2",
+   "pairs": 245,
+   "transfers": 23,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 289,
+   "baseline_states": 16159,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "mbert_tydiqa",
+   "pairs": 161,
+   "transfers": 10,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 239,
+   "baseline_states": 12872,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R1|P-base",
+   "model": "mdeberta_ctrl",
+   "pairs": 335,
+   "transfers": 25,
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "baseline_events": 178,
+   "baseline_states": 22566,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "mbert_squad1",
+   "pairs": 660,
+   "transfers": 93,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 1744,
+   "baseline_states": 66947,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "xlmr_large_squad2",
+   "pairs": 801,
+   "transfers": 95,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 1732,
+   "baseline_states": 72282,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_squad2",
+   "pairs": 802,
+   "transfers": 87,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 1439,
+   "baseline_states": 72691,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "mbert_tydiqa",
+   "pairs": 505,
+   "transfers": 89,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 1656,
+   "baseline_states": 58327,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  },
+  {
+   "corpus": "sberquad_train_free",
+   "combo": "R2|P-wide",
+   "model": "mdeberta_ctrl",
+   "pairs": 1009,
+   "transfers": 86,
+   "depths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_events": 943,
+   "baseline_states": 93314,
+   "baseline_side_small": false,
+   "transfer_side_small": false,
+   "verdict": "above_0",
+   "stored_verdict": "above_0",
+   "same": true
+  }
+ ]
+}

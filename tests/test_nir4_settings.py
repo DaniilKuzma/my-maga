@@ -66,6 +66,16 @@ class NormalizeTest(unittest.TestCase):
         settings.normalize(value)
         self.assertEqual(value["generator"], {"families": ["place_group_move", "time_group_move"]})
 
+    def test_a_number_of_5000_digits_in_a_file(self):
+        """PLAN_REVIEW_FIXES.md, Задача 24: json.loads raises ValueError on an integer of more than 4300 digits; load
+        answers with SettingsError, as for any other unreadable file."""
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "settings.json"
+            path.write_text('{"depth": ' + "9" * 5000 + "}", encoding="utf-8")
+            with self.assertRaises(settings.SettingsError) as caught:
+                settings.load(path)
+        self.assertIn("файл настроек не разбирается", caught.exception.problems[0])
+
     def test_numbers_are_finite(self):
         """PLAN_REVIEW_FIXES.md, Задача 11: infinity and NaN are refused; the settings are written as standard JSON."""
         base = json.loads(DEMO.read_text(encoding="utf-8"))

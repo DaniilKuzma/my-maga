@@ -7,6 +7,10 @@ import unittest
 from scripts import nir3_snapshot, nir4_snapshot as snapshot
 from scripts.audit_sberquad import digest
 
+# PLAN_REVIEW_FIXES.md, Задача 24: the tests a snapshot of the project may skip — those of the GPU and of the history
+# of the snapshots (4 in the snapshot of Задача 22); a run without the caches of the project skips over a hundred
+MAX_SKIPPED = 10
+
 
 class SnapshotTest(unittest.TestCase):
     def setUp(self):
@@ -60,8 +64,10 @@ class SnapshotTest(unittest.TestCase):
         tests = set(snapshot.test_files()) | {p for p in files if p.startswith("tests/")}
         self.assertEqual(snapshot.manifest_at(snapshot.MANIFEST, self.document["checked_at_utc"]),
                          self.document["manifest_sha256_at_snapshot"], "the manifest of semester 4 until the snapshot")
+        # every key of the snapshot is checked as well (PLAN_REVIEW_FIXES.md, Задача 24): a file of the snapshot that is
+        # gone (a result removed) is not left out of the comparison; the manifest — by its truncated hash above
         for path in sorted(set(snapshot.code_files()) | documents | tests | set(snapshot.DATA)
-                           | set(snapshot.result_files())):
+                           | set(snapshot.result_files()) | (set(files) - {snapshot.MANIFEST})):
             actual = digest((snapshot.ROOT / path).read_bytes()) if (snapshot.ROOT / path).is_file() else None
             if path in code and actual != files.get(path):
                 self.assertIn(actual, revised.get(path, set()), f"{path}: changed without a documented revision")
@@ -82,6 +88,7 @@ class SnapshotTest(unittest.TestCase):
             self.skipTest("run by scripts/nir4_snapshot.py: the stored snapshot is being replaced")
         tests = self.document["tests"]
         self.assertEqual(tests["run"], tests["discovered"])  # a skipped test is run (and counted) by unittest
+        self.assertLessEqual(tests["skipped"], MAX_SKIPPED, "a snapshot whose tests were mostly skipped")
         entries = [e for e in self.later() if "tests_discovered" in e]
         expected = entries[-1]["tests_discovered"] if entries else tests["discovered"]
         found = snapshot.discovered()  # as the snapshot counts them (tests/ is not a package)

@@ -410,6 +410,8 @@ def router(queue, templates):
                     problems.append("файл настроек не в кодировке UTF-8")
                 except json.JSONDecodeError as error:
                     problems.append(f"ошибка JSON в строке {error.lineno}, столбце {error.colno}: {error.msg}")
+                except ValueError as error:  # an integer of more than 4300 digits (PLAN_REVIEW_FIXES.md, Задача 24)
+                    problems.append(f"файл настроек не разбирается: {error}")
                 if raw is not None and not isinstance(raw, dict):
                     problems.append("настройки — один JSON-объект")
                     raw = None

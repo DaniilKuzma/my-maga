@@ -4641,6 +4641,124 @@
    "tests_discovered": 932,
    "task": "Исправления по ревью, Задача 22",
    "recorded_at_utc": "2026-10-08T20:24:29.418895+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 24",
+   "recorded_at_utc": "2026-10-11T07:22:15.236557+00:00",
+   "path": "nir4/web/runs.py",
+   "frozen_sha256": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "revised_sha256": "f234dfe90a45754bc4f9e3b940a5f065fa51cdf897455ae3194feee11ca65865",
+   "reason": "повторная проверка ревью: загрузка файла настроек ловит ValueError json.loads (целое более 4300 цифр) — сообщение формы вместо HTTP 500"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 24",
+   "recorded_at_utc": "2026-10-11T07:22:15.521354+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "8c463f79dd1b8705b556625070bc35cb43dc041a9b240e3029135140c486e2d2",
+   "reason": "повторная проверка ревью: settings.load отвечает SettingsError и на ValueError json.loads (целое более 4300 цифр)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 24",
+   "recorded_at_utc": "2026-10-11T07:22:15.784963+00:00",
+   "path": "nir4/jobs.py",
+   "frozen_sha256": "fd7f60f2374aaffd35b2e4bcc473d33b91ff9c59b4c96407c219c2d43a734d71",
+   "revised_sha256": "a71bbbb9d4b8c8beca36a2c242309a38a76616f95d3e4359d2e21f922f080a1f",
+   "reason": "повторная проверка ревью: stop() для задачи в stopping при живом процессе (свой — по объекту процесса, после перезапуска — по pid и времени создания) повторяет killer"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 24",
+   "recorded_at_utc": "2026-10-11T07:22:16.048946+00:00",
+   "path": "scripts/review_fixes.py",
+   "frozen_sha256": null,
+   "revised_sha256": "aee4e1497629e43cbd1db1a49fb7ce774ce3e7306447083e462501b8310151ca",
+   "reason": "повторная проверка ревью: команды case-codes (строгий разбор 61 отличия генератора — только коды регистра) и c6-baseline (число событий базы Ц6) в новые файлы; прежние reading_recheck.json и equivalence_after_fixes.json не меняются"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Исправления по ревью, Задача 24",
+   "recorded_at_utc": "2026-10-11T07:22:31.723039+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "2775cb534b14c1d37d9d7f0f84f88fb26ff5323bb05c1f0f4b8afba45e1011c1",
+   "reason": "Исправления по ревью, Задача 24: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/settings.py; minimize: nir4/settings.py; packet: nir4/settings.py; read: nir4/settings.py; search: nir4/settings.py; test: nir4/settings.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "correction",
+   "key": "equivalence_case_codes",
+   "finding": "the second check of the review (11.10.2026)",
+   "remark": "the 61 records that differ from NIR-2 change only codes of the case rule candidate by candidate; the decision of record 243 (ALLOW -> DEFER) collects the unchanged codes of its rejected candidate",
+   "totals": {
+    "differing_records": 61,
+    "candidates_only_case_codes": 61,
+    "records_only_case_codes": 60,
+    "record_exceptions": [
+     243
+    ],
+    "other_fields": [],
+    "decisions_changed": {
+     "ALLOW -> DEFER": 4
+    }
+   },
+   "file": "outputs/nir4/review_fixes/equivalence_after_fixes_case_codes.json",
+   "files_sha256": {
+    "outputs/nir4/review_fixes/equivalence_after_fixes_case_codes.json": "2e0c94367272985a1bc41e4254974b46299621306dabde667fcf86385f8de928"
+   },
+   "task": "Исправления по ревью, Задача 24",
+   "recorded_at_utc": "2026-10-11T07:22:37.868619+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "c6_baseline_events",
+   "finding": "the second check of the review (11.10.2026)",
+   "remark": "the baseline side of Ц6 never has fewer than 5 events; the few-events verdicts are those of the transfer side",
+   "totals": {
+    "rows": 30,
+    "baseline_events_min": 19,
+    "baseline_events_max": 1744,
+    "baseline_side_small": 0,
+    "transfer_side_small": 3,
+    "verdicts_as_stored": 30
+   },
+   "file": "outputs/nir4/review_fixes/reading_recheck_c6_baseline.json",
+   "files_sha256": {
+    "outputs/nir4/review_fixes/reading_recheck_c6_baseline.json": "0c27b1bee5abfed0dc4b0911b05b3b2bd398e81e8e5bb18f56ee50348572b3a2"
+   },
+   "task": "Исправления по ревью, Задача 24",
+   "recorded_at_utc": "2026-10-11T07:23:34.409294+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Исправления по ревью, Задача 24",
+   "reason": "Исправления по ревью, Задача 24: остатки повторной проверки ревью: research/NIR4.md §31.6–31.9, 31.11, 31.12; TESTING.md и docs/cli.md — команды case-codes, c6-baseline и тесты; тесты: число из 5000 цифр (test_nir4_settings, test_nir4_web_runs), повторная остановка и два потока (test_nir4_jobs), предел пропусков и все ключи снимка (test_nir4_snapshot), CaseCodesStrictTest (test_review_fixes)",
+   "files_sha256": {
+    "TESTING.md": "2eaac2c3f015eafca81df8211a0b074d722629f15ebfa38ed10f5bfa66e51799",
+    "research/NIR4.md": "38cc2ed2fedd10f4c27e83cc8f8788a4cd44a8033a25f9a099cdf476aaede495",
+    "docs/cli.md": "7c6d26a0612d5608fca732c0ee035d2e6e06fa5bf41aa8bbf468b49e1858ae1a",
+    "tests/test_nir4_jobs.py": "5d60fe5cdfa849db3b19878213640816ab1289f626e17b20a1e634afc34ed712",
+    "tests/test_nir4_settings.py": "b9922c3745ba3228658057676bc0bb15b811a1a12d5454da0b6bbafdbbac7c82",
+    "tests/test_nir4_snapshot.py": "94d6261cee91ada031246542869cf198344a878a0d49480c6d30e4a0ae58f3f4",
+    "tests/test_nir4_web_runs.py": "57c397eef59906aa37a35b6320048b3bf9363ee0f3f8766163dbc1656c36970d",
+    "tests/test_review_fixes.py": "3ce280ba960ef974b824e97efd962e37cebc21d1dec69980757b820cc7d5808e"
+   },
+   "tests_discovered": 936,
+   "task": "Исправления по ревью, Задача 24",
+   "recorded_at_utc": "2026-10-11T07:27:10.091545+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Исправления по ревью, Задача 24, тест снимка",
+   "reason": "Исправления по ревью, Задача 24, тест снимка: исправление в тесте снимка той же задачи: манифест семестра 4 исключён из цикла по ключам снимка — он сверяется усечённым хешем",
+   "files_sha256": {
+    "tests/test_nir4_snapshot.py": "fbb8d5796f77b26b751308a9f1b0cb7ab52b2faa7c8888a6216d9c2676694448"
+   },
+   "tests_discovered": 936,
+   "task": "Исправления по ревью, Задача 24, тест снимка",
+   "recorded_at_utc": "2026-10-11T07:28:29.853357+00:00"
   }
  ]
 }

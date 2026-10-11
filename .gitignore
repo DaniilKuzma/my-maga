@@ -41,6 +41,8 @@ outputs/nir3/eval/runs/**/minimal_states.jsonl
 # Семестр 4: реестр очереди задач, журналы задач и кэш предсказаний комплекса (PLAN_NIR4.md, правило 6)
 outputs/nir4/jobs.sqlite
 outputs/nir4/jobs.sqlite-*
+# Исправления по ревью, Задача 24: блокировка корня сервера (nir4/web/app.py::ServerLock, Задача 9) — состояние работающего сервера
+outputs/nir4/jobs.lock
 outputs/nir4/logs/
 outputs/nir4/cache/
 # Семестр 4: тяжёлые воспроизводимые записи прогонов конвейера, часть с текстами корпусов (хеши — в stage.json этапов)

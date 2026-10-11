@@ -422,7 +422,7 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 
 ## Исправления по ревью (08.10.2026)
 
-Находки независимого ревью — `REVIEW.md`, план исправлений — `PLAN_REVIEW_FIXES.md`, решения и числа — `research/NIR4.md` §31, сводка по задачам — `research/PROGRESS_REPORT.md`, раздел «Исправления по ревью». Команды — `scripts/review_fixes.py` (все девять с назначением — `docs/cli.md`, раздел `scripts/review_fixes.py`), тесты — `tests/test_review_fixes.py`; задачи 7–11 (очередь и веб-слой) команд не добавляют — их проверяют тесты, перечисленные ниже.
+Находки независимого ревью — `REVIEW.md`, план исправлений — `PLAN_REVIEW_FIXES.md`, решения и числа — `research/NIR4.md` §31, сводка по задачам — `research/PROGRESS_REPORT.md`, раздел «Исправления по ревью». Команды — `scripts/review_fixes.py` (все одиннадцать с назначением — `docs/cli.md`, раздел `scripts/review_fixes.py`), тесты — `tests/test_review_fixes.py`; задачи 7–11 (очередь и веб-слой) команд не добавляют — их проверяют тесты, перечисленные ниже.
 
 ```powershell
 # Задача 1: ревизия кода, замороженного несколькими манифестами (НИР-2, дополнение, НИР-3, семестр 4) — одна команда
@@ -502,4 +502,11 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 
 ```powershell
 .venv\Scripts\python.exe scripts/review_fixes.py equivalence-after-fixes --run --register --pre-review КАТАЛОГ_ПРОГОНА_В_КЛОНЕ
+```
+
+Задача 24 (остатки повторной проверки ревью, 11.10.2026): число из 5000 цифр в файле настроек — `tests/test_nir4_web_runs.py` (загрузка), `tests/test_nir4_settings.py::test_a_number_of_5000_digits_in_a_file`; повторная остановка живого процесса и два планировщика в двух потоках — `tests/test_nir4_jobs.py::AtomicTest::test_a_repeated_stop_ends_a_living_process_again`, `test_two_schedulers_in_two_threads`; предел пропусков (`MAX_SKIPPED`) и все ключи снимка — `tests/test_nir4_snapshot.py`; строгий критерий «только коды регистра» — `tests/test_review_fixes.py::CaseCodesStrictTest`. Новые файлы (прежние `reading_recheck.json` и `equivalence_after_fixes.json` не меняются):
+
+```powershell
+.venv\Scripts\python.exe scripts/review_fixes.py case-codes --register    # -> outputs/nir4/review_fixes/equivalence_after_fixes_case_codes.json
+.venv\Scripts\python.exe scripts/review_fixes.py c6-baseline --register   # -> outputs/nir4/review_fixes/reading_recheck_c6_baseline.json (≈ 1 мин)
 ```

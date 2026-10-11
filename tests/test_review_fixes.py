@@ -278,6 +278,52 @@ class AgainstPreReviewTest(unittest.TestCase):
         self.assertEqual(result["outputs"]["search"]["search/states.jsonl"], "differs")
 
 
+class CaseCodesStrictTest(unittest.TestCase):
+    """Задача 24: the strict criterion «only the codes of the case rule» on synthetic generator records — a recased
+    candidate passes, a candidate that gains another code does not; a decision that collects the unchanged codes of a
+    rejected candidate is listed apart."""
+
+    @staticmethod
+    def candidate(status, codes, context="Он жил в Твери.", occurrences=1):
+        return {"context": context, "answer": {"text": "Твери"}, "mapped_answers": [{"text": "Твери",
+                "exact_occurrences": occurrences}], "decision": {"status": status, "reason_codes": codes},
+                "pre_quality_decision": {"status": status, "reason_codes": codes}}
+
+    def test_strict_criterion(self):
+        from unittest import mock
+        from scripts import nir4_equivalence as eq
+        old = [{"input_index": 0, "decision": {"status": "ALLOW", "reason_codes": []},
+                "candidates": [self.candidate("ALLOW", []), self.candidate("REJECT", ["different_clause"])]},
+               {"input_index": 1, "decision": {"status": "DEFER", "reason_codes": ["capitalization_conflict"]},
+                "candidates": [self.candidate("DEFER", ["capitalization_conflict"])]},
+               {"input_index": 2, "decision": {"status": "ALLOW", "reason_codes": []},
+                "candidates": [self.candidate("ALLOW", [])]}]
+        new = [{"input_index": 0, "decision": {"status": "DEFER", "reason_codes": ["uncertain_capital",
+                                                                                 "different_clause"]},
+                "candidates": [self.candidate("DEFER", ["uncertain_capital"], "он жил в твери.", 0),
+                               self.candidate("REJECT", ["different_clause", "uncertain_capital"])]},
+               {"input_index": 1, "decision": {"status": "DEFER", "reason_codes": ["uncertain_lowercase"]},
+                "candidates": [self.candidate("DEFER", ["uncertain_lowercase"])]},
+               {"input_index": 2, "decision": {"status": "DEFER", "reason_codes": ["crossed_boundary"]},
+                "candidates": [self.candidate("DEFER", ["crossed_boundary"])]}]
+        with tempfile.TemporaryDirectory() as temp:
+            ours, theirs = Path(temp) / "run", Path(temp) / "nir2"
+            for root, records in ((ours / "generate", new), (theirs, old)):
+                root.mkdir(parents=True)
+                (root / "run.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records),
+                                                encoding="utf8")
+            with mock.patch.dict(eq.NIR2, {"generator": theirs}):
+                document = review_fixes.case_codes_strict(ours)
+        rows = {r["input_index"]: r for r in document["records"]}
+        self.assertEqual(document["totals"]["differing_records"], 3)
+        self.assertTrue(rows[0]["candidates_only_case_codes"])  # recased text and codes; the REJECT keeps its code
+        self.assertFalse(rows[0]["record_only_case_codes"])     # the decision collects different_clause
+        self.assertEqual(rows[0]["candidates"][1]["kept"], ["different_clause"])
+        self.assertTrue(rows[1]["candidates_only_case_codes"] and rows[1]["record_only_case_codes"])
+        self.assertFalse(rows[2]["candidates_only_case_codes"])  # another code than those of the case rule
+        self.assertEqual(document["totals"]["record_exceptions"], [0, 2])
+
+
 class CacheLegacyPlanTest(unittest.TestCase):
     """Задача 5: the plan of cache-legacy on a copy of a part of the cache tree in a temporary root."""
 

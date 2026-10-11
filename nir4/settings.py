@@ -299,6 +299,8 @@ def load(path):
         value = json.loads(text)
     except json.JSONDecodeError as error:
         raise SettingsError([f"ошибка JSON в строке {error.lineno}, столбце {error.colno}: {error.msg}"]) from None
+    except ValueError as error:  # an integer of more than 4300 digits (PLAN_REVIEW_FIXES.md, Задача 24)
+        raise SettingsError([f"файл настроек не разбирается: {error}"]) from None
     return normalize(value)
 
 

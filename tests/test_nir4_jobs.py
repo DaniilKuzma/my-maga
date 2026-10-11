@@ -229,6 +229,46 @@ class AtomicTest(unittest.TestCase):
         self.assertEqual(launches, [1])
         self.assertEqual(first.get(job["id"])["state"], "running")
 
+    def test_two_schedulers_in_two_threads(self):
+        """PLAN_REVIEW_FIXES.md, Задача 24: two schedulers tick at once in two threads, both pass the check of the card
+        and the disk (held back by a delay), and only one of them takes the job."""
+        import threading
+        import time
+        launches, barrier = [], threading.Barrier(2)
+        queues = [self.queue(lambda command, log, env, n=n: launches.append(n) or FakeProcess()) for n in (1, 2)]
+        for queue in queues:
+            refusal = queue.refusal
+
+            def slow(job, refusal=refusal):
+                barrier.wait(timeout=10)  # both schedulers read the job as queued and check it at once
+                time.sleep(0.2)
+                return refusal(job)
+            queue.refusal = slow
+        job = self.submit(queues[0])
+        threads = [threading.Thread(target=queue.tick) for queue in queues]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(timeout=30)
+        self.assertEqual(len(launches), 1, launches)
+        self.assertEqual(queues[0].get(job["id"])["state"], "running")
+        self.assertEqual(queues[0].get(job["id"])["attempts"], 1)
+
+    def test_a_repeated_stop_ends_a_living_process_again(self):
+        """PLAN_REVIEW_FIXES.md, Задача 24: «Остановить» on a stopping job whose process is still alive ends it again;
+        once the process has ended, nothing is ended."""
+        process = FakeProcess()
+        queue = self.queue(lambda command, log, env: process)
+        job = self.submit(queue)
+        queue.tick()
+        self.assertEqual(queue.stop(job["id"])["state"], "stopping")
+        self.assertEqual(len(self.killed), 1)
+        self.assertEqual(queue.stop(job["id"])["state"], "stopping")  # the process outlived the first ending
+        self.assertEqual(len(self.killed), 2)
+        process.code = 1
+        queue.stop(job["id"])
+        self.assertEqual(len(self.killed), 2)
+
     def test_a_stop_during_the_launch_ends_the_new_process(self):
         holder = {}
 
