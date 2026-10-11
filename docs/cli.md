@@ -120,6 +120,18 @@ python scripts/review_fixes.py c6-baseline --register
 
 `--register` пишет запись `addenda` с `files_sha256` файла результата: тест снимка принимает новый файл в `outputs/nir4/` только по такой записи.
 
+## `scripts/review2.py` — второе ревью
+
+```powershell
+python scripts/review2.py revise --path scripts/review2.py --task "Задача 1" --reason ПРИЧИНА
+python scripts/review2.py reference --task "Задача 10"
+python scripts/review2.py documents --task "Задача 1" --reason ЧТО_ИЗМЕНЕНО
+python scripts/review2.py definitions --task "Задача 9" --reason ПРИЧИНА
+python scripts/review2.py addendum --kind protocol_addendum --key second_review_definitions --task "Задача 1" --file research/second_review_definitions.md --reason ПРИЧИНА
+```
+
+Команды плана по второму ревью (`SECOND_REVIEW.md`, `PLAN_SECOND_REVIEW.md`; решения и числа — `research/NIR4.md` §32). `revise`, `reference`, `documents` и `definitions` — команды `scripts/review_fixes.py` с задачей «Второе ревью, Задача N». `addendum` — запись `addenda` манифеста семестра 4 вида `correction`, `review_fix`, `protocol_addendum` или `llm_run` с `files_sha256` файлов `--file` (определения анализа до его счёта, файл результата задачи); запись того же вида и ключа с другим содержанием отвергается — изменённый файл регистрируется под новым ключом. Определения анализов второго ревью — `research/second_review_definitions.md`, новые результаты — `outputs/nir4/review2/`.
+
 ## Скрипты задач семестра (воспроизведение)
 
 Они воспроизводят измерения семестра на своих данных; на оценочных корпусах — только по своим правилам (`research/NIR4.md`).

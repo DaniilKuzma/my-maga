@@ -3514,3 +3514,14 @@
   - Проверено: тест документации — OK; снимок (`checked_at_utc` 2026-10-11 07:35:55 UTC) — 936 тестов OK (обнаружено 936, пропущено 4), 8 из 8 проверок `intact` (проверка `snapshot` — 0 пропусков), сверки с весами 4 из 4 `intact`, 482 файла; после снимка verify ×5 — intact, checks — intact (8/8).
   - Не удалось / отложено: —.
   - До завершения плана исправлений осталось ≈0%.
+
+## Второе ревью
+
+План — `PLAN_SECOND_REVIEW.md` (22 задачи по находкам `SECOND_REVIEW.md` от 11.10.2026; пункт 3 рекомендаций — проверка людьми — по решению пользователя не делается), решения и числа — `research/NIR4.md` §32.
+
+- 11.10.2026 — Задача 1: определения анализов блоков 1–2 записаны до любых подсчётов (`research/second_review_definitions.md`: V0–V6 и переходы, Ц1 при равных тратах, база Ц6 по вопросу, Ц3 по слоям и рубрика, интервал Хорвица — Томпсона, точный знаковый тест, мощность П1, калибровка бутстрепа) и закреплены записью `protocol_addendum`; новый `scripts/review2.py` — команды регистрации `revise`, `reference`, `documents`, `definitions` (обёртки `scripts/review_fixes.py` с задачей «Второе ревью, …») и `addendum` (запись `addenda` с `files_sha256`).
+  - Находки SECOND_REVIEW.md: предпосылка для всех; решение пользователя по пункту 3 записано (§32.1).
+  - Файлы: новые `research/second_review_definitions.md`, `scripts/review2.py`, `tests/test_second_review.py` (10 тестов); `scripts/nir4_protocol.py` (`scripts/review2.py` в `CODE_PATTERNS`); `research/NIR4.md` §32, §32.1 и строка «Состояния»; `docs/cli.md` (раздел `scripts/review2.py`); `PLAN_SECOND_REVIEW.md`; ревизии: `code_revision` `scripts/nir4_protocol.py` и `scripts/review2.py` (новый файл) — только манифест семестра 4, другие манифесты эти пути не замораживают; addenda: `protocol_addendum` / `second_review_definitions` (SHA-256 `2e4b1dbb…`), `documents` / «Второе ревью, Задача 1» (`docs/cli.md`, `research/NIR4.md`, `tests/test_second_review.py`; `tests_discovered` 946).
+  - Проверено: `tests.test_second_review`, `tests.test_review_fixes`, `tests.test_nir4_docs`, `tests.test_nir4_protocol` — 64 OK; `tests.test_nir4_snapshot` + `tests.test_second_review` после записи `documents` — 16 OK; verify ×5 — intact, checks — intact (8/8). Новый вид записи `protocol_addendum` (и `llm_run` Задачи 15) принимают `verify` и тест снимка; запись этого вида, называющая файл снимка, тестом снимка отвергается. Подсчётов анализов в задаче нет — сверки с числами ревью начинаются с Задачи 2.
+  - Не удалось / отложено: —.
+  - До завершения плана второго ревью осталось ≈97%.

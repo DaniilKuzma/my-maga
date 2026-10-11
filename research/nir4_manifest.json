@@ -4759,6 +4759,47 @@
    "tests_discovered": 936,
    "task": "Исправления по ревью, Задача 24, тест снимка",
    "recorded_at_utc": "2026-10-11T07:28:29.853357+00:00"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "second_review_definitions",
+   "reason": "Второе ревью, Задача 1: определения анализов блоков 1–2 плана второго ревью (мера нарушения V0–V6 и переходы, Ц1 при равных тратах, база Ц6 по вопросу, Ц3 по слоям и рубрика, интервал Хорвица — Томпсона, точный знаковый тест, мощность П1, калибровка перцентильного бутстрепа) записаны до любых подсчётов; числа SECOND_REVIEW.md — сверка, а не цель",
+   "files_sha256": {
+    "research/second_review_definitions.md": "2e4b1dbb4f52c1f38481387affad8beb401b9e23f0cf4e121fbeaea597c87ac5"
+   },
+   "task": "Второе ревью, Задача 1",
+   "recorded_at_utc": "2026-10-11T15:31:39.672003+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 1",
+   "recorded_at_utc": "2026-10-11T15:31:45.444713+00:00",
+   "path": "scripts/nir4_protocol.py",
+   "frozen_sha256": "435dae453632f03a57f9e43b2b1db2a8e26e79b24ced7058179462c94a5a5026",
+   "revised_sha256": "341481cf73e39414f17b9acd3e84e1e8b0a5e78a66f3ac0f4a826e0a25ce3c14",
+   "reason": "scripts/review2.py включён в код семестра 4 (CODE_PATTERNS): команды регистрации второго ревью сверяются так же, как scripts/review_fixes.py, и тест снимка принимает их правки только по записи code_revision"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 1",
+   "recorded_at_utc": "2026-10-11T15:31:45.722688+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "ece441b45d73a8b6ff75328321b0faf53cd4ba1304de227d4c9c2bde9fec7e44",
+   "reason": "новый файл: команды регистрации второго ревью (revise, reference, documents, definitions — обёртки scripts/review_fixes.py с задачей «Второе ревью, …»; addendum — запись addenda с files_sha256); последующие задачи добавляют сюда команды анализов"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 1",
+   "reason": "Второе ревью, Задача 1: research/NIR4.md — §32 «Второе ревью» и §32.1 (решение по проверке людьми, определения до подсчётов, команды scripts/review2.py, новый вид записи protocol_addendum), строка «Состояния»; docs/cli.md — раздел scripts/review2.py; новый tests/test_second_review.py (10 тестов)",
+   "files_sha256": {
+    "research/NIR4.md": "c1bdff816f5227b652f3a7f415b05dda79e1f6d0c66b96f5138a78d6b9062512",
+    "docs/cli.md": "8d78f963b8088e320c025cdfba666b48a7f44c9bd5dc5c13d8d5eb87ff8ce26f",
+    "tests/test_second_review.py": "07f28fa8b84fb5846afb64fc3c8f304f4c6821a7084f00b8afd80a187b625299"
+   },
+   "tests_discovered": 946,
+   "task": "Второе ревью, Задача 1",
+   "recorded_at_utc": "2026-10-11T15:34:09.426386+00:00"
   }
  ]
 }
