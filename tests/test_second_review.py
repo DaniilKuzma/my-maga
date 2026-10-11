@@ -329,5 +329,60 @@ class VerdictsNir2Test(unittest.TestCase):
         self.assertEqual(entry["files_sha256"], {path: digest(review2.VERDICTS_NIR2.read_bytes())})
 
 
+
+class StrictNir3Test(unittest.TestCase):
+    """Задача 4: the strict violations of the records of NIR-3 (definitions (л))."""
+
+    def runs(self):
+        run = {"searched": True, "source_correct": True, "skip": None, "queries": 9, "complete": False,
+               "capped": None, "by_depth": {"1": 4, "2": 5}, "q": [2, 5, 7], "d": [1, 2, 2],
+               "divergence": ["boundary_shift", "wrong_span", "boundary_shift"], "f1": [0.5, 0.0, 0.4],
+               "source_f1": 0.8, "dates": [True, False, False]}
+        return {("R1|P-base", "S2"): {3: run}, ("R1|P-base", "S0"): {3: {**run, "dates": None}}, "texts": {3: "x"}}
+
+    def test_strict(self):
+        self.assertEqual([review2.strict(n, 0.8, 0.5) for n in review2.STRICT], [True, False, False])
+        self.assertEqual([review2.strict(n, 0.84, 0.5) for n in review2.STRICT], [True, True, False])
+        self.assertEqual([review2.strict(n, 1.0, 0.4) for n in review2.STRICT], [True, True, True])
+        self.assertFalse(review2.strict("V1", None, 0.0))
+
+    def test_view_keeps_the_strict_violations(self):
+        runs = self.runs()
+        self.assertEqual(review2.strict_view(runs, "V0")[("R1|P-base", "S2")][3]["q"], [2, 5, 7])
+        v1 = review2.strict_view(runs, "V1")[("R1|P-base", "S2")][3]
+        self.assertEqual((v1["q"], v1["d"], v1["divergence"]), ([5, 7], [2, 2], ["wrong_span", "boundary_shift"]))
+        self.assertEqual(review2.strict_view(runs, "V6")[("R1|P-base", "S0")][3]["q"], [5, 7])
+        self.assertNotIn("texts", review2.strict_view(runs, "V1"))
+        self.assertEqual(v1["queries"], 9)
+
+    def test_s2_shares(self):
+        shares = review2.s2_shares(self.runs())
+        self.assertEqual(shares, {"R1|P-base": {"V0": 3, "V1": 2, "V6": 2, "small_drops": 1, "date_pattern": 1,
+                                                "boundary_shift": 2, "small_drops_boundary_shift": 1}})
+
+    def test_transfer(self):
+        transfer = [{"state_id": "s", "input_index": 3, "answers": {"a": {"correct": False, "em": 0.0, "f1": 0.5},
+                                                                    "b": {"correct": True, "em": 1.0, "f1": 1.0},
+                                                                    "c": {"correct": False, "em": 0.0, "f1": 0.0}}}]
+        source = {"a": {3: 0.8}, "b": {3: 1.0}, "c": {3: 1.0}}
+        self.assertIs(review2.strict_transfer(transfer, source, "V0"), transfer)
+        v1 = review2.strict_transfer(transfer, source, "V1")[0]["answers"]
+        self.assertEqual({m: a["correct"] for m, a in v1.items()}, {"a": True, "b": True, "c": False})
+        self.assertFalse(transfer[0]["answers"]["a"]["correct"])  # the records themselves are not changed
+
+
+class MeasureNir3Test(unittest.TestCase):
+    """Задача 4: V0 reproduces Ц1 and Ц6 of outputs/nir3/reading.json; the stored result is the registered file."""
+
+    def test_the_result(self):
+        document = load(review2.MEASURE_NIR3)
+        self.assertEqual(document["reproduced"], {c: {"c1": True, "c6": True}
+                                                  for c in ("sberquad_val_eval", "xquad_ru", "sberquad_train_free")})
+        entry = review2.last_entry("violation_measure_nir3")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py measure-nir3 --register)")
+        path = review2.MEASURE_NIR3.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.MEASURE_NIR3.read_bytes())})
+
+
 if __name__ == "__main__":
     unittest.main()

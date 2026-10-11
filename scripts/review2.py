@@ -17,7 +17,7 @@ The later tasks of the plan add the commands of their analyses here. Only paths,
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 import sys
@@ -698,6 +698,215 @@ def nir2_pairs_runs():
     return runs
 
 
+# ---- Задача 4: the measure of violation in the records of NIR-3 (definitions (а) for NIR-3, (б), (л)) ---------------
+
+MEASURE_NIR3 = OUTPUT / "measure_nir3.json"
+STRICT = ("V0", "V1", "V6")  # NIR-3 stores only the violations of V0: only its subsets V1, V6 are computable
+
+
+def strict(name, source_f1, f1):
+    """(л): a violation of V0 is strict by V1 (a drop of F1 of at least 0,34) or by V6 (F1 of the test below 0,5)."""
+    if name == "V1":
+        return source_f1 is not None and round(source_f1 - f1, 6) >= SMALL_DROP
+    if name == "V6":
+        return f1 < FAR
+    return True
+
+
+def read_searches(path):
+    """{(combo, strategy): {index: run}} as scripts/nir3_eval.py::compact_runs, with the F1 of every violation and the
+    source F1 kept (field "f1", "source_f1") and, for S2, the texts needed by the date pattern (not written out)."""
+    runs_ = defaultdict(dict)
+    runs_["texts"] = {}  # input index -> the answer of the model on the source (the date pattern only)
+    with Path(path).open(encoding="utf8") as lines:
+        for line in lines:
+            r = json.loads(line)
+            run = {"searched": r["searched"], "source_correct": r["source_correct"], "skip": r["skip_reason"],
+                   "queries": r["queries"], "q": [v["query_index"] for v in r["violations"]],
+                   "d": [v["depth"] for v in r["violations"]], "complete": r["space"]["complete"],
+                   "capped": r["space"].get("depth_capped"), "by_depth": r["queries_by_depth"],
+                   "divergence": [v["divergence"] for v in r["violations"]],
+                   "f1": [v["f1"] for v in r["violations"]], "source_f1": r["source_f1"]}
+            if r["searched"]:
+                runs_["texts"].setdefault(r["input_index"], r["source_prediction"]["text"])
+            if r["strategy"] == "S2":
+                run["dates"] = [date_pattern(r["source_prediction"]["text"], v["prediction"]["text"])
+                                for v in r["violations"]]
+            runs_[(f"{r['mode']}|{r['profile']}", r["strategy"])][r["input_index"]] = run
+    return runs_
+
+
+def source_of(runs_):
+    """{input index: source F1} of the compact runs of one model."""
+    return {i: r["source_f1"] for k, runs in runs_.items() if k != "texts" for i, r in runs.items()}
+
+
+def strict_view(runs_, name):
+    """The compact runs of scripts/nir3_eval.py::compact_runs with only the strict violations of `name` kept."""
+    keys = ("searched", "source_correct", "skip", "queries", "complete", "capped", "by_depth")
+    out = {}
+    for combo_strategy, runs in runs_.items():
+        if combo_strategy == "texts":
+            continue
+        part = {}
+        for index, run in runs.items():
+            kept = [i for i, f1 in enumerate(run["f1"]) if strict(name, run["source_f1"], f1)]
+            part[index] = {**{k: run[k] for k in keys}, "q": [run["q"][i] for i in kept],
+                           "d": [run["d"][i] for i in kept], "divergence": [run["divergence"][i] for i in kept]}
+        out[combo_strategy] = part
+    return out
+
+
+def strict_transfer(transfer, source_f1, name):
+    """transfer.jsonl with `correct` of every answer set to «not a strict violation» of `name` (definitions (л))."""
+    if name == "V0":
+        return transfer
+    out = []
+    for t in transfer:
+        answers = {}
+        for model, a in t["answers"].items():
+            violated = not a["correct"] and strict(name, source_f1.get(model, {}).get(t["input_index"]), a["f1"])
+            answers[model] = {**a, "correct": not violated}
+        out.append({**t, "answers": answers})
+    return out
+
+
+def s2_shares(runs_, budget=64):
+    """Violations of S2 at the budget (all recorded) per combo: V0, V1, V6, small drops, date patterns, divergences."""
+    out = {}
+    for key, runs in sorted((k, v) for k, v in runs_.items() if k != "texts"):
+        combo, strategy = key
+        if strategy != "S2":
+            continue
+        rows = [(run["source_f1"], f1, div, date) for run in runs.values() if run["searched"]
+                for q, f1, div, date in zip(run["q"], run["f1"], run["divergence"], run["dates"]) if q <= budget]
+        v1 = sum(strict("V1", s, f) for s, f, _, _ in rows)
+        out[combo] = {"V0": len(rows), "V1": v1, "V6": sum(strict("V6", s, f) for s, f, _, _ in rows),
+                      "small_drops": len(rows) - v1, "date_pattern": sum(d for *_, d in rows),
+                      "boundary_shift": sum(d == "boundary_shift" for _, _, d, _ in rows),
+                      "small_drops_boundary_shift": sum(d == "boundary_shift" and not strict("V1", s, f)
+                                                        for s, f, d, _ in rows)}
+    return out
+
+
+def chains_strict(corpus_name, data, runs_by_model, names=STRICT):
+    """The distinct minimal chains of the corpus and the confirmed chains (definitions (л)): observations, strict
+    observations and chains by V1, V6; small drops and date patterns of the observations of the confirmed chains."""
+    transfer = {t["state_id"]: t for t in data["transfer"]}
+    source = {m: source_of(runs_by_model[m]) for m in runs_by_model}
+    minimal = [c for c in json.loads((ROOT / "outputs/nir3/critical_chains.json").read_text(encoding="utf8"))["chains"]
+               if c["corpus"] == corpus_name]
+    confirmed = [c for c in json.loads((ROOT / "outputs/nir3/critical_chains_confirmed.json").read_text(
+        encoding="utf8"))["chains"] if c["corpus"] == corpus_name]
+    predictions = {}  # (model, combo, state_id) -> text of the answer on the minimal state (date pattern)
+    for m in runs_by_model:
+        with (ROOT / f"outputs/nir3/eval/runs/{corpus_name}/{m}/minimizations.jsonl").open(encoding="utf8") as lines:
+            for line in lines:
+                item = json.loads(line)
+                if item["type"] == "min":
+                    predictions[(m, item["combo"], item["minimal"]["state_id"])] = item["minimal"]["prediction"]["text"]
+    texts = {(m, i): text for m in runs_by_model for i, text in runs_by_model[m]["texts"].items()}
+
+    def observation(model, chain):
+        a = transfer[chain["state_id"]]["answers"][model]
+        s = source[model].get(chain["input_index"])
+        return {n: (not a["correct"]) and strict(n, s, a["f1"]) for n in names}
+
+    out = {"minimal": {"chains": len(minimal), "observations": 0, **{n: {"observations": 0, "chains": 0} for n in names}},
+           "confirmed": {"chains": len(confirmed), "observations": 0, "small_drops": 0, "date_pattern": 0,
+                         "small_drops_boundary_shift": 0,
+                         **{n: {"observations": 0, "chains": 0, "interaction_fully_checked": 0} for n in names}}}
+    for chain in minimal:
+        flags = [observation(m, chain) for m in chain["found_by"]]
+        out["minimal"]["observations"] += len(flags)
+        for n in names:
+            out["minimal"][n]["observations"] += sum(f[n] for f in flags)
+            out["minimal"][n]["chains"] += any(f[n] for f in flags)
+    divergence = {c["state_id"]: c["divergence"] for c in minimal}
+    for chain in confirmed:
+        flags = []
+        for found in chain["found"]:
+            model, combo = found.split("|", 1)
+            flag = observation(model, chain)
+            flags.append(flag)
+            if not flag["V1"]:
+                out["confirmed"]["small_drops"] += 1
+                out["confirmed"]["small_drops_boundary_shift"] += divergence.get(chain["state_id"]) == "boundary_shift"
+            text = predictions.get((model, combo, chain["state_id"]))
+            out["confirmed"]["date_pattern"] += bool(text is not None and date_pattern(
+                texts.get((model, chain["input_index"]), ""), text))
+        out["confirmed"]["observations"] += len(flags)
+        for n in names:
+            hit = any(f[n] for f in flags)
+            out["confirmed"][n]["observations"] += sum(f[n] for f in flags)
+            out["confirmed"][n]["chains"] += hit
+            out["confirmed"][n]["interaction_fully_checked"] += hit and chain["class"] == "interaction" and \
+                bool(chain["fully_checked"])
+    return out
+
+
+def measure_nir3(output=MEASURE_NIR3, corpora=None, names=STRICT):
+    """measure_nir3.json; V0 must reproduce Ц1 and Ц6 of outputs/nir3/reading.json, else SystemExit."""
+    from unittest import mock
+    from scripts import nir3_eval as e
+    stored = json.loads((ROOT / "outputs/nir3/reading.json").read_text(encoding="utf8"))["corpora"]
+    combos = (e.SETTINGS["main_combo"], e.SETTINGS["second_combo"])
+    document = {"schema": "review2_measure_nir3", "task": task_of("Задача 4"),
+                "definitions": {DEFINITIONS: digest((ROOT / DEFINITIONS).read_bytes())}, "corpora": {},
+                "reproduced": {}}
+    for corpus_name in corpora or e.EVAL:
+        runs_by_model = {m: read_searches(e.RUNS / corpus_name / m / "searches.jsonl")
+                         for m in e.SETTINGS["corpora"][corpus_name]["models"]}
+        source_f1 = {m: source_of(rs) for m, rs in runs_by_model.items()}
+        entry = {"s2_violations": {m: s2_shares(rs) for m, rs in runs_by_model.items()}, "c1": {}, "c6": {}}
+        base = None
+        for name in names:
+            views = {str(e.RUNS / corpus_name / m / "searches.jsonl"): strict_view(rs, name)
+                     for m, rs in runs_by_model.items()}
+            with mock.patch.object(e, "compact_runs", lambda path: views[str(path)]):
+                data = e.corpus_data(corpus_name)
+            if base is None:
+                base = data
+            data["transfer"] = strict_transfer(data["transfer"], source_f1, name)
+            c1 = json.loads(json.dumps({c: e.read_c1(data, c) for c in combos}, ensure_ascii=False, default=sorted))
+            c6 = json.loads(json.dumps({c: e.read_c6(data, c) for c in combos}, ensure_ascii=False, default=sorted))
+            if name == "V0":
+                same_c1 = c1 == stored[corpus_name]["c1"]
+                same_c6 = {c: {m: {k: p.get(k) for k in ("pairs", "transfers", "transfer_share", "baseline_share",
+                                                          "difference")} for m, p in c6[c]["per_model"].items()}
+                           == {m: {k: p.get(k) for k in ("pairs", "transfers", "transfer_share", "baseline_share",
+                                                          "difference")}
+                               for m, p in stored[corpus_name]["c6"][c]["per_model"].items()} for c in combos}
+                document["reproduced"][corpus_name] = {"c1": same_c1, "c6": all(same_c6.values())}
+            entry["c1"][name] = {c: {"verdict": r["corpus_verdict"],
+                                     "per_model": {m: {k: p["protocol"][k] for k in ("questions", "a", "b",
+                                                                                      "difference", "verdict")}
+                                                   for m, p in r["per_model"].items()}} for c, r in c1.items()}
+            entry["c6"][name] = {c: {"verdict": r["corpus_verdict"],
+                                     "per_model": {m: {k: p.get(k) for k in ("pairs", "transfers", "transfer_share",
+                                                                             "baseline_share", "difference",
+                                                                             "verdict")}
+                                                   for m, p in r["per_model"].items()}} for c, r in c6.items()}
+        entry["chains"] = chains_strict(corpus_name, base, runs_by_model)
+        document["corpora"][corpus_name] = entry
+    totals = {}
+    for corpus_name, entry in document["corpora"].items():
+        for combo in combos:
+            part = [s[combo] for s in entry["s2_violations"].values() if combo in s]
+            totals[f"{corpus_name}|{combo}"] = {k: sum(p[k] for p in part) for k in part[0]}
+    document["totals_s2"] = totals
+    document["totals_confirmed"] = {
+        k: sum(document["corpora"][c]["chains"]["confirmed"][k] if not isinstance(
+            document["corpora"][c]["chains"]["confirmed"][k], dict) else 0 for c in document["corpora"])
+        for k in ("chains", "observations", "small_drops", "date_pattern", "small_drops_boundary_shift")}
+    failed = [c for c, r in document["reproduced"].items() if not all(r.values())]
+    if failed:
+        raise SystemExit(f"V0 does not reproduce Ц1 / Ц6 of outputs/nir3/reading.json: {document['reproduced']}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -731,7 +940,20 @@ def main(argv=None):
     command.add_argument("--register", action="store_true", help="запись addenda violation_measure_nir2 с хешем файла")
     command = commands.add_parser("verdicts-nir2", help="Задача 3: вердикты НИР-2 при V0–V6 (слова и числа)")
     command.add_argument("--register", action="store_true", help="запись addenda verdicts_by_measure с хешем файла")
+    command = commands.add_parser("measure-nir3", help="Задача 4: мера нарушения по записям НИР-3 (только счётчики)")
+    command.add_argument("--register", action="store_true", help="запись addenda violation_measure_nir3 с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "measure-nir3":
+        document = measure_nir3()
+        if args.register:
+            register_result("violation_measure_nir3", "Задача 4", MEASURE_NIR3,
+                            {"s2": document["totals_s2"], "confirmed": document["totals_confirmed"]},
+                            "мера нарушения по записям НИР-3 (research/second_review_definitions.md (а), (б), (л)): "
+                            "доли малых падений и паттерна дат среди нарушений S2 при B = 64, Ц1 и Ц6 при V1 и V6, "
+                            "строгие критические цепочки и Ц4 (нижняя граница)")
+        print(json.dumps({"reproduced": document["reproduced"], "totals_s2": document["totals_s2"],
+                          "totals_confirmed": document["totals_confirmed"]}, ensure_ascii=False, indent=1))
+        return
     if args.command == "verdicts-nir2":
         document = verdicts_nir2()
         summary = {name: v["summary"] for name, v in document["variants"].items()}

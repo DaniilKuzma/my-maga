@@ -5602,6 +5602,114 @@
    "tests_discovered": 960,
    "task": "Второе ревью, Задача 3",
    "recorded_at_utc": "2026-10-11T16:12:35.165729+00:00"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "second_review_definitions-2",
+   "reason": "Второе ревью, Задача 4: уточнение (л): мера нарушения в записях НИР-3 — строгие нарушения поиска, Ц1 и Ц6 при V1 и V6, наблюдения и строгость критических цепочек, Ц4 при строгом определении; записано до подсчётов Задачи 4, определения (а)–(к) не меняются",
+   "files_sha256": {
+    "research/second_review_definitions.md": "57453f2ad986afda6706cd65d5bd336330f4baf3fb38408ddc386abd4483a9e0"
+   },
+   "task": "Второе ревью, Задача 4",
+   "recorded_at_utc": "2026-10-11T16:18:33.418493+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "violation_measure_nir3",
+   "reason": "Второе ревью, Задача 4: мера нарушения по записям НИР-3 (research/second_review_definitions.md (а), (б), (л)): доли малых падений и паттерна дат среди нарушений S2 при B = 64, Ц1 и Ц6 при V1 и V6, строгие критические цепочки и Ц4 (нижняя граница)",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "s2": {
+     "sberquad_val_eval|R1|P-base": {
+      "V0": 461,
+      "V1": 283,
+      "V6": 236,
+      "small_drops": 178,
+      "date_pattern": 108,
+      "boundary_shift": 298,
+      "small_drops_boundary_shift": 178
+     },
+     "sberquad_val_eval|R2|P-wide": {
+      "V0": 2226,
+      "V1": 1398,
+      "V6": 1108,
+      "small_drops": 828,
+      "date_pattern": 196,
+      "boundary_shift": 1483,
+      "small_drops_boundary_shift": 811
+     },
+     "xquad_ru|R1|P-base": {
+      "V0": 336,
+      "V1": 116,
+      "V6": 115,
+      "small_drops": 220,
+      "date_pattern": 10,
+      "boundary_shift": 246,
+      "small_drops_boundary_shift": 220
+     },
+     "xquad_ru|R2|P-wide": {
+      "V0": 1540,
+      "V1": 1028,
+      "V6": 865,
+      "small_drops": 512,
+      "date_pattern": 46,
+      "boundary_shift": 900,
+      "small_drops_boundary_shift": 503
+     },
+     "sberquad_train_free|R1|P-base": {
+      "V0": 1407,
+      "V1": 814,
+      "V6": 680,
+      "small_drops": 593,
+      "date_pattern": 190,
+      "boundary_shift": 933,
+      "small_drops_boundary_shift": 592
+     },
+     "sberquad_train_free|R2|P-wide": {
+      "V0": 7514,
+      "V1": 4990,
+      "V6": 4133,
+      "small_drops": 2524,
+      "date_pattern": 548,
+      "boundary_shift": 4699,
+      "small_drops_boundary_shift": 2513
+     }
+    },
+    "confirmed": {
+     "chains": 517,
+     "observations": 1825,
+     "small_drops": 709,
+     "date_pattern": 153,
+     "small_drops_boundary_shift": 702
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/measure_nir3.json": "834a1d3139c730b3498049602c42175147e61e09be0fe72b3cbd4858bd8d6eaf"
+   },
+   "task": "Второе ревью, Задача 4",
+   "recorded_at_utc": "2026-10-11T16:22:20.867071+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 4",
+   "recorded_at_utc": "2026-10-11T16:24:14.798336+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "0b61626f70f0e34ac9412fd02ddd40bc65d784e12bf3fe954b8f0db16b065954",
+   "reason": "команда measure-nir3: мера нарушения по записям НИР-3 (определения (а), (б), (л)) — доли малых падений и паттерна дат среди нарушений S2 при B = 64, Ц1 и Ц6 при V1 и V6 кодом протокола scripts/nir3_eval.py (read_c1, read_c6) с подстановкой строгих нарушений, строгие критические цепочки и Ц4"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 4",
+   "reason": "Второе ревью, Задача 4: research/NIR4.md — §32.4 (мера нарушения в НИР-3) и строка «Состояния»; README.md — строка о мере нарушения у таблицы НИР-3; tests/test_second_review.py — StrictNir3Test (4), MeasureNir3Test (1)",
+   "files_sha256": {
+    "README.md": "eeb98644485fbc29852aed0989b7dc17e9b395b420ba613577d481035877c71a",
+    "research/NIR4.md": "74e6bc4180ca62c1c09ff02d5da8fff160b0476383ae46688ce311eef5a87f25",
+    "tests/test_second_review.py": "702f7b5f300d0d2a992196f416fa39e0d7554900ccbf639c4977eb6e6fbb99ab"
+   },
+   "tests_discovered": 965,
+   "task": "Второе ревью, Задача 4",
+   "recorded_at_utc": "2026-10-11T16:24:26.210866+00:00"
   }
  ]
 }

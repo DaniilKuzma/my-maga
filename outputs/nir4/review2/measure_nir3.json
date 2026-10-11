@@ -1,0 +1,5696 @@
+{
+ "schema": "review2_measure_nir3",
+ "task": "Второе ревью, Задача 4",
+ "definitions": {
+  "research/second_review_definitions.md": "57453f2ad986afda6706cd65d5bd336330f4baf3fb38408ddc386abd4483a9e0"
+ },
+ "corpora": {
+  "sberquad_val_eval": {
+   "s2_violations": {
+    "mbert_squad1": {
+     "R1|P-base": {
+      "V0": 76,
+      "V1": 59,
+      "V6": 58,
+      "small_drops": 17,
+      "date_pattern": 2,
+      "boundary_shift": 44,
+      "small_drops_boundary_shift": 17
+     },
+     "R1|P-strict": {
+      "V0": 41,
+      "V1": 24,
+      "V6": 23,
+      "small_drops": 17,
+      "date_pattern": 2,
+      "boundary_shift": 29,
+      "small_drops_boundary_shift": 17
+     },
+     "R1|P-wide": {
+      "V0": 211,
+      "V1": 113,
+      "V6": 111,
+      "small_drops": 98,
+      "date_pattern": 6,
+      "boundary_shift": 137,
+      "small_drops_boundary_shift": 96
+     },
+     "R2|P-base": {
+      "V0": 97,
+      "V1": 76,
+      "V6": 75,
+      "small_drops": 21,
+      "date_pattern": 6,
+      "boundary_shift": 53,
+      "small_drops_boundary_shift": 21
+     },
+     "R2|P-strict": {
+      "V0": 53,
+      "V1": 32,
+      "V6": 31,
+      "small_drops": 21,
+      "date_pattern": 6,
+      "boundary_shift": 33,
+      "small_drops_boundary_shift": 21
+     },
+     "R2|P-wide": {
+      "V0": 361,
+      "V1": 207,
+      "V6": 193,
+      "small_drops": 154,
+      "date_pattern": 35,
+      "boundary_shift": 217,
+      "small_drops_boundary_shift": 148
+     }
+    },
+    "xlmr_large_squad2": {
+     "R1|P-base": {
+      "V0": 195,
+      "V1": 87,
+      "V6": 82,
+      "small_drops": 108,
+      "date_pattern": 86,
+      "boundary_shift": 114,
+      "small_drops_boundary_shift": 108
+     },
+     "R1|P-strict": {
+      "V0": 147,
+      "V1": 44,
+      "V6": 39,
+      "small_drops": 103,
+      "date_pattern": 90,
+      "boundary_shift": 108,
+      "small_drops_boundary_shift": 103
+     },
+     "R1|P-wide": {
+      "V0": 483,
+      "V1": 243,
+      "V6": 227,
+      "small_drops": 240,
+      "date_pattern": 113,
+      "boundary_shift": 271,
+      "small_drops_boundary_shift": 240
+     },
+     "R2|P-base": {
+      "V0": 242,
+      "V1": 126,
+      "V6": 117,
+      "small_drops": 116,
+      "date_pattern": 87,
+      "boundary_shift": 126,
+      "small_drops_boundary_shift": 116
+     },
+     "R2|P-strict": {
+      "V0": 180,
+      "V1": 76,
+      "V6": 67,
+      "small_drops": 104,
+      "date_pattern": 87,
+      "boundary_shift": 113,
+      "small_drops_boundary_shift": 104
+     },
+     "R2|P-wide": {
+      "V0": 718,
+      "V1": 369,
+      "V6": 352,
+      "small_drops": 349,
+      "date_pattern": 120,
+      "boundary_shift": 420,
+      "small_drops_boundary_shift": 349
+     }
+    },
+    "mdeberta_squad2": {
+     "R1|P-base": {
+      "V0": 61,
+      "V1": 24,
+      "V6": 21,
+      "small_drops": 37,
+      "date_pattern": 20,
+      "boundary_shift": 41,
+      "small_drops_boundary_shift": 37
+     },
+     "R1|P-strict": {
+      "V0": 44,
+      "V1": 11,
+      "V6": 8,
+      "small_drops": 33,
+      "date_pattern": 20,
+      "boundary_shift": 37,
+      "small_drops_boundary_shift": 33
+     },
+     "R1|P-wide": {
+      "V0": 186,
+      "V1": 78,
+      "V6": 61,
+      "small_drops": 108,
+      "date_pattern": 54,
+      "boundary_shift": 123,
+      "small_drops_boundary_shift": 102
+     },
+     "R2|P-base": {
+      "V0": 69,
+      "V1": 27,
+      "V6": 24,
+      "small_drops": 42,
+      "date_pattern": 20,
+      "boundary_shift": 47,
+      "small_drops_boundary_shift": 42
+     },
+     "R2|P-strict": {
+      "V0": 49,
+      "V1": 13,
+      "V6": 10,
+      "small_drops": 36,
+      "date_pattern": 20,
+      "boundary_shift": 41,
+      "small_drops_boundary_shift": 36
+     },
+     "R2|P-wide": {
+      "V0": 277,
+      "V1": 143,
+      "V6": 118,
+      "small_drops": 134,
+      "date_pattern": 41,
+      "boundary_shift": 173,
+      "small_drops_boundary_shift": 123
+     }
+    },
+    "mbert_tydiqa": {
+     "R1|P-base": {
+      "V0": 76,
+      "V1": 71,
+      "V6": 60,
+      "small_drops": 5,
+      "date_pattern": 0,
+      "boundary_shift": 60,
+      "small_drops_boundary_shift": 5
+     },
+     "R1|P-strict": {
+      "V0": 59,
+      "V1": 56,
+      "V6": 47,
+      "small_drops": 3,
+      "date_pattern": 0,
+      "boundary_shift": 53,
+      "small_drops_boundary_shift": 3
+     },
+     "R1|P-wide": {
+      "V0": 351,
+      "V1": 313,
+      "V6": 222,
+      "small_drops": 38,
+      "date_pattern": 0,
+      "boundary_shift": 261,
+      "small_drops_boundary_shift": 38
+     },
+     "R2|P-base": {
+      "V0": 83,
+      "V1": 74,
+      "V6": 59,
+      "small_drops": 9,
+      "date_pattern": 0,
+      "boundary_shift": 66,
+      "small_drops_boundary_shift": 9
+     },
+     "R2|P-strict": {
+      "V0": 67,
+      "V1": 60,
+      "V6": 49,
+      "small_drops": 7,
+      "date_pattern": 0,
+      "boundary_shift": 60,
+      "small_drops_boundary_shift": 7
+     },
+     "R2|P-wide": {
+      "V0": 557,
+      "V1": 472,
+      "V6": 322,
+      "small_drops": 85,
+      "date_pattern": 0,
+      "boundary_shift": 445,
+      "small_drops_boundary_shift": 85
+     }
+    },
+    "mdeberta_ctrl": {
+     "R1|P-base": {
+      "V0": 53,
+      "V1": 42,
+      "V6": 15,
+      "small_drops": 11,
+      "date_pattern": 0,
+      "boundary_shift": 39,
+      "small_drops_boundary_shift": 11
+     },
+     "R1|P-strict": {
+      "V0": 28,
+      "V1": 20,
+      "V6": 9,
+      "small_drops": 8,
+      "date_pattern": 0,
+      "boundary_shift": 19,
+      "small_drops_boundary_shift": 8
+     },
+     "R1|P-wide": {
+      "V0": 201,
+      "V1": 132,
+      "V6": 75,
+      "small_drops": 69,
+      "date_pattern": 0,
+      "boundary_shift": 137,
+      "small_drops_boundary_shift": 69
+     },
+     "R2|P-base": {
+      "V0": 71,
+      "V1": 52,
+      "V6": 14,
+      "small_drops": 19,
+      "date_pattern": 0,
+      "boundary_shift": 58,
+      "small_drops_boundary_shift": 19
+     },
+     "R2|P-strict": {
+      "V0": 44,
+      "V1": 31,
+      "V6": 9,
+      "small_drops": 13,
+      "date_pattern": 0,
+      "boundary_shift": 35,
+      "small_drops_boundary_shift": 13
+     },
+     "R2|P-wide": {
+      "V0": 313,
+      "V1": 207,
+      "V6": 123,
+      "small_drops": 106,
+      "date_pattern": 0,
+      "boundary_shift": 228,
+      "small_drops_boundary_shift": 106
+     }
+    }
+   },
+   "c1": {
+    "V0": {
+     "R1|P-base": {
+      "verdict": "not_confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 304,
+        "a": {
+         "value": 0.0197,
+         "n": 304,
+         "events": 6.0,
+         "ci95": [
+          0.0063,
+          0.0368
+         ]
+        },
+        "b": {
+         "value": 0.0197,
+         "n": 304,
+         "events": 6.0,
+         "ci95": [
+          0.0063,
+          0.0368
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 324,
+        "a": {
+         "value": 0.0679,
+         "n": 324,
+         "events": 22.0,
+         "ci95": [
+          0.0419,
+          0.0964
+         ]
+        },
+        "b": {
+         "value": 0.0802,
+         "n": 324,
+         "events": 26.0,
+         "ci95": [
+          0.0511,
+          0.1115
+         ]
+        },
+        "difference": {
+         "value": 0.0123,
+         "ci95": [
+          0.0029,
+          0.0255
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 321,
+        "a": {
+         "value": 0.028,
+         "n": 321,
+         "events": 9.0,
+         "ci95": [
+          0.0118,
+          0.0472
+         ]
+        },
+        "b": {
+         "value": 0.028,
+         "n": 321,
+         "events": 9.0,
+         "ci95": [
+          0.0118,
+          0.0472
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 279,
+        "a": {
+         "value": 0.0358,
+         "n": 279,
+         "events": 10.0,
+         "ci95": [
+          0.0155,
+          0.0588
+         ]
+        },
+        "b": {
+         "value": 0.043,
+         "n": 279,
+         "events": 12.0,
+         "ci95": [
+          0.0211,
+          0.0677
+         ]
+        },
+        "difference": {
+         "value": 0.0072,
+         "ci95": [
+          0.0,
+          0.0184
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 449,
+        "a": {
+         "value": 0.02,
+         "n": 449,
+         "events": 9.0,
+         "ci95": [
+          0.0085,
+          0.0341
+         ]
+        },
+        "b": {
+         "value": 0.0223,
+         "n": 449,
+         "events": 10.0,
+         "ci95": [
+          0.0095,
+          0.037
+         ]
+        },
+        "difference": {
+         "value": 0.0022,
+         "ci95": [
+          -0.0047,
+          0.0097
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 870,
+        "a": {
+         "value": 0.031,
+         "n": 870,
+         "events": 27.0,
+         "ci95": [
+          0.0201,
+          0.0431
+         ]
+        },
+        "b": {
+         "value": 0.0402,
+         "n": 870,
+         "events": 35.0,
+         "ci95": [
+          0.0275,
+          0.0537
+         ]
+        },
+        "difference": {
+         "value": 0.0092,
+         "ci95": [
+          0.0034,
+          0.0161
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 919,
+        "a": {
+         "value": 0.0577,
+         "n": 919,
+         "events": 53.0,
+         "ci95": [
+          0.0431,
+          0.073
+         ]
+        },
+        "b": {
+         "value": 0.0707,
+         "n": 919,
+         "events": 65.0,
+         "ci95": [
+          0.0543,
+          0.0879
+         ]
+        },
+        "difference": {
+         "value": 0.0131,
+         "ci95": [
+          0.0064,
+          0.0209
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 941,
+        "a": {
+         "value": 0.0319,
+         "n": 941,
+         "events": 30.0,
+         "ci95": [
+          0.0214,
+          0.0434
+         ]
+        },
+        "b": {
+         "value": 0.0393,
+         "n": 941,
+         "events": 37.0,
+         "ci95": [
+          0.0278,
+          0.0522
+         ]
+        },
+        "difference": {
+         "value": 0.0074,
+         "ci95": [
+          0.0022,
+          0.0133
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 775,
+        "a": {
+         "value": 0.0645,
+         "n": 775,
+         "events": 50.0,
+         "ci95": [
+          0.0475,
+          0.0823
+         ]
+        },
+        "b": {
+         "value": 0.08,
+         "n": 775,
+         "events": 62.0,
+         "ci95": [
+          0.0612,
+          0.0997
+         ]
+        },
+        "difference": {
+         "value": 0.0155,
+         "ci95": [
+          0.0076,
+          0.0247
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 1212,
+        "a": {
+         "value": 0.0206,
+         "n": 1212,
+         "events": 25.0,
+         "ci95": [
+          0.013,
+          0.0289
+         ]
+        },
+        "b": {
+         "value": 0.0264,
+         "n": 1212,
+         "events": 32.0,
+         "ci95": [
+          0.0177,
+          0.0356
+         ]
+        },
+        "difference": {
+         "value": 0.0058,
+         "ci95": [
+          0.0017,
+          0.0105
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V1": {
+     "R1|P-base": {
+      "verdict": "not_confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 304,
+        "a": {
+         "value": 0.0164,
+         "n": 304,
+         "events": 5.0,
+         "ci95": [
+          0.0033,
+          0.0322
+         ]
+        },
+        "b": {
+         "value": 0.0164,
+         "n": 304,
+         "events": 5.0,
+         "ci95": [
+          0.0033,
+          0.0322
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 324,
+        "a": {
+         "value": 0.034,
+         "n": 324,
+         "events": 11.0,
+         "ci95": [
+          0.0156,
+          0.0546
+         ]
+        },
+        "b": {
+         "value": 0.037,
+         "n": 324,
+         "events": 12.0,
+         "ci95": [
+          0.0179,
+          0.0586
+         ]
+        },
+        "difference": {
+         "value": 0.0031,
+         "ci95": [
+          0.0,
+          0.0099
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 321,
+        "a": {
+         "value": 0.0093,
+         "n": 321,
+         "events": 3.0,
+         "ci95": [
+          0.0,
+          0.0214
+         ]
+        },
+        "b": {
+         "value": 0.0093,
+         "n": 321,
+         "events": 3.0,
+         "ci95": [
+          0.0,
+          0.0214
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mbert_tydiqa": {
+        "questions": 279,
+        "a": {
+         "value": 0.0287,
+         "n": 279,
+         "events": 8.0,
+         "ci95": [
+          0.0107,
+          0.0496
+         ]
+        },
+        "b": {
+         "value": 0.0358,
+         "n": 279,
+         "events": 10.0,
+         "ci95": [
+          0.015,
+          0.059
+         ]
+        },
+        "difference": {
+         "value": 0.0072,
+         "ci95": [
+          0.0,
+          0.0184
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 449,
+        "a": {
+         "value": 0.0134,
+         "n": 449,
+         "events": 6.0,
+         "ci95": [
+          0.0043,
+          0.0253
+         ]
+        },
+        "b": {
+         "value": 0.0156,
+         "n": 449,
+         "events": 7.0,
+         "ci95": [
+          0.0047,
+          0.0279
+         ]
+        },
+        "difference": {
+         "value": 0.0022,
+         "ci95": [
+          -0.0047,
+          0.0097
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 870,
+        "a": {
+         "value": 0.0195,
+         "n": 870,
+         "events": 17.0,
+         "ci95": [
+          0.0107,
+          0.0291
+         ]
+        },
+        "b": {
+         "value": 0.0276,
+         "n": 870,
+         "events": 24.0,
+         "ci95": [
+          0.0172,
+          0.0389
+         ]
+        },
+        "difference": {
+         "value": 0.008,
+         "ci95": [
+          0.0024,
+          0.0146
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 919,
+        "a": {
+         "value": 0.0348,
+         "n": 919,
+         "events": 32.0,
+         "ci95": [
+          0.0238,
+          0.047
+         ]
+        },
+        "b": {
+         "value": 0.0403,
+         "n": 919,
+         "events": 37.0,
+         "ci95": [
+          0.0283,
+          0.0534
+         ]
+        },
+        "difference": {
+         "value": 0.0054,
+         "ci95": [
+          0.0011,
+          0.0109
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 941,
+        "a": {
+         "value": 0.0159,
+         "n": 941,
+         "events": 15.0,
+         "ci95": [
+          0.0085,
+          0.0243
+         ]
+        },
+        "b": {
+         "value": 0.0223,
+         "n": 941,
+         "events": 21.0,
+         "ci95": [
+          0.0136,
+          0.0322
+         ]
+        },
+        "difference": {
+         "value": 0.0064,
+         "ci95": [
+          0.0021,
+          0.0119
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 775,
+        "a": {
+         "value": 0.0555,
+         "n": 775,
+         "events": 43.0,
+         "ci95": [
+          0.04,
+          0.072
+         ]
+        },
+        "b": {
+         "value": 0.0658,
+         "n": 775,
+         "events": 51.0,
+         "ci95": [
+          0.0488,
+          0.0834
+         ]
+        },
+        "difference": {
+         "value": 0.0103,
+         "ci95": [
+          0.0038,
+          0.0179
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 1212,
+        "a": {
+         "value": 0.014,
+         "n": 1212,
+         "events": 17.0,
+         "ci95": [
+          0.0077,
+          0.021
+         ]
+        },
+        "b": {
+         "value": 0.019,
+         "n": 1212,
+         "events": 23.0,
+         "ci95": [
+          0.0117,
+          0.027
+         ]
+        },
+        "difference": {
+         "value": 0.005,
+         "ci95": [
+          0.0016,
+          0.0093
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V6": {
+     "R1|P-base": {
+      "verdict": "not_confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 304,
+        "a": {
+         "value": 0.0164,
+         "n": 304,
+         "events": 5.0,
+         "ci95": [
+          0.0033,
+          0.0322
+         ]
+        },
+        "b": {
+         "value": 0.0164,
+         "n": 304,
+         "events": 5.0,
+         "ci95": [
+          0.0033,
+          0.0322
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 324,
+        "a": {
+         "value": 0.0309,
+         "n": 324,
+         "events": 10.0,
+         "ci95": [
+          0.0131,
+          0.0508
+         ]
+        },
+        "b": {
+         "value": 0.0309,
+         "n": 324,
+         "events": 10.0,
+         "ci95": [
+          0.0131,
+          0.0508
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 321,
+        "a": {
+         "value": 0.0062,
+         "n": 321,
+         "events": 2.0,
+         "ci95": [
+          0.0,
+          0.0162
+         ]
+        },
+        "b": {
+         "value": 0.0062,
+         "n": 321,
+         "events": 2.0,
+         "ci95": [
+          0.0,
+          0.0162
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mbert_tydiqa": {
+        "questions": 279,
+        "a": {
+         "value": 0.0215,
+         "n": 279,
+         "events": 6.0,
+         "ci95": [
+          0.0068,
+          0.0399
+         ]
+        },
+        "b": {
+         "value": 0.0287,
+         "n": 279,
+         "events": 8.0,
+         "ci95": [
+          0.0107,
+          0.0496
+         ]
+        },
+        "difference": {
+         "value": 0.0072,
+         "ci95": [
+          0.0,
+          0.0184
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 449,
+        "a": {
+         "value": 0.0045,
+         "n": 449,
+         "events": 2.0,
+         "ci95": [
+          0.0,
+          0.0115
+         ]
+        },
+        "b": {
+         "value": 0.0067,
+         "n": 449,
+         "events": 3.0,
+         "ci95": [
+          0.0,
+          0.0152
+         ]
+        },
+        "difference": {
+         "value": 0.0022,
+         "ci95": [
+          -0.0047,
+          0.0097
+         ]
+        },
+        "verdict": "few_events"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 870,
+        "a": {
+         "value": 0.0184,
+         "n": 870,
+         "events": 16.0,
+         "ci95": [
+          0.01,
+          0.0277
+         ]
+        },
+        "b": {
+         "value": 0.0241,
+         "n": 870,
+         "events": 21.0,
+         "ci95": [
+          0.0144,
+          0.0348
+         ]
+        },
+        "difference": {
+         "value": 0.0057,
+         "ci95": [
+          0.0012,
+          0.0114
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 919,
+        "a": {
+         "value": 0.0305,
+         "n": 919,
+         "events": 28.0,
+         "ci95": [
+          0.0201,
+          0.042
+         ]
+        },
+        "b": {
+         "value": 0.037,
+         "n": 919,
+         "events": 34.0,
+         "ci95": [
+          0.0256,
+          0.0497
+         ]
+        },
+        "difference": {
+         "value": 0.0065,
+         "ci95": [
+          0.0021,
+          0.0123
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 941,
+        "a": {
+         "value": 0.0138,
+         "n": 941,
+         "events": 13.0,
+         "ci95": [
+          0.0071,
+          0.0216
+         ]
+        },
+        "b": {
+         "value": 0.0202,
+         "n": 941,
+         "events": 19.0,
+         "ci95": [
+          0.0119,
+          0.0297
+         ]
+        },
+        "difference": {
+         "value": 0.0064,
+         "ci95": [
+          0.0021,
+          0.0119
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 775,
+        "a": {
+         "value": 0.04,
+         "n": 775,
+         "events": 31.0,
+         "ci95": [
+          0.0267,
+          0.0543
+         ]
+        },
+        "b": {
+         "value": 0.0516,
+         "n": 775,
+         "events": 40.0,
+         "ci95": [
+          0.0367,
+          0.0675
+         ]
+        },
+        "difference": {
+         "value": 0.0116,
+         "ci95": [
+          0.0049,
+          0.0196
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 1212,
+        "a": {
+         "value": 0.0074,
+         "n": 1212,
+         "events": 9.0,
+         "ci95": [
+          0.0032,
+          0.0126
+         ]
+        },
+        "b": {
+         "value": 0.0132,
+         "n": 1212,
+         "events": 16.0,
+         "ci95": [
+          0.0072,
+          0.0199
+         ]
+        },
+        "difference": {
+         "value": 0.0058,
+         "ci95": [
+          0.0017,
+          0.0105
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    }
+   },
+   "c6": {
+    "V0": {
+     "R1|P-base": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 80,
+        "transfers": 12,
+        "transfer_share": {
+         "value": 0.15,
+         "ci95": [
+          0.0411,
+          0.2738
+         ]
+        },
+        "baseline_share": 0.0115,
+        "difference": {
+         "value": 0.1385,
+         "ci95": [
+          0.0327,
+          0.2586
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 71,
+        "transfers": 17,
+        "transfer_share": {
+         "value": 0.2394,
+         "ci95": [
+          0.1087,
+          0.3766
+         ]
+        },
+        "baseline_share": 0.0269,
+        "difference": {
+         "value": 0.2125,
+         "ci95": [
+          0.0852,
+          0.3453
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 86,
+        "transfers": 9,
+        "transfer_share": {
+         "value": 0.1047,
+         "ci95": [
+          0.0238,
+          0.1961
+         ]
+        },
+        "baseline_share": 0.0105,
+        "difference": {
+         "value": 0.0942,
+         "ci95": [
+          0.0158,
+          0.1824
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 46,
+        "transfers": 11,
+        "transfer_share": {
+         "value": 0.2391,
+         "ci95": [
+          0.0882,
+          0.4131
+         ]
+        },
+        "baseline_share": 0.017,
+        "difference": {
+         "value": 0.2221,
+         "ci95": [
+          0.0741,
+          0.3932
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 109,
+        "transfers": 9,
+        "transfer_share": {
+         "value": 0.0826,
+         "ci95": [
+          0.0101,
+          0.1702
+         ]
+        },
+        "baseline_share": 0.0066,
+        "difference": {
+         "value": 0.076,
+         "ci95": [
+          0.0049,
+          0.162
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 236,
+        "transfers": 43,
+        "transfer_share": {
+         "value": 0.1822,
+         "ci95": [
+          0.1022,
+          0.2717
+         ]
+        },
+        "baseline_share": 0.013,
+        "difference": {
+         "value": 0.1692,
+         "ci95": [
+          0.0916,
+          0.2571
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 215,
+        "transfers": 50,
+        "transfer_share": {
+         "value": 0.2326,
+         "ci95": [
+          0.1489,
+          0.3239
+         ]
+        },
+        "baseline_share": 0.0253,
+        "difference": {
+         "value": 0.2072,
+         "ci95": [
+          0.1253,
+          0.2976
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 250,
+        "transfers": 39,
+        "transfer_share": {
+         "value": 0.156,
+         "ci95": [
+          0.0893,
+          0.2314
+         ]
+        },
+        "baseline_share": 0.0111,
+        "difference": {
+         "value": 0.1449,
+         "ci95": [
+          0.0802,
+          0.2186
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 156,
+        "transfers": 36,
+        "transfer_share": {
+         "value": 0.2308,
+         "ci95": [
+          0.1295,
+          0.3525
+         ]
+        },
+        "baseline_share": 0.025,
+        "difference": {
+         "value": 0.2058,
+         "ci95": [
+          0.1072,
+          0.3261
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 320,
+        "transfers": 46,
+        "transfer_share": {
+         "value": 0.1437,
+         "ci95": [
+          0.0826,
+          0.2112
+         ]
+        },
+        "baseline_share": 0.0083,
+        "difference": {
+         "value": 0.1354,
+         "ci95": [
+          0.0761,
+          0.2016
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V1": {
+     "R1|P-base": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 80,
+        "transfers": 9,
+        "transfer_share": {
+         "value": 0.1125,
+         "ci95": [
+          0.0241,
+          0.2195
+         ]
+        },
+        "baseline_share": 0.0087,
+        "difference": {
+         "value": 0.1038,
+         "ci95": [
+          0.0175,
+          0.2084
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 71,
+        "transfers": 9,
+        "transfer_share": {
+         "value": 0.1268,
+         "ci95": [
+          0.0333,
+          0.2338
+         ]
+        },
+        "baseline_share": 0.0124,
+        "difference": {
+         "value": 0.1143,
+         "ci95": [
+          0.0228,
+          0.2202
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 86,
+        "transfers": 2,
+        "transfer_share": {
+         "value": 0.0233,
+         "ci95": [
+          0.0,
+          0.0734
+         ]
+        },
+        "baseline_share": 0.0035,
+        "difference": {
+         "value": 0.0198,
+         "ci95": [
+          -0.0047,
+          0.0663
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mbert_tydiqa": {
+        "pairs": 46,
+        "transfers": 10,
+        "transfer_share": {
+         "value": 0.2174,
+         "ci95": [
+          0.0714,
+          0.3878
+         ]
+        },
+        "baseline_share": 0.0147,
+        "difference": {
+         "value": 0.2027,
+         "ci95": [
+          0.0602,
+          0.3686
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 109,
+        "transfers": 9,
+        "transfer_share": {
+         "value": 0.0826,
+         "ci95": [
+          0.0101,
+          0.1702
+         ]
+        },
+        "baseline_share": 0.0047,
+        "difference": {
+         "value": 0.0779,
+         "ci95": [
+          0.0066,
+          0.164
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 236,
+        "transfers": 34,
+        "transfer_share": {
+         "value": 0.1441,
+         "ci95": [
+          0.0714,
+          0.2281
+         ]
+        },
+        "baseline_share": 0.0083,
+        "difference": {
+         "value": 0.1357,
+         "ci95": [
+          0.0648,
+          0.2177
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 215,
+        "transfers": 36,
+        "transfer_share": {
+         "value": 0.1674,
+         "ci95": [
+          0.0928,
+          0.2511
+         ]
+        },
+        "baseline_share": 0.0129,
+        "difference": {
+         "value": 0.1545,
+         "ci95": [
+          0.0809,
+          0.2374
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 250,
+        "transfers": 26,
+        "transfer_share": {
+         "value": 0.104,
+         "ci95": [
+          0.0476,
+          0.1719
+         ]
+        },
+        "baseline_share": 0.0057,
+        "difference": {
+         "value": 0.0983,
+         "ci95": [
+          0.0432,
+          0.1651
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 156,
+        "transfers": 33,
+        "transfer_share": {
+         "value": 0.2115,
+         "ci95": [
+          0.113,
+          0.3307
+         ]
+        },
+        "baseline_share": 0.0219,
+        "difference": {
+         "value": 0.1896,
+         "ci95": [
+          0.0938,
+          0.3077
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 320,
+        "transfers": 37,
+        "transfer_share": {
+         "value": 0.1156,
+         "ci95": [
+          0.0572,
+          0.1821
+         ]
+        },
+        "baseline_share": 0.0058,
+        "difference": {
+         "value": 0.1098,
+         "ci95": [
+          0.053,
+          0.1747
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V6": {
+     "R1|P-base": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 80,
+        "transfers": 9,
+        "transfer_share": {
+         "value": 0.1125,
+         "ci95": [
+          0.0241,
+          0.2195
+         ]
+        },
+        "baseline_share": 0.0082,
+        "difference": {
+         "value": 0.1043,
+         "ci95": [
+          0.018,
+          0.209
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 71,
+        "transfers": 9,
+        "transfer_share": {
+         "value": 0.1268,
+         "ci95": [
+          0.0333,
+          0.2338
+         ]
+        },
+        "baseline_share": 0.0118,
+        "difference": {
+         "value": 0.115,
+         "ci95": [
+          0.0234,
+          0.2206
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 86,
+        "transfers": 2,
+        "transfer_share": {
+         "value": 0.0233,
+         "ci95": [
+          0.0,
+          0.0734
+         ]
+        },
+        "baseline_share": 0.0025,
+        "difference": {
+         "value": 0.0208,
+         "ci95": [
+          -0.0028,
+          0.0673
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mbert_tydiqa": {
+        "pairs": 46,
+        "transfers": 9,
+        "transfer_share": {
+         "value": 0.1957,
+         "ci95": [
+          0.05,
+          0.3636
+         ]
+        },
+        "baseline_share": 0.0116,
+        "difference": {
+         "value": 0.184,
+         "ci95": [
+          0.0429,
+          0.3489
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 109,
+        "transfers": 6,
+        "transfer_share": {
+         "value": 0.055,
+         "ci95": [
+          0.0,
+          0.1374
+         ]
+        },
+        "baseline_share": 0.0023,
+        "difference": {
+         "value": 0.0527,
+         "ci95": [
+          -0.0025,
+          0.1337
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 236,
+        "transfers": 33,
+        "transfer_share": {
+         "value": 0.1398,
+         "ci95": [
+          0.0675,
+          0.2227
+         ]
+        },
+        "baseline_share": 0.0078,
+        "difference": {
+         "value": 0.132,
+         "ci95": [
+          0.0619,
+          0.2132
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 215,
+        "transfers": 33,
+        "transfer_share": {
+         "value": 0.1535,
+         "ci95": [
+          0.085,
+          0.2308
+         ]
+        },
+        "baseline_share": 0.0119,
+        "difference": {
+         "value": 0.1416,
+         "ci95": [
+          0.0743,
+          0.2174
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 250,
+        "transfers": 25,
+        "transfer_share": {
+         "value": 0.1,
+         "ci95": [
+          0.0438,
+          0.168
+         ]
+        },
+        "baseline_share": 0.0047,
+        "difference": {
+         "value": 0.0953,
+         "ci95": [
+          0.04,
+          0.1618
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 156,
+        "transfers": 29,
+        "transfer_share": {
+         "value": 0.1859,
+         "ci95": [
+          0.0904,
+          0.3013
+         ]
+        },
+        "baseline_share": 0.0156,
+        "difference": {
+         "value": 0.1703,
+         "ci95": [
+          0.0781,
+          0.2847
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 320,
+        "transfers": 27,
+        "transfer_share": {
+         "value": 0.0844,
+         "ci95": [
+          0.0328,
+          0.1452
+         ]
+        },
+        "baseline_share": 0.0032,
+        "difference": {
+         "value": 0.0811,
+         "ci95": [
+          0.0309,
+          0.1406
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    }
+   },
+   "chains": {
+    "minimal": {
+     "chains": 385,
+     "observations": 456,
+     "V0": {
+      "observations": 456,
+      "chains": 385
+     },
+     "V1": {
+      "observations": 314,
+      "chains": 263
+     },
+     "V6": {
+      "observations": 248,
+      "chains": 207
+     }
+    },
+    "confirmed": {
+     "chains": 155,
+     "observations": 565,
+     "small_drops": 230,
+     "date_pattern": 77,
+     "small_drops_boundary_shift": 224,
+     "V0": {
+      "observations": 565,
+      "chains": 155,
+      "interaction_fully_checked": 41
+     },
+     "V1": {
+      "observations": 335,
+      "chains": 102,
+      "interaction_fully_checked": 25
+     },
+     "V6": {
+      "observations": 264,
+      "chains": 81,
+      "interaction_fully_checked": 22
+     }
+    }
+   }
+  },
+  "xquad_ru": {
+   "s2_violations": {
+    "mbert_squad1": {
+     "R1|P-base": {
+      "V0": 185,
+      "V1": 24,
+      "V6": 24,
+      "small_drops": 161,
+      "date_pattern": 3,
+      "boundary_shift": 164,
+      "small_drops_boundary_shift": 161
+     },
+     "R1|P-strict": {
+      "V0": 187,
+      "V1": 21,
+      "V6": 21,
+      "small_drops": 166,
+      "date_pattern": 3,
+      "boundary_shift": 168,
+      "small_drops_boundary_shift": 166
+     },
+     "R1|P-wide": {
+      "V0": 377,
+      "V1": 154,
+      "V6": 134,
+      "small_drops": 223,
+      "date_pattern": 6,
+      "boundary_shift": 275,
+      "small_drops_boundary_shift": 222
+     },
+     "R2|P-base": {
+      "V0": 220,
+      "V1": 40,
+      "V6": 30,
+      "small_drops": 180,
+      "date_pattern": 4,
+      "boundary_shift": 193,
+      "small_drops_boundary_shift": 180
+     },
+     "R2|P-strict": {
+      "V0": 201,
+      "V1": 37,
+      "V6": 27,
+      "small_drops": 164,
+      "date_pattern": 3,
+      "boundary_shift": 176,
+      "small_drops_boundary_shift": 164
+     },
+     "R2|P-wide": {
+      "V0": 437,
+      "V1": 211,
+      "V6": 172,
+      "small_drops": 226,
+      "date_pattern": 11,
+      "boundary_shift": 303,
+      "small_drops_boundary_shift": 220
+     }
+    },
+    "xlmr_large_squad2": {
+     "R1|P-base": {
+      "V0": 36,
+      "V1": 20,
+      "V6": 19,
+      "small_drops": 16,
+      "date_pattern": 0,
+      "boundary_shift": 18,
+      "small_drops_boundary_shift": 16
+     },
+     "R1|P-strict": {
+      "V0": 13,
+      "V1": 13,
+      "V6": 12,
+      "small_drops": 0,
+      "date_pattern": 0,
+      "boundary_shift": 1,
+      "small_drops_boundary_shift": 0
+     },
+     "R1|P-wide": {
+      "V0": 180,
+      "V1": 151,
+      "V6": 133,
+      "small_drops": 29,
+      "date_pattern": 0,
+      "boundary_shift": 64,
+      "small_drops_boundary_shift": 29
+     },
+     "R2|P-base": {
+      "V0": 57,
+      "V1": 25,
+      "V6": 24,
+      "small_drops": 32,
+      "date_pattern": 0,
+      "boundary_shift": 34,
+      "small_drops_boundary_shift": 32
+     },
+     "R2|P-strict": {
+      "V0": 16,
+      "V1": 15,
+      "V6": 14,
+      "small_drops": 1,
+      "date_pattern": 0,
+      "boundary_shift": 2,
+      "small_drops_boundary_shift": 1
+     },
+     "R2|P-wide": {
+      "V0": 295,
+      "V1": 258,
+      "V6": 233,
+      "small_drops": 37,
+      "date_pattern": 0,
+      "boundary_shift": 91,
+      "small_drops_boundary_shift": 37
+     }
+    },
+    "mdeberta_squad2": {
+     "R1|P-base": {
+      "V0": 39,
+      "V1": 17,
+      "V6": 17,
+      "small_drops": 22,
+      "date_pattern": 7,
+      "boundary_shift": 24,
+      "small_drops_boundary_shift": 22
+     },
+     "R1|P-strict": {
+      "V0": 31,
+      "V1": 16,
+      "V6": 16,
+      "small_drops": 15,
+      "date_pattern": 0,
+      "boundary_shift": 17,
+      "small_drops_boundary_shift": 15
+     },
+     "R1|P-wide": {
+      "V0": 134,
+      "V1": 74,
+      "V6": 60,
+      "small_drops": 60,
+      "date_pattern": 7,
+      "boundary_shift": 79,
+      "small_drops_boundary_shift": 60
+     },
+     "R2|P-base": {
+      "V0": 53,
+      "V1": 17,
+      "V6": 17,
+      "small_drops": 36,
+      "date_pattern": 16,
+      "boundary_shift": 38,
+      "small_drops_boundary_shift": 36
+     },
+     "R2|P-strict": {
+      "V0": 47,
+      "V1": 16,
+      "V6": 16,
+      "small_drops": 31,
+      "date_pattern": 16,
+      "boundary_shift": 33,
+      "small_drops_boundary_shift": 31
+     },
+     "R2|P-wide": {
+      "V0": 271,
+      "V1": 184,
+      "V6": 151,
+      "small_drops": 87,
+      "date_pattern": 11,
+      "boundary_shift": 127,
+      "small_drops_boundary_shift": 87
+     }
+    },
+    "xlmr_large_sberquad": {
+     "R1|P-base": {
+      "V0": 21,
+      "V1": 13,
+      "V6": 13,
+      "small_drops": 8,
+      "date_pattern": 0,
+      "boundary_shift": 19,
+      "small_drops_boundary_shift": 8
+     },
+     "R1|P-strict": {
+      "V0": 21,
+      "V1": 13,
+      "V6": 13,
+      "small_drops": 8,
+      "date_pattern": 0,
+      "boundary_shift": 19,
+      "small_drops_boundary_shift": 8
+     },
+     "R1|P-wide": {
+      "V0": 134,
+      "V1": 108,
+      "V6": 96,
+      "small_drops": 26,
+      "date_pattern": 0,
+      "boundary_shift": 80,
+      "small_drops_boundary_shift": 26
+     },
+     "R2|P-base": {
+      "V0": 38,
+      "V1": 28,
+      "V6": 26,
+      "small_drops": 10,
+      "date_pattern": 0,
+      "boundary_shift": 36,
+      "small_drops_boundary_shift": 10
+     },
+     "R2|P-strict": {
+      "V0": 38,
+      "V1": 28,
+      "V6": 26,
+      "small_drops": 10,
+      "date_pattern": 0,
+      "boundary_shift": 36,
+      "small_drops_boundary_shift": 10
+     },
+     "R2|P-wide": {
+      "V0": 232,
+      "V1": 176,
+      "V6": 161,
+      "small_drops": 56,
+      "date_pattern": 0,
+      "boundary_shift": 134,
+      "small_drops_boundary_shift": 53
+     }
+    },
+    "mdeberta_ctrl": {
+     "R1|P-base": {
+      "V0": 55,
+      "V1": 42,
+      "V6": 42,
+      "small_drops": 13,
+      "date_pattern": 0,
+      "boundary_shift": 21,
+      "small_drops_boundary_shift": 13
+     },
+     "R1|P-strict": {
+      "V0": 50,
+      "V1": 40,
+      "V6": 40,
+      "small_drops": 10,
+      "date_pattern": 0,
+      "boundary_shift": 16,
+      "small_drops_boundary_shift": 10
+     },
+     "R1|P-wide": {
+      "V0": 194,
+      "V1": 153,
+      "V6": 111,
+      "small_drops": 41,
+      "date_pattern": 9,
+      "boundary_shift": 155,
+      "small_drops_boundary_shift": 41
+     },
+     "R2|P-base": {
+      "V0": 62,
+      "V1": 46,
+      "V6": 46,
+      "small_drops": 16,
+      "date_pattern": 0,
+      "boundary_shift": 29,
+      "small_drops_boundary_shift": 16
+     },
+     "R2|P-strict": {
+      "V0": 57,
+      "V1": 44,
+      "V6": 44,
+      "small_drops": 13,
+      "date_pattern": 0,
+      "boundary_shift": 24,
+      "small_drops_boundary_shift": 13
+     },
+     "R2|P-wide": {
+      "V0": 305,
+      "V1": 199,
+      "V6": 148,
+      "small_drops": 106,
+      "date_pattern": 24,
+      "boundary_shift": 245,
+      "small_drops_boundary_shift": 106
+     }
+    }
+   },
+   "c1": {
+    "V0": {
+     "R1|P-base": {
+      "verdict": "not_confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 232,
+        "a": {
+         "value": 0.0431,
+         "n": 232,
+         "events": 10.0,
+         "ci95": [
+          0.0177,
+          0.0714
+         ]
+        },
+        "b": {
+         "value": 0.0474,
+         "n": 232,
+         "events": 11.0,
+         "ci95": [
+          0.0207,
+          0.0769
+         ]
+        },
+        "difference": {
+         "value": 0.0043,
+         "ci95": [
+          0.0,
+          0.0145
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 234,
+        "a": {
+         "value": 0.0171,
+         "n": 234,
+         "events": 4.0,
+         "ci95": [
+          0.0038,
+          0.0356
+         ]
+        },
+        "b": {
+         "value": 0.0214,
+         "n": 234,
+         "events": 5.0,
+         "ci95": [
+          0.0044,
+          0.0423
+         ]
+        },
+        "difference": {
+         "value": 0.0043,
+         "ci95": [
+          0.0,
+          0.0144
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mdeberta_squad2": {
+        "questions": 229,
+        "a": {
+         "value": 0.0131,
+         "n": 229,
+         "events": 3.0,
+         "ci95": [
+          0.0,
+          0.0304
+         ]
+        },
+        "b": {
+         "value": 0.0131,
+         "n": 229,
+         "events": 3.0,
+         "ci95": [
+          0.0,
+          0.0304
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "xlmr_large_sberquad": {
+        "questions": 219,
+        "a": {
+         "value": 0.032,
+         "n": 219,
+         "events": 7.0,
+         "ci95": [
+          0.0105,
+          0.0544
+         ]
+        },
+        "b": {
+         "value": 0.032,
+         "n": 219,
+         "events": 7.0,
+         "ci95": [
+          0.0105,
+          0.0544
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 212,
+        "a": {
+         "value": 0.0283,
+         "n": 212,
+         "events": 6.0,
+         "ci95": [
+          0.0089,
+          0.0526
+         ]
+        },
+        "b": {
+         "value": 0.0425,
+         "n": 212,
+         "events": 9.0,
+         "ci95": [
+          0.0162,
+          0.0748
+         ]
+        },
+        "difference": {
+         "value": 0.0142,
+         "ci95": [
+          0.0,
+          0.0317
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 504,
+        "a": {
+         "value": 0.0575,
+         "n": 504,
+         "events": 29.0,
+         "ci95": [
+          0.0384,
+          0.0787
+         ]
+        },
+        "b": {
+         "value": 0.0754,
+         "n": 504,
+         "events": 38.0,
+         "ci95": [
+          0.0539,
+          0.0987
+         ]
+        },
+        "difference": {
+         "value": 0.0179,
+         "ci95": [
+          0.0076,
+          0.0297
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 520,
+        "a": {
+         "value": 0.05,
+         "n": 520,
+         "events": 26.0,
+         "ci95": [
+          0.0308,
+          0.072
+         ]
+        },
+        "b": {
+         "value": 0.0596,
+         "n": 520,
+         "events": 31.0,
+         "ci95": [
+          0.0391,
+          0.0828
+         ]
+        },
+        "difference": {
+         "value": 0.0096,
+         "ci95": [
+          0.002,
+          0.0188
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 490,
+        "a": {
+         "value": 0.049,
+         "n": 490,
+         "events": 24.0,
+         "ci95": [
+          0.0314,
+          0.0676
+         ]
+        },
+        "b": {
+         "value": 0.0653,
+         "n": 490,
+         "events": 32.0,
+         "ci95": [
+          0.0418,
+          0.0905
+         ]
+        },
+        "difference": {
+         "value": 0.0163,
+         "ci95": [
+          0.0042,
+          0.031
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_sberquad": {
+        "questions": 488,
+        "a": {
+         "value": 0.041,
+         "n": 488,
+         "events": 20.0,
+         "ci95": [
+          0.0239,
+          0.0591
+         ]
+        },
+        "b": {
+         "value": 0.0512,
+         "n": 488,
+         "events": 25.0,
+         "ci95": [
+          0.0327,
+          0.0707
+         ]
+        },
+        "difference": {
+         "value": 0.0102,
+         "ci95": [
+          0.0021,
+          0.0196
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 459,
+        "a": {
+         "value": 0.0436,
+         "n": 459,
+         "events": 20.0,
+         "ci95": [
+          0.0241,
+          0.0664
+         ]
+        },
+        "b": {
+         "value": 0.0545,
+         "n": 459,
+         "events": 25.0,
+         "ci95": [
+          0.0338,
+          0.0786
+         ]
+        },
+        "difference": {
+         "value": 0.0109,
+         "ci95": [
+          0.0023,
+          0.0211
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V1": {
+     "R1|P-base": {
+      "verdict": "not_confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 232,
+        "a": {
+         "value": 0.0216,
+         "n": 232,
+         "events": 5.0,
+         "ci95": [
+          0.0047,
+          0.0398
+         ]
+        },
+        "b": {
+         "value": 0.0259,
+         "n": 232,
+         "events": 6.0,
+         "ci95": [
+          0.0083,
+          0.046
+         ]
+        },
+        "difference": {
+         "value": 0.0043,
+         "ci95": [
+          0.0,
+          0.0145
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 234,
+        "a": {
+         "value": 0.0128,
+         "n": 234,
+         "events": 3.0,
+         "ci95": [
+          0.0,
+          0.0288
+         ]
+        },
+        "b": {
+         "value": 0.0171,
+         "n": 234,
+         "events": 4.0,
+         "ci95": [
+          0.0038,
+          0.0359
+         ]
+        },
+        "difference": {
+         "value": 0.0043,
+         "ci95": [
+          0.0,
+          0.0144
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mdeberta_squad2": {
+        "questions": 229,
+        "a": {
+         "value": 0.0087,
+         "n": 229,
+         "events": 2.0,
+         "ci95": [
+          0.0,
+          0.0235
+         ]
+        },
+        "b": {
+         "value": 0.0087,
+         "n": 229,
+         "events": 2.0,
+         "ci95": [
+          0.0,
+          0.0235
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "xlmr_large_sberquad": {
+        "questions": 219,
+        "a": {
+         "value": 0.0183,
+         "n": 219,
+         "events": 4.0,
+         "ci95": [
+          0.0041,
+          0.0369
+         ]
+        },
+        "b": {
+         "value": 0.0183,
+         "n": 219,
+         "events": 4.0,
+         "ci95": [
+          0.0041,
+          0.0369
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mdeberta_ctrl": {
+        "questions": 212,
+        "a": {
+         "value": 0.0236,
+         "n": 212,
+         "events": 5.0,
+         "ci95": [
+          0.005,
+          0.0465
+         ]
+        },
+        "b": {
+         "value": 0.033,
+         "n": 212,
+         "events": 7.0,
+         "ci95": [
+          0.0115,
+          0.0588
+         ]
+        },
+        "difference": {
+         "value": 0.0094,
+         "ci95": [
+          0.0,
+          0.0239
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 504,
+        "a": {
+         "value": 0.0337,
+         "n": 504,
+         "events": 17.0,
+         "ci95": [
+          0.0195,
+          0.0495
+         ]
+        },
+        "b": {
+         "value": 0.0516,
+         "n": 504,
+         "events": 26.0,
+         "ci95": [
+          0.0335,
+          0.0705
+         ]
+        },
+        "difference": {
+         "value": 0.0179,
+         "ci95": [
+          0.0077,
+          0.0299
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 520,
+        "a": {
+         "value": 0.0442,
+         "n": 520,
+         "events": 23.0,
+         "ci95": [
+          0.0259,
+          0.066
+         ]
+        },
+        "b": {
+         "value": 0.0519,
+         "n": 520,
+         "events": 27.0,
+         "ci95": [
+          0.0323,
+          0.0747
+         ]
+        },
+        "difference": {
+         "value": 0.0077,
+         "ci95": [
+          0.0018,
+          0.0161
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 490,
+        "a": {
+         "value": 0.0388,
+         "n": 490,
+         "events": 19.0,
+         "ci95": [
+          0.0223,
+          0.0563
+         ]
+        },
+        "b": {
+         "value": 0.0531,
+         "n": 490,
+         "events": 26.0,
+         "ci95": [
+          0.0305,
+          0.0775
+         ]
+        },
+        "difference": {
+         "value": 0.0143,
+         "ci95": [
+          0.0023,
+          0.0285
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_sberquad": {
+        "questions": 488,
+        "a": {
+         "value": 0.0328,
+         "n": 488,
+         "events": 16.0,
+         "ci95": [
+          0.0171,
+          0.0504
+         ]
+        },
+        "b": {
+         "value": 0.041,
+         "n": 488,
+         "events": 20.0,
+         "ci95": [
+          0.0239,
+          0.0594
+         ]
+        },
+        "difference": {
+         "value": 0.0082,
+         "ci95": [
+          0.0019,
+          0.0168
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 459,
+        "a": {
+         "value": 0.0392,
+         "n": 459,
+         "events": 18.0,
+         "ci95": [
+          0.0201,
+          0.0615
+         ]
+        },
+        "b": {
+         "value": 0.0458,
+         "n": 459,
+         "events": 21.0,
+         "ci95": [
+          0.0257,
+          0.069
+         ]
+        },
+        "difference": {
+         "value": 0.0065,
+         "ci95": [
+          0.0,
+          0.0147
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     }
+    },
+    "V6": {
+     "R1|P-base": {
+      "verdict": "not_confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 232,
+        "a": {
+         "value": 0.0216,
+         "n": 232,
+         "events": 5.0,
+         "ci95": [
+          0.0047,
+          0.0398
+         ]
+        },
+        "b": {
+         "value": 0.0259,
+         "n": 232,
+         "events": 6.0,
+         "ci95": [
+          0.0083,
+          0.046
+         ]
+        },
+        "difference": {
+         "value": 0.0043,
+         "ci95": [
+          0.0,
+          0.0145
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 234,
+        "a": {
+         "value": 0.0128,
+         "n": 234,
+         "events": 3.0,
+         "ci95": [
+          0.0,
+          0.0288
+         ]
+        },
+        "b": {
+         "value": 0.0171,
+         "n": 234,
+         "events": 4.0,
+         "ci95": [
+          0.0038,
+          0.0359
+         ]
+        },
+        "difference": {
+         "value": 0.0043,
+         "ci95": [
+          0.0,
+          0.0144
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mdeberta_squad2": {
+        "questions": 229,
+        "a": {
+         "value": 0.0087,
+         "n": 229,
+         "events": 2.0,
+         "ci95": [
+          0.0,
+          0.0235
+         ]
+        },
+        "b": {
+         "value": 0.0087,
+         "n": 229,
+         "events": 2.0,
+         "ci95": [
+          0.0,
+          0.0235
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "xlmr_large_sberquad": {
+        "questions": 219,
+        "a": {
+         "value": 0.0183,
+         "n": 219,
+         "events": 4.0,
+         "ci95": [
+          0.0041,
+          0.0369
+         ]
+        },
+        "b": {
+         "value": 0.0183,
+         "n": 219,
+         "events": 4.0,
+         "ci95": [
+          0.0041,
+          0.0369
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mdeberta_ctrl": {
+        "questions": 212,
+        "a": {
+         "value": 0.0236,
+         "n": 212,
+         "events": 5.0,
+         "ci95": [
+          0.005,
+          0.0465
+         ]
+        },
+        "b": {
+         "value": 0.033,
+         "n": 212,
+         "events": 7.0,
+         "ci95": [
+          0.0115,
+          0.0588
+         ]
+        },
+        "difference": {
+         "value": 0.0094,
+         "ci95": [
+          0.0,
+          0.0239
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 504,
+        "a": {
+         "value": 0.0298,
+         "n": 504,
+         "events": 15.0,
+         "ci95": [
+          0.0164,
+          0.0447
+         ]
+        },
+        "b": {
+         "value": 0.0437,
+         "n": 504,
+         "events": 22.0,
+         "ci95": [
+          0.0269,
+          0.0614
+         ]
+        },
+        "difference": {
+         "value": 0.0139,
+         "ci95": [
+          0.0043,
+          0.0245
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 520,
+        "a": {
+         "value": 0.0385,
+         "n": 520,
+         "events": 20.0,
+         "ci95": [
+          0.0209,
+          0.0595
+         ]
+        },
+        "b": {
+         "value": 0.0462,
+         "n": 520,
+         "events": 24.0,
+         "ci95": [
+          0.0273,
+          0.068
+         ]
+        },
+        "difference": {
+         "value": 0.0077,
+         "ci95": [
+          0.0018,
+          0.0161
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 490,
+        "a": {
+         "value": 0.0347,
+         "n": 490,
+         "events": 17.0,
+         "ci95": [
+          0.0189,
+          0.0515
+         ]
+        },
+        "b": {
+         "value": 0.049,
+         "n": 490,
+         "events": 24.0,
+         "ci95": [
+          0.0268,
+          0.0734
+         ]
+        },
+        "difference": {
+         "value": 0.0143,
+         "ci95": [
+          0.0023,
+          0.0285
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_sberquad": {
+        "questions": 488,
+        "a": {
+         "value": 0.0307,
+         "n": 488,
+         "events": 15.0,
+         "ci95": [
+          0.0164,
+          0.0466
+         ]
+        },
+        "b": {
+         "value": 0.0369,
+         "n": 488,
+         "events": 18.0,
+         "ci95": [
+          0.0213,
+          0.0539
+         ]
+        },
+        "difference": {
+         "value": 0.0061,
+         "ci95": [
+          0.0,
+          0.0138
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 459,
+        "a": {
+         "value": 0.0283,
+         "n": 459,
+         "events": 13.0,
+         "ci95": [
+          0.0148,
+          0.0438
+         ]
+        },
+        "b": {
+         "value": 0.0349,
+         "n": 459,
+         "events": 16.0,
+         "ci95": [
+          0.02,
+          0.0517
+         ]
+        },
+        "difference": {
+         "value": 0.0065,
+         "ci95": [
+          0.0,
+          0.0147
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     }
+    }
+   },
+   "c6": {
+    "V0": {
+     "R1|P-base": {
+      "verdict": "not_confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 35,
+        "transfers": 6,
+        "transfer_share": {
+         "value": 0.1714,
+         "ci95": [
+          0.0244,
+          0.4074
+         ]
+        },
+        "baseline_share": 0.0331,
+        "difference": {
+         "value": 0.1383,
+         "ci95": [
+          -0.0108,
+          0.3726
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 43,
+        "transfers": 5,
+        "transfer_share": {
+         "value": 0.1163,
+         "ci95": [
+          0.0,
+          0.3
+         ]
+        },
+        "baseline_share": 0.0117,
+        "difference": {
+         "value": 0.1045,
+         "ci95": [
+          -0.0071,
+          0.2838
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 42,
+        "transfers": 2,
+        "transfer_share": {
+         "value": 0.0476,
+         "ci95": [
+          0.0,
+          0.1429
+         ]
+        },
+        "baseline_share": 0.0117,
+        "difference": {
+         "value": 0.036,
+         "ci95": [
+          -0.0188,
+          0.1324
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "xlmr_large_sberquad": {
+        "pairs": 32,
+        "transfers": 3,
+        "transfer_share": {
+         "value": 0.0938,
+         "ci95": [
+          0.0,
+          0.2
+         ]
+        },
+        "baseline_share": 0.0093,
+        "difference": {
+         "value": 0.0845,
+         "ci95": [
+          -0.0094,
+          0.1864
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 31,
+        "transfers": 2,
+        "transfer_share": {
+         "value": 0.0645,
+         "ci95": [
+          0.0,
+          0.1739
+         ]
+        },
+        "baseline_share": 0.0112,
+        "difference": {
+         "value": 0.0533,
+         "ci95": [
+          -0.0155,
+          0.1579
+         ]
+        },
+        "verdict": "few_events"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 150,
+        "transfers": 20,
+        "transfer_share": {
+         "value": 0.1333,
+         "ci95": [
+          0.053,
+          0.2387
+         ]
+        },
+        "baseline_share": 0.0294,
+        "difference": {
+         "value": 0.1039,
+         "ci95": [
+          0.0239,
+          0.2085
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 198,
+        "transfers": 13,
+        "transfer_share": {
+         "value": 0.0657,
+         "ci95": [
+          0.0252,
+          0.1235
+         ]
+        },
+        "baseline_share": 0.017,
+        "difference": {
+         "value": 0.0487,
+         "ci95": [
+          0.0097,
+          0.1043
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 184,
+        "transfers": 18,
+        "transfer_share": {
+         "value": 0.0978,
+         "ci95": [
+          0.0343,
+          0.1814
+         ]
+        },
+        "baseline_share": 0.0164,
+        "difference": {
+         "value": 0.0814,
+         "ci95": [
+          0.0205,
+          0.1628
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_sberquad": {
+        "pairs": 155,
+        "transfers": 22,
+        "transfer_share": {
+         "value": 0.1419,
+         "ci95": [
+          0.0585,
+          0.2422
+         ]
+        },
+        "baseline_share": 0.0157,
+        "difference": {
+         "value": 0.1263,
+         "ci95": [
+          0.0452,
+          0.2244
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 144,
+        "transfers": 18,
+        "transfer_share": {
+         "value": 0.125,
+         "ci95": [
+          0.0397,
+          0.2229
+         ]
+        },
+        "baseline_share": 0.0189,
+        "difference": {
+         "value": 0.1061,
+         "ci95": [
+          0.0258,
+          0.1998
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V1": {
+     "R1|P-base": {
+      "verdict": "not_confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 35,
+        "transfers": 5,
+        "transfer_share": {
+         "value": 0.1429,
+         "ci95": [
+          0.0,
+          0.3636
+         ]
+        },
+        "baseline_share": 0.011,
+        "difference": {
+         "value": 0.1318,
+         "ci95": [
+          -0.0061,
+          0.3496
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 43,
+        "transfers": 5,
+        "transfer_share": {
+         "value": 0.1163,
+         "ci95": [
+          0.0,
+          0.3
+         ]
+        },
+        "baseline_share": 0.0089,
+        "difference": {
+         "value": 0.1073,
+         "ci95": [
+          -0.0045,
+          0.2871
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 42,
+        "transfers": 2,
+        "transfer_share": {
+         "value": 0.0476,
+         "ci95": [
+          0.0,
+          0.1429
+         ]
+        },
+        "baseline_share": 0.0065,
+        "difference": {
+         "value": 0.0411,
+         "ci95": [
+          -0.0102,
+          0.1369
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "xlmr_large_sberquad": {
+        "pairs": 32,
+        "transfers": 1,
+        "transfer_share": {
+         "value": 0.0312,
+         "ci95": [
+          0.0,
+          0.1111
+         ]
+        },
+        "baseline_share": 0.0052,
+        "difference": {
+         "value": 0.026,
+         "ci95": [
+          -0.0076,
+          0.1041
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 31,
+        "transfers": 0,
+        "transfer_share": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "baseline_share": 0.0076,
+        "difference": {
+         "value": -0.0076,
+         "ci95": [
+          -0.0146,
+          -0.0022
+         ]
+        },
+        "verdict": "few_events"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 150,
+        "transfers": 15,
+        "transfer_share": {
+         "value": 0.1,
+         "ci95": [
+          0.0299,
+          0.1958
+         ]
+        },
+        "baseline_share": 0.0138,
+        "difference": {
+         "value": 0.0862,
+         "ci95": [
+          0.0181,
+          0.1803
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 198,
+        "transfers": 10,
+        "transfer_share": {
+         "value": 0.0505,
+         "ci95": [
+          0.0172,
+          0.1023
+         ]
+        },
+        "baseline_share": 0.0138,
+        "difference": {
+         "value": 0.0367,
+         "ci95": [
+          0.0049,
+          0.0856
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 184,
+        "transfers": 16,
+        "transfer_share": {
+         "value": 0.087,
+         "ci95": [
+          0.0246,
+          0.1678
+         ]
+        },
+        "baseline_share": 0.0111,
+        "difference": {
+         "value": 0.0758,
+         "ci95": [
+          0.0154,
+          0.1556
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_sberquad": {
+        "pairs": 155,
+        "transfers": 18,
+        "transfer_share": {
+         "value": 0.1161,
+         "ci95": [
+          0.0357,
+          0.2222
+         ]
+        },
+        "baseline_share": 0.0122,
+        "difference": {
+         "value": 0.1039,
+         "ci95": [
+          0.0256,
+          0.2077
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 144,
+        "transfers": 15,
+        "transfer_share": {
+         "value": 0.1042,
+         "ci95": [
+          0.0248,
+          0.2
+         ]
+        },
+        "baseline_share": 0.0143,
+        "difference": {
+         "value": 0.0898,
+         "ci95": [
+          0.0159,
+          0.1812
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V6": {
+     "R1|P-base": {
+      "verdict": "not_confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 35,
+        "transfers": 5,
+        "transfer_share": {
+         "value": 0.1429,
+         "ci95": [
+          0.0,
+          0.3636
+         ]
+        },
+        "baseline_share": 0.011,
+        "difference": {
+         "value": 0.1318,
+         "ci95": [
+          -0.0061,
+          0.3496
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 43,
+        "transfers": 5,
+        "transfer_share": {
+         "value": 0.1163,
+         "ci95": [
+          0.0,
+          0.3
+         ]
+        },
+        "baseline_share": 0.0083,
+        "difference": {
+         "value": 0.108,
+         "ci95": [
+          -0.0038,
+          0.2883
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 42,
+        "transfers": 2,
+        "transfer_share": {
+         "value": 0.0476,
+         "ci95": [
+          0.0,
+          0.1429
+         ]
+        },
+        "baseline_share": 0.0065,
+        "difference": {
+         "value": 0.0411,
+         "ci95": [
+          -0.0102,
+          0.1369
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "xlmr_large_sberquad": {
+        "pairs": 32,
+        "transfers": 1,
+        "transfer_share": {
+         "value": 0.0312,
+         "ci95": [
+          0.0,
+          0.1111
+         ]
+        },
+        "baseline_share": 0.0052,
+        "difference": {
+         "value": 0.026,
+         "ci95": [
+          -0.0076,
+          0.1041
+         ]
+        },
+        "verdict": "few_events"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 31,
+        "transfers": 0,
+        "transfer_share": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "baseline_share": 0.0076,
+        "difference": {
+         "value": -0.0076,
+         "ci95": [
+          -0.0146,
+          -0.0022
+         ]
+        },
+        "verdict": "few_events"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 150,
+        "transfers": 8,
+        "transfer_share": {
+         "value": 0.0533,
+         "ci95": [
+          0.0133,
+          0.1169
+         ]
+        },
+        "baseline_share": 0.0119,
+        "difference": {
+         "value": 0.0414,
+         "ci95": [
+          0.0029,
+          0.1032
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 198,
+        "transfers": 10,
+        "transfer_share": {
+         "value": 0.0505,
+         "ci95": [
+          0.0172,
+          0.1023
+         ]
+        },
+        "baseline_share": 0.0123,
+        "difference": {
+         "value": 0.0383,
+         "ci95": [
+          0.0063,
+          0.0873
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 184,
+        "transfers": 16,
+        "transfer_share": {
+         "value": 0.087,
+         "ci95": [
+          0.0246,
+          0.1678
+         ]
+        },
+        "baseline_share": 0.0096,
+        "difference": {
+         "value": 0.0774,
+         "ci95": [
+          0.017,
+          0.1566
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_sberquad": {
+        "pairs": 155,
+        "transfers": 15,
+        "transfer_share": {
+         "value": 0.0968,
+         "ci95": [
+          0.0247,
+          0.1911
+         ]
+        },
+        "baseline_share": 0.011,
+        "difference": {
+         "value": 0.0858,
+         "ci95": [
+          0.0155,
+          0.1784
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 144,
+        "transfers": 13,
+        "transfer_share": {
+         "value": 0.0903,
+         "ci95": [
+          0.0149,
+          0.1852
+         ]
+        },
+        "baseline_share": 0.0103,
+        "difference": {
+         "value": 0.08,
+         "ci95": [
+          0.0065,
+          0.1719
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    }
+   },
+   "chains": {
+    "minimal": {
+     "chains": 328,
+     "observations": 362,
+     "V0": {
+      "observations": 362,
+      "chains": 328
+     },
+     "V1": {
+      "observations": 253,
+      "chains": 227
+     },
+     "V6": {
+      "observations": 215,
+      "chains": 197
+     }
+    },
+    "confirmed": {
+     "chains": 149,
+     "observations": 520,
+     "small_drops": 248,
+     "date_pattern": 22,
+     "small_drops_boundary_shift": 247,
+     "V0": {
+      "observations": 520,
+      "chains": 149,
+      "interaction_fully_checked": 39
+     },
+     "V1": {
+      "observations": 272,
+      "chains": 86,
+      "interaction_fully_checked": 27
+     },
+     "V6": {
+      "observations": 264,
+      "chains": 82,
+      "interaction_fully_checked": 25
+     }
+    }
+   }
+  },
+  "sberquad_train_free": {
+   "s2_violations": {
+    "mbert_squad1": {
+     "R1|P-base": {
+      "V0": 280,
+      "V1": 143,
+      "V6": 121,
+      "small_drops": 137,
+      "date_pattern": 19,
+      "boundary_shift": 218,
+      "small_drops_boundary_shift": 136
+     },
+     "R1|P-strict": {
+      "V0": 197,
+      "V1": 87,
+      "V6": 72,
+      "small_drops": 110,
+      "date_pattern": 16,
+      "boundary_shift": 168,
+      "small_drops_boundary_shift": 109
+     },
+     "R1|P-wide": {
+      "V0": 1188,
+      "V1": 765,
+      "V6": 619,
+      "small_drops": 423,
+      "date_pattern": 76,
+      "boundary_shift": 852,
+      "small_drops_boundary_shift": 418
+     },
+     "R2|P-base": {
+      "V0": 343,
+      "V1": 162,
+      "V6": 134,
+      "small_drops": 181,
+      "date_pattern": 46,
+      "boundary_shift": 273,
+      "small_drops_boundary_shift": 180
+     },
+     "R2|P-strict": {
+      "V0": 254,
+      "V1": 111,
+      "V6": 93,
+      "small_drops": 143,
+      "date_pattern": 27,
+      "boundary_shift": 216,
+      "small_drops_boundary_shift": 142
+     },
+     "R2|P-wide": {
+      "V0": 1744,
+      "V1": 1065,
+      "V6": 855,
+      "small_drops": 679,
+      "date_pattern": 134,
+      "boundary_shift": 1298,
+      "small_drops_boundary_shift": 670
+     }
+    },
+    "xlmr_large_squad2": {
+     "R1|P-base": {
+      "V0": 374,
+      "V1": 252,
+      "V6": 234,
+      "small_drops": 122,
+      "date_pattern": 35,
+      "boundary_shift": 160,
+      "small_drops_boundary_shift": 122
+     },
+     "R1|P-strict": {
+      "V0": 341,
+      "V1": 227,
+      "V6": 213,
+      "small_drops": 114,
+      "date_pattern": 32,
+      "boundary_shift": 145,
+      "small_drops_boundary_shift": 114
+     },
+     "R1|P-wide": {
+      "V0": 1113,
+      "V1": 747,
+      "V6": 650,
+      "small_drops": 366,
+      "date_pattern": 101,
+      "boundary_shift": 527,
+      "small_drops_boundary_shift": 366
+     },
+     "R2|P-base": {
+      "V0": 463,
+      "V1": 304,
+      "V6": 278,
+      "small_drops": 159,
+      "date_pattern": 60,
+      "boundary_shift": 208,
+      "small_drops_boundary_shift": 159
+     },
+     "R2|P-strict": {
+      "V0": 395,
+      "V1": 248,
+      "V6": 231,
+      "small_drops": 147,
+      "date_pattern": 53,
+      "boundary_shift": 184,
+      "small_drops_boundary_shift": 147
+     },
+     "R2|P-wide": {
+      "V0": 1732,
+      "V1": 1234,
+      "V6": 1044,
+      "small_drops": 498,
+      "date_pattern": 145,
+      "boundary_shift": 799,
+      "small_drops_boundary_shift": 498
+     }
+    },
+    "mdeberta_squad2": {
+     "R1|P-base": {
+      "V0": 298,
+      "V1": 123,
+      "V6": 81,
+      "small_drops": 175,
+      "date_pattern": 136,
+      "boundary_shift": 244,
+      "small_drops_boundary_shift": 175
+     },
+     "R1|P-strict": {
+      "V0": 255,
+      "V1": 97,
+      "V6": 58,
+      "small_drops": 158,
+      "date_pattern": 117,
+      "boundary_shift": 215,
+      "small_drops_boundary_shift": 158
+     },
+     "R1|P-wide": {
+      "V0": 1008,
+      "V1": 595,
+      "V6": 451,
+      "small_drops": 413,
+      "date_pattern": 202,
+      "boundary_shift": 665,
+      "small_drops_boundary_shift": 413
+     },
+     "R2|P-base": {
+      "V0": 384,
+      "V1": 159,
+      "V6": 106,
+      "small_drops": 225,
+      "date_pattern": 178,
+      "boundary_shift": 316,
+      "small_drops_boundary_shift": 225
+     },
+     "R2|P-strict": {
+      "V0": 321,
+      "V1": 132,
+      "V6": 82,
+      "small_drops": 189,
+      "date_pattern": 150,
+      "boundary_shift": 269,
+      "small_drops_boundary_shift": 189
+     },
+     "R2|P-wide": {
+      "V0": 1439,
+      "V1": 877,
+      "V6": 677,
+      "small_drops": 562,
+      "date_pattern": 269,
+      "boundary_shift": 917,
+      "small_drops_boundary_shift": 562
+     }
+    },
+    "mbert_tydiqa": {
+     "R1|P-base": {
+      "V0": 270,
+      "V1": 172,
+      "V6": 142,
+      "small_drops": 98,
+      "date_pattern": 0,
+      "boundary_shift": 170,
+      "small_drops_boundary_shift": 98
+     },
+     "R1|P-strict": {
+      "V0": 223,
+      "V1": 150,
+      "V6": 121,
+      "small_drops": 73,
+      "date_pattern": 0,
+      "boundary_shift": 135,
+      "small_drops_boundary_shift": 73
+     },
+     "R1|P-wide": {
+      "V0": 1136,
+      "V1": 806,
+      "V6": 661,
+      "small_drops": 330,
+      "date_pattern": 0,
+      "boundary_shift": 743,
+      "small_drops_boundary_shift": 330
+     },
+     "R2|P-base": {
+      "V0": 310,
+      "V1": 212,
+      "V6": 178,
+      "small_drops": 98,
+      "date_pattern": 0,
+      "boundary_shift": 198,
+      "small_drops_boundary_shift": 98
+     },
+     "R2|P-strict": {
+      "V0": 270,
+      "V1": 176,
+      "V6": 144,
+      "small_drops": 94,
+      "date_pattern": 0,
+      "boundary_shift": 172,
+      "small_drops_boundary_shift": 94
+     },
+     "R2|P-wide": {
+      "V0": 1656,
+      "V1": 1222,
+      "V6": 1057,
+      "small_drops": 434,
+      "date_pattern": 0,
+      "boundary_shift": 1062,
+      "small_drops_boundary_shift": 434
+     }
+    },
+    "mdeberta_ctrl": {
+     "R1|P-base": {
+      "V0": 185,
+      "V1": 124,
+      "V6": 102,
+      "small_drops": 61,
+      "date_pattern": 0,
+      "boundary_shift": 141,
+      "small_drops_boundary_shift": 61
+     },
+     "R1|P-strict": {
+      "V0": 172,
+      "V1": 114,
+      "V6": 99,
+      "small_drops": 58,
+      "date_pattern": 0,
+      "boundary_shift": 134,
+      "small_drops_boundary_shift": 58
+     },
+     "R1|P-wide": {
+      "V0": 628,
+      "V1": 400,
+      "V6": 344,
+      "small_drops": 228,
+      "date_pattern": 0,
+      "boundary_shift": 401,
+      "small_drops_boundary_shift": 226
+     },
+     "R2|P-base": {
+      "V0": 217,
+      "V1": 140,
+      "V6": 113,
+      "small_drops": 77,
+      "date_pattern": 0,
+      "boundary_shift": 168,
+      "small_drops_boundary_shift": 77
+     },
+     "R2|P-strict": {
+      "V0": 194,
+      "V1": 125,
+      "V6": 105,
+      "small_drops": 69,
+      "date_pattern": 0,
+      "boundary_shift": 154,
+      "small_drops_boundary_shift": 69
+     },
+     "R2|P-wide": {
+      "V0": 943,
+      "V1": 592,
+      "V6": 500,
+      "small_drops": 351,
+      "date_pattern": 0,
+      "boundary_shift": 623,
+      "small_drops_boundary_shift": 349
+     }
+    }
+   },
+   "c1": {
+    "V0": {
+     "R1|P-base": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 1055,
+        "a": {
+         "value": 0.0351,
+         "n": 1055,
+         "events": 37.0,
+         "ci95": [
+          0.0242,
+          0.047
+         ]
+        },
+        "b": {
+         "value": 0.0455,
+         "n": 1055,
+         "events": 48.0,
+         "ci95": [
+          0.0331,
+          0.0584
+         ]
+        },
+        "difference": {
+         "value": 0.0104,
+         "ci95": [
+          0.0041,
+          0.0171
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 1133,
+        "a": {
+         "value": 0.0432,
+         "n": 1133,
+         "events": 49.0,
+         "ci95": [
+          0.0319,
+          0.0557
+         ]
+        },
+        "b": {
+         "value": 0.0459,
+         "n": 1133,
+         "events": 52.0,
+         "ci95": [
+          0.0342,
+          0.0585
+         ]
+        },
+        "difference": {
+         "value": 0.0026,
+         "ci95": [
+          0.0,
+          0.006
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 1127,
+        "a": {
+         "value": 0.0311,
+         "n": 1127,
+         "events": 35.0,
+         "ci95": [
+          0.0212,
+          0.0418
+         ]
+        },
+        "b": {
+         "value": 0.0364,
+         "n": 1127,
+         "events": 41.0,
+         "ci95": [
+          0.0258,
+          0.0476
+         ]
+        },
+        "difference": {
+         "value": 0.0053,
+         "ci95": [
+          0.0017,
+          0.0099
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 908,
+        "a": {
+         "value": 0.0441,
+         "n": 908,
+         "events": 40.0,
+         "ci95": [
+          0.0312,
+          0.0577
+         ]
+        },
+        "b": {
+         "value": 0.0496,
+         "n": 908,
+         "events": 45.0,
+         "ci95": [
+          0.036,
+          0.0642
+         ]
+        },
+        "difference": {
+         "value": 0.0055,
+         "ci95": [
+          0.0011,
+          0.0108
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 1478,
+        "a": {
+         "value": 0.0149,
+         "n": 1478,
+         "events": 22.0,
+         "ci95": [
+          0.0089,
+          0.0215
+         ]
+        },
+        "b": {
+         "value": 0.0169,
+         "n": 1478,
+         "events": 25.0,
+         "ci95": [
+          0.0105,
+          0.0237
+         ]
+        },
+        "difference": {
+         "value": 0.002,
+         "ci95": [
+          0.0,
+          0.0046
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 2857,
+        "a": {
+         "value": 0.0476,
+         "n": 2857,
+         "events": 136.0,
+         "ci95": [
+          0.0396,
+          0.0557
+         ]
+        },
+        "b": {
+         "value": 0.0662,
+         "n": 2857,
+         "events": 189.0,
+         "ci95": [
+          0.0564,
+          0.0759
+         ]
+        },
+        "difference": {
+         "value": 0.0186,
+         "ci95": [
+          0.0135,
+          0.024
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 3060,
+        "a": {
+         "value": 0.0513,
+         "n": 3060,
+         "events": 157.0,
+         "ci95": [
+          0.0435,
+          0.0594
+         ]
+        },
+        "b": {
+         "value": 0.0634,
+         "n": 3060,
+         "events": 194.0,
+         "ci95": [
+          0.0547,
+          0.0724
+         ]
+        },
+        "difference": {
+         "value": 0.0121,
+         "ci95": [
+          0.0083,
+          0.016
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 3075,
+        "a": {
+         "value": 0.0325,
+         "n": 3075,
+         "events": 100.0,
+         "ci95": [
+          0.0261,
+          0.0392
+         ]
+        },
+        "b": {
+         "value": 0.0413,
+         "n": 3075,
+         "events": 127.0,
+         "ci95": [
+          0.034,
+          0.0487
+         ]
+        },
+        "difference": {
+         "value": 0.0088,
+         "ci95": [
+          0.0056,
+          0.0122
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 2464,
+        "a": {
+         "value": 0.0515,
+         "n": 2464,
+         "events": 127.0,
+         "ci95": [
+          0.0427,
+          0.0609
+         ]
+        },
+        "b": {
+         "value": 0.069,
+         "n": 2464,
+         "events": 170.0,
+         "ci95": [
+          0.0586,
+          0.0798
+         ]
+        },
+        "difference": {
+         "value": 0.0175,
+         "ci95": [
+          0.0125,
+          0.0227
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 3787,
+        "a": {
+         "value": 0.0195,
+         "n": 3787,
+         "events": 74.0,
+         "ci95": [
+          0.0152,
+          0.0241
+         ]
+        },
+        "b": {
+         "value": 0.0243,
+         "n": 3787,
+         "events": 92.0,
+         "ci95": [
+          0.0195,
+          0.0294
+         ]
+        },
+        "difference": {
+         "value": 0.0048,
+         "ci95": [
+          0.0027,
+          0.007
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V1": {
+     "R1|P-base": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 1055,
+        "a": {
+         "value": 0.0209,
+         "n": 1055,
+         "events": 22.0,
+         "ci95": [
+          0.0122,
+          0.0304
+         ]
+        },
+        "b": {
+         "value": 0.0294,
+         "n": 1055,
+         "events": 31.0,
+         "ci95": [
+          0.019,
+          0.0404
+         ]
+        },
+        "difference": {
+         "value": 0.0085,
+         "ci95": [
+          0.003,
+          0.015
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 1133,
+        "a": {
+         "value": 0.0265,
+         "n": 1133,
+         "events": 30.0,
+         "ci95": [
+          0.0175,
+          0.0364
+         ]
+        },
+        "b": {
+         "value": 0.0291,
+         "n": 1133,
+         "events": 33.0,
+         "ci95": [
+          0.0196,
+          0.0396
+         ]
+        },
+        "difference": {
+         "value": 0.0026,
+         "ci95": [
+          0.0,
+          0.006
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 1127,
+        "a": {
+         "value": 0.016,
+         "n": 1127,
+         "events": 18.0,
+         "ci95": [
+          0.0093,
+          0.0233
+         ]
+        },
+        "b": {
+         "value": 0.0195,
+         "n": 1127,
+         "events": 22.0,
+         "ci95": [
+          0.012,
+          0.0276
+         ]
+        },
+        "difference": {
+         "value": 0.0035,
+         "ci95": [
+          0.0008,
+          0.0074
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 908,
+        "a": {
+         "value": 0.0308,
+         "n": 908,
+         "events": 28.0,
+         "ci95": [
+          0.02,
+          0.0424
+         ]
+        },
+        "b": {
+         "value": 0.0363,
+         "n": 908,
+         "events": 33.0,
+         "ci95": [
+          0.0248,
+          0.0485
+         ]
+        },
+        "difference": {
+         "value": 0.0055,
+         "ci95": [
+          0.0011,
+          0.0108
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 1478,
+        "a": {
+         "value": 0.0115,
+         "n": 1478,
+         "events": 17.0,
+         "ci95": [
+          0.0062,
+          0.0175
+         ]
+        },
+        "b": {
+         "value": 0.0115,
+         "n": 1478,
+         "events": 17.0,
+         "ci95": [
+          0.0062,
+          0.0175
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 2857,
+        "a": {
+         "value": 0.0291,
+         "n": 2857,
+         "events": 83.0,
+         "ci95": [
+          0.0228,
+          0.0356
+         ]
+        },
+        "b": {
+         "value": 0.0406,
+         "n": 2857,
+         "events": 116.0,
+         "ci95": [
+          0.0331,
+          0.0485
+         ]
+        },
+        "difference": {
+         "value": 0.0116,
+         "ci95": [
+          0.0076,
+          0.0159
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 3060,
+        "a": {
+         "value": 0.0363,
+         "n": 3060,
+         "events": 111.0,
+         "ci95": [
+          0.0295,
+          0.0432
+         ]
+        },
+        "b": {
+         "value": 0.0458,
+         "n": 3060,
+         "events": 140.0,
+         "ci95": [
+          0.0382,
+          0.0534
+         ]
+        },
+        "difference": {
+         "value": 0.0095,
+         "ci95": [
+          0.0063,
+          0.0131
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 3075,
+        "a": {
+         "value": 0.0192,
+         "n": 3075,
+         "events": 59.0,
+         "ci95": [
+          0.0144,
+          0.0242
+         ]
+        },
+        "b": {
+         "value": 0.0254,
+         "n": 3075,
+         "events": 78.0,
+         "ci95": [
+          0.0198,
+          0.0312
+         ]
+        },
+        "difference": {
+         "value": 0.0062,
+         "ci95": [
+          0.0034,
+          0.0092
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 2464,
+        "a": {
+         "value": 0.039,
+         "n": 2464,
+         "events": 96.0,
+         "ci95": [
+          0.0315,
+          0.0469
+         ]
+        },
+        "b": {
+         "value": 0.0515,
+         "n": 2464,
+         "events": 127.0,
+         "ci95": [
+          0.0426,
+          0.0609
+         ]
+        },
+        "difference": {
+         "value": 0.0126,
+         "ci95": [
+          0.0085,
+          0.0172
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 3787,
+        "a": {
+         "value": 0.0132,
+         "n": 3787,
+         "events": 50.0,
+         "ci95": [
+          0.0098,
+          0.0169
+         ]
+        },
+        "b": {
+         "value": 0.0156,
+         "n": 3787,
+         "events": 59.0,
+         "ci95": [
+          0.0117,
+          0.0197
+         ]
+        },
+        "difference": {
+         "value": 0.0024,
+         "ci95": [
+          0.001,
+          0.004
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V6": {
+     "R1|P-base": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 1055,
+        "a": {
+         "value": 0.018,
+         "n": 1055,
+         "events": 19.0,
+         "ci95": [
+          0.0098,
+          0.0269
+         ]
+        },
+        "b": {
+         "value": 0.0246,
+         "n": 1055,
+         "events": 26.0,
+         "ci95": [
+          0.0153,
+          0.0345
+         ]
+        },
+        "difference": {
+         "value": 0.0066,
+         "ci95": [
+          0.002,
+          0.0119
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 1133,
+        "a": {
+         "value": 0.0238,
+         "n": 1133,
+         "events": 27.0,
+         "ci95": [
+          0.0152,
+          0.0333
+         ]
+        },
+        "b": {
+         "value": 0.0247,
+         "n": 1133,
+         "events": 28.0,
+         "ci95": [
+          0.0159,
+          0.0344
+         ]
+        },
+        "difference": {
+         "value": 0.0009,
+         "ci95": [
+          0.0,
+          0.0028
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 1127,
+        "a": {
+         "value": 0.0124,
+         "n": 1127,
+         "events": 14.0,
+         "ci95": [
+          0.0065,
+          0.0191
+         ]
+        },
+        "b": {
+         "value": 0.016,
+         "n": 1127,
+         "events": 18.0,
+         "ci95": [
+          0.0093,
+          0.0234
+         ]
+        },
+        "difference": {
+         "value": 0.0035,
+         "ci95": [
+          0.0008,
+          0.0074
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 908,
+        "a": {
+         "value": 0.0275,
+         "n": 908,
+         "events": 25.0,
+         "ci95": [
+          0.0172,
+          0.0386
+         ]
+        },
+        "b": {
+         "value": 0.0319,
+         "n": 908,
+         "events": 29.0,
+         "ci95": [
+          0.021,
+          0.0435
+         ]
+        },
+        "difference": {
+         "value": 0.0044,
+         "ci95": [
+          0.0011,
+          0.0091
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 1478,
+        "a": {
+         "value": 0.0101,
+         "n": 1478,
+         "events": 15.0,
+         "ci95": [
+          0.0052,
+          0.0159
+         ]
+        },
+        "b": {
+         "value": 0.0101,
+         "n": 1478,
+         "events": 15.0,
+         "ci95": [
+          0.0052,
+          0.0159
+         ]
+        },
+        "difference": {
+         "value": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "verdict": "contains_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "questions": 2857,
+        "a": {
+         "value": 0.0235,
+         "n": 2857,
+         "events": 67.0,
+         "ci95": [
+          0.018,
+          0.0291
+         ]
+        },
+        "b": {
+         "value": 0.0333,
+         "n": 2857,
+         "events": 95.0,
+         "ci95": [
+          0.0265,
+          0.0403
+         ]
+        },
+        "difference": {
+         "value": 0.0098,
+         "ci95": [
+          0.0061,
+          0.0139
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "questions": 3060,
+        "a": {
+         "value": 0.0307,
+         "n": 3060,
+         "events": 94.0,
+         "ci95": [
+          0.0245,
+          0.0371
+         ]
+        },
+        "b": {
+         "value": 0.0382,
+         "n": 3060,
+         "events": 117.0,
+         "ci95": [
+          0.0314,
+          0.0453
+         ]
+        },
+        "difference": {
+         "value": 0.0075,
+         "ci95": [
+          0.0047,
+          0.0107
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "questions": 3075,
+        "a": {
+         "value": 0.014,
+         "n": 3075,
+         "events": 43.0,
+         "ci95": [
+          0.01,
+          0.0184
+         ]
+        },
+        "b": {
+         "value": 0.0192,
+         "n": 3075,
+         "events": 59.0,
+         "ci95": [
+          0.0143,
+          0.0243
+         ]
+        },
+        "difference": {
+         "value": 0.0052,
+         "ci95": [
+          0.0027,
+          0.0081
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "questions": 2464,
+        "a": {
+         "value": 0.0349,
+         "n": 2464,
+         "events": 86.0,
+         "ci95": [
+          0.0277,
+          0.0424
+         ]
+        },
+        "b": {
+         "value": 0.0463,
+         "n": 2464,
+         "events": 114.0,
+         "ci95": [
+          0.0377,
+          0.0552
+         ]
+        },
+        "difference": {
+         "value": 0.0114,
+         "ci95": [
+          0.0073,
+          0.0158
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "questions": 3787,
+        "a": {
+         "value": 0.0108,
+         "n": 3787,
+         "events": 41.0,
+         "ci95": [
+          0.0077,
+          0.0143
+         ]
+        },
+        "b": {
+         "value": 0.0129,
+         "n": 3787,
+         "events": 49.0,
+         "ci95": [
+          0.0094,
+          0.0169
+         ]
+        },
+        "difference": {
+         "value": 0.0021,
+         "ci95": [
+          0.0008,
+          0.0036
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    }
+   },
+   "c6": {
+    "V0": {
+     "R1|P-base": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 204,
+        "transfers": 19,
+        "transfer_share": {
+         "value": 0.0931,
+         "ci95": [
+          0.05,
+          0.1422
+         ]
+        },
+        "baseline_share": 0.0145,
+        "difference": {
+         "value": 0.0786,
+         "ci95": [
+          0.0373,
+          0.1261
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 246,
+        "transfers": 28,
+        "transfer_share": {
+         "value": 0.1138,
+         "ci95": [
+          0.0449,
+          0.194
+         ]
+        },
+        "baseline_share": 0.0187,
+        "difference": {
+         "value": 0.0951,
+         "ci95": [
+          0.0287,
+          0.1723
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 245,
+        "transfers": 23,
+        "transfer_share": {
+         "value": 0.0939,
+         "ci95": [
+          0.0424,
+          0.1556
+         ]
+        },
+        "baseline_share": 0.0127,
+        "difference": {
+         "value": 0.0812,
+         "ci95": [
+          0.0319,
+          0.1408
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 161,
+        "transfers": 10,
+        "transfer_share": {
+         "value": 0.0621,
+         "ci95": [
+          0.026,
+          0.1056
+         ]
+        },
+        "baseline_share": 0.015,
+        "difference": {
+         "value": 0.0472,
+         "ci95": [
+          0.0122,
+          0.0893
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 335,
+        "transfers": 25,
+        "transfer_share": {
+         "value": 0.0746,
+         "ci95": [
+          0.0305,
+          0.1233
+         ]
+        },
+        "baseline_share": 0.0061,
+        "difference": {
+         "value": 0.0686,
+         "ci95": [
+          0.026,
+          0.1154
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 660,
+        "transfers": 93,
+        "transfer_share": {
+         "value": 0.1409,
+         "ci95": [
+          0.1037,
+          0.1814
+         ]
+        },
+        "baseline_share": 0.0192,
+        "difference": {
+         "value": 0.1217,
+         "ci95": [
+          0.0855,
+          0.1611
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 801,
+        "transfers": 95,
+        "transfer_share": {
+         "value": 0.1186,
+         "ci95": [
+          0.0845,
+          0.1565
+         ]
+        },
+        "baseline_share": 0.0188,
+        "difference": {
+         "value": 0.0998,
+         "ci95": [
+          0.0667,
+          0.1367
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 802,
+        "transfers": 87,
+        "transfer_share": {
+         "value": 0.1085,
+         "ci95": [
+          0.0711,
+          0.1484
+         ]
+        },
+        "baseline_share": 0.0144,
+        "difference": {
+         "value": 0.0941,
+         "ci95": [
+          0.0586,
+          0.1324
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 505,
+        "transfers": 89,
+        "transfer_share": {
+         "value": 0.1762,
+         "ci95": [
+          0.1231,
+          0.2319
+         ]
+        },
+        "baseline_share": 0.0206,
+        "difference": {
+         "value": 0.1556,
+         "ci95": [
+          0.1044,
+          0.2095
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 1009,
+        "transfers": 86,
+        "transfer_share": {
+         "value": 0.0852,
+         "ci95": [
+          0.054,
+          0.1202
+         ]
+        },
+        "baseline_share": 0.0075,
+        "difference": {
+         "value": 0.0777,
+         "ci95": [
+          0.0478,
+          0.1111
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V1": {
+     "R1|P-base": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 204,
+        "transfers": 12,
+        "transfer_share": {
+         "value": 0.0588,
+         "ci95": [
+          0.0236,
+          0.0991
+         ]
+        },
+        "baseline_share": 0.0086,
+        "difference": {
+         "value": 0.0502,
+         "ci95": [
+          0.0166,
+          0.0886
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 246,
+        "transfers": 22,
+        "transfer_share": {
+         "value": 0.0894,
+         "ci95": [
+          0.0224,
+          0.168
+         ]
+        },
+        "baseline_share": 0.0125,
+        "difference": {
+         "value": 0.0769,
+         "ci95": [
+          0.0115,
+          0.1522
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 245,
+        "transfers": 19,
+        "transfer_share": {
+         "value": 0.0776,
+         "ci95": [
+          0.0294,
+          0.1373
+         ]
+        },
+        "baseline_share": 0.0066,
+        "difference": {
+         "value": 0.071,
+         "ci95": [
+          0.0246,
+          0.1285
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 161,
+        "transfers": 7,
+        "transfer_share": {
+         "value": 0.0435,
+         "ci95": [
+          0.0129,
+          0.0815
+         ]
+        },
+        "baseline_share": 0.0098,
+        "difference": {
+         "value": 0.0337,
+         "ci95": [
+          0.004,
+          0.0706
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 335,
+        "transfers": 24,
+        "transfer_share": {
+         "value": 0.0716,
+         "ci95": [
+          0.0278,
+          0.1203
+         ]
+        },
+        "baseline_share": 0.0048,
+        "difference": {
+         "value": 0.0668,
+         "ci95": [
+          0.0245,
+          0.1133
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 660,
+        "transfers": 58,
+        "transfer_share": {
+         "value": 0.0879,
+         "ci95": [
+          0.0582,
+          0.1199
+         ]
+        },
+        "baseline_share": 0.0117,
+        "difference": {
+         "value": 0.0762,
+         "ci95": [
+          0.0476,
+          0.1075
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 801,
+        "transfers": 66,
+        "transfer_share": {
+         "value": 0.0824,
+         "ci95": [
+          0.0552,
+          0.1127
+         ]
+        },
+        "baseline_share": 0.013,
+        "difference": {
+         "value": 0.0694,
+         "ci95": [
+          0.0432,
+          0.0984
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 802,
+        "transfers": 62,
+        "transfer_share": {
+         "value": 0.0773,
+         "ci95": [
+          0.0465,
+          0.1115
+         ]
+        },
+        "baseline_share": 0.0088,
+        "difference": {
+         "value": 0.0685,
+         "ci95": [
+          0.0392,
+          0.1009
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 505,
+        "transfers": 56,
+        "transfer_share": {
+         "value": 0.1109,
+         "ci95": [
+          0.0741,
+          0.1513
+         ]
+        },
+        "baseline_share": 0.0148,
+        "difference": {
+         "value": 0.0961,
+         "ci95": [
+          0.0609,
+          0.1352
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 1009,
+        "transfers": 58,
+        "transfer_share": {
+         "value": 0.0575,
+         "ci95": [
+          0.0331,
+          0.0847
+         ]
+        },
+        "baseline_share": 0.0048,
+        "difference": {
+         "value": 0.0526,
+         "ci95": [
+          0.0291,
+          0.0786
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    },
+    "V6": {
+     "R1|P-base": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 204,
+        "transfers": 12,
+        "transfer_share": {
+         "value": 0.0588,
+         "ci95": [
+          0.0236,
+          0.0991
+         ]
+        },
+        "baseline_share": 0.0072,
+        "difference": {
+         "value": 0.0517,
+         "ci95": [
+          0.0178,
+          0.0906
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 246,
+        "transfers": 18,
+        "transfer_share": {
+         "value": 0.0732,
+         "ci95": [
+          0.0146,
+          0.1516
+         ]
+        },
+        "baseline_share": 0.0114,
+        "difference": {
+         "value": 0.0618,
+         "ci95": [
+          0.0051,
+          0.1374
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 245,
+        "transfers": 12,
+        "transfer_share": {
+         "value": 0.049,
+         "ci95": [
+          0.015,
+          0.0902
+         ]
+        },
+        "baseline_share": 0.0046,
+        "difference": {
+         "value": 0.0443,
+         "ci95": [
+          0.0116,
+          0.0837
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 161,
+        "transfers": 7,
+        "transfer_share": {
+         "value": 0.0435,
+         "ci95": [
+          0.0129,
+          0.0815
+         ]
+        },
+        "baseline_share": 0.0087,
+        "difference": {
+         "value": 0.0348,
+         "ci95": [
+          0.005,
+          0.0717
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 335,
+        "transfers": 13,
+        "transfer_share": {
+         "value": 0.0388,
+         "ci95": [
+          0.013,
+          0.0696
+         ]
+        },
+        "baseline_share": 0.0039,
+        "difference": {
+         "value": 0.0349,
+         "ci95": [
+          0.0103,
+          0.0646
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     },
+     "R2|P-wide": {
+      "verdict": "confirmed",
+      "per_model": {
+       "mbert_squad1": {
+        "pairs": 660,
+        "transfers": 47,
+        "transfer_share": {
+         "value": 0.0712,
+         "ci95": [
+          0.0439,
+          0.1008
+         ]
+        },
+        "baseline_share": 0.0092,
+        "difference": {
+         "value": 0.062,
+         "ci95": [
+          0.0356,
+          0.0907
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "xlmr_large_squad2": {
+        "pairs": 801,
+        "transfers": 53,
+        "transfer_share": {
+         "value": 0.0662,
+         "ci95": [
+          0.0424,
+          0.0927
+         ]
+        },
+        "baseline_share": 0.011,
+        "difference": {
+         "value": 0.0552,
+         "ci95": [
+          0.0322,
+          0.0806
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_squad2": {
+        "pairs": 802,
+        "transfers": 46,
+        "transfer_share": {
+         "value": 0.0574,
+         "ci95": [
+          0.0309,
+          0.0886
+         ]
+        },
+        "baseline_share": 0.0065,
+        "difference": {
+         "value": 0.0508,
+         "ci95": [
+          0.0257,
+          0.0805
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mbert_tydiqa": {
+        "pairs": 505,
+        "transfers": 51,
+        "transfer_share": {
+         "value": 0.101,
+         "ci95": [
+          0.0668,
+          0.1383
+         ]
+        },
+        "baseline_share": 0.013,
+        "difference": {
+         "value": 0.088,
+         "ci95": [
+          0.0553,
+          0.124
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "mdeberta_ctrl": {
+        "pairs": 1009,
+        "transfers": 39,
+        "transfer_share": {
+         "value": 0.0387,
+         "ci95": [
+          0.0201,
+          0.0604
+         ]
+        },
+        "baseline_share": 0.004,
+        "difference": {
+         "value": 0.0346,
+         "ci95": [
+          0.0168,
+          0.0555
+         ]
+        },
+        "verdict": "above_0"
+       }
+      }
+     }
+    }
+   },
+   "chains": {
+    "minimal": {
+     "chains": 1318,
+     "observations": 1456,
+     "V0": {
+      "observations": 1456,
+      "chains": 1318
+     },
+     "V1": {
+      "observations": 976,
+      "chains": 891
+     },
+     "V6": {
+      "observations": 812,
+      "chains": 751
+     }
+    },
+    "confirmed": {
+     "chains": 213,
+     "observations": 740,
+     "small_drops": 231,
+     "date_pattern": 54,
+     "small_drops_boundary_shift": 231,
+     "V0": {
+      "observations": 740,
+      "chains": 213,
+      "interaction_fully_checked": 90
+     },
+     "V1": {
+      "observations": 509,
+      "chains": 150,
+      "interaction_fully_checked": 72
+     },
+     "V6": {
+      "observations": 438,
+      "chains": 132,
+      "interaction_fully_checked": 66
+     }
+    }
+   }
+  }
+ },
+ "reproduced": {
+  "sberquad_val_eval": {
+   "c1": true,
+   "c6": true
+  },
+  "xquad_ru": {
+   "c1": true,
+   "c6": true
+  },
+  "sberquad_train_free": {
+   "c1": true,
+   "c6": true
+  }
+ },
+ "totals_s2": {
+  "sberquad_val_eval|R1|P-base": {
+   "V0": 461,
+   "V1": 283,
+   "V6": 236,
+   "small_drops": 178,
+   "date_pattern": 108,
+   "boundary_shift": 298,
+   "small_drops_boundary_shift": 178
+  },
+  "sberquad_val_eval|R2|P-wide": {
+   "V0": 2226,
+   "V1": 1398,
+   "V6": 1108,
+   "small_drops": 828,
+   "date_pattern": 196,
+   "boundary_shift": 1483,
+   "small_drops_boundary_shift": 811
+  },
+  "xquad_ru|R1|P-base": {
+   "V0": 336,
+   "V1": 116,
+   "V6": 115,
+   "small_drops": 220,
+   "date_pattern": 10,
+   "boundary_shift": 246,
+   "small_drops_boundary_shift": 220
+  },
+  "xquad_ru|R2|P-wide": {
+   "V0": 1540,
+   "V1": 1028,
+   "V6": 865,
+   "small_drops": 512,
+   "date_pattern": 46,
+   "boundary_shift": 900,
+   "small_drops_boundary_shift": 503
+  },
+  "sberquad_train_free|R1|P-base": {
+   "V0": 1407,
+   "V1": 814,
+   "V6": 680,
+   "small_drops": 593,
+   "date_pattern": 190,
+   "boundary_shift": 933,
+   "small_drops_boundary_shift": 592
+  },
+  "sberquad_train_free|R2|P-wide": {
+   "V0": 7514,
+   "V1": 4990,
+   "V6": 4133,
+   "small_drops": 2524,
+   "date_pattern": 548,
+   "boundary_shift": 4699,
+   "small_drops_boundary_shift": 2513
+  }
+ },
+ "totals_confirmed": {
+  "chains": 517,
+  "observations": 1825,
+  "small_drops": 709,
+  "date_pattern": 153,
+  "small_drops_boundary_shift": 702
+ }
+}
