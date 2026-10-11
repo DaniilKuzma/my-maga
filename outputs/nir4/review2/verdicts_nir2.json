@@ -1,0 +1,6550 @@
+{
+ "schema": "review2_verdicts_nir2",
+ "task": "Второе ревью, Задача 3",
+ "definitions": {
+  "research/second_review_definitions.md": "2e4b1dbb4f52c1f38481387affad8beb401b9e23f0cf4e121fbeaea597c87ac5"
+ },
+ "substitution": "V1, V2, V6 — поле violation; V3, V4, V5 — верность исходника и теста, violation и тип расхождения (nir2/oracle.py::divergence); в памяти, код чтения НИР-2 не меняется; В3 и В5 при V1, V2, V6 — по меткам разбора, группы ключа сужены до нарушений определения, веса 1 / вероятность включения прежние",
+ "not_reviewed": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+ "variants": {
+  "V0": {
+   "main": {
+    "B1": {
+     "verdict": "не подтверждено",
+     "critical": {
+      "sberquad_val_eval": {
+       "family": [],
+       "position": []
+      },
+      "xquad_ru": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than before_head"
+       ]
+      }
+     },
+     "violations": {
+      "sberquad_val_eval": {
+       "mbert_squad1": 13,
+       "mbert_tydiqa": 19,
+       "mdeberta_squad2": 13,
+       "xlmr_large_squad2": 35
+      },
+      "xquad_ru": {
+       "mbert_squad1": 17,
+       "mdeberta_squad2": 7,
+       "xlmr_large_sberquad": 9,
+       "xlmr_large_squad2": 11
+      }
+     }
+    },
+    "B2": {
+     "comparison": "xlmr_large_sberquad - xlmr_large_squad2",
+     "violation_rate": {
+      "value": -0.0028,
+      "ci95": [
+       -0.0436,
+       0.0358
+      ]
+     },
+     "verdict": "не подтверждено"
+    },
+    "B4": {
+     "sberquad_val_eval": {
+      "mbert_squad1": {
+       "violations": 13,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.3077,
+        "ci95": [
+         -0.1766,
+         0.7778
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 8,
+        "inside_moved_group": 1,
+        "wrong_span": 4
+       }
+      },
+      "mbert_tydiqa": {
+       "violations": 19,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.6842,
+        "ci95": [
+         0.25,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 16,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 13,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.8462,
+        "ci95": [
+         0.4667,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 12,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 35,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.1143,
+        "ci95": [
+         -0.3125,
+         0.4783
+        ]
+       },
+       "verdict": "не подтверждено",
+       "counts": {
+        "empty": 15,
+        "boundary_shift": 19,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "xquad_ru": {
+      "mbert_squad1": {
+       "violations": 17,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.4118,
+        "ci95": [
+         -0.4,
+         0.9
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 12,
+        "inside_moved_group": 0,
+        "wrong_span": 5
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 7,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -0.75,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 3,
+        "boundary_shift": 1,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "xlmr_large_sberquad": {
+       "violations": 9,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.5556,
+        "ci95": [
+         -0.1708,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 7,
+        "inside_moved_group": 0,
+        "wrong_span": 2
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 11,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.5455,
+        "ci95": [
+         -0.1434,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 8,
+        "boundary_shift": 2,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "verdict": "данных недостаточно"
+    },
+    "B6": {
+     "sberquad_val_eval": {
+      "S2": 16,
+      "B": 235
+     },
+     "xquad_ru": {
+      "S2": 4,
+      "B": 142
+     },
+     "verdict": "подтверждено"
+    },
+    "B6_reviewed": {
+     "sberquad_val_eval": {
+      "S2": {
+       "ambiguous": 1,
+       "model_error": 14,
+       "transformation_defect": 1
+      },
+      "B": {
+       "ambiguous": 1,
+       "model_error": 27,
+       "transformation_defect": 109
+      }
+     },
+     "xquad_ru": {
+      "S2": {
+       "ambiguous": 1,
+       "model_error": 1,
+       "transformation_defect": 2
+      },
+      "B": {
+       "ambiguous": 3,
+       "model_error": 5,
+       "transformation_defect": 94
+      }
+     }
+    },
+    "B3": {
+     "sberquad_val_eval": {
+      "B - S2": {
+       "value": 0.7689,
+       "ci95": [
+        0.6753,
+        0.847
+       ]
+      },
+      "S2 - S3": {
+       "value": -0.0024,
+       "ci95": [
+        -0.0085,
+        0.0
+       ]
+      },
+      "false_alarm_S2": {
+       "value": 0.0625,
+       "ci95": [
+        0.0,
+        0.1528
+       ]
+      },
+      "reviewed_S2": 80,
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "xquad_ru": {
+      "B - S2": {
+       "value": 0.6783,
+       "ci95": [
+        0.5143,
+        0.8271
+       ]
+      },
+      "S2 - S3": {
+       "value": -0.0037,
+       "ci95": [
+        -0.0165,
+        0.0
+       ]
+      },
+      "false_alarm_S2": {
+       "value": 0.1591,
+       "ci95": [
+        0.0222,
+        0.3208
+       ]
+      },
+      "reviewed_S2": 44,
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "verdict": {
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     }
+    },
+    "B5": {
+     "sberquad_val_eval": {
+      "D - S2": {
+       "value": 0.3,
+       "ci95": [
+        0.1328,
+        0.4566
+       ]
+      },
+      "verdict": "подтверждено"
+     },
+     "xquad_ru": {
+      "D - S2": {
+       "value": 0.1154,
+       "ci95": [
+        -0.1057,
+        0.3322
+       ]
+      },
+      "verdict": "данных недостаточно"
+     },
+     "verdict": "подтверждено"
+    }
+   },
+   "extension": {
+    "B1": {
+     "corpus": "sberquad_train_free",
+     "critical": {
+      "family": [],
+      "position": []
+     },
+     "few_events_pairs": {
+      "family": [],
+      "position": [
+       "after_predicate_block - before_head",
+       "before_head - before_predicate_block"
+      ]
+     },
+     "layer": "S2",
+     "low_data": {
+      "family": [
+       "adverbial_clause_swap",
+       "source_group_move"
+      ],
+      "position": [
+       "clause_swap"
+      ]
+     },
+     "models": {
+      "mbert_squad1": {
+       "consistency_rate": {
+        "ci95": [
+         0.8852,
+         0.9067
+        ],
+        "value": 0.8962
+       },
+       "source_correct": 2402,
+       "violation_rate": {
+        "ci95": [
+         0.0297,
+         0.0466
+        ],
+        "value": 0.0379
+       },
+       "violations": 91
+      },
+      "mbert_tydiqa": {
+       "consistency_rate": {
+        "ci95": [
+         0.9057,
+         0.9253
+        ],
+        "value": 0.9157
+       },
+       "source_correct": 1988,
+       "violation_rate": {
+        "ci95": [
+         0.026,
+         0.043
+        ],
+        "value": 0.0342
+       },
+       "violations": 68
+      },
+      "mdeberta_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.9293,
+         0.9471
+        ],
+        "value": 0.9383
+       },
+       "source_correct": 2516,
+       "violation_rate": {
+        "ci95": [
+         0.0287,
+         0.0476
+        ],
+        "value": 0.0378
+       },
+       "violations": 95
+      },
+      "xlmr_large_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.8896,
+         0.9114
+        ],
+        "value": 0.9005
+       },
+       "source_correct": 2593,
+       "violation_rate": {
+        "ci95": [
+         0.0547,
+         0.0776
+        ],
+        "value": 0.0659
+       },
+       "violations": 171
+      }
+     },
+     "verdict": "не подтверждено",
+     "verdict_of": "a family or position more critical by at least 3 of 4 models on E"
+    },
+    "B2_prime": {
+     "comparison": "mdeberta_ctrl - mdeberta_squad2",
+     "corpora": {
+      "sberquad_train_free_a": {
+       "consistency_rate": {
+        "ci95": [
+         0.0148,
+         0.0452
+        ],
+        "value": 0.0302
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.952,
+           0.9725
+          ],
+          "value": 0.9627
+         },
+         "source_correct": 1765,
+         "violation_rate": {
+          "ci95": [
+           0.0086,
+           0.0229
+          ],
+          "value": 0.0153
+         },
+         "violations": 27
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9192,
+           0.9455
+          ],
+          "value": 0.9325
+         },
+         "source_correct": 1219,
+         "violation_rate": {
+          "ci95": [
+           0.0257,
+           0.0525
+          ],
+          "value": 0.0386
+         },
+         "violations": 47
+        }
+       },
+       "reading": "difference shown: the violation rate is lower for mdeberta_ctrl",
+       "role": "transfer check",
+       "verdict": "подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0366,
+         -0.0106
+        ],
+        "value": -0.0233
+       }
+      },
+      "sberquad_val_eval": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0147,
+         0.0296
+        ],
+        "value": 0.0074
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.9448,
+           0.9766
+          ],
+          "value": 0.9618
+         },
+         "source_correct": 594,
+         "violation_rate": {
+          "ci95": [
+           0.0051,
+           0.0233
+          ],
+          "value": 0.0135
+         },
+         "violations": 8
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9347,
+           0.9721
+          ],
+          "value": 0.9544
+         },
+         "source_correct": 392,
+         "violation_rate": {
+          "ci95": [
+           0.0155,
+           0.0535
+          ],
+          "value": 0.0332
+         },
+         "violations": 13
+        }
+       },
+       "reading": "difference shown: the violation rate is lower for mdeberta_ctrl",
+       "role": "main",
+       "verdict": "подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0402,
+         -0.0011
+        ],
+        "value": -0.0197
+       }
+      },
+      "xquad_ru": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0405,
+         0.026
+        ],
+        "value": -0.007
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.8974,
+           0.9563
+          ],
+          "value": 0.9279
+         },
+         "source_correct": 238,
+         "violation_rate": {
+          "ci95": [
+           0.0048,
+           0.0593
+          ],
+          "value": 0.0294
+         },
+         "violations": 7
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9067,
+           0.961
+          ],
+          "value": 0.9349
+         },
+         "source_correct": 262,
+         "violation_rate": {
+          "ci95": [
+           0.0044,
+           0.0524
+          ],
+          "value": 0.0267
+         },
+         "violations": 7
+        }
+       },
+       "reading": "difference not shown",
+       "role": "transfer check",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0193,
+         0.0254
+        ],
+        "value": 0.0027
+       }
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "the violation rates of the control model and its pair differ on SberQuAD eval"
+    },
+    "B3": {
+     "B - S2": {
+      "ci95": [
+       0.6663,
+       0.8102
+      ],
+      "value": 0.74
+     },
+     "corpus": "sberquad_train_free",
+     "false_alarm": {
+      "B": {
+       "ci95": [
+        0.7653,
+        0.8833
+       ],
+       "value": 0.8264
+      },
+      "B∖S2": {
+       "ci95": [
+        0.8191,
+        0.925
+       ],
+       "value": 0.8743
+      },
+      "D": {
+       "ci95": [
+        0.1363,
+        0.2797
+       ],
+       "value": 0.2038
+      },
+      "S2": {
+       "ci95": [
+        0.0447,
+        0.1334
+       ],
+       "value": 0.0864
+      }
+     },
+     "false_alarm_upper": {
+      "B": {
+       "ci95": [
+        0.7788,
+        0.8945
+       ],
+       "value": 0.8388
+      },
+      "D": {
+       "ci95": [
+        0.2132,
+        0.3694
+       ],
+       "value": 0.2897
+      },
+      "S2": {
+       "ci95": [
+        0.053,
+        0.1449
+       ],
+       "value": 0.0971
+      }
+     },
+     "model_error": {
+      "B": {
+       "ci95": [
+        0.1055,
+        0.2212
+       ],
+       "value": 0.1612
+      },
+      "D": {
+       "ci95": [
+        0.6306,
+        0.7868
+       ],
+       "value": 0.7103
+      },
+      "S2": {
+       "ci95": [
+        0.8551,
+        0.947
+       ],
+       "value": 0.9029
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "ALLOW lowers the false-alarm share against B on E"
+    },
+    "B4": {
+     "corpus": "sberquad_train_free",
+     "models": {
+      "mbert_squad1": {
+       "counts": {
+        "boundary_shift": 72,
+        "empty": 0,
+        "inside_moved_group": 7,
+        "wrong_span": 12
+       },
+       "difference": {
+        "ci95": [
+         0.4944,
+         0.8021
+        ],
+        "value": 0.6593
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 91
+      },
+      "mbert_tydiqa": {
+       "counts": {
+        "boundary_shift": 46,
+        "empty": 0,
+        "inside_moved_group": 1,
+        "wrong_span": 21
+       },
+       "difference": {
+        "ci95": [
+         0.125,
+         0.5938
+        ],
+        "value": 0.3677
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 68
+      },
+      "mdeberta_squad2": {
+       "counts": {
+        "boundary_shift": 78,
+        "empty": 8,
+        "inside_moved_group": 2,
+        "wrong_span": 7
+       },
+       "difference": {
+        "ci95": [
+         0.56,
+         0.8817
+        ],
+        "value": 0.7369
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 95
+      },
+      "xlmr_large_squad2": {
+       "counts": {
+        "boundary_shift": 75,
+        "empty": 87,
+        "inside_moved_group": 0,
+        "wrong_span": 9
+       },
+       "difference": {
+        "ci95": [
+         -0.109,
+         0.2467
+        ],
+        "value": 0.0702
+       },
+       "most_frequent": "empty",
+       "verdict": "не подтверждено",
+       "violations": 171
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "a most frequent automatic type per model (summary over the four models on E)"
+    },
+    "B5": {
+     "D - S2": {
+      "ci95": [
+       0.0365,
+       0.2021
+      ],
+      "value": 0.1174
+     },
+     "corpus": "sberquad_train_free",
+     "false_alarm": {
+      "D": {
+       "ci95": [
+        0.1363,
+        0.2797
+       ],
+       "value": 0.2038
+      },
+      "S2": {
+       "ci95": [
+        0.0447,
+        0.1334
+       ],
+       "value": 0.0864
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "DEFER carries a higher false-alarm share than ALLOW on E"
+    },
+    "B6": {
+     "B": {
+      "by_family": {
+       "adverbial_clause_swap": 10,
+       "argument_group_move": 1151,
+       "place_group_move": 36,
+       "source_group_move": 1,
+       "time_group_move": 127
+      },
+      "by_models_violated": {
+       "2": 911,
+       "3": 293,
+       "4": 121
+      },
+      "by_position": {
+       "after_predicate_block": 28,
+       "before_head": 13,
+       "before_predicate_block": 24,
+       "clause_start": 109,
+       "clause_swap": 10,
+       "sentence_start": 1141
+      },
+      "count": 1325,
+      "reviewed": {
+       "labels": {
+        "ambiguous": 9,
+        "model_error": 42,
+        "source_defect": 1,
+        "transformation_defect": 97
+       },
+       "model_error_tests": [
+        "058cf82c899c8e4180feb607fc3518891062fa1a773be8f67bb014aa061169c9",
+        "0dba824344514c4bf09e8c23426a3741195bb4b87dca35eb6ccfea500dba61f6",
+        "0e963c4adede62a505189475cc11e60ce6a428c995db54ef958a15cb72d5617b",
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "15fa77a17613565ce7ec5291db70272c89d25bc27e246e565f016f18861ab1b3",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "27248178c997faf8979d5a8ece01a7246be376e5b5d583bf729a27ab661c3e3b",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "330ef2e15aec03d5d00fd068354b8a13e228818f60699829a8d2657d269e2c35",
+        "3346a4bc55dd7030dfb02e7718974e065d2cc70608b4decb88b015d78fe9631d",
+        "3c7cdc3c88ab5bac4fefbeda0bc585eec1a521c342c168e2bcc1cc19d80fee19",
+        "424806434716fb199ee667f0d09399064c3ca92c5aa438cd94cd526b6ae71b9b",
+        "44190303ddfbc29928a8424421aa2abbedd890b71993ad6d32d43ff804daba09",
+        "45be27249807cd665ce3253c1e4e8a7b3f2f3e0866a5651fc9405d9621a51b30",
+        "48743d99d25623f4be72629712e1f7088ebca89b045ad4168257fd78d4c449c2",
+        "592d1fb7229c5519f2d3c8e41ac45b5cbe16ce10c9c1833f1f61c1f49ea2430c",
+        "5df73f9760aca3d8f3e5899e0c7b8327979bc056042c0a8722061416d1ea6ea7",
+        "61e095353c395d810cf3469c43d246d136bdc7216fad68f233e07ce84cbc0ecc",
+        "6a65dab7375a09028d08e0a25bd1293203d4dfaa0d66b3d51ff35834c26bd6d1",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+        "6e8ae00dc1c445d139f04948ebb84740cb1b49a36c3bf5ae2d1ba54e6f603ff4",
+        "727a0d3a5ac8dd16472d5952c0d86ad1c89900ee272e45dbeee01f8b03ff011c",
+        "7ea4cda04f1289ab870f8ae2e4904f43b4f0dae20f5a5d6e367b036c5686ac35",
+        "8f4db3a71d0323fd9725b5f2d69d3160e55ca94cc3c56edd311d8ba6bb63cc8e",
+        "985d114aa67b427e90ffc4322a6d0fba073dc99344f86cc3dd1f316b7606d757",
+        "9f30336e82aa479f42a3e597c1dfbe709a32159b1119a5b46465671e7708cec5",
+        "a22f691455359f639dd29b020c916c94d4e22f7b9957042619d9423029b33f5f",
+        "a560aa78440d1c5f569a60b360e5525f171ae9def19ddaf908ad243d29230bbc",
+        "a5ef18994f336e368d31e01c9ebfc311ed7facdac1a5896eb3fcefa6c20cc8da",
+        "abe0b9340b63f625e05e491e98daceb5d265a9f47148bc90a809d8ced7c95f89",
+        "b57c5b06460cd77b618a1ea787d5f113aa17dbf8383ab168584bf6fbe48b5460",
+        "b9122f37214dc7dbcf889b1f38cbd8d193b1a26673ef3572f1e80e14b7f33433",
+        "baab914cfddd5ca1362764407e30ee8c4822e09d251ced4831ce3f3cc279eae2",
+        "c2881a9c56a38361084a30b30deffc5ee37b43b424f76d14c116dc56aa444f92",
+        "c5f159833691f8668c2417ffd5160a6cd9ed430f265e6599e0c325c0df461fe6",
+        "cefe14bf0fd73218ab8d4b864f10a731491ec21b117cf4dadfa6bb3d25daad03",
+        "d6fbea2f310dc21f5c3081b775e47b2b5e33a548cb39b4872ce573f28c9fd25f",
+        "dc6edfd530ea202857d9ad4426af0e2da260ccaf03c149bab9ea1c1a85d70412",
+        "e058a1776585ba23b3323c3a4503ba167670fb0f631a1561328f7a28bb4ea001",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941",
+        "f15dc968b0fb5f6c72c85946b0c975c5353675e51fb653f52e568189f309adeb",
+        "ffd99614ce30ca641d25a4b6e17b63447ac2ab4788ef48878f2f21f48d2d3e62"
+       ],
+       "tests": 149
+      },
+      "share": 0.0394,
+      "tests": 33647
+     },
+     "S2": {
+      "by_family": {
+       "adverbial_clause_swap": 1,
+       "argument_group_move": 17,
+       "place_group_move": 3,
+       "time_group_move": 13
+      },
+      "by_models_violated": {
+       "2": 31,
+       "3": 3
+      },
+      "by_position": {
+       "after_predicate_block": 5,
+       "before_head": 2,
+       "before_predicate_block": 5,
+       "clause_start": 4,
+       "clause_swap": 1,
+       "sentence_start": 17
+      },
+      "count": 34,
+      "reviewed": {
+       "labels": {
+        "model_error": 15,
+        "source_defect": 1,
+        "transformation_defect": 3
+       },
+       "model_error_tests": [
+        "058cf82c899c8e4180feb607fc3518891062fa1a773be8f67bb014aa061169c9",
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "330ef2e15aec03d5d00fd068354b8a13e228818f60699829a8d2657d269e2c35",
+        "45be27249807cd665ce3253c1e4e8a7b3f2f3e0866a5651fc9405d9621a51b30",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+        "7ea4cda04f1289ab870f8ae2e4904f43b4f0dae20f5a5d6e367b036c5686ac35",
+        "b57c5b06460cd77b618a1ea787d5f113aa17dbf8383ab168584bf6fbe48b5460",
+        "b9122f37214dc7dbcf889b1f38cbd8d193b1a26673ef3572f1e80e14b7f33433",
+        "baab914cfddd5ca1362764407e30ee8c4822e09d251ced4831ce3f3cc279eae2",
+        "cefe14bf0fd73218ab8d4b864f10a731491ec21b117cf4dadfa6bb3d25daad03",
+        "dc6edfd530ea202857d9ad4426af0e2da260ccaf03c149bab9ea1c1a85d70412",
+        "e058a1776585ba23b3323c3a4503ba167670fb0f631a1561328f7a28bb4ea001",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941"
+       ],
+       "tests": 19
+      },
+      "share": 0.0077,
+      "tests": 4391
+     },
+     "corpus": "sberquad_train_free",
+     "verdict": "подтверждено",
+     "verdict_of": "tests violated by at least two models exist on E"
+    }
+   },
+   "summary": {
+    "B1": "не подтверждено",
+    "B1_E": "не подтверждено",
+    "B2": "не подтверждено",
+    "B2_violation_rate": {
+     "value": -0.0028,
+     "ci95": [
+      -0.0436,
+      0.0358
+     ]
+    },
+    "B2_prime": {
+     "sberquad_train_free_a": {
+      "verdict": "подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0366,
+        -0.0106
+       ],
+       "value": -0.0233
+      }
+     },
+     "sberquad_val_eval": {
+      "verdict": "подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0402,
+        -0.0011
+       ],
+       "value": -0.0197
+      }
+     },
+     "xquad_ru": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0193,
+        0.0254
+       ],
+       "value": 0.0027
+      }
+     }
+    },
+    "B3": {
+     "allow_vs_B": "подтверждено",
+     "guards": "не подтверждено"
+    },
+    "B3_E": "подтверждено",
+    "B4": "данных недостаточно",
+    "B4_E": "подтверждено",
+    "B4_boundary_shift": {
+     "sberquad_val_eval": {
+      "most_frequent_boundary_shift": 4,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "xquad_ru": {
+      "most_frequent_boundary_shift": 2,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "sberquad_train_free": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 3,
+      "models": 4
+     }
+    },
+    "B5": "подтверждено",
+    "B5_E": "подтверждено",
+    "B6": {
+     "main": "подтверждено",
+     "S2": 16,
+     "sound": {
+      "S2": 14,
+      "B": 27
+     },
+     "B": 235,
+     "E": "подтверждено",
+     "E_S2": 34,
+     "E_B": 1325,
+     "E_sound": {
+      "S2": 15,
+      "B": 42
+     }
+    }
+   }
+  },
+  "V1": {
+   "main": {
+    "B1": {
+     "verdict": "подтверждено",
+     "critical": {
+      "sberquad_val_eval": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than clause_start"
+       ]
+      },
+      "xquad_ru": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than before_head"
+       ]
+      }
+     },
+     "violations": {
+      "sberquad_val_eval": {
+       "mbert_squad1": 9,
+       "mbert_tydiqa": 17,
+       "mdeberta_squad2": 2,
+       "xlmr_large_squad2": 16
+      },
+      "xquad_ru": {
+       "mbert_squad1": 7,
+       "mdeberta_squad2": 7,
+       "xlmr_large_sberquad": 4,
+       "xlmr_large_squad2": 9
+      }
+     }
+    },
+    "B2": {
+     "comparison": "xlmr_large_sberquad - xlmr_large_squad2",
+     "violation_rate": {
+      "value": -0.0166,
+      "ci95": [
+       -0.0501,
+       0.0128
+      ]
+     },
+     "verdict": "не подтверждено"
+    },
+    "B4": {
+     "sberquad_val_eval": {
+      "mbert_squad1": {
+       "violations": 9,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -0.6,
+         0.6
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 4,
+        "inside_moved_group": 1,
+        "wrong_span": 4
+       }
+      },
+      "mbert_tydiqa": {
+       "violations": 17,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.647,
+        "ci95": [
+         0.1429,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 14,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 2,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -1.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 1,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 16,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.875,
+        "ci95": [
+         0.5714,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 15,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "xquad_ru": {
+      "mbert_squad1": {
+       "violations": 7,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 0.4286,
+        "ci95": [
+         -0.6,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 2,
+        "inside_moved_group": 0,
+        "wrong_span": 5
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 7,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -0.75,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 3,
+        "boundary_shift": 1,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "xlmr_large_sberquad": {
+       "violations": 4,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -1.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 2,
+        "inside_moved_group": 0,
+        "wrong_span": 2
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 9,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.7778,
+        "ci95": [
+         0.1429,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 8,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "verdict": "данных недостаточно"
+    },
+    "B6": {
+     "sberquad_val_eval": {
+      "S2": 8,
+      "B": 176
+     },
+     "xquad_ru": {
+      "S2": 3,
+      "B": 120
+     },
+     "verdict": "подтверждено"
+    },
+    "B6_reviewed": {
+     "sberquad_val_eval": {
+      "S2": {
+       "model_error": 7,
+       "transformation_defect": 1
+      },
+      "B": {
+       "model_error": 15,
+       "transformation_defect": 84
+      }
+     },
+     "xquad_ru": {
+      "S2": {
+       "ambiguous": 1,
+       "model_error": 1,
+       "transformation_defect": 1
+      },
+      "B": {
+       "ambiguous": 3,
+       "model_error": 2,
+       "transformation_defect": 81
+      }
+     }
+    },
+    "B3": {
+     "sberquad_val_eval": {
+      "B - S2": {
+       "value": 0.7914,
+       "ci95": [
+        0.6526,
+        0.8959
+       ]
+      },
+      "S2 - S3": {
+       "value": -0.005,
+       "ci95": [
+        -0.02,
+        0.0
+       ]
+      },
+      "false_alarm_S2": {
+       "value": 0.0682,
+       "ci95": [
+        0.0,
+        0.2045
+       ]
+      },
+      "reviewed_S2": 44,
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "xquad_ru": {
+      "B - S2": {
+       "value": 0.6817,
+       "ci95": [
+        0.4884,
+        0.8757
+       ]
+      },
+      "S2 - S3": {
+       "value": -0.0071,
+       "ci95": [
+        -0.0296,
+        0.0
+       ]
+      },
+      "false_alarm_S2": {
+       "value": 0.1852,
+       "ci95": [
+        0.0,
+        0.3714
+       ]
+      },
+      "reviewed_S2": 27,
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "verdict": {
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     }
+    },
+    "B5": {
+     "sberquad_val_eval": {
+      "D - S2": {
+       "value": 0.3386,
+       "ci95": [
+        0.1151,
+        0.5373
+       ]
+      },
+      "verdict": "подтверждено"
+     },
+     "xquad_ru": {
+      "D - S2": {
+       "value": 0.0898,
+       "ci95": [
+        -0.1754,
+        0.3659
+       ]
+      },
+      "verdict": "данных недостаточно"
+     },
+     "verdict": "подтверждено"
+    }
+   },
+   "extension": {
+    "B1": {
+     "corpus": "sberquad_train_free",
+     "critical": {
+      "family": [],
+      "position": [
+       "sentence_start more critical than after_predicate_block"
+      ]
+     },
+     "few_events_pairs": {
+      "family": [
+       "argument_group_move - place_group_move",
+       "place_group_move - time_group_move"
+      ],
+      "position": [
+       "after_predicate_block - before_head",
+       "after_predicate_block - before_predicate_block",
+       "after_predicate_block - clause_start",
+       "before_head - before_predicate_block",
+       "before_head - clause_start",
+       "before_head - sentence_start",
+       "before_predicate_block - clause_start",
+       "before_predicate_block - sentence_start"
+      ]
+     },
+     "layer": "S2",
+     "low_data": {
+      "family": [
+       "adverbial_clause_swap",
+       "source_group_move"
+      ],
+      "position": [
+       "clause_swap"
+      ]
+     },
+     "models": {
+      "mbert_squad1": {
+       "consistency_rate": {
+        "ci95": [
+         0.8852,
+         0.9067
+        ],
+        "value": 0.8962
+       },
+       "source_correct": 2402,
+       "violation_rate": {
+        "ci95": [
+         0.0124,
+         0.0241
+        ],
+        "value": 0.0179
+       },
+       "violations": 43
+      },
+      "mbert_tydiqa": {
+       "consistency_rate": {
+        "ci95": [
+         0.9057,
+         0.9253
+        ],
+        "value": 0.9157
+       },
+       "source_correct": 1988,
+       "violation_rate": {
+        "ci95": [
+         0.0182,
+         0.0325
+        ],
+        "value": 0.0252
+       },
+       "violations": 50
+      },
+      "mdeberta_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.9293,
+         0.9471
+        ],
+        "value": 0.9383
+       },
+       "source_correct": 2516,
+       "violation_rate": {
+        "ci95": [
+         0.0094,
+         0.0214
+        ],
+        "value": 0.0151
+       },
+       "violations": 38
+      },
+      "xlmr_large_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.8896,
+         0.9114
+        ],
+        "value": 0.9005
+       },
+       "source_correct": 2593,
+       "violation_rate": {
+        "ci95": [
+         0.0348,
+         0.0535
+        ],
+        "value": 0.044
+       },
+       "violations": 114
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "a family or position more critical by at least 3 of 4 models on E"
+    },
+    "B2_prime": {
+     "comparison": "mdeberta_ctrl - mdeberta_squad2",
+     "corpora": {
+      "sberquad_train_free_a": {
+       "consistency_rate": {
+        "ci95": [
+         0.0148,
+         0.0452
+        ],
+        "value": 0.0302
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.952,
+           0.9725
+          ],
+          "value": 0.9627
+         },
+         "source_correct": 1765,
+         "violation_rate": {
+          "ci95": [
+           0.0067,
+           0.0203
+          ],
+          "value": 0.013
+         },
+         "violations": 23
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9192,
+           0.9455
+          ],
+          "value": 0.9325
+         },
+         "source_correct": 1219,
+         "violation_rate": {
+          "ci95": [
+           0.0104,
+           0.0301
+          ],
+          "value": 0.0197
+         },
+         "violations": 24
+        }
+       },
+       "reading": "difference not shown",
+       "role": "transfer check",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0157,
+         0.0019
+        ],
+        "value": -0.0067
+       }
+      },
+      "sberquad_val_eval": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0147,
+         0.0296
+        ],
+        "value": 0.0074
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.9448,
+           0.9766
+          ],
+          "value": 0.9618
+         },
+         "source_correct": 594,
+         "violation_rate": {
+          "ci95": [
+           0.0033,
+           0.0188
+          ],
+          "value": 0.0101
+         },
+         "violations": 6
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9347,
+           0.9721
+          ],
+          "value": 0.9544
+         },
+         "source_correct": 392,
+         "violation_rate": {
+          "ci95": [
+           0.0,
+           0.0133
+          ],
+          "value": 0.0051
+         },
+         "violations": 2
+        }
+       },
+       "reading": "few events",
+       "role": "main",
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0042,
+         0.0142
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0033,
+         "threshold": 5,
+         "violations": [
+          6,
+          2
+         ],
+         "wilson_upper_of_small": 0.0184
+        },
+        "value": 0.005
+       }
+      },
+      "xquad_ru": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0405,
+         0.026
+        ],
+        "value": -0.007
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.8974,
+           0.9563
+          ],
+          "value": 0.9279
+         },
+         "source_correct": 238,
+         "violation_rate": {
+          "ci95": [
+           0.0038,
+           0.0345
+          ],
+          "value": 0.0168
+         },
+         "violations": 4
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9067,
+           0.961
+          ],
+          "value": 0.9349
+         },
+         "source_correct": 262,
+         "violation_rate": {
+          "ci95": [
+           0.0044,
+           0.0524
+          ],
+          "value": 0.0267
+         },
+         "violations": 7
+        }
+       },
+       "reading": "few events",
+       "role": "transfer check",
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0409,
+         0.0191
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0044,
+         "threshold": 5,
+         "violations": [
+          4,
+          7
+         ],
+         "wilson_upper_of_small": 0.0424
+        },
+        "value": -0.0099
+       }
+      }
+     },
+     "verdict": "данных недостаточно",
+     "verdict_of": "the violation rates of the control model and its pair differ on SberQuAD eval"
+    },
+    "B3": {
+     "B - S2": {
+      "ci95": [
+       0.6377,
+       0.8156
+      ],
+      "value": 0.7297
+     },
+     "corpus": "sberquad_train_free",
+     "false_alarm": {
+      "B": {
+       "ci95": [
+        0.7554,
+        0.8912
+       ],
+       "value": 0.827
+      },
+      "B∖S2": {
+       "ci95": [
+        0.8001,
+        0.9274
+       ],
+       "value": 0.8675
+      },
+      "D": {
+       "ci95": [
+        0.1224,
+        0.2911
+       ],
+       "value": 0.2021
+      },
+      "S2": {
+       "ci95": [
+        0.041,
+        0.1617
+       ],
+       "value": 0.0973
+      }
+     },
+     "false_alarm_upper": {
+      "B": {
+       "ci95": [
+        0.7747,
+        0.9057
+       ],
+       "value": 0.8434
+      },
+      "D": {
+       "ci95": [
+        0.1915,
+        0.3747
+       ],
+       "value": 0.2788
+      },
+      "S2": {
+       "ci95": [
+        0.0547,
+        0.1841
+       ],
+       "value": 0.1148
+      }
+     },
+     "model_error": {
+      "B": {
+       "ci95": [
+        0.0943,
+        0.2253
+       ],
+       "value": 0.1566
+      },
+      "D": {
+       "ci95": [
+        0.6253,
+        0.8085
+       ],
+       "value": 0.7212
+      },
+      "S2": {
+       "ci95": [
+        0.8159,
+        0.9453
+       ],
+       "value": 0.8852
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "ALLOW lowers the false-alarm share against B on E"
+    },
+    "B4": {
+     "corpus": "sberquad_train_free",
+     "models": {
+      "mbert_squad1": {
+       "counts": {
+        "boundary_shift": 25,
+        "empty": 0,
+        "inside_moved_group": 7,
+        "wrong_span": 11
+       },
+       "difference": {
+        "ci95": [
+         0.0426,
+         0.5882
+        ],
+        "value": 0.3256
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 43
+      },
+      "mbert_tydiqa": {
+       "counts": {
+        "boundary_shift": 28,
+        "empty": 0,
+        "inside_moved_group": 1,
+        "wrong_span": 21
+       },
+       "difference": {
+        "ci95": [
+         -0.1522,
+         0.4211
+        ],
+        "value": 0.14
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "не подтверждено",
+       "violations": 50
+      },
+      "mdeberta_squad2": {
+       "counts": {
+        "boundary_shift": 21,
+        "empty": 8,
+        "inside_moved_group": 2,
+        "wrong_span": 7
+       },
+       "difference": {
+        "ci95": [
+         -0.0192,
+         0.6744
+        ],
+        "value": 0.3421
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "не подтверждено",
+       "violations": 38
+      },
+      "xlmr_large_squad2": {
+       "counts": {
+        "boundary_shift": 18,
+        "empty": 87,
+        "inside_moved_group": 0,
+        "wrong_span": 9
+       },
+       "difference": {
+        "ci95": [
+         0.4298,
+         0.7607
+        ],
+        "value": 0.6053
+       },
+       "most_frequent": "empty",
+       "verdict": "подтверждено",
+       "violations": 114
+      }
+     },
+     "verdict": "не подтверждено",
+     "verdict_of": "a most frequent automatic type per model (summary over the four models on E)"
+    },
+    "B5": {
+     "D - S2": {
+      "ci95": [
+       0.004,
+       0.2087
+      ],
+      "value": 0.1048
+     },
+     "corpus": "sberquad_train_free",
+     "false_alarm": {
+      "D": {
+       "ci95": [
+        0.1224,
+        0.2911
+       ],
+       "value": 0.2021
+      },
+      "S2": {
+       "ci95": [
+        0.041,
+        0.1617
+       ],
+       "value": 0.0973
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "DEFER carries a higher false-alarm share than ALLOW on E"
+    },
+    "B6": {
+     "B": {
+      "by_family": {
+       "adverbial_clause_swap": 7,
+       "argument_group_move": 832,
+       "place_group_move": 31,
+       "source_group_move": 1,
+       "time_group_move": 86
+      },
+      "by_models_violated": {
+       "2": 642,
+       "3": 215,
+       "4": 100
+      },
+      "by_position": {
+       "after_predicate_block": 18,
+       "before_head": 10,
+       "before_predicate_block": 13,
+       "clause_start": 79,
+       "clause_swap": 7,
+       "sentence_start": 830
+      },
+      "count": 957,
+      "reviewed": {
+       "labels": {
+        "ambiguous": 6,
+        "model_error": 26,
+        "source_defect": 1,
+        "transformation_defect": 67
+       },
+       "model_error_tests": [
+        "0dba824344514c4bf09e8c23426a3741195bb4b87dca35eb6ccfea500dba61f6",
+        "0e963c4adede62a505189475cc11e60ce6a428c995db54ef958a15cb72d5617b",
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "15fa77a17613565ce7ec5291db70272c89d25bc27e246e565f016f18861ab1b3",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "27248178c997faf8979d5a8ece01a7246be376e5b5d583bf729a27ab661c3e3b",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "330ef2e15aec03d5d00fd068354b8a13e228818f60699829a8d2657d269e2c35",
+        "3346a4bc55dd7030dfb02e7718974e065d2cc70608b4decb88b015d78fe9631d",
+        "3c7cdc3c88ab5bac4fefbeda0bc585eec1a521c342c168e2bcc1cc19d80fee19",
+        "424806434716fb199ee667f0d09399064c3ca92c5aa438cd94cd526b6ae71b9b",
+        "44190303ddfbc29928a8424421aa2abbedd890b71993ad6d32d43ff804daba09",
+        "5df73f9760aca3d8f3e5899e0c7b8327979bc056042c0a8722061416d1ea6ea7",
+        "61e095353c395d810cf3469c43d246d136bdc7216fad68f233e07ce84cbc0ecc",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+        "6e8ae00dc1c445d139f04948ebb84740cb1b49a36c3bf5ae2d1ba54e6f603ff4",
+        "8f4db3a71d0323fd9725b5f2d69d3160e55ca94cc3c56edd311d8ba6bb63cc8e",
+        "985d114aa67b427e90ffc4322a6d0fba073dc99344f86cc3dd1f316b7606d757",
+        "9f30336e82aa479f42a3e597c1dfbe709a32159b1119a5b46465671e7708cec5",
+        "a22f691455359f639dd29b020c916c94d4e22f7b9957042619d9423029b33f5f",
+        "a560aa78440d1c5f569a60b360e5525f171ae9def19ddaf908ad243d29230bbc",
+        "a5ef18994f336e368d31e01c9ebfc311ed7facdac1a5896eb3fcefa6c20cc8da",
+        "c5f159833691f8668c2417ffd5160a6cd9ed430f265e6599e0c325c0df461fe6",
+        "cefe14bf0fd73218ab8d4b864f10a731491ec21b117cf4dadfa6bb3d25daad03",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941",
+        "ffd99614ce30ca641d25a4b6e17b63447ac2ab4788ef48878f2f21f48d2d3e62"
+       ],
+       "tests": 100
+      },
+      "share": 0.0284,
+      "tests": 33647
+     },
+     "S2": {
+      "by_family": {
+       "adverbial_clause_swap": 1,
+       "argument_group_move": 8,
+       "place_group_move": 2,
+       "time_group_move": 2
+      },
+      "by_models_violated": {
+       "2": 12,
+       "3": 1
+      },
+      "by_position": {
+       "after_predicate_block": 1,
+       "before_predicate_block": 1,
+       "clause_start": 1,
+       "clause_swap": 1,
+       "sentence_start": 9
+      },
+      "count": 13,
+      "reviewed": {
+       "labels": {
+        "model_error": 7,
+        "source_defect": 1,
+        "transformation_defect": 2
+       },
+       "model_error_tests": [
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "330ef2e15aec03d5d00fd068354b8a13e228818f60699829a8d2657d269e2c35",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+        "cefe14bf0fd73218ab8d4b864f10a731491ec21b117cf4dadfa6bb3d25daad03",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941"
+       ],
+       "tests": 10
+      },
+      "share": 0.003,
+      "tests": 4391
+     },
+     "corpus": "sberquad_train_free",
+     "verdict": "подтверждено",
+     "verdict_of": "tests violated by at least two models exist on E"
+    }
+   },
+   "summary": {
+    "B1": "подтверждено",
+    "B1_E": "подтверждено",
+    "B2": "не подтверждено",
+    "B2_violation_rate": {
+     "value": -0.0166,
+     "ci95": [
+      -0.0501,
+      0.0128
+     ]
+    },
+    "B2_prime": {
+     "sberquad_train_free_a": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0157,
+        0.0019
+       ],
+       "value": -0.0067
+      }
+     },
+     "sberquad_val_eval": {
+      "verdict": "данных недостаточно",
+      "violation_rate": {
+       "ci95": [
+        -0.0042,
+        0.0142
+       ],
+       "small_events": {
+        "bootstrap_low_of_other": 0.0033,
+        "threshold": 5,
+        "violations": [
+         6,
+         2
+        ],
+        "wilson_upper_of_small": 0.0184
+       },
+       "value": 0.005
+      }
+     },
+     "xquad_ru": {
+      "verdict": "данных недостаточно",
+      "violation_rate": {
+       "ci95": [
+        -0.0409,
+        0.0191
+       ],
+       "small_events": {
+        "bootstrap_low_of_other": 0.0044,
+        "threshold": 5,
+        "violations": [
+         4,
+         7
+        ],
+        "wilson_upper_of_small": 0.0424
+       },
+       "value": -0.0099
+      }
+     }
+    },
+    "B3": {
+     "allow_vs_B": "подтверждено",
+     "guards": "не подтверждено"
+    },
+    "B3_E": "подтверждено",
+    "B4": "данных недостаточно",
+    "B4_E": "не подтверждено",
+    "B4_boundary_shift": {
+     "sberquad_val_eval": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "xquad_ru": {
+      "most_frequent_boundary_shift": 1,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "sberquad_train_free": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 1,
+      "models": 4
+     }
+    },
+    "B5": "подтверждено",
+    "B5_E": "подтверждено",
+    "B6": {
+     "main": "подтверждено",
+     "S2": 8,
+     "sound": {
+      "S2": 7,
+      "B": 15
+     },
+     "B": 176,
+     "E": "подтверждено",
+     "E_S2": 13,
+     "E_B": 957,
+     "E_sound": {
+      "S2": 7,
+      "B": 26
+     }
+    }
+   }
+  },
+  "V2": {
+   "main": {
+    "B1": {
+     "verdict": "не подтверждено",
+     "critical": {
+      "sberquad_val_eval": {
+       "family": [],
+       "position": []
+      },
+      "xquad_ru": {
+       "family": [],
+       "position": []
+      }
+     },
+     "violations": {
+      "sberquad_val_eval": {
+       "mbert_squad1": 5,
+       "mbert_tydiqa": 3,
+       "mdeberta_squad2": 2,
+       "xlmr_large_squad2": 17
+      },
+      "xquad_ru": {
+       "mbert_squad1": 5,
+       "mdeberta_squad2": 6,
+       "xlmr_large_sberquad": 2,
+       "xlmr_large_squad2": 9
+      }
+     }
+    },
+    "B2": {
+     "comparison": "xlmr_large_sberquad - xlmr_large_squad2",
+     "violation_rate": {
+      "value": -0.0252,
+      "ci95": [
+       -0.0568,
+       0.0013
+      ]
+     },
+     "verdict": "не подтверждено"
+    },
+    "B4": {
+     "sberquad_val_eval": {
+      "mbert_squad1": {
+       "violations": 5,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 0.6,
+        "ci95": [
+         -0.3333,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 0,
+        "inside_moved_group": 1,
+        "wrong_span": 4
+       }
+      },
+      "mbert_tydiqa": {
+       "violations": 3,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 1.0,
+        "ci95": [
+         1.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 2,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -1.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 1,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 17,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.8236,
+        "ci95": [
+         0.5294,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 15,
+        "boundary_shift": 1,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "xquad_ru": {
+      "mbert_squad1": {
+       "violations": 5,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 1.0,
+        "ci95": [
+         1.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 5
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 6,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -1.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 3,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "xlmr_large_sberquad": {
+       "violations": 2,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 1.0,
+        "ci95": [
+         1.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 2
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 9,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.7778,
+        "ci95": [
+         0.1429,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 8,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "verdict": "данных недостаточно"
+    },
+    "B6": {
+     "sberquad_val_eval": {
+      "S2": 5,
+      "B": 120
+     },
+     "xquad_ru": {
+      "S2": 2,
+      "B": 102
+     },
+     "verdict": "подтверждено"
+    },
+    "B6_reviewed": {
+     "sberquad_val_eval": {
+      "S2": {
+       "model_error": 4,
+       "transformation_defect": 1
+      },
+      "B": {
+       "model_error": 7,
+       "transformation_defect": 60
+      }
+     },
+     "xquad_ru": {
+      "S2": {
+       "ambiguous": 1,
+       "transformation_defect": 1
+      },
+      "B": {
+       "ambiguous": 3,
+       "model_error": 1,
+       "transformation_defect": 71
+      }
+     }
+    },
+    "B3": {
+     "sberquad_val_eval": {
+      "B - S2": {
+       "value": 0.8004,
+       "ci95": [
+        0.6368,
+        0.9148
+       ]
+      },
+      "S2 - S3": {
+       "value": -0.0092,
+       "ci95": [
+        -0.04,
+        0.0
+       ]
+      },
+      "false_alarm_S2": {
+       "value": 0.0741,
+       "ci95": [
+        0.0,
+        0.2353
+       ]
+      },
+      "reviewed_S2": 27,
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "xquad_ru": {
+      "B - S2": {
+       "value": 0.6407,
+       "ci95": [
+        0.4285,
+        0.8753
+       ]
+      },
+      "S2 - S3": {
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "false_alarm_S2": {
+       "value": 0.2273,
+       "ci95": [
+        0.0,
+        0.4334
+       ]
+      },
+      "reviewed_S2": 22,
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "verdict": {
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     }
+    },
+    "B5": {
+     "sberquad_val_eval": {
+      "D - S2": {
+       "value": 0.4259,
+       "ci95": [
+        0.1532,
+        0.6539
+       ]
+      },
+      "verdict": "подтверждено"
+     },
+     "xquad_ru": {
+      "D - S2": {
+       "value": 0.0227,
+       "ci95": [
+        -0.2804,
+        0.3536
+       ]
+      },
+      "verdict": "данных недостаточно"
+     },
+     "verdict": "подтверждено"
+    }
+   },
+   "extension": {
+    "B1": {
+     "corpus": "sberquad_train_free",
+     "critical": {
+      "family": [],
+      "position": []
+     },
+     "few_events_pairs": {
+      "family": [
+       "argument_group_move - place_group_move",
+       "argument_group_move - time_group_move",
+       "place_group_move - time_group_move"
+      ],
+      "position": [
+       "after_predicate_block - before_head",
+       "after_predicate_block - before_predicate_block",
+       "after_predicate_block - clause_start",
+       "after_predicate_block - sentence_start",
+       "before_head - before_predicate_block",
+       "before_head - clause_start",
+       "before_head - sentence_start",
+       "before_predicate_block - clause_start",
+       "before_predicate_block - sentence_start",
+       "clause_start - sentence_start"
+      ]
+     },
+     "layer": "S2",
+     "low_data": {
+      "family": [
+       "adverbial_clause_swap",
+       "source_group_move"
+      ],
+      "position": [
+       "clause_swap"
+      ]
+     },
+     "models": {
+      "mbert_squad1": {
+       "consistency_rate": {
+        "ci95": [
+         0.8852,
+         0.9067
+        ],
+        "value": 0.8962
+       },
+       "source_correct": 2402,
+       "violation_rate": {
+        "ci95": [
+         0.0058,
+         0.0139
+        ],
+        "value": 0.0096
+       },
+       "violations": 23
+      },
+      "mbert_tydiqa": {
+       "consistency_rate": {
+        "ci95": [
+         0.9057,
+         0.9253
+        ],
+        "value": 0.9157
+       },
+       "source_correct": 1988,
+       "violation_rate": {
+        "ci95": [
+         0.0078,
+         0.0177
+        ],
+        "value": 0.0126
+       },
+       "violations": 25
+      },
+      "mdeberta_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.9293,
+         0.9471
+        ],
+        "value": 0.9383
+       },
+       "source_correct": 2516,
+       "violation_rate": {
+        "ci95": [
+         0.004,
+         0.0126
+        ],
+        "value": 0.0079
+       },
+       "violations": 20
+      },
+      "xlmr_large_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.8896,
+         0.9114
+        ],
+        "value": 0.9005
+       },
+       "source_correct": 2593,
+       "violation_rate": {
+        "ci95": [
+         0.0296,
+         0.0469
+        ],
+        "value": 0.0382
+       },
+       "violations": 99
+      }
+     },
+     "verdict": "не подтверждено",
+     "verdict_of": "a family or position more critical by at least 3 of 4 models on E"
+    },
+    "B2_prime": {
+     "comparison": "mdeberta_ctrl - mdeberta_squad2",
+     "corpora": {
+      "sberquad_train_free_a": {
+       "consistency_rate": {
+        "ci95": [
+         0.0148,
+         0.0452
+        ],
+        "value": 0.0302
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.952,
+           0.9725
+          ],
+          "value": 0.9627
+         },
+         "source_correct": 1765,
+         "violation_rate": {
+          "ci95": [
+           0.0028,
+           0.0129
+          ],
+          "value": 0.0074
+         },
+         "violations": 13
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9192,
+           0.9455
+          ],
+          "value": 0.9325
+         },
+         "source_correct": 1219,
+         "violation_rate": {
+          "ci95": [
+           0.0031,
+           0.0146
+          ],
+          "value": 0.0082
+         },
+         "violations": 10
+        }
+       },
+       "reading": "difference not shown",
+       "role": "transfer check",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0057,
+         0.0041
+        ],
+        "value": -0.0008
+       }
+      },
+      "sberquad_val_eval": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0147,
+         0.0296
+        ],
+        "value": 0.0074
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.9448,
+           0.9766
+          ],
+          "value": 0.9618
+         },
+         "source_correct": 594,
+         "violation_rate": {
+          "ci95": [
+           0.0,
+           0.0087
+          ],
+          "value": 0.0034
+         },
+         "violations": 2
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9347,
+           0.9721
+          ],
+          "value": 0.9544
+         },
+         "source_correct": 392,
+         "violation_rate": {
+          "ci95": [
+           0.0,
+           0.0131
+          ],
+          "value": 0.0051
+         },
+         "violations": 2
+        }
+       },
+       "reading": "few events",
+       "role": "main",
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0108,
+         0.006
+        ],
+        "small_events": {
+         "threshold": 5,
+         "violations": [
+          2,
+          2
+         ]
+        },
+        "value": -0.0017
+       }
+      },
+      "xquad_ru": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0405,
+         0.026
+        ],
+        "value": -0.007
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.8974,
+           0.9563
+          ],
+          "value": 0.9279
+         },
+         "source_correct": 238,
+         "violation_rate": {
+          "ci95": [
+           0.0,
+           0.0278
+          ],
+          "value": 0.0126
+         },
+         "violations": 3
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9067,
+           0.961
+          ],
+          "value": 0.9349
+         },
+         "source_correct": 262,
+         "violation_rate": {
+          "ci95": [
+           0.0037,
+           0.0482
+          ],
+          "value": 0.0229
+         },
+         "violations": 6
+        }
+       },
+       "reading": "few events",
+       "role": "transfer check",
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0387,
+         0.016
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0037,
+         "threshold": 5,
+         "violations": [
+          3,
+          6
+         ],
+         "wilson_upper_of_small": 0.0364
+        },
+        "value": -0.0103
+       }
+      }
+     },
+     "verdict": "данных недостаточно",
+     "verdict_of": "the violation rates of the control model and its pair differ on SberQuAD eval"
+    },
+    "B3": {
+     "B - S2": {
+      "ci95": [
+       0.6451,
+       0.8538
+      ],
+      "value": 0.7548
+     },
+     "corpus": "sberquad_train_free",
+     "false_alarm": {
+      "B": {
+       "ci95": [
+        0.7552,
+        0.9135
+       ],
+       "value": 0.839
+      },
+      "B∖S2": {
+       "ci95": [
+        0.8152,
+        0.9525
+       ],
+       "value": 0.8899
+      },
+      "D": {
+       "ci95": [
+        0.1376,
+        0.3611
+       ],
+       "value": 0.2476
+      },
+      "S2": {
+       "ci95": [
+        0.021,
+        0.1616
+       ],
+       "value": 0.0842
+      }
+     },
+     "false_alarm_upper": {
+      "B": {
+       "ci95": [
+        0.7673,
+        0.9209
+       ],
+       "value": 0.849
+      },
+      "D": {
+       "ci95": [
+        0.216,
+        0.4539
+       ],
+       "value": 0.3347
+      },
+      "S2": {
+       "ci95": [
+        0.0279,
+        0.1781
+       ],
+       "value": 0.097
+      }
+     },
+     "model_error": {
+      "B": {
+       "ci95": [
+        0.0791,
+        0.2327
+       ],
+       "value": 0.151
+      },
+      "D": {
+       "ci95": [
+        0.5461,
+        0.784
+       ],
+       "value": 0.6653
+      },
+      "S2": {
+       "ci95": [
+        0.8219,
+        0.9721
+       ],
+       "value": 0.903
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "ALLOW lowers the false-alarm share against B on E"
+    },
+    "B4": {
+     "corpus": "sberquad_train_free",
+     "models": {
+      "mbert_squad1": {
+       "counts": {
+        "boundary_shift": 4,
+        "empty": 0,
+        "inside_moved_group": 7,
+        "wrong_span": 12
+       },
+       "difference": {
+        "ci95": [
+         -0.174,
+         0.6087
+        ],
+        "value": 0.2174
+       },
+       "most_frequent": "wrong_span",
+       "verdict": "не подтверждено",
+       "violations": 23
+      },
+      "mbert_tydiqa": {
+       "counts": {
+        "boundary_shift": 3,
+        "empty": 0,
+        "inside_moved_group": 1,
+        "wrong_span": 21
+       },
+       "difference": {
+        "ci95": [
+         0.4286,
+         0.9583
+        ],
+        "value": 0.72
+       },
+       "most_frequent": "wrong_span",
+       "verdict": "подтверждено",
+       "violations": 25
+      },
+      "mdeberta_squad2": {
+       "counts": {
+        "boundary_shift": 3,
+        "empty": 8,
+        "inside_moved_group": 2,
+        "wrong_span": 7
+       },
+       "difference": {
+        "ci95": [
+         -0.4805,
+         0.5
+        ],
+        "value": 0.05
+       },
+       "most_frequent": "empty",
+       "verdict": "не подтверждено",
+       "violations": 20
+      },
+      "xlmr_large_squad2": {
+       "counts": {
+        "boundary_shift": 3,
+        "empty": 87,
+        "inside_moved_group": 0,
+        "wrong_span": 9
+       },
+       "difference": {
+        "ci95": [
+         0.6341,
+         0.9126
+        ],
+        "value": 0.7879
+       },
+       "most_frequent": "empty",
+       "verdict": "подтверждено",
+       "violations": 99
+      }
+     },
+     "verdict": "не подтверждено",
+     "verdict_of": "a most frequent automatic type per model (summary over the four models on E)"
+    },
+    "B5": {
+     "D - S2": {
+      "ci95": [
+       0.0291,
+       0.2957
+      ],
+      "value": 0.1634
+     },
+     "corpus": "sberquad_train_free",
+     "false_alarm": {
+      "D": {
+       "ci95": [
+        0.1376,
+        0.3611
+       ],
+       "value": 0.2476
+      },
+      "S2": {
+       "ci95": [
+        0.021,
+        0.1616
+       ],
+       "value": 0.0842
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "DEFER carries a higher false-alarm share than ALLOW on E"
+    },
+    "B6": {
+     "B": {
+      "by_family": {
+       "adverbial_clause_swap": 5,
+       "argument_group_move": 590,
+       "place_group_move": 24,
+       "source_group_move": 1,
+       "time_group_move": 82
+      },
+      "by_models_violated": {
+       "2": 476,
+       "3": 147,
+       "4": 79
+      },
+      "by_position": {
+       "after_predicate_block": 15,
+       "before_head": 8,
+       "before_predicate_block": 11,
+       "clause_start": 53,
+       "clause_swap": 5,
+       "sentence_start": 610
+      },
+      "count": 702,
+      "reviewed": {
+       "labels": {
+        "ambiguous": 5,
+        "model_error": 16,
+        "transformation_defect": 50
+       },
+       "model_error_tests": [
+        "0e963c4adede62a505189475cc11e60ce6a428c995db54ef958a15cb72d5617b",
+        "15fa77a17613565ce7ec5291db70272c89d25bc27e246e565f016f18861ab1b3",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "27248178c997faf8979d5a8ece01a7246be376e5b5d583bf729a27ab661c3e3b",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "3346a4bc55dd7030dfb02e7718974e065d2cc70608b4decb88b015d78fe9631d",
+        "3c7cdc3c88ab5bac4fefbeda0bc585eec1a521c342c168e2bcc1cc19d80fee19",
+        "424806434716fb199ee667f0d09399064c3ca92c5aa438cd94cd526b6ae71b9b",
+        "5df73f9760aca3d8f3e5899e0c7b8327979bc056042c0a8722061416d1ea6ea7",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+        "8f4db3a71d0323fd9725b5f2d69d3160e55ca94cc3c56edd311d8ba6bb63cc8e",
+        "9f30336e82aa479f42a3e597c1dfbe709a32159b1119a5b46465671e7708cec5",
+        "a22f691455359f639dd29b020c916c94d4e22f7b9957042619d9423029b33f5f",
+        "a560aa78440d1c5f569a60b360e5525f171ae9def19ddaf908ad243d29230bbc",
+        "c5f159833691f8668c2417ffd5160a6cd9ed430f265e6599e0c325c0df461fe6",
+        "ffd99614ce30ca641d25a4b6e17b63447ac2ab4788ef48878f2f21f48d2d3e62"
+       ],
+       "tests": 71
+      },
+      "share": 0.0209,
+      "tests": 33647
+     },
+     "S2": {
+      "by_family": {
+       "adverbial_clause_swap": 1,
+       "argument_group_move": 3,
+       "place_group_move": 1
+      },
+      "by_models_violated": {
+       "2": 5
+      },
+      "by_position": {
+       "clause_swap": 1,
+       "sentence_start": 4
+      },
+      "count": 5,
+      "reviewed": {
+       "labels": {
+        "model_error": 3
+       },
+       "model_error_tests": [
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321"
+       ],
+       "tests": 3
+      },
+      "share": 0.0011,
+      "tests": 4391
+     },
+     "corpus": "sberquad_train_free",
+     "verdict": "подтверждено",
+     "verdict_of": "tests violated by at least two models exist on E"
+    }
+   },
+   "summary": {
+    "B1": "не подтверждено",
+    "B1_E": "не подтверждено",
+    "B2": "не подтверждено",
+    "B2_violation_rate": {
+     "value": -0.0252,
+     "ci95": [
+      -0.0568,
+      0.0013
+     ]
+    },
+    "B2_prime": {
+     "sberquad_train_free_a": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0057,
+        0.0041
+       ],
+       "value": -0.0008
+      }
+     },
+     "sberquad_val_eval": {
+      "verdict": "данных недостаточно",
+      "violation_rate": {
+       "ci95": [
+        -0.0108,
+        0.006
+       ],
+       "small_events": {
+        "threshold": 5,
+        "violations": [
+         2,
+         2
+        ]
+       },
+       "value": -0.0017
+      }
+     },
+     "xquad_ru": {
+      "verdict": "данных недостаточно",
+      "violation_rate": {
+       "ci95": [
+        -0.0387,
+        0.016
+       ],
+       "small_events": {
+        "bootstrap_low_of_other": 0.0037,
+        "threshold": 5,
+        "violations": [
+         3,
+         6
+        ],
+        "wilson_upper_of_small": 0.0364
+       },
+       "value": -0.0103
+      }
+     }
+    },
+    "B3": {
+     "allow_vs_B": "подтверждено",
+     "guards": "не подтверждено"
+    },
+    "B3_E": "подтверждено",
+    "B4": "данных недостаточно",
+    "B4_E": "не подтверждено",
+    "B4_boundary_shift": {
+     "sberquad_val_eval": {
+      "most_frequent_boundary_shift": 1,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "xquad_ru": {
+      "most_frequent_boundary_shift": 0,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "sberquad_train_free": {
+      "most_frequent_boundary_shift": 0,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     }
+    },
+    "B5": "подтверждено",
+    "B5_E": "подтверждено",
+    "B6": {
+     "main": "подтверждено",
+     "S2": 5,
+     "sound": {
+      "S2": 4,
+      "B": 7
+     },
+     "B": 120,
+     "E": "подтверждено",
+     "E_S2": 5,
+     "E_B": 702,
+     "E_sound": {
+      "S2": 3,
+      "B": 16
+     }
+    }
+   }
+  },
+  "V3": {
+   "main": {
+    "B1": {
+     "verdict": "подтверждено",
+     "critical": {
+      "sberquad_val_eval": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than clause_start"
+       ]
+      },
+      "xquad_ru": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than before_head"
+       ]
+      }
+     },
+     "violations": {
+      "sberquad_val_eval": {
+       "mbert_squad1": 12,
+       "mbert_tydiqa": 19,
+       "mdeberta_squad2": 4,
+       "xlmr_large_squad2": 18
+      },
+      "xquad_ru": {
+       "mbert_squad1": 10,
+       "mdeberta_squad2": 8,
+       "xlmr_large_sberquad": 6,
+       "xlmr_large_squad2": 11
+      }
+     }
+    },
+    "B2": {
+     "comparison": "xlmr_large_sberquad - xlmr_large_squad2",
+     "violation_rate": {
+      "value": -0.0143,
+      "ci95": [
+       -0.0407,
+       0.0095
+      ]
+     },
+     "verdict": "не подтверждено"
+    },
+    "B4": {
+     "sberquad_val_eval": {
+      "mbert_squad1": {
+       "violations": 12,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.1667,
+        "ci95": [
+         -0.3333,
+         0.6667
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 6,
+        "inside_moved_group": 2,
+        "wrong_span": 4
+       }
+      },
+      "mbert_tydiqa": {
+       "violations": 19,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.2631,
+        "ci95": [
+         -0.2727,
+         0.6923
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 11,
+        "inside_moved_group": 2,
+        "wrong_span": 6
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 4,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 0.25,
+        "ci95": [
+         0.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 1,
+        "inside_moved_group": 1,
+        "wrong_span": 2
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 18,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.7777,
+        "ci95": [
+         0.4706,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 15,
+        "boundary_shift": 1,
+        "inside_moved_group": 1,
+        "wrong_span": 1
+       }
+      }
+     },
+     "xquad_ru": {
+      "mbert_squad1": {
+       "violations": 10,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 0.4,
+        "ci95": [
+         -0.3333,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 3,
+        "inside_moved_group": 0,
+        "wrong_span": 7
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 8,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 0.125,
+        "ci95": [
+         -1.0,
+         0.8287
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 3,
+        "boundary_shift": 1,
+        "inside_moved_group": 0,
+        "wrong_span": 4
+       }
+      },
+      "xlmr_large_sberquad": {
+       "violations": 6,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 0.3334,
+        "ci95": [
+         -0.6,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 2,
+        "inside_moved_group": 0,
+        "wrong_span": 4
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 11,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.6364,
+        "ci95": [
+         0.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 9,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 2
+       }
+      }
+     },
+     "verdict": "данных недостаточно"
+    },
+    "B6": {
+     "sberquad_val_eval": {
+      "S2": 10,
+      "B": 212
+     },
+     "xquad_ru": {
+      "S2": 5,
+      "B": 153
+     },
+     "verdict": "подтверждено"
+    },
+    "B6_reviewed": {
+     "sberquad_val_eval": {
+      "S2": {
+       "model_error": 8,
+       "transformation_defect": 1
+      },
+      "B": {
+       "model_error": 15,
+       "transformation_defect": 81
+      }
+     },
+     "xquad_ru": {
+      "S2": {
+       "ambiguous": 1,
+       "model_error": 2,
+       "transformation_defect": 2
+      },
+      "B": {
+       "ambiguous": 4,
+       "model_error": 3,
+       "transformation_defect": 83
+      }
+     }
+    },
+    "B3": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+    "B5": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)"
+   },
+   "extension": {
+    "B1": {
+     "corpus": "sberquad_train_free",
+     "critical": {
+      "family": [
+       "argument_group_move more critical than time_group_move"
+      ],
+      "position": [
+       "sentence_start more critical than after_predicate_block",
+       "sentence_start more critical than before_head"
+      ]
+     },
+     "few_events_pairs": {
+      "family": [
+       "place_group_move - time_group_move"
+      ],
+      "position": [
+       "after_predicate_block - before_head",
+       "after_predicate_block - before_predicate_block",
+       "before_head - before_predicate_block",
+       "before_head - clause_start",
+       "before_head - sentence_start",
+       "before_predicate_block - clause_start",
+       "before_predicate_block - sentence_start"
+      ]
+     },
+     "layer": "S2",
+     "low_data": {
+      "family": [
+       "adverbial_clause_swap",
+       "source_group_move"
+      ],
+      "position": [
+       "clause_swap"
+      ]
+     },
+     "models": {
+      "mbert_squad1": {
+       "consistency_rate": {
+        "ci95": [
+         0.8852,
+         0.9067
+        ],
+        "value": 0.8962
+       },
+       "source_correct": 3894,
+       "violation_rate": {
+        "ci95": [
+         0.0119,
+         0.0208
+        ],
+        "value": 0.0162
+       },
+       "violations": 63
+      },
+      "mbert_tydiqa": {
+       "consistency_rate": {
+        "ci95": [
+         0.9057,
+         0.9253
+        ],
+        "value": 0.9157
+       },
+       "source_correct": 3754,
+       "violation_rate": {
+        "ci95": [
+         0.0144,
+         0.0237
+        ],
+        "value": 0.0189
+       },
+       "violations": 71
+      },
+      "mdeberta_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.9293,
+         0.9471
+        ],
+        "value": 0.9383
+       },
+       "source_correct": 3959,
+       "violation_rate": {
+        "ci95": [
+         0.0076,
+         0.0151
+        ],
+        "value": 0.0111
+       },
+       "violations": 44
+      },
+      "xlmr_large_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.8896,
+         0.9114
+        ],
+        "value": 0.9005
+       },
+       "source_correct": 3927,
+       "violation_rate": {
+        "ci95": [
+         0.0237,
+         0.0362
+        ],
+        "value": 0.0298
+       },
+       "violations": 117
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "a family or position more critical by at least 3 of 4 models on E"
+    },
+    "B2_prime": {
+     "comparison": "mdeberta_ctrl - mdeberta_squad2",
+     "corpora": {
+      "sberquad_train_free_a": {
+       "consistency_rate": {
+        "ci95": [
+         0.0148,
+         0.0452
+        ],
+        "value": 0.0302
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.952,
+           0.9725
+          ],
+          "value": 0.9627
+         },
+         "source_correct": 1984,
+         "violation_rate": {
+          "ci95": [
+           0.005,
+           0.016
+          ],
+          "value": 0.0101
+         },
+         "violations": 20
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9192,
+           0.9455
+          ],
+          "value": 0.9325
+         },
+         "source_correct": 1890,
+         "violation_rate": {
+          "ci95": [
+           0.0066,
+           0.0174
+          ],
+          "value": 0.0116
+         },
+         "violations": 22
+        }
+       },
+       "reading": "difference not shown",
+       "role": "transfer check",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0068,
+         0.0039
+        ],
+        "value": -0.0015
+       }
+      },
+      "sberquad_val_eval": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0147,
+         0.0296
+        ],
+        "value": 0.0074
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.9448,
+           0.9766
+          ],
+          "value": 0.9618
+         },
+         "source_correct": 660,
+         "violation_rate": {
+          "ci95": [
+           0.0016,
+           0.0182
+          ],
+          "value": 0.0091
+         },
+         "violations": 6
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9347,
+           0.9721
+          ],
+          "value": 0.9544
+         },
+         "source_correct": 641,
+         "violation_rate": {
+          "ci95": [
+           0.0,
+           0.0147
+          ],
+          "value": 0.0062
+         },
+         "violations": 4
+        }
+       },
+       "reading": "few events",
+       "role": "main",
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0077,
+         0.0134
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0016,
+         "threshold": 5,
+         "violations": [
+          6,
+          4
+         ],
+         "wilson_upper_of_small": 0.0159
+        },
+        "value": 0.0029
+       }
+      },
+      "xquad_ru": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0405,
+         0.026
+        ],
+        "value": -0.007
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.8974,
+           0.9563
+          ],
+          "value": 0.9279
+         },
+         "source_correct": 328,
+         "violation_rate": {
+          "ci95": [
+           0.0032,
+           0.0294
+          ],
+          "value": 0.0152
+         },
+         "violations": 5
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9067,
+           0.961
+          ],
+          "value": 0.9349
+         },
+         "source_correct": 328,
+         "violation_rate": {
+          "ci95": [
+           0.0063,
+           0.046
+          ],
+          "value": 0.0244
+         },
+         "violations": 8
+        }
+       },
+       "reading": "difference not shown",
+       "role": "transfer check",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0352,
+         0.015
+        ],
+        "value": -0.0092
+       }
+      }
+     },
+     "verdict": "данных недостаточно",
+     "verdict_of": "the violation rates of the control model and its pair differ on SberQuAD eval"
+    },
+    "B3": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+    "B4": {
+     "corpus": "sberquad_train_free",
+     "models": {
+      "mbert_squad1": {
+       "counts": {
+        "boundary_shift": 31,
+        "empty": 0,
+        "inside_moved_group": 9,
+        "wrong_span": 23
+       },
+       "difference": {
+        "ci95": [
+         -0.1393,
+         0.3867
+        ],
+        "value": 0.127
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "не подтверждено",
+       "violations": 63
+      },
+      "mbert_tydiqa": {
+       "counts": {
+        "boundary_shift": 34,
+        "empty": 0,
+        "inside_moved_group": 3,
+        "wrong_span": 34
+       },
+       "difference": {
+        "ci95": [
+         -0.25,
+         0.2464
+        ],
+        "value": 0.0
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "не подтверждено",
+       "violations": 71
+      },
+      "mdeberta_squad2": {
+       "counts": {
+        "boundary_shift": 22,
+        "empty": 9,
+        "inside_moved_group": 3,
+        "wrong_span": 10
+       },
+       "difference": {
+        "ci95": [
+         0.0,
+         0.5429
+        ],
+        "value": 0.2727
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "не подтверждено",
+       "violations": 44
+      },
+      "xlmr_large_squad2": {
+       "counts": {
+        "boundary_shift": 13,
+        "empty": 89,
+        "inside_moved_group": 1,
+        "wrong_span": 14
+       },
+       "difference": {
+        "ci95": [
+         0.486,
+         0.7778
+        ],
+        "value": 0.641
+       },
+       "most_frequent": "empty",
+       "verdict": "подтверждено",
+       "violations": 117
+      }
+     },
+     "verdict": "не подтверждено",
+     "verdict_of": "a most frequent automatic type per model (summary over the four models on E)"
+    },
+    "B5": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+    "B6": {
+     "B": {
+      "by_family": {
+       "adverbial_clause_swap": 9,
+       "argument_group_move": 1051,
+       "place_group_move": 62,
+       "source_group_move": 3,
+       "time_group_move": 132
+      },
+      "by_models_violated": {
+       "2": 810,
+       "3": 308,
+       "4": 139
+      },
+      "by_position": {
+       "after_predicate_block": 23,
+       "before_head": 20,
+       "before_predicate_block": 20,
+       "clause_start": 99,
+       "clause_swap": 9,
+       "sentence_start": 1086
+      },
+      "count": 1257,
+      "reviewed": {
+       "labels": {
+        "ambiguous": 6,
+        "model_error": 23,
+        "source_defect": 1,
+        "transformation_defect": 65
+       },
+       "model_error_tests": [
+        "0dba824344514c4bf09e8c23426a3741195bb4b87dca35eb6ccfea500dba61f6",
+        "0e963c4adede62a505189475cc11e60ce6a428c995db54ef958a15cb72d5617b",
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "15fa77a17613565ce7ec5291db70272c89d25bc27e246e565f016f18861ab1b3",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "27248178c997faf8979d5a8ece01a7246be376e5b5d583bf729a27ab661c3e3b",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "3346a4bc55dd7030dfb02e7718974e065d2cc70608b4decb88b015d78fe9631d",
+        "3c73aec1cfdd4ad281952b890be45817fef06a39ff7199e10d312df49c370563",
+        "3c7cdc3c88ab5bac4fefbeda0bc585eec1a521c342c168e2bcc1cc19d80fee19",
+        "424806434716fb199ee667f0d09399064c3ca92c5aa438cd94cd526b6ae71b9b",
+        "44190303ddfbc29928a8424421aa2abbedd890b71993ad6d32d43ff804daba09",
+        "5df73f9760aca3d8f3e5899e0c7b8327979bc056042c0a8722061416d1ea6ea7",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+        "8f4db3a71d0323fd9725b5f2d69d3160e55ca94cc3c56edd311d8ba6bb63cc8e",
+        "985d114aa67b427e90ffc4322a6d0fba073dc99344f86cc3dd1f316b7606d757",
+        "9f30336e82aa479f42a3e597c1dfbe709a32159b1119a5b46465671e7708cec5",
+        "a22f691455359f639dd29b020c916c94d4e22f7b9957042619d9423029b33f5f",
+        "a560aa78440d1c5f569a60b360e5525f171ae9def19ddaf908ad243d29230bbc",
+        "a5ef18994f336e368d31e01c9ebfc311ed7facdac1a5896eb3fcefa6c20cc8da",
+        "c5f159833691f8668c2417ffd5160a6cd9ed430f265e6599e0c325c0df461fe6",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941",
+        "ffd99614ce30ca641d25a4b6e17b63447ac2ab4788ef48878f2f21f48d2d3e62"
+       ],
+       "tests": 95
+      },
+      "share": 0.0374,
+      "tests": 33647
+     },
+     "S2": {
+      "by_family": {
+       "adverbial_clause_swap": 1,
+       "argument_group_move": 10,
+       "place_group_move": 3,
+       "time_group_move": 1
+      },
+      "by_models_violated": {
+       "2": 12,
+       "3": 3
+      },
+      "by_position": {
+       "clause_start": 3,
+       "clause_swap": 1,
+       "sentence_start": 11
+      },
+      "count": 15,
+      "reviewed": {
+       "labels": {
+        "model_error": 6,
+        "source_defect": 1,
+        "transformation_defect": 1
+       },
+       "model_error_tests": [
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "3c73aec1cfdd4ad281952b890be45817fef06a39ff7199e10d312df49c370563",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941"
+       ],
+       "tests": 8
+      },
+      "share": 0.0034,
+      "tests": 4391
+     },
+     "corpus": "sberquad_train_free",
+     "verdict": "подтверждено",
+     "verdict_of": "tests violated by at least two models exist on E"
+    }
+   },
+   "summary": {
+    "B1": "подтверждено",
+    "B1_E": "подтверждено",
+    "B2": "не подтверждено",
+    "B2_violation_rate": {
+     "value": -0.0143,
+     "ci95": [
+      -0.0407,
+      0.0095
+     ]
+    },
+    "B2_prime": {
+     "sberquad_train_free_a": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0068,
+        0.0039
+       ],
+       "value": -0.0015
+      }
+     },
+     "sberquad_val_eval": {
+      "verdict": "данных недостаточно",
+      "violation_rate": {
+       "ci95": [
+        -0.0077,
+        0.0134
+       ],
+       "small_events": {
+        "bootstrap_low_of_other": 0.0016,
+        "threshold": 5,
+        "violations": [
+         6,
+         4
+        ],
+        "wilson_upper_of_small": 0.0159
+       },
+       "value": 0.0029
+      }
+     },
+     "xquad_ru": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0352,
+        0.015
+       ],
+       "value": -0.0092
+      }
+     }
+    },
+    "B3": null,
+    "B3_E": null,
+    "B4": "данных недостаточно",
+    "B4_E": "не подтверждено",
+    "B4_boundary_shift": {
+     "sberquad_val_eval": {
+      "most_frequent_boundary_shift": 2,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "xquad_ru": {
+      "most_frequent_boundary_shift": 0,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "sberquad_train_free": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     }
+    },
+    "B5": null,
+    "B5_E": null,
+    "B6": {
+     "main": "подтверждено",
+     "S2": 10,
+     "sound": {
+      "S2": 8,
+      "B": 15
+     },
+     "B": 212,
+     "E": "подтверждено",
+     "E_S2": 15,
+     "E_B": 1257,
+     "E_sound": {
+      "S2": 6,
+      "B": 23
+     }
+    }
+   }
+  },
+  "V4": {
+   "main": {
+    "B1": {
+     "verdict": "подтверждено",
+     "critical": {
+      "sberquad_val_eval": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than clause_start"
+       ]
+      },
+      "xquad_ru": {
+       "family": [],
+       "position": []
+      }
+     },
+     "violations": {
+      "sberquad_val_eval": {
+       "mbert_squad1": 18,
+       "mbert_tydiqa": 19,
+       "mdeberta_squad2": 7,
+       "xlmr_large_squad2": 20
+      },
+      "xquad_ru": {
+       "mbert_squad1": 18,
+       "mdeberta_squad2": 11,
+       "xlmr_large_sberquad": 8,
+       "xlmr_large_squad2": 13
+      }
+     }
+    },
+    "B2": {
+     "comparison": "xlmr_large_sberquad - xlmr_large_squad2",
+     "violation_rate": {
+      "value": -0.0085,
+      "ci95": [
+       -0.0622,
+       0.0402
+      ]
+     },
+     "verdict": "не подтверждено"
+    },
+    "B4": {
+     "sberquad_val_eval": {
+      "mbert_squad1": {
+       "violations": 18,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.6111,
+        "ci95": [
+         0.1818,
+         0.9333
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 14,
+        "inside_moved_group": 1,
+        "wrong_span": 3
+       }
+      },
+      "mbert_tydiqa": {
+       "violations": 19,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.6842,
+        "ci95": [
+         0.2308,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 16,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 7,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.7142,
+        "ci95": [
+         0.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 6,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 20,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.55,
+        "ci95": [
+         0.1053,
+         0.9474
+        ]
+       },
+       "verdict": "подтверждено",
+       "counts": {
+        "empty": 15,
+        "boundary_shift": 4,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "xquad_ru": {
+      "mbert_squad1": {
+       "violations": 18,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.4444,
+        "ci95": [
+         -0.231,
+         0.9048
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 13,
+        "inside_moved_group": 0,
+        "wrong_span": 5
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 11,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.1818,
+        "ci95": [
+         -0.3636,
+         0.7778
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 3,
+        "boundary_shift": 5,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "xlmr_large_sberquad": {
+       "violations": 8,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.75,
+        "ci95": [
+         0.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 7,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 13,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.2308,
+        "ci95": [
+         -0.5,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 8,
+        "boundary_shift": 5,
+        "inside_moved_group": 0,
+        "wrong_span": 0
+       }
+      }
+     },
+     "verdict": "данных недостаточно"
+    },
+    "B6": {
+     "sberquad_val_eval": {
+      "S2": 13,
+      "B": 213
+     },
+     "xquad_ru": {
+      "S2": 4,
+      "B": 141
+     },
+     "verdict": "подтверждено"
+    },
+    "B6_reviewed": {
+     "sberquad_val_eval": {
+      "S2": {
+       "model_error": 8,
+       "transformation_defect": 1
+      },
+      "B": {
+       "model_error": 20,
+       "transformation_defect": 89
+      }
+     },
+     "xquad_ru": {
+      "S2": {
+       "ambiguous": 1,
+       "model_error": 1,
+       "transformation_defect": 2
+      },
+      "B": {
+       "ambiguous": 2,
+       "model_error": 5,
+       "transformation_defect": 84
+      }
+     }
+    },
+    "B3": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+    "B5": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)"
+   },
+   "extension": {
+    "B1": {
+     "corpus": "sberquad_train_free",
+     "critical": {
+      "family": [
+       "argument_group_move more critical than place_group_move"
+      ],
+      "position": []
+     },
+     "few_events_pairs": {
+      "family": [],
+      "position": [
+       "after_predicate_block - before_head",
+       "before_head - before_predicate_block"
+      ]
+     },
+     "layer": "S2",
+     "low_data": {
+      "family": [
+       "adverbial_clause_swap",
+       "source_group_move"
+      ],
+      "position": [
+       "clause_swap"
+      ]
+     },
+     "models": {
+      "mbert_squad1": {
+       "consistency_rate": {
+        "ci95": [
+         0.8852,
+         0.9067
+        ],
+        "value": 0.8962
+       },
+       "source_correct": 1659,
+       "violation_rate": {
+        "ci95": [
+         0.0424,
+         0.0673
+        ],
+        "value": 0.0542
+       },
+       "violations": 90
+      },
+      "mbert_tydiqa": {
+       "consistency_rate": {
+        "ci95": [
+         0.9057,
+         0.9253
+        ],
+        "value": 0.9157
+       },
+       "source_correct": 1402,
+       "violation_rate": {
+        "ci95": [
+         0.0388,
+         0.0632
+        ],
+        "value": 0.0506
+       },
+       "violations": 71
+      },
+      "mdeberta_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.9293,
+         0.9471
+        ],
+        "value": 0.9383
+       },
+       "source_correct": 1758,
+       "violation_rate": {
+        "ci95": [
+         0.028,
+         0.0506
+        ],
+        "value": 0.0387
+       },
+       "violations": 68
+      },
+      "xlmr_large_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.8896,
+         0.9114
+        ],
+        "value": 0.9005
+       },
+       "source_correct": 1813,
+       "violation_rate": {
+        "ci95": [
+         0.0741,
+         0.1058
+        ],
+        "value": 0.0899
+       },
+       "violations": 163
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "a family or position more critical by at least 3 of 4 models on E"
+    },
+    "B2_prime": {
+     "comparison": "mdeberta_ctrl - mdeberta_squad2",
+     "corpora": {
+      "sberquad_train_free_a": {
+       "consistency_rate": {
+        "ci95": [
+         0.0148,
+         0.0452
+        ],
+        "value": 0.0302
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.952,
+           0.9725
+          ],
+          "value": 0.9627
+         },
+         "source_correct": 1567,
+         "violation_rate": {
+          "ci95": [
+           0.0101,
+           0.0266
+          ],
+          "value": 0.0179
+         },
+         "violations": 28
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9192,
+           0.9455
+          ],
+          "value": 0.9325
+         },
+         "source_correct": 836,
+         "violation_rate": {
+          "ci95": [
+           0.0315,
+           0.0686
+          ],
+          "value": 0.049
+         },
+         "violations": 41
+        }
+       },
+       "reading": "difference shown: the violation rate is lower for mdeberta_ctrl",
+       "role": "transfer check",
+       "verdict": "подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0496,
+         -0.0141
+        ],
+        "value": -0.0311
+       }
+      },
+      "sberquad_val_eval": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0147,
+         0.0296
+        ],
+        "value": 0.0074
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.9448,
+           0.9766
+          ],
+          "value": 0.9618
+         },
+         "source_correct": 498,
+         "violation_rate": {
+          "ci95": [
+           0.0047,
+           0.0295
+          ],
+          "value": 0.0161
+         },
+         "violations": 8
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9347,
+           0.9721
+          ],
+          "value": 0.9544
+         },
+         "source_correct": 265,
+         "violation_rate": {
+          "ci95": [
+           0.0081,
+           0.048
+          ],
+          "value": 0.0264
+         },
+         "violations": 7
+        }
+       },
+       "reading": "difference not shown",
+       "role": "main",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0334,
+         0.0108
+        ],
+        "value": -0.0103
+       }
+      },
+      "xquad_ru": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0405,
+         0.026
+        ],
+        "value": -0.007
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.8974,
+           0.9563
+          ],
+          "value": 0.9279
+         },
+         "source_correct": 173,
+         "violation_rate": {
+          "ci95": [
+           0.0055,
+           0.0729
+          ],
+          "value": 0.0347
+         },
+         "violations": 6
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9067,
+           0.961
+          ],
+          "value": 0.9349
+         },
+         "source_correct": 238,
+         "violation_rate": {
+          "ci95": [
+           0.0184,
+           0.0766
+          ],
+          "value": 0.0462
+         },
+         "violations": 11
+        }
+       },
+       "reading": "difference not shown",
+       "role": "transfer check",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0439,
+         0.0193
+        ],
+        "value": -0.0115
+       }
+      }
+     },
+     "verdict": "не подтверждено",
+     "verdict_of": "the violation rates of the control model and its pair differ on SberQuAD eval"
+    },
+    "B3": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+    "B4": {
+     "corpus": "sberquad_train_free",
+     "models": {
+      "mbert_squad1": {
+       "counts": {
+        "boundary_shift": 77,
+        "empty": 0,
+        "inside_moved_group": 5,
+        "wrong_span": 8
+       },
+       "difference": {
+        "ci95": [
+         0.6316,
+         0.8824
+        ],
+        "value": 0.7667
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 90
+      },
+      "mbert_tydiqa": {
+       "counts": {
+        "boundary_shift": 51,
+        "empty": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 20
+       },
+       "difference": {
+        "ci95": [
+         0.2069,
+         0.6486
+        ],
+        "value": 0.4366
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 71
+      },
+      "mdeberta_squad2": {
+       "counts": {
+        "boundary_shift": 57,
+        "empty": 6,
+        "inside_moved_group": 0,
+        "wrong_span": 5
+       },
+       "difference": {
+        "ci95": [
+         0.5256,
+         0.9375
+        ],
+        "value": 0.75
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 68
+      },
+      "xlmr_large_squad2": {
+       "counts": {
+        "boundary_shift": 77,
+        "empty": 79,
+        "inside_moved_group": 0,
+        "wrong_span": 7
+       },
+       "difference": {
+        "ci95": [
+         -0.1714,
+         0.1989
+        ],
+        "value": 0.0123
+       },
+       "most_frequent": "empty",
+       "verdict": "не подтверждено",
+       "violations": 163
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "a most frequent automatic type per model (summary over the four models on E)"
+    },
+    "B5": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+    "B6": {
+     "B": {
+      "by_family": {
+       "adverbial_clause_swap": 10,
+       "argument_group_move": 1127,
+       "place_group_move": 22,
+       "time_group_move": 84
+      },
+      "by_models_violated": {
+       "2": 845,
+       "3": 286,
+       "4": 112
+      },
+      "by_position": {
+       "after_predicate_block": 17,
+       "before_head": 13,
+       "before_predicate_block": 14,
+       "clause_start": 119,
+       "clause_swap": 10,
+       "sentence_start": 1070
+      },
+      "count": 1243,
+      "reviewed": {
+       "labels": {
+        "ambiguous": 9,
+        "model_error": 42,
+        "source_defect": 1,
+        "transformation_defect": 75
+       },
+       "model_error_tests": [
+        "0dba824344514c4bf09e8c23426a3741195bb4b87dca35eb6ccfea500dba61f6",
+        "0e963c4adede62a505189475cc11e60ce6a428c995db54ef958a15cb72d5617b",
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "15fa77a17613565ce7ec5291db70272c89d25bc27e246e565f016f18861ab1b3",
+        "1b116fb807d9f0d3656b99680e02e282d37693acfc2ded23a6887d2c58fbd2c9",
+        "27248178c997faf8979d5a8ece01a7246be376e5b5d583bf729a27ab661c3e3b",
+        "330ef2e15aec03d5d00fd068354b8a13e228818f60699829a8d2657d269e2c35",
+        "3c7cdc3c88ab5bac4fefbeda0bc585eec1a521c342c168e2bcc1cc19d80fee19",
+        "424806434716fb199ee667f0d09399064c3ca92c5aa438cd94cd526b6ae71b9b",
+        "44190303ddfbc29928a8424421aa2abbedd890b71993ad6d32d43ff804daba09",
+        "48743d99d25623f4be72629712e1f7088ebca89b045ad4168257fd78d4c449c2",
+        "592d1fb7229c5519f2d3c8e41ac45b5cbe16ce10c9c1833f1f61c1f49ea2430c",
+        "5df73f9760aca3d8f3e5899e0c7b8327979bc056042c0a8722061416d1ea6ea7",
+        "61e095353c395d810cf3469c43d246d136bdc7216fad68f233e07ce84cbc0ecc",
+        "6a65dab7375a09028d08e0a25bd1293203d4dfaa0d66b3d51ff35834c26bd6d1",
+        "6e8ae00dc1c445d139f04948ebb84740cb1b49a36c3bf5ae2d1ba54e6f603ff4",
+        "727a0d3a5ac8dd16472d5952c0d86ad1c89900ee272e45dbeee01f8b03ff011c",
+        "7ea4cda04f1289ab870f8ae2e4904f43b4f0dae20f5a5d6e367b036c5686ac35",
+        "7f7470343a9da423c149dba6e68136ce17ccec0ac85c28ea77f5f1e78a017954",
+        "8524f45fe10c5ec95626d152981b0eff7cb6bdc58eb841c42cf3caf319a1176e",
+        "8f4db3a71d0323fd9725b5f2d69d3160e55ca94cc3c56edd311d8ba6bb63cc8e",
+        "985d114aa67b427e90ffc4322a6d0fba073dc99344f86cc3dd1f316b7606d757",
+        "9f30336e82aa479f42a3e597c1dfbe709a32159b1119a5b46465671e7708cec5",
+        "a22f691455359f639dd29b020c916c94d4e22f7b9957042619d9423029b33f5f",
+        "a560aa78440d1c5f569a60b360e5525f171ae9def19ddaf908ad243d29230bbc",
+        "a5ef18994f336e368d31e01c9ebfc311ed7facdac1a5896eb3fcefa6c20cc8da",
+        "a612118bcfde10cb32ca4b0ebec4aa0bc047ccbd7c38a528176d54462940a982",
+        "abe0b9340b63f625e05e491e98daceb5d265a9f47148bc90a809d8ced7c95f89",
+        "aecf172caf5a4ce72b942123e97c3a557e2161f1b139ebe2f2e7805ae21a93d8",
+        "b57c5b06460cd77b618a1ea787d5f113aa17dbf8383ab168584bf6fbe48b5460",
+        "baab914cfddd5ca1362764407e30ee8c4822e09d251ced4831ce3f3cc279eae2",
+        "c2881a9c56a38361084a30b30deffc5ee37b43b424f76d14c116dc56aa444f92",
+        "c5f159833691f8668c2417ffd5160a6cd9ed430f265e6599e0c325c0df461fe6",
+        "cefe14bf0fd73218ab8d4b864f10a731491ec21b117cf4dadfa6bb3d25daad03",
+        "d3cc2a4e410695b024626f9aedf00cf89cd95fc8bdd24504e795eda0d5838ad8",
+        "d6fbea2f310dc21f5c3081b775e47b2b5e33a548cb39b4872ce573f28c9fd25f",
+        "dc6edfd530ea202857d9ad4426af0e2da260ccaf03c149bab9ea1c1a85d70412",
+        "e9ddbd5fc25074900ce4de4a7223de419bca85b6eeb88a31883bdc188a7251f9",
+        "f15dc968b0fb5f6c72c85946b0c975c5353675e51fb653f52e568189f309adeb",
+        "f227d33084ac9b3aa4f0fe0dfb5e190b767f0cf1d7019425ff78e2d75552380a",
+        "fdf34c2e17b35ac9aee07c089689d7cf44fcf463b5e7c905f608d7f938437b67",
+        "ffd99614ce30ca641d25a4b6e17b63447ac2ab4788ef48878f2f21f48d2d3e62"
+       ],
+       "tests": 127
+      },
+      "share": 0.0369,
+      "tests": 33647
+     },
+     "S2": {
+      "by_family": {
+       "adverbial_clause_swap": 1,
+       "argument_group_move": 23,
+       "place_group_move": 4,
+       "time_group_move": 13
+      },
+      "by_models_violated": {
+       "2": 37,
+       "3": 4
+      },
+      "by_position": {
+       "after_predicate_block": 7,
+       "before_head": 4,
+       "before_predicate_block": 4,
+       "clause_start": 6,
+       "clause_swap": 1,
+       "sentence_start": 19
+      },
+      "count": 41,
+      "reviewed": {
+       "labels": {
+        "model_error": 11,
+        "source_defect": 1,
+        "transformation_defect": 2
+       },
+       "model_error_tests": [
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "330ef2e15aec03d5d00fd068354b8a13e228818f60699829a8d2657d269e2c35",
+        "7ea4cda04f1289ab870f8ae2e4904f43b4f0dae20f5a5d6e367b036c5686ac35",
+        "a612118bcfde10cb32ca4b0ebec4aa0bc047ccbd7c38a528176d54462940a982",
+        "aecf172caf5a4ce72b942123e97c3a557e2161f1b139ebe2f2e7805ae21a93d8",
+        "b57c5b06460cd77b618a1ea787d5f113aa17dbf8383ab168584bf6fbe48b5460",
+        "baab914cfddd5ca1362764407e30ee8c4822e09d251ced4831ce3f3cc279eae2",
+        "cefe14bf0fd73218ab8d4b864f10a731491ec21b117cf4dadfa6bb3d25daad03",
+        "dc6edfd530ea202857d9ad4426af0e2da260ccaf03c149bab9ea1c1a85d70412",
+        "f227d33084ac9b3aa4f0fe0dfb5e190b767f0cf1d7019425ff78e2d75552380a",
+        "fdf34c2e17b35ac9aee07c089689d7cf44fcf463b5e7c905f608d7f938437b67"
+       ],
+       "tests": 14
+      },
+      "share": 0.0093,
+      "tests": 4391
+     },
+     "corpus": "sberquad_train_free",
+     "verdict": "подтверждено",
+     "verdict_of": "tests violated by at least two models exist on E"
+    }
+   },
+   "summary": {
+    "B1": "подтверждено",
+    "B1_E": "подтверждено",
+    "B2": "не подтверждено",
+    "B2_violation_rate": {
+     "value": -0.0085,
+     "ci95": [
+      -0.0622,
+      0.0402
+     ]
+    },
+    "B2_prime": {
+     "sberquad_train_free_a": {
+      "verdict": "подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0496,
+        -0.0141
+       ],
+       "value": -0.0311
+      }
+     },
+     "sberquad_val_eval": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0334,
+        0.0108
+       ],
+       "value": -0.0103
+      }
+     },
+     "xquad_ru": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0439,
+        0.0193
+       ],
+       "value": -0.0115
+      }
+     }
+    },
+    "B3": null,
+    "B3_E": null,
+    "B4": "данных недостаточно",
+    "B4_E": "подтверждено",
+    "B4_boundary_shift": {
+     "sberquad_val_eval": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "xquad_ru": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "sberquad_train_free": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 3,
+      "models": 4
+     }
+    },
+    "B5": null,
+    "B5_E": null,
+    "B6": {
+     "main": "подтверждено",
+     "S2": 13,
+     "sound": {
+      "S2": 8,
+      "B": 20
+     },
+     "B": 213,
+     "E": "подтверждено",
+     "E_S2": 41,
+     "E_B": 1243,
+     "E_sound": {
+      "S2": 11,
+      "B": 42
+     }
+    }
+   }
+  },
+  "V5": {
+   "main": {
+    "B1": {
+     "verdict": "подтверждено",
+     "critical": {
+      "sberquad_val_eval": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than before_head"
+       ]
+      },
+      "xquad_ru": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than before_head"
+       ]
+      }
+     },
+     "violations": {
+      "sberquad_val_eval": {
+       "mbert_squad1": 15,
+       "mbert_tydiqa": 21,
+       "mdeberta_squad2": 7,
+       "xlmr_large_squad2": 23
+      },
+      "xquad_ru": {
+       "mbert_squad1": 7,
+       "mdeberta_squad2": 7,
+       "xlmr_large_sberquad": 7,
+       "xlmr_large_squad2": 10
+      }
+     }
+    },
+    "B2": {
+     "comparison": "xlmr_large_sberquad - xlmr_large_squad2",
+     "violation_rate": {
+      "value": -0.0073,
+      "ci95": [
+       -0.0382,
+       0.0217
+      ]
+     },
+     "verdict": "не подтверждено"
+    },
+    "B4": {
+     "sberquad_val_eval": {
+      "mbert_squad1": {
+       "violations": 15,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.3333,
+        "ci95": [
+         -0.1176,
+         0.75
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 9,
+        "inside_moved_group": 2,
+        "wrong_span": 4
+       }
+      },
+      "mbert_tydiqa": {
+       "violations": 21,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.619,
+        "ci95": [
+         0.2222,
+         0.9167
+        ]
+       },
+       "verdict": "подтверждено",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 16,
+        "inside_moved_group": 2,
+        "wrong_span": 3
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 7,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.5714,
+        "ci95": [
+         0.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 5,
+        "inside_moved_group": 1,
+        "wrong_span": 1
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 23,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.3913,
+        "ci95": [
+         -0.0833,
+         0.8947
+        ]
+       },
+       "verdict": "не подтверждено",
+       "counts": {
+        "empty": 15,
+        "boundary_shift": 6,
+        "inside_moved_group": 1,
+        "wrong_span": 1
+       }
+      }
+     },
+     "xquad_ru": {
+      "mbert_squad1": {
+       "violations": 7,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 0.4286,
+        "ci95": [
+         -0.6,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 2,
+        "inside_moved_group": 0,
+        "wrong_span": 5
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 7,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -0.75,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 3,
+        "boundary_shift": 1,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "xlmr_large_sberquad": {
+       "violations": 7,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.4286,
+        "ci95": [
+         -0.3333,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 5,
+        "inside_moved_group": 0,
+        "wrong_span": 2
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 10,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.8,
+        "ci95": [
+         0.25,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 9,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "verdict": "данных недостаточно"
+    },
+    "B6": {
+     "sberquad_val_eval": {
+      "S2": 13,
+      "B": 240
+     },
+     "xquad_ru": {
+      "S2": 3,
+      "B": 160
+     },
+     "verdict": "подтверждено"
+    },
+    "B6_reviewed": {
+     "sberquad_val_eval": {
+      "S2": {
+       "ambiguous": 1,
+       "model_error": 10,
+       "transformation_defect": 1
+      },
+      "B": {
+       "ambiguous": 1,
+       "model_error": 21,
+       "transformation_defect": 102
+      }
+     },
+     "xquad_ru": {
+      "S2": {
+       "ambiguous": 1,
+       "model_error": 1,
+       "transformation_defect": 1
+      },
+      "B": {
+       "ambiguous": 4,
+       "model_error": 4,
+       "transformation_defect": 101
+      }
+     }
+    },
+    "B3": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+    "B5": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)"
+   },
+   "extension": {
+    "B1": {
+     "corpus": "sberquad_train_free",
+     "critical": {
+      "family": [
+       "argument_group_move more critical than place_group_move",
+       "argument_group_move more critical than time_group_move"
+      ],
+      "position": [
+       "sentence_start more critical than after_predicate_block",
+       "sentence_start more critical than before_head",
+       "sentence_start more critical than before_predicate_block"
+      ]
+     },
+     "few_events_pairs": {
+      "family": [],
+      "position": [
+       "after_predicate_block - before_head",
+       "after_predicate_block - before_predicate_block",
+       "before_head - before_predicate_block",
+       "before_head - clause_start",
+       "before_head - sentence_start",
+       "before_predicate_block - clause_start",
+       "before_predicate_block - sentence_start"
+      ]
+     },
+     "layer": "S2",
+     "low_data": {
+      "family": [
+       "adverbial_clause_swap",
+       "source_group_move"
+      ],
+      "position": [
+       "clause_swap"
+      ]
+     },
+     "models": {
+      "mbert_squad1": {
+       "consistency_rate": {
+        "ci95": [
+         0.8852,
+         0.9067
+        ],
+        "value": 0.8962
+       },
+       "source_correct": 3435,
+       "violation_rate": {
+        "ci95": [
+         0.017,
+         0.0281
+        ],
+        "value": 0.0224
+       },
+       "violations": 77
+      },
+      "mbert_tydiqa": {
+       "consistency_rate": {
+        "ci95": [
+         0.9057,
+         0.9253
+        ],
+        "value": 0.9157
+       },
+       "source_correct": 3259,
+       "violation_rate": {
+        "ci95": [
+         0.0182,
+         0.0294
+        ],
+        "value": 0.0236
+       },
+       "violations": 77
+      },
+      "mdeberta_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.9293,
+         0.9471
+        ],
+        "value": 0.9383
+       },
+       "source_correct": 3509,
+       "violation_rate": {
+        "ci95": [
+         0.0098,
+         0.0198
+        ],
+        "value": 0.0145
+       },
+       "violations": 51
+      },
+      "xlmr_large_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.8896,
+         0.9114
+        ],
+        "value": 0.9005
+       },
+       "source_correct": 3480,
+       "violation_rate": {
+        "ci95": [
+         0.0309,
+         0.0457
+        ],
+        "value": 0.0382
+       },
+       "violations": 133
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "a family or position more critical by at least 3 of 4 models on E"
+    },
+    "B2_prime": {
+     "comparison": "mdeberta_ctrl - mdeberta_squad2",
+     "corpora": {
+      "sberquad_train_free_a": {
+       "consistency_rate": {
+        "ci95": [
+         0.0148,
+         0.0452
+        ],
+        "value": 0.0302
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.952,
+           0.9725
+          ],
+          "value": 0.9627
+         },
+         "source_correct": 1802,
+         "violation_rate": {
+          "ci95": [
+           0.0088,
+           0.0232
+          ],
+          "value": 0.0155
+         },
+         "violations": 28
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9192,
+           0.9455
+          ],
+          "value": 0.9325
+         },
+         "source_correct": 1677,
+         "violation_rate": {
+          "ci95": [
+           0.0084,
+           0.0235
+          ],
+          "value": 0.0155
+         },
+         "violations": 26
+        }
+       },
+       "reading": "difference not shown",
+       "role": "transfer check",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0078,
+         0.0079
+        ],
+        "value": 0.0
+       }
+      },
+      "sberquad_val_eval": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0147,
+         0.0296
+        ],
+        "value": 0.0074
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.9448,
+           0.9766
+          ],
+          "value": 0.9618
+         },
+         "source_correct": 611,
+         "violation_rate": {
+          "ci95": [
+           0.0049,
+           0.0226
+          ],
+          "value": 0.0131
+         },
+         "violations": 8
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9347,
+           0.9721
+          ],
+          "value": 0.9544
+         },
+         "source_correct": 576,
+         "violation_rate": {
+          "ci95": [
+           0.0038,
+           0.022
+          ],
+          "value": 0.0122
+         },
+         "violations": 7
+        }
+       },
+       "reading": "difference not shown",
+       "role": "main",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0091,
+         0.0109
+        ],
+        "value": 0.0009
+       }
+      },
+      "xquad_ru": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0405,
+         0.026
+        ],
+        "value": -0.007
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.8974,
+           0.9563
+          ],
+          "value": 0.9279
+         },
+         "source_correct": 281,
+         "violation_rate": {
+          "ci95": [
+           0.0,
+           0.0239
+          ],
+          "value": 0.0107
+         },
+         "violations": 3
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9067,
+           0.961
+          ],
+          "value": 0.9349
+         },
+         "source_correct": 300,
+         "violation_rate": {
+          "ci95": [
+           0.0039,
+           0.0455
+          ],
+          "value": 0.0233
+         },
+         "violations": 7
+        }
+       },
+       "reading": "few events",
+       "role": "transfer check",
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0389,
+         0.0111
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0039,
+         "threshold": 5,
+         "violations": [
+          3,
+          7
+         ],
+         "wilson_upper_of_small": 0.0309
+        },
+        "value": -0.0126
+       }
+      }
+     },
+     "verdict": "не подтверждено",
+     "verdict_of": "the violation rates of the control model and its pair differ on SberQuAD eval"
+    },
+    "B3": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+    "B4": {
+     "corpus": "sberquad_train_free",
+     "models": {
+      "mbert_squad1": {
+       "counts": {
+        "boundary_shift": 53,
+        "empty": 0,
+        "inside_moved_group": 7,
+        "wrong_span": 17
+       },
+       "difference": {
+        "ci95": [
+         0.2439,
+         0.6712
+        ],
+        "value": 0.4675
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 77
+      },
+      "mbert_tydiqa": {
+       "counts": {
+        "boundary_shift": 50,
+        "empty": 0,
+        "inside_moved_group": 1,
+        "wrong_span": 26
+       },
+       "difference": {
+        "ci95": [
+         0.08,
+         0.5316
+        ],
+        "value": 0.3117
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 77
+      },
+      "mdeberta_squad2": {
+       "counts": {
+        "boundary_shift": 35,
+        "empty": 8,
+        "inside_moved_group": 1,
+        "wrong_span": 7
+       },
+       "difference": {
+        "ci95": [
+         0.2545,
+         0.7857
+        ],
+        "value": 0.5294
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "подтверждено",
+       "violations": 51
+      },
+      "xlmr_large_squad2": {
+       "counts": {
+        "boundary_shift": 35,
+        "empty": 87,
+        "inside_moved_group": 0,
+        "wrong_span": 11
+       },
+       "difference": {
+        "ci95": [
+         0.211,
+         0.5588
+        ],
+        "value": 0.3909
+       },
+       "most_frequent": "empty",
+       "verdict": "подтверждено",
+       "violations": 133
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "a most frequent automatic type per model (summary over the four models on E)"
+    },
+    "B5": "В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)",
+    "B6": {
+     "B": {
+      "by_family": {
+       "adverbial_clause_swap": 7,
+       "argument_group_move": 1170,
+       "place_group_move": 57,
+       "source_group_move": 1,
+       "time_group_move": 157
+      },
+      "by_models_violated": {
+       "2": 913,
+       "3": 322,
+       "4": 157
+      },
+      "by_position": {
+       "after_predicate_block": 25,
+       "before_head": 22,
+       "before_predicate_block": 24,
+       "clause_start": 108,
+       "clause_swap": 7,
+       "sentence_start": 1206
+      },
+      "count": 1392,
+      "reviewed": {
+       "labels": {
+        "ambiguous": 9,
+        "model_error": 33,
+        "source_defect": 1,
+        "transformation_defect": 95
+       },
+       "model_error_tests": [
+        "0dba824344514c4bf09e8c23426a3741195bb4b87dca35eb6ccfea500dba61f6",
+        "0e963c4adede62a505189475cc11e60ce6a428c995db54ef958a15cb72d5617b",
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "15fa77a17613565ce7ec5291db70272c89d25bc27e246e565f016f18861ab1b3",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "27248178c997faf8979d5a8ece01a7246be376e5b5d583bf729a27ab661c3e3b",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "330ef2e15aec03d5d00fd068354b8a13e228818f60699829a8d2657d269e2c35",
+        "3346a4bc55dd7030dfb02e7718974e065d2cc70608b4decb88b015d78fe9631d",
+        "3c7cdc3c88ab5bac4fefbeda0bc585eec1a521c342c168e2bcc1cc19d80fee19",
+        "424806434716fb199ee667f0d09399064c3ca92c5aa438cd94cd526b6ae71b9b",
+        "44190303ddfbc29928a8424421aa2abbedd890b71993ad6d32d43ff804daba09",
+        "45be27249807cd665ce3253c1e4e8a7b3f2f3e0866a5651fc9405d9621a51b30",
+        "48743d99d25623f4be72629712e1f7088ebca89b045ad4168257fd78d4c449c2",
+        "5df73f9760aca3d8f3e5899e0c7b8327979bc056042c0a8722061416d1ea6ea7",
+        "61e095353c395d810cf3469c43d246d136bdc7216fad68f233e07ce84cbc0ecc",
+        "6e8ae00dc1c445d139f04948ebb84740cb1b49a36c3bf5ae2d1ba54e6f603ff4",
+        "727a0d3a5ac8dd16472d5952c0d86ad1c89900ee272e45dbeee01f8b03ff011c",
+        "7ea4cda04f1289ab870f8ae2e4904f43b4f0dae20f5a5d6e367b036c5686ac35",
+        "8f4db3a71d0323fd9725b5f2d69d3160e55ca94cc3c56edd311d8ba6bb63cc8e",
+        "985d114aa67b427e90ffc4322a6d0fba073dc99344f86cc3dd1f316b7606d757",
+        "9f30336e82aa479f42a3e597c1dfbe709a32159b1119a5b46465671e7708cec5",
+        "a22f691455359f639dd29b020c916c94d4e22f7b9957042619d9423029b33f5f",
+        "a560aa78440d1c5f569a60b360e5525f171ae9def19ddaf908ad243d29230bbc",
+        "a5ef18994f336e368d31e01c9ebfc311ed7facdac1a5896eb3fcefa6c20cc8da",
+        "baab914cfddd5ca1362764407e30ee8c4822e09d251ced4831ce3f3cc279eae2",
+        "c5f159833691f8668c2417ffd5160a6cd9ed430f265e6599e0c325c0df461fe6",
+        "cefe14bf0fd73218ab8d4b864f10a731491ec21b117cf4dadfa6bb3d25daad03",
+        "d6fbea2f310dc21f5c3081b775e47b2b5e33a548cb39b4872ce573f28c9fd25f",
+        "dc6edfd530ea202857d9ad4426af0e2da260ccaf03c149bab9ea1c1a85d70412",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941",
+        "f15dc968b0fb5f6c72c85946b0c975c5353675e51fb653f52e568189f309adeb",
+        "ffd99614ce30ca641d25a4b6e17b63447ac2ab4788ef48878f2f21f48d2d3e62"
+       ],
+       "tests": 138
+      },
+      "share": 0.0414,
+      "tests": 33647
+     },
+     "S2": {
+      "by_family": {
+       "adverbial_clause_swap": 1,
+       "argument_group_move": 13,
+       "place_group_move": 2,
+       "time_group_move": 6
+      },
+      "by_models_violated": {
+       "2": 20,
+       "3": 1,
+       "4": 1
+      },
+      "by_position": {
+       "after_predicate_block": 2,
+       "before_head": 1,
+       "before_predicate_block": 2,
+       "clause_start": 3,
+       "clause_swap": 1,
+       "sentence_start": 13
+      },
+      "count": 22,
+      "reviewed": {
+       "labels": {
+        "model_error": 10,
+        "source_defect": 1,
+        "transformation_defect": 3
+       },
+       "model_error_tests": [
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "330ef2e15aec03d5d00fd068354b8a13e228818f60699829a8d2657d269e2c35",
+        "45be27249807cd665ce3253c1e4e8a7b3f2f3e0866a5651fc9405d9621a51b30",
+        "7ea4cda04f1289ab870f8ae2e4904f43b4f0dae20f5a5d6e367b036c5686ac35",
+        "baab914cfddd5ca1362764407e30ee8c4822e09d251ced4831ce3f3cc279eae2",
+        "cefe14bf0fd73218ab8d4b864f10a731491ec21b117cf4dadfa6bb3d25daad03",
+        "dc6edfd530ea202857d9ad4426af0e2da260ccaf03c149bab9ea1c1a85d70412",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941"
+       ],
+       "tests": 14
+      },
+      "share": 0.005,
+      "tests": 4391
+     },
+     "corpus": "sberquad_train_free",
+     "verdict": "подтверждено",
+     "verdict_of": "tests violated by at least two models exist on E"
+    }
+   },
+   "summary": {
+    "B1": "подтверждено",
+    "B1_E": "подтверждено",
+    "B2": "не подтверждено",
+    "B2_violation_rate": {
+     "value": -0.0073,
+     "ci95": [
+      -0.0382,
+      0.0217
+     ]
+    },
+    "B2_prime": {
+     "sberquad_train_free_a": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0078,
+        0.0079
+       ],
+       "value": 0.0
+      }
+     },
+     "sberquad_val_eval": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0091,
+        0.0109
+       ],
+       "value": 0.0009
+      }
+     },
+     "xquad_ru": {
+      "verdict": "данных недостаточно",
+      "violation_rate": {
+       "ci95": [
+        -0.0389,
+        0.0111
+       ],
+       "small_events": {
+        "bootstrap_low_of_other": 0.0039,
+        "threshold": 5,
+        "violations": [
+         3,
+         7
+        ],
+        "wilson_upper_of_small": 0.0309
+       },
+       "value": -0.0126
+      }
+     }
+    },
+    "B3": null,
+    "B3_E": null,
+    "B4": "данных недостаточно",
+    "B4_E": "подтверждено",
+    "B4_boundary_shift": {
+     "sberquad_val_eval": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 1,
+      "models": 4
+     },
+     "xquad_ru": {
+      "most_frequent_boundary_shift": 1,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "sberquad_train_free": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 3,
+      "models": 4
+     }
+    },
+    "B5": null,
+    "B5_E": null,
+    "B6": {
+     "main": "подтверждено",
+     "S2": 13,
+     "sound": {
+      "S2": 10,
+      "B": 21
+     },
+     "B": 240,
+     "E": "подтверждено",
+     "E_S2": 22,
+     "E_B": 1392,
+     "E_sound": {
+      "S2": 10,
+      "B": 33
+     }
+    }
+   }
+  },
+  "V6": {
+   "main": {
+    "B1": {
+     "verdict": "подтверждено",
+     "critical": {
+      "sberquad_val_eval": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than clause_start"
+       ]
+      },
+      "xquad_ru": {
+       "family": [],
+       "position": [
+        "sentence_start more critical than before_head"
+       ]
+      }
+     },
+     "violations": {
+      "sberquad_val_eval": {
+       "mbert_squad1": 8,
+       "mbert_tydiqa": 13,
+       "mdeberta_squad2": 1,
+       "xlmr_large_squad2": 16
+      },
+      "xquad_ru": {
+       "mbert_squad1": 7,
+       "mdeberta_squad2": 7,
+       "xlmr_large_sberquad": 4,
+       "xlmr_large_squad2": 9
+      }
+     }
+    },
+    "B2": {
+     "comparison": "xlmr_large_sberquad - xlmr_large_squad2",
+     "violation_rate": {
+      "value": -0.0166,
+      "ci95": [
+       -0.0501,
+       0.0128
+      ]
+     },
+     "verdict": "не подтверждено"
+    },
+    "B4": {
+     "sberquad_val_eval": {
+      "mbert_squad1": {
+       "violations": 8,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 0.125,
+        "ci95": [
+         -0.5,
+         0.7856
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 3,
+        "inside_moved_group": 1,
+        "wrong_span": 4
+       }
+      },
+      "mbert_tydiqa": {
+       "violations": 13,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.5384,
+        "ci95": [
+         -0.1429,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 10,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 1,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 1.0,
+        "ci95": [
+         1.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 16,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.875,
+        "ci95": [
+         0.5714,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 15,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "xquad_ru": {
+      "mbert_squad1": {
+       "violations": 7,
+       "most_frequent": "wrong_span",
+       "difference": {
+        "value": 0.4286,
+        "ci95": [
+         -0.6,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 2,
+        "inside_moved_group": 0,
+        "wrong_span": 5
+       }
+      },
+      "mdeberta_squad2": {
+       "violations": 7,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -0.75,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 3,
+        "boundary_shift": 1,
+        "inside_moved_group": 0,
+        "wrong_span": 3
+       }
+      },
+      "xlmr_large_sberquad": {
+       "violations": 4,
+       "most_frequent": "boundary_shift",
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         -1.0,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 0,
+        "boundary_shift": 2,
+        "inside_moved_group": 0,
+        "wrong_span": 2
+       }
+      },
+      "xlmr_large_squad2": {
+       "violations": 9,
+       "most_frequent": "empty",
+       "difference": {
+        "value": 0.7778,
+        "ci95": [
+         0.1429,
+         1.0
+        ],
+        "low_data": true
+       },
+       "verdict": "данных недостаточно",
+       "counts": {
+        "empty": 8,
+        "boundary_shift": 0,
+        "inside_moved_group": 0,
+        "wrong_span": 1
+       }
+      }
+     },
+     "verdict": "данных недостаточно"
+    },
+    "B6": {
+     "sberquad_val_eval": {
+      "S2": 8,
+      "B": 151
+     },
+     "xquad_ru": {
+      "S2": 3,
+      "B": 109
+     },
+     "verdict": "подтверждено"
+    },
+    "B6_reviewed": {
+     "sberquad_val_eval": {
+      "S2": {
+       "model_error": 7,
+       "transformation_defect": 1
+      },
+      "B": {
+       "model_error": 12,
+       "transformation_defect": 74
+      }
+     },
+     "xquad_ru": {
+      "S2": {
+       "ambiguous": 1,
+       "model_error": 1,
+       "transformation_defect": 1
+      },
+      "B": {
+       "ambiguous": 3,
+       "model_error": 2,
+       "transformation_defect": 74
+      }
+     }
+    },
+    "B3": {
+     "sberquad_val_eval": {
+      "B - S2": {
+       "value": 0.7968,
+       "ci95": [
+        0.6257,
+        0.9139
+       ]
+      },
+      "S2 - S3": {
+       "value": -0.0068,
+       "ci95": [
+        -0.0304,
+        0.0
+       ]
+      },
+      "false_alarm_S2": {
+       "value": 0.0789,
+       "ci95": [
+        0.0,
+        0.25
+       ]
+      },
+      "reviewed_S2": 38,
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "xquad_ru": {
+      "B - S2": {
+       "value": 0.6802,
+       "ci95": [
+        0.4836,
+        0.8717
+       ]
+      },
+      "S2 - S3": {
+       "value": -0.0071,
+       "ci95": [
+        -0.0307,
+        0.0
+       ]
+      },
+      "false_alarm_S2": {
+       "value": 0.1852,
+       "ci95": [
+        0.0,
+        0.3704
+       ]
+      },
+      "reviewed_S2": 27,
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "verdict": {
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     }
+    },
+    "B5": {
+     "sberquad_val_eval": {
+      "D - S2": {
+       "value": 0.4211,
+       "ci95": [
+        0.1522,
+        0.6445
+       ]
+      },
+      "verdict": "подтверждено"
+     },
+     "xquad_ru": {
+      "D - S2": {
+       "value": 0.0875,
+       "ci95": [
+        -0.1944,
+        0.3846
+       ]
+      },
+      "verdict": "данных недостаточно"
+     },
+     "verdict": "подтверждено"
+    }
+   },
+   "extension": {
+    "B1": {
+     "corpus": "sberquad_train_free",
+     "critical": {
+      "family": [],
+      "position": []
+     },
+     "few_events_pairs": {
+      "family": [
+       "argument_group_move - place_group_move",
+       "place_group_move - time_group_move"
+      ],
+      "position": [
+       "after_predicate_block - before_head",
+       "after_predicate_block - before_predicate_block",
+       "after_predicate_block - clause_start",
+       "after_predicate_block - sentence_start",
+       "before_head - before_predicate_block",
+       "before_head - clause_start",
+       "before_head - sentence_start",
+       "before_predicate_block - clause_start",
+       "before_predicate_block - sentence_start",
+       "clause_start - sentence_start"
+      ]
+     },
+     "layer": "S2",
+     "low_data": {
+      "family": [
+       "adverbial_clause_swap",
+       "source_group_move"
+      ],
+      "position": [
+       "clause_swap"
+      ]
+     },
+     "models": {
+      "mbert_squad1": {
+       "consistency_rate": {
+        "ci95": [
+         0.8852,
+         0.9067
+        ],
+        "value": 0.8962
+       },
+       "source_correct": 2402,
+       "violation_rate": {
+        "ci95": [
+         0.0103,
+         0.0211
+        ],
+        "value": 0.0154
+       },
+       "violations": 37
+      },
+      "mbert_tydiqa": {
+       "consistency_rate": {
+        "ci95": [
+         0.9057,
+         0.9253
+        ],
+        "value": 0.9157
+       },
+       "source_correct": 1988,
+       "violation_rate": {
+        "ci95": [
+         0.0152,
+         0.0286
+        ],
+        "value": 0.0216
+       },
+       "violations": 43
+      },
+      "mdeberta_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.9293,
+         0.9471
+        ],
+        "value": 0.9383
+       },
+       "source_correct": 2516,
+       "violation_rate": {
+        "ci95": [
+         0.0063,
+         0.0158
+        ],
+        "value": 0.0107
+       },
+       "violations": 27
+      },
+      "xlmr_large_squad2": {
+       "consistency_rate": {
+        "ci95": [
+         0.8896,
+         0.9114
+        ],
+        "value": 0.9005
+       },
+       "source_correct": 2593,
+       "violation_rate": {
+        "ci95": [
+         0.0319,
+         0.0501
+        ],
+        "value": 0.0409
+       },
+       "violations": 106
+      }
+     },
+     "verdict": "не подтверждено",
+     "verdict_of": "a family or position more critical by at least 3 of 4 models on E"
+    },
+    "B2_prime": {
+     "comparison": "mdeberta_ctrl - mdeberta_squad2",
+     "corpora": {
+      "sberquad_train_free_a": {
+       "consistency_rate": {
+        "ci95": [
+         0.0148,
+         0.0452
+        ],
+        "value": 0.0302
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.952,
+           0.9725
+          ],
+          "value": 0.9627
+         },
+         "source_correct": 1765,
+         "violation_rate": {
+          "ci95": [
+           0.0045,
+           0.0157
+          ],
+          "value": 0.0096
+         },
+         "violations": 17
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9192,
+           0.9455
+          ],
+          "value": 0.9325
+         },
+         "source_correct": 1219,
+         "violation_rate": {
+          "ci95": [
+           0.0053,
+           0.0186
+          ],
+          "value": 0.0115
+         },
+         "violations": 14
+        }
+       },
+       "reading": "difference not shown",
+       "role": "transfer check",
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0083,
+         0.0045
+        ],
+        "value": -0.0019
+       }
+      },
+      "sberquad_val_eval": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0147,
+         0.0296
+        ],
+        "value": 0.0074
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.9448,
+           0.9766
+          ],
+          "value": 0.9618
+         },
+         "source_correct": 594,
+         "violation_rate": {
+          "ci95": [
+           0.0,
+           0.0114
+          ],
+          "value": 0.0051
+         },
+         "violations": 3
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9347,
+           0.9721
+          ],
+          "value": 0.9544
+         },
+         "source_correct": 392,
+         "violation_rate": {
+          "ci95": [
+           0.0,
+           0.0083
+          ],
+          "value": 0.0026
+         },
+         "violations": 1
+        }
+       },
+       "reading": "few events",
+       "role": "main",
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0051,
+         0.01
+        ],
+        "small_events": {
+         "threshold": 5,
+         "violations": [
+          3,
+          1
+         ]
+        },
+        "value": 0.0025
+       }
+      },
+      "xquad_ru": {
+       "consistency_rate": {
+        "ci95": [
+         -0.0405,
+         0.026
+        ],
+        "value": -0.007
+       },
+       "models": {
+        "mdeberta_ctrl": {
+         "consistency_rate": {
+          "ci95": [
+           0.8974,
+           0.9563
+          ],
+          "value": 0.9279
+         },
+         "source_correct": 238,
+         "violation_rate": {
+          "ci95": [
+           0.0038,
+           0.0345
+          ],
+          "value": 0.0168
+         },
+         "violations": 4
+        },
+        "mdeberta_squad2": {
+         "consistency_rate": {
+          "ci95": [
+           0.9067,
+           0.961
+          ],
+          "value": 0.9349
+         },
+         "source_correct": 262,
+         "violation_rate": {
+          "ci95": [
+           0.0044,
+           0.0524
+          ],
+          "value": 0.0267
+         },
+         "violations": 7
+        }
+       },
+       "reading": "few events",
+       "role": "transfer check",
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0409,
+         0.0191
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0044,
+         "threshold": 5,
+         "violations": [
+          4,
+          7
+         ],
+         "wilson_upper_of_small": 0.0424
+        },
+        "value": -0.0099
+       }
+      }
+     },
+     "verdict": "данных недостаточно",
+     "verdict_of": "the violation rates of the control model and its pair differ on SberQuAD eval"
+    },
+    "B3": {
+     "B - S2": {
+      "ci95": [
+       0.6257,
+       0.8178
+      ],
+      "value": 0.7245
+     },
+     "corpus": "sberquad_train_free",
+     "false_alarm": {
+      "B": {
+       "ci95": [
+        0.7612,
+        0.9071
+       ],
+       "value": 0.8375
+      },
+      "B∖S2": {
+       "ci95": [
+        0.8061,
+        0.9394
+       ],
+       "value": 0.8776
+      },
+      "D": {
+       "ci95": [
+        0.1351,
+        0.3265
+       ],
+       "value": 0.2274
+      },
+      "S2": {
+       "ci95": [
+        0.048,
+        0.1871
+       ],
+       "value": 0.113
+      }
+     },
+     "false_alarm_upper": {
+      "B": {
+       "ci95": [
+        0.7702,
+        0.9137
+       ],
+       "value": 0.8456
+      },
+      "D": {
+       "ci95": [
+        0.2152,
+        0.4247
+       ],
+       "value": 0.3169
+      },
+      "S2": {
+       "ci95": [
+        0.0644,
+        0.2124
+       ],
+       "value": 0.1333
+      }
+     },
+     "model_error": {
+      "B": {
+       "ci95": [
+        0.0863,
+        0.2298
+       ],
+       "value": 0.1544
+      },
+      "D": {
+       "ci95": [
+        0.5753,
+        0.7848
+       ],
+       "value": 0.6831
+      },
+      "S2": {
+       "ci95": [
+        0.7876,
+        0.9356
+       ],
+       "value": 0.8667
+      }
+     },
+     "verdict": "подтверждено",
+     "verdict_of": "ALLOW lowers the false-alarm share against B on E"
+    },
+    "B4": {
+     "corpus": "sberquad_train_free",
+     "models": {
+      "mbert_squad1": {
+       "counts": {
+        "boundary_shift": 19,
+        "empty": 0,
+        "inside_moved_group": 7,
+        "wrong_span": 11
+       },
+       "difference": {
+        "ci95": [
+         -0.1,
+         0.5143
+        ],
+        "value": 0.2162
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "не подтверждено",
+       "violations": 37
+      },
+      "mbert_tydiqa": {
+       "counts": {
+        "boundary_shift": 22,
+        "empty": 0,
+        "inside_moved_group": 1,
+        "wrong_span": 20
+       },
+       "difference": {
+        "ci95": [
+         -0.2745,
+         0.3556
+        ],
+        "value": 0.0465
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "не подтверждено",
+       "violations": 43
+      },
+      "mdeberta_squad2": {
+       "counts": {
+        "boundary_shift": 10,
+        "empty": 8,
+        "inside_moved_group": 2,
+        "wrong_span": 7
+       },
+       "difference": {
+        "ci95": [
+         -0.3,
+         0.4762
+        ],
+        "value": 0.0741
+       },
+       "most_frequent": "boundary_shift",
+       "verdict": "не подтверждено",
+       "violations": 27
+      },
+      "xlmr_large_squad2": {
+       "counts": {
+        "boundary_shift": 10,
+        "empty": 87,
+        "inside_moved_group": 0,
+        "wrong_span": 9
+       },
+       "difference": {
+        "ci95": [
+         0.5758,
+         0.8571
+        ],
+        "value": 0.7265
+       },
+       "most_frequent": "empty",
+       "verdict": "подтверждено",
+       "violations": 106
+      }
+     },
+     "verdict": "не подтверждено",
+     "verdict_of": "a most frequent automatic type per model (summary over the four models on E)"
+    },
+    "B5": {
+     "D - S2": {
+      "ci95": [
+       -0.0019,
+       0.231
+      ],
+      "value": 0.1144
+     },
+     "corpus": "sberquad_train_free",
+     "false_alarm": {
+      "D": {
+       "ci95": [
+        0.1351,
+        0.3265
+       ],
+       "value": 0.2274
+      },
+      "S2": {
+       "ci95": [
+        0.048,
+        0.1871
+       ],
+       "value": 0.113
+      }
+     },
+     "verdict": "данных недостаточно",
+     "verdict_of": "DEFER carries a higher false-alarm share than ALLOW on E"
+    },
+    "B6": {
+     "B": {
+      "by_family": {
+       "adverbial_clause_swap": 7,
+       "argument_group_move": 715,
+       "place_group_move": 28,
+       "source_group_move": 1,
+       "time_group_move": 73
+      },
+      "by_models_violated": {
+       "2": 552,
+       "3": 188,
+       "4": 84
+      },
+      "by_position": {
+       "after_predicate_block": 16,
+       "before_head": 9,
+       "before_predicate_block": 11,
+       "clause_start": 63,
+       "clause_swap": 7,
+       "sentence_start": 718
+      },
+      "count": 824,
+      "reviewed": {
+       "labels": {
+        "ambiguous": 6,
+        "model_error": 21,
+        "source_defect": 1,
+        "transformation_defect": 59
+       },
+       "model_error_tests": [
+        "0e963c4adede62a505189475cc11e60ce6a428c995db54ef958a15cb72d5617b",
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "15fa77a17613565ce7ec5291db70272c89d25bc27e246e565f016f18861ab1b3",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "27248178c997faf8979d5a8ece01a7246be376e5b5d583bf729a27ab661c3e3b",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "3346a4bc55dd7030dfb02e7718974e065d2cc70608b4decb88b015d78fe9631d",
+        "3c7cdc3c88ab5bac4fefbeda0bc585eec1a521c342c168e2bcc1cc19d80fee19",
+        "424806434716fb199ee667f0d09399064c3ca92c5aa438cd94cd526b6ae71b9b",
+        "44190303ddfbc29928a8424421aa2abbedd890b71993ad6d32d43ff804daba09",
+        "5df73f9760aca3d8f3e5899e0c7b8327979bc056042c0a8722061416d1ea6ea7",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+        "8f4db3a71d0323fd9725b5f2d69d3160e55ca94cc3c56edd311d8ba6bb63cc8e",
+        "985d114aa67b427e90ffc4322a6d0fba073dc99344f86cc3dd1f316b7606d757",
+        "9f30336e82aa479f42a3e597c1dfbe709a32159b1119a5b46465671e7708cec5",
+        "a22f691455359f639dd29b020c916c94d4e22f7b9957042619d9423029b33f5f",
+        "a560aa78440d1c5f569a60b360e5525f171ae9def19ddaf908ad243d29230bbc",
+        "a5ef18994f336e368d31e01c9ebfc311ed7facdac1a5896eb3fcefa6c20cc8da",
+        "c5f159833691f8668c2417ffd5160a6cd9ed430f265e6599e0c325c0df461fe6",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941",
+        "ffd99614ce30ca641d25a4b6e17b63447ac2ab4788ef48878f2f21f48d2d3e62"
+       ],
+       "tests": 87
+      },
+      "share": 0.0245,
+      "tests": 33647
+     },
+     "S2": {
+      "by_family": {
+       "adverbial_clause_swap": 1,
+       "argument_group_move": 6,
+       "place_group_move": 1
+      },
+      "by_models_violated": {
+       "2": 7,
+       "3": 1
+      },
+      "by_position": {
+       "clause_start": 1,
+       "clause_swap": 1,
+       "sentence_start": 6
+      },
+      "count": 8,
+      "reviewed": {
+       "labels": {
+        "model_error": 5,
+        "source_defect": 1
+       },
+       "model_error_tests": [
+        "1512bd4e76720f260bbe139f8093a04b57c718d5bbefc5e08ecea7b8cd6a4acd",
+        "1d60c1bb1687099381b879c7f6f75fe746a572b72eb602f736449290a7991b0e",
+        "2844d7be4497888d02af9c6902a419f3f99cec1609729fadde9b604de61d4b9f",
+        "6beffd792954f1069ca0825723b9457828ca26106f4d9bcc6ca08b51a473b321",
+        "f0bc86553d9cfb3790bd8e3e28c73f5e77423d07bf3e5fbed467d0135dcda941"
+       ],
+       "tests": 6
+      },
+      "share": 0.0018,
+      "tests": 4391
+     },
+     "corpus": "sberquad_train_free",
+     "verdict": "подтверждено",
+     "verdict_of": "tests violated by at least two models exist on E"
+    }
+   },
+   "summary": {
+    "B1": "подтверждено",
+    "B1_E": "не подтверждено",
+    "B2": "не подтверждено",
+    "B2_violation_rate": {
+     "value": -0.0166,
+     "ci95": [
+      -0.0501,
+      0.0128
+     ]
+    },
+    "B2_prime": {
+     "sberquad_train_free_a": {
+      "verdict": "не подтверждено",
+      "violation_rate": {
+       "ci95": [
+        -0.0083,
+        0.0045
+       ],
+       "value": -0.0019
+      }
+     },
+     "sberquad_val_eval": {
+      "verdict": "данных недостаточно",
+      "violation_rate": {
+       "ci95": [
+        -0.0051,
+        0.01
+       ],
+       "small_events": {
+        "threshold": 5,
+        "violations": [
+         3,
+         1
+        ]
+       },
+       "value": 0.0025
+      }
+     },
+     "xquad_ru": {
+      "verdict": "данных недостаточно",
+      "violation_rate": {
+       "ci95": [
+        -0.0409,
+        0.0191
+       ],
+       "small_events": {
+        "bootstrap_low_of_other": 0.0044,
+        "threshold": 5,
+        "violations": [
+         4,
+         7
+        ],
+        "wilson_upper_of_small": 0.0424
+       },
+       "value": -0.0099
+      }
+     }
+    },
+    "B3": {
+     "allow_vs_B": "подтверждено",
+     "guards": "не подтверждено"
+    },
+    "B3_E": "подтверждено",
+    "B4": "данных недостаточно",
+    "B4_E": "не подтверждено",
+    "B4_boundary_shift": {
+     "sberquad_val_eval": {
+      "most_frequent_boundary_shift": 1,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "xquad_ru": {
+      "most_frequent_boundary_shift": 1,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     },
+     "sberquad_train_free": {
+      "most_frequent_boundary_shift": 3,
+      "confirmed_boundary_shift": 0,
+      "models": 4
+     }
+    },
+    "B5": "подтверждено",
+    "B5_E": "данных недостаточно",
+    "B6": {
+     "main": "подтверждено",
+     "S2": 8,
+     "sound": {
+      "S2": 7,
+      "B": 12
+     },
+     "B": 151,
+     "E": "подтверждено",
+     "E_S2": 8,
+     "E_B": 824,
+     "E_sound": {
+      "S2": 5,
+      "B": 21
+     }
+    }
+   }
+  }
+ },
+ "reproduced": {
+  "main_reading": true,
+  "extension_reading": true,
+  "extension_conclusions": true,
+  "main_questions": true
+ }
+}

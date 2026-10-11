@@ -4906,6 +4906,702 @@
    "tests_discovered": 955,
    "task": "Второе ревью, Задача 2",
    "recorded_at_utc": "2026-10-11T15:45:54.480078+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "verdicts_by_measure",
+   "reason": "Второе ревью, Задача 3: вердикты НИР-2 (В1, В2, В2′, В4, В6; В3 и В5 — при V0, V1, V2, V6) при определениях нарушения V0–V6 кодом чтения НИР-2 с подстановкой полей в памяти",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "V0": {
+     "B1": "не подтверждено",
+     "B1_E": "не подтверждено",
+     "B2": "не подтверждено",
+     "B2_violation_rate": {
+      "value": -0.0028,
+      "ci95": [
+       -0.0436,
+       0.0358
+      ]
+     },
+     "B2_prime": {
+      "sberquad_train_free_a": {
+       "verdict": "подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0366,
+         -0.0106
+        ],
+        "value": -0.0233
+       }
+      },
+      "sberquad_val_eval": {
+       "verdict": "подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0402,
+         -0.0011
+        ],
+        "value": -0.0197
+       }
+      },
+      "xquad_ru": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0193,
+         0.0254
+        ],
+        "value": 0.0027
+       }
+      }
+     },
+     "B3": {
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "B3_E": "подтверждено",
+     "B4": "данных недостаточно",
+     "B4_E": "подтверждено",
+     "B4_boundary_shift": {
+      "sberquad_val_eval": {
+       "most_frequent_boundary_shift": 4,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "xquad_ru": {
+       "most_frequent_boundary_shift": 2,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "sberquad_train_free": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 3,
+       "models": 4
+      }
+     },
+     "B5": "подтверждено",
+     "B5_E": "подтверждено",
+     "B6": {
+      "main": "подтверждено",
+      "S2": 16,
+      "sound": {
+       "S2": 14,
+       "B": 27
+      },
+      "B": 235,
+      "E": "подтверждено",
+      "E_S2": 34,
+      "E_B": 1325,
+      "E_sound": {
+       "S2": 15,
+       "B": 42
+      }
+     }
+    },
+    "V1": {
+     "B1": "подтверждено",
+     "B1_E": "подтверждено",
+     "B2": "не подтверждено",
+     "B2_violation_rate": {
+      "value": -0.0166,
+      "ci95": [
+       -0.0501,
+       0.0128
+      ]
+     },
+     "B2_prime": {
+      "sberquad_train_free_a": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0157,
+         0.0019
+        ],
+        "value": -0.0067
+       }
+      },
+      "sberquad_val_eval": {
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0042,
+         0.0142
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0033,
+         "threshold": 5,
+         "violations": [
+          6,
+          2
+         ],
+         "wilson_upper_of_small": 0.0184
+        },
+        "value": 0.005
+       }
+      },
+      "xquad_ru": {
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0409,
+         0.0191
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0044,
+         "threshold": 5,
+         "violations": [
+          4,
+          7
+         ],
+         "wilson_upper_of_small": 0.0424
+        },
+        "value": -0.0099
+       }
+      }
+     },
+     "B3": {
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "B3_E": "подтверждено",
+     "B4": "данных недостаточно",
+     "B4_E": "не подтверждено",
+     "B4_boundary_shift": {
+      "sberquad_val_eval": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "xquad_ru": {
+       "most_frequent_boundary_shift": 1,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "sberquad_train_free": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 1,
+       "models": 4
+      }
+     },
+     "B5": "подтверждено",
+     "B5_E": "подтверждено",
+     "B6": {
+      "main": "подтверждено",
+      "S2": 8,
+      "sound": {
+       "S2": 7,
+       "B": 15
+      },
+      "B": 176,
+      "E": "подтверждено",
+      "E_S2": 13,
+      "E_B": 957,
+      "E_sound": {
+       "S2": 7,
+       "B": 26
+      }
+     }
+    },
+    "V2": {
+     "B1": "не подтверждено",
+     "B1_E": "не подтверждено",
+     "B2": "не подтверждено",
+     "B2_violation_rate": {
+      "value": -0.0252,
+      "ci95": [
+       -0.0568,
+       0.0013
+      ]
+     },
+     "B2_prime": {
+      "sberquad_train_free_a": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0057,
+         0.0041
+        ],
+        "value": -0.0008
+       }
+      },
+      "sberquad_val_eval": {
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0108,
+         0.006
+        ],
+        "small_events": {
+         "threshold": 5,
+         "violations": [
+          2,
+          2
+         ]
+        },
+        "value": -0.0017
+       }
+      },
+      "xquad_ru": {
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0387,
+         0.016
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0037,
+         "threshold": 5,
+         "violations": [
+          3,
+          6
+         ],
+         "wilson_upper_of_small": 0.0364
+        },
+        "value": -0.0103
+       }
+      }
+     },
+     "B3": {
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "B3_E": "подтверждено",
+     "B4": "данных недостаточно",
+     "B4_E": "не подтверждено",
+     "B4_boundary_shift": {
+      "sberquad_val_eval": {
+       "most_frequent_boundary_shift": 1,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "xquad_ru": {
+       "most_frequent_boundary_shift": 0,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "sberquad_train_free": {
+       "most_frequent_boundary_shift": 0,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      }
+     },
+     "B5": "подтверждено",
+     "B5_E": "подтверждено",
+     "B6": {
+      "main": "подтверждено",
+      "S2": 5,
+      "sound": {
+       "S2": 4,
+       "B": 7
+      },
+      "B": 120,
+      "E": "подтверждено",
+      "E_S2": 5,
+      "E_B": 702,
+      "E_sound": {
+       "S2": 3,
+       "B": 16
+      }
+     }
+    },
+    "V3": {
+     "B1": "подтверждено",
+     "B1_E": "подтверждено",
+     "B2": "не подтверждено",
+     "B2_violation_rate": {
+      "value": -0.0143,
+      "ci95": [
+       -0.0407,
+       0.0095
+      ]
+     },
+     "B2_prime": {
+      "sberquad_train_free_a": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0068,
+         0.0039
+        ],
+        "value": -0.0015
+       }
+      },
+      "sberquad_val_eval": {
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0077,
+         0.0134
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0016,
+         "threshold": 5,
+         "violations": [
+          6,
+          4
+         ],
+         "wilson_upper_of_small": 0.0159
+        },
+        "value": 0.0029
+       }
+      },
+      "xquad_ru": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0352,
+         0.015
+        ],
+        "value": -0.0092
+       }
+      }
+     },
+     "B3": null,
+     "B3_E": null,
+     "B4": "данных недостаточно",
+     "B4_E": "не подтверждено",
+     "B4_boundary_shift": {
+      "sberquad_val_eval": {
+       "most_frequent_boundary_shift": 2,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "xquad_ru": {
+       "most_frequent_boundary_shift": 0,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "sberquad_train_free": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      }
+     },
+     "B5": null,
+     "B5_E": null,
+     "B6": {
+      "main": "подтверждено",
+      "S2": 10,
+      "sound": {
+       "S2": 8,
+       "B": 15
+      },
+      "B": 212,
+      "E": "подтверждено",
+      "E_S2": 15,
+      "E_B": 1257,
+      "E_sound": {
+       "S2": 6,
+       "B": 23
+      }
+     }
+    },
+    "V4": {
+     "B1": "подтверждено",
+     "B1_E": "подтверждено",
+     "B2": "не подтверждено",
+     "B2_violation_rate": {
+      "value": -0.0085,
+      "ci95": [
+       -0.0622,
+       0.0402
+      ]
+     },
+     "B2_prime": {
+      "sberquad_train_free_a": {
+       "verdict": "подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0496,
+         -0.0141
+        ],
+        "value": -0.0311
+       }
+      },
+      "sberquad_val_eval": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0334,
+         0.0108
+        ],
+        "value": -0.0103
+       }
+      },
+      "xquad_ru": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0439,
+         0.0193
+        ],
+        "value": -0.0115
+       }
+      }
+     },
+     "B3": null,
+     "B3_E": null,
+     "B4": "данных недостаточно",
+     "B4_E": "подтверждено",
+     "B4_boundary_shift": {
+      "sberquad_val_eval": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "xquad_ru": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "sberquad_train_free": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 3,
+       "models": 4
+      }
+     },
+     "B5": null,
+     "B5_E": null,
+     "B6": {
+      "main": "подтверждено",
+      "S2": 13,
+      "sound": {
+       "S2": 8,
+       "B": 20
+      },
+      "B": 213,
+      "E": "подтверждено",
+      "E_S2": 41,
+      "E_B": 1243,
+      "E_sound": {
+       "S2": 11,
+       "B": 42
+      }
+     }
+    },
+    "V5": {
+     "B1": "подтверждено",
+     "B1_E": "подтверждено",
+     "B2": "не подтверждено",
+     "B2_violation_rate": {
+      "value": -0.0073,
+      "ci95": [
+       -0.0382,
+       0.0217
+      ]
+     },
+     "B2_prime": {
+      "sberquad_train_free_a": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0078,
+         0.0079
+        ],
+        "value": 0.0
+       }
+      },
+      "sberquad_val_eval": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0091,
+         0.0109
+        ],
+        "value": 0.0009
+       }
+      },
+      "xquad_ru": {
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0389,
+         0.0111
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0039,
+         "threshold": 5,
+         "violations": [
+          3,
+          7
+         ],
+         "wilson_upper_of_small": 0.0309
+        },
+        "value": -0.0126
+       }
+      }
+     },
+     "B3": null,
+     "B3_E": null,
+     "B4": "данных недостаточно",
+     "B4_E": "подтверждено",
+     "B4_boundary_shift": {
+      "sberquad_val_eval": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 1,
+       "models": 4
+      },
+      "xquad_ru": {
+       "most_frequent_boundary_shift": 1,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "sberquad_train_free": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 3,
+       "models": 4
+      }
+     },
+     "B5": null,
+     "B5_E": null,
+     "B6": {
+      "main": "подтверждено",
+      "S2": 13,
+      "sound": {
+       "S2": 10,
+       "B": 21
+      },
+      "B": 240,
+      "E": "подтверждено",
+      "E_S2": 22,
+      "E_B": 1392,
+      "E_sound": {
+       "S2": 10,
+       "B": 33
+      }
+     }
+    },
+    "V6": {
+     "B1": "подтверждено",
+     "B1_E": "не подтверждено",
+     "B2": "не подтверждено",
+     "B2_violation_rate": {
+      "value": -0.0166,
+      "ci95": [
+       -0.0501,
+       0.0128
+      ]
+     },
+     "B2_prime": {
+      "sberquad_train_free_a": {
+       "verdict": "не подтверждено",
+       "violation_rate": {
+        "ci95": [
+         -0.0083,
+         0.0045
+        ],
+        "value": -0.0019
+       }
+      },
+      "sberquad_val_eval": {
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0051,
+         0.01
+        ],
+        "small_events": {
+         "threshold": 5,
+         "violations": [
+          3,
+          1
+         ]
+        },
+        "value": 0.0025
+       }
+      },
+      "xquad_ru": {
+       "verdict": "данных недостаточно",
+       "violation_rate": {
+        "ci95": [
+         -0.0409,
+         0.0191
+        ],
+        "small_events": {
+         "bootstrap_low_of_other": 0.0044,
+         "threshold": 5,
+         "violations": [
+          4,
+          7
+         ],
+         "wilson_upper_of_small": 0.0424
+        },
+        "value": -0.0099
+       }
+      }
+     },
+     "B3": {
+      "allow_vs_B": "подтверждено",
+      "guards": "не подтверждено"
+     },
+     "B3_E": "подтверждено",
+     "B4": "данных недостаточно",
+     "B4_E": "не подтверждено",
+     "B4_boundary_shift": {
+      "sberquad_val_eval": {
+       "most_frequent_boundary_shift": 1,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "xquad_ru": {
+       "most_frequent_boundary_shift": 1,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      },
+      "sberquad_train_free": {
+       "most_frequent_boundary_shift": 3,
+       "confirmed_boundary_shift": 0,
+       "models": 4
+      }
+     },
+     "B5": "подтверждено",
+     "B5_E": "данных недостаточно",
+     "B6": {
+      "main": "подтверждено",
+      "S2": 8,
+      "sound": {
+       "S2": 7,
+       "B": 12
+      },
+      "B": 151,
+      "E": "подтверждено",
+      "E_S2": 8,
+      "E_B": 824,
+      "E_sound": {
+       "S2": 5,
+       "B": 21
+      }
+     }
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/verdicts_nir2.json": "6280ca42fbb3e06d44265b40abcd37b3355bce352eff5972c857a83b6494f556"
+   },
+   "task": "Второе ревью, Задача 3",
+   "recorded_at_utc": "2026-10-11T16:09:34.709598+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 3",
+   "recorded_at_utc": "2026-10-11T16:10:32.650228+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "b68cd637ad1b48b367deffa4b68ab383a5153deb36d9f346aeeceb613a056451",
+   "reason": "команда verdicts-nir2: вердикты НИР-2 при V0–V6 кодом чтения НИР-2 (nir2/reading.py, nir2/extension_reading.py, отображение scripts/nir2_eval.py::conclusions) с подстановкой полей записей в памяти (Variant, variant_view, narrowed_key)"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 3",
+   "reason": "Второе ревью, Задача 3: research/NIR4.md — §32.3 (вердикты НИР-2 при V0–V6) и строка «Состояния»; README.md — фраза о мере нарушения у таблицы НИР-2, сноски ³ (В2′) и ⁴ (В4 на E); tests/test_second_review.py — VariantViewTest (4), VerdictsNir2Test (1)",
+   "files_sha256": {
+    "README.md": "0cb6b8275adf5ac124fa8436f177cca8f4cfb9f91e43a3b950558bc257f1b1bb",
+    "research/NIR4.md": "07fe4cce54b44dc3623f5707fd3ee3b1e83b55a19b5644b7d2661b55fc4b5326",
+    "tests/test_second_review.py": "61c6ae25cc82c8fda983efdf9a7cb948d2fc3a5cd6f240013a196be5764e2f5c"
+   },
+   "tests_discovered": 960,
+   "task": "Второе ревью, Задача 3",
+   "recorded_at_utc": "2026-10-11T16:12:35.165729+00:00"
   }
  ]
 }

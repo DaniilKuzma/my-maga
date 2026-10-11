@@ -258,5 +258,76 @@ class MeasureNir2Test(unittest.TestCase):
         self.assertEqual(entry["files_sha256"], {path: digest(review2.MEASURE_NIR2.read_bytes())})
 
 
+class VariantViewTest(unittest.TestCase):
+    """Задача 3: the fields of a variant are put into a record of NIR-2 in memory."""
+
+    item = {"source_golds": ["в 1884 году"], "mapped": [{"text": "в 1884 году", "start": 10, "end": 21}],
+            "primary": {"group": {"start": 40, "end": 50}},
+            "certificate": {"character_map": {"runs": [{"source_start": 0, "source_end": 60, "target_start": 0}]}}}
+
+    def full(self, *args, **kwargs):
+        r = record(*args, **kwargs)
+        from nir2.oracle import correct
+        r.update(test_correct=correct(r["test_em"], r["test_f1"]), consistent=args[0] == args[3], test_id="t",
+                 test_prediction={**r["test_prediction"], "empty": False})
+        return r
+
+    def test_subsets_change_the_violation_only(self):
+        r = self.full("1884 году", 0.0, 0.8, "1884", 0.0, 0.5, "boundary_shift", start=12)
+        self.assertIs(review2.variant_view(r, self.item, "V0"), r)
+        for name in ("V1", "V2", "V6"):
+            view = review2.variant_view(r, self.item, name)
+            self.assertEqual({k: v for k, v in view.items() if v != r[k]}, {"violation": False})
+
+    def test_own_correctness_and_divergence(self):
+        """V4: «в 1884 году» (EM 1) -> «в 1884 году и» (EM 0, F1 0,86) is a violation of type boundary_shift; under V0
+        the pair is both_correct."""
+        r = self.full("в 1884 году", 1.0, 1.0, "в 1884 году и", 0.0, 0.857143, "both_correct", start=10)
+        view = review2.variant_view(r, self.item, "V4")
+        self.assertEqual((view["violation"], view["source_correct"], view["test_correct"], view["divergence"]),
+                         (True, True, False, "boundary_shift"))
+        improved = self.full("1884 году", 0.0, 0.8, "в 1884 году", 1.0, 1.0, "both_correct", start=10)
+        self.assertEqual(review2.variant_view(improved, self.item, "V4")["divergence"], "improved")
+        other = self.full("в 1884 году", 1.0, 1.0, "Москве", 0.0, 0.0, "wrong_span", start=42)
+        self.assertEqual(review2.variant_view(other, self.item, "V3")["divergence"], "inside_moved_group")
+
+    def test_narrowed_key(self):
+        key = {"cap": 5, "groups": {"g": {"corpus": "c", "suite": "S2", "layer": "ALLOW", "model": "m", "violations": 3,
+                                          "inclusion_probability": 0.5,
+                                          "items": [{"test_id": "a"}, {"test_id": "b"}]}}}
+        narrowed = review2.narrowed_key(key, {("c", "S2", "ALLOW", "m"): {"a", "z"}})
+        self.assertEqual(narrowed["groups"]["g"]["items"], [{"test_id": "a"}])
+        self.assertEqual((narrowed["groups"]["g"]["violations"], narrowed["groups"]["g"]["inclusion_probability"]),
+                         (2, 0.5))
+        self.assertEqual(key["groups"]["g"]["violations"], 3)  # the key itself is not changed
+        self.assertEqual(review2.narrowed_key(key, {})["groups"]["g"]["items"], [])
+
+    def test_b4_boundary(self):
+        models = {"a": {"most_frequent": "boundary_shift", "verdict": "подтверждено"},
+                  "b": {"most_frequent": "boundary_shift", "verdict": "не подтверждено"},
+                  "c": {"most_frequent": "empty", "verdict": "подтверждено"}}
+        self.assertEqual(review2.b4_boundary(models), {"most_frequent_boundary_shift": 2,
+                                                       "confirmed_boundary_shift": 1, "models": 3})
+
+
+class VerdictsNir2Test(unittest.TestCase):
+    """Задача 3: V0 reproduces the records; the stored result is the registered file."""
+
+    def test_the_result(self):
+        document = load(review2.VERDICTS_NIR2)
+        self.assertEqual(document["reproduced"], {"main_reading": True, "extension_reading": True,
+                                                  "extension_conclusions": True, "main_questions": True})
+        self.assertEqual(set(document["variants"]), set(review2.VARIANTS))
+        stored = load(ROOT / "outputs/nir2/extension/conclusions.json")["questions"]
+        v0 = document["variants"]["V0"]["summary"]
+        self.assertEqual(v0["B2_prime"]["sberquad_val_eval"]["verdict"], stored["B2_prime"]["verdict"])
+        for name in ("V3", "V4", "V5"):
+            self.assertIsNone(document["variants"][name]["summary"]["B3"])
+        entry = review2.last_entry("verdicts_by_measure")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py verdicts-nir2 --register)")
+        path = review2.VERDICTS_NIR2.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.VERDICTS_NIR2.read_bytes())})
+
+
 if __name__ == "__main__":
     unittest.main()

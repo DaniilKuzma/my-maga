@@ -390,6 +390,314 @@ def measure_nir2(output=MEASURE_NIR2):
     return document
 
 
+# ---- Задача 3: the verdicts of NIR-2 under the variants (research/second_review_definitions.md (а)) ----------------
+
+VERDICTS_NIR2 = OUTPUT / "verdicts_nir2.json"
+SUBSETS = ("V0", "V1", "V2", "V6")  # subsets of V0: the labels of the reviews (given to V0 violations only) still apply
+NOT_REVIEWED = ("В3 и В5 не считаются: у V3, V4, V5 своё правило верности и свои нарушения, а метки разбора есть только "
+                "у нарушений V0 (PLAN_SECOND_REVIEW.md, Задача 3)")
+
+
+def test_correct(record, item, name):
+    """The test is correct by the rule of the variant (V3 — 0,5, V4 — EM, V5 — soft; the others — the protocol)."""
+    from nir2.oracle import correct
+    if name == "V3":
+        return correct_at(record["test_em"], record["test_f1"], FAR)
+    if name == "V4":
+        return record["test_em"] == 1.0
+    if name == "V5":
+        return correct(*soft_score(record["test_prediction"]["text"], [g["text"] for g in item["mapped"]]))
+    return record["test_correct"]
+
+
+def variant_view(record, item, name):
+    """The record of NIR-2 with the fields of the variant `name` put in, in memory (the code of NIR-2 is not changed):
+    V1, V2, V6 — `violation` only; V3, V4, V5 — the correctness of the source and of the test, `violation` and the
+    type of the divergence, computed again by nir2/oracle.py::divergence with these events."""
+    if name == "V0" or "test_id" not in record:
+        return record
+    from nir2 import oracle
+    ok, violation = variants(record, item)[name]
+    if name in SUBSETS:
+        return {**record, "violation": violation}
+    events = {"source_correct": ok, "test_correct": test_correct(record, item, name), "violation": violation,
+              "consistent": record["consistent"]}
+    test = {"mapped_answers": item["mapped"], "primary": item["primary"], "certificate": item["certificate"]}
+    return {**record, **events, "divergence": oracle.divergence(test, record["test_prediction"], events)}
+
+
+def full_index(paths):
+    """gold_index with what nir2/oracle.py::divergence reads: the moved group and the character map."""
+    index = {}
+    for path in paths:
+        with open(ROOT / path, encoding="utf8") as handle:
+            for line in handle:
+                item = json.loads(line)
+                group = item["primary"]["group"]
+                index[item["test_id"]] = {
+                    "source_golds": list(item["source"]["answers"]["text"]),
+                    "mapped": [{k: a[k] for k in ("text", "start", "end")} for a in item["mapped_answers"]],
+                    "primary": {"group": {"start": group["start"], "end": group["end"]}},
+                    "certificate": {"character_map": {"runs": item["certificate"]["character_map"]["runs"]}}}
+    return index
+
+
+class Variant:
+    """The context of one variant: metrics.read_run and nir2/extension_reading.py::rows_of give the records with its
+    fields; the resampling matrices are kept between the variants (the same contexts, seed and count)."""
+    matrices = {}
+
+    def __init__(self, name, index):
+        self.name, self.index = name, index
+
+    def rows(self, rows):
+        return [variant_view(r, self.index.get(r.get("test_id")), self.name) for r in rows]
+
+    def __enter__(self):
+        from unittest import mock
+        from nir2 import extension_reading, metrics
+        read_run, rows_of, resamples = metrics.read_run, extension_reading.rows_of, metrics.resamples
+
+        def cached(contexts, seed=metrics.SEED, count=metrics.RESAMPLES):
+            key = (tuple(contexts), seed, count)
+            if key not in Variant.matrices:
+                Variant.matrices[key] = resamples(contexts, seed, count)
+            return Variant.matrices[key]
+        self.patches = [mock.patch.object(metrics, "read_run", lambda d: {**(run := read_run(d)),
+                                                                          "records": self.rows(run["records"])}),
+                        mock.patch.object(extension_reading, "rows_of", lambda d: self.rows(rows_of(d))),
+                        mock.patch.object(metrics, "resamples", cached)]
+        for patch in self.patches:
+            patch.start()
+        return self
+
+    def __exit__(self, *exc):
+        for patch in reversed(self.patches):
+            patch.stop()
+
+
+def narrowed_key(key, violations):
+    """The key of a review with the items of every group cut to the violations of a subset of V0 (their weights
+    1 / inclusion probability unchanged) and the number of violations of the group by that subset.
+    violations: {(corpus, suite, layer, model): {test_id}}."""
+    out = {**key, "groups": {}}
+    for name, group in key["groups"].items():
+        found = violations.get((group["corpus"], group["suite"], group["layer"], group["model"]), set())
+        out["groups"][name] = {**group, "items": [i for i in group["items"] if i["test_id"] in found],
+                               "violations": len(found)}
+    return out
+
+
+def violation_sets(records_by_group):
+    return {k: {r["test_id"] for r in rows if r["violation"]} for k, rows in records_by_group.items()}
+
+
+def main_groups():
+    """{(corpus, suite, layer, model): records} of the runs of the main experiment (S2 and S3, admitted), as read
+    through metrics.read_run (so with the fields of the current variant)."""
+    from nir2 import metrics
+    from scripts import nir2_eval
+    groups = {}
+    for suite, directory in nir2_eval.named_runs():
+        run = metrics.read_run(directory)
+        records = metrics.admitted(run["records"], run["model"], run["corpus"])[0]
+        for layer in NIR2_LAYERS:
+            groups[(run["corpus"], suite, layer, run["model"])] = [r for r in records if layer in r["layers"]]
+    return groups
+
+
+def main_review_inputs():
+    """The inputs of nir2/reading.py::false_alarm_reading as scripts/nir2_eval.py::review_reading builds them."""
+    from nir1.ext import attachment
+    from nir2 import metrics, triage
+    from scripts import nir2_eval
+    key, _, labels = triage.read_reviews(nir2_eval.REVIEW)
+    counts = json.loads((nir2_eval.OUTPUT / "suites/counts.json").read_text(encoding="utf8"))
+    allow_sets, guard_codes, coverage = {}, {}, {}
+    for corpus in nir2_eval.INPUTS:
+        allow_sets[corpus] = {n: set(nir2_eval.layer_ids(nir2_eval.suite_dir(corpus, n), "ALLOW"))
+                              for n in nir2_eval.SUITES}
+        removed = allow_sets[corpus]["S2"] - allow_sets[corpus]["S3"]
+        with (nir2_eval.suite_dir(corpus, "S3") / "suite.jsonl").open(encoding="utf8") as stream:
+            guard_codes[corpus] = {t["test_id"]: [c for c in t["reason_codes"] if c in attachment.GUARDS]
+                                   for t in map(json.loads, stream) if t["test_id"] in removed}
+        overlap = counts["corpora"][corpus]["S2_S3"]
+        coverage[corpus] = round(overlap["both"] / overlap["S2_allow"], metrics.DIGITS)
+    return key, labels, allow_sets, guard_codes, coverage
+
+
+def main_verdicts(name, review_inputs):
+    """В1, В2, В4, В6 (and В3, В5 for the subsets of V0) of the main experiment under the variant, by
+    nir2/reading.py and the mapping of scripts/nir2_eval.py::conclusions."""
+    from nir2 import reading
+    from scripts import nir2_eval as ev
+    read = json.loads(json.dumps(reading.read(ev.named_runs()), ensure_ascii=False))["corpora"]
+    out = {}
+    critical = read[ev.MAIN]["B1"]["family"]["critical"] + read[ev.MAIN]["B1"]["position"]["critical"]
+    out["B1"] = {"verdict": ev.CONFIRMED if critical else ev.NOT_CONFIRMED,
+                 "critical": {c: {f: read[c]["B1"][f]["critical"] for f in ("family", "position")} for c in read},
+                 "violations": {c: {m: g["violations"] for m, g in read[c]["B1"]["models"].items()} for c in read}}
+    b2 = read[ev.TRANSFER]["B2"]["main"]
+    out["B2"] = {"comparison": b2["comparison"], "violation_rate": ev.value(b2["violation_rate"]["difference"]),
+                 "verdict": ev.two_sided(b2["violation_rate"]["verdict"])}
+    out["B4"] = {}
+    for corpus, data in read.items():
+        out["B4"][corpus] = {m: {"violations": t["violations"], "most_frequent": t["most_frequent"]["type"],
+                                 "difference": ev.value(t["most_frequent"]["difference"]),
+                                 "verdict": ev.one_sided(t["most_frequent"]["verdict"]),
+                                 "counts": {k: s["count"] for k, s in t["shares"].items()}}
+                             for m, t in data["B4"]["models"].items()}
+    out["B4"]["verdict"] = ev.summary_of([v["verdict"] for v in out["B4"][ev.MAIN].values()])
+    out["B6"] = {c: {layer: read[c]["B6"][layer]["count"] for layer in ("S2", "B")} for c in read}
+    out["B6"]["verdict"] = ev.CONFIRMED if any(out["B6"][ev.MAIN].values()) else ev.NOT_CONFIRMED
+    labels = review_inputs[1]
+    out["B6_reviewed"] = {c: {layer: dict(sorted(Counter(labels[h["test_id"]]["label"] for h in
+                                                         read[c]["B6"][layer]["list"] if h["test_id"] in labels).items()))
+                              for layer in ("S2", "B")} for c in read}
+    if name not in SUBSETS:
+        out["B3"] = out["B5"] = NOT_REVIEWED
+        return out, read
+    key, labels, allow_sets, guard_codes, coverage = review_inputs
+    fa = reading.false_alarm_reading(narrowed_key(key, violation_sets(main_groups())), labels, allow_sets,
+                                     guard_codes, coverage)
+    fa = json.loads(json.dumps(fa, ensure_ascii=False))["corpora"]
+    out["B3"] = {c: {"B - S2": ev.value(fa[c]["differences"]["B - S2"]["false_alarm"]),
+                     "S2 - S3": ev.value(fa[c]["differences"]["S2 - S3"]["false_alarm"]),
+                     "false_alarm_S2": ev.value(fa[c]["layers"]["S2"].get("false_alarm")),
+                     "reviewed_S2": fa[c]["layers"]["S2"]["reviewed"],
+                     "allow_vs_B": ev.one_sided(fa[c]["reading"]["B3_allow_vs_B"]["verdict"]),
+                     "guards": ev.one_sided(fa[c]["reading"]["B3_guards"]["verdict"])} for c in fa}
+    out["B3"]["verdict"] = {"allow_vs_B": out["B3"][ev.MAIN]["allow_vs_B"], "guards": out["B3"][ev.MAIN]["guards"]}
+    out["B5"] = {c: {"D - S2": ev.value(fa[c]["differences"]["D - S2"]["false_alarm"]),
+                     "verdict": ev.defer_rule(fa[c]["reading"]["B5_defer_vs_allow"]["verdict"])} for c in fa}
+    out["B5"]["verdict"] = out["B5"][ev.MAIN]["verdict"]
+    return out, read
+
+
+def extension_verdicts(name):
+    """The questions of the extension (В1, В2′, В4, В6 and, for the subsets of V0, В3, В5 on E) under the variant, by
+    nir2/extension_reading.py: analyse, false_alarm_reading on the narrowed key, conclude."""
+    from nir2 import extension_reading as ext, metrics, triage
+    read = ext.analyse()
+    hard = json.loads(metrics.dumps(ext.hard_tests_document(read)))
+    key, _, labels = triage.read_reviews(ext.REVIEW)
+    groups, allow = {}, set()
+    part_of = ext.parts()
+    for label, model, _, _ in ext.review_runs():
+        rows, _ = ext.records(label, model, part_of=part_of)
+        if label == ext.E:
+            allow |= {r["test_id"] for r in rows if "ALLOW" in r["layers"]}
+        for layer in NIR2_LAYERS:
+            groups[(label, "S2", layer, model)] = [r for r in rows if layer in r["layers"]]
+    fa = ext.false_alarm_reading(narrowed_key(key, violation_sets(groups)), labels, allow)
+    stripped = json.loads(metrics.dumps(ext.strip_lists(read)))
+    conclusions = json.loads(metrics.dumps(ext.conclude(stripped, json.loads(metrics.dumps(fa)), hard, labels)))
+    questions = conclusions["questions"]
+    if name not in SUBSETS:
+        questions["B3"] = questions["B5"] = NOT_REVIEWED
+    return questions, stripped, conclusions
+
+
+def b4_boundary(models):
+    """(models whose most frequent type is boundary_shift, of them confirmed), per model verdicts of В4."""
+    shift = [m for m, v in models.items() if v["most_frequent"] == "boundary_shift"]
+    return {"most_frequent_boundary_shift": len(shift),
+            "confirmed_boundary_shift": sum(models[m]["verdict"] == "подтверждено" for m in shift),
+            "models": len(models)}
+
+
+def reproduction(main_read, ext_read, ext_conclusions, main_out, ext_questions):
+    """V0 against the records: reading.json of the main experiment and of the extension, the conclusions of the
+    extension byte-equal in content; the questions of the main experiment field by field."""
+    from nir2 import metrics, reading
+    stored = {name: json.loads((ROOT / f"outputs/nir2/{name}").read_text(encoding="utf8"))
+              for name in ("eval/reading.json", "eval/conclusions.json", "eval/false_alarms.json",
+                           "extension/reading.json", "extension/conclusions.json")}
+    ours_main = json.loads(metrics.dumps(reading.strip_lists({**stored["eval/reading.json"], "corpora": main_read})))
+    found = {"main_reading": ours_main == stored["eval/reading.json"],
+             "extension_reading": ext_read == stored["extension/reading.json"],
+             "extension_conclusions": ext_conclusions["questions"] == stored["extension/conclusions.json"]["questions"]}
+    q = stored["eval/conclusions.json"]["questions"]
+    found["main_questions"] = all([
+        main_out["B1"]["verdict"] == q["B1"]["verdict"],
+        all(main_out["B1"]["critical"][c] == q["B1"][c]["critical"] for c in ("sberquad_val_eval", "xquad_ru")),
+        (main_out["B2"]["verdict"], main_out["B2"]["violation_rate"]) == (q["B2"]["verdict"],
+                                                                          q["B2"]["violation_rate"]),
+        main_out["B4"]["verdict"] == q["B4"]["verdict"],
+        all(main_out["B4"][c] == q["B4"][c]["models"] for c in ("sberquad_val_eval", "xquad_ru")),
+        main_out["B6"]["verdict"] == q["B6"]["verdict"],
+        all(main_out["B6"][c][l] == q["B6"][c][l]["count"] for c in ("sberquad_val_eval", "xquad_ru")
+            for l in ("S2", "B")),
+        all(main_out["B3"][c][k] == q["B3"][c][k] for c in ("sberquad_val_eval", "xquad_ru")
+            for k in ("B - S2", "S2 - S3", "allow_vs_B", "guards")),
+        main_out["B3"]["verdict"] == q["B3"]["verdict"],
+        all(main_out["B5"][c] == {"D - S2": q["B5"][c]["D - S2"], "verdict": q["B5"][c]["verdict"]}
+            for c in ("sberquad_val_eval", "xquad_ru")),
+        ext_questions == stored["extension/conclusions.json"]["questions"]])
+    return found
+
+
+def verdicts_nir2(output=VERDICTS_NIR2, names=VARIANTS):
+    """verdicts_nir2.json: the words and numbers of the verdicts of NIR-2 under every variant; V0 must reproduce the
+    records (reproduction), else SystemExit."""
+    from nir2 import extension_reading as ext
+    paths = sorted(set(suite_paths(nir2_pairs_runs())) | {f"outputs/nir2/eval/suites/{c}/S3/suite.jsonl"
+                                                          for c in ("sberquad_val_eval", "xquad_ru")})
+    index = full_index(paths)
+    review_inputs = main_review_inputs()
+    document = {"schema": "review2_verdicts_nir2", "task": task_of("Задача 3"),
+                "definitions": {DEFINITIONS: digest((ROOT / DEFINITIONS).read_bytes())},
+                "substitution": "V1, V2, V6 — поле violation; V3, V4, V5 — верность исходника и теста, violation и тип "
+                                "расхождения (nir2/oracle.py::divergence); в памяти, код чтения НИР-2 не меняется; "
+                                "В3 и В5 при V1, V2, V6 — по меткам разбора, группы ключа сужены до нарушений "
+                                "определения, веса 1 / вероятность включения прежние",
+                "not_reviewed": NOT_REVIEWED, "variants": {}}
+    for name in names:
+        with Variant(name, index):
+            main_out, main_read = main_verdicts(name, review_inputs)
+            ext_questions, ext_read, ext_conclusions = extension_verdicts(name)
+        if name == "V0":
+            document["reproduced"] = reproduction(main_read, ext_read, ext_conclusions, main_out, ext_questions)
+            if not all(document["reproduced"].values()):
+                raise SystemExit(f"V0 does not reproduce the records: {document['reproduced']}")
+        b2p = ext_questions["B2_prime"]
+        document["variants"][name] = {
+            "main": main_out, "extension": ext_questions,
+            "summary": {
+                "B1": main_out["B1"]["verdict"], "B1_E": ext_questions["B1"]["verdict"],
+                "B2": main_out["B2"]["verdict"], "B2_violation_rate": main_out["B2"]["violation_rate"],
+                "B2_prime": {c: {"verdict": d["verdict"], "violation_rate": d["violation_rate"]}
+                             for c, d in b2p["corpora"].items()},
+                "B3": main_out["B3"]["verdict"] if name in SUBSETS else None,
+                "B3_E": ext_questions["B3"]["verdict"] if name in SUBSETS else None,
+                "B4": main_out["B4"]["verdict"], "B4_E": ext_questions["B4"]["verdict"],
+                "B4_boundary_shift": {"sberquad_val_eval": b4_boundary(main_out["B4"]["sberquad_val_eval"]),
+                                      "xquad_ru": b4_boundary(main_out["B4"]["xquad_ru"]),
+                                      ext.E: b4_boundary(ext_questions["B4"]["models"])},
+                "B5": main_out["B5"]["verdict"] if name in SUBSETS else None,
+                "B5_E": ext_questions["B5"]["verdict"] if name in SUBSETS else None,
+                "B6": {"main": main_out["B6"]["verdict"], "S2": main_out["B6"]["sberquad_val_eval"]["S2"],
+                       "sound": {l: main_out["B6_reviewed"]["sberquad_val_eval"][l].get("model_error", 0)
+                                 for l in ("S2", "B")},
+                       "B": main_out["B6"]["sberquad_val_eval"]["B"], "E": ext_questions["B6"]["verdict"],
+                       "E_S2": ext_questions["B6"]["S2"]["count"], "E_B": ext_questions["B6"]["B"]["count"],
+                       "E_sound": {l: len(ext_questions["B6"][l]["reviewed"]["model_error_tests"])
+                                   for l in ("S2", "B")}}}}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def nir2_pairs_runs():
+    """[(…, run)] of every S2 run of NIR-2 the measures read (the last field of nir2_pairs)."""
+    from nir2 import extension_reading as ext
+    runs = [(None, f"outputs/nir2/eval/runs/{c}/{m}/S2") for c in ("sberquad_val_eval", "xquad_ru")
+            for m in sorted(p.name for p in (ROOT / f"outputs/nir2/eval/runs/{c}").iterdir() if p.is_dir())]
+    runs += [(None, ext.run_path(label, model).relative_to(ROOT).as_posix())
+             for label, names in ext.plan().items() for model in names]
+    return runs
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -421,7 +729,18 @@ def main(argv=None):
     command.add_argument("--fields", default=None, help="дополнительные поля записи — объект JSON")
     command = commands.add_parser("measure-nir2", help="Задача 2: мера нарушения НИР-2 по V0–V6 (только счётчики)")
     command.add_argument("--register", action="store_true", help="запись addenda violation_measure_nir2 с хешем файла")
+    command = commands.add_parser("verdicts-nir2", help="Задача 3: вердикты НИР-2 при V0–V6 (слова и числа)")
+    command.add_argument("--register", action="store_true", help="запись addenda verdicts_by_measure с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "verdicts-nir2":
+        document = verdicts_nir2()
+        summary = {name: v["summary"] for name, v in document["variants"].items()}
+        if args.register:
+            register_result("verdicts_by_measure", "Задача 3", VERDICTS_NIR2, summary,
+                            "вердикты НИР-2 (В1, В2, В2′, В4, В6; В3 и В5 — при V0, V1, V2, V6) при определениях "
+                            "нарушения V0–V6 кодом чтения НИР-2 с подстановкой полей в памяти")
+        print(json.dumps({"reproduced": document["reproduced"], "summary": summary}, ensure_ascii=False, indent=1))
+        return
     if args.command == "measure-nir2":
         document = measure_nir2()
         if args.register:
