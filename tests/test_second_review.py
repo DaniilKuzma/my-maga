@@ -140,5 +140,123 @@ class NewKindsTest(unittest.TestCase):
         self.assertFalse(self.snapshot_test(wrong))  # a file of the snapshot is checked strictly
 
 
+
+def record(source, s_em, s_f1, test, t_em, t_f1, divergence=None, start=0, context="cluster"):
+    """A prediction record of NIR-2 with the fields the variants read (the scores are given, not computed)."""
+    from nir2.oracle import correct
+    return {"source_prediction": {"text": source}, "test_prediction": {"text": test, "start": start,
+                                                                       "end": start + len(test)},
+            "source_em": s_em, "source_f1": s_f1, "test_em": t_em, "test_f1": t_f1,
+            "source_correct": correct(s_em, s_f1), "violation": correct(s_em, s_f1) and not correct(t_em, t_f1),
+            "divergence": divergence, "context_cluster": context}
+
+
+class VariantsTest(unittest.TestCase):
+    """Задача 2: research/second_review_definitions.md (а), (б) on synthetic records with known answers."""
+
+    gold = {"source_golds": ["в 1884 году"], "mapped": [{"text": "в 1884 году", "start": 10, "end": 21}]}
+
+    def variants(self, *args, **kwargs):
+        return review2.variants(record(*args, **kwargs), self.gold)
+
+    def test_trimmed_and_nested(self):
+        self.assertEqual(review2.trimmed(" «1884», ", 5, 14), (7, 11))
+        self.assertTrue(review2.nested({"text": "1884", "start": 12, "end": 16}, self.gold["mapped"]))
+        self.assertTrue(review2.nested({"text": "в 1884 году,", "start": 10, "end": 22}, self.gold["mapped"]))
+        self.assertTrue(review2.nested({"text": "родился в 1884 году", "start": 2, "end": 21}, self.gold["mapped"]))
+        self.assertFalse(review2.nested({"text": "году родился", "start": 17, "end": 29}, self.gold["mapped"]))
+        with self.assertRaises(ValueError):
+            review2.trimmed("abc", 0, 5)
+
+    def test_soft_score(self):
+        self.assertEqual(review2.soft_score("1884", ["в 1884 году"]), (1.0, 1.0))
+        self.assertEqual(review2.soft_score("в 1884 г.", ["1884 году"]), (1.0, 1.0))
+        self.assertEqual(review2.soft_score("XIX веке", ["в XIX в."]), (1.0, 1.0))
+        self.assertEqual(review2.soft_score("", ["в 1884 году"]), (0.0, 0.0))
+        # a gold without soft tokens keeps its norm tokens; the answer does not (the definition, (а) V5)
+        self.assertEqual(review2.soft_score("в", ["в"]), (0.0, 0.0))
+        self.assertEqual(review2.soft_score("в году", ["в"]), (0.0, 0.0))
+        self.assertEqual(review2.soft_score("1884", ["в", "1884 году"]), (1.0, 1.0))
+        self.assertEqual(review2.soft_score("Германии", ["в Германии"]), (1.0, 1.0))
+
+    def test_a_small_drop_at_the_boundary(self):
+        """«1884 году» (F1 0,8, correct) -> «1884» (F1 0,5, not): V0 only; nested, so not V2; soft EM, so not V5."""
+        found = self.variants("1884 году", 0.0, 0.8, "1884", 0.0, 0.5, "boundary_shift", start=12)
+        self.assertEqual({k: v[1] for k, v in found.items()},
+                         {"V0": True, "V1": False, "V2": False, "V3": False, "V4": False, "V5": False, "V6": False})
+
+    def test_a_large_drop(self):
+        """EM 1 -> F1 0 on another span: a violation by every variant."""
+        found = self.variants("в 1884 году", 1.0, 1.0, "Москве", 0.0, 0.0, "wrong_span", start=30)
+        self.assertEqual({k for k, v in found.items() if v[1]}, set(review2.VARIANTS))
+
+    def test_thresholds(self):
+        drop = self.variants("1884 году", 0.0, 0.8, "году", 0.0, 0.4, "boundary_shift", start=17)
+        self.assertEqual((drop["V1"][1], drop["V6"][1], drop["V3"][1]), (True, True, True))
+        exact = self.variants("1884 году", 0.0, 0.84, "году", 0.0, 0.5, "wrong_span", start=40)
+        self.assertTrue(exact["V1"][1])  # a drop of exactly 0,34 is large
+        em_only = self.variants("в 1884 году", 1.0, 1.0, "в 1884 году,", 0.0, 0.9, "both_correct")
+        self.assertEqual((em_only["V0"][1], em_only["V4"]), (False, (True, True)))
+        low = self.variants("году", 0.0, 0.5, "Москве", 0.0, 0.0, "wrong_span", start=30)
+        self.assertEqual((low["V0"], low["V3"]), ((False, False), (True, True)))  # V3: correct at 0,5
+
+    def test_a_shift_not_nested_stays_in_v2(self):
+        found = self.variants("1884 году", 0.0, 0.8, "году родился", 0.0, 0.4, "boundary_shift", start=17)
+        self.assertTrue(found["V2"][1])
+
+    def test_length_and_date(self):
+        self.assertEqual([review2.length_class([g]) for g in ("1884", "в 1884", "в 1884 году", "a b c d",
+                                                              "a b c d e f")], ["1", "2", "3", "4-5", "6+"])
+        self.assertTrue(review2.date_pattern("1884 году", "1884"))
+        self.assertTrue(review2.date_pattern("в 1884 году,", "«1884»"))
+        self.assertFalse(review2.date_pattern("1884 году", "1884 г"))
+        self.assertFalse(review2.date_pattern("18841 году", "18841"))
+        self.assertFalse(review2.date_pattern("1884 веке", "1884"))
+
+    def test_layer_measure(self):
+        from nir2 import metrics
+        rows = []
+        cases = [(("1884 году", 0.0, 0.8, "1884", 0.0, 0.5, "boundary_shift"), 12, "a"),
+                 (("в 1884 году", 1.0, 1.0, "Москве", 0.0, 0.0, "wrong_span"), 30, "b"),
+                 (("Москве", 0.0, 0.0, "в 1884 году", 1.0, 1.0, "improved"), 10, "c"),
+                 (("в 1884 году", 1.0, 1.0, "в 1884 году", 1.0, 1.0, None), 10, "d")]
+        for args, start, context in cases:
+            r = record(*args, start=start, context=context)
+            r.update(consistent=args[0] == args[3], family="time_group_move", position="sentence_start",
+                     layers=["ALLOW"], degradation=round(r["test_f1"] - r["source_f1"], 6))
+            row = {k: r[k] for k in ("context_cluster", "family", "position", "layers", "divergence", "source_em",
+                                     "source_f1", "test_em", "test_f1", "violation", "source_correct", "consistent",
+                                     "degradation")}
+            for name, (ok, v) in review2.variants(r, self.gold).items():
+                row[f"ok_{name}"], row[f"v_{name}"] = ok, v
+            row.update(length="3", golds=1, date=row["v_V0"] and review2.date_pattern(args[0], args[3]))
+            rows.append(row)
+        found = review2.layer_measure(metrics.Corpus({"a", "b", "c", "d"}, count=200), rows)
+        self.assertEqual((found["transitions"]["down"], found["transitions"]["up"], found["small_drops"]), (2, 1, 1))
+        self.assertEqual(found["drop_bins"], {"(-0.2, 0)": 0, "[-0.34, -0.2]": 1, "(-0.5, -0.34)": 0,
+                                              "[-0.8, -0.5]": 0, "(-1, -0.8)": 0, "-1": 1})
+        self.assertEqual((found["source_em_1"], found["test_f1_0"], found["date_pattern"]), (1, 1, 1))
+        self.assertEqual((found["variants"]["V0"]["violations"], found["variants"]["V0"]["source_correct"]), (2, 3))
+        self.assertEqual(found["variants"]["V0"]["violation_rate"]["value"], 0.6667)
+        self.assertTrue(found["variants"]["V0"]["violation_rate"]["low_data"])
+        self.assertEqual(found["by_gold_length"]["3"]["V1"], 1)
+        self.assertEqual(found["empty"]["violations"], 0)
+
+
+class MeasureNir2Test(unittest.TestCase):
+    """Задача 2: the stored result reproduces the records (V0) and is the registered file."""
+
+    def test_the_result(self):
+        document = load(review2.MEASURE_NIR2)
+        self.assertTrue(document["reproduced"])
+        self.assertTrue(all(all(p["reproduced"].values()) for p in document["pairs"]))
+        self.assertEqual({c: t["violations"] for c, t in document["totals_allow"].items()},
+                         {"sberquad_val_eval": 80, "xquad_ru": 44, "sberquad_train_free": 425})
+        entry = review2.last_entry("violation_measure_nir2")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py measure-nir2 --register)")
+        path = review2.MEASURE_NIR2.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.MEASURE_NIR2.read_bytes())})
+
+
 if __name__ == "__main__":
     unittest.main()

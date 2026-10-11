@@ -4800,6 +4800,112 @@
    "tests_discovered": 946,
    "task": "Второе ревью, Задача 1",
    "recorded_at_utc": "2026-10-11T15:34:09.426386+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "violation_measure_nir2",
+   "reason": "Второе ревью, Задача 2: мера нарушения НИР-2 по V0–V6 (research/second_review_definitions.md (а), (б)): S2, слои ALLOW, DEFER, B; главный эксперимент, дополнение, rubert_sberquad описательно",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "sberquad_train_free": {
+     "models": [
+      "mbert_squad1",
+      "xlmr_large_squad2",
+      "mdeberta_squad2",
+      "mbert_tydiqa"
+     ],
+     "small_drops": 180,
+     "source_em_1": 256,
+     "test_f1_0": 147,
+     "date_pattern": 64,
+     "violations": 425,
+     "up": 396,
+     "empty": 95,
+     "variants": {
+      "V0": 425,
+      "V1": 245,
+      "V2": 167,
+      "V3": 295,
+      "V4": 392,
+      "V5": 338,
+      "V6": 213
+     }
+    },
+    "sberquad_val_eval": {
+     "models": [
+      "mbert_squad1",
+      "mbert_tydiqa",
+      "mdeberta_squad2",
+      "xlmr_large_squad2"
+     ],
+     "small_drops": 36,
+     "source_em_1": 47,
+     "test_f1_0": 25,
+     "date_pattern": 14,
+     "violations": 80,
+     "up": 38,
+     "empty": 15,
+     "variants": {
+      "V0": 80,
+      "V1": 44,
+      "V2": 27,
+      "V3": 53,
+      "V4": 64,
+      "V5": 66,
+      "V6": 38
+     }
+    },
+    "xquad_ru": {
+     "models": [
+      "mbert_squad1",
+      "mdeberta_squad2",
+      "xlmr_large_sberquad",
+      "xlmr_large_squad2"
+     ],
+     "small_drops": 17,
+     "source_em_1": 38,
+     "test_f1_0": 21,
+     "date_pattern": 2,
+     "violations": 44,
+     "up": 43,
+     "empty": 11,
+     "variants": {
+      "V0": 44,
+      "V1": 27,
+      "V2": 22,
+      "V3": 35,
+      "V4": 50,
+      "V5": 31,
+      "V6": 27
+     }
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/measure_nir2.json": "0a9ec57fa40c20e99270c4130752e396812b0f768aec0076225827dc8a5b6e04"
+   },
+   "task": "Второе ревью, Задача 2",
+   "recorded_at_utc": "2026-10-11T15:44:40.368011+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 2",
+   "recorded_at_utc": "2026-10-11T15:44:48.628612+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "261b06f7b814fba8cb1741b6f0b61d30cfead444145dd081114fd9396745ab82",
+   "reason": "команда measure-nir2: мера нарушения НИР-2 по V0–V6 (research/second_review_definitions.md (а), (б)) по записям главного эксперимента, дополнения и rubert_sberquad, слои ALLOW, DEFER, B; register_result — запись correction с files_sha256"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 2",
+   "reason": "Второе ревью, Задача 2: research/NIR4.md — §32.2 (мера нарушения НИР-2: счётчики V0–V6, переходы, отказ, сверка с ревью) и строка «Состояния»; tests/test_second_review.py — VariantsTest (8) и MeasureNir2Test (1)",
+   "files_sha256": {
+    "research/NIR4.md": "18bd589728cd284fbbf0d49307169099ba4b8dc9761b77a8da2a82f51df23f54",
+    "tests/test_second_review.py": "365f1389f64aa3e4497823c6a3e37f8ee1fa7b08fd61a8a6c1fdcc6e21b21434"
+   },
+   "tests_discovered": 955,
+   "task": "Второе ревью, Задача 2",
+   "recorded_at_utc": "2026-10-11T15:45:54.480078+00:00"
   }
  ]
 }
