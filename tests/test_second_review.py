@@ -384,5 +384,43 @@ class MeasureNir3Test(unittest.TestCase):
         self.assertEqual(entry["files_sha256"], {path: digest(review2.MEASURE_NIR3.read_bytes())})
 
 
+
+class C1SpendTest(unittest.TestCase):
+    """Задача 5: the spending, the first violation and the exact sign test (definitions (в), (з), (м))."""
+
+    def test_spend_and_first_violation(self):
+        run = {"queries": 9, "q": [7, 3], "d": [2, 1]}
+        self.assertEqual([review2.spend(run, b) for b in (8, 16)], [8, 9])
+        self.assertEqual(review2.first_violation(run, 16), (3, 1))
+        self.assertEqual(review2.first_violation(run, 2), None)
+
+    def test_sign_test(self):
+        four = review2.sign_test({"a": 1, "b": 2, "c": 1, "d": 1}, 0.01)
+        self.assertEqual((four["discordant_contexts"], four["for_chain"], four["p"], four["verdict"], four["applies"]),
+                         (4, 4, 0.0625, "not_shown", True))  # 4 : 0 is not shown at 2,5 %
+        six = review2.sign_test({c: 1 for c in "abcdef"}, 0.01)
+        self.assertEqual((six["p"], six["verdict"]), (0.015625, "above_0"))  # 6 : 0 is the least that is shown
+        mixed = review2.sign_test({"a": 1, "b": -1, "c": 0, "d": 2}, 0.01)
+        self.assertEqual((mixed["for_chain"], mixed["for_S0"], mixed["discordant_contexts"], mixed["p"]),
+                         (2, 1, 3, 0.5))
+        below = review2.sign_test({c: -1 for c in "abcdefg"}, -0.02)
+        self.assertEqual((below["side"], below["verdict"]), ("S0", "below_0"))
+        self.assertFalse(review2.sign_test({str(i): 1 for i in range(10)}, 0.1)["applies"])
+        self.assertEqual(review2.sign_test({}, 0.0)["p"], 1.0)
+
+
+class C1SpendResultTest(unittest.TestCase):
+    """Задача 5: the protocol comparisons of Ц1 are reproduced; the stored result is the registered file."""
+
+    def test_the_result(self):
+        document = load(review2.C1_SPEND)
+        self.assertTrue(document["reproduced"])
+        self.assertEqual(set(document["corpora"]), {"sberquad_val_eval", "xquad_ru", "sberquad_train_free"})
+        entry = review2.last_entry("c1_spend")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py c1-spend --register)")
+        path = review2.C1_SPEND.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.C1_SPEND.read_bytes())})
+
+
 if __name__ == "__main__":
     unittest.main()

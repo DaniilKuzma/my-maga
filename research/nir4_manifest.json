@@ -5710,6 +5710,315 @@
    "tests_discovered": 965,
    "task": "Второе ревью, Задача 4",
    "recorded_at_utc": "2026-10-11T16:24:26.210866+00:00"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "second_review_definitions-3",
+   "reason": "Второе ревью, Задача 5: уточнение (м) к определению (в): |S(1)|, выигрыш и проигрыш, исчерпание бюджета, «S(1) пройден целиком» для выигрыша (по S0; для S4 — и по его записям; порядок S1 в записях не хранится), охват точного знакового теста; записано до подсчётов Задачи 5",
+   "files_sha256": {
+    "research/second_review_definitions.md": "62fb55a82899dc2969a7c96fa5d172634ff0997b237f9265d9a20d4ecba9a4a7"
+   },
+   "task": "Второе ревью, Задача 5",
+   "recorded_at_utc": "2026-10-12T05:20:23.921148+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "c1_spend",
+   "reason": "Второе ревью, Задача 5: Ц1: фактические траты стратегий, выигрыши и проигрыши, сравнение при равных фактических тратах, точный знаковый тест (research/second_review_definitions.md (в), (з), (м))",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "sberquad_val_eval|R1|P-base": {
+     "mean_spend_range": {
+      "S0": [
+       3.7944,
+       3.9399
+      ],
+      "S1": [
+       7.7348,
+       8.1091
+      ]
+     },
+     "layer_1_below_budget_range": [
+      0.9955,
+      1.0
+     ],
+     "s0_exhausts_budget_range": [
+      0.0,
+      0.0045
+     ],
+     "wins": {
+      "mbert_squad1": 0,
+      "xlmr_large_squad2": 4,
+      "mdeberta_squad2": 0,
+      "mbert_tydiqa": 2,
+      "mdeberta_ctrl": 2
+     },
+     "losses": {
+      "mbert_squad1": 0,
+      "xlmr_large_squad2": 0,
+      "mdeberta_squad2": 0,
+      "mbert_tydiqa": 0,
+      "mdeberta_ctrl": 1
+     },
+     "wins_layer_1_clean_by_s0": 8,
+     "equal_spend_range": [
+      -0.0067,
+      0.0031
+     ],
+     "equal_spend_shown": 0,
+     "protocol_shown": 1,
+     "sign_test_applies": 5,
+     "sign_test_shown_where_applies": 0,
+     "bootstrap_shown_where_sign_applies": 1
+    },
+    "sberquad_val_eval|R2|P-wide": {
+     "mean_spend_range": {
+      "S0": [
+       3.9692,
+       4.1898
+      ],
+      "S4": [
+       9.712,
+       10.1757
+      ]
+     },
+     "layer_1_below_budget_range": [
+      0.988,
+      0.992
+     ],
+     "s0_exhausts_budget_range": [
+      0.008,
+      0.012
+     ],
+     "wins": {
+      "mbert_squad1": 8,
+      "xlmr_large_squad2": 12,
+      "mdeberta_squad2": 7,
+      "mbert_tydiqa": 12,
+      "mdeberta_ctrl": 7
+     },
+     "losses": {
+      "mbert_squad1": 0,
+      "xlmr_large_squad2": 0,
+      "mdeberta_squad2": 0,
+      "mbert_tydiqa": 0,
+      "mdeberta_ctrl": 0
+     },
+     "wins_layer_1_clean_by_s0": 46,
+     "equal_spend_range": [
+      0.0,
+      0.0
+     ],
+     "equal_spend_shown": 0,
+     "protocol_shown": 5,
+     "sign_test_applies": 3,
+     "sign_test_shown_where_applies": 3,
+     "bootstrap_shown_where_sign_applies": 3
+    },
+    "xquad_ru|R1|P-base": {
+     "mean_spend_range": {
+      "S0": [
+       3.6941,
+       3.9095
+      ],
+      "S1": [
+       7.5171,
+       7.9655
+      ]
+     },
+     "layer_1_below_budget_range": [
+      1.0,
+      1.0
+     ],
+     "s0_exhausts_budget_range": [
+      0.0,
+      0.0
+     ],
+     "wins": {
+      "mbert_squad1": 1,
+      "xlmr_large_squad2": 1,
+      "mdeberta_squad2": 0,
+      "xlmr_large_sberquad": 0,
+      "mdeberta_ctrl": 3
+     },
+     "losses": {
+      "mbert_squad1": 0,
+      "xlmr_large_squad2": 0,
+      "mdeberta_squad2": 0,
+      "xlmr_large_sberquad": 0,
+      "mdeberta_ctrl": 0
+     },
+     "wins_layer_1_clean_by_s0": 5,
+     "equal_spend_range": [
+      0.0,
+      0.0
+     ],
+     "equal_spend_shown": 0,
+     "protocol_shown": 0,
+     "sign_test_applies": 5,
+     "sign_test_shown_where_applies": 0,
+     "bootstrap_shown_where_sign_applies": 0
+    },
+    "xquad_ru|R2|P-wide": {
+     "mean_spend_range": {
+      "S0": [
+       4.6803,
+       4.8373
+      ],
+      "S4": [
+       11.1373,
+       11.5673
+      ]
+     },
+     "layer_1_below_budget_range": [
+      0.9901,
+      0.9959
+     ],
+     "s0_exhausts_budget_range": [
+      0.0041,
+      0.0099
+     ],
+     "wins": {
+      "mbert_squad1": 9,
+      "xlmr_large_squad2": 5,
+      "mdeberta_squad2": 8,
+      "xlmr_large_sberquad": 5,
+      "mdeberta_ctrl": 5
+     },
+     "losses": {
+      "mbert_squad1": 0,
+      "xlmr_large_squad2": 0,
+      "mdeberta_squad2": 0,
+      "xlmr_large_sberquad": 0,
+      "mdeberta_ctrl": 0
+     },
+     "wins_layer_1_clean_by_s0": 32,
+     "equal_spend_range": [
+      0.0,
+      0.0
+     ],
+     "equal_spend_shown": 0,
+     "protocol_shown": 5,
+     "sign_test_applies": 5,
+     "sign_test_shown_where_applies": 2,
+     "bootstrap_shown_where_sign_applies": 5
+    },
+    "sberquad_train_free|R1|P-base": {
+     "mean_spend_range": {
+      "S0": [
+       3.7632,
+       3.9628
+      ],
+      "S1": [
+       7.9692,
+       8.3532
+      ]
+     },
+     "layer_1_below_budget_range": [
+      0.9973,
+      0.9982
+     ],
+     "s0_exhausts_budget_range": [
+      0.0018,
+      0.0027
+     ],
+     "wins": {
+      "mbert_squad1": 12,
+      "xlmr_large_squad2": 3,
+      "mdeberta_squad2": 6,
+      "mbert_tydiqa": 5,
+      "mdeberta_ctrl": 3
+     },
+     "losses": {
+      "mbert_squad1": 1,
+      "xlmr_large_squad2": 0,
+      "mdeberta_squad2": 0,
+      "mbert_tydiqa": 0,
+      "mdeberta_ctrl": 0
+     },
+     "wins_layer_1_clean_by_s0": 29,
+     "equal_spend_range": [
+      -0.0035,
+      0.0038
+     ],
+     "equal_spend_shown": 0,
+     "protocol_shown": 3,
+     "sign_test_applies": 4,
+     "sign_test_shown_where_applies": 1,
+     "bootstrap_shown_where_sign_applies": 2
+    },
+    "sberquad_train_free|R2|P-wide": {
+     "mean_spend_range": {
+      "S0": [
+       4.1335,
+       4.3132
+      ],
+      "S4": [
+       10.1404,
+       10.38
+      ]
+     },
+     "layer_1_below_budget_range": [
+      0.9921,
+      0.994
+     ],
+     "s0_exhausts_budget_range": [
+      0.006,
+      0.0079
+     ],
+     "wins": {
+      "mbert_squad1": 53,
+      "xlmr_large_squad2": 37,
+      "mdeberta_squad2": 27,
+      "mbert_tydiqa": 43,
+      "mdeberta_ctrl": 18
+     },
+     "losses": {
+      "mbert_squad1": 0,
+      "xlmr_large_squad2": 0,
+      "mdeberta_squad2": 0,
+      "mbert_tydiqa": 0,
+      "mdeberta_ctrl": 0
+     },
+     "wins_layer_1_clean_by_s0": 178,
+     "equal_spend_range": [
+      0.0,
+      0.0
+     ],
+     "equal_spend_shown": 0,
+     "protocol_shown": 5,
+     "sign_test_applies": 0,
+     "sign_test_shown_where_applies": 0,
+     "bootstrap_shown_where_sign_applies": 0
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/c1_spend.json": "11dc28c49c35b3ebf72ca3d65842008bc2286ba23876d9a8b54e6a6ad64e9854"
+   },
+   "task": "Второе ревью, Задача 5",
+   "recorded_at_utc": "2026-10-12T05:22:41.614055+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 5",
+   "recorded_at_utc": "2026-10-12T05:23:48.345520+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "06a365f1dda8798822a639986dea4a21ba8e55c97bf4ef1c8d899c2269c4b11b",
+   "reason": "команда c1-spend: Ц1 — фактические траты стратегий, выигрыши и проигрыши, сравнение при равных фактических тратах функциями протокола НИР-3, точный знаковый тест по контекстам (определения (в), (з), (м))"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 5",
+   "reason": "Второе ревью, Задача 5: research/NIR4.md — §32.5 (Ц1: фактические и равные траты, знаковый тест) и строка «Состояния»; README.md — сноска ⁵ к Ц1; tests/test_second_review.py — C1SpendTest (2), C1SpendResultTest (1)",
+   "files_sha256": {
+    "README.md": "05be8ab4f5546e1e0260643469778b559146e5c09e8640cfee05e3e4049e6e67",
+    "research/NIR4.md": "c151724e8fa9fe37722fa20f0a7b94f8b1228c47c59b044c294b380abf3a0663",
+    "tests/test_second_review.py": "6664076c28d07f53d9e0c1d3f0872cc171cd5b47c1403b7ec271e5623cdb4b02"
+   },
+   "tests_discovered": 968,
+   "task": "Второе ревью, Задача 5",
+   "recorded_at_utc": "2026-10-12T05:24:12.414359+00:00"
   }
  ]
 }

@@ -907,6 +907,144 @@ def measure_nir3(output=MEASURE_NIR3, corpora=None, names=STRICT):
     return document
 
 
+# ---- Задача 5: Ц1 — the actual spending and the comparison at equal spending (definitions (в), (з), (м)) -------------
+
+C1_SPEND = OUTPUT / "c1_spend.json"
+SIGN_LEVEL = 0.025
+SIGN_BELOW = 10  # (з): the sign test is read beside the bootstrap when fewer discordant contexts
+
+
+def spend(run, budget):
+    """(в): the queries of a strategy on a question at the budget."""
+    return min(run["queries"], budget)
+
+
+def first_violation(run, budget):
+    """(query index, depth) of the first violation within the budget, or None."""
+    found = [(q, d) for q, d in zip(run["q"], run["d"]) if q <= budget]
+    return min(found) if found else None
+
+
+def sign_test(per_context, value):
+    """(з): per_context {context: wins − losses}; the side of `value` (> 0 — the chain strategy, < 0 — S0, 0 — the
+    larger side); p = P(X ≥ k), X ~ Bin(n; 0,5) over the n contexts that are not tied."""
+    from math import comb
+    plus = sum(v > 0 for v in per_context.values())
+    minus = sum(v < 0 for v in per_context.values())
+    n = plus + minus
+    side = "chain" if value > 0 or (value == 0 and plus >= minus) else "S0"
+    k = plus if side == "chain" else minus
+    p = sum(comb(n, i) for i in range(k, n + 1)) / 2 ** n if n else 1.0
+    shown = n > 0 and p <= SIGN_LEVEL
+    verdict = ("above_0" if side == "chain" else "below_0") if shown else "not_shown"
+    return {"for_chain": plus, "for_S0": minus, "discordant_contexts": n, "side": side, "p": round(p, 6),
+            "verdict": verdict, "applies": n < SIGN_BELOW}
+
+
+def c1_spend_model(data, combo, chain, model, budgets=(8, 16, 32, 64)):
+    """The numbers of (в), (з), (м) for one model in one combo, every budget."""
+    from scripts import nir3_eval as e
+    cluster, boot = data["cluster"], data["boot"]
+    runs_ = data["runs"][model]
+    s0, other = runs_[(combo, "S0")], runs_[(combo, chain)]
+    layer1 = {i: data["spaces"][i][combo]["layers"][0] for i in s0}
+    chain_q = [i for i, r in s0.items() if r["searched"] and data["spaces"][i][combo]["layers"][1] > 0]
+    out = {"chain_questions": len(chain_q), "budgets": {}}
+    for budget in budgets:
+        spends = {s: [spend(runs_[(combo, s)][i], budget) for i in chain_q] for s in ("S0", "S1", "S2", "S3", "S4")}
+        protocol = e.share_comparison(boot, chain_q, cluster, lambda i: e.success(s0[i], budget),
+                                      lambda i: e.success(other[i], budget))
+        equal = e.share_comparison(boot, chain_q, cluster, lambda i: e.success(s0[i], budget),
+                                   lambda i: e.success(other[i], spend(s0[i], budget)))
+        wins = [i for i in chain_q if e.success(other[i], budget) and not e.success(s0[i], budget)]
+        losses = [i for i in chain_q if e.success(s0[i], budget) and not e.success(other[i], budget)]
+        per_context = defaultdict(int)
+        for i in wins:
+            per_context[cluster[i]] += 1
+        for i in losses:
+            per_context[cluster[i]] -= 1
+        firsts = {i: first_violation(other[i], budget) for i in wins}
+        n = len(chain_q)
+        out["budgets"][str(budget)] = {
+            "layer_1_below_budget": value_of(sum(layer1[i] < budget for i in chain_q), n),
+            "mean_spend": {s: value_of(sum(v), n) for s, v in spends.items()},
+            "s0_exhausts_budget": value_of(sum(spend(s0[i], budget) == budget for i in chain_q), n),
+            "protocol": protocol, "equal_spend": equal,
+            "wins": len(wins), "losses": len(losses),
+            "wins_layer_1_clean_by_s0": sum(layer1[i] <= budget and not first_violation(s0[i], budget) for i in wins),
+            "wins_first_depth": dict(sorted(Counter(str(firsts[i][1]) for i in wins).items())),
+            "wins_layer_1_asked_first": (sum(firsts[i][0] > layer1[i] for i in wins) if chain == "S4" else None),
+            "sign_test": sign_test(per_context, protocol["difference"]["value"] or 0)}
+    return out
+
+
+def value_of(num, den):
+    return round(num / den, 4) if den else None
+
+
+def c1_spend(output=C1_SPEND, corpora=None):
+    """c1_spend.json; the protocol comparison of every model, combo and budget must equal outputs/nir3/reading.json."""
+    from unittest import mock
+    from nir3 import reading as nir3_reading
+    from scripts import nir3_eval as e
+    stored = json.loads((ROOT / "outputs/nir3/reading.json").read_text(encoding="utf8"))["corpora"]
+    chains = {e.SETTINGS["main_combo"]: e.SETTINGS["reading"]["c1_best_chain_strategy"][e.SETTINGS["main_combo"]],
+              e.SETTINGS["second_combo"]: e.SETTINGS["reading"]["c1_best_chain_strategy"][e.SETTINGS["second_combo"]]}
+    main_budget = e.SETTINGS["reading"]["c1_budget"]
+    document = {"schema": "review2_c1_spend", "task": task_of("Задача 5"),
+                "definitions": {DEFINITIONS: digest((ROOT / DEFINITIONS).read_bytes())}, "chain_strategy": chains,
+                "budget_of_c1": main_budget, "corpora": {}, "reproduced": {}, "summary": {}}
+    mismatches = []
+    for corpus_name in corpora or e.EVAL:
+        views = {str(e.RUNS / corpus_name / m / "searches.jsonl"):
+                 strict_view(read_searches(e.RUNS / corpus_name / m / "searches.jsonl"), "V0")
+                 for m in e.SETTINGS["corpora"][corpus_name]["models"]}
+        with mock.patch.object(e, "compact_runs", lambda path: views[str(path)]):
+            data = e.corpus_data(corpus_name)
+        entry = {}
+        for combo, chain in chains.items():
+            per_model = {m: c1_spend_model(data, combo, chain, m) for m in data["models"]}
+            for m, part in per_model.items():
+                published = stored[corpus_name]["c1"][combo]["per_model"][m]["comparisons"]
+                for budget, numbers in part["budgets"].items():
+                    ours = json.loads(json.dumps(numbers["protocol"]))
+                    if {k: ours[k] for k in ("a", "b", "difference", "verdict")} != \
+                            {k: published[f"{chain}|{budget}"][k] for k in ("a", "b", "difference", "verdict")}:
+                        mismatches.append(f"{corpus_name}/{combo}/{m}/{budget}")
+            equal_words = {m: p["budgets"][str(main_budget)]["equal_spend"]["verdict"] for m, p in per_model.items()}
+            entry[combo] = {"chain_strategy": chain, "per_model": per_model,
+                            "equal_spend_verdicts": equal_words,
+                            "equal_spend_corpus_verdict": nir3_reading.majority(equal_words.values())}
+            at = [p["budgets"][str(main_budget)] for p in per_model.values()]
+            sign = [p["budgets"][str(main_budget)]["sign_test"] for p in per_model.values()]
+            protocol_words = [b["protocol"]["verdict"] for b in at]
+            document["summary"][f"{corpus_name}|{combo}"] = {
+                "mean_spend_range": {s: [min(b["mean_spend"][s] for b in at), max(b["mean_spend"][s] for b in at)]
+                                     for s in ("S0", chain)},
+                "layer_1_below_budget_range": [min(b["layer_1_below_budget"] for b in at),
+                                               max(b["layer_1_below_budget"] for b in at)],
+                "s0_exhausts_budget_range": [min(b["s0_exhausts_budget"] for b in at),
+                                             max(b["s0_exhausts_budget"] for b in at)],
+                "wins": {m: p["budgets"][str(main_budget)]["wins"] for m, p in per_model.items()},
+                "losses": {m: p["budgets"][str(main_budget)]["losses"] for m, p in per_model.items()},
+                "wins_layer_1_clean_by_s0": sum(b["wins_layer_1_clean_by_s0"] for b in at),
+                "equal_spend_range": [min(b["equal_spend"]["difference"]["value"] for b in at),
+                                      max(b["equal_spend"]["difference"]["value"] for b in at)],
+                "equal_spend_shown": sum(b["equal_spend"]["verdict"] in ("above_0", "below_0") for b in at),
+                "protocol_shown": sum(v == "above_0" for v in protocol_words),
+                "sign_test_applies": sum(s["applies"] for s in sign),
+                "sign_test_shown_where_applies": sum(s["applies"] and s["verdict"] == "above_0" for s in sign),
+                "bootstrap_shown_where_sign_applies": sum(s["applies"] and w == "above_0"
+                                                          for s, w in zip(sign, protocol_words))}
+        document["corpora"][corpus_name] = entry
+    document["reproduced"] = not mismatches
+    if mismatches:
+        raise SystemExit(f"the protocol comparisons of Ц1 differ from outputs/nir3/reading.json: {mismatches}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -942,7 +1080,18 @@ def main(argv=None):
     command.add_argument("--register", action="store_true", help="запись addenda verdicts_by_measure с хешем файла")
     command = commands.add_parser("measure-nir3", help="Задача 4: мера нарушения по записям НИР-3 (только счётчики)")
     command.add_argument("--register", action="store_true", help="запись addenda violation_measure_nir3 с хешем файла")
+    command = commands.add_parser("c1-spend", help="Задача 5: Ц1 — фактические траты и сравнение при равных тратах")
+    command.add_argument("--register", action="store_true", help="запись addenda c1_spend с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "c1-spend":
+        document = c1_spend()
+        if args.register:
+            register_result("c1_spend", "Задача 5", C1_SPEND, document["summary"],
+                            "Ц1: фактические траты стратегий, выигрыши и проигрыши, сравнение при равных фактических "
+                            "тратах, точный знаковый тест (research/second_review_definitions.md (в), (з), (м))")
+        print(json.dumps({"reproduced": document["reproduced"], "summary": document["summary"]}, ensure_ascii=False,
+                         indent=1))
+        return
     if args.command == "measure-nir3":
         document = measure_nir3()
         if args.register:
