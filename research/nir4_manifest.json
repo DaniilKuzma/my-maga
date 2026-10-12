@@ -7256,6 +7256,194 @@
    "tests_discovered": 992,
    "task": "Второе ревью, Задача 9",
    "recorded_at_utc": "2026-10-12T06:59:34.933659+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T08:51:27.555248+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "097f0679fab7d6b7af0aff4112582218f44f46aeb6f01fb6a7a66eb0e668a327",
+   "reason": "Второе ревью, Задача 10: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py, scripts/check_word_integrity.py; minimize: nir3/chain.py, nir3/profiles.py, nir4/pipeline.py, scripts/check_word_integrity.py; packet: nir3/chain.py, nir3/profiles.py, nir4/pipeline.py, scripts/check_word_integrity.py; read: nir3/chain.py, nir3/profiles.py, nir4/pipeline.py, scripts/check_word_integrity.py; search: nir3/chain.py, nir3/profiles.py, nir4/pipeline.py, scripts/check_word_integrity.py; test: nir4/pipeline.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T08:51:38.062623+00:00",
+   "path": "nir3/profiles.py",
+   "frozen_sha256": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+   "revised_sha256": "722612e1a0d6e9d0f4f85aa04e3dc4f480df268ce16f192ddd7389756502db3a",
+   "reason": "ветка P-wide: рядом с scripts/check_qa_export.py для ходов ALLOW и DEFER — проверка целостности слов scripts/check_word_integrity.py (research/method.md §20); отказ — как у проверщика (export_checker false, REJECT); ходы REJECT не проверяются (решение пользователя 12.10.2026)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T08:51:38.401604+00:00",
+   "path": "nir3/chain.py",
+   "frozen_sha256": "9d2c1501eadf442ba5ee3765ea99acf770c3fb5fa81c19423e8733a747cb2b99",
+   "revised_sha256": "a0ac9ed3a534d6420e05c715760446ffcae0dab0ffdd74930ab66ea7c28bda64",
+   "reason": "проверка экспорта состояния (checks): рядом с scripts/check_qa_export.py — проверка целостности слов scripts/check_word_integrity.py (составной сертификат и каждый шаг); отказ — export_checker false с текстом ошибки"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T08:51:38.771192+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "d15eae906cce1b372255ab90c1e463906719e308c60acedbb1193142710f1bef",
+   "reason": "этап generate: экспорт ALLOW проходит scripts/check_qa_export.py и scripts/check_word_integrity.py отдельными процессами (check_export), отказ любого останавливает этап; scripts/check_word_integrity.py в CHAIN_CODE, GENERATE_CODE и DETECTOR_CODE; выходы демонстрации байт в байт прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T08:51:39.102951+00:00",
+   "path": "scripts/check_word_integrity.py",
+   "frozen_sha256": null,
+   "revised_sha256": "113769449c446e3e82ef2e8690f315eeb5ee9eb6500c9261e835ae87e3f53f46",
+   "reason": "validate(record) — ValueError с правилами, как scripts/check_qa_export.py::validate, для вызова из конвейера; при отказе — счётчики правил в stderr; правила W0–W4 не менялись"
+  },
+  {
+   "kind": "correction",
+   "key": "word_integrity_pipeline",
+   "reason": "Второе ревью, Задача 10: целостность слов (research/method.md §20) в конвейере: этап generate, проверка экспорта состояния (nir3/chain.py::checks), ветка P-wide профилей; прогон эквивалентности из кэша равен прогону кода до правки; отказы в хранимых пространствах НИР-3 — настоящие дефекты текста, которых нет ни в одной записи НИР-3 (находка, решение пользователя 12.10.2026)",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "equal": true,
+    "model_calls": {
+     "with_check": {
+      "test": 0,
+      "search": 0,
+      "minimize": 0
+     },
+     "before": {
+      "test": 0,
+      "search": 0,
+      "minimize": 0
+     }
+    },
+    "against_before": {
+     "equal": true,
+     "outputs": {
+      "bytes": 16
+     },
+     "code_changed": {
+      "generate": [
+       "nir4/pipeline.py",
+       "scripts/check_word_integrity.py"
+      ],
+      "test": [
+       "nir4/pipeline.py"
+      ],
+      "search": [
+       "nir3/chain.py",
+       "nir3/profiles.py",
+       "nir4/pipeline.py",
+       "scripts/check_word_integrity.py"
+      ],
+      "minimize": [
+       "nir3/chain.py",
+       "nir3/profiles.py",
+       "nir4/pipeline.py",
+       "scripts/check_word_integrity.py"
+      ]
+     }
+    },
+    "against_review_fixes_run": {
+     "equal": true,
+     "outputs": {
+      "bytes": 16
+     }
+    },
+    "word_integrity_of_the_run": {
+     "generate/run.allowed.jsonl": {
+      "records": 676,
+      "chain_states": 0,
+      "certificates": {
+       "composite": 676,
+       "steps": 0
+      },
+      "records_failed": 0
+     },
+     "search/states.jsonl": {
+      "records": 76,
+      "chain_states": 76,
+      "certificates": {
+       "composite": 76,
+       "steps": 179
+      },
+      "records_failed": 0
+     },
+     "minimize/minimal_states.jsonl": {
+      "records": 23,
+      "chain_states": 23,
+      "certificates": {
+       "composite": 23,
+       "steps": 28
+      },
+      "records_failed": 0
+     }
+    },
+    "stored_spaces_nir3": {
+     "questions": 14757,
+     "states": 1226870,
+     "steps": 3722774,
+     "failed": 30,
+     "words_changed": 30,
+     "named_in_records": 0,
+     "failed_by": {
+      "combo": {
+       "R2|P-wide": 30
+      },
+      "input_index": {
+       "9282": 10,
+       "9283": 10,
+       "9285": 10
+      },
+      "failed_steps": {
+       "argument_group_move DEFER parser_disagreement": 30
+      }
+     },
+     "affected_searches": {
+      "records": 75,
+      "searched": 45,
+      "violations": 0
+     }
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/word_integrity_equivalence.json": "74cbeefe91a2068c92f4c4bd1b22ba8cc701c1c42b5db76515750e01bbe3d625"
+   },
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T10:48:26.131886+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T10:48:40.191979+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "bfc2eae9bfcba071fc2659e34b9eae852153a97a4c9fc9c1b9b6a0079b9c2ce7",
+   "reason": "команда word-integrity-equivalence: прогон эквивалентности из кэша кодом с проверкой целостности слов против прогона кода до правки (relocated, against_pre_review), проверка всех состояний хранимых пространств НИР-3 (space_file_states, space_states), поиск отказавших состояний в записях НИР-3 (named_in_records), затронутые записи поиска (affected_searches)"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 10",
+   "reason": "Второе ревью, Задача 10: целостность слов в конвейере: research/NIR4.md §32.10 и строка «Состояния», docs/architecture.md (новая проверка), docs/cli.md (команда word-integrity-equivalence), TESTING.md (команда и оговорка о состояниях, равных исходнику); тесты: test_nir3_chain (+1, уточнён test_r2_walks по решению пользователя), test_nir3_profiles (+1), test_nir3_minimize (+2, ToSourceBeforeChecksTest), test_nir4_pipeline (+1), test_nir4_stage_code (+1), test_second_review (+2; тест результата Задачи 9 — по зарегистрированной ревизии проверщика)",
+   "files_sha256": {
+    "TESTING.md": "2450efcc3b5ab6be6105265c960838e9cd03f87798829abaf5e3690b7069acb6",
+    "research/NIR4.md": "7965ee0aa7bd0c92f74ebcff289dfd76ed86a9d87bf444506f8ad8f2023d5bf1",
+    "docs/architecture.md": "183d8f962caa47f6c63b00089ebbcf8207f5053a1869f132d4d0c11f095c36ae",
+    "docs/cli.md": "9b238c3712e3e7a9d756153dcb6407b42362a50e057852c5312fe1466b259c3d",
+    "tests/test_nir3_chain.py": "1a70a2321732a2088380e7325948cbb5700c52061c86c0fb7f0fcd89f79107f6",
+    "tests/test_nir3_minimize.py": "670fa741585593f3592760edbd249ad460d99878e02bc3a2cdadf41f0e629867",
+    "tests/test_nir3_profiles.py": "d4816c83a16411ecc0a2dc42c7d66040ab0f525d95b5977b3ef1b7514928caa3",
+    "tests/test_nir4_pipeline.py": "8b7e8f2110951027b2facd157b206945331bb27cc452e5881e58cbb67441d094",
+    "tests/test_nir4_stage_code.py": "afad3a8af22d6744b5ff22a1f86ef64bf0e74824378f990764a8a2e0dc0b3946",
+    "tests/test_second_review.py": "21521c83c1fc8ab6958d2e96e7f830de2e9c5274a5a71cdc61976816df0ab3e2"
+   },
+   "tests_discovered": 1000,
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T10:49:29.776633+00:00"
   }
  ]
 }

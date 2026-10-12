@@ -4,7 +4,10 @@ A state is the source QA row, the current context, the composite character map �
 index), the source commas deleted and the current commas inserted along the chain, and the history of moves.
 Case changes and mapped answers are derived from the map: κ(i) = (x⁰[i], x^k[μ(i)]) where they differ
 (method.md §8, §16.2). The export of a state is a qa_handoff record that scripts/check_qa_export.py accepts
-without changes; the chain lies in the additional field `chain` (nir3_chain), which the checker does not read.
+without changes; the chain lies in the additional field `chain` (nir3_chain), which the checker does not read. With
+the second review (PLAN_SECOND_REVIEW.md, Задача 10) the export check of a state applies beside it the integrity of
+words scripts/check_word_integrity.py (research/method.md §20, the composite and every step); a failure of either is
+export_checker False with the error.
 
 Modes (method.md §16.3):
 - R1 — moves come from the enumeration on the source (nir3.moves.enumerate_moves); at most one move per sentence.
@@ -26,7 +29,7 @@ from __future__ import annotations
 from nir1.generator import compact_mapping
 from nir2.suite import certificate_sha256
 from scripts import audit_sberquad as engine
-from scripts import check_qa_export
+from scripts import check_qa_export, check_word_integrity
 from scripts.audit_sberquad import canonical, digest
 
 MODES = ("R1", "R2")
@@ -343,10 +346,13 @@ def sentences_stable(state, source_parsed, parsed):
 
 
 def checks(state, parse):
-    """research/NIR3.md §6.2: export_checker, answer_tokens, steps_allowed, sentences_stable (+ the checker's error)."""
+    """research/NIR3.md §6.2: export_checker, answer_tokens, steps_allowed, sentences_stable (+ the checker's error);
+    export_checker — scripts/check_qa_export.py and the integrity of words (Задача 10 of the second review)."""
     result = {"steps_allowed": all(m["status"] == "ALLOW" for m in state.moves)}
     try:
-        check_qa_export.validate(state.export())
+        record = state.export()
+        check_qa_export.validate(record)
+        check_word_integrity.validate(record)
         result["export_checker"], result["checker_error"] = True, None
     except CHECKER_ERRORS as error:
         result["export_checker"], result["checker_error"] = False, str(error)

@@ -73,6 +73,25 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(checked["records"], built["joined_export_log"])
         self.assertEqual(self.stage("generate")["counts"]["questions"], 11)
 
+    def test_the_export_checkers(self):
+        """PLAN_SECOND_REVIEW.md, Задача 10: the ALLOW export of generate goes through scripts/check_qa_export.py and
+        scripts/check_word_integrity.py; a forgery that the first passes (W2: the letters outside the answer
+        upper-cased, the changes listed) stops the stage."""
+        from tests.test_check_word_integrity import Forgeries
+        directory = self.run_dir / "generate"
+        self.assertIn("scripts/check_word_integrity.py", self.stage("generate")["code"])
+        text = (directory / "run.allowed.jsonl").read_text(encoding="utf8")
+        records = [json.loads(line) for line in text.splitlines() if line.strip()]
+        with tempfile.TemporaryDirectory() as temp:
+            shutil.copy(directory / "run.allowed.jsonl", temp)
+            self.assertEqual(pipeline.check_export(Path(temp)), json.loads(
+                (directory / "checker.json").read_text(encoding="utf8")))
+            forged, _ = Forgeries(records[0]).upper_case()
+            Path(temp, "run.allowed.jsonl").write_text(
+                "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in [forged, *records[1:]]), encoding="utf8")
+            with self.assertRaisesRegex(pipeline.PipelineError, "(?s)check_word_integrity.py.*W2"):
+                pipeline.check_export(Path(temp))
+
     def test_options_after_the_freeze(self):
         options = {**DEMO["generator"], "locality": "boundary", "casing": "lexicon"}
         command = pipeline.generator_command(options, "in.jsonl", "out.jsonl", True, max_records=2)

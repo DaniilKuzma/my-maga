@@ -10,7 +10,8 @@ generate — the sample of the corpus (protocol of NIR-3 §2: context hash again
   `sample.limit` questions) is written as the original lines of the corpus file; the generator of NIR-1 runs on it in
   the configuration `generator` (scripts/generate_qa.py, or scripts/generate_ext.py for the options after the freeze),
   as a separate process exactly as scripts/nir2_eval.py calls it, and continues with --resume after a stop; the whole
-  ALLOW export goes through the standalone checker scripts/check_qa_export.py (0 failures).
+  ALLOW export goes through the standalone checkers scripts/check_qa_export.py and scripts/check_word_integrity.py
+  (research/method.md §20; second review, Задача 10) — 0 failures, a failure stops the stage.
 test — the suite of NIR-2 from the generator run (nir2/suite.py); the model on the source questions of the sample and
   on the suite through the runner of NIR-2 (nir2/runner.py: prediction cache in chunks = checkpoints, --resume); the
   reader is the NIR-3 adapter or, for the equivalence with the records of NIR-2, the adapter of NIR-2 (`reader`); the
@@ -63,17 +64,18 @@ NIR4_CODE = ("nir4/__init__.py", "nir4/pipeline.py", "nir4/registry.py", "nir4/s
 READER_CODE = ("nir2/extension.py", "scripts/nir3_ctrl_seeds.py")
 # nir2/suite.py: chain.certificate_sha256 of the states; nir2/runner.py: the legacy caches of the oracle (Задача 5)
 CHAIN_CODE = ("nir1/*.py", "nir1/ext/*.py", "nir2/oracle.py", "nir2/models.py", "nir3/*.py", "scripts/check_qa_export.py",
-              "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE,
+              "scripts/check_word_integrity.py", "scripts/audit_sberquad.py", "scripts/qa_pilot.py", "scripts/nir3_eval.py", *NIR4_CODE,
               "nir4/minimize.py", "nir2/suite.py", "nir2/runner.py", *READER_CODE)
 # the detectors of generator.guards enter the code of a stage only when the option is on (stage_code): runs without it
 # keep the code hashes they had before the detectors were written; with it, also the code the detectors and
 # guard_generator_run call (the core, the moves, profiles and parse cache of NIR-3; REVIEW.md, finding 14)
 DETECTOR_CODE = ("nir4/detectors/*.py", "nir1/*.py", "nir1/ext/*.py", "nir3/moves.py", "nir3/profiles.py",
-                 "nir3/parse_cache.py")
+                 "nir3/parse_cache.py", "scripts/check_word_integrity.py")
 SEARCH_CODE = CHAIN_CODE
 MINIMIZE_CODE = CHAIN_CODE
 GENERATE_CODE = ("nir1/*.py", "nir1/ext/*.py", "scripts/generate_qa.py", "scripts/generate_ext.py",
-                 "scripts/audit_sberquad.py", "scripts/check_qa_export.py", *NIR4_CODE)
+                 "scripts/audit_sberquad.py", "scripts/check_qa_export.py", "scripts/check_word_integrity.py",
+                 *NIR4_CODE)
 TEST_CODE = ("nir2/suite.py", "nir2/runner.py", "nir2/models.py", "nir2/oracle.py", "nir2/metrics.py",
              "nir1/resources.py", "nir3/adapter.py", "nir3/signal.py", "scripts/check_qa_export.py",
              "scripts/qa_pilot.py", "scripts/main_experiment.py", "scripts/audit_sberquad.py", *NIR4_CODE, *READER_CODE)
@@ -423,6 +425,15 @@ def call(command, cwd):
     return done.stdout
 
 
+def check_export(directory):
+    """The standalone checkers of the ALLOW export run.allowed.jsonl of `directory`, each as a separate process:
+    scripts/check_qa_export.py (its summary is checker.json) and the integrity of words scripts/check_word_integrity.py
+    (research/method.md §20; second review, Задача 10); a failure of either stops the stage."""
+    checked = json.loads(call([str(ROOT / "scripts/check_qa_export.py"), "run.allowed.jsonl"], cwd=directory))
+    call([str(ROOT / "scripts/check_word_integrity.py"), "run.allowed.jsonl"], cwd=directory)
+    return checked
+
+
 def generator_complete(stage):
     summary = stage.dir / "run.summary.json"
     return summary.exists() and json.loads(summary.read_text(encoding="utf8"))["complete"]
@@ -448,7 +459,7 @@ def generate(run, max_records=None):
     call(generator_command(s["generator"], "input.jsonl", "run.jsonl", resume, max_records), cwd=stage.dir)
     if not generator_complete(stage):
         raise PipelineError("генератор остановился до конца входа; повторите запуск, он продолжит с контрольной точки")
-    checked = json.loads(call([str(ROOT / "scripts/check_qa_export.py"), "run.allowed.jsonl"], cwd=stage.dir))
+    checked = check_export(stage.dir)
     write_atomic(stage.dir / "checker.json", dump(checked))
     summary = json.loads((stage.dir / "run.summary.json").read_text(encoding="utf8"))
     counts = {"questions": questions, "generator_records": summary["processed_records"],

@@ -13,6 +13,7 @@ import json
 import random
 import tempfile
 import unittest
+from unittest import mock
 
 from nir3 import chain, minimize, moves as mv, oracle, search
 from scripts import nir3_minimize as cli
@@ -207,6 +208,101 @@ class RederivationTest(unittest.TestCase):
                             compared += 1
         self.assertGreater(compared, 50)
         self.assertGreater(inapplicable, 0)  # dependent moves in one sentence: some deletions are inapplicable
+
+
+BACK = "Пётр пришёл домой. Иван ушёл утром."  # the move A and its inverse in the first sentence, B in the second
+BACK_ROW = {"id": "back", "context": BACK, "question": "Кто ушёл?", "answers": {"text": ["Иван"], "answer_start": [19]}}
+BACK_MOVES = {  # name: (span of the text the move needs, its text there, the new order of the segments, group, insertion)
+    "A": ((0, 18), "Пётр пришёл домой.", ((0, 5), (12, 17), (11, 12), (5, 11), (17, 35)), (12, 17), 5),
+    "A-1": ((0, 18), "Пётр домой пришёл.", ((0, 5), (11, 17), (10, 11), (5, 10), (17, 35)), (5, 10), 17),
+    "B": ((19, 35), "Иван ушёл утром.", ((0, 24), (29, 34), (28, 29), (24, 28), (34, 35)), (29, 34), 24),
+}
+
+
+def back_moves(row, parse, base):
+    """A synthetic enumerator (nir3.search.Space): the moves of BACK_MOVES whose span the text has, honest maps."""
+    from nir1.generator import compact_mapping
+    text, found = row["context"], []
+    for name, ((a, b), there, segments, (g0, g1), insertion) in BACK_MOVES.items():
+        if text[a:b] != there:
+            continue
+        context, step = "", {}
+        for x, y in segments:
+            step.update({i: len(context) + i - x for i in range(x, y)})
+            context += text[x:y]
+        found.append({"move_id": f"{name}:{base[:8]}", "base": base, "sentence_index": 0 if a == 0 else 1,
+                      "answer_sentence": a != 0, "family": "argument_group_move", "position": f"position {name}",
+                      "group": {"text": text[g0:g1], "start": g0, "end": g1, "relation": "obl", "token_ids": [0]},
+                      "destination_original_offset": insertion, "context": context,
+                      "character_map": compact_mapping(step), "capitalization_changes": [],
+                      "answers": {"text": ["Иван"], "answer_start": [step[19]]},
+                      "decision": {"status": "ALLOW", "reason_codes": []}, "profile": "P-base",
+                      "profile_status": "ALLOW", "profile_checks": None})
+    return found
+
+
+class ToSourceBeforeChecksTest(unittest.TestCase):
+    """PLAN_SECOND_REVIEW.md, Задача 10 (decision of the user 12.10.2026): a state equal to its source is set aside as
+    to_source before nir3.chain.checks, so the integrity of words (W4: the text changed) never meets it — in the
+    successors of an R2 search and in a subchain [A, A⁻¹] of a minimized chain [A, B, A⁻¹] (NO, no certificate
+    failure). Synthetic moves with honest maps; chain.checks recorded, with the real check of the integrity of words."""
+
+    def setUp(self):
+        from scripts import check_word_integrity
+        self.seen, self.validated = [], []
+        real = check_word_integrity.validate
+
+        def checks(state, parse):
+            self.seen.append(state.state_id)
+            real(state.export())  # raises on a word rule: the test fails
+            self.validated.append(state.state_id)
+            return {"steps_allowed": True, "export_checker": True, "checker_error": None, "answer_tokens": True,
+                    "sentences_stable": True}
+        patcher = mock.patch.object(chain, "checks", side_effect=checks)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.space = search.Space(BACK_ROW, "synthetic", 0, "R2", "P-base", None, (back_moves,))
+        self.root = self.space.root
+        self.check_word_integrity = check_word_integrity
+
+    def by_name(self, state, name):
+        return next(m for m in self.space.moves_of(state) if m["move_id"].startswith(f"{name}:"))
+
+    def test_a_move_back_to_the_source_is_to_source_before_the_checks(self):
+        a = chain.apply(self.root, self.by_name(self.root, "A"))
+        back = chain.apply(a, self.by_name(a, "A-1"))
+        self.assertEqual(back.context, BACK)
+        with self.assertRaisesRegex(ValueError, "W4 composite"):  # the check would refuse it
+            self.check_word_integrity.validate(back.export())
+        self.space.grow(1)
+        layer = self.space.traverse(1)[0]
+        state_a = next(s for s in layer if s.context == a.context)
+        self.seen.clear()
+        self.validated.clear()
+        kids, counts = self.space.children(state_a)
+        self.assertEqual(counts["to_source"], 1)
+        self.assertNotIn(self.root.state_id, [k.state_id for k in kids])
+        self.assertNotIn(self.root.state_id, self.seen)
+        self.assertEqual(self.seen, self.validated)
+        self.assertTrue(self.seen)  # the other child (A, B) went through the checks
+
+    def test_a_subchain_back_to_the_source_is_no_without_a_certificate_failure(self):
+        from nir4 import minimize as nir4_minimize
+        self.space.grow(2)
+        a = next(s for s in self.space.traverse(1)[0] if s.moves[0]["move_id"].startswith("A:"))
+        ab = next(s for s in self.space.traverse(2)[1] if s.parent_state_id == a.state_id)
+        aba = chain.apply(ab, self.by_name(ab, "A-1"))  # the violating chain [A, B, A⁻¹]
+        self.assertEqual([m["move_id"].split(":")[0] for m in aba.moves], ["A", "B", "A-1"])
+        for minimizer in (minimize.Minimizer, nir4_minimize.Minimizer):
+            with self.subTest(minimizer=minimizer.__module__):
+                self.seen.clear()
+                counts = Counter()
+                outcome, state, entry = minimizer(self.space, None, []).test(minimize.Chain(self.space, aba), [0, 2],
+                                                                             counts)
+                self.assertEqual((outcome, state.state_id, entry), (minimize.NO, self.root.state_id, None))
+                self.assertEqual(counts["to_source"], 1)
+                self.assertEqual(counts["certificate_failures"], 0)
+                self.assertEqual(self.seen, [])  # chain.checks, and with it W4, is not called
 
 
 SAVED = cli.OUTPUT / "dev.json"

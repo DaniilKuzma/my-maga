@@ -159,6 +159,19 @@ class StageCodeTest(unittest.TestCase):
             self.assertIn(path, with_guards)
             self.assertIn(path, code_of(pipeline.TEST_CODE, True))
 
+    def test_the_checkers_of_the_export(self):
+        """PLAN_SECOND_REVIEW.md, Задача 10: generate runs scripts/check_qa_export.py and scripts/check_word_integrity.py
+        as separate processes (by path, unseen by the analysis): both are listed by hand; the checks of a state and the
+        profiles use the integrity of words, found by the analysis."""
+        checkers = ("scripts/check_qa_export.py", "scripts/check_word_integrity.py")
+        for path in checkers:
+            self.assertIn(path, code_of(pipeline.GENERATE_CODE, False))
+        self.assertIn("scripts/check_word_integrity.py", used(STAGES["search"][0]))
+        for stage in ("search", "minimize", "packet"):
+            self.assertIn("scripts/check_word_integrity.py", code_of(STAGES[stage][1], False))
+        self.assertIn("scripts/check_word_integrity.py", used([("nir3/profiles.py", "apply")]))
+        self.assertIn("scripts/check_word_integrity.py", code_of(pipeline.TEST_CODE, True))
+
     def test_the_analysis_sees_attributes_constants_and_local_imports(self):
         found = used([(PIPELINE, "search_stage")])
         self.assertIn("scripts/nir3_eval.py", found)  # nir3_eval.complete_questions, a local import

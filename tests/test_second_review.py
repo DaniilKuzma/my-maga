@@ -18,6 +18,12 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def revisions(path):
+    """The SHA-256 of the registered revisions of a file of code (code_revision of the manifest of semester 4)."""
+    return [e["revised_sha256"] for e in load(nir4_protocol.MANIFEST)["addenda"]
+            if e.get("kind") == "code_revision" and e.get("path") == path]
+
+
 class DefinitionsTest(unittest.TestCase):
     """Задача 1: the definitions of the analyses are pinned before they are counted."""
 
@@ -613,12 +619,55 @@ class WordIntegrityScanTest(unittest.TestCase):
         self.assertEqual(document["totals"]["main_experiment_allow"], 6004)
         self.assertEqual(document["space_moves"]["admitted_failed"], 0)
         self.assertEqual(document["rejected_sample_review"]["false_alarm"], 0)
-        self.assertEqual(document["checker"], {"scripts/check_word_integrity.py": digest(
-            (ROOT / "scripts/check_word_integrity.py").read_bytes())})
+        # the checker of the scan is a registered revision of it (Задача 10 added validate, the rules unchanged)
+        self.assertEqual(list(document["checker"]), ["scripts/check_word_integrity.py"])
+        self.assertIn(document["checker"]["scripts/check_word_integrity.py"], revisions("scripts/check_word_integrity.py"))
         entry = review2.last_entry("word_integrity_scan")
         self.assertIsNotNone(entry, "not registered (scripts/review2.py word-integrity-scan --register)")
         path = review2.WORD_INTEGRITY_SCAN.relative_to(ROOT).as_posix()
         self.assertEqual(entry["files_sha256"], {path: digest(review2.WORD_INTEGRITY_SCAN.read_bytes())})
+
+
+
+class WordIntegrityPipelineTest(unittest.TestCase):
+    """Задача 10: the copy of a run under another directory name, and the stored result of the equivalence."""
+
+    def test_relocated(self):
+        with tempfile.TemporaryDirectory() as temp:
+            before, target = Path(temp) / "before", Path(temp) / "target"
+            (before / "test").mkdir(parents=True)
+            suite = b"outputs/nir4/a/b/test/suite.jsonl\n"
+            (before / "test/suite.jsonl").write_bytes(suite)
+            (before / "test/stage.json").write_text(json.dumps(
+                {"outputs": {"outputs/nir4/a/b/test/suite.jsonl": digest(suite)}}), encoding="utf8")
+            (before / "test/blob.bin").write_bytes(b"\x00\x01")
+            changed = review2.relocated(before, target, "outputs/nir4/a/b", "outputs/nir4/c")
+            moved = (target / "test/suite.jsonl").read_bytes()
+            self.assertEqual(moved, b"outputs/nir4/c/test/suite.jsonl\n")
+            self.assertEqual(load(target / "test/stage.json"),
+                             {"outputs": {"outputs/nir4/c/test/suite.jsonl": digest(moved)}})
+            self.assertEqual((target / "test/blob.bin").read_bytes(), b"\x00\x01")
+            self.assertEqual(changed, 2)
+            self.assertEqual((before / "test/suite.jsonl").read_bytes(), suite)
+
+    def test_the_result(self):
+        document = load(review2.WORD_INTEGRITY_EQUIVALENCE)
+        self.assertTrue(document["equal"], document["problems"])
+        self.assertTrue(document["against_before"]["equal"])
+        self.assertEqual({h for s in document["against_before"]["outputs"].values() for h in s.values()}, {"bytes"})
+        self.assertFalse(any(v for part in document["model_calls"].values() for v in part.values()))
+        self.assertEqual(sum(c["records_failed"] for c in document["word_integrity_of_the_run"].values()), 0)
+        spaces = document["stored_spaces_nir3"]  # the failures: real defects named in no record (a finding)
+        self.assertGreater(spaces["states"], 0)
+        self.assertEqual(spaces["words_changed"], spaces["failed"])
+        self.assertEqual(spaces["named_in_records"], 0)
+        self.assertEqual(sum(v["violations"] for v in spaces["affected_searches"].values()), 0)
+        self.assertEqual(document["checker"], {"scripts/check_word_integrity.py": digest(
+            (ROOT / "scripts/check_word_integrity.py").read_bytes())})
+        entry = review2.last_entry("word_integrity_pipeline")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py word-integrity-equivalence --register)")
+        path = review2.WORD_INTEGRITY_EQUIVALENCE.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.WORD_INTEGRITY_EQUIVALENCE.read_bytes())})
 
 
 if __name__ == "__main__":

@@ -9,7 +9,9 @@ rebuilt from the certificates of the steps (W0 — the chain is not rebuilt into
 characters with str.isalnum().
 
 Copy this file outside the project and run: python -I -S check_word_integrity.py run.allowed.jsonl
-Prints a JSON summary (counts and line numbers only, no text); the exit code is 1 when a record fails.
+Prints a JSON summary (counts and line numbers only, no text); the exit code is 1 when a record fails, with the counts
+of the failed rules on stderr. validate(record) raises ValueError as scripts/check_qa_export.py::validate does: the
+pipeline of the complex calls it beside that checker (PLAN_SECOND_REVIEW.md, Задача 10).
 """
 import argparse
 import json
@@ -120,6 +122,15 @@ def record_failures(record):
     return failed
 
 
+def validate(record):
+    """ValueError when a qa_handoff record breaks a rule, naming the rules and where."""
+    if not isinstance(record, dict) or record.get("schema") != "qa_handoff":
+        raise ValueError("unsupported export schema")
+    failed = record_failures(record)
+    if failed:
+        raise ValueError("word integrity: " + ", ".join(f"{rule} {where}" for rule, where in failed))
+
+
 def consume(path):
     summary = {"records": 0, "chain_states": 0, "certificates": {"composite": 0, "steps": 0},
                "failures": {rule: 0 for rule in RULES}, "records_failed": 0, "first_failures": []}
@@ -155,4 +166,8 @@ if __name__ == "__main__":
     except (ValueError, OSError, KeyError, TypeError, IndexError) as error:
         cli.error(str(error))
     print(json.dumps(result))
+    if not result["word_integrity_passed"]:
+        rules = ", ".join(f"{rule}: {n}" for rule, n in result["failures"].items() if n)
+        print(f"word integrity failed: {result['records_failed']} of {result['records']} records ({rules})",
+              file=sys.stderr)
     sys.exit(0 if result["word_integrity_passed"] else 1)

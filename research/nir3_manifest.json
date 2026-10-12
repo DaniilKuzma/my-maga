@@ -6841,6 +6841,24 @@
    "frozen_sha256": null,
    "revised_sha256": "e455c8139d569ccae304fee64a82aefd88134469386c69143136fd650d606bd7",
    "reason": "REVIEW.md, находка 10: read_c6 читает разность по правилу малого числа событий протокола (nir3_protocol.md §8 → правило дополнения НИР-2) через nir3/reading.py::share_verdict — сторона с менее чем 5 событиями читается интервалом Уилсона против бутстреп-границы другой; прежде few_events при переносах < 5 и без проверки базы; reading.json не переписывается, пересчёт — reading_recheck.json, вердикты прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T08:51:38.072132+00:00",
+   "path": "nir3/profiles.py",
+   "frozen_sha256": "793e938f2113eb0048c4ce7b8a87576e769014f66718931448c214e744cad77c",
+   "revised_sha256": "722612e1a0d6e9d0f4f85aa04e3dc4f480df268ce16f192ddd7389756502db3a",
+   "reason": "ветка P-wide: рядом с scripts/check_qa_export.py для ходов ALLOW и DEFER — проверка целостности слов scripts/check_word_integrity.py (research/method.md §20); отказ — как у проверщика (export_checker false, REJECT); ходы REJECT не проверяются (решение пользователя 12.10.2026)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 10",
+   "recorded_at_utc": "2026-10-12T08:51:38.411113+00:00",
+   "path": "nir3/chain.py",
+   "frozen_sha256": "9d2c1501eadf442ba5ee3765ea99acf770c3fb5fa81c19423e8733a747cb2b99",
+   "revised_sha256": "a0ac9ed3a534d6420e05c715760446ffcae0dab0ffdd74930ab66ea7c28bda64",
+   "reason": "проверка экспорта состояния (checks): рядом с scripts/check_qa_export.py — проверка целостности слов scripts/check_word_integrity.py (составной сертификат и каждый шаг); отказ — export_checker false с текстом ошибки"
   }
  ]
 }

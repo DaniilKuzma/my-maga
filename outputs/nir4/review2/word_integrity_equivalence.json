@@ -1,0 +1,1025 @@
+{
+ "schema": "review2_word_integrity_equivalence",
+ "task": "Второе ревью, Задача 10",
+ "written_at_utc": "2026-10-12T10:36:18.660267+00:00",
+ "what": "the equivalence run of Задача 6 of semester 4 (mbert_squad1, sberquad_val_eval, R1 / P-base, generate … minimize) by the code with the integrity of words in generate, in the checks of a state and in the P-wide branch of the profiles, against the same run by the code before it",
+ "settings_sha256": "7485ad594c528c045f58716f94b72043287412b27d6c2c1167635888fecac28a",
+ "run": "outputs/nir4/review2/equivalence_run",
+ "run_in_git": false,
+ "checker": {
+  "scripts/check_word_integrity.py": "113769449c446e3e82ef2e8690f315eeb5ee9eb6500c9261e835ae87e3f53f46"
+ },
+ "stages": {
+  "generate": {
+   "outputs": {
+    "outputs/nir4/review2/equivalence_run/generate/checker.json": "d8aa711ceafcb3bbed8bfad0dd4f55ed360b7042efd176bcb8d4a40435d6e0c9",
+    "outputs/nir4/review2/equivalence_run/generate/input.jsonl": "951a3dc956c5c2cf75cf035a958c5a86e893bb9c06703a10a750091e69acc6cf",
+    "outputs/nir4/review2/equivalence_run/generate/run.allowed.jsonl": "7114d2fec183a58cf2fe262175ca44b1dff0b5117c0993a9daee431fe4c86e27",
+    "outputs/nir4/review2/equivalence_run/generate/run.jsonl": "6bd82cc5e4b3ab15a1475b52884c11d12bd208d83b279700e95074eb14d26aac",
+    "outputs/nir4/review2/equivalence_run/generate/run.manifest.json": "2c70897ee2b8b958640013a0d6a6025661f2599290963a5da6e28eeb482d6f54"
+   },
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/pipeline.py": "d15eae906cce1b372255ab90c1e463906719e308c60acedbb1193142710f1bef",
+    "nir4/registry.py": "c9b4d0e4706432054d278b3468b7913daeb6de1f17fd3c93153fe5813cda30ac",
+    "nir4/settings.py": "8c463f79dd1b8705b556625070bc35cb43dc041a9b240e3029135140c486e2d2",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/check_word_integrity.py": "113769449c446e3e82ef2e8690f315eeb5ee9eb6500c9261e835ae87e3f53f46",
+    "scripts/generate_ext.py": "6f4efadfd213d0baf42d5a2d74b1d2e13d69a747740181ca1f922b9222cb09b7",
+    "scripts/generate_qa.py": "f33979693ccde3dd991fd58adc2af199fba9e1909e5ddd00794ab70d1194d302"
+   },
+   "seconds": 24.52
+  },
+  "test": {
+   "outputs": {
+    "outputs/nir4/review2/equivalence_run/test/metrics.json": "55a134b2e3a0ad1d9892298ab4760a434d740680cb0e83ad092cddacfaef7adf",
+    "outputs/nir4/review2/equivalence_run/test/run/predictions.jsonl": "b0f5dab5af482ece005b19e6e446c9af0ceb3b3ad34e147fcd5617b05f3f4668",
+    "outputs/nir4/review2/equivalence_run/test/sources/predictions.jsonl": "1be5776712120c18c4d7ca9bda8c7d04013d3844f6ebf4fcc409fc32f3a7a0bb",
+    "outputs/nir4/review2/equivalence_run/test/suite.json": "9965ee57db3d018f239d1e1a2fe9cb94866cb62acc3a72cf7dd46ef8adfd5bd7",
+    "outputs/nir4/review2/equivalence_run/test/suite.jsonl": "dc1600f36e4a596b54940d9ccd16d0d727b0c76978a7f887d4321e7dfb8f9e3f"
+   },
+   "code": {
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir2/extension.py": "6af8aa0197fe41f74dd8ea58301b1ad32e64984015919993ec382e464ee44d87",
+    "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir2/runner.py": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/pipeline.py": "d15eae906cce1b372255ab90c1e463906719e308c60acedbb1193142710f1bef",
+    "nir4/registry.py": "c9b4d0e4706432054d278b3468b7913daeb6de1f17fd3c93153fe5813cda30ac",
+    "nir4/settings.py": "8c463f79dd1b8705b556625070bc35cb43dc041a9b240e3029135140c486e2d2",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a",
+    "scripts/nir3_ctrl_seeds.py": "1f1a1d22e638b2b2a7397a45380311e55e0918fbc3e09ba86d8a83ae1d8075dc",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "seconds": 58.84
+  },
+  "search": {
+   "outputs": {
+    "outputs/nir4/review2/equivalence_run/search/search_run.json": "1802bc8bb48e86358159d9cc27f9efbef4676ab54cbdd79a047fe77170da5609",
+    "outputs/nir4/review2/equivalence_run/search/searches.jsonl": "4de21af557756b6d46d3f23e017f78416b8a16c65acd937f78ca8de8f3eb1df7",
+    "outputs/nir4/review2/equivalence_run/search/spaces.jsonl": "a2d62d559248ad48ed9be6870966d37471eed17a07b7fa50acf98fe88541d432",
+    "outputs/nir4/review2/equivalence_run/search/states.jsonl": "a716e68126b7ef255807df22b39cef7c2d57512fa9cc9917285b17913e230d57"
+   },
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir2/extension.py": "6af8aa0197fe41f74dd8ea58301b1ad32e64984015919993ec382e464ee44d87",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir2/runner.py": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/chain.py": "a0ac9ed3a534d6420e05c715760446ffcae0dab0ffdd74930ab66ea7c28bda64",
+    "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+    "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/oracle.py": "6acddfb6c4227846f722e5c4d4ccc9265a1669456844fc8ae30f0a032970078b",
+    "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+    "nir3/profiles.py": "722612e1a0d6e9d0f4f85aa04e3dc4f480df268ce16f192ddd7389756502db3a",
+    "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+    "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+    "nir4/pipeline.py": "d15eae906cce1b372255ab90c1e463906719e308c60acedbb1193142710f1bef",
+    "nir4/registry.py": "c9b4d0e4706432054d278b3468b7913daeb6de1f17fd3c93153fe5813cda30ac",
+    "nir4/settings.py": "8c463f79dd1b8705b556625070bc35cb43dc041a9b240e3029135140c486e2d2",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/check_word_integrity.py": "113769449c446e3e82ef2e8690f315eeb5ee9eb6500c9261e835ae87e3f53f46",
+    "scripts/nir3_ctrl_seeds.py": "1f1a1d22e638b2b2a7397a45380311e55e0918fbc3e09ba86d8a83ae1d8075dc",
+    "scripts/nir3_eval.py": "e455c8139d569ccae304fee64a82aefd88134469386c69143136fd650d606bd7",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "seconds": 440.47
+  },
+  "minimize": {
+   "outputs": {
+    "outputs/nir4/review2/equivalence_run/minimize/minimal_states.jsonl": "75ce2f6affef582b58be26f06471bf4b8cc2f695401269a6d619ed7171bee8cb",
+    "outputs/nir4/review2/equivalence_run/minimize/minimizations.jsonl": "3847449f7f43e645dc81e8a13e45307813688e658532f992b9ad51500e6dd0b5"
+   },
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir2/extension.py": "6af8aa0197fe41f74dd8ea58301b1ad32e64984015919993ec382e464ee44d87",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+    "nir2/runner.py": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir3/chain.py": "a0ac9ed3a534d6420e05c715760446ffcae0dab0ffdd74930ab66ea7c28bda64",
+    "nir3/context_moves.py": "61310f3e524af45b0fb55eceba86cd4aeaed9ff56d84b76c016ec306e6f2a257",
+    "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/oracle.py": "6acddfb6c4227846f722e5c4d4ccc9265a1669456844fc8ae30f0a032970078b",
+    "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+    "nir3/profiles.py": "722612e1a0d6e9d0f4f85aa04e3dc4f480df268ce16f192ddd7389756502db3a",
+    "nir3/reading.py": "a4299bd35933b807bd0c0b6fe6a4dff67ea29cb899c578e073e26f5f1f3947cb",
+    "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+    "nir3/signal.py": "4c009e4be2adf8247ee5d8cfcfb691d7f314cf20c31755d73776d4fc58e8316b",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/minimize.py": "bfb7219943944b5ad29027c123e85c2585251c188d108a3094a42beb279d5853",
+    "nir4/pipeline.py": "d15eae906cce1b372255ab90c1e463906719e308c60acedbb1193142710f1bef",
+    "nir4/registry.py": "c9b4d0e4706432054d278b3468b7913daeb6de1f17fd3c93153fe5813cda30ac",
+    "nir4/settings.py": "8c463f79dd1b8705b556625070bc35cb43dc041a9b240e3029135140c486e2d2",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/check_word_integrity.py": "113769449c446e3e82ef2e8690f315eeb5ee9eb6500c9261e835ae87e3f53f46",
+    "scripts/nir3_ctrl_seeds.py": "1f1a1d22e638b2b2a7397a45380311e55e0918fbc3e09ba86d8a83ae1d8075dc",
+    "scripts/nir3_eval.py": "e455c8139d569ccae304fee64a82aefd88134469386c69143136fd650d606bd7",
+    "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+   },
+   "seconds": 13.68
+  }
+ },
+ "model_calls": {
+  "with_check": {
+   "test": 0,
+   "search": 0,
+   "minimize": 0
+  },
+  "before": {
+   "test": 0,
+   "search": 0,
+   "minimize": 0
+  }
+ },
+ "against_before": {
+  "commit": "aa5b6e7",
+  "run": "outputs/nir4/review2/equivalence_before",
+  "run_in_git": false,
+  "directory_renamed_in_files": 9,
+  "code_changed": {
+   "generate": [
+    "nir4/pipeline.py",
+    "scripts/check_word_integrity.py"
+   ],
+   "test": [
+    "nir4/pipeline.py"
+   ],
+   "search": [
+    "nir3/chain.py",
+    "nir3/profiles.py",
+    "nir4/pipeline.py",
+    "scripts/check_word_integrity.py"
+   ],
+   "minimize": [
+    "nir3/chain.py",
+    "nir3/profiles.py",
+    "nir4/pipeline.py",
+    "scripts/check_word_integrity.py"
+   ]
+  },
+  "seconds": {
+   "generate": 59.53,
+   "test": 33.76,
+   "search": 349.18,
+   "minimize": 4.13
+  },
+  "outputs": {
+   "generate": {
+    "generate/checker.json": "bytes",
+    "generate/input.jsonl": "bytes",
+    "generate/run.allowed.jsonl": "bytes",
+    "generate/run.jsonl": "bytes",
+    "generate/run.manifest.json": "bytes"
+   },
+   "test": {
+    "test/metrics.json": "bytes",
+    "test/run/predictions.jsonl": "bytes",
+    "test/sources/predictions.jsonl": "bytes",
+    "test/suite.json": "bytes",
+    "test/suite.jsonl": "bytes"
+   },
+   "search": {
+    "search/search_run.json": "bytes",
+    "search/searches.jsonl": "bytes",
+    "search/spaces.jsonl": "bytes",
+    "search/states.jsonl": "bytes"
+   },
+   "minimize": {
+    "minimize/minimal_states.jsonl": "bytes",
+    "minimize/minimizations.jsonl": "bytes"
+   }
+  },
+  "stage_fields": {
+   "generate": [],
+   "test": [],
+   "search": [],
+   "minimize": []
+  },
+  "equal": true,
+  "allowed": "the code hashes and cache_directory of stage.json, the times; the CRLF of search/searches.jsonl, minimize/minimizations.jsonl of the former code and the hashes of these files"
+ },
+ "against_review_fixes_run": {
+  "run": "outputs/nir4/review_fixes/equivalence_run",
+  "code_changed": {
+   "generate": [
+    "nir4/pipeline.py",
+    "nir4/settings.py"
+   ],
+   "test": [
+    "nir4/pipeline.py",
+    "nir4/settings.py"
+   ],
+   "search": [
+    "nir3/chain.py",
+    "nir3/profiles.py",
+    "nir4/pipeline.py",
+    "nir4/settings.py"
+   ],
+   "minimize": [
+    "nir3/chain.py",
+    "nir3/profiles.py",
+    "nir4/pipeline.py",
+    "nir4/settings.py"
+   ]
+  },
+  "directory_renamed_in_files": 9,
+  "outputs": {
+   "generate": {
+    "generate/checker.json": "bytes",
+    "generate/input.jsonl": "bytes",
+    "generate/run.allowed.jsonl": "bytes",
+    "generate/run.jsonl": "bytes",
+    "generate/run.manifest.json": "bytes"
+   },
+   "test": {
+    "test/metrics.json": "bytes",
+    "test/run/predictions.jsonl": "bytes",
+    "test/sources/predictions.jsonl": "bytes",
+    "test/suite.json": "bytes",
+    "test/suite.jsonl": "bytes"
+   },
+   "search": {
+    "search/search_run.json": "bytes",
+    "search/searches.jsonl": "bytes",
+    "search/spaces.jsonl": "bytes",
+    "search/states.jsonl": "bytes"
+   },
+   "minimize": {
+    "minimize/minimal_states.jsonl": "bytes",
+    "minimize/minimizations.jsonl": "bytes"
+   }
+  },
+  "stage_fields": {
+   "generate": [],
+   "test": [],
+   "search": [],
+   "minimize": []
+  },
+  "equal": true,
+  "allowed": "the code hashes and cache_directory of stage.json, the times; the CRLF of search/searches.jsonl, minimize/minimizations.jsonl of the former code and the hashes of these files",
+  "note": "descriptive: made by the code of the review fixes, Задача 21; nir4/settings.py changed after it"
+ },
+ "word_integrity_of_the_run": {
+  "generate/run.allowed.jsonl": {
+   "records": 676,
+   "chain_states": 0,
+   "certificates": {
+    "composite": 676,
+    "steps": 0
+   },
+   "records_failed": 0
+  },
+  "search/states.jsonl": {
+   "records": 76,
+   "chain_states": 76,
+   "certificates": {
+    "composite": 76,
+    "steps": 179
+   },
+   "records_failed": 0
+  },
+  "minimize/minimal_states.jsonl": {
+   "records": 23,
+   "chain_states": 23,
+   "certificates": {
+    "composite": 23,
+    "steps": 28
+   },
+   "records_failed": 0
+  }
+ },
+ "stored_spaces_nir3": {
+  "what": "every state of the stored spaces of NIR-3 (outputs/nir3/eval/runs/spaces, the representatives of S(D) of every combo, the source excluded) checked on its export as nir3/chain.py::checks does",
+  "combos": {
+   "sberquad_train_free|R1|P-base": {
+    "questions": 10428,
+    "states": 45357,
+    "steps": 116131,
+    "failed": 0
+   },
+   "sberquad_train_free|R1|P-strict": {
+    "questions": 10428,
+    "states": 37017,
+    "steps": 93049,
+    "failed": 0
+   },
+   "sberquad_train_free|R1|P-wide": {
+    "questions": 10428,
+    "states": 203380,
+    "steps": 594500,
+    "failed": 0
+   },
+   "sberquad_train_free|R2|P-base": {
+    "questions": 10428,
+    "states": 67284,
+    "steps": 191499,
+    "failed": 0
+   },
+   "sberquad_train_free|R2|P-strict": {
+    "questions": 10428,
+    "states": 52400,
+    "steps": 146002,
+    "failed": 0
+   },
+   "sberquad_train_free|R2|P-wide": {
+    "questions": 10428,
+    "states": 382220,
+    "steps": 1224942,
+    "failed": 30
+   },
+   "sberquad_val_eval|R1|P-base": {
+    "questions": 3139,
+    "states": 13217,
+    "steps": 33150,
+    "failed": 0
+   },
+   "sberquad_val_eval|R1|P-strict": {
+    "questions": 3139,
+    "states": 10436,
+    "steps": 25614,
+    "failed": 0
+   },
+   "sberquad_val_eval|R1|P-wide": {
+    "questions": 3139,
+    "states": 66202,
+    "steps": 199935,
+    "failed": 0
+   },
+   "sberquad_val_eval|R2|P-base": {
+    "questions": 3139,
+    "states": 21821,
+    "steps": 63184,
+    "failed": 0
+   },
+   "sberquad_val_eval|R2|P-strict": {
+    "questions": 3139,
+    "states": 15425,
+    "steps": 42623,
+    "failed": 0
+   },
+   "sberquad_val_eval|R2|P-wide": {
+    "questions": 3139,
+    "states": 131539,
+    "steps": 433631,
+    "failed": 0
+   },
+   "xquad_ru|R1|P-base": {
+    "questions": 1190,
+    "states": 10648,
+    "steps": 28993,
+    "failed": 0
+   },
+   "xquad_ru|R1|P-strict": {
+    "questions": 1190,
+    "states": 7676,
+    "steps": 19571,
+    "failed": 0
+   },
+   "xquad_ru|R1|P-wide": {
+    "questions": 1190,
+    "states": 51463,
+    "steps": 159853,
+    "failed": 0
+   },
+   "xquad_ru|R2|P-base": {
+    "questions": 1190,
+    "states": 14079,
+    "steps": 40846,
+    "failed": 0
+   },
+   "xquad_ru|R2|P-strict": {
+    "questions": 1190,
+    "states": 9633,
+    "steps": 26190,
+    "failed": 0
+   },
+   "xquad_ru|R2|P-wide": {
+    "questions": 1190,
+    "states": 87073,
+    "steps": 283061,
+    "failed": 0
+   }
+  },
+  "questions": 14757,
+  "states": 1226870,
+  "steps": 3722774,
+  "failed": 30,
+  "failed_states": [
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "59c30d405446fc0f990202180fb28748d6cd33ec80faa7c57756fd19cf0fbb08",
+    "depth": 2,
+    "rules": [
+     "W1 composite",
+     "W1 step 2"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "5131d6f289c94cb37b1c5a7e51fe09d4d4e61a01c71611c1376e796ea2ca3e66",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "4f5f87d705c3c40f1b918a6cc31efbe0b51523e7c87c8a2629bb622f33430ed9",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "f108a3039931e1128ca20dc11bbb3405b933ae3ef0b59ab95b3a8406f2271804",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "a8d8f3e9548d20f48eaedc43fd821154f1f26fea8db0319938ba2b82a9e78486",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 2"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "dcb7ef84d964f8f037c555a61647c00273520a3d77c5ab93270c2dd52f9680c4",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 4"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "3aa7d216f348f84660171c8d429c99230d95c26a445122e110a2718652ff8dce",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 4"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "a8bcb42da56e0d8a86ea7f2460b5e52d55d0e89d3b5d9aa7b024ac4f7e216da1",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "dbcf22f0bd7fd81b931153953e78eee6603f6e0809973dc96af7026b03d155eb",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9282,
+    "combo": "R2|P-wide",
+    "state_id": "610a4388649ef85e5404e2bd1ab6b009ca4051233bd6b7b079c5c90355717cbd",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "b938061ccdc39b71f4b92d3c0c9586aeea7d3562992e6de4779c1cad790bd7b3",
+    "depth": 2,
+    "rules": [
+     "W1 composite",
+     "W1 step 2"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "7f33c34bf9191ebd837a1eb1977ed3b80d6b0dae77997af8b97c24214f281124",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "ad776bc897c3ef3b90a70a6404a3830c8899a0329ef74c9940f10cd644228773",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "2db732454222a1295ee3f761097484f4324d6d28c9812e288eba5a78812e90e4",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "fc65652990a104219a2b81347529ffdeafb7fc686dce9c6451e1e9b2be1b2c96",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 2"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "eff22ac4c953fdd1d12fb69ca2a6d14c3d3176bde8f1550cc127b501a599429e",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 4"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "057e58c3c5d866711aef15c0a12f3d14aa00a18e4d1d02f5a3b15551342427cd",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 4"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "5cb2679d09eeb5075e587cde4c4e01af83315f52738de0a9f26c79c6e89ceb04",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "cd2aa0dd3e884440afcde31e22d28311f7401f93dfe1684f32a0c84cc2541177",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9283,
+    "combo": "R2|P-wide",
+    "state_id": "228a84a44e35c89740efd632cf71dde783b52db0138f04ceb00c09c37e117c4e",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "af3c20856f6d497ac90c5426ce73a42f1f221871f1419d0cf78c795b3b9eed76",
+    "depth": 2,
+    "rules": [
+     "W1 composite",
+     "W1 step 2"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "fce33c1d5142aa853ca3e509970f1e8f86608cd0628e67a4d5a790af33477520",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "9e0fa424c79fa5d6b7635ec0c7e104e7fdaba759021fa3bcc536a9d3a3a36361",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "41299080e59eae1c93ea4b092989edebb05a8cf4c40cc6a407c19d2a78e1b0af",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "480a3721c8116ee09d9dcd22897c4a90a6dbcb7e169b2c134fc636ff33136949",
+    "depth": 3,
+    "rules": [
+     "W1 composite",
+     "W1 step 2"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "30b8ea8edbf996c26622a797cb3d239d947ccade8688d200ca48739505475cd1",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 4"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "b815503912cf4d51f478d45bc224c26b7ea3fcb9cc57015fcbe7ba67e39d376f",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 4"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "814d6859ee3eca2d2beb83f8b7664a2c63039c769fe924a9ffbff6891c4f706c",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "47d6cacc1292ad2b254f45226d670386d69fb051fe3eefd908b34cd00e01a56b",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   },
+   {
+    "corpus": "sberquad_train_free",
+    "input_index": 9285,
+    "combo": "R2|P-wide",
+    "state_id": "1590fc5207dd1b0eebc677c64df5b16cd208f46de0380942e357db7ec252e7b1",
+    "depth": 4,
+    "rules": [
+     "W1 composite",
+     "W1 step 3"
+    ],
+    "words_changed": true,
+    "failed_steps": [
+     "argument_group_move DEFER parser_disagreement"
+    ],
+    "named_in_records": []
+   }
+  ],
+  "failed_by": {
+   "corpus": {
+    "sberquad_train_free": 30
+   },
+   "combo": {
+    "R2|P-wide": 30
+   },
+   "input_index": {
+    "9282": 10,
+    "9283": 10,
+    "9285": 10
+   },
+   "depth": {
+    "2": 3,
+    "3": 12,
+    "4": 15
+   },
+   "rules": {
+    "W1 composite": 30,
+    "W1 step 2": 6,
+    "W1 step 3": 18,
+    "W1 step 4": 6
+   },
+   "failed_steps": {
+    "argument_group_move DEFER parser_disagreement": 30
+   }
+  },
+  "words_changed": 30,
+  "named_in_records": 0,
+  "records_searched": [
+   "outputs/nir3/eval/runs/*/*/searches.jsonl",
+   "outputs/nir3/eval/runs/*/*/states.jsonl",
+   "outputs/nir3/eval/runs/*/*/minimal_states.jsonl",
+   "outputs/nir3/eval/runs/*/*/minimizations.jsonl",
+   "outputs/nir3/eval/runs/*/transfer.jsonl",
+   "outputs/nir3/critical_chains.json",
+   "outputs/nir3/critical_chains_confirmed.json",
+   "outputs/nir3/eval/review/**/*.json",
+   "outputs/nir3/eval/review/**/*.jsonl"
+  ],
+  "affected_searches": {
+   "sberquad_train_free|mbert_squad1": {
+    "records": 15,
+    "searched": 10,
+    "violations": 0
+   },
+   "sberquad_train_free|mbert_tydiqa": {
+    "records": 15,
+    "searched": 10,
+    "violations": 0
+   },
+   "sberquad_train_free|mdeberta_ctrl": {
+    "records": 15,
+    "searched": 5,
+    "violations": 0
+   },
+   "sberquad_train_free|mdeberta_squad2": {
+    "records": 15,
+    "searched": 10,
+    "violations": 0
+   },
+   "sberquad_train_free|xlmr_large_squad2": {
+    "records": 15,
+    "searched": 10,
+    "violations": 0
+   }
+  },
+  "decision": "user, 12.10.2026: recorded as a finding; the records of NIR-3 are not rewritten; a failed state must change the words of the text and be named in no record of NIR-3",
+  "not_covered": "an edge to a representative built before through another move (Задача 14г of NIR-3) is not checked again: its step certificate is not stored"
+ },
+ "problems": [],
+ "equal": true
+}

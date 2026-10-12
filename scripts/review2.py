@@ -12,7 +12,16 @@ addendum --kind K --key KEY --task T --reason R [--file F …] [--fields JSON] �
            semester 4 with files_sha256 of the files F (scripts/nir4_protocol.py::add_addenda): the definitions of an
            analysis before it is counted (kind protocol_addendum), a result file of a task (kind correction), … An entry
            with the same kind and key and other content is refused: a changed file is registered under a new key.
-The later tasks of the plan add the commands of their analyses here. Only paths, hashes and counts are printed.
+The later tasks of the plan add the commands of their analyses here, among them:
+word-integrity-equivalence [--run] [--no-spaces] [--register] — Задача 10: the equivalence run of Задача 6 of semester 4
+           by the code with the integrity of words in the pipeline (generate, the checks of a state, the P-wide branch
+           of the profiles) in outputs/nir4/review2/equivalence_run/ (not in git), the loading of a model refused,
+           against the same run by the code before it (outputs/nir4/review2/equivalence_before/, made at the commit
+           BEFORE_COMMIT the same way): records equal; the states of the stored spaces of NIR-3 checked as the checks of
+           a state now do (a failed one must change the words of the text and be named in no record of NIR-3) ->
+           outputs/nir4/review2/word_integrity_equivalence.json; --register — the entry kind "correction", key
+           "word_integrity_pipeline".
+Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
 
@@ -1895,6 +1904,263 @@ def word_integrity_scan(output=WORD_INTEGRITY_SCAN):
     return document
 
 
+# ---- Задача 10: the integrity of words in the pipeline and in the certification of chains --------------------------
+
+WORD_INTEGRITY_EQUIVALENCE = OUTPUT / "word_integrity_equivalence.json"
+EQUIVALENCE_RUN = "outputs/nir4/review2/equivalence_run"  # the run of the code with the check (.gitignore)
+EQUIVALENCE_BEFORE = "outputs/nir4/review2/equivalence_before"  # the same run of the code before it (.gitignore)
+BEFORE_COMMIT = "aa5b6e7"  # HEAD when the run before the check was made: the code of Задача 9
+RUN_EXPORTS = ("generate/run.allowed.jsonl", "search/states.jsonl", "minimize/minimal_states.jsonl")
+
+
+def run_equivalence(directory):
+    """The stages generate … minimize of the equivalence run of Задача 6 of semester 4 into `directory`
+    (scripts/review_fixes.py::run_equivalence: the loading of a model refused, every answer from the prediction cache)."""
+    previous = review_fixes.EQUIVALENCE_RUN
+    review_fixes.EQUIVALENCE_RUN = directory
+    try:
+        return review_fixes.run_equivalence()
+    finally:
+        review_fixes.EQUIVALENCE_RUN = previous
+
+
+def relocated(before, target, old, new):
+    """A copy of the run directory `before` in `target` with the name of the run directory `old` replaced by `new`: two
+    runs of the same settings differ only by the directory, which the records name (settings.json, stage.json, run.json,
+    suite.json, suite.jsonl). The name is replaced in every file, and the SHA-256 of every file so changed is replaced by
+    its new one wherever a record holds it, until nothing changes. -> the number of files changed."""
+    import shutil
+    old, new = old.encode(), new.encode()
+    shutil.copytree(before, target)
+    swapped, changed = {}, set()
+    while True:
+        moved = False
+        for path in sorted(p for p in Path(target).rglob("*") if p.is_file()):
+            data = path.read_bytes()
+            text = data.replace(old, new)
+            for a, b in swapped.items():
+                text = text.replace(a, b)
+            if text != data:
+                path.write_bytes(text)
+                swapped[digest(data).encode()] = digest(text).encode()
+                changed.add(path)
+                moved = True
+        if not moved:
+            return len(changed)
+
+
+def run_exports_checked(directory):
+    """The integrity of words (scripts/check_word_integrity.py::consume) of the export and the states of a run."""
+    from scripts import check_word_integrity as words_
+    found = {}
+    for name in RUN_EXPORTS:
+        summary = words_.consume(Path(directory) / name)
+        found[name] = {k: summary[k] for k in ("records", "chain_states", "certificates", "records_failed")}
+    return found
+
+
+def space_file_states(path):
+    """({combo: counts}, [failed states]) of one file of the stored spaces of NIR-3: every state (the representatives
+    of S(D) of every combo, the source excluded) checked by scripts/check_word_integrity.py::validate on its export, as
+    nir3/chain.py::checks does with the check. A failed state: its id, depth, the rules, whether the words of its text
+    differ from those of the source (word_bag) and the decision of the generator of its failed steps; no text."""
+    import pickle
+    import zlib
+    from scripts import check_word_integrity as words_, nir3_eval  # noqa: F401  (the classes of the pickled spaces)
+    path = Path(path)
+    counts, failed = {}, []
+    for combo, space in pickle.loads(zlib.decompress(path.read_bytes())).items():
+        part = counts.setdefault(combo, {"questions": 0, "states": 0, "steps": 0, "failed": 0})
+        part["questions"] += 1
+        for state in space.representative.values():
+            if not state.moves:
+                continue
+            part["states"] += 1
+            part["steps"] += len(state.moves)
+            record = state.export()
+            try:
+                words_.validate(record)
+            except (ValueError, KeyError, TypeError, IndexError):
+                part["failed"] += 1
+                rules = words_.record_failures(record)
+                moves = sorted(state.moves, key=lambda m: m["step"])
+                steps = [moves[int(where.split()[1]) - 1] for _, where in rules if where != "composite"]
+                failed.append({"corpus": path.parent.name, "input_index": int(path.name.split(".")[0]),
+                               "combo": combo, "state_id": state.state_id, "depth": state.depth,
+                               "rules": sorted({f"{rule} {where}" for rule, where in rules}),
+                               "words_changed": word_bag(state.source["context"]) != word_bag(state.context),
+                               "failed_steps": sorted({f"{m['family']} {m['generator_status']} "
+                                                       f"{'/'.join(m['reason_codes'])}" for m in steps})})
+    return counts, failed
+
+
+def space_states(directory=None, workers=None):
+    """space_file_states over every file of the stored spaces of NIR-3 (processes in parallel); counts by corpus and
+    combo, the failed states in the order of the files."""
+    from concurrent.futures import ProcessPoolExecutor
+    directory = Path(directory or review_fixes.SPACES)
+    paths = [p for corpus_dir in sorted(p for p in directory.iterdir() if p.is_dir())
+             for p in sorted(corpus_dir.glob("*.pkl.z"), key=lambda p: int(p.name.split(".")[0]))]
+    counts, failed = {}, []
+    with ProcessPoolExecutor(workers) as pool:
+        for path, (found, states) in zip(paths, pool.map(space_file_states, paths, chunksize=20)):
+            for combo, c in found.items():
+                part = counts.setdefault(f"{path.parent.name}|{combo}", {k: 0 for k in c})
+                for k, v in c.items():
+                    part[k] += v
+            failed += states
+    return counts, failed
+
+
+NIR3_RECORDS = ("outputs/nir3/eval/runs/*/*/searches.jsonl", "outputs/nir3/eval/runs/*/*/states.jsonl",
+                "outputs/nir3/eval/runs/*/*/minimal_states.jsonl", "outputs/nir3/eval/runs/*/*/minimizations.jsonl",
+                "outputs/nir3/eval/runs/*/transfer.jsonl", "outputs/nir3/critical_chains.json",
+                "outputs/nir3/critical_chains_confirmed.json", "outputs/nir3/eval/review/**/*.json",
+                "outputs/nir3/eval/review/**/*.jsonl")
+
+
+def named_in_records(ids):
+    """{state id: [records of NIR-3 that name it]} over the violations, states, minimal states, minimizations, transfer,
+    critical chains and the review (NIR3_RECORDS)."""
+    import re
+    found = {i: [] for i in ids}
+    if not ids:
+        return found
+    pattern = re.compile("|".join(sorted(ids)).encode())
+    files = sorted({p for pattern_ in NIR3_RECORDS for p in ROOT.glob(pattern_) if p.is_file()})
+    for path in files:
+        name = path.relative_to(ROOT).as_posix()
+        with path.open("rb") as stream:
+            for line in stream:
+                for hit in set(pattern.findall(line)):
+                    if name not in found[hit.decode()]:
+                        found[hit.decode()].append(name)
+    return found
+
+
+def affected_searches(failed):
+    """The search records of NIR-3 on the questions and combos of the failed states, by corpus and model: searched,
+    violations (they asked states of the question; their counts of queries and of the space and queried_sha256 would
+    change)."""
+    wanted = {(f["corpus"], f["input_index"], f["combo"]) for f in failed}
+    result = {}
+    for corpus in sorted({c for c, _, _ in wanted}):
+        for path in sorted((ROOT / "outputs/nir3/eval/runs" / corpus).glob("*/searches.jsonl")):
+            part = {"records": 0, "searched": 0, "violations": 0}
+            with path.open(encoding="utf8") as stream:
+                for line in stream:
+                    record = json.loads(line)
+                    if (corpus, record["input_index"], f"{record['mode']}|{record['profile']}") in wanted:
+                        part["records"] += 1
+                        part["searched"] += bool(record["searched"])
+                        part["violations"] += len(record["violations"])
+            result[f"{corpus}|{path.parent.name}"] = part
+    return result
+
+
+def word_integrity_equivalence(output=WORD_INTEGRITY_EQUIVALENCE, spaces=True):
+    """word_integrity_equivalence.json: the equivalence run by the code with the check against the same run by the
+    code before it (scripts/review_fixes.py::against_pre_review: every output byte for byte, stage.json equal but for
+    the times, the code hashes and cache_directory), descriptively against the run of the review fixes (Задача 21);
+    the model calls of both 0; the integrity of words of the exports and states of the run; the states of the stored
+    spaces of NIR-3 (`spaces`): a failed state must change the words of the text and be named in no record of NIR-3
+    (decision of the user 12.10.2026: a finding, the records are not rewritten)."""
+    import tempfile
+    from nir4 import settings
+    directory, before = ROOT / EQUIVALENCE_RUN, ROOT / EQUIVALENCE_BEFORE
+    stages = {}
+    for name, run in (("with_check", directory), ("before", before)):
+        found = {n: json.loads((run / n / "stage.json").read_text(encoding="utf8"))
+                 for n in review_fixes.EQUIVALENCE_STAGES}
+        if any(m["status"] != "complete" for m in found.values()):
+            raise SystemExit(f"{run.relative_to(ROOT).as_posix()}: the run is not complete")
+        stages[name] = found
+    former = ROOT / review_fixes.EQUIVALENCE_RUN
+    with tempfile.TemporaryDirectory(prefix="review2-before-") as temp:
+        renamed = relocated(before, Path(temp) / "before", EQUIVALENCE_BEFORE, EQUIVALENCE_RUN)
+        pre = review_fixes.against_pre_review(directory, Path(temp) / "before")
+        former_renamed = relocated(former, Path(temp) / "former", review_fixes.EQUIVALENCE_RUN, EQUIVALENCE_RUN)
+        against_former = review_fixes.against_pre_review(directory, Path(temp) / "former")
+    code = {n: sorted(p for p in set(stages["with_check"][n]["code"]) | set(stages["before"][n]["code"])
+                      if stages["with_check"][n]["code"].get(p) != stages["before"][n]["code"].get(p))
+            for n in review_fixes.EQUIVALENCE_STAGES}
+    calls = {"with_check": review_fixes.pre_review_calls(directory), "before": review_fixes.pre_review_calls(before)}
+    former_code = {n: sorted(p for p, h in json.loads((former / n / "stage.json").read_text(encoding="utf8"))["code"]
+                             .items() if stages["with_check"][n]["code"].get(p) != h)
+                   for n in review_fixes.EQUIVALENCE_STAGES}
+    exports = run_exports_checked(directory)
+    problems = [f"вызовы модели: {calls}"] if any(v for part in calls.values() for v in part.values()) else []
+    problems += [] if pre["equal"] else ["записи отличаются от прогона кода до правки"]
+    problems += [f"целостность слов: {name}" for name, c in exports.items() if c["records_failed"]]
+    s = settings.normalize({**json.loads((directory / "settings.json").read_text(encoding="utf8"))})
+    document = {"schema": "review2_word_integrity_equivalence", "task": task_of("Задача 10"),
+                "written_at_utc": nir4_protocol.now(),
+                "what": "the equivalence run of Задача 6 of semester 4 (mbert_squad1, sberquad_val_eval, R1 / P-base, "
+                        "generate … minimize) by the code with the integrity of words in generate, in the checks of a "
+                        "state and in the P-wide branch of the profiles, against the same run by the code before it",
+                "settings_sha256": settings.settings_sha256(s), "run": EQUIVALENCE_RUN, "run_in_git": False,
+                "checker": {"scripts/check_word_integrity.py": digest((ROOT / "scripts/check_word_integrity.py")
+                                                                      .read_bytes())},
+                "stages": {n: {"outputs": m["outputs"], "code": m["code"], "seconds": m["seconds"]}
+                           for n, m in stages["with_check"].items()},
+                "model_calls": calls,
+                "against_before": {"commit": BEFORE_COMMIT, "run": EQUIVALENCE_BEFORE, "run_in_git": False,
+                                   "directory_renamed_in_files": renamed, "code_changed": code,
+                                   "seconds": {n: m["seconds"] for n, m in stages["before"].items()}, **pre},
+                "against_review_fixes_run": {"run": review_fixes.EQUIVALENCE_RUN, "code_changed": former_code,
+                                             "directory_renamed_in_files": former_renamed, **against_former,
+                                             "note": "descriptive: made by the code of the review fixes, Задача 21; "
+                                                     "nir4/settings.py changed after it"},
+                "word_integrity_of_the_run": exports}
+    if spaces:
+        counts, failed = space_states()
+        named = named_in_records([f["state_id"] for f in failed])
+        for f in failed:
+            f["named_in_records"] = named[f["state_id"]]
+        document["stored_spaces_nir3"] = {
+            "what": "every state of the stored spaces of NIR-3 (outputs/nir3/eval/runs/spaces, the representatives of "
+                    "S(D) of every combo, the source excluded) checked on its export as nir3/chain.py::checks does",
+            "combos": counts, "questions": sum(c["questions"] for k, c in counts.items() if k.endswith("|R1|P-base")),
+            "states": sum(c["states"] for c in counts.values()), "steps": sum(c["steps"] for c in counts.values()),
+            "failed": len(failed), "failed_states": failed,
+            "failed_by": {key: dict(Counter(x for f in failed for x in (f[key] if isinstance(f[key], list)
+                                                                        else [f[key]])))
+                          for key in ("corpus", "combo", "input_index", "depth", "rules", "failed_steps")},
+            "words_changed": sum(f["words_changed"] for f in failed),
+            "named_in_records": sum(bool(f["named_in_records"]) for f in failed),
+            "records_searched": list(NIR3_RECORDS),
+            "affected_searches": affected_searches(failed),
+            "decision": "user, 12.10.2026: recorded as a finding; the records of NIR-3 are not rewritten; a failed "
+                        "state must change the words of the text and be named in no record of NIR-3",
+            "not_covered": "an edge to a representative built before through another move (Задача 14г of NIR-3) is not "
+                           "checked again: its step certificate is not stored"}
+        bad = [f["state_id"][:12] for f in failed if not f["words_changed"] or f["named_in_records"]]
+        problems += [f"хранимые пространства НИР-3: отказ без смены набора слов или в записях — {bad}"] if bad else []
+    document["problems"], document["equal"] = problems, not problems
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def word_integrity_summary(document):
+    pre = document["against_before"]
+    summary = {"equal": document["equal"], "model_calls": document["model_calls"],
+               "against_before": {"equal": pre["equal"],
+                                  "outputs": dict(Counter(h for i in pre["outputs"].values() for h in i.values())),
+                                  "code_changed": pre["code_changed"]},
+               "against_review_fixes_run": {"equal": document["against_review_fixes_run"]["equal"], "outputs": dict(
+                   Counter(h for i in document["against_review_fixes_run"]["outputs"].values() for h in i.values()))},
+               "word_integrity_of_the_run": document["word_integrity_of_the_run"]}
+    if "stored_spaces_nir3" in document:
+        part = document["stored_spaces_nir3"]
+        summary["stored_spaces_nir3"] = {
+            **{k: part[k] for k in ("questions", "states", "steps", "failed", "words_changed", "named_in_records")},
+            "failed_by": {k: part["failed_by"][k] for k in ("combo", "input_index", "failed_steps")},
+            "affected_searches": {k: sum(v[k] for v in part["affected_searches"].values())
+                                  for k in ("records", "searched", "violations")}}
+    return summary
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -1947,7 +2213,31 @@ def main(argv=None):
                                                               "и состояниях (только счётчики)")
     command.add_argument("--register", action="store_true", help="запись addenda word_integrity_scan с хешем файла "
                                                                  "(только при 0 отказов)")
+    command = commands.add_parser("word-integrity-equivalence", help="Задача 10: прогон эквивалентности кодом с "
+                                                                     "проверкой целостности слов против прогона кода "
+                                                                     "до правки; состояния хранимых пространств НИР-3")
+    command.add_argument("--run", action="store_true", help="сначала выполнить прогон (ответы только из кэша)")
+    command.add_argument("--no-spaces", action="store_true", help="без проверки состояний хранимых пространств")
+    command.add_argument("--register", action="store_true", help="запись addenda word_integrity_pipeline с хешем "
+                                                                 "файла (только при равенстве и 0 отказов)")
     args = cli.parse_args(argv)
+    if args.command == "word-integrity-equivalence":
+        if args.register and args.no_spaces:
+            raise SystemExit("the registered result includes the stored spaces")
+        if args.run:
+            run_equivalence(EQUIVALENCE_RUN)
+        document = word_integrity_equivalence(spaces=not args.no_spaces)
+        summary = word_integrity_summary(document)
+        if args.register:
+            if not document["equal"]:
+                raise SystemExit(f"not equal: {document['problems']}; nothing is registered (PLAN_SECOND_REVIEW.md, "
+                                 "Задача 10)")
+            register_result("word_integrity_pipeline", "Задача 10", WORD_INTEGRITY_EQUIVALENCE, summary,
+                            "целостность слов (research/method.md §20) в конвейере: этап generate, проверка экспорта "
+                            "состояния (nir3/chain.py::checks), ветка P-wide профилей; прогон эквивалентности из кэша "
+                            "равен прогону кода до правки; отказы в хранимых пространствах НИР-3 — настоящие дефекты текста, которых нет ни в одной записи НИР-3 (находка, решение пользователя 12.10.2026)")
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
     if args.command == "word-integrity-scan":
         document = word_integrity_scan()
         if args.register:

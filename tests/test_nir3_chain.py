@@ -3,7 +3,7 @@
 Composition of maps, case changes and comma edits on synthetic steps (checked by the unchanged checker); mode
 rules; on dev questions: every R1 set of ALLOW moves gives the same state in every order, passes the checker and
 equals the direct application of its moves; R2 walks; the mutants of NIR-1 are rejected on composite exports;
-the saved dev run.
+the saved dev run; the integrity of words in the checks of a state (PLAN_SECOND_REVIEW.md, Задача 10).
 """
 import importlib.util
 import json
@@ -12,6 +12,7 @@ import unittest
 from nir3 import chain
 from nir3 import moves as mv
 from scripts import check_qa_export
+from scripts import check_word_integrity as words
 from scripts import nir3_chain as cli
 
 HAS_NATASHA = importlib.util.find_spec("natasha") is not None
@@ -238,14 +239,45 @@ class DevChainTest(unittest.TestCase):
     def test_r2_walks(self):
         states = sum(v for k, v in self.r2.items() if k.startswith("states_depth_"))
         self.assertGreater(states, 5)
-        self.assertEqual(self.r2["export_checker_ok"], states)
-        self.assertNotIn("export_checker_failed", self.r2)
+        # second review, Задача 10 (decision of the user 12.10.2026): the integrity of words refuses a state equal to its
+        # source (W4 of the composite); the walk does not set such states aside, the search and the minimization do so
+        # before the checks (tests.test_nir3_minimize.ToSourceBeforeChecksTest)
+        back = [e for e in self.exports["r2"] if e["context"] == e["source"]["context"]]
+        for exported in back:
+            self.assertIn(("W4", "composite"), words.record_failures(exported))
+        self.assertEqual(self.r2.get("export_checker_failed", 0), len(back))
+        self.assertEqual(self.r2["export_checker_ok"] + len(back), states)
 
     def test_mutants_are_rejected(self):
         result = cli.mutation(self.exports["r1"] + self.exports["r2"])
         detected = sum(c.get("detected", 0) for c in result.values())
         self.assertGreater(detected, 100)
         self.assertFalse([name for name, c in result.items() if c.get("missed")])
+
+    def test_word_integrity_in_the_checks_of_a_state(self):
+        """PLAN_SECOND_REVIEW.md, Задача 10: the export check of a state applies scripts/check_word_integrity.py beside
+        scripts/check_qa_export.py, refusing the same way (export_checker False, the error kept). Two honest steps —
+        the first letter lowered, then raised again — give a state equal to its source: the checker of the annotation
+        passes it, the integrity of words refuses it (W4 of the composite)."""
+        text = SOURCE["context"]
+        lower = "и" + text[1:]
+        identity = {i: i for i in range(len(text))}
+
+        def step(state, number, before, after, case):
+            move = {**record(), "step": number, "family": "time_group_move",
+                    "step_certificate": chain.step_certificate(identity, case, [], [], before, after)}
+            return chain.compose(state, after, identity, [], [], move)
+        state = step(chain.State.initial(SOURCE, "synthetic"), 1, text, lower,
+                     [{"source_index": 0, "from": "И", "to": "и"}])
+        result = chain.checks(state, self.parse)
+        self.assertEqual((result["export_checker"], result["checker_error"]), (True, None))
+        state = step(state, 2, lower, text, [{"source_index": 0, "from": "и", "to": "И"}])
+        self.assertEqual(state.context, text)
+        check_qa_export.validate(state.export())
+        result = chain.checks(state, self.parse)
+        self.assertFalse(result["export_checker"])
+        self.assertIn("W4 composite", result["checker_error"])
+        self.assertFalse(chain.admissible(result))
 
 
 @unittest.skipUnless(SAVED.exists(), "run scripts/nir3_chain.py dev")

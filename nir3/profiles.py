@@ -10,7 +10,9 @@ P-strict — the decision of P-base, then the two optional conditions of NIR-1 i
 Both conditions read the parse of the text the move is enumerated on (the source in R1, the current state in R2).
 P-wide   — admitted (ALLOW) if the decision of the generator is ALLOW or DEFER, every annotation is mapped and the
            record of the single step relative to the text the move is enumerated on passes scripts/check_qa_export.py
-           (Задача 14а); otherwise REJECT. P-base admits a subset of P-wide.
+           (Задача 14а) and, with the second review (PLAN_SECOND_REVIEW.md, Задача 10), the integrity of words
+           scripts/check_word_integrity.py (research/method.md §20; moves ALLOW and DEFER only, a failure is a failure
+           of export_checker); otherwise REJECT. P-base admits a subset of P-wide.
 tests/test_nir3_profiles.py checks that on the sentence of the first annotation P-strict admits exactly what the
 generator with --parser-check subtree and --locality boundary admits.
 
@@ -23,7 +25,7 @@ from __future__ import annotations
 from nir1.ext.locality import candidate_locality
 from nir1.second_parser import compare_group
 from nir3 import moves as mv
-from scripts import check_qa_export
+from scripts import check_qa_export, check_word_integrity
 
 PROFILES = ("P-base", "P-strict", "P-wide")
 WIDE = ("ALLOW", "DEFER")
@@ -66,7 +68,9 @@ def apply(result, row, parse, profile, second=None):
             checked = None
             if mapped and move["decision"]["status"] in WIDE:
                 try:
-                    check_qa_export.validate(mv.export(row, move, index))
+                    record = mv.export(row, move, index)
+                    check_qa_export.validate(record)
+                    check_word_integrity.validate(record)
                     checked = True
                 except CHECKER_ERRORS:
                     checked = False
