@@ -167,6 +167,9 @@ def read_stage(run):
     for name in sources:
         inputs.update(run.stage(name).manifest["outputs"])
     packet = run.stage("packet").dir
+    changed = review.labels_problems(packet)  # labels edited after the key is opened (second review, Задача 16)
+    if changed:
+        raise pipeline.PipelineError(f"этап read: {changed[0]}; верните метки, при которых открыт ключ")
     names = ("key_opened.json", review.LOG, *review.label_files(packet))  # the labels of every reviewer and their log
     for path in [packet / name for name in names] + [run.dir / reveals.JOURNAL]:  # and the journal of openings
         if path.exists():

@@ -73,3 +73,5 @@ outputs/nir4/review2/equivalence_before/
 # только счётчики и хеши outputs/nir4/review2/llm/*.json
 outputs/nir4/review2/llm/cache/
 outputs/nir4/review2/llm/predictions/
+# Второе ревью, Задача 16: блокировка каталога прогона (nir4/pipeline.py::RunLock) — состояние работающего процесса
+outputs/**/run.lock

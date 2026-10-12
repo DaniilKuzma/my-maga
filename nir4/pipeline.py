@@ -25,13 +25,19 @@ minimize — every distinct violating state minimized with re-certification (nir
   violation repeated from the cache, Q_min at every budget; the lines of scripts/nir3_eval.py.
 packet, read, report — nir4/review.py, nir4/reading.py, nir4/report.py.
 The kind single_step skips search and minimize (status skipped).
+One process at a time works in a run directory (second review, finding 10; PLAN_SECOND_REVIEW.md, Задача 16): run_stages
+and scripts/nir4.py hold the exclusive lock <run>/run.lock (RunLock, the way of nir4/web/app.py::ServerLock) while the
+stages run; a second process is refused with the pid of the first, and the queue keeps its job waiting. stage.json is
+read with retries, as it is written (a reader meeting the atomic replace on Windows gets PermissionError for a moment).
+A continuation of search and minimize first cuts states.jsonl, spaces.jsonl and minimal_states.jsonl back to the lines
+of the complete questions; a line that does not parse (cut by a stop) is dropped, as in scripts/nir3_eval.py.
 
 Only counts are printed; the texts of the corpora stay in the records.
 """
 from __future__ import annotations
 
 from collections import Counter
-from contextlib import chdir
+from contextlib import chdir, contextmanager
 from datetime import datetime, timezone
 import gc
 import json
@@ -57,6 +63,8 @@ FLUSH_EVERY = 50  # questions between flushes of the oracle cache of NIR-3 (it a
 # of user decision 05.10.2026, scripts/nir4.py --min-free-vram changes it for one invocation (research/NIR4.md §4.4)
 MIN_FREE_VRAM_MIB = 3072
 WRITE_ATTEMPTS = 20  # renames of an atomic write before giving up (about 10 s in all)
+LOCK_NAME = "run.lock"  # the lock of a run directory (RunLock); not a record of the run
+LOCK_BYTE = 1 << 20  # the locked byte lies past the end of the file: the pid written at its start stays readable
 PROGRESS_SECONDS = 1.0  # stage.json is rewritten for progress at most this often (the records are the checkpoints)
 NIR4_CODE = ("nir4/__init__.py", "nir4/pipeline.py", "nir4/registry.py", "nir4/settings.py")
 # The readers of the registry: the copies of the control model are registered by scripts/nir3_ctrl_seeds.py with the
@@ -116,6 +124,86 @@ def write_atomic(path, text, attempts=WRITE_ATTEMPTS):
             if attempt == attempts:
                 raise
             time.sleep(0.05 * attempt)
+
+
+def read_json(path, attempts=WRITE_ATTEMPTS):
+    """A JSON file read with the retries of write_atomic: on Windows a reader that meets the atomic replace of the file
+    gets PermissionError for a moment (second review, finding 10; PLAN_SECOND_REVIEW.md, Задача 16)."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return json.loads(Path(path).read_text(encoding="utf8"))
+        except PermissionError:
+            if attempt == attempts:
+                raise
+            time.sleep(0.05 * attempt)
+
+
+class RunLockError(RuntimeError):
+    pass
+
+
+class RunLock:
+    """The exclusive lock of a run directory, <run>/run.lock (msvcrt.locking on Windows, else fcntl.flock), held for the
+    whole work of a process on the run; the file holds its pid. The system drops the lock when the process ends."""
+
+    def __init__(self, directory):
+        self.path = Path(directory) / LOCK_NAME
+        self.stream = None
+
+    def holder(self):
+        try:
+            return self.path.read_text(encoding="ascii").strip() or "?"
+        except OSError:
+            return "?"
+
+    def acquire(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        stream = open(self.path, "a+b")
+        try:
+            if os.name == "nt":
+                import msvcrt
+                stream.seek(LOCK_BYTE)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            stream.close()
+            raise RunLockError(self.holder()) from None
+        stream.seek(0)
+        stream.truncate()
+        stream.write(f"{os.getpid()}\n".encode("ascii"))
+        stream.flush()
+        self.stream = stream
+        return self
+
+    def release(self):
+        if self.stream is None:
+            return
+        try:
+            if os.name == "nt":
+                import msvcrt
+                self.stream.seek(LOCK_BYTE)
+                msvcrt.locking(self.stream.fileno(), msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
+        finally:
+            self.stream.close()
+            self.stream = None
+
+
+def lock_holder(directory):
+    """The pid in the lock of a run directory held by another process, or None when it is free (the queue asks this
+    before it starts a job; the lock is taken and given back at once)."""
+    if not (Path(directory) / LOCK_NAME).exists():
+        return None
+    lock = RunLock(directory)
+    try:
+        lock.acquire()
+    except RunLockError as held:
+        return str(held)
+    lock.release()
+    return None
 
 
 def free_gb(path):
@@ -225,6 +313,22 @@ class Run:
     def relative(self, path):
         return Path(path).relative_to(self.root).as_posix()
 
+    @contextmanager
+    def locked(self):
+        """Hold the lock of the run directory (RunLock) for the block; a run directory locked by another process is
+        refused with its pid."""
+        lock = RunLock(self.dir)
+        try:
+            lock.acquire()
+        except RunLockError as held:
+            raise PipelineError(f"каталог прогона {self.relative(self.dir)} занят другим процессом (pid {held}): "
+                                "дождитесь его конца или остановите его; два процесса в одном каталоге испортили бы "
+                                "записи") from None
+        try:
+            yield self
+        finally:
+            lock.release()
+
     def open(self):
         """settings.json of the run; a directory holding other settings is refused."""
         path = self.dir / "settings.json"
@@ -236,7 +340,7 @@ class Run:
                 raise PipelineError(f"каталог {self.relative(self.dir)} занят прогоном с другими настройками "
                                     f"(различаются: {', '.join(changed)}); укажите другой `output` или `name`")
         else:
-            if self.dir.exists() and any(self.dir.iterdir()):
+            if self.dir.exists() and any(p.name != LOCK_NAME for p in self.dir.iterdir()):
                 raise PipelineError(f"каталог {self.relative(self.dir)} не пуст и не является прогоном")
             write_atomic(path, settings_module.dumps(self.settings))
         return self
@@ -250,7 +354,7 @@ class Stage:
         self.run, self.name = run, name
         self.dir = run.dir / name
         self.path = self.dir / "stage.json"
-        self.manifest = json.loads(self.path.read_text(encoding="utf8")) if self.path.exists() else None
+        self.manifest = read_json(self.path) if self.path.exists() else None
         self.started, self.written = None, 0.0
 
     @property
@@ -775,12 +879,22 @@ def space_line(space, index, row, depth):
             "source_moves": len(space.source_moves), "admitted_source_moves": len(space.admitted_source_moves)}
 
 
+def parsed(line):
+    """The record of a JSONL line, or None for a line a stop has cut."""
+    try:
+        record = json.loads(line)
+    except ValueError:
+        return None
+    return record if isinstance(record, dict) else None
+
+
 def keep_lines(path, keep):
     """Rewrite a JSONL file with the distinct lines whose record passes `keep`, sorted (a stopped run leaves lines of
-    an unfinished question; the records are the same when it is repeated)."""
+    an unfinished question; the records are the same when it is repeated); a line that does not parse is dropped."""
     if not path.exists():
         return []
-    lines = sorted({l for l in path.read_text(encoding="utf8").splitlines() if l.strip() and keep(json.loads(l))})
+    lines = sorted({l for l in path.read_text(encoding="utf8").splitlines()
+                    if l.strip() and (record := parsed(l)) is not None and keep(record)})
     write_atomic(path, "".join(l + "\n" for l in lines))
     return lines
 
@@ -799,7 +913,8 @@ def search_stage(run):
     searches, states_path, spaces_path = (stage.dir / f for f in ("searches.jsonl", "states.jsonl", "spaces.jsonl"))
     strategies, budget = s["strategies"], max(s["budgets"])
     done = nir3_eval.complete_questions(searches, len(strategies))
-    keep_lines(spaces_path, lambda r: r["input_index"] in done)
+    for path in (states_path, spaces_path):  # the lines of the complete questions only (second review, Задача 16)
+        keep_lines(path, lambda r: r.get("input_index") in done)
     excluded = registry.excluded_contexts(s["model"], s["corpus"])
     sources = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()  # the stub needs them
     model_oracle = oracle_of(s, run, stage, sources)
@@ -903,6 +1018,7 @@ def minimize_stage(run):
     out, out_states = stage.dir / "minimizations.jsonl", stage.dir / "minimal_states.jsonl"
     stage.dir.mkdir(parents=True, exist_ok=True)
     done = nir3_eval.done_minimized(out)
+    keep_lines(out_states, lambda r: r.get("input_index") in done)  # the complete questions only (Задача 16)
     rows = dict(enumerate(registry.rows_of(s["corpus"])))
     excluded = registry.excluded_contexts(s["model"], s["corpus"])
     model_oracle = oracle_of(s, run, stage, list(rows.values()))
@@ -963,8 +1079,10 @@ def run_stages(normalized, until="report", root=None):
     """The stages in their order up to `until` (included); returns the manifests of the stages."""
     if until not in IMPLEMENTED:
         raise PipelineError(f"этап {until!r} ещё не реализован; есть: {', '.join(IMPLEMENTED)}")
-    run = Run(normalized, root).open()
+    run = Run(normalized, root)
     done = {}
-    for name in IMPLEMENTED[:IMPLEMENTED.index(until) + 1]:
-        done[name] = STAGES[name](run)
+    with run.locked():
+        run.open()
+        for name in IMPLEMENTED[:IMPLEMENTED.index(until) + 1]:
+            done[name] = STAGES[name](run)
     return done

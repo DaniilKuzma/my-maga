@@ -453,6 +453,10 @@ class Queue:
         if job["kind"] == "checks":
             return None, {"device": "cpu", "disk_free_gb": disk, "gpu": None}
         snapshot = {"device": s["device"], "disk_free_gb": disk, "gpu": None}
+        holder = pipeline.lock_holder(pipeline.Run(s, self.root).dir)  # a process outside the queue (second review,
+        if holder is not None:                                          # finding 10; Задача 16)
+            return (f"каталог прогона {s['output']} занят другим процессом (pid {holder}); задача ждёт, пока он "
+                    "освободится"), snapshot
         if disk < s["min_free_disk_gb"]:
             return f"мало места на диске: свободно {disk} ГБ, нужно не меньше {s['min_free_disk_gb']}", snapshot
         if job["needs_gpu"]:

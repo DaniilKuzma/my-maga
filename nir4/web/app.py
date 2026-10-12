@@ -44,6 +44,7 @@ def scheduler(queue, interval, stop):
     while not stop.wait(interval):
         try:
             queue.tick()
+            queue.last_error = None  # a pass that succeeds clears the error of a former one (second review, Задача 16)
         except Exception as error:  # noqa: BLE001 — the scheduler must survive one failed pass; the error is shown
             queue.last_error = f"{type(error).__name__}: {error}"
 

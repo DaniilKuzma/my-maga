@@ -125,6 +125,11 @@ def integer(problems, field, value, low=None, high=None):
 
 
 def choice(problems, field, value, allowed, later=None):
+    # the type first: a list or an object is not a value of a choice, and `in` on a dict of later values would raise
+    # TypeError (second review, finding 10: HTTP 500 on /runs/upload, a trace in scripts/nir4.py run)
+    if not isinstance(value, str):
+        problems.append(f"поле `{field}`: значение {show(value)} — нужна строка, допустимо: {', '.join(allowed)}")
+        return False
     if value in allowed:
         return True
     if later and value in later:

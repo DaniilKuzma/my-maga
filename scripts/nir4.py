@@ -4,7 +4,8 @@
   python scripts/nir4.py resume <run> [--until STAGE]           continue a run with the settings it holds
   python scripts/nir4.py status <run>                           state, progress and seconds of every stage
   python scripts/nir4.py report <run>                           report.json and report.md of a run (stage report)
-  python scripts/nir4.py verify <run>                           the outputs of the complete stages against their hashes
+  python scripts/nir4.py verify <run>                           the outputs and inputs of the complete stages, their
+                                                                order and the labels against the opened key
   python scripts/nir4.py open-key <run>                         open the review key once every label is written
   python scripts/nir4.py checks [--only NAME ...]               the six checks of NIR-1–3 and the test of the snapshot
   run and resume also take --job ID (the job of the queue, nir4/jobs.py, that started the run) and every command
@@ -16,8 +17,9 @@ checkpoint, a stage whose settings, inputs or code changed refuses. The defaults
 research/NIR3.md §30.7 (R1, P-strict, S1, budget 16, depth 4); every deviation is an explicit field. Right before a
 model is loaded on the GPU (never for answers from the cache) nvidia-smi is checked: at least --min-free-vram MiB of
 video memory free (3072 by default); the load of the card is recorded, it does not stop the run. The free disk space
-(min_free_disk_gb, 20 GB by default) is checked before every stage. Only counts are printed, never the texts of the
-corpora.
+(min_free_disk_gb, 20 GB by default) is checked before every stage. run, resume and report hold the lock of the run
+directory (<run>/run.lock): a second process on the same run is refused (second review, Задача 16). Only counts are
+printed, never the texts of the corpora.
 """
 from __future__ import annotations
 
@@ -62,22 +64,40 @@ def line(name, manifest):
 def execute(run, until):
     if until not in pipeline.IMPLEMENTED:
         raise pipeline.PipelineError(f"этап {until!r} неизвестен; есть: {', '.join(pipeline.IMPLEMENTED)}")
-    run.open()
-    for name in pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until) + 1]:
-        print(line(name, pipeline.STAGES[name](run)), flush=True)
+    with run.locked():  # one process in a run directory (second review, finding 10)
+        run.open()
+        for name in pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until) + 1]:
+            print(line(name, pipeline.STAGES[name](run)), flush=True)
     if (run.dir / "report.md").exists() and until == "report":
         print(f"отчёт: {run.relative(run.dir / 'report.md')}")
 
 
+def inside(run, path):
+    try:
+        (run.root / path).resolve().relative_to(run.dir.resolve())
+        return True
+    except ValueError:
+        return False
+
+
 def verify(run):
-    """Problems of a run: settings, the outputs of the complete stages, the rendering of report.md."""
+    """Problems of a run: settings, the outputs of the complete stages, the rendering of report.md; and (second review,
+    finding 10; PLAN_SECOND_REVIEW.md, Задача 16) the inputs of a complete stage that lie in the run directory (the
+    outputs of the stages before it, the labels) against the files now, a complete stage after one that is not complete
+    (skipped counts as done), the labels against the hash written when the key was opened."""
     problems = []
     stored = run.dir / "settings.json"
     if not stored.exists():
         return [f"нет {run.relative(stored)}"]
     sha = settings.settings_sha256(json.loads(stored.read_text(encoding="utf8")))
+    unfinished = None
     for name in pipeline.IMPLEMENTED:
         manifest = run.stage(name).manifest
+        status = manifest["status"] if manifest else "absent"
+        if status in ("partial", "absent"):
+            unfinished = unfinished or name
+        elif status == "complete" and unfinished:
+            problems.append(f"{name}: этап завершён, а предыдущий этап {unfinished} — нет")
         if not manifest:
             continue
         if manifest["settings_sha256"] != sha:
@@ -88,6 +108,15 @@ def verify(run):
                 problems.append(f"{name}: нет файла {path}")
             elif digest(file.read_bytes()) != value:
                 problems.append(f"{name}: изменён файл {path}")
+        for path, value in manifest["inputs"].items() if manifest["status"] == "complete" else ():
+            file = run.root / path
+            if not inside(run, path):
+                continue
+            if not file.exists():
+                problems.append(f"{name}: нет входа {path}")
+            elif digest(file.read_bytes()) != value:
+                problems.append(f"{name}: вход {path} изменился после этапа")
+    problems += review.labels_problems(run.stage("packet").dir)
     if (run.dir / "report.json").exists() and (run.dir / "report.md").exists() and \
             report.render_file(run) != (run.dir / "report.md").read_text(encoding="utf8"):
         problems.append("report: report.md не совпадает с отрисовкой report.json")
@@ -141,7 +170,8 @@ def main(argv=None, root=ROOT):
             for name in pipeline.IMPLEMENTED:
                 print(line(name, run.stage(name).manifest))
         elif args.command == "report":
-            pipeline.report_stage(run)
+            with run.locked():
+                pipeline.report_stage(run)
             print(f"отчёт: {run.relative(run.dir / 'report.md')}")
         elif args.command == "verify":
             problems = verify(run)

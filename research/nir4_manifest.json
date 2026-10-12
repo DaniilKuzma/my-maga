@@ -8269,6 +8269,94 @@
    "tests_discovered": 1039,
    "task": "Второе ревью, Задача 15",
    "recorded_at_utc": "2026-10-12T17:34:12.557611+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 16",
+   "recorded_at_utc": "2026-10-12T17:53:43.886465+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "b2df7940f236d883cf520ba811765f0c513e99cea39a2484ea73f2926c06b925",
+   "reason": "второе ревью, находка 10: целостность прогона и продолжения — блокировка каталога прогона run.lock (RunLock, Run.locked, lock_holder), чтение stage.json с повторами, обрезка states/spaces/minimal_states до завершённых вопросов с пропуском неразбираемых строк"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 16",
+   "recorded_at_utc": "2026-10-12T17:53:44.187080+00:00",
+   "path": "scripts/nir4.py",
+   "frozen_sha256": "7303f4a1c06decab283fffe7205afe26bae11a91d378174446fd2d4ea6df4eeb",
+   "revised_sha256": "4882d4c2ed9b8a74dcc9be72dc7c9fbca7c2da86db2b0385a2e874267e3a1d04",
+   "reason": "второе ревью, находка 10: целостность прогона и продолжения — блокировка в run/resume/report; verify сверяет входы завершённых этапов, порядок этапов и метки с открытым ключом"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 16",
+   "recorded_at_utc": "2026-10-12T17:53:44.491073+00:00",
+   "path": "nir4/review.py",
+   "frozen_sha256": "14965d15c417e79e75035d554ecbde90362f313f53208a7e14dcf1419e43d157",
+   "revised_sha256": "b494a866f847f1d149ff1e07dd610948febeb25630b28b95ecc1dff542f53b03",
+   "reason": "второе ревью, находка 10: целостность прогона и продолжения — labels_problems — метки против key_opened.json; перебор cap_per_group до размера наибольшей группы (результат прежний)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 16",
+   "recorded_at_utc": "2026-10-12T17:53:44.784823+00:00",
+   "path": "nir4/reading.py",
+   "frozen_sha256": "8d249254268a7c47ca441a1162935e9412812a5264f7e0441bf0fdd39a94aa96",
+   "revised_sha256": "daa1e5999ba2d53e4f304f79892667feca014bec303c9566666c0e2f0d089527",
+   "reason": "второе ревью, находка 10: целостность прогона и продолжения — этап read отказывает, если метки изменены после открытия ключа"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 16",
+   "recorded_at_utc": "2026-10-12T17:53:45.100752+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "ae9a08d5eacc3455a69f4fa052a51d6aed750621f29ff4945b2357c2c00e31d2",
+   "reason": "второе ревью, находка 10: целостность прогона и продолжения — проверка типа значения полей выбора до in: список или объект — сообщение, а не TypeError"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 16",
+   "recorded_at_utc": "2026-10-12T17:53:45.410349+00:00",
+   "path": "nir4/jobs.py",
+   "frozen_sha256": "fd7f60f2374aaffd35b2e4bcc473d33b91ff9c59b4c96407c219c2d43a734d71",
+   "revised_sha256": "7837277ef5967f7def108cccc82807554d8437a92d08a437bdad3c10ed58612a",
+   "reason": "второе ревью, находка 10: целостность прогона и продолжения — очередь не запускает задачу, пока каталог прогона занят другим процессом (причина в error)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 16",
+   "recorded_at_utc": "2026-10-12T17:53:45.705134+00:00",
+   "path": "nir4/web/app.py",
+   "frozen_sha256": "c216b0efe89d4be67263e7e59cd0a1782154f081cf045de893beaf26bc5059d7",
+   "revised_sha256": "57765981cc28f3dc304e3520efad4cc04604640d0e0d3d56d00c83ec117cb5e4",
+   "reason": "второе ревью, находка 10: целостность прогона и продолжения — ошибка планировщика сбрасывается после успешного прохода"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 16",
+   "recorded_at_utc": "2026-10-12T17:54:07.716195+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "5fcc3b5a65ed17e0167321d42bd22459f2a310810fc509fbaa5c05306c727084",
+   "reason": "Второе ревью, Задача 16: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py, nir4/settings.py; minimize: nir4/pipeline.py, nir4/settings.py; packet: nir4/pipeline.py, nir4/review.py, nir4/settings.py; read: nir4/pipeline.py, nir4/reading.py, nir4/review.py, nir4/settings.py; search: nir4/pipeline.py, nir4/settings.py; test: nir4/pipeline.py, nir4/settings.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 16",
+   "reason": "Второе ревью, Задача 16: research/NIR4.md §32.16 и строка «Состояния»; docs/architecture.md, docs/cli.md, docs/user_guide.md — блокировка прогона, продолжение, verify, метки; новый tests/test_nir4_run_integrity.py (15); tests/test_nir4_web.py — сброс ошибки планировщика",
+   "files_sha256": {
+    "research/NIR4.md": "6761d88db883888d498acf4d5deddac4c3a608af1b18955151175eed481a6e46",
+    "docs/architecture.md": "138927b0024e9f29c7bdcf72466274a43fef653a537f249dbcaa4bf722097ce6",
+    "docs/user_guide.md": "bfc041abea3a840d97f40145478c703a1ffb1baf45c1855d6e1833d48237c81c",
+    "docs/cli.md": "b527b3730446a9fae7108c7a49c6c60bd843cf901945fd2fc98a48e99f0ec3d7",
+    "tests/test_nir4_run_integrity.py": "1441042db2f6d408335c013032d11306fe04047a1349275f18e53e0bbf550ed1",
+    "tests/test_nir4_web.py": "9fb2881de0f548741164fc583d20ca1178c91d96c0ac40e0de2329a4f2fb127f"
+   },
+   "tests_discovered": 1054,
+   "task": "Второе ревью, Задача 16",
+   "recorded_at_utc": "2026-10-12T17:55:06.505108+00:00"
   }
  ]
 }

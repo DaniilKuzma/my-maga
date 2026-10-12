@@ -104,8 +104,11 @@ class ServerTest(unittest.TestCase):
             last_error = None
             root = Path(tempfile.mkdtemp())  # the lock of the root (PLAN_REVIEW_FIXES.md, Задача 9)
 
+            seen = []
+
             def tick(self):
                 Counting.ticks += 1
+                Counting.seen.append(self.last_error)  # the error shown before this pass
                 if Counting.ticks == 2:
                     raise RuntimeError("one bad pass")
         queue = Counting()
@@ -114,7 +117,9 @@ class ServerTest(unittest.TestCase):
             while Counting.ticks < 4 and time.time() < deadline:
                 time.sleep(0.05)
         self.assertGreaterEqual(Counting.ticks, 4)  # a failed pass does not stop the scheduler
-        self.assertEqual(queue.last_error, "RuntimeError: one bad pass")
+        self.assertEqual(Counting.seen[2], "RuntimeError: one bad pass")  # shown until the next pass
+        # a pass that succeeds clears it (second review, finding 10; PLAN_SECOND_REVIEW.md, Задача 16)
+        self.assertIsNone(queue.last_error)
 
 
 class ServerLockTest(unittest.TestCase):

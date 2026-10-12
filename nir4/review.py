@@ -27,6 +27,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from itertools import combinations
 import json
+from pathlib import Path
 import re
 
 from nir4 import pipeline, registry, reveals
@@ -118,7 +119,12 @@ def selection(items, review):
     for keys in groups.values():
         keys.sort(key=lambda k: digest(review["order_seed"] + "\n" + k))
     total = lambda c: sum(min(c, len(keys)) for keys in groups.values())  # noqa: E731
-    cap = max(c for c in range(review["cap_per_group"] + 1) if total(c) <= review["new_labels_limit"])
+    # past the largest group every c selects the same items, so the search stops there and a cap that keeps every item
+    # is cap_per_group itself, as before (second review, finding 10: cap_per_group = 10^18 hung the stage packet)
+    top = min(review["cap_per_group"], max((len(keys) for keys in groups.values()), default=0))
+    cap = max(c for c in range(top + 1) if total(c) <= review["new_labels_limit"])
+    if cap == top:
+        cap = review["cap_per_group"]
     return cap, dict(groups), {g: keys[:cap] for g, keys in groups.items()}
 
 
@@ -300,6 +306,22 @@ def open_key(directory):
               "reviewers": dict(sorted(Counter(l["reviewer"] for l in labels.values()).items()))}
     pipeline.write_atomic(directory / "key_opened.json", pipeline.dump(marker))
     return marker
+
+
+def labels_problems(directory):
+    """The labels against the key opened (second review, finding 10; PLAN_SECOND_REVIEW.md, Задача 16): once
+    key_opened.json is written, labels.jsonl must keep the hash it had then — an edit by hand after the key would change
+    the reading. [] before the key is opened."""
+    marker_path = Path(directory) / "key_opened.json"
+    if not marker_path.exists():
+        return []
+    marker = pipeline.read_json(marker_path)
+    path = Path(directory) / MAIN
+    if not path.exists():
+        return [f"packet: ключ открыт, а файла меток {MAIN} нет"]
+    if digest(path.read_bytes()) != marker["labels_sha256"]:
+        return [f"packet: метки {MAIN} изменены после открытия ключа (хеш не совпадает с key_opened.json)"]
+    return []
 
 
 # ---- labels written by the page «Разбор» (Задача 18) --------------------------------------------------------
