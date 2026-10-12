@@ -1,0 +1,428 @@
+{
+ "schema": "review2_word_integrity_scan",
+ "task": "Второе ревью, Задача 9",
+ "checker": {
+  "scripts/check_word_integrity.py": "046eab1fa6771fa41084cf3a49f043808fe64483fb19a806047022b526b83538"
+ },
+ "definitions": "research/method.md §20",
+ "files_scanned": 125,
+ "categories": {
+  "demonstration": {
+   "files": 5,
+   "records": 38,
+   "chain_states": 0,
+   "step_certificates": 0,
+   "records_failed": 0,
+   "failures": {
+    "W0": 0,
+    "W1": 0,
+    "W2": 0,
+    "W3": 0,
+    "W4": 0
+   },
+   "not_qa_handoff": 5
+  },
+  "main_experiment": {
+   "files": 10,
+   "records": 6004,
+   "chain_states": 0,
+   "step_certificates": 0,
+   "records_failed": 0,
+   "failures": {
+    "W0": 0,
+    "W1": 0,
+    "W2": 0,
+    "W3": 0,
+    "W4": 0
+   }
+  },
+  "nir2_s2": {
+   "files": 3,
+   "records": 5501,
+   "chain_states": 0,
+   "step_certificates": 0,
+   "records_failed": 0,
+   "failures": {
+    "W0": 0,
+    "W1": 0,
+    "W2": 0,
+    "W3": 0,
+    "W4": 0
+   }
+  },
+  "nir3": {
+   "files": 61,
+   "records": 48485,
+   "chain_states": 48347,
+   "step_certificates": 120063,
+   "records_failed": 0,
+   "failures": {
+    "W0": 0,
+    "W1": 0,
+    "W2": 0,
+    "W3": 0,
+    "W4": 0
+   }
+  },
+  "nir3_space_moves": {
+   "files": 14757,
+   "records": 228192,
+   "chain_states": 0,
+   "step_certificates": 0,
+   "records_failed": 1598,
+   "failures": {
+    "W0": 0,
+    "W1": 1598,
+    "W2": 14,
+    "W3": 0,
+    "W4": 0
+   },
+   "by_decision": {
+    "REJECT": {
+     "moves": 162508,
+     "failed": 1598,
+     "W1": 1598,
+     "W2": 14,
+     "W3": 0,
+     "W4": 0
+    },
+    "ALLOW": {
+     "moves": 30724,
+     "failed": 0,
+     "W1": 0,
+     "W2": 0,
+     "W3": 0,
+     "W4": 0
+    },
+    "DEFER": {
+     "moves": 34960,
+     "failed": 0,
+     "W1": 0,
+     "W2": 0,
+     "W3": 0,
+     "W4": 0
+    }
+   },
+   "failed_reason_codes": {
+    "group_punctuation": 1518,
+    "different_clause": 752,
+    "crossed_boundary": 622,
+    "morphology": 518,
+    "multiple_direct_subjects": 500,
+    "uncertain_lowercase": 394,
+    "focus_scope": 196,
+    "reference_group": 170,
+    "discourse_marker": 138,
+    "clause_membership": 112,
+    "capitalization_conflict": 36,
+    "output_annotation": 34,
+    "answer_transfer": 26,
+    "nonfinite_clause": 14
+   }
+  },
+  "nir4": {
+   "files": 36,
+   "records": 7272,
+   "chain_states": 664,
+   "step_certificates": 1102,
+   "records_failed": 0,
+   "failures": {
+    "W0": 0,
+    "W1": 0,
+    "W2": 0,
+    "W3": 0,
+    "W4": 0
+   }
+  },
+  "other": {
+   "files": 10,
+   "records": 2701,
+   "chain_states": 0,
+   "step_certificates": 0,
+   "records_failed": 0,
+   "failures": {
+    "W0": 0,
+    "W1": 0,
+    "W2": 0,
+    "W3": 0,
+    "W4": 0
+   },
+   "not_qa_handoff": 4
+  }
+ },
+ "totals": {
+  "records": 70001,
+  "step_certificates": 121165,
+  "records_failed": 0,
+  "main_experiment_allow": 6004
+ },
+ "space_moves": {
+  "moves": 228192,
+  "failed": 1598,
+  "by_decision": {
+   "REJECT": {
+    "moves": 162508,
+    "failed": 1598,
+    "W1": 1598,
+    "W2": 14,
+    "W3": 0,
+    "W4": 0
+   },
+   "ALLOW": {
+    "moves": 30724,
+    "failed": 0,
+    "W1": 0,
+    "W2": 0,
+    "W3": 0,
+    "W4": 0
+   },
+   "DEFER": {
+    "moves": 34960,
+    "failed": 0,
+    "W1": 0,
+    "W2": 0,
+    "W3": 0,
+    "W4": 0
+   }
+  },
+  "admitted_failed": 0
+ },
+ "rejected_sample_review": {
+  "decision": "user, 12.10.2026: up to 20 failures without the code group_punctuation",
+  "reviewed": 20,
+  "real_text_defect": 20,
+  "false_alarm": 0,
+  "criterion": "a real defect of the text when the multiset of the words (lower case) of the text after the move differs from that of the source; independent: false",
+  "independent": false,
+  "items": [
+   {
+    "move": "8541210f09e5",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "cdbda7e0411e",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "def7d68e6a95",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "49e14be9e7c2",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "48dbf067f909",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "af7c5572601f",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "96c67eeb1f34",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "7bfdda5998fc",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "9f6e7f7a4b99",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "be975415de14",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "e02642a138db",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "63382e6ba119",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "297524ec945c",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "fe346fa92365",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "b4fb32499ad2",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "08b9210cfd64",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "162eec40206c",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "dcf497aa9517",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "c8cdda2edf11",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   },
+   {
+    "move": "5401c215972f",
+    "status": "REJECT",
+    "rules": [
+     "W1"
+    ],
+    "words_changed": true
+   }
+  ]
+ },
+ "failed_at": {
+  "outputs/nir3/eval/runs/spaces/sberquad_train_free": [
+   "5.pkl.z:c0133e1c7c23",
+   "5.pkl.z:b23bb3b2abf4",
+   "7.pkl.z:5c7fbce2a660",
+   "7.pkl.z:74521fe16264",
+   "8.pkl.z:a9f97905c091",
+   "8.pkl.z:66f8a9405a24",
+   "9.pkl.z:070186d118f1",
+   "9.pkl.z:a38b55898ad6",
+   "150.pkl.z:f68da5cd0c57",
+   "150.pkl.z:6f875c0d1fb6",
+   "151.pkl.z:ecc7805d4f83",
+   "151.pkl.z:f2779c135a5c",
+   "154.pkl.z:e281a6bfdf75",
+   "154.pkl.z:b579cb64a5b2",
+   "156.pkl.z:04d3429204ba",
+   "156.pkl.z:ab394fc5c2b2",
+   "159.pkl.z:f67cab6f9fbc",
+   "159.pkl.z:487fdbd8b2a7",
+   "332.pkl.z:79d95ac87ea7",
+   "332.pkl.z:8836f2b06372"
+  ],
+  "outputs/nir3/eval/runs/spaces/sberquad_val_eval": [
+   "36.pkl.z:913b9f12fbd5",
+   "36.pkl.z:a18a7c465046",
+   "37.pkl.z:3ebfc590c24a",
+   "37.pkl.z:9d4a2f6b4b26",
+   "51.pkl.z:94a6b102221b",
+   "51.pkl.z:8889bbd9f598",
+   "51.pkl.z:1e6dc36412d3",
+   "51.pkl.z:dda0845612d0",
+   "74.pkl.z:322a1e4a93a7",
+   "74.pkl.z:1741f1229cee",
+   "218.pkl.z:3ef3987ce36d",
+   "218.pkl.z:a686f9ec969f",
+   "219.pkl.z:3c153863d6f3",
+   "219.pkl.z:42e7714edada",
+   "253.pkl.z:ef81827b848c",
+   "253.pkl.z:771b5c54b821",
+   "264.pkl.z:8a1c727abbfe",
+   "264.pkl.z:502539c98d4d",
+   "264.pkl.z:1370b1357505",
+   "264.pkl.z:611f0d109e55"
+  ],
+  "outputs/nir3/eval/runs/spaces/xquad_ru": [
+   "0.pkl.z:524499d19665",
+   "0.pkl.z:d905ad270003",
+   "0.pkl.z:4c5142dc9aa1",
+   "0.pkl.z:0eb1681e2c07",
+   "0.pkl.z:c311212023ec",
+   "0.pkl.z:8a2f09ec72c8",
+   "1.pkl.z:9a0943d66b52",
+   "1.pkl.z:41cd9b5ffa3b",
+   "1.pkl.z:082042f76980",
+   "1.pkl.z:bbd6903174ed",
+   "1.pkl.z:69959ce2074f",
+   "1.pkl.z:c2cf57169ae9",
+   "2.pkl.z:647624075902",
+   "2.pkl.z:f64f76524cef",
+   "2.pkl.z:5bf4cbf10427",
+   "2.pkl.z:827b433de096",
+   "2.pkl.z:c0d8b642c76c",
+   "2.pkl.z:b7f656bdba84",
+   "3.pkl.z:b911aef4887b",
+   "3.pkl.z:661b5133099e"
+  ]
+ }
+}

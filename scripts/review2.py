@@ -1749,6 +1749,152 @@ def small_numbers_summary(document):
     return out
 
 
+# ---- Задача 9: the scan of the integrity of words (research/method.md §20) ------------------------------------------
+
+WORD_INTEGRITY_SCAN = OUTPUT / "word_integrity_scan.json"
+SCAN_CATEGORIES = (("main_experiment", "outputs/main_experiment/"),
+                   ("nir2_s2", ("outputs/nir2/eval/gen/", "outputs/nir2/extension/gen/")),
+                   ("nir3", "outputs/nir3/"), ("nir4", "outputs/nir4/"), ("demonstration", "outputs/generator/"))
+
+
+def scan_category(path):
+    for name, prefixes in SCAN_CATEGORIES:
+        if path.startswith(prefixes):
+            if name == "nir2_s2" and "/S2/" not in path:
+                break
+            return name
+    return "other"
+
+
+def empty_counts():
+    return {"files": 0, "records": 0, "chain_states": 0, "step_certificates": 0, "records_failed": 0,
+            "failures": {rule: 0 for rule in ("W0", "W1", "W2", "W3", "W4")}}
+
+
+def scan_export_file(path, counts):
+    """Every qa_handoff record of a JSONL file checked by scripts/check_word_integrity.py::record_failures."""
+    from scripts import check_word_integrity as words_
+    counts["files"] += 1
+    failed_lines = []
+    with open(path, encoding="utf-8-sig") as stream:
+        for number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            if record.get("schema") != "qa_handoff":  # an export of the format before qa_handoff (counted apart)
+                counts["not_qa_handoff"] = counts.get("not_qa_handoff", 0) + 1
+                continue
+            counts["records"] += 1
+            if record.get("chain"):
+                counts["chain_states"] += 1
+                counts["step_certificates"] += len(record["chain"]["moves"])
+            failed = words_.record_failures(record)
+            if failed:
+                counts["records_failed"] += 1
+                failed_lines.append(number)
+                for rule, _ in failed:
+                    counts["failures"][rule] += 1
+    return failed_lines
+
+
+SAMPLE_REVIEW = 20  # decision of the user 12.10.2026: the failures without the code group_punctuation looked at
+
+
+def word_bag(text):
+    from scripts import check_word_integrity as words_
+    return Counter(text[a:b].lower() for a, b in words_.words(text))
+
+
+def scan_space_moves(directory, counts, sample):
+    """The moves of the source of the stored spaces of NIR-3 (every combo, distinct moves per question), by the decision
+    of the generator; the reason codes of the failed moves; the first SAMPLE_REVIEW failures without the code
+    group_punctuation classified by whether the words of the text changed (a real defect of the text) or not (a false
+    alarm of the check)."""
+    import pickle
+    import zlib
+    from scripts import check_word_integrity as words_, nir3_eval  # noqa: F401  (the classes of the pickled spaces)
+    failed_where = []
+    by_status = counts.setdefault("by_decision", {})
+    codes = counts.setdefault("failed_reason_codes", Counter())
+    for path in sorted(Path(directory).glob("*.pkl.z"), key=lambda p: int(p.name.split(".")[0])):
+        spaces_ = pickle.loads(zlib.decompress(path.read_bytes()))
+        counts["files"] += 1
+        seen = set()
+        for space in spaces_.values():
+            source = space.source["context"]
+            for move in space.source_moves:
+                if move["move_id"] in seen:
+                    continue
+                seen.add(move["move_id"])
+                counts["records"] += 1
+                status = move["decision"]["status"]
+                part = by_status.setdefault(status, {"moves": 0, "failed": 0, "W1": 0, "W2": 0, "W3": 0, "W4": 0})
+                part["moves"] += 1
+                certificate = {k: move[k] for k in ("character_map", "capitalization_changes", "punctuation_changes")
+                               if k in move}
+                failed = words_.certificate_failures(source, move["context"], certificate, [move["family"]])
+                if failed:
+                    counts["records_failed"] += 1
+                    part["failed"] += 1
+                    failed_where.append(f"{path.name}:{move['move_id'][:12]}")
+                    codes.update(move["decision"]["reason_codes"])
+                    for rule in failed:
+                        counts["failures"][rule] += 1
+                        part[rule] += 1
+                    if "group_punctuation" not in move["decision"]["reason_codes"] and \
+                            len(sample) < SAMPLE_REVIEW:
+                        sample.append({"move": move["move_id"][:12], "status": status, "rules": failed,
+                                       "words_changed": word_bag(source) != word_bag(move["context"])})
+    return failed_where
+
+
+def word_integrity_scan(output=WORD_INTEGRITY_SCAN):
+    """word_integrity_scan.json: every saved export (*.allowed.jsonl) and chain state (states.jsonl,
+    minimal_states.jsonl) under outputs/ and the moves of the stored spaces of NIR-3; counts only."""
+    files = sorted({p for pattern in ("**/*.allowed.jsonl", "**/states.jsonl", "**/minimal_states.jsonl")
+                    for p in (ROOT / "outputs").glob(pattern) if p.is_file()})
+    categories = defaultdict(empty_counts)
+    failures = {}
+    for path in files:
+        relative = path.relative_to(ROOT).as_posix()
+        lines = scan_export_file(path, categories[scan_category(relative)])
+        if lines:
+            failures[relative] = lines[:20]
+    sample = []
+    for corpus_dir in sorted((ROOT / "outputs/nir3/eval/runs/spaces").iterdir()):
+        where = scan_space_moves(corpus_dir, categories["nir3_space_moves"], sample)
+        if where:
+            failures[corpus_dir.relative_to(ROOT).as_posix()] = where[:20]
+    moves = categories["nir3_space_moves"]
+    moves["failed_reason_codes"] = dict(moves["failed_reason_codes"].most_common())
+    main = categories["main_experiment"]
+    exports_states = {k: v for k, v in categories.items() if k != "nir3_space_moves"}
+    document = {"schema": "review2_word_integrity_scan", "task": task_of("Задача 9"),
+                "checker": {"scripts/check_word_integrity.py": digest((ROOT / "scripts/check_word_integrity.py")
+                                                                      .read_bytes())},
+                "definitions": "research/method.md §20", "files_scanned": len(files),
+                "categories": dict(sorted(categories.items())),
+                "totals": {"records": sum(c["records"] for c in exports_states.values()),
+                           "step_certificates": sum(c["step_certificates"] for c in exports_states.values()),
+                           "records_failed": sum(c["records_failed"] for c in exports_states.values()),
+                           "main_experiment_allow": main["records"]},
+                "space_moves": {"moves": moves["records"], "failed": moves["records_failed"],
+                                "by_decision": moves["by_decision"],
+                                "admitted_failed": sum(v["failed"] for k, v in moves["by_decision"].items()
+                                                       if k != "REJECT")},
+                "rejected_sample_review": {
+                    "decision": "user, 12.10.2026: up to 20 failures without the code group_punctuation",
+                    "reviewed": len(sample), "real_text_defect": sum(s["words_changed"] for s in sample),
+                    "false_alarm": sum(not s["words_changed"] for s in sample),
+                    "criterion": "a real defect of the text when the multiset of the words (lower case) of the text "
+                                 "after the move differs from that of the source; independent: false",
+                    "independent": False, "items": sample},
+                "failed_at": failures}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -1797,7 +1943,29 @@ def main(argv=None):
     command.add_argument("--repeats", type=int, default=REPEATS, help="число повторов симуляции (протокол — 1000)")
     command.add_argument("--register", action="store_true", help="запись addenda small_numbers с хешем файла")
     command = commands.add_parser("power-p1", help="Задача 8: мощность сравнения П1 (печать)")
+    command = commands.add_parser("word-integrity-scan", help="Задача 9: целостность слов во всех сохранённых экспортах "
+                                                              "и состояниях (только счётчики)")
+    command.add_argument("--register", action="store_true", help="запись addenda word_integrity_scan с хешем файла "
+                                                                 "(только при 0 отказов)")
     args = cli.parse_args(argv)
+    if args.command == "word-integrity-scan":
+        document = word_integrity_scan()
+        if args.register:
+            if document["totals"]["records_failed"] or document["space_moves"]["admitted_failed"] or \
+                    document["rejected_sample_review"]["false_alarm"]:
+                raise SystemExit("the scan found failures on admitted data or a false alarm: nothing is registered "
+                                 "(PLAN_SECOND_REVIEW.md, Задача 9)")
+            register_result("word_integrity_scan", "Задача 9", WORD_INTEGRITY_SCAN,
+                            {**document["totals"], "space_moves": {k: document["space_moves"][k]
+                                                                   for k in ("moves", "failed", "admitted_failed")},
+                             "rejected_sample_review": {k: document["rejected_sample_review"][k]
+                                                        for k in ("reviewed", "real_text_defect", "false_alarm")}},
+                            "целостность слов (research/method.md §20, W0–W4) во всех сохранённых экспортах ALLOW и "
+                            "состояниях цепочек outputs/ и в ходах хранимых пространств НИР-3")
+        print(json.dumps({"totals": document["totals"], "space_moves": document["space_moves"],
+                          "rejected_sample_review": {k: v for k, v in document["rejected_sample_review"].items()
+                                                     if k != "items"}}, ensure_ascii=False, indent=1))
+        return
     if args.command == "power-p1":
         print(json.dumps(power_p1(), ensure_ascii=False, indent=1))
         return

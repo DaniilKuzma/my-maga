@@ -525,6 +525,14 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 .venv\Scripts\python.exe scripts/review2.py ht --register                      # Задача 7: интервалы оценки Хорвица — Томпсона
 .venv\Scripts\python.exe scripts/review2.py bootstrap-calibration --register   # Задача 8: калибровка бутстрепа, нулевые группы, мощность П1 (≈ 1 ч)
 .venv\Scripts\python.exe scripts/review2.py power-p1                           # Задача 8: мощность П1 (печать)
+.venv\Scripts\python.exe scripts/review2.py word-integrity-scan --register     # Задача 9: целостность слов во всех экспортах и состояниях (≈ 30 мин)
+```
+
+**Целостность слов** (Задача 9, `research/method.md` §20, `SECOND_REVIEW.md` §8). Автономный проверщик только на стандартной библиотеке, как `scripts/check_qa_export.py`: W1 — каждое слово нового текста — образ одного целого слова источника по карте символов; W2 — смена регистра только у первой буквы слова; W3 — правок запятых не больше, чем шагов `source_group_move`; W4 — текст изменён; у состояний цепочек — и каждый шаг по восстановленным промежуточным текстам (W0). Код выхода 1 при отказе; печатаются только счётчики и номера строк:
+
+```powershell
+.venv\Scripts\python.exe -I -S scripts/check_word_integrity.py outputs/generator/demo.allowed.jsonl
+.venv\Scripts\python.exe -m unittest tests.test_check_word_integrity   # девять подделок ревью проходят check_qa_export.py и ловятся
 ```
 
 Каждая команда сначала воспроизводит записанные числа протокола (V0, Ц1, Ц6, Ц3, оценки) и останавливается, если они не совпали.

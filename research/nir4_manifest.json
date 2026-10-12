@@ -7176,6 +7176,86 @@
    "tests_discovered": 981,
    "task": "Второе ревью, Задача 8",
    "recorded_at_utc": "2026-10-12T06:23:39.438515+00:00"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-2",
+   "definitions_sha256": {
+    "research/method.md": "e64848ee517f916b303f9e9d6bd8432b4b5368fc273a309dcb3b839278604447",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 9: research/method.md §20 «Целостность слов» — правила W1–W4 и восстановление шагов цепочки (W0), записаны до кода scripts/check_word_integrity.py (SECOND_REVIEW.md §8)",
+   "task": "Второе ревью, Задача 9",
+   "recorded_at_utc": "2026-10-12T06:29:03.807637+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "word_integrity_scan",
+   "reason": "Второе ревью, Задача 9: целостность слов (research/method.md §20, W0–W4) во всех сохранённых экспортах ALLOW и состояниях цепочек outputs/ и в ходах хранимых пространств НИР-3",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "records": 70001,
+    "step_certificates": 121165,
+    "records_failed": 0,
+    "main_experiment_allow": 6004,
+    "space_moves": {
+     "moves": 228192,
+     "failed": 1598,
+     "admitted_failed": 0
+    },
+    "rejected_sample_review": {
+     "reviewed": 20,
+     "real_text_defect": 20,
+     "false_alarm": 0
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/word_integrity_scan.json": "2af403da4eb290b5eb7433aa7feac6a851466d38abf45fe05569e42698d06f25"
+   },
+   "task": "Второе ревью, Задача 9",
+   "recorded_at_utc": "2026-10-12T06:58:20.459701+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 9",
+   "recorded_at_utc": "2026-10-12T06:59:03.473126+00:00",
+   "path": "scripts/nir4_protocol.py",
+   "frozen_sha256": "435dae453632f03a57f9e43b2b1db2a8e26e79b24ced7058179462c94a5a5026",
+   "revised_sha256": "1c6baf10b949ad8890a11bd4fc998d2f98c87927977972da004a8bb441d9a104",
+   "reason": "scripts/check_word_integrity.py включён в код семестра 4 (CODE_PATTERNS): автономная проверка целостности слов сверяется verify и тестом снимка по записи code_revision"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 9",
+   "recorded_at_utc": "2026-10-12T06:59:03.808436+00:00",
+   "path": "scripts/check_word_integrity.py",
+   "frozen_sha256": null,
+   "revised_sha256": "046eab1fa6771fa41084cf3a49f043808fe64483fb19a806047022b526b83538",
+   "reason": "новый файл: автономная проверка целостности слов (research/method.md §20, W0–W4), только стандартная библиотека, вход qa_handoff как у check_qa_export.py"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 9",
+   "recorded_at_utc": "2026-10-12T06:59:04.129165+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "b01ef8fd3ad48ee57e0def6929cd75280319b2d53abe74d5310dbd253de4e9b1",
+   "reason": "команда word-integrity-scan: целостность слов во всех сохранённых экспортах и состояниях outputs/ и в ходах хранимых пространств НИР-3 (по решению генератора), просмотр отказов REJECT без group_punctuation"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 9",
+   "reason": "Второе ревью, Задача 9: research/method.md §20 «Целостность слов» (закреплён записью definitions method_md-2 до кода); research/NIR4.md — §32.9 и строка «Состояния»; TESTING.md — команды проверки целостности слов и скана; новый tests/test_check_word_integrity.py (8 тестов: девять подделок ревью, настоящие экспорты, правила, цепочки); tests/test_second_review.py — WordIntegrityScanTest (3)",
+   "files_sha256": {
+    "TESTING.md": "db77ae4e64533b2dd35b8dd80b07ee62b150fa4ae2162d057e96797475dc09c7",
+    "research/NIR4.md": "548ba10e03692f8d7c9698ee6b52a083e7a9597f1d9619ce7c5af1216bc0e1bd",
+    "research/method.md": "e64848ee517f916b303f9e9d6bd8432b4b5368fc273a309dcb3b839278604447",
+    "tests/test_check_word_integrity.py": "6b88f94d75fefe4b83cd59a322a0bcc17ab113495474b9571c97753d37d69963",
+    "tests/test_second_review.py": "2d6c160b2d1cbaad7a8c1aae678946aa62d17772c29a4f216bf31e7c072f8278"
+   },
+   "tests_discovered": 992,
+   "task": "Второе ревью, Задача 9",
+   "recorded_at_utc": "2026-10-12T06:59:34.933659+00:00"
   }
  ]
 }

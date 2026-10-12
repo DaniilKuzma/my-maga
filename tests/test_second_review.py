@@ -589,5 +589,37 @@ class SmallNumbersResultTest(unittest.TestCase):
         self.assertEqual(entry["files_sha256"], {path: digest(review2.SMALL_NUMBERS.read_bytes())})
 
 
+
+class WordIntegrityScanTest(unittest.TestCase):
+    """Задача 9: the categories of the scan and its stored result (research/method.md §20)."""
+
+    def test_categories(self):
+        self.assertEqual(review2.scan_category("outputs/main_experiment/xquad/M0/run.allowed.jsonl"), "main_experiment")
+        self.assertEqual(review2.scan_category("outputs/nir2/eval/gen/xquad_ru/S2/run.allowed.jsonl"), "nir2_s2")
+        self.assertEqual(review2.scan_category("outputs/nir2/extension/gen/sberquad_train_free/S2/run.allowed.jsonl"),
+                         "nir2_s2")
+        self.assertEqual(review2.scan_category("outputs/nir2/eval/gen/xquad_ru/S3/run.allowed.jsonl"), "other")
+        self.assertEqual(review2.scan_category("outputs/nir3/eval/runs/xquad_ru/mbert_squad1/states.jsonl"), "nir3")
+        self.assertEqual(review2.scan_category("outputs/nir4/eval/runs/x/generate/run.allowed.jsonl"), "nir4")
+        self.assertEqual(review2.scan_category("outputs/generator/demo.allowed.jsonl"), "demonstration")
+
+    def test_word_bag(self):
+        self.assertEqual(review2.word_bag("В 1990 году Иван."), review2.word_bag("Иван в 1990 году."))
+        self.assertNotEqual(review2.word_bag("Иван 1990х."), review2.word_bag("Иван 1990 х."))
+
+    def test_the_result(self):
+        document = load(review2.WORD_INTEGRITY_SCAN)
+        self.assertEqual(document["totals"]["records_failed"], 0)
+        self.assertEqual(document["totals"]["main_experiment_allow"], 6004)
+        self.assertEqual(document["space_moves"]["admitted_failed"], 0)
+        self.assertEqual(document["rejected_sample_review"]["false_alarm"], 0)
+        self.assertEqual(document["checker"], {"scripts/check_word_integrity.py": digest(
+            (ROOT / "scripts/check_word_integrity.py").read_bytes())})
+        entry = review2.last_entry("word_integrity_scan")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py word-integrity-scan --register)")
+        path = review2.WORD_INTEGRITY_SCAN.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.WORD_INTEGRITY_SCAN.read_bytes())})
+
+
 if __name__ == "__main__":
     unittest.main()
