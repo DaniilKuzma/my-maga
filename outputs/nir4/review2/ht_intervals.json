@@ -1,0 +1,428 @@
+{
+ "schema": "review2_ht_intervals",
+ "task": "Второе ревью, Задача 7",
+ "definitions": {
+  "research/second_review_definitions.md": "e440acd524bdbff59584fecf040d07879fa75e7ee8cb081f601758aba032dc28"
+ },
+ "population": 2031,
+ "strata": 18,
+ "labelled": 748,
+ "reproduced": true,
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20260924
+ },
+ "estimates": {
+  "all|elements": {
+   "total": 2031.0,
+   "se": 0.0,
+   "ci95": [
+    2031.0,
+    2031.0
+   ],
+   "ci95_bootstrap_in_strata": [
+    2031.0,
+    2031.0
+   ]
+  },
+  "all|sound": {
+   "total": 1497.7,
+   "se": 33.45,
+   "ci95": [
+    1432.1,
+    1563.3
+   ],
+   "ci95_bootstrap_in_strata": [
+    1423.2,
+    1571.1
+   ]
+  },
+  "all|false_alarm_lower": {
+   "total": 509.5,
+   "se": 32.71,
+   "ci95": [
+    445.3,
+    573.6
+   ],
+   "ci95_bootstrap_in_strata": [
+    438.4,
+    583.7
+   ]
+  },
+  "all|false_alarm_upper": {
+   "total": 533.3,
+   "se": 33.45,
+   "ci95": [
+    467.7,
+    598.9
+   ],
+   "ci95_bootstrap_in_strata": [
+    459.9,
+    607.8
+   ]
+  },
+  "length 1|elements": {
+   "total": 1151.0,
+   "se": 0.0,
+   "ci95": [
+    1151.0,
+    1151.0
+   ],
+   "ci95_bootstrap_in_strata": [
+    1151.0,
+    1151.0
+   ]
+  },
+  "length 1|sound": {
+   "total": 956.5,
+   "se": 25.87,
+   "ci95": [
+    905.7,
+    1007.2
+   ],
+   "ci95_bootstrap_in_strata": [
+    898.7,
+    1010.2
+   ]
+  },
+  "length 1|false_alarm_lower": {
+   "total": 170.7,
+   "se": 24.91,
+   "ci95": [
+    121.9,
+    219.5
+   ],
+   "ci95_bootstrap_in_strata": [
+    119.5,
+    226.9
+   ]
+  },
+  "length 1|false_alarm_upper": {
+   "total": 194.5,
+   "se": 25.87,
+   "ci95": [
+    143.8,
+    245.3
+   ],
+   "ci95_bootstrap_in_strata": [
+    140.8,
+    252.3
+   ]
+  },
+  "length 2|elements": {
+   "total": 627.0,
+   "se": 0.0,
+   "ci95": [
+    627.0,
+    627.0
+   ],
+   "ci95_bootstrap_in_strata": [
+    627.0,
+    627.0
+   ]
+  },
+  "length 2|sound": {
+   "total": 392.8,
+   "se": 20.16,
+   "ci95": [
+    353.3,
+    432.3
+   ],
+   "ci95_bootstrap_in_strata": [
+    345.0,
+    437.7
+   ]
+  },
+  "length 2|false_alarm_lower": {
+   "total": 234.2,
+   "se": 20.16,
+   "ci95": [
+    194.7,
+    273.7
+   ],
+   "ci95_bootstrap_in_strata": [
+    189.3,
+    282.0
+   ]
+  },
+  "length 2|false_alarm_upper": {
+   "total": 234.2,
+   "se": 20.16,
+   "ci95": [
+    194.7,
+    273.7
+   ],
+   "ci95_bootstrap_in_strata": [
+    189.3,
+    282.0
+   ]
+  },
+  "length >= 3|elements": {
+   "total": 253.0,
+   "se": 0.0,
+   "ci95": [
+    253.0,
+    253.0
+   ],
+   "ci95_bootstrap_in_strata": [
+    253.0,
+    253.0
+   ]
+  },
+  "length >= 3|sound": {
+   "total": 148.4,
+   "se": 6.58,
+   "ci95": [
+    135.5,
+    161.3
+   ],
+   "ci95_bootstrap_in_strata": [
+    128.7,
+    167.7
+   ]
+  },
+  "length >= 3|false_alarm_lower": {
+   "total": 104.6,
+   "se": 6.58,
+   "ci95": [
+    91.7,
+    117.5
+   ],
+   "ci95_bootstrap_in_strata": [
+    85.3,
+    124.3
+   ]
+  },
+  "length >= 3|false_alarm_upper": {
+   "total": 104.6,
+   "se": 6.58,
+   "ci95": [
+    91.7,
+    117.5
+   ],
+   "ci95_bootstrap_in_strata": [
+    85.3,
+    124.3
+   ]
+  },
+  "interaction fully checked|elements": {
+   "total": 469.4,
+   "se": 21.66,
+   "ci95": [
+    426.9,
+    511.8
+   ],
+   "ci95_bootstrap_in_strata": [
+    418.6,
+    520.2
+   ]
+  },
+  "interaction fully checked|sound": {
+   "total": 347.8,
+   "se": 21.38,
+   "ci95": [
+    305.9,
+    389.7
+   ],
+   "ci95_bootstrap_in_strata": [
+    298.2,
+    398.0
+   ]
+  },
+  "interaction fully checked|false_alarm_lower": {
+   "total": 121.6,
+   "se": 14.82,
+   "ci95": [
+    92.6,
+    150.7
+   ],
+   "ci95_bootstrap_in_strata": [
+    87.9,
+    158.2
+   ]
+  },
+  "interaction fully checked|false_alarm_upper": {
+   "total": 121.6,
+   "se": 14.82,
+   "ci95": [
+    92.6,
+    150.7
+   ],
+   "ci95_bootstrap_in_strata": [
+    87.9,
+    158.2
+   ]
+  },
+  "corpus sberquad_val_eval|elements": {
+   "total": 385.0,
+   "se": 0.0,
+   "ci95": [
+    385.0,
+    385.0
+   ],
+   "ci95_bootstrap_in_strata": [
+    385.0,
+    385.0
+   ]
+  },
+  "corpus sberquad_val_eval|sound": {
+   "total": 258.6,
+   "se": 7.75,
+   "ci95": [
+    243.4,
+    273.8
+   ],
+   "ci95_bootstrap_in_strata": [
+    235.0,
+    281.1
+   ]
+  },
+  "corpus sberquad_val_eval|false_alarm_lower": {
+   "total": 122.3,
+   "se": 7.62,
+   "ci95": [
+    107.3,
+    137.2
+   ],
+   "ci95_bootstrap_in_strata": [
+    100.2,
+    145.5
+   ]
+  },
+  "corpus sberquad_val_eval|false_alarm_upper": {
+   "total": 126.4,
+   "se": 7.75,
+   "ci95": [
+    111.2,
+    141.6
+   ],
+   "ci95_bootstrap_in_strata": [
+    103.9,
+    150.0
+   ]
+  },
+  "corpus xquad_ru|elements": {
+   "total": 328.0,
+   "se": 0.0,
+   "ci95": [
+    328.0,
+    328.0
+   ],
+   "ci95_bootstrap_in_strata": [
+    328.0,
+    328.0
+   ]
+  },
+  "corpus xquad_ru|sound": {
+   "total": 220.7,
+   "se": 5.95,
+   "ci95": [
+    209.0,
+    232.3
+   ],
+   "ci95_bootstrap_in_strata": [
+    201.2,
+    240.0
+   ]
+  },
+  "corpus xquad_ru|false_alarm_lower": {
+   "total": 95.9,
+   "se": 5.46,
+   "ci95": [
+    85.2,
+    106.6
+   ],
+   "ci95_bootstrap_in_strata": [
+    77.9,
+    114.4
+   ]
+  },
+  "corpus xquad_ru|false_alarm_upper": {
+   "total": 107.3,
+   "se": 5.95,
+   "ci95": [
+    95.7,
+    119.0
+   ],
+   "ci95_bootstrap_in_strata": [
+    88.0,
+    126.8
+   ]
+  },
+  "corpus sberquad_train_free|elements": {
+   "total": 1318.0,
+   "se": 0.0,
+   "ci95": [
+    1318.0,
+    1318.0
+   ],
+   "ci95_bootstrap_in_strata": [
+    1318.0,
+    1318.0
+   ]
+  },
+  "corpus sberquad_train_free|sound": {
+   "total": 1018.4,
+   "se": 32.0,
+   "ci95": [
+    955.7,
+    1081.1
+   ],
+   "ci95_bootstrap_in_strata": [
+    947.5,
+    1084.6
+   ]
+  },
+  "corpus sberquad_train_free|false_alarm_lower": {
+   "total": 291.3,
+   "se": 31.34,
+   "ci95": [
+    229.8,
+    352.7
+   ],
+   "ci95_bootstrap_in_strata": [
+    226.3,
+    361.3
+   ]
+  },
+  "corpus sberquad_train_free|false_alarm_upper": {
+   "total": 299.6,
+   "se": 32.0,
+   "ci95": [
+    236.9,
+    362.3
+   ],
+   "ci95_bootstrap_in_strata": [
+    233.4,
+    370.5
+   ]
+  }
+ },
+ "false_alarm_share": {
+  "lower": {
+   "value": 0.2508,
+   "se": 0.0161,
+   "ci95": [
+    0.2193,
+    0.2824
+   ],
+   "ci95_bootstrap_in_strata": [
+    0.2159,
+    0.2874
+   ]
+  },
+  "upper": {
+   "value": 0.2626,
+   "se": 0.0165,
+   "ci95": [
+    0.2303,
+    0.2949
+   ],
+   "ci95_bootstrap_in_strata": [
+    0.2264,
+    0.2993
+   ]
+  }
+ },
+ "note": "the uncertainty of the labels themselves is not in the intervals"
+}

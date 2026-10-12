@@ -481,5 +481,57 @@ class C6ControlsResultTest(unittest.TestCase):
         self.assertEqual(entry["files_sha256"], {path: digest(review2.C6_CONTROLS.read_bytes())})
 
 
+
+class StratifiedTotalTest(unittest.TestCase):
+    """Задача 7: the stratified total of Horvitz–Thompson and its variance with the finite population correction (ж)."""
+
+    def test_known_answer(self):
+        strata = [(10, [1, 0]), (4, [1, 1, 0, 0])]  # the second stratum is reviewed whole: no variance
+        total, variance = review2.stratified_total(strata, lambda e: e)
+        self.assertEqual(total, 10 * 0.5 + 4 * 0.5)
+        self.assertAlmostEqual(variance, 10 ** 2 * (1 - 2 / 10) * 0.5 / 2)  # s² = 0,5 at n = 2
+        self.assertEqual(review2.stratified_total([(5, [1])], lambda e: e), (5.0, 0.0))
+
+    def test_strata_bootstrap(self):
+        draws = review2.strata_bootstrap([(10, [1, 1]), (3, [0, 1, 0])], {"y": lambda e: e}, count=500, seed=1)
+        self.assertEqual(draws["y"].shape, (500,))
+        self.assertTrue(((draws["y"] >= 10) & (draws["y"] <= 13)).all())  # the first stratum is constant
+
+
+class StandardizedTest(unittest.TestCase):
+    """Задача 7: (д) — the strata differences weighted by the weights of the observations of length ≥ 2."""
+
+    def test_two_strata(self):
+        from nir3 import reading
+        boot = reading.Bootstrap(["a", "b"], count=200)
+
+        def obs(context, mode, length, label, weight):
+            return {"context": context, "mode": mode, "profile": "P-base", "defer": False, "length": length,
+                    "label": label, "weight": weight}
+        observations = [obs("a", "R1", 1, "sound", 1.0), obs("a", "R1", 2, "defective_move", 1.0),
+                        obs("b", "R2", 1, "sound", 1.0), obs("b", "R2", 2, "sound", 3.0),
+                        obs("b", "R2", 2, "defective_move", 1.0), obs("a", "R2", 3, "sound", 0.5)]
+        found = review2.standardized(boot, observations)
+        # R1: 1 − 0 = 1 at weight 1; R2: 1/4,5 − 0 at weight 4,5 -> (1 + 1) / 5,5
+        self.assertEqual(found["value"], round(2 / 5.5, 4))
+        self.assertEqual([s["stratum"] for s in found["strata"]], ["R1|P-base|False", "R2|P-base|False"])
+        lonely = observations + [obs("a", "R1", 2, "sound", 1.0) | {"profile": "P-wide"}]
+        self.assertEqual(review2.standardized(boot, lonely)["strata_left_out"], ["R1|P-wide|False"])
+
+
+class C3HtResultTest(unittest.TestCase):
+    """Задача 7: the comparisons of Ц3 and the estimates of NIR-3 are reproduced; the files are the registered ones."""
+
+    def test_the_results(self):
+        for path, key in ((review2.C3_STRATA, "c3_strata"), (review2.HT_INTERVALS, "ht_intervals")):
+            self.assertTrue(load(path)["reproduced"], path)
+            entry = review2.last_entry(key)
+            self.assertIsNotNone(entry, f"not registered: {key}")
+            relative = path.relative_to(ROOT).as_posix()
+            self.assertEqual(entry["files_sha256"], {relative: digest(path.read_bytes())})
+        ht = load(review2.HT_INTERVALS)["estimates"]["all|sound"]
+        self.assertEqual((ht["total"], ht["ci95"]), (1497.7, [1432.1, 1563.3]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,639 @@
+{
+ "schema": "review2_c3_strata",
+ "task": "Второе ревью, Задача 7",
+ "definitions": {
+  "research/second_review_definitions.md": "e440acd524bdbff59584fecf040d07879fa75e7ee8cb081f601758aba032dc28"
+ },
+ "reproduced": true,
+ "protocol": {
+  "length >= 2 - length 1": {
+   "observations": [
+    1346,
+    1023
+   ],
+   "verdict": "above_0",
+   "lower": {
+    "a": 0.1185,
+    "b": 0.318,
+    "difference": {
+     "value": 0.1995,
+     "ci95": [
+      0.1174,
+      0.2887
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.1406,
+    "b": 0.318,
+    "difference": {
+     "value": 0.1774,
+     "ci95": [
+      0.0927,
+      0.2671
+     ]
+    }
+   }
+  },
+  "P-strict - P-base": {
+   "observations": [
+    586,
+    483
+   ],
+   "verdict": "below_0",
+   "lower": {
+    "a": 0.1156,
+    "b": 0.072,
+    "difference": {
+     "value": -0.0436,
+     "ci95": [
+      -0.0788,
+      -0.0144
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.1268,
+    "b": 0.0855,
+    "difference": {
+     "value": -0.0413,
+     "ci95": [
+      -0.0768,
+      -0.0122
+     ]
+    }
+   }
+  },
+  "P-wide - P-base": {
+   "observations": [
+    586,
+    1300
+   ],
+   "verdict": "above_0",
+   "lower": {
+    "a": 0.1156,
+    "b": 0.227,
+    "difference": {
+     "value": 0.1114,
+     "ci95": [
+      0.0636,
+      0.1604
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.1268,
+    "b": 0.2458,
+    "difference": {
+     "value": 0.1191,
+     "ci95": [
+      0.0672,
+      0.1728
+     ]
+    }
+   }
+  },
+  "DEFER step - no DEFER step (P-wide)": {
+   "observations": [
+    552,
+    748
+   ],
+   "verdict": "above_0",
+   "lower": {
+    "a": 0.1165,
+    "b": 0.2927,
+    "difference": {
+     "value": 0.1761,
+     "ci95": [
+      0.0988,
+      0.254
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.128,
+    "b": 0.3159,
+    "difference": {
+     "value": 0.1879,
+     "ci95": [
+      0.1039,
+      0.2726
+     ]
+    }
+   }
+  },
+  "R2 - R1": {
+   "observations": [
+    982,
+    1387
+   ],
+   "verdict": "above_0",
+   "lower": {
+    "a": 0.1357,
+    "b": 0.2028,
+    "difference": {
+     "value": 0.0671,
+     "ci95": [
+      0.0435,
+      0.0945
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.1538,
+    "b": 0.2173,
+    "difference": {
+     "value": 0.0636,
+     "ci95": [
+      0.0403,
+      0.0906
+     ]
+    }
+   }
+  }
+ },
+ "weight_composition": {
+  "length 1": {
+   "observations": 1346,
+   "weight": 4714.51,
+   "R2": 0.5,
+   "P-wide with DEFER": 0.303
+  },
+  "length >= 2": {
+   "observations": 1023,
+   "weight": 1768.8,
+   "R2": 0.701,
+   "P-wide with DEFER": 0.5436
+  }
+ },
+ "slices": {
+  "R1 / P-base": {
+   "observations": [
+    171,
+    79
+   ],
+   "verdict": "contains_0",
+   "lower": {
+    "a": 0.0835,
+    "b": 0.16,
+    "difference": {
+     "value": 0.0765,
+     "ci95": [
+      -0.0423,
+      0.2251
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.0977,
+    "b": 0.16,
+    "difference": {
+     "value": 0.0623,
+     "ci95": [
+      -0.0613,
+      0.2135
+     ]
+    }
+   }
+  },
+  "P-strict": {
+   "observations": [
+    302,
+    181
+   ],
+   "verdict": "contains_0",
+   "lower": {
+    "a": 0.0587,
+    "b": 0.1297,
+    "difference": {
+     "value": 0.071,
+     "ci95": [
+      -0.0379,
+      0.2067
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.0753,
+    "b": 0.1297,
+    "difference": {
+     "value": 0.0544,
+     "ci95": [
+      -0.059,
+      0.1915
+     ]
+    }
+   }
+  },
+  "R1": {
+   "observations": [
+    673,
+    309
+   ],
+   "verdict": "above_0",
+   "lower": {
+    "a": 0.1185,
+    "b": 0.2123,
+    "difference": {
+     "value": 0.0938,
+     "ci95": [
+      0.0057,
+      0.1968
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.1406,
+    "b": 0.2123,
+    "difference": {
+     "value": 0.0716,
+     "ci95": [
+      -0.0188,
+      0.1755
+     ]
+    }
+   }
+  },
+  "no DEFER step": {
+   "observations": [
+    986,
+    631
+   ],
+   "verdict": "above_0",
+   "lower": {
+    "a": 0.076,
+    "b": 0.2143,
+    "difference": {
+     "value": 0.1382,
+     "ci95": [
+      0.0231,
+      0.2635
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.0909,
+    "b": 0.2143,
+    "difference": {
+     "value": 0.1233,
+     "ci95": [
+      0.0046,
+      0.2518
+     ]
+    }
+   }
+  },
+  "R2": {
+   "observations": [
+    673,
+    714
+   ],
+   "verdict": "above_0",
+   "lower": {
+    "a": 0.1185,
+    "b": 0.3631,
+    "difference": {
+     "value": 0.2446,
+     "ci95": [
+      0.1599,
+      0.3336
+     ]
+    }
+   },
+   "upper": {
+    "a": 0.1406,
+    "b": 0.3631,
+    "difference": {
+     "value": 0.2225,
+     "ci95": [
+      0.1368,
+      0.3126
+     ]
+    }
+   }
+  }
+ },
+ "standardized": {
+  "lower": {
+   "value": 0.1664,
+   "ci95": [
+    0.08,
+    0.2576
+   ],
+   "strata": [
+    {
+     "stratum": "R1|P-base|False",
+     "difference": 0.0765,
+     "weight_length_2_plus": 101.35,
+     "observations": [
+      171,
+      79
+     ]
+    },
+    {
+     "stratum": "R1|P-strict|False",
+     "difference": -0.0211,
+     "weight_length_2_plus": 72.9,
+     "observations": [
+      151,
+      58
+     ]
+    },
+    {
+     "stratum": "R1|P-wide|False",
+     "difference": 0.0931,
+     "weight_length_2_plus": 91.86,
+     "observations": [
+      171,
+      71
+     ]
+    },
+    {
+     "stratum": "R1|P-wide|True",
+     "difference": 0.0772,
+     "weight_length_2_plus": 262.73,
+     "observations": [
+      180,
+      101
+     ]
+    },
+    {
+     "stratum": "R2|P-base|False",
+     "difference": 0.1935,
+     "weight_length_2_plus": 203.73,
+     "observations": [
+      171,
+      162
+     ]
+    },
+    {
+     "stratum": "R2|P-strict|False",
+     "difference": 0.1165,
+     "weight_length_2_plus": 152.55,
+     "observations": [
+      151,
+      122
+     ]
+    },
+    {
+     "stratum": "R2|P-wide|False",
+     "difference": 0.2146,
+     "weight_length_2_plus": 179.24,
+     "observations": [
+      171,
+      139
+     ]
+    },
+    {
+     "stratum": "R2|P-wide|True",
+     "difference": 0.2327,
+     "weight_length_2_plus": 698.84,
+     "observations": [
+      180,
+      287
+     ]
+    }
+   ],
+   "strata_left_out": [
+    "R2|P-base|True",
+    "R2|P-strict|True"
+   ]
+  },
+  "upper": {
+   "value": 0.1384,
+   "ci95": [
+    0.0518,
+    0.2306
+   ],
+   "strata": [
+    {
+     "stratum": "R1|P-base|False",
+     "difference": 0.0623,
+     "weight_length_2_plus": 101.35,
+     "observations": [
+      171,
+      79
+     ]
+    },
+    {
+     "stratum": "R1|P-strict|False",
+     "difference": -0.0376,
+     "weight_length_2_plus": 72.9,
+     "observations": [
+      151,
+      58
+     ]
+    },
+    {
+     "stratum": "R1|P-wide|False",
+     "difference": 0.0789,
+     "weight_length_2_plus": 91.86,
+     "observations": [
+      171,
+      71
+     ]
+    },
+    {
+     "stratum": "R1|P-wide|True",
+     "difference": 0.0384,
+     "weight_length_2_plus": 262.73,
+     "observations": [
+      180,
+      101
+     ]
+    },
+    {
+     "stratum": "R2|P-base|False",
+     "difference": 0.1793,
+     "weight_length_2_plus": 203.73,
+     "observations": [
+      171,
+      162
+     ]
+    },
+    {
+     "stratum": "R2|P-strict|False",
+     "difference": 0.0999,
+     "weight_length_2_plus": 152.55,
+     "observations": [
+      151,
+      122
+     ]
+    },
+    {
+     "stratum": "R2|P-wide|False",
+     "difference": 0.2005,
+     "weight_length_2_plus": 179.24,
+     "observations": [
+      171,
+      139
+     ]
+    },
+    {
+     "stratum": "R2|P-wide|True",
+     "difference": 0.1939,
+     "weight_length_2_plus": 698.84,
+     "observations": [
+      180,
+      287
+     ]
+    }
+   ],
+   "strata_left_out": [
+    "R2|P-base|True",
+    "R2|P-strict|True"
+   ]
+  }
+ },
+ "rubric": {
+  "relabelled_prior_ambiguous": 9,
+  "observations_relabelled": 46,
+  "comparisons": {
+   "length >= 2 - length 1": {
+    "observations": [
+     1346,
+     1023
+    ],
+    "verdict": "above_0",
+    "lower": {
+     "a": 0.1406,
+     "b": 0.318,
+     "difference": {
+      "value": 0.1774,
+      "ci95": [
+       0.0927,
+       0.2671
+      ]
+     }
+    },
+    "upper": {
+     "a": 0.1406,
+     "b": 0.318,
+     "difference": {
+      "value": 0.1774,
+      "ci95": [
+       0.0927,
+       0.2671
+      ]
+     }
+    }
+   },
+   "P-strict - P-base": {
+    "observations": [
+     586,
+     483
+    ],
+    "verdict": "below_0",
+    "lower": {
+     "a": 0.1268,
+     "b": 0.0855,
+     "difference": {
+      "value": -0.0413,
+      "ci95": [
+       -0.0768,
+       -0.0122
+      ]
+     }
+    },
+    "upper": {
+     "a": 0.1268,
+     "b": 0.0855,
+     "difference": {
+      "value": -0.0413,
+      "ci95": [
+       -0.0768,
+       -0.0122
+      ]
+     }
+    }
+   },
+   "P-wide - P-base": {
+    "observations": [
+     586,
+     1300
+    ],
+    "verdict": "above_0",
+    "lower": {
+     "a": 0.1268,
+     "b": 0.2458,
+     "difference": {
+      "value": 0.1191,
+      "ci95": [
+       0.0672,
+       0.1728
+      ]
+     }
+    },
+    "upper": {
+     "a": 0.1268,
+     "b": 0.2458,
+     "difference": {
+      "value": 0.1191,
+      "ci95": [
+       0.0672,
+       0.1728
+      ]
+     }
+    }
+   },
+   "DEFER step - no DEFER step (P-wide)": {
+    "observations": [
+     552,
+     748
+    ],
+    "verdict": "above_0",
+    "lower": {
+     "a": 0.128,
+     "b": 0.3159,
+     "difference": {
+      "value": 0.1879,
+      "ci95": [
+       0.1039,
+       0.2726
+      ]
+     }
+    },
+    "upper": {
+     "a": 0.128,
+     "b": 0.3159,
+     "difference": {
+      "value": 0.1879,
+      "ci95": [
+       0.1039,
+       0.2726
+      ]
+     }
+    }
+   },
+   "R2 - R1": {
+    "observations": [
+     982,
+     1387
+    ],
+    "verdict": "above_0",
+    "lower": {
+     "a": 0.1538,
+     "b": 0.2173,
+     "difference": {
+      "value": 0.0636,
+      "ci95": [
+       0.0403,
+       0.0906
+      ]
+     }
+    },
+    "upper": {
+     "a": 0.1538,
+     "b": 0.2173,
+     "difference": {
+      "value": 0.0636,
+      "ci95": [
+       0.0403,
+       0.0906
+      ]
+     }
+    }
+   }
+  }
+ }
+}

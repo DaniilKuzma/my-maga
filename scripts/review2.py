@@ -1249,6 +1249,244 @@ def c6_controls(output=C6_CONTROLS, corpora=None):
     return document
 
 
+# ---- Задача 7: Ц3 by strata, the rubric, the intervals of Horvitz–Thompson (definitions (д), (е), (ж)) --------------
+
+C3_STRATA = OUTPUT / "c3_strata.json"
+HT_INTERVALS = OUTPUT / "ht_intervals.json"
+Z95 = 1.959963984540054
+C3_SLICES = {"R1 / P-base": lambda o: o["mode"] == "R1" and o["profile"] == "P-base",
+             "P-strict": lambda o: o["profile"] == "P-strict", "R1": lambda o: o["mode"] == "R1",
+             "no DEFER step": lambda o: not o["defer"], "R2": lambda o: o["mode"] == "R2"}
+
+
+def review_items(relabel_ambiguous_prior=False):
+    """The labelled items of the review of NIR-3 with their weights, as scripts/nir3_eval.py::review builds them;
+    (е): the prior labels of NIR-2 «ambiguous» read as «defective_move» when asked."""
+    from scripts import nir3_eval as e
+    key = json.loads((e.REVIEW / "key.json").read_text(encoding="utf8"))
+    labels = e.read_labels(e.REVIEW, key)
+    probability = {g: v["inclusion_probability"] for g, v in key["groups"].items()}
+    labelled = []
+    for item in key["items"]:
+        if not item["selected"]:
+            continue
+        label, move = labels[item["review_item"]] if item["review_item"] else tuple(item["prior"][:2])
+        if relabel_ambiguous_prior and not item["review_item"] and label == "ambiguous":
+            label = "defective_move"
+        labelled.append({**item, "label": label, "move": move, "weight": 1 / probability[item["group"]]})
+    return key, labelled
+
+
+def c3_observations(labelled):
+    """The observations of Ц3 (pair minimal state, model of `found`) as scripts/nir3_eval.py::review."""
+    return [{"context": i["context_cluster"], "corpus": i["corpus"], "length": i["length"],
+             "mode": f.split("|")[1], "profile": f.split("|")[2], "model": f.split("|")[0],
+             "defer": i["defer_step"], "label": i["label"], "weight": i["weight"]}
+            for i in labelled for f in i["found"]]
+
+
+def c3_comparisons(boot, observations):
+    """The five comparisons of the protocol (scripts/nir3_eval.py::review), by its fa_compare."""
+    from scripts import nir3_eval as e
+
+    def pick(**want):
+        return [o for o in observations if all(o[k] == v if not callable(v) else v(o[k]) for k, v in want.items())]
+    return {"length >= 2 - length 1": e.fa_compare(boot, pick(length=1), pick(length=lambda x: x >= 2)),
+            "P-strict - P-base": e.fa_compare(boot, pick(profile="P-base"), pick(profile="P-strict")),
+            "P-wide - P-base": e.fa_compare(boot, pick(profile="P-base"), pick(profile="P-wide")),
+            "DEFER step - no DEFER step (P-wide)": e.fa_compare(boot, pick(profile="P-wide", defer=False),
+                                                                pick(profile="P-wide", defer=True)),
+            "R2 - R1": e.fa_compare(boot, pick(mode="R1"), pick(mode="R2"))}
+
+
+def standardized(boot, observations, bound="lower"):
+    """(д): the mean of the differences (length ≥ 2 − length 1) of the strata mode × profile × DEFER step, weighted by
+    the weights of the observations of length ≥ 2 in the stratum; in every resample with the weights of that resample."""
+    import numpy as np
+    from nir3 import reading as r
+    from scripts import nir3_eval as e
+    labels_ = e.FALSE_ALARM + (("ambiguous",) if bound == "upper" else ())
+    layers = sorted({(o["mode"], o["profile"], o["defer"]) for o in observations})
+    w = boot.weights
+    points, draws, weights, kept, dropped = [], [], [], [], []
+    for layer in layers:
+        part = [o for o in observations if (o["mode"], o["profile"], o["defer"]) == layer]
+        one, more = [o for o in part if o["length"] == 1], [o for o in part if o["length"] >= 2]
+        if not one or not more:
+            dropped.append("|".join(map(str, layer)))
+            continue
+        vec = {}
+        for name, obs in (("1", one), ("2", more)):
+            vec[name] = (boot.vector((o["context"], o["weight"] * (o["label"] in labels_)) for o in obs),
+                         boot.vector((o["context"], o["weight"]) for o in obs))
+        n1, d1 = vec["1"]
+        n2, d2 = vec["2"]
+        points.append(n2.sum() / d2.sum() - n1.sum() / d1.sum())
+        weights.append(d2.sum())
+        with np.errstate(divide="ignore", invalid="ignore"):
+            draws.append(((w @ n2) / (w @ d2) - (w @ n1) / (w @ d1), w @ d2))
+        kept.append({"stratum": "|".join(map(str, layer)), "difference": round(float(points[-1]), r.DIGITS),
+                     "weight_length_2_plus": round(float(weights[-1]), 2), "observations": [len(one), len(more)]})
+    value = float(np.dot(points, weights) / np.sum(weights))
+    diffs = np.array([d for d, _ in draws])
+    ws = np.array([x for _, x in draws])
+    finite = np.isfinite(diffs)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        resampled = np.where(finite, diffs * ws, 0).sum(axis=0) / np.where(finite, ws, 0).sum(axis=0)
+    return {"value": round(value, r.DIGITS), "ci95": r.interval(resampled), "strata": kept,
+            "strata_left_out": dropped}
+
+
+def weight_composition(observations):
+    """(д): the share of the weight of the observations in R2 and in P-wide with a DEFER step, by length."""
+    out = {}
+    for name, part in (("length 1", [o for o in observations if o["length"] == 1]),
+                       ("length >= 2", [o for o in observations if o["length"] >= 2])):
+        total = sum(o["weight"] for o in part)
+        out[name] = {"observations": len(part), "weight": round(total, 2),
+                     "R2": value_of(sum(o["weight"] for o in part if o["mode"] == "R2"), total),
+                     "P-wide with DEFER": value_of(sum(o["weight"] for o in part if o["profile"] == "P-wide"
+                                                      and o["defer"]), total)}
+    return out
+
+
+def brief_comparison(found):
+    return {"observations": found["observations"], "verdict": found["verdict"],
+            **{bound: {"a": found[bound]["a"] and found[bound]["a"]["value"],
+                       "b": found[bound]["b"] and found[bound]["b"]["value"],
+                       "difference": found[bound]["difference"]} for bound in ("lower", "upper")}}
+
+
+def c3_strata(output=C3_STRATA):
+    """c3_strata.json; the five comparisons of the protocol must equal outputs/nir3/eval/review/reading.json."""
+    from nir3 import reading as r
+    from scripts import nir3_eval as e
+    stored = json.loads((e.REVIEW / "reading.json").read_text(encoding="utf8"))["c3"]["comparisons"]
+    key, labelled = review_items()
+    boot = r.Bootstrap([i["context_cluster"] for i in key["items"]])
+    observations = c3_observations(labelled)
+    protocol = json.loads(json.dumps(c3_comparisons(boot, observations)))
+    reproduced = protocol == stored
+    if not reproduced:
+        raise SystemExit("the comparisons of Ц3 differ from outputs/nir3/eval/review/reading.json")
+    slices = {}
+    for name, keep in C3_SLICES.items():
+        part = [o for o in observations if keep(o)]
+        slices[name] = brief_comparison(e.fa_compare(boot, [o for o in part if o["length"] == 1],
+                                                     [o for o in part if o["length"] >= 2]))
+    _, relabelled = review_items(relabel_ambiguous_prior=True)
+    rubric = json.loads(json.dumps(c3_comparisons(boot, c3_observations(relabelled))))
+    document = {"schema": "review2_c3_strata", "task": task_of("Задача 7"),
+                "definitions": {DEFINITIONS: digest((ROOT / DEFINITIONS).read_bytes())}, "reproduced": reproduced,
+                "protocol": {k: brief_comparison(v) for k, v in protocol.items()},
+                "weight_composition": weight_composition(observations), "slices": slices,
+                "standardized": {"lower": standardized(boot, observations, "lower"),
+                                 "upper": standardized(boot, observations, "upper")},
+                "rubric": {"relabelled_prior_ambiguous": sum(1 for a, b in zip(labelled, relabelled)
+                                                            if a["label"] != b["label"]),
+                           "observations_relabelled": sum(len(b["found"]) for a, b in zip(labelled, relabelled)
+                                                          if a["label"] != b["label"]),
+                           "comparisons": {k: brief_comparison(v) for k, v in rubric.items()}}}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def stratified_total(strata, y):
+    """(ж): Σ N_g ȳ_g and its variance Σ N_g² (1 − n_g / N_g) s_g² / n_g; strata = [(N_g, [element])]."""
+    total = variance = 0.0
+    for size, elements in strata:
+        values = [float(y(e)) for e in elements]
+        n = len(values)
+        mean = sum(values) / n
+        s2 = sum((v - mean) ** 2 for v in values) / (n - 1) if n > 1 else 0.0
+        total += size * mean
+        variance += size ** 2 * (1 - n / size) * s2 / n
+    return total, variance
+
+
+def strata_bootstrap(strata, ys, count=10000, seed=20260924):
+    """(ж): totals of every y over `count` resamples with replacement inside every stratum -> {name: draws}."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    out = {name: np.zeros(count) for name in ys}
+    for size, elements in strata:
+        n = len(elements)
+        index = rng.integers(0, n, size=(count, n))
+        for name, y in ys.items():
+            values = np.array([float(y(e)) for e in elements])
+            out[name] += size * values[index].mean(axis=1)
+    return out
+
+
+def ht_intervals(output=HT_INTERVALS):
+    """ht_intervals.json; the totals must equal the estimates of outputs/nir3/conclusions.json (confirmed)."""
+    import numpy as np
+    from scripts import nir3_eval as e
+    key, labelled = review_items()
+    population = len(key["items"])
+    by_group = defaultdict(list)
+    for item in labelled:
+        by_group[item["group"]].append(item)
+    strata = [(g["items"], by_group[name]) for name, g in sorted(key["groups"].items())]
+    if any(len(elements) != g["selected"] for (size, elements), g in zip(strata, [key["groups"][n]
+                                                                                  for n in sorted(key["groups"])])):
+        raise SystemExit("a selected element without its label")
+    sound = lambda i: i["label"] == "sound"
+    lower = lambda i: i["label"] in e.FALSE_ALARM
+    upper = lambda i: i["label"] in e.FALSE_ALARM + ("ambiguous",)
+    domains = {"all": lambda i: True, "length 1": lambda i: i["length"] == 1, "length 2": lambda i: i["length"] == 2,
+               "length >= 3": lambda i: i["length"] >= 3,
+               "interaction fully checked": lambda i: i["class"] == "interaction" and bool(i["fully_checked"]),
+               **{f"corpus {c}": (lambda i, c=c: i["corpus"] == c) for c in e.EVAL}}
+    ys = {}
+    for name, inside in domains.items():
+        ys[f"{name}|elements"] = lambda i, inside=inside: inside(i)
+        ys[f"{name}|sound"] = lambda i, inside=inside: inside(i) and sound(i)
+        ys[f"{name}|false_alarm_lower"] = lambda i, inside=inside: inside(i) and lower(i)
+        ys[f"{name}|false_alarm_upper"] = lambda i, inside=inside: inside(i) and upper(i)
+    boot = strata_bootstrap(strata, ys)
+    estimates = {}
+    for name, y in ys.items():
+        total, variance = stratified_total(strata, y)
+        se = variance ** 0.5
+        low, high = np.percentile(boot[name], [2.5, 97.5])
+        estimates[name] = {"total": round(total, 1), "se": round(se, 2),
+                           "ci95": [round(total - Z95 * se, 1), round(total + Z95 * se, 1)],
+                           "ci95_bootstrap_in_strata": [round(float(low), 1), round(float(high), 1)]}
+    shares = {}
+    for bound in ("lower", "upper"):
+        total, variance = stratified_total(strata, lower if bound == "lower" else upper)
+        se = variance ** 0.5 / population
+        draws = boot[f"all|false_alarm_{bound}"] / population
+        low, high = np.percentile(draws, [2.5, 97.5])
+        shares[bound] = {"value": round(total / population, 4), "se": round(se, 4),
+                         "ci95": [round(total / population - Z95 * se, 4), round(total / population + Z95 * se, 4)],
+                         "ci95_bootstrap_in_strata": [round(float(low), 4), round(float(high), 4)]}
+    stored = json.loads((ROOT / "outputs/nir3/conclusions.json").read_text(encoding="utf8"))["confirmed"]
+    expected = {"all|sound": stored["all"]["estimated_sound"],
+                "length 1|sound": stored["by_length"]["1"]["estimated_sound"],
+                "length 2|sound": stored["by_length"]["2"]["estimated_sound"],
+                "length >= 3|sound": round(sum(v["estimated_sound"] for k, v in stored["by_length"].items()
+                                               if int(k) >= 3), 1),
+                "interaction fully checked|sound": stored["interaction_fully_checked"]["estimated_sound"],
+                **{f"corpus {c}|sound": stored["by_corpus"][c]["estimated_sound"] for c in e.EVAL}}
+    reproduced = all(abs(estimates[k]["total"] - v) <= 0.1 for k, v in expected.items()) and \
+        shares["lower"]["value"] == stored["all"]["false_alarm_share_lower"]
+    if not reproduced:
+        raise SystemExit(f"the estimates differ from outputs/nir3/conclusions.json: "
+                         f"{ {k: (estimates[k]['total'], v) for k, v in expected.items()} }")
+    document = {"schema": "review2_ht_intervals", "task": task_of("Задача 7"),
+                "definitions": {DEFINITIONS: digest((ROOT / DEFINITIONS).read_bytes())}, "population": population,
+                "strata": len(strata), "labelled": len(labelled), "reproduced": reproduced,
+                "bootstrap": {"resamples": 10000, "seed": 20260924}, "estimates": estimates,
+                "false_alarm_share": shares,
+                "note": "the uncertainty of the labels themselves is not in the intervals"}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -1288,7 +1526,34 @@ def main(argv=None):
     command.add_argument("--register", action="store_true", help="запись addenda c1_spend с хешем файла")
     command = commands.add_parser("c6-controls", help="Задача 6: Ц6 — база по тому же вопросу, метки, уровень вопроса")
     command.add_argument("--register", action="store_true", help="запись addenda c6_controls с хешем файла")
+    command = commands.add_parser("c3-strata", help="Задача 7: Ц3 по слоям, стандартизованная разность, рубрика")
+    command.add_argument("--register", action="store_true", help="запись addenda c3_strata с хешем файла")
+    command = commands.add_parser("ht", help="Задача 7: интервалы стратифицированной оценки Хорвица — Томпсона")
+    command.add_argument("--register", action="store_true", help="запись addenda ht_intervals с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "c3-strata":
+        document = c3_strata()
+        summary = {"slices": {k: v["lower"]["difference"] for k, v in document["slices"].items()},
+                   "standardized": {k: {x: v[x] for x in ("value", "ci95")} for k, v in document["standardized"].items()},
+                   "rubric_main": document["rubric"]["comparisons"]["length >= 2 - length 1"]["lower"],
+                   "weight_composition": document["weight_composition"]}
+        if args.register:
+            register_result("c3_strata", "Задача 7", C3_STRATA, summary,
+                            "Ц3: состав наблюдений по весу, разности по слоям, стандартизованная разность по слоям "
+                            "режим × профиль × шаг DEFER, вариант рубрики (research/second_review_definitions.md (д), (е))")
+        print(json.dumps({"reproduced": document["reproduced"], **summary}, ensure_ascii=False, indent=1))
+        return
+    if args.command == "ht":
+        document = ht_intervals()
+        summary = {"all_sound": document["estimates"]["all|sound"],
+                   "false_alarm_share": document["false_alarm_share"],
+                   "sound": {k.split("|")[0]: v for k, v in document["estimates"].items() if k.endswith("|sound")}}
+        if args.register:
+            register_result("ht_intervals", "Задача 7", HT_INTERVALS, summary,
+                            "интервалы стратифицированной оценки Хорвица — Томпсона разбора НИР-3 с поправкой на "
+                            "конечность и бутстрепом в стратах (research/second_review_definitions.md (ж))")
+        print(json.dumps({"reproduced": document["reproduced"], **summary}, ensure_ascii=False, indent=1))
+        return
     if args.command == "c6-controls":
         document = c6_controls()
         if args.register:
