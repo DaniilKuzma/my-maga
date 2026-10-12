@@ -49,6 +49,39 @@ class LLMProtocolTest(unittest.TestCase):
         self.assertEqual(entry["kind"], "protocol_addendum")
         self.assertEqual(entry["files_sha256"].get(path), digest((ROOT / path).read_bytes()))
 
+    def test_the_run_is_registered(self):
+        """Задача 15: the entry llm_run pins analysis.json and runs.json; every answer was asked under the registered
+        protocol; the analysis has no missing answer and the encoders equal measure_nir2.json."""
+        entry = review2.last_entry("llm_run")
+        self.assertIsNotNone(entry, "the runs of the LLM are not registered (scripts/review2.py addendum --kind llm_run)")
+        self.assertEqual(entry["kind"], "llm_run")
+        for path in ("outputs/nir4/review2/llm/analysis.json", "outputs/nir4/review2/llm/runs.json"):
+            self.assertEqual(entry["files_sha256"].get(path), digest((ROOT / path).read_bytes()), path)
+        protocol = review2.last_entry("llm_protocol")["files_sha256"]["research/llm_protocol.md"]
+        runs = load(ROOT / "outputs/nir4/review2/llm/runs.json")["invocations"]
+        self.assertTrue(runs and all(r["protocol_sha256"] == protocol for r in runs))
+        analysis = load(ROOT / "outputs/nir4/review2/llm/analysis.json")
+        self.assertEqual(analysis["protocol_sha256"], protocol)
+        for corpus, part in analysis["corpora"].items():
+            self.assertEqual(part["llm"]["measure"]["tests"], {"sberquad_val_eval": 680, "xquad_ru": 430,
+                                                               "sberquad_train_free_a": 2090}[corpus])
+            if "encoders_match_measure_nir2" in part:
+                self.assertTrue(all(part["encoders_match_measure_nir2"].values()), corpus)
+        self.assertNotIn('"raw"', (ROOT / "outputs/nir4/review2/llm/analysis.json").read_text(encoding="utf-8"))
+
+    def test_the_analysis_again_from_the_cache(self):
+        """Задача 15: the analysis made again from the cache (no model) gives the same bytes."""
+        from scripts import llm_eval
+        from tests import needs
+        needs.require("outputs/nir4/review2/llm/cache/", *(path for path, _ in llm_eval.SUITES.values()))
+        stored = ROOT / "outputs/nir4/review2/llm/analysis.json"
+        ea = "sberquad_train_free_a" in load(stored)["corpora"]
+        with tempfile.TemporaryDirectory() as folder:
+            again = Path(folder) / "analysis.json"
+            with mock.patch.object(llm_eval.llm, "Generator", side_effect=AssertionError("the model is not loaded")):
+                llm_eval.analysis(ea=ea, output=again, write_predictions=True)
+            self.assertEqual(again.read_bytes(), stored.read_bytes())
+
     def test_line_endings_lf(self):
         for path in ("research/llm_protocol.md", "nir4/llm.py", "scripts/llm_eval.py", "tests/test_llm_eval.py",
                      "requirements-llm.txt"):

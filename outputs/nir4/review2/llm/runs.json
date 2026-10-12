@@ -1,0 +1,287 @@
+{
+ "schema": "llm_runs",
+ "invocations": [
+  {
+   "corpus": "sberquad_val_eval",
+   "kind": "sources",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 831,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 11451,
+    "utilization_percent": 6,
+    "driver": "610.62",
+    "processes": 27
+   },
+   "load_seconds": 39.8,
+   "pairs": 430,
+   "cached_before": 0,
+   "model_calls": 430,
+   "stopped_by": null,
+   "seconds": 258.8,
+   "complete": true,
+   "device": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "peak_vram_mib": 5845
+   },
+   "cache_composition_sha256": "d638917187d09d0a5c195aa95df38f6dec6fd71829055ce310831ce252af258b",
+   "recorded_at_utc": "2026-10-12T16:44:24Z"
+  },
+  {
+   "corpus": "xquad_ru",
+   "kind": "sources",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 6963,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 5319,
+    "utilization_percent": 42,
+    "driver": "610.62",
+    "processes": 28
+   },
+   "load_seconds": 0,
+   "pairs": 279,
+   "cached_before": 0,
+   "model_calls": 279,
+   "stopped_by": null,
+   "seconds": 151.51,
+   "complete": true,
+   "device": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "peak_vram_mib": 5933
+   },
+   "cache_composition_sha256": "15a34bd368e0df4cf5dc8e3f820eb2210bad6c6d1c77eb36a574fc04642231b6",
+   "recorded_at_utc": "2026-10-12T16:46:55Z"
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "kind": "tests",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 828,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 11454,
+    "utilization_percent": 6,
+    "driver": "610.62",
+    "processes": 27
+   },
+   "load_seconds": 34.06,
+   "pairs": 680,
+   "cached_before": 0,
+   "model_calls": 680,
+   "stopped_by": null,
+   "seconds": 369.34,
+   "complete": true,
+   "device": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "peak_vram_mib": 5845
+   },
+   "cache_composition_sha256": "64a497efc8f974b10e01a22cadea7108ecbf7fd48ab84dc167666890d042e009",
+   "recorded_at_utc": "2026-10-12T16:53:14Z"
+  },
+  {
+   "corpus": "xquad_ru",
+   "kind": "tests",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 6970,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 5312,
+    "utilization_percent": 40,
+    "driver": "610.62",
+    "processes": 28
+   },
+   "load_seconds": 0,
+   "pairs": 429,
+   "cached_before": 0,
+   "model_calls": 429,
+   "stopped_by": null,
+   "seconds": 233.52,
+   "complete": true,
+   "device": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "peak_vram_mib": 5933
+   },
+   "cache_composition_sha256": "9659837e0487b78ef9d9e5292188c9db4dee020f336728a470fd22119dddb40c",
+   "recorded_at_utc": "2026-10-12T16:57:08Z"
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "kind": "sources",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 825,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 11457,
+    "utilization_percent": 6,
+    "driver": "610.62",
+    "processes": 27
+   },
+   "load_seconds": 0,
+   "pairs": 430,
+   "cached_before": 430,
+   "model_calls": 0,
+   "stopped_by": null,
+   "seconds": 0.0,
+   "complete": true,
+   "cache_composition_sha256": "9659837e0487b78ef9d9e5292188c9db4dee020f336728a470fd22119dddb40c",
+   "recorded_at_utc": "2026-10-12T16:57:32Z"
+  },
+  {
+   "corpus": "xquad_ru",
+   "kind": "sources",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 825,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 11457,
+    "utilization_percent": 6,
+    "driver": "610.62",
+    "processes": 27
+   },
+   "load_seconds": 0,
+   "pairs": 279,
+   "cached_before": 279,
+   "model_calls": 0,
+   "stopped_by": null,
+   "seconds": 0.0,
+   "complete": true,
+   "cache_composition_sha256": "9659837e0487b78ef9d9e5292188c9db4dee020f336728a470fd22119dddb40c",
+   "recorded_at_utc": "2026-10-12T16:57:32Z"
+  },
+  {
+   "corpus": "sberquad_train_free_a",
+   "kind": "sources",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 825,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 11457,
+    "utilization_percent": 6,
+    "driver": "610.62",
+    "processes": 27
+   },
+   "load_seconds": 34.48,
+   "pairs": 1390,
+   "cached_before": 0,
+   "model_calls": 1390,
+   "stopped_by": null,
+   "seconds": 783.23,
+   "complete": true,
+   "device": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "peak_vram_mib": 5875
+   },
+   "cache_composition_sha256": "1daefbce7127130d9222ddd59f5d8ebfca0b5eadfda9ae4c6c4962828dc5f9fd",
+   "recorded_at_utc": "2026-10-12T17:10:36Z"
+  },
+  {
+   "corpus": "sberquad_val_eval",
+   "kind": "tests",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 838,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 11444,
+    "utilization_percent": 0,
+    "driver": "610.62",
+    "processes": 27
+   },
+   "load_seconds": 0,
+   "pairs": 680,
+   "cached_before": 680,
+   "model_calls": 0,
+   "stopped_by": null,
+   "seconds": 0.0,
+   "complete": true,
+   "cache_composition_sha256": "1daefbce7127130d9222ddd59f5d8ebfca0b5eadfda9ae4c6c4962828dc5f9fd",
+   "recorded_at_utc": "2026-10-12T17:10:38Z"
+  },
+  {
+   "corpus": "xquad_ru",
+   "kind": "tests",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 838,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 11444,
+    "utilization_percent": 0,
+    "driver": "610.62",
+    "processes": 27
+   },
+   "load_seconds": 0,
+   "pairs": 429,
+   "cached_before": 429,
+   "model_calls": 0,
+   "stopped_by": null,
+   "seconds": 0.0,
+   "complete": true,
+   "cache_composition_sha256": "1daefbce7127130d9222ddd59f5d8ebfca0b5eadfda9ae4c6c4962828dc5f9fd",
+   "recorded_at_utc": "2026-10-12T17:10:38Z"
+  },
+  {
+   "corpus": "sberquad_train_free_a",
+   "kind": "tests",
+   "protocol_sha256": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600",
+   "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4",
+   "card_before": {
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "memory_used_mib": 838,
+    "memory_total_mib": 12282,
+    "memory_free_mib": 11444,
+    "utilization_percent": 0,
+    "driver": "610.62",
+    "processes": 27
+   },
+   "load_seconds": 33.85,
+   "pairs": 2090,
+   "cached_before": 0,
+   "model_calls": 2090,
+   "stopped_by": null,
+   "seconds": 1114.03,
+   "complete": true,
+   "device": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "peak_vram_mib": 5875
+   },
+   "cache_composition_sha256": "16b45b57d37be3318abdd43777c39bcae7756ba541512ba3486494dda3a12814",
+   "recorded_at_utc": "2026-10-12T17:29:13Z"
+  }
+ ]
+}

@@ -8224,6 +8224,51 @@
    "tests_discovered": 1037,
    "task": "Второе ревью, Задача 14",
    "recorded_at_utc": "2026-10-12T16:32:06.859492+00:00"
+  },
+  {
+   "kind": "llm_run",
+   "key": "llm_run",
+   "reason": "Второе ревью, Задача 15: прогоны LLM по зарегистрированному протоколу (research/llm_protocol.md): исходники и ALLOW-тесты S2 sberquad_val_eval, xquad_ru и E_A — 5298 вызовов, пропусков нет; анализ Л1–Л4 из кэша, повтор даёт те же байты",
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "quantization": "nf4",
+   "machine_seconds": {
+    "sberquad_val_eval_and_xquad_ru": 1013.17,
+    "sberquad_train_free_a": 1897.26,
+    "total": 2910.43
+   },
+   "model_calls": 5298,
+   "missing_answers": 0,
+   "card_before_loads_mib_used": [
+    831,
+    828,
+    825,
+    838
+   ],
+   "card_total_mib": 12282,
+   "peak_vram_mib": 5933,
+   "ea_rule": "two corpora 0.28 h <= 1.5 h: E_A run",
+   "analysis_again_from_cache": "same bytes",
+   "files_sha256": {
+    "outputs/nir4/review2/llm/analysis.json": "936cb38a5e6a662e9ac197567c4906b68e01baa849ebfab6f200f02a37696593",
+    "outputs/nir4/review2/llm/runs.json": "ec59bf865f9eb06d785b5bcfb782daf14316b96c2270b24c32948639e8f68201"
+   },
+   "task": "Второе ревью, Задача 15",
+   "recorded_at_utc": "2026-10-12T17:31:18.909781+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 15",
+   "reason": "Второе ревью, Задача 15: research/NIR4.md §32.15 и строка «Состояния»; README.md — раздел «Проверка на LLM»; tests/test_second_review.py — запись llm_run и повторный анализ из кэша (+2); tests/needs.py — команды кэша LLM и наборов eval",
+   "files_sha256": {
+    "README.md": "53640326eec85fa66f9308076132e1ceedbe41c290e22e8faed8c0f703b23141",
+    "research/NIR4.md": "910fcebf36e363f062d63700b584768fb1e7f1f0630d66d31834684ebde747e0",
+    "tests/needs.py": "94add2c87a2bf54ef7da0bb6053efaddea9ccc3ceb73729d69763dde51b06c9a",
+    "tests/test_second_review.py": "6eaccf94da2079c9294b487b65f7c4e821d787f426ee53b3cc3f3082e934aa93"
+   },
+   "tests_discovered": 1039,
+   "task": "Второе ревью, Задача 15",
+   "recorded_at_utc": "2026-10-12T17:34:12.557611+00:00"
   }
  ]
 }

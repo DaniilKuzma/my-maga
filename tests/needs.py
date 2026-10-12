@@ -52,7 +52,11 @@ COMMANDS = {
     "outputs/nir2/extension/suites/": "python scripts/nir2_extension.py suites",
     "outputs/nir4/detectors/dev/": "python scripts/nir4_detectors.py dev",
     "outputs/nir4/detectors/eval/": "python scripts/nir4_detectors.py eval-frame",
-    "outputs/nir3/cache/": "python scripts/nir3_regression.py runs and the runs of scripts/nir3_eval.py (GPU; the "
+    "outputs/nir2/eval/suites/": "python scripts/nir2_eval.py suites (the suites S2 and S3 of the eval corpora; their "
+                                 "hashes are in outputs/nir2/eval/suites/counts.json)",
+    "outputs/nir4/review2/llm/cache/": "python scripts/llm_eval.py sources --ea and python scripts/llm_eval.py tests "
+                                       "--ea (GPU; the answer cache of the LLM, research/llm_protocol.md)",
+    "outputs/nir3/cache/":"python scripts/nir3_regression.py runs and the runs of scripts/nir3_eval.py (GPU; the "
                            "prediction cache of NIR-3)",
 }
 
