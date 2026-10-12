@@ -69,3 +69,7 @@ outputs/nir4/review_fixes/equivalence_run/
 # только outputs/nir4/review2/word_integrity_equivalence.json с хешами записей этапов
 outputs/nir4/review2/equivalence_run/
 outputs/nir4/review2/equivalence_before/
+# Второе ревью, задачи 14–15: кэш ответов LLM и предсказания с текстами ответов (research/llm_protocol.md §11); в git —
+# только счётчики и хеши outputs/nir4/review2/llm/*.json
+outputs/nir4/review2/llm/cache/
+outputs/nir4/review2/llm/predictions/

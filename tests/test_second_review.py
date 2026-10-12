@@ -38,6 +38,23 @@ class DefinitionsTest(unittest.TestCase):
             self.assertNotIn(b"\r\n", (ROOT / path).read_bytes(), path)
 
 
+class LLMProtocolTest(unittest.TestCase):
+    """Задачи 13–14: research/llm_protocol.md is pinned by its protocol_addendum before the evaluation corpora are read;
+    the files of the check on an LLM are LF."""
+
+    def test_the_protocol_is_that_of_its_last_entry(self):
+        path = "research/llm_protocol.md"
+        entry = review2.last_entry("llm_protocol")
+        self.assertIsNotNone(entry, "the protocol of the LLM is not registered (scripts/review2.py addendum)")
+        self.assertEqual(entry["kind"], "protocol_addendum")
+        self.assertEqual(entry["files_sha256"].get(path), digest((ROOT / path).read_bytes()))
+
+    def test_line_endings_lf(self):
+        for path in ("research/llm_protocol.md", "nir4/llm.py", "scripts/llm_eval.py", "tests/test_llm_eval.py",
+                     "requirements-llm.txt"):
+            self.assertNotIn(b"\r\n", (ROOT / path).read_bytes(), path)
+
+
 class WrappersTest(unittest.TestCase):
     """Задача 1: the commands of registration call those of scripts/review_fixes.py with the task «Второе ревью, …»."""
 

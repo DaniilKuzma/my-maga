@@ -1,0 +1,13 @@
+# Проверка на LLM (второе ревью, PLAN_SECOND_REVIEW.md, Задачи 13–15; research/llm_protocol.md §2), поверх
+# requirements-lock.txt, requirements-qa.txt и requirements-web.txt. Нужна только для загрузки
+# Qwen/Qwen2.5-7B-Instruct в 4 битах NF4: transformers 5.17.0 требует для этого bitsandbytes и accelerate.
+# Проверено 12.10.2026 в .venv (Python 3.12.1): `pip install --dry-run` ставит только три пакета ниже, версии
+# закреплённых пакетов не меняются; после установки `pip check` чист, `pip freeze` по прежним пакетам тот же
+# (scripts/llm_eval.py install-check -> outputs/nir4/review2/llm/model.json).
+# Установка:
+#   python -m pip install -c requirements-lock.txt -r requirements-llm.txt
+# Генератор, НИР-2, НИР-3 и комплекс эти пакеты не используют.
+bitsandbytes==0.50.2
+accelerate==1.15.0
+# зависимость accelerate
+psutil==7.2.2

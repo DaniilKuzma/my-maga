@@ -141,6 +141,19 @@ python scripts/review2.py power-p1
 
 Команды плана по второму ревью (`SECOND_REVIEW.md`, `PLAN_SECOND_REVIEW.md`; решения и числа — `research/NIR4.md` §32). `revise`, `reference`, `documents` и `definitions` — команды `scripts/review_fixes.py` с задачей «Второе ревью, Задача N». `addendum` — запись `addenda` манифеста семестра 4 вида `correction`, `review_fix`, `protocol_addendum` или `llm_run` с `files_sha256` файлов `--file` (определения анализа до его счёта, файл результата задачи); запись того же вида и ключа с другим содержанием отвергается — изменённый файл регистрируется под новым ключом. Определения анализов второго ревью — `research/second_review_definitions.md`, новые результаты — `outputs/nir4/review2/`. Команды анализов (задачи 2–9: мера нарушения НИР-2 и НИР-3, вердикты НИР-2 при альтернативных определениях, Ц1, Ц6, Ц3, оценки Хорвица — Томпсона, калибровка бутстрепа и мощность П1, скан целостности слов) читают только сохранённые записи, сначала воспроизводят числа протокола и пишут счётчики в `outputs/nir4/review2/`; `--register` — запись `addenda` с `files_sha256` (`TESTING.md`, раздел «Второе ревью»). `word-integrity-equivalence [--run] [--no-spaces] [--register]` (Задача 10) — прогон эквивалентности семестра 4 кодом с проверкой целостности слов в конвейере (ответы только из кэша, загрузка модели запрещена) против того же прогона кода до правки и проверка всех состояний хранимых пространств НИР-3 → `outputs/nir4/review2/word_integrity_equivalence.json`.
 
+## `scripts/llm_eval.py` — проверка на LLM (второе ревью)
+
+```powershell
+python scripts/llm_eval.py install-check --install
+python scripts/llm_eval.py download
+python scripts/llm_eval.py dev --rows 50 --passes 2
+python scripts/llm_eval.py sources --budget-seconds 3600
+python scripts/llm_eval.py tests
+python scripts/llm_eval.py analysis
+```
+
+Протокол — `research/llm_protocol.md` (задачи 13–15 плана второго ревью, `research/NIR4.md` §32.13–32.15). `install-check` проверяет правило выбора модели: `requirements-llm.txt` (`bitsandbytes`, `accelerate`, `psutil`) ставится без смены закреплённых пакетов, `pip check` чист → `outputs/nir4/review2/llm/install.json`. `download` загружает модель выбранной ветки на закреплённой ревизии в `.cache/nir4_llm/` → `model.json` с SHA-256 файлов. `dev` проверяет формат ответа и повторяемость (два прохода без кэша, ответы байт в байт) на первых строках `sberquad_val_dev` → `dev.json`. `sources` и `tests` (`--ea` — и E_A по правилу 1,5 ч) пишут ответы в кэш `outputs/nir4/review2/llm/cache/` (вне git), по одному запросу на проход модели, частями по 32 ответа с продолжением после остановки; они работают только после записи `protocol_addendum` `llm_protocol` с текущим хешем протокола и при достаточной свободной видеопамяти. `analysis` считает Л1–Л4 и таблицу с энкодерами только из кэша → `analysis.json` (счётчики, доли, интервалы, хеши).
+
 ## Скрипты задач семестра (воспроизведение)
 
 Они воспроизводят измерения семестра на своих данных; на оценочных корпусах — только по своим правилам (`research/NIR4.md`).

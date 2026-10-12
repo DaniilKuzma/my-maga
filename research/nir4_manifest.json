@@ -8160,6 +8160,70 @@
    "tests_discovered": 1021,
    "task": "Второе ревью, Задача 13",
    "recorded_at_utc": "2026-10-12T15:17:11.531880+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 14",
+   "recorded_at_utc": "2026-10-12T16:29:17.390170+00:00",
+   "path": "nir4/llm.py",
+   "frozen_sha256": null,
+   "revised_sha256": "cade94635bec4ca2753eaf8d6e401fd8195e2971b0ae3cbc81979023a9fd282f",
+   "reason": "проверка на LLM (research/llm_protocol.md): новый файл — читатель LLM, кэш ответов, команды install-check, download, dev, sources, tests, analysis"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 14",
+   "recorded_at_utc": "2026-10-12T16:29:17.730750+00:00",
+   "path": "scripts/llm_eval.py",
+   "frozen_sha256": null,
+   "revised_sha256": "33db7dda4397700473df662647087ff86bc34db55a869c10506f905231b69bde",
+   "reason": "проверка на LLM (research/llm_protocol.md): новый файл — читатель LLM, кэш ответов, команды install-check, download, dev, sources, tests, analysis"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 14",
+   "recorded_at_utc": "2026-10-12T16:29:18.062897+00:00",
+   "path": "scripts/nir4_protocol.py",
+   "frozen_sha256": "435dae453632f03a57f9e43b2b1db2a8e26e79b24ced7058179462c94a5a5026",
+   "revised_sha256": "4d4377f0eba3c6ed04a114e09aa40c74e3d68adbeb64040ad37af16cd8262052",
+   "reason": "проверка на LLM (research/llm_protocol.md): scripts/llm_eval.py включён в код семестра 4 (CODE_PATTERNS)"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "llm_protocol",
+   "reason": "Второе ревью, Задача 14: протокол проверки на LLM закреплён до первого вызова модели на оценочном корпусе: окончательный текст после dev (второй вариант сообщений; повторяемость 50 из 50 байт в байт; модель Qwen/Qwen2.5-7B-Instruct NF4, ревизия a09a35458c702b33eeacc393d103063234e8bc28)",
+   "files_sha256": {
+    "research/llm_protocol.md": "130abe42d5616b98ee1432d0a06d93f5a2c8a4ceca83bca586273f0a2bc3d600"
+   },
+   "task": "Второе ревью, Задача 14",
+   "recorded_at_utc": "2026-10-12T16:29:27.486867+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "llm_model_dev",
+   "reason": "Второе ревью, Задача 14: правило выбора модели (install.json: ветка nf4, новые пакеты bitsandbytes 0.50.2, accelerate 1.15.0, psutil 7.2.2, pip check чист), закреплённая модель (model.json: 13 файлов с SHA-256), проверка на dev: первый вариант сообщений — ответы предложениями (dev_v1.json), второй — формат исправлен, повторяемость 50 из 50 (dev.json)",
+   "files_sha256": {
+    "outputs/nir4/review2/llm/install.json": "fcaa5cdf612eace15b75e73caf4a6d0456f18407e849e21b38323a24d38316cf",
+    "outputs/nir4/review2/llm/model.json": "fa2d48558f690bd6f3501ff0bdd380e5ded8f66547485dab063aaee0546b5a2e",
+    "outputs/nir4/review2/llm/dev_v1.json": "67884acc24e2c8ad3bf9b4108817c5236db5808a0d8fa71a709b9fccfa66b6f2",
+    "outputs/nir4/review2/llm/dev.json": "a511cd5101b7e1b522143e7c5a47184739895d513a608e451bc2d60c22472d6b"
+   },
+   "task": "Второе ревью, Задача 14",
+   "recorded_at_utc": "2026-10-12T16:29:27.787941+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 14",
+   "reason": "Второе ревью, Задача 14: research/NIR4.md §32.14 и строка «Состояния»; docs/cli.md — раздел scripts/llm_eval.py; новые tests/test_llm_eval.py (14) и LLMProtocolTest в tests/test_second_review.py (+2)",
+   "files_sha256": {
+    "research/NIR4.md": "e11bffa09464ea7e7f79e3be7bb27f1d96b0827164fd3e4052db0d7168b34ca2",
+    "docs/cli.md": "ef6d417d223d906f5d9a623190815a7c90187a35535870274523aba73b3aa544",
+    "tests/test_llm_eval.py": "888b1e18c3241c7c2dc95c24a24310960b79f0ccd122518edd60e18cb02c51db",
+    "tests/test_second_review.py": "b3e0cfdce2963f629fa3deb9f709db66048734cde4d3360ad88437473c814b8d"
+   },
+   "tests_discovered": 1037,
+   "task": "Второе ревью, Задача 14",
+   "recorded_at_utc": "2026-10-12T16:32:06.859492+00:00"
   }
  ]
 }

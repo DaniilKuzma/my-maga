@@ -1,0 +1,163 @@
+{
+ "schema": "llm_model",
+ "name": "qwen2.5-7b-instruct-nf4",
+ "hf_id": "Qwen/Qwen2.5-7B-Instruct",
+ "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+ "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28",
+ "quantization": "nf4",
+ "license": "Apache-2.0",
+ "files": {
+  "LICENSE": {
+   "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+   "bytes": 11343
+  },
+  "README.md": {
+   "sha256": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+   "bytes": 6240
+  },
+  "config.json": {
+   "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+   "bytes": 663
+  },
+  "generation_config.json": {
+   "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+   "bytes": 243
+  },
+  "merges.txt": {
+   "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "bytes": 1671839
+  },
+  "model-00001-of-00004.safetensors": {
+   "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+   "bytes": 3945441440
+  },
+  "model-00002-of-00004.safetensors": {
+   "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+   "bytes": 3864726352
+  },
+  "model-00003-of-00004.safetensors": {
+   "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+   "bytes": 3864726424
+  },
+  "model-00004-of-00004.safetensors": {
+   "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+   "bytes": 3556377672
+  },
+  "model.safetensors.index.json": {
+   "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+   "bytes": 27752
+  },
+  "tokenizer.json": {
+   "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "bytes": 7031645
+  },
+  "tokenizer_config.json": {
+   "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "bytes": 7305
+  },
+  "vocab.json": {
+   "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+   "bytes": 2776833
+  }
+ },
+ "parameters": 7615616512,
+ "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+ "eos_token_id": [
+  151645,
+  151643
+ ],
+ "generation_config_json": {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+   151645,
+   151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.05,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8,
+  "transformers_version": "4.37.0"
+ },
+ "tokenizer_is_fast": true,
+ "install": {
+  "schema": "llm_install",
+  "requirements": "requirements-llm.txt",
+  "requirements_sha256": "102c7023d26eaeae0be80b1986948affc060703fff02cdcdefe70802f5812d99",
+  "python": "3.12.1",
+  "pinned": {
+   "bitsandbytes": "0.50.2",
+   "accelerate": "1.15.0",
+   "psutil": "7.2.2"
+  },
+  "dry_run_would_install": {
+   "accelerate": "1.15.0",
+   "bitsandbytes": "0.50.2",
+   "psutil": "7.2.2"
+  },
+  "former_packages": 66,
+  "installed": true,
+  "pip_check": {
+   "ok": true,
+   "output": "No broken requirements found."
+  },
+  "new_packages": {
+   "accelerate": "1.15.0",
+   "bitsandbytes": "0.50.2",
+   "psutil": "7.2.2"
+  },
+  "former_packages_unchanged": true,
+  "problems": [],
+  "branch": "nf4",
+  "model": "qwen2.5-7b-instruct-nf4"
+ },
+ "packages": {
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "tokenizers": "0.23.2",
+  "safetensors": "0.8.0",
+  "huggingface_hub": "1.33.0",
+  "bitsandbytes": "0.50.2",
+  "accelerate": "1.15.0"
+ },
+ "min_free_mib_before_load": 7680,
+ "settings": {
+  "model": "qwen2.5-7b-instruct-nf4",
+  "hf_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "quantization": "nf4",
+  "load": {
+   "quantization_config": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_use_double_quant": false
+   },
+   "dtype": "bfloat16",
+   "device_map": {
+    "": 0
+   },
+   "attn_implementation": "sdpa",
+   "trust_remote_code": false
+  },
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "system": "Ты — система ответов на вопросы по тексту. Отвечай только точным фрагментом из данного текста, без пояснений.",
+  "user": "Текст:\n{context}\n\nВопрос: {question}\n\nОтветь фрагментом текста, который отвечает на вопрос: скопируй его дословно, без изменений и без пояснений.",
+  "generation": {
+   "do_sample": false,
+   "num_beams": 1,
+   "repetition_penalty": 1.0,
+   "no_repeat_ngram_size": 0,
+   "max_new_tokens": 48,
+   "stop": "eos or the first line break of the continuation",
+   "requests_per_pass": 1
+  },
+  "eos_token_id": [
+   151645,
+   151643
+  ],
+  "tf32": false
+ },
+ "settings_sha256": "19fff4846a6ae03a75cd0a6002189f1c78de2f058386cb5aed4a3b86eae0c72b"
+}

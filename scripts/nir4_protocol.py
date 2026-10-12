@@ -630,7 +630,8 @@ def forecast():
 CODE_PATTERNS = ("nir4/*.py", "nir4/detectors/*.py", "nir4/web/*.py", "nir4/web/templates/*", "nir4/web/static/*",
                  "scripts/nir4*.py", "scripts/review_fixes.py",  # the fixes of the review (08.10.2026)
                  "scripts/review2.py",  # the second review (11.10.2026, PLAN_SECOND_REVIEW.md)
-                 "scripts/check_word_integrity.py")  # its check of the integrity of words (Задача 9, method.md §20)
+                 "scripts/check_word_integrity.py",  # its check of the integrity of words (Задача 9, method.md §20)
+                 "scripts/llm_eval.py")  # its check on an LLM (Задачи 13–15, research/llm_protocol.md)
 DATA = ["data/sberquad_val_eval.jsonl", "data/xquad_ru.jsonl", "data/sberquad_val_dev.jsonl"]
 BASIS = [relative(p) for p in (CHOICE, CHECK, BASELINE, FORECAST)] + [
     "outputs/nir4/equivalence.json", "outputs/nir4/recase/regression.json",
