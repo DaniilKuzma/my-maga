@@ -21,6 +21,7 @@ from tests import needs
 
 HAS_PARSERS = (importlib.util.find_spec("natasha") is not None
                and importlib.util.find_spec("ufal") is not None)
+SEMESTER_4 = ("predicate_attachment", "group_integrity", "coordination")  # the detectors of semester 4
 NO_SPACE_BEFORE = {".", ",", "!", "?", "…"}
 
 
@@ -420,7 +421,9 @@ class ApplyTest(unittest.TestCase):
                             FakeParse(parsed), FakeParse(other), ["predicate_attachment"])
 
     def test_registry(self):
-        self.assertEqual(list(detectors.detectors()), ["predicate_attachment", "group_integrity", "coordination"])
+        # the detectors of semester 4 and the guards of the second review (PLAN_SECOND_REVIEW.md, Задача 11)
+        self.assertEqual(list(detectors.detectors()), ["predicate_attachment", "group_integrity", "coordination",
+                                                       "focus", "boundaries"])
 
     def test_several_detectors(self):
         text, parsed, secondary = sentence(NAMES)
@@ -464,7 +467,7 @@ class RealParsersTest(unittest.TestCase):
         self.assertEqual(m["guard_checks"]["predicate_attachment"], ["host_second_parser"])
 
     def test_coordination(self):
-        moves = self.guarded("Он сжёг и разорил посад в 1238 году.", "посад", tuple(detectors.detectors()))
+        moves = self.guarded("Он сжёг и разорил посад в 1238 году.", "посад", SEMESTER_4)
         between = moves[("time_group_move", "clause_start", "в 1238 году")]
         self.assertEqual((between["guard_status_before"], between["profile_status"]), ("ALLOW", "DEFER"))
         self.assertEqual(between["guard_checks"], {"predicate_attachment": [], "group_integrity": [],
@@ -586,7 +589,12 @@ class AcceptanceTest(unittest.TestCase):
         cls.document = json.loads((cls.dir / "acceptance.json").read_text(encoding="utf-8"))
 
     def test_detectors_frozen_since_the_sample(self):
-        self.assertEqual(code_hashes(script.DETECTOR_CODE), self.key["detector_code"])
+        # the key holds the code of the frame; after the decision (the key opened) a file changes only by a code revision
+        # recorded after it, with the current hash (method.md §18.6, second review Задача 11)
+        frame = json.loads((script.OUTPUT / "eval.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.key["detector_code"],
+                         {k: v for k, v in frame["code"].items() if k.startswith("nir4/detectors/")})
+        self.assertEqual(script.code_changes(self.key["detector_code"], code_hashes(script.DETECTOR_CODE)), [])
 
     def test_packet_hides_the_key(self):
         packet = script.read_jsonl(self.dir / "packet.jsonl")
@@ -644,15 +652,17 @@ class AcceptanceTest(unittest.TestCase):
 
 
 class SavedCountersTest(unittest.TestCase):
-    """dev.json and reproduction.json were made by the current code and agree with their records."""
+    """dev.json and reproduction.json were made by the current code — but for the code revisions after the decision on
+    the detectors (method.md §18.6) — and agree with their records."""
 
     def code(self):
         return code_hashes(["nir4/detectors/*.py", "scripts/nir4_detectors.py"])
 
     def test_dev(self):
         document = json.loads((script.OUTPUT / "dev.json").read_text(encoding="utf-8"))
-        self.assertEqual(document["code"], self.code())
-        self.assertEqual(document["detectors"], list(detectors.detectors()))
+        self.assertEqual(script.code_changes(document["code"], self.code()), [])
+        self.assertEqual(document["detectors"], list(SEMESTER_4))  # the registry has the guards after them
+        self.assertEqual(list(detectors.detectors())[:3], list(SEMESTER_4))
         self.assertEqual(document["corpus_sha256"], digest(script.DEV_FILE.read_bytes()))
         counts = document["counts"]
         self.assertEqual((counts["questions"], counts["layer1_states"]), (773, 590))
@@ -669,8 +679,8 @@ class SavedCountersTest(unittest.TestCase):
         document = json.loads((script.OUTPUT / "eval.json").read_text(encoding="utf-8"))
         key = json.loads((script.ACCEPTANCE / "key.json").read_text(encoding="utf-8"))
         self.assertEqual(digest((script.OUTPUT / "eval.json").read_bytes()), key["frame"]["eval.json"])
-        self.assertEqual({k: v for k, v in document["code"].items() if k.startswith("nir4/detectors/")},
-                         code_hashes(script.DETECTOR_CODE))
+        self.assertEqual(script.code_changes({k: v for k, v in document["code"].items()
+                                              if k.startswith("nir4/detectors/")}, code_hashes(script.DETECTOR_CODE)), [])
         self.assertEqual(document["corpus_sha256"], digest(script.FRAMES[script.EVAL][1].read_bytes()))
         counts = document["counts"]
         self.assertEqual((counts["questions"], counts["layer1_states"]), (3139, 2678))
@@ -681,7 +691,7 @@ class SavedCountersTest(unittest.TestCase):
 
     def test_reproduction(self):
         document = json.loads((script.OUTPUT / "reproduction.json").read_text(encoding="utf-8"))
-        self.assertEqual(document["code"], self.code())
+        self.assertEqual(script.code_changes(document["code"], self.code()), [])
         self.assertFalse(document["independent"])
         for path, sha in document["sources"].items():
             self.assertEqual(digest((script.ROOT / path).read_bytes()), sha, path)
@@ -697,6 +707,31 @@ class SavedCountersTest(unittest.TestCase):
         v = counts["detectors"]["coordination"]
         self.assertEqual((v["V"]["states"], v["sound"]["states"]), (31, 517))
 
+
+
+@unittest.skipUnless(HAS_PARSERS, "natasha or ufal.udpipe not installed")
+@needs.udpipe
+class GuardsKeepTheDetectorsTest(unittest.TestCase):
+    """Second review, Задача 11 (decision of the user 12.10.2026): with the guards focus and boundaries in the registry,
+    apply() with the three names of semester 4 gives the recorded codes on the first questions of the dev frame — for
+    the detectors whose module did not change since dev.json (method.md §18.6). The whole frames of dev and eval:
+    scripts/review2.py detectors-unchanged (tests.test_second_review)."""
+    QUESTIONS = 40
+
+    def test_first_questions_of_dev(self):
+        from scripts import review2
+        needs.require(script.LAYER.relative_to(needs.ROOT).as_posix())
+        document = json.loads((script.OUTPUT / "dev.json").read_text(encoding="utf-8"))
+        stored = script.read_jsonl(script.LAYER)[:self.QUESTIONS]
+        script.init_worker(SEMESTER_4)
+        rows = script.read_jsonl(script.DEV_FILE)[:self.QUESTIONS]
+        records = [script.frame_item((script.DEV, i, row)) for i, row in enumerate(rows)]
+        names = review2.unchanged_detectors(document)
+        self.assertIn("group_integrity", names)
+        compared = review2.compare_frame(stored, records, names)
+        self.assertGreater(compared["moves"]["matched"], 0)
+        for part, counts in compared.items():
+            self.assertEqual((counts["codes_differ"], counts["only_stored"], counts["only_again"]), (0, 0, 0), part)
 
 if __name__ == "__main__":
     unittest.main()

@@ -7444,6 +7444,187 @@
    "tests_discovered": 1000,
    "task": "Второе ревью, Задача 10",
    "recorded_at_utc": "2026-10-12T10:49:29.776633+00:00"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-3",
+   "definitions_sha256": {
+    "research/method.md": "238a461017a34dc99d31ea7d60a98a0a492b939b1d84f5fe20fbc22b9bb08115",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 11: research/method.md §21 «Стражи „фокус“ и „границы“» записан до кода стражей, с уточнениями пользователя 12.10.2026 (local_start без обычного начала σ; case_ambiguity — порядок тройки подлежащее, дополнение, сказуемое)",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:28:16.611560+00:00"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-4",
+   "definitions_sha256": {
+    "research/method.md": "3a585a50da64a22bdbde17477fede24f99d05cab543e571dc33dfbc4988366ee",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 11: research/method.md §21.4: технические уточнения до кода стражей — многоточие из точек «...» равно «…», токен из знаков конца — знак конца; пробел перед удаляемой запятой — по тексту до хода, восстановленному по карте символов",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:30:02.305609+00:00"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-5",
+   "definitions_sha256": {
+    "research/method.md": "ae5242a44673ded15a6804629cf6af4915a7b0e0dd32d31d50ee7605b5ddb167",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 11: research/method.md §18.6: уточнение правила заморозки детекторов (решение пользователя 12.10.2026) — после открытия ключа приёмки изменённый или новый файл nir4/detectors/*.py принимается только по записи code_revision после открытия ключа с текущим хешем; записи приёмки не переписываются; пересчёт изменённого детектора — в outputs/nir4/review2/",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:36:52.755890+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:39:42.996215+00:00",
+   "path": "nir4/detectors/focus.py",
+   "frozen_sha256": null,
+   "revised_sha256": "439d4712effeb10134fc812e762c9dda6b9e24364745fe5d2afc878f00a687d1",
+   "reason": "новый файл: страж Г «фокус» (research/method.md §21.2) — focus_neighbor, negation_scope, quantifier_order, case_ambiguity (порядок тройки со сказуемым), initial_conjunction_particle; ALLOW → DEFER, как детекторы §18"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:39:43.312263+00:00",
+   "path": "nir4/detectors/boundaries.py",
+   "frozen_sha256": null,
+   "revised_sha256": "b4df2707fb034390096e3326ab3a3e4dbaf2ea9aea5f53c4cb8670a6e72585e9",
+   "reason": "новый файл: страж Д «границы» (research/method.md §21.3) — local_start (без обычного начала σ), inside_quotes, double_comma, source_comma, correlative_end, double_space; ALLOW → DEFER"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:39:43.644421+00:00",
+   "path": "nir4/detectors/__init__.py",
+   "frozen_sha256": "a8892b5ff77a8e8cbfb02339ad16bb96a7ce68e6363d6f9ab888a486fd17d353",
+   "revised_sha256": "86c83340140b53fa713c22c00a4ff540b2208f487bd771b05ed272d09d193980",
+   "reason": "detectors(): стражи focus и boundaries зарегистрированы после трёх детекторов семестра 4; работа трёх детекторов не меняется (кадры dev и eval пересчитаны — коды и счётчики равны записанным)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:39:43.956405+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "c629797d9f543f9602c04c4a95c609edc046cf909897263203e6077c723746e4",
+   "reason": "DETECTORS: добавлены focus и boundaries (выбор generator.guards); нормализованные настройки и settings_sha256 всех сохранённых файлов настроек не меняются (tests.test_nir4_guards.SavedSettingsTest)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:39:44.266208+00:00",
+   "path": "scripts/nir4_detectors.py",
+   "frozen_sha256": "33d9d43e19b078fcf8534f7c5567fffc7b715222edc867aa9b6e68265c852878",
+   "revised_sha256": "9c0db17e4cdc5719ddb5dba9136c31737b1e95deef4331102a345a382c581502",
+   "reason": "проверка заморозки детекторов (eval_frame) по уточнению research/method.md §18.6: после открытия ключа приёмки изменённый или новый файл nir4/detectors/*.py принимается по записи code_revision после открытия ключа с текущим хешем (code_changes, revisions_after_decision)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:39:44.608165+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "ddd131de56fe0e091b693c52714a850d02bc45c439c407871f1cd21dd4dcfe53",
+   "reason": "команда detectors-unchanged: кадры dev и eval тремя детекторами семестра 4 текущим кодом против записанных (unchanged_detectors, compare_frame, detectors_unchanged)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:40:06.977594+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "bddbbb3f13281da18a38902cbd07c93faa408e1769862636637139ca3966d2c2",
+   "reason": "Второе ревью, Задача 11: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/settings.py; minimize: nir4/settings.py; packet: nir4/settings.py; read: nir4/settings.py; search: nir4/settings.py; test: nir4/settings.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "correction",
+   "key": "detectors_unchanged",
+   "reason": "Второе ревью, Задача 11: стражи focus и boundaries в реестре детекторов не меняют работу трёх детекторов семестра 4: кадры dev и eval, пересчитанные текущим кодом, дают записанные коды и счётчики (research/method.md §18.6, решение пользователя 12.10.2026)",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "dev": {
+     "corpus": "sberquad_val_dev",
+     "file": "outputs/nir4/detectors/dev.json",
+     "detectors_compared": [
+      "predicate_attachment",
+      "group_integrity",
+      "coordination"
+     ],
+     "questions": 773,
+     "counts_equal": true,
+     "equal": true,
+     "moves": {
+      "stored": 5418,
+      "again": 5418,
+      "matched": 5418,
+      "only_stored": 0,
+      "only_again": 0,
+      "codes_differ": 0
+     },
+     "layer1": {
+      "stored": 590,
+      "again": 590,
+      "matched": 590,
+      "only_stored": 0,
+      "only_again": 0,
+      "codes_differ": 0
+     }
+    },
+    "eval": {
+     "corpus": "sberquad_val_eval",
+     "file": "outputs/nir4/detectors/eval.json",
+     "detectors_compared": [
+      "predicate_attachment",
+      "group_integrity",
+      "coordination"
+     ],
+     "questions": 3139,
+     "counts_equal": true,
+     "equal": true,
+     "moves": {
+      "stored": 22731,
+      "again": 22731,
+      "matched": 22731,
+      "only_stored": 0,
+      "only_again": 0,
+      "codes_differ": 0
+     },
+     "layer1": {
+      "stored": 2678,
+      "again": 2678,
+      "matched": 2678,
+      "only_stored": 0,
+      "only_again": 0,
+      "codes_differ": 0
+     }
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/detectors_unchanged.json": "e675b1b3cc677e4c322067bf43c2f05b8f5ac772f1b9ae1e54e5c7630e26f32d"
+   },
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:40:17.095908+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 11",
+   "reason": "Второе ревью, Задача 11: стражи focus и boundaries: research/method.md §21 и уточнение §18.6 (записи definitions method_md-3…5), research/NIR4.md §32.11 и строка «Состояния», docs/user_guide.md (как включить generator.guards: [\"focus\", \"boundaries\"] и что это даёт); тесты: новый test_nir4_guards (10), test_nir4_detectors (реестр из пяти имён, заморозка по code_changes, +1 GuardsKeepTheDetectorsTest), test_second_review (+2 DetectorsUnchangedTest)",
+   "files_sha256": {
+    "research/NIR4.md": "2121cb369a2ae21503d19a9f55b903b32ecaa4e39d43e87a0a97ac929fdb0fe2",
+    "research/method.md": "ae5242a44673ded15a6804629cf6af4915a7b0e0dd32d31d50ee7605b5ddb167",
+    "docs/user_guide.md": "67a5100cf554b9a528cac89d4d7ff414043d04e73793ca73f07decc4779e908a",
+    "tests/test_nir4_detectors.py": "a36f56ff46acb28ce2bb9e147fa0d19eadf4963b21194efa7d9aecf26e102df4",
+    "tests/test_nir4_guards.py": "2dd6a13d8abbcd14e0949973294e4deb7d50c7f0beeda2394744865081813e20",
+    "tests/test_second_review.py": "adb3bbcf2e13e56c17b76daf37764b08d388e4358381802e9017cd25f809aae4"
+   },
+   "tests_discovered": 1013,
+   "task": "Второе ревью, Задача 11",
+   "recorded_at_utc": "2026-10-12T11:47:55.333471+00:00"
   }
  ]
 }

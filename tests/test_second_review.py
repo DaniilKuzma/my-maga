@@ -670,5 +670,28 @@ class WordIntegrityPipelineTest(unittest.TestCase):
         self.assertEqual(entry["files_sha256"], {path: digest(review2.WORD_INTEGRITY_EQUIVALENCE.read_bytes())})
 
 
+
+class DetectorsUnchangedTest(unittest.TestCase):
+    """Задача 11: the frames of dev and eval made again with the three detectors of semester 4, the guards in the
+    registry, give the recorded codes and counters (method.md §18.6)."""
+
+    def test_compare_frame(self):
+        stored = [{"input_index": 0, "moves": [{"move_id": "m", "codes": {"a": ["x"], "b": []}}], "layer1": []}]
+        again = [{"input_index": 0, "moves": [{"move_id": "m", "codes": {"a": ["x"], "b": ["y"]}}], "layer1": []}]
+        self.assertEqual(review2.compare_frame(stored, again, ["a"])["moves"]["codes_differ"], 0)
+        self.assertEqual(review2.compare_frame(stored, again, ["a", "b"])["moves"]["codes_differ"], 1)
+
+    def test_the_result(self):
+        document = load(review2.DETECTORS_UNCHANGED)
+        self.assertTrue(document["equal"])
+        for frame in document["frames"].values():
+            self.assertEqual(frame["detectors_compared"], list(review2.SEMESTER_4_DETECTORS))
+            self.assertTrue(frame["counts_equal"])
+        self.assertIn("nir4/detectors/focus.py", document["code"])
+        entry = review2.last_entry("detectors_unchanged")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py detectors-unchanged --register)")
+        path = review2.DETECTORS_UNCHANGED.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.DETECTORS_UNCHANGED.read_bytes())})
+
 if __name__ == "__main__":
     unittest.main()

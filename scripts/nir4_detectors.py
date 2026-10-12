@@ -406,16 +406,42 @@ def reviewed_contexts():
     return nir2, nir3
 
 
+DECISION = ACCEPTANCE / "key_opened.json"  # the decision on the detectors: the key of the acceptance opened
+MANIFEST = ROOT / "research/nir4_manifest.json"
+
+
+def revisions_after_decision():
+    """{path: {SHA-256}} of the code revisions of the manifest of semester 4 recorded after the key of the acceptance was
+    opened (method.md §18.6, second review Задача 11): before it the code of the detectors does not change."""
+    from datetime import datetime
+    opened = datetime.fromisoformat(json.loads(DECISION.read_text(encoding="utf-8"))["opened_utc"])
+    found = {}
+    for entry in json.loads(MANIFEST.read_text(encoding="utf-8")).get("addenda", []):
+        if entry.get("kind") == "code_revision" and datetime.fromisoformat(entry["recorded_at_utc"]) > opened:
+            found.setdefault(entry["path"], set()).add(entry["revised_sha256"])
+    return found
+
+
+def code_changes(recorded, current):
+    """The paths whose current SHA-256 differs from the recorded one (a new or a removed file included) and that no
+    code revision after the decision accepts with the current hash (method.md §18.6); [] — the code of the record."""
+    accepted = revisions_after_decision()
+    return sorted(path for path in set(recorded) | set(current)
+                  if recorded.get(path) != current.get(path) and current.get(path) not in accepted.get(path, set()))
+
+
 def eval_frame():
-    """The records of eval.json, checked: the file hash and the detectors unchanged since the frame was built."""
+    """The records of eval.json, checked: the file hash and the detectors unchanged since the frame was built, but for
+    the code revisions after the decision on the detectors (code_changes)."""
     from nir4.pipeline import code_hashes
     document = json.loads((OUTPUT / "eval.json").read_text(encoding="utf-8"))
     layer = layer_path(EVAL)
     if digest(layer.read_bytes()) != document["records"]["sha256"]:
         raise SystemExit("записи слоя 1 eval не совпадают с eval.json: пересоберите командой eval-frame")
     current = code_hashes(DETECTOR_CODE)
-    if {k: v for k, v in document["code"].items() if k.startswith("nir4/detectors/")} != current:
-        raise SystemExit("детекторы изменились после построения совокупности: правило §18.6 это запрещает")
+    if code_changes({k: v for k, v in document["code"].items() if k.startswith("nir4/detectors/")}, current):
+        raise SystemExit("детекторы изменились после построения совокупности без записи code_revision после решения "
+                         "по детекторам: правило §18.6 это запрещает")
     return document, read_jsonl(layer), current
 
 

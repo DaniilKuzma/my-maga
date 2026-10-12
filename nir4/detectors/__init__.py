@@ -1,5 +1,6 @@
 """Risk detectors of semester 4 for the defect classes of the review of NIR-3 (PLAN_NIR4.md, block 3;
-research/method.md §18).
+research/method.md §18) and the guards focus and boundaries of the second review (PLAN_SECOND_REVIEW.md, Задача 11;
+research/method.md §21), which work the same way.
 
 A detector reads the parses of the text a move is enumerated on (the source in R1, the current state in R2) — the
 first parser (Natasha, the parser of the generator) and the second one (UDPipe on the shared segmentation, the
@@ -138,10 +139,11 @@ def shared_segmentation(parsed, secondary):
 
 
 def detectors():
-    """name -> check(context) -> list of codes. The detectors of задачи 10–12 (method.md §18.3–18.5)."""
-    from nir4.detectors import coordination, group_integrity, predicate_attachment
+    """name -> check(context) -> list of codes. The detectors of задачи 10–12 (method.md §18.3–18.5) and the guards
+    focus and boundaries of the second review (PLAN_SECOND_REVIEW.md, Задача 11; method.md §21)."""
+    from nir4.detectors import boundaries, coordination, focus, group_integrity, predicate_attachment
     return {predicate_attachment.NAME: predicate_attachment.check, group_integrity.NAME: group_integrity.check,
-            coordination.NAME: coordination.check}
+            coordination.NAME: coordination.check, focus.NAME: focus.check, boundaries.NAME: boundaries.check}
 
 
 def check_move(parsed, secondary, move, names):

@@ -21,6 +21,10 @@ word-integrity-equivalence [--run] [--no-spaces] [--register] — Задача 1
            a state now do (a failed one must change the words of the text and be named in no record of NIR-3) ->
            outputs/nir4/review2/word_integrity_equivalence.json; --register — the entry kind "correction", key
            "word_integrity_pipeline".
+detectors-unchanged [--register] — Задача 11: the frames of dev and eval of the detectors of semester 4 made again by the
+           current code with their three names (the guards focus and boundaries in the registry) against the stored
+           records and counters, for the detectors whose module did not change -> outputs/nir4/review2/
+           detectors_unchanged.json; --register — the entry kind "correction", key "detectors_unchanged".
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -2161,6 +2165,75 @@ def word_integrity_summary(document):
     return summary
 
 
+# ---- Задача 11: the guards focus and boundaries do not change the detectors of semester 4 ---------------------------
+
+DETECTORS_UNCHANGED = OUTPUT / "detectors_unchanged.json"
+SEMESTER_4_DETECTORS = ("predicate_attachment", "group_integrity", "coordination")
+
+
+def unchanged_detectors(document):
+    """The detectors of semester 4 whose module has the SHA-256 recorded in a counters file (dev.json, eval.json): only
+    they are counted again by the current code (method.md §18.6, decision of the user 12.10.2026)."""
+    return [name for name in SEMESTER_4_DETECTORS
+            if digest((ROOT / f"nir4/detectors/{name}.py").read_bytes()) == document["code"][f"nir4/detectors/{name}.py"]]
+
+
+def compare_frame(stored, records, names):
+    """The codes of the detectors `names` on the moves of the sources and on the states of layer 1, matched by move_id
+    and state_id between the stored records of a frame and the records made again: matched, only on one side, codes
+    that differ."""
+    def index(rows, part, key):
+        return {(r["input_index"], x[key]): x for r in rows for x in r.get(part) or []}
+    found = {}
+    for part, key in (("moves", "move_id"), ("layer1", "state_id")):
+        a, b = index(stored, part, key), index(records, part, key)
+        both = sorted(set(a) & set(b))
+        differ = [k for k in both if any(a[k]["codes"][n] != b[k]["codes"][n] for n in names)]
+        found[part] = {"stored": len(a), "again": len(b), "matched": len(both), "only_stored": len(set(a) - set(b)),
+                       "only_again": len(set(b) - set(a)), "codes_differ": len(differ),
+                       "codes_differ_at": [f"{i}:{x[:12]}" for i, x in differ[:20]]}
+    return found
+
+
+def detectors_unchanged(output=DETECTORS_UNCHANGED, workers=None):
+    """The frames of dev and eval (layer 1 of R1 / P-strict, scripts/nir4_detectors.py::frame_item) made again by the
+    current code with the three detectors of semester 4 (apply() with their names, the guards present in the registry),
+    compared with the stored records and counters of dev.json and eval.json for the detectors whose module did not
+    change; nothing of semester 4 is rewritten."""
+    import multiprocessing
+    from scripts import nir4_detectors as det
+    result = {}
+    for corpus in (det.DEV, det.EVAL):
+        label, path = det.FRAMES[corpus]
+        document = json.loads((det.OUTPUT / f"{label}.json").read_text(encoding="utf-8"))
+        layer = det.layer_path(corpus)
+        if digest(layer.read_bytes()) != document["records"]["sha256"]:
+            raise SystemExit(f"{layer.relative_to(ROOT).as_posix()}: not the records of {label}.json")
+        stored = det.read_jsonl(layer)
+        names = unchanged_detectors(document)
+        rows = det.read_jsonl(path)
+        with multiprocessing.Pool(workers or det.WORKERS, initializer=det.init_worker,
+                                  initargs=(SEMESTER_4_DETECTORS,)) as pool:
+            records = pool.map(det.frame_item, [(corpus, i, row) for i, row in enumerate(rows)], chunksize=4)
+        compared = compare_frame(stored, records, names)
+        counts_equal = (det.dev_summary(records, SEMESTER_4_DETECTORS) == document["counts"]
+                        if names == list(SEMESTER_4_DETECTORS) else None)
+        result[label] = {"corpus": corpus, "file": f"outputs/nir4/detectors/{label}.json", "detectors_compared": names,
+                         "questions": len(records), **compared, "counts_equal": counts_equal,
+                         "equal": counts_equal is not False and all(
+                             c["codes_differ"] == 0 and c["only_stored"] == 0 and c["only_again"] == 0
+                             for c in compared.values())}
+    document = {"schema": "review2_detectors_unchanged", "task": task_of("Задача 11"), "written_at_utc": nir4_protocol.now(),
+                "what": "the frames of dev and eval of the detectors of semester 4 made again by the current code with "
+                        "their three names, the guards focus and boundaries in the registry",
+                "code": {path: digest((ROOT / path).read_bytes())
+                         for path in sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "nir4/detectors").glob("*.py"))},
+                "frames": result, "equal": all(r["equal"] for r in result.values())}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -2220,7 +2293,25 @@ def main(argv=None):
     command.add_argument("--no-spaces", action="store_true", help="без проверки состояний хранимых пространств")
     command.add_argument("--register", action="store_true", help="запись addenda word_integrity_pipeline с хешем "
                                                                  "файла (только при равенстве и 0 отказов)")
+    command = commands.add_parser("detectors-unchanged", help="Задача 11: кадры dev и eval тремя детекторами семестра 4 "
+                                                              "текущим кодом против записанных (стражи в реестре)")
+    command.add_argument("--register", action="store_true", help="запись addenda detectors_unchanged с хешем файла "
+                                                                 "(только при равенстве)")
     args = cli.parse_args(argv)
+    if args.command == "detectors-unchanged":
+        document = detectors_unchanged()
+        summary = {label: {k: v for k, v in frame.items() if k not in ("moves", "layer1")}
+                   | {part: {k: v for k, v in frame[part].items() if k != "codes_differ_at"} for part in ("moves", "layer1")}
+                   for label, frame in document["frames"].items()}
+        if args.register:
+            if not document["equal"]:
+                raise SystemExit("the detectors of semester 4 give other codes: nothing is registered")
+            register_result("detectors_unchanged", "Задача 11", DETECTORS_UNCHANGED, summary,
+                            "стражи focus и boundaries в реестре детекторов не меняют работу трёх детекторов семестра 4: "
+                            "кадры dev и eval, пересчитанные текущим кодом, дают записанные коды и счётчики "
+                            "(research/method.md §18.6, решение пользователя 12.10.2026)")
+        print(json.dumps({"equal": document["equal"], "frames": summary}, ensure_ascii=False, indent=1))
+        return
     if args.command == "word-integrity-equivalence":
         if args.register and args.no_spaces:
             raise SystemExit("the registered result includes the stored spaces")

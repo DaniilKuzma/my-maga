@@ -1,0 +1,77 @@
+{
+ "schema": "review2_detectors_unchanged",
+ "task": "Второе ревью, Задача 11",
+ "written_at_utc": "2026-10-12T11:39:10.712495+00:00",
+ "what": "the frames of dev and eval of the detectors of semester 4 made again by the current code with their three names, the guards focus and boundaries in the registry",
+ "code": {
+  "nir4/detectors/__init__.py": "86c83340140b53fa713c22c00a4ff540b2208f487bd771b05ed272d09d193980",
+  "nir4/detectors/boundaries.py": "b4df2707fb034390096e3326ab3a3e4dbaf2ea9aea5f53c4cb8670a6e72585e9",
+  "nir4/detectors/coordination.py": "512e8350cba96dabef0228a3cc81ac4cc4f864bea6fb71818a77a70f797a6908",
+  "nir4/detectors/focus.py": "439d4712effeb10134fc812e762c9dda6b9e24364745fe5d2afc878f00a687d1",
+  "nir4/detectors/group_integrity.py": "7079526ec297dca20236d10370e81c84332b0058fad7ba822083222da103df5a",
+  "nir4/detectors/predicate_attachment.py": "478c76e30a3cb13e2830116f197313f1c7cc0a91d19b4e14c9ddefbf5c025542"
+ },
+ "frames": {
+  "dev": {
+   "corpus": "sberquad_val_dev",
+   "file": "outputs/nir4/detectors/dev.json",
+   "detectors_compared": [
+    "predicate_attachment",
+    "group_integrity",
+    "coordination"
+   ],
+   "questions": 773,
+   "moves": {
+    "stored": 5418,
+    "again": 5418,
+    "matched": 5418,
+    "only_stored": 0,
+    "only_again": 0,
+    "codes_differ": 0,
+    "codes_differ_at": []
+   },
+   "layer1": {
+    "stored": 590,
+    "again": 590,
+    "matched": 590,
+    "only_stored": 0,
+    "only_again": 0,
+    "codes_differ": 0,
+    "codes_differ_at": []
+   },
+   "counts_equal": true,
+   "equal": true
+  },
+  "eval": {
+   "corpus": "sberquad_val_eval",
+   "file": "outputs/nir4/detectors/eval.json",
+   "detectors_compared": [
+    "predicate_attachment",
+    "group_integrity",
+    "coordination"
+   ],
+   "questions": 3139,
+   "moves": {
+    "stored": 22731,
+    "again": 22731,
+    "matched": 22731,
+    "only_stored": 0,
+    "only_again": 0,
+    "codes_differ": 0,
+    "codes_differ_at": []
+   },
+   "layer1": {
+    "stored": 2678,
+    "again": 2678,
+    "matched": 2678,
+    "only_stored": 0,
+    "only_again": 0,
+    "codes_differ": 0,
+    "codes_differ_at": []
+   },
+   "counts_equal": true,
+   "equal": true
+  }
+ },
+ "equal": true
+}
