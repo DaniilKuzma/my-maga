@@ -1,0 +1,7734 @@
+{
+ "schema": "review2_c6_controls",
+ "task": "Второе ревью, Задача 6",
+ "definitions": {
+  "research/second_review_definitions.md": "e440acd524bdbff59584fecf040d07879fa75e7ee8cb081f601758aba032dc28"
+ },
+ "corpora": {
+  "sberquad_val_eval": {
+   "R1|P-base": {
+    "per_model": {
+     "mbert_squad1": {
+      "protocol": {
+       "pairs": 80,
+       "transfers": 12,
+       "transfer_share": {
+        "value": 0.15,
+        "ci95": [
+         0.0411,
+         0.2738
+        ]
+       },
+       "baseline_share": 0.0115,
+       "difference": {
+        "value": 0.1385,
+        "ci95": [
+         0.0327,
+         0.2586
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 63,
+       "without_other_states": 17,
+       "transfer": {
+        "value": 0.1429,
+        "n": 63,
+        "events": 9.0,
+        "ci95": [
+         0.0312,
+         0.275
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0819,
+        "n": 63,
+        "events": 5.162745098039215,
+        "ci95": [
+         0.0228,
+         0.1534
+        ]
+       },
+       "difference": {
+        "value": 0.0609,
+        "ci95": [
+         -0.0222,
+         0.1574
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 63,
+       "without_other_states": 17,
+       "transfer": {
+        "value": 0.1429,
+        "n": 63,
+        "events": 9.0,
+        "ci95": [
+         0.0312,
+         0.275
+        ]
+       },
+       "question_baseline": {
+        "value": 0.082,
+        "n": 63,
+        "events": 5.163636363636364,
+        "ci95": [
+         0.0228,
+         0.1534
+        ]
+       },
+       "difference": {
+        "value": 0.0609,
+        "ci95": [
+         -0.0222,
+         0.1574
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "undecided": 9,
+      "space_complete": {
+       "observations": 54,
+       "without_other_states": 17,
+       "transfer": {
+        "value": 0.1667,
+        "n": 54,
+        "events": 9.0,
+        "ci95": [
+         0.037,
+         0.3111
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0951,
+        "n": 54,
+        "events": 5.133333333333333,
+        "ci95": [
+         0.027,
+         0.174
+        ]
+       },
+       "difference": {
+        "value": 0.0716,
+        "ci95": [
+         -0.0263,
+         0.1795
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "sound_only": {
+       "observations": 26,
+       "without_other_states": 8,
+       "transfer": {
+        "value": 0.0385,
+        "n": 26,
+        "events": 1.0,
+        "ci95": [
+         0.0,
+         0.1333
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0768,
+        "n": 26,
+        "events": 1.996078431372549,
+        "ci95": [
+         0.0012,
+         0.1762
+        ]
+       },
+       "difference": {
+        "value": -0.0383,
+        "ci95": [
+         -0.1574,
+         0.0865
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 2,
+       "without_other_states": 0,
+       "transfer": {
+        "value": 0.0,
+        "n": 2,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 2,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 3,
+         "transfers": 3,
+         "share": 1.0
+        },
+        "defective_move": {
+         "observations": 2,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 41,
+         "transfers": 8,
+         "share": 0.1951
+        },
+        "sound": {
+         "observations": 34,
+         "transfers": 1,
+         "share": 0.0294
+        }
+       },
+       "transfers_labelled": 4,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "xlmr_large_squad2": {
+        "questions": 620,
+        "donor_violated": 22,
+        "p_recipient_given_donor": 0.2273,
+        "p_recipient": 0.0194
+       },
+       "mdeberta_squad2": {
+        "questions": 658,
+        "donor_violated": 11,
+        "p_recipient_given_donor": 0.3636,
+        "p_recipient": 0.0152
+       },
+       "mbert_tydiqa": {
+        "questions": 562,
+        "donor_violated": 19,
+        "p_recipient_given_donor": 0.1053,
+        "p_recipient": 0.0089
+       },
+       "mdeberta_ctrl": {
+        "questions": 681,
+        "donor_violated": 8,
+        "p_recipient_given_donor": 0.5,
+        "p_recipient": 0.022
+       }
+      }
+     },
+     "xlmr_large_squad2": {
+      "protocol": {
+       "pairs": 71,
+       "transfers": 17,
+       "transfer_share": {
+        "value": 0.2394,
+        "ci95": [
+         0.1087,
+         0.3766
+        ]
+       },
+       "baseline_share": 0.0269,
+       "difference": {
+        "value": 0.2125,
+        "ci95": [
+         0.0852,
+         0.3453
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 56,
+       "without_other_states": 15,
+       "transfer": {
+        "value": 0.2143,
+        "n": 56,
+        "events": 12.0,
+        "ci95": [
+         0.0769,
+         0.3636
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1355,
+        "n": 56,
+        "events": 7.585714285714285,
+        "ci95": [
+         0.0541,
+         0.2253
+        ]
+       },
+       "difference": {
+        "value": 0.0788,
+        "ci95": [
+         -0.0078,
+         0.1824
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 56,
+       "without_other_states": 15,
+       "transfer": {
+        "value": 0.2143,
+        "n": 56,
+        "events": 12.0,
+        "ci95": [
+         0.0769,
+         0.3636
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1355,
+        "n": 56,
+        "events": 7.585714285714285,
+        "ci95": [
+         0.0541,
+         0.2253
+        ]
+       },
+       "difference": {
+        "value": 0.0788,
+        "ci95": [
+         -0.0078,
+         0.1824
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "undecided": 3,
+      "space_complete": {
+       "observations": 51,
+       "without_other_states": 15,
+       "transfer": {
+        "value": 0.1961,
+        "n": 51,
+        "events": 10.0,
+        "ci95": [
+         0.0606,
+         0.3443
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1409,
+        "n": 51,
+        "events": 7.185714285714285,
+        "ci95": [
+         0.0516,
+         0.2378
+        ]
+       },
+       "difference": {
+        "value": 0.0552,
+        "ci95": [
+         -0.0232,
+         0.1529
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "sound_only": {
+       "observations": 29,
+       "without_other_states": 8,
+       "transfer": {
+        "value": 0.1034,
+        "n": 29,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.2308
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1176,
+        "n": 29,
+        "events": 3.4095238095238094,
+        "ci95": [
+         0.0198,
+         0.2308
+        ]
+       },
+       "difference": {
+        "value": -0.0141,
+        "ci95": [
+         -0.1214,
+         0.1192
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 3,
+       "without_other_states": 0,
+       "transfer": {
+        "value": 0.0,
+        "n": 3,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 3,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 3,
+         "transfers": 3,
+         "share": 1.0
+        },
+        "defective_move": {
+         "observations": 3,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 28,
+         "transfers": 11,
+         "share": 0.3929
+        },
+        "sound": {
+         "observations": 37,
+         "transfers": 3,
+         "share": 0.0811
+        }
+       },
+       "transfers_labelled": 6,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 620,
+        "donor_violated": 12,
+        "p_recipient_given_donor": 0.4167,
+        "p_recipient": 0.0355
+       },
+       "mdeberta_squad2": {
+        "questions": 686,
+        "donor_violated": 14,
+        "p_recipient_given_donor": 0.2143,
+        "p_recipient": 0.0321
+       },
+       "mbert_tydiqa": {
+        "questions": 546,
+        "donor_violated": 17,
+        "p_recipient_given_donor": 0.3529,
+        "p_recipient": 0.0366
+       },
+       "mdeberta_ctrl": {
+        "questions": 716,
+        "donor_violated": 11,
+        "p_recipient_given_donor": 0.4545,
+        "p_recipient": 0.0433
+       }
+      }
+     },
+     "mdeberta_squad2": {
+      "protocol": {
+       "pairs": 86,
+       "transfers": 9,
+       "transfer_share": {
+        "value": 0.1047,
+        "ci95": [
+         0.0238,
+         0.1961
+        ]
+       },
+       "baseline_share": 0.0105,
+       "difference": {
+        "value": 0.0942,
+        "ci95": [
+         0.0158,
+         0.1824
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 68,
+       "without_other_states": 18,
+       "transfer": {
+        "value": 0.0882,
+        "n": 68,
+        "events": 6.0,
+        "ci95": [
+         0.0156,
+         0.1667
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0508,
+        "n": 68,
+        "events": 3.4544117647058816,
+        "ci95": [
+         0.0005,
+         0.0997
+        ]
+       },
+       "difference": {
+        "value": 0.0374,
+        "ci95": [
+         -0.0111,
+         0.0971
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 68,
+       "without_other_states": 18,
+       "transfer": {
+        "value": 0.0882,
+        "n": 68,
+        "events": 6.0,
+        "ci95": [
+         0.0156,
+         0.1667
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0515,
+        "n": 68,
+        "events": 3.500338491295938,
+        "ci95": [
+         0.0005,
+         0.1014
+        ]
+       },
+       "difference": {
+        "value": 0.0368,
+        "ci95": [
+         -0.0116,
+         0.0967
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "undecided": 8,
+      "space_complete": {
+       "observations": 58,
+       "without_other_states": 18,
+       "transfer": {
+        "value": 0.069,
+        "n": 58,
+        "events": 4.0,
+        "ci95": [
+         0.0,
+         0.1562
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0295,
+        "n": 58,
+        "events": 1.708333333333333,
+        "ci95": [
+         0.0,
+         0.0718
+        ]
+       },
+       "difference": {
+        "value": 0.0395,
+        "ci95": [
+         -0.0167,
+         0.1093
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "sound_only": {
+       "observations": 31,
+       "without_other_states": 9,
+       "transfer": {
+        "value": 0.0645,
+        "n": 31,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.1515
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0743,
+        "n": 31,
+        "events": 2.304411764705882,
+        "ci95": [
+         0.0,
+         0.1587
+        ]
+       },
+       "difference": {
+        "value": -0.0098,
+        "ci95": [
+         -0.0911,
+         0.0953
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 4,
+       "without_other_states": 0,
+       "transfer": {
+        "value": 0.0,
+        "n": 4,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1667,
+        "n": 4,
+        "events": 0.6666666666666666,
+        "ci95": [
+         0.0,
+         0.3333
+        ]
+       },
+       "difference": {
+        "value": -0.1667,
+        "ci95": [
+         -0.3333,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 3,
+         "transfers": 3,
+         "share": 1.0
+        },
+        "defective_move": {
+         "observations": 4,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 39,
+         "transfers": 4,
+         "share": 0.1026
+        },
+        "sound": {
+         "observations": 40,
+         "transfers": 2,
+         "share": 0.05
+        }
+       },
+       "transfers_labelled": 5,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 658,
+        "donor_violated": 10,
+        "p_recipient_given_donor": 0.4,
+        "p_recipient": 0.0167
+       },
+       "xlmr_large_squad2": {
+        "questions": 686,
+        "donor_violated": 22,
+        "p_recipient_given_donor": 0.1364,
+        "p_recipient": 0.0204
+       },
+       "mbert_tydiqa": {
+        "questions": 594,
+        "donor_violated": 20,
+        "p_recipient_given_donor": 0.05,
+        "p_recipient": 0.0135
+       },
+       "mdeberta_ctrl": {
+        "questions": 745,
+        "donor_violated": 11,
+        "p_recipient_given_donor": 0.1818,
+        "p_recipient": 0.0201
+       }
+      }
+     },
+     "mbert_tydiqa": {
+      "protocol": {
+       "pairs": 46,
+       "transfers": 11,
+       "transfer_share": {
+        "value": 0.2391,
+        "ci95": [
+         0.0882,
+         0.4131
+        ]
+       },
+       "baseline_share": 0.017,
+       "difference": {
+        "value": 0.2221,
+        "ci95": [
+         0.0741,
+         0.3932
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 38,
+       "without_other_states": 8,
+       "transfer": {
+        "value": 0.2368,
+        "n": 38,
+        "events": 9.0,
+        "ci95": [
+         0.0645,
+         0.44
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1623,
+        "n": 38,
+        "events": 6.166666666666666,
+        "ci95": [
+         0.0049,
+         0.3529
+        ]
+       },
+       "difference": {
+        "value": 0.0746,
+        "ci95": [
+         -0.0043,
+         0.1825
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 38,
+       "without_other_states": 8,
+       "transfer": {
+        "value": 0.2368,
+        "n": 38,
+        "events": 9.0,
+        "ci95": [
+         0.0645,
+         0.44
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1623,
+        "n": 38,
+        "events": 6.166666666666666,
+        "ci95": [
+         0.0049,
+         0.3529
+        ]
+       },
+       "difference": {
+        "value": 0.0746,
+        "ci95": [
+         -0.0043,
+         0.1825
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "undecided": 4,
+      "space_complete": {
+       "observations": 34,
+       "without_other_states": 8,
+       "transfer": {
+        "value": 0.2647,
+        "n": 34,
+        "events": 9.0,
+        "ci95": [
+         0.0741,
+         0.4792
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1814,
+        "n": 34,
+        "events": 6.166666666666666,
+        "ci95": [
+         0.0056,
+         0.3834
+        ]
+       },
+       "difference": {
+        "value": 0.0833,
+        "ci95": [
+         -0.0049,
+         0.2014
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "sound_only": {
+       "observations": 17,
+       "without_other_states": 2,
+       "transfer": {
+        "value": 0.1765,
+        "n": 17,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.4211
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0588,
+        "n": 17,
+        "events": 1.0,
+        "ci95": [
+         0.0,
+         0.2143
+        ]
+       },
+       "difference": {
+        "value": 0.1176,
+        "ci95": [
+         0.0,
+         0.3333
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "defective_only": {
+       "observations": 2,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0,
+        "n": 2,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 2,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 3,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 24,
+         "transfers": 8,
+         "share": 0.3333
+        },
+        "sound": {
+         "observations": 19,
+         "transfers": 3,
+         "share": 0.1579
+        }
+       },
+       "transfers_labelled": 3,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 562,
+        "donor_violated": 5,
+        "p_recipient_given_donor": 0.4,
+        "p_recipient": 0.0338
+       },
+       "xlmr_large_squad2": {
+        "questions": 546,
+        "donor_violated": 20,
+        "p_recipient_given_donor": 0.3,
+        "p_recipient": 0.0311
+       },
+       "mdeberta_squad2": {
+        "questions": 594,
+        "donor_violated": 8,
+        "p_recipient_given_donor": 0.125,
+        "p_recipient": 0.0337
+       },
+       "mdeberta_ctrl": {
+        "questions": 598,
+        "donor_violated": 6,
+        "p_recipient_given_donor": 0.3333,
+        "p_recipient": 0.0334
+       }
+      }
+     },
+     "mdeberta_ctrl": {
+      "protocol": {
+       "pairs": 109,
+       "transfers": 9,
+       "transfer_share": {
+        "value": 0.0826,
+        "ci95": [
+         0.0101,
+         0.1702
+        ]
+       },
+       "baseline_share": 0.0066,
+       "difference": {
+        "value": 0.076,
+        "ci95": [
+         0.0049,
+         0.162
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 85,
+       "without_other_states": 24,
+       "transfer": {
+        "value": 0.0706,
+        "n": 85,
+        "events": 6.0,
+        "ci95": [
+         0.0,
+         0.1625
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0274,
+        "n": 85,
+        "events": 2.327380952380952,
+        "ci95": [
+         0.0,
+         0.0638
+        ]
+       },
+       "difference": {
+        "value": 0.0432,
+        "ci95": [
+         -0.0034,
+         0.1051
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 85,
+       "without_other_states": 24,
+       "transfer": {
+        "value": 0.0706,
+        "n": 85,
+        "events": 6.0,
+        "ci95": [
+         0.0,
+         0.1625
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0274,
+        "n": 85,
+        "events": 2.327380952380952,
+        "ci95": [
+         0.0,
+         0.0638
+        ]
+       },
+       "difference": {
+        "value": 0.0432,
+        "ci95": [
+         -0.0034,
+         0.1051
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "undecided": 21,
+      "space_complete": {
+       "observations": 64,
+       "without_other_states": 24,
+       "transfer": {
+        "value": 0.0938,
+        "n": 64,
+        "events": 6.0,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0364,
+        "n": 64,
+        "events": 2.327380952380952,
+        "ci95": [
+         0.0,
+         0.0785
+        ]
+       },
+       "difference": {
+        "value": 0.0574,
+        "ci95": [
+         -0.0048,
+         0.1308
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "sound_only": {
+       "observations": 42,
+       "without_other_states": 10,
+       "transfer": {
+        "value": 0.0238,
+        "n": 42,
+        "events": 1.0,
+        "ci95": [
+         0.0,
+         0.0857
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0208,
+        "n": 42,
+        "events": 0.875,
+        "ci95": [
+         0.0,
+         0.07
+        ]
+       },
+       "difference": {
+        "value": 0.003,
+        "ci95": [
+         -0.0597,
+         0.075
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 3,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0,
+        "n": 3,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0952,
+        "n": 3,
+        "events": 0.2857142857142857,
+        "ci95": [
+         0.0,
+         0.2857
+        ]
+       },
+       "difference": {
+        "value": -0.0952,
+        "ci95": [
+         -0.2857,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 3,
+         "transfers": 3,
+         "share": 1.0
+        },
+        "defective_move": {
+         "observations": 4,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 50,
+         "transfers": 5,
+         "share": 0.1
+        },
+        "sound": {
+         "observations": 52,
+         "transfers": 1,
+         "share": 0.0192
+        }
+       },
+       "transfers_labelled": 4,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 681,
+        "donor_violated": 15,
+        "p_recipient_given_donor": 0.2667,
+        "p_recipient": 0.0117
+       },
+       "xlmr_large_squad2": {
+        "questions": 716,
+        "donor_violated": 31,
+        "p_recipient_given_donor": 0.1613,
+        "p_recipient": 0.0154
+       },
+       "mdeberta_squad2": {
+        "questions": 745,
+        "donor_violated": 15,
+        "p_recipient_given_donor": 0.1333,
+        "p_recipient": 0.0148
+       },
+       "mbert_tydiqa": {
+        "questions": 598,
+        "donor_violated": 20,
+        "p_recipient_given_donor": 0.1,
+        "p_recipient": 0.01
+       }
+      }
+     }
+    },
+    "all_recipients": {
+     "observations": 310,
+     "without_other_states": 82,
+     "transfer": {
+      "value": 0.1355,
+      "n": 310,
+      "events": 42.0,
+      "ci95": [
+       0.0615,
+       0.2118
+      ]
+     },
+     "question_baseline": {
+      "value": 0.0797,
+      "n": 310,
+      "events": 24.696918767507,
+      "ci95": [
+       0.0381,
+       0.1185
+      ]
+     },
+     "difference": {
+      "value": 0.0558,
+      "ci95": [
+       0.0096,
+       0.1038
+      ]
+     },
+     "verdict": "above_0"
+    },
+    "all_recipients_labels": {
+     "by_label": {
+      "ambiguous": {
+       "observations": 12,
+       "transfers": 12,
+       "share": 1.0
+      },
+      "defective_move": {
+       "observations": 16,
+       "transfers": 0,
+       "share": 0.0
+      },
+      "not_labelled": {
+       "observations": 182,
+       "transfers": 36,
+       "share": 0.1978
+      },
+      "sound": {
+       "observations": 182,
+       "transfers": 10,
+       "share": 0.0549
+      }
+     },
+     "transfers_labelled": 22,
+     "transfers_from_defective_move": 0,
+     "share_from_defective_move": 0.0
+    },
+    "corpus_verdicts": {
+     "protocol": "confirmed",
+     "question_baseline": "not_confirmed",
+     "question_baseline_undecided_asked": "not_confirmed",
+     "space_complete": "not_confirmed",
+     "sound_only": "not_confirmed",
+     "defective_only": "insufficient"
+    },
+    "anomalies": 0
+   },
+   "R2|P-wide": {
+    "per_model": {
+     "mbert_squad1": {
+      "protocol": {
+       "pairs": 236,
+       "transfers": 43,
+       "transfer_share": {
+        "value": 0.1822,
+        "ci95": [
+         0.1022,
+         0.2717
+        ]
+       },
+       "baseline_share": 0.013,
+       "difference": {
+        "value": 0.1692,
+        "ci95": [
+         0.0916,
+         0.2571
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 205,
+       "without_other_states": 31,
+       "transfer": {
+        "value": 0.161,
+        "n": 205,
+        "events": 33.0,
+        "ci95": [
+         0.0788,
+         0.2538
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0376,
+        "n": 205,
+        "events": 7.709976085295779,
+        "ci95": [
+         0.0102,
+         0.0704
+        ]
+       },
+       "difference": {
+        "value": 0.1234,
+        "ci95": [
+         0.0545,
+         0.2008
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 205,
+       "without_other_states": 31,
+       "transfer": {
+        "value": 0.161,
+        "n": 205,
+        "events": 33.0,
+        "ci95": [
+         0.0788,
+         0.2538
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0378,
+        "n": 205,
+        "events": 7.746474684735555,
+        "ci95": [
+         0.0103,
+         0.0705
+        ]
+       },
+       "difference": {
+        "value": 0.1232,
+        "ci95": [
+         0.0543,
+         0.2007
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 76,
+      "space_complete": {
+       "observations": 132,
+       "without_other_states": 24,
+       "transfer": {
+        "value": 0.2197,
+        "n": 132,
+        "events": 29.0,
+        "ci95": [
+         0.1091,
+         0.3431
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0493,
+        "n": 132,
+        "events": 6.502886002886002,
+        "ci95": [
+         0.0091,
+         0.0966
+        ]
+       },
+       "difference": {
+        "value": 0.1704,
+        "ci95": [
+         0.0746,
+         0.2785
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 77,
+       "without_other_states": 10,
+       "transfer": {
+        "value": 0.026,
+        "n": 77,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.0667
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0305,
+        "n": 77,
+        "events": 2.3447712418300655,
+        "ci95": [
+         0.0005,
+         0.0763
+        ]
+       },
+       "difference": {
+        "value": -0.0045,
+        "ci95": [
+         -0.0339,
+         0.0328
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 27,
+       "without_other_states": 9,
+       "transfer": {
+        "value": 0.4074,
+        "n": 27,
+        "events": 11.0,
+        "ci95": [
+         0.1176,
+         0.6667
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0676,
+        "n": 27,
+        "events": 1.8255223037831734,
+        "ci95": [
+         0.0,
+         0.1499
+        ]
+       },
+       "difference": {
+        "value": 0.3398,
+        "ci95": [
+         0.0869,
+         0.5741
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 5,
+         "transfers": 3,
+         "share": 0.6
+        },
+        "defective_move": {
+         "observations": 36,
+         "transfers": 15,
+         "share": 0.4167
+        },
+        "not_labelled": {
+         "observations": 108,
+         "transfers": 23,
+         "share": 0.213
+        },
+        "sound": {
+         "observations": 87,
+         "transfers": 2,
+         "share": 0.023
+        }
+       },
+       "transfers_labelled": 20,
+       "transfers_from_defective_move": 15,
+       "share_from_defective_move": 0.75
+      },
+      "question_level": {
+       "xlmr_large_squad2": {
+        "questions": 954,
+        "donor_violated": 50,
+        "p_recipient_given_donor": 0.24,
+        "p_recipient": 0.0356
+       },
+       "mdeberta_squad2": {
+        "questions": 1010,
+        "donor_violated": 30,
+        "p_recipient_given_donor": 0.4,
+        "p_recipient": 0.0317
+       },
+       "mbert_tydiqa": {
+        "questions": 855,
+        "donor_violated": 49,
+        "p_recipient_given_donor": 0.1633,
+        "p_recipient": 0.0246
+       },
+       "mdeberta_ctrl": {
+        "questions": 1033,
+        "donor_violated": 24,
+        "p_recipient_given_donor": 0.5,
+        "p_recipient": 0.0368
+       }
+      }
+     },
+     "xlmr_large_squad2": {
+      "protocol": {
+       "pairs": 215,
+       "transfers": 50,
+       "transfer_share": {
+        "value": 0.2326,
+        "ci95": [
+         0.1489,
+         0.3239
+        ]
+       },
+       "baseline_share": 0.0253,
+       "difference": {
+        "value": 0.2072,
+        "ci95": [
+         0.1253,
+         0.2976
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 183,
+       "without_other_states": 32,
+       "transfer": {
+        "value": 0.2186,
+        "n": 183,
+        "events": 40.0,
+        "ci95": [
+         0.1323,
+         0.3122
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0614,
+        "n": 183,
+        "events": 11.23779273153491,
+        "ci95": [
+         0.0319,
+         0.0939
+        ]
+       },
+       "difference": {
+        "value": 0.1572,
+        "ci95": [
+         0.0822,
+         0.2381
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 183,
+       "without_other_states": 32,
+       "transfer": {
+        "value": 0.2186,
+        "n": 183,
+        "events": 40.0,
+        "ci95": [
+         0.1323,
+         0.3122
+        ]
+       },
+       "question_baseline": {
+        "value": 0.062,
+        "n": 183,
+        "events": 11.34944396176056,
+        "ci95": [
+         0.0324,
+         0.0945
+        ]
+       },
+       "difference": {
+        "value": 0.1566,
+        "ci95": [
+         0.0814,
+         0.2376
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 59,
+      "space_complete": {
+       "observations": 125,
+       "without_other_states": 23,
+       "transfer": {
+        "value": 0.256,
+        "n": 125,
+        "events": 32.0,
+        "ci95": [
+         0.1451,
+         0.3611
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0765,
+        "n": 125,
+        "events": 9.568686868686868,
+        "ci95": [
+         0.0354,
+         0.1172
+        ]
+       },
+       "difference": {
+        "value": 0.1795,
+        "ci95": [
+         0.0861,
+         0.2734
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 70,
+       "without_other_states": 10,
+       "transfer": {
+        "value": 0.1143,
+        "n": 70,
+        "events": 8.0,
+        "ci95": [
+         0.04,
+         0.2075
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0636,
+        "n": 70,
+        "events": 4.453166114930821,
+        "ci95": [
+         0.0194,
+         0.1164
+        ]
+       },
+       "difference": {
+        "value": 0.0507,
+        "ci95": [
+         -0.0096,
+         0.1264
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 31,
+       "without_other_states": 7,
+       "transfer": {
+        "value": 0.4194,
+        "n": 31,
+        "events": 13.0,
+        "ci95": [
+         0.1481,
+         0.6774
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0233,
+        "n": 31,
+        "events": 0.7214285714285714,
+        "ci95": [
+         0.0,
+         0.0686
+        ]
+       },
+       "difference": {
+        "value": 0.3961,
+        "ci95": [
+         0.1305,
+         0.6514
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 4,
+         "transfers": 4,
+         "share": 1.0
+        },
+        "defective_move": {
+         "observations": 38,
+         "transfers": 16,
+         "share": 0.4211
+        },
+        "not_labelled": {
+         "observations": 93,
+         "transfers": 22,
+         "share": 0.2366
+        },
+        "sound": {
+         "observations": 80,
+         "transfers": 8,
+         "share": 0.1
+        }
+       },
+       "transfers_labelled": 28,
+       "transfers_from_defective_move": 16,
+       "share_from_defective_move": 0.5714
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 954,
+        "donor_violated": 34,
+        "p_recipient_given_donor": 0.3529,
+        "p_recipient": 0.0524
+       },
+       "mdeberta_squad2": {
+        "questions": 1042,
+        "donor_violated": 31,
+        "p_recipient_given_donor": 0.4194,
+        "p_recipient": 0.0489
+       },
+       "mbert_tydiqa": {
+        "questions": 829,
+        "donor_violated": 52,
+        "p_recipient_given_donor": 0.25,
+        "p_recipient": 0.0495
+       },
+       "mdeberta_ctrl": {
+        "questions": 1077,
+        "donor_violated": 26,
+        "p_recipient_given_donor": 0.5769,
+        "p_recipient": 0.0604
+       }
+      }
+     },
+     "mdeberta_squad2": {
+      "protocol": {
+       "pairs": 250,
+       "transfers": 39,
+       "transfer_share": {
+        "value": 0.156,
+        "ci95": [
+         0.0893,
+         0.2314
+        ]
+       },
+       "baseline_share": 0.0111,
+       "difference": {
+        "value": 0.1449,
+        "ci95": [
+         0.0802,
+         0.2186
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 218,
+       "without_other_states": 32,
+       "transfer": {
+        "value": 0.1468,
+        "n": 218,
+        "events": 32.0,
+        "ci95": [
+         0.08,
+         0.2248
+        ]
+       },
+       "question_baseline": {
+        "value": 0.027,
+        "n": 218,
+        "events": 5.887065216017167,
+        "ci95": [
+         0.0097,
+         0.0473
+        ]
+       },
+       "difference": {
+        "value": 0.1198,
+        "ci95": [
+         0.0601,
+         0.1894
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 218,
+       "without_other_states": 32,
+       "transfer": {
+        "value": 0.1468,
+        "n": 218,
+        "events": 32.0,
+        "ci95": [
+         0.08,
+         0.2248
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0275,
+        "n": 218,
+        "events": 5.993180840188513,
+        "ci95": [
+         0.0101,
+         0.048
+        ]
+       },
+       "difference": {
+        "value": 0.1193,
+        "ci95": [
+         0.0596,
+         0.1889
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 71,
+      "space_complete": {
+       "observations": 143,
+       "without_other_states": 29,
+       "transfer": {
+        "value": 0.1748,
+        "n": 143,
+        "events": 25.0,
+        "ci95": [
+         0.0875,
+         0.2804
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0255,
+        "n": 143,
+        "events": 3.6480519480519478,
+        "ci95": [
+         0.0055,
+         0.0518
+        ]
+       },
+       "difference": {
+        "value": 0.1493,
+        "ci95": [
+         0.0683,
+         0.2462
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 84,
+       "without_other_states": 6,
+       "transfer": {
+        "value": 0.0476,
+        "n": 84,
+        "events": 4.0,
+        "ci95": [
+         0.0,
+         0.1136
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0285,
+        "n": 84,
+        "events": 2.3948063019674275,
+        "ci95": [
+         0.0027,
+         0.0627
+        ]
+       },
+       "difference": {
+        "value": 0.0191,
+        "ci95": [
+         -0.0138,
+         0.0641
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 36,
+       "without_other_states": 11,
+       "transfer": {
+        "value": 0.25,
+        "n": 36,
+        "events": 9.0,
+        "ci95": [
+         0.0322,
+         0.4737
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0634,
+        "n": 36,
+        "events": 2.282641733844324,
+        "ci95": [
+         0.0083,
+         0.1402
+        ]
+       },
+       "difference": {
+        "value": 0.1866,
+        "ci95": [
+         -0.0245,
+         0.411
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 5,
+         "transfers": 3,
+         "share": 0.6
+        },
+        "defective_move": {
+         "observations": 47,
+         "transfers": 12,
+         "share": 0.2553
+        },
+        "not_labelled": {
+         "observations": 108,
+         "transfers": 20,
+         "share": 0.1852
+        },
+        "sound": {
+         "observations": 90,
+         "transfers": 4,
+         "share": 0.0444
+        }
+       },
+       "transfers_labelled": 19,
+       "transfers_from_defective_move": 12,
+       "share_from_defective_move": 0.6316
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 1010,
+        "donor_violated": 32,
+        "p_recipient_given_donor": 0.375,
+        "p_recipient": 0.0297
+       },
+       "xlmr_large_squad2": {
+        "questions": 1042,
+        "donor_violated": 51,
+        "p_recipient_given_donor": 0.2549,
+        "p_recipient": 0.0298
+       },
+       "mbert_tydiqa": {
+        "questions": 904,
+        "donor_violated": 53,
+        "p_recipient_given_donor": 0.1887,
+        "p_recipient": 0.021
+       },
+       "mdeberta_ctrl": {
+        "questions": 1125,
+        "donor_violated": 28,
+        "p_recipient_given_donor": 0.3929,
+        "p_recipient": 0.0338
+       }
+      }
+     },
+     "mbert_tydiqa": {
+      "protocol": {
+       "pairs": 156,
+       "transfers": 36,
+       "transfer_share": {
+        "value": 0.2308,
+        "ci95": [
+         0.1295,
+         0.3525
+        ]
+       },
+       "baseline_share": 0.025,
+       "difference": {
+        "value": 0.2058,
+        "ci95": [
+         0.1072,
+         0.3261
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 130,
+       "without_other_states": 26,
+       "transfer": {
+        "value": 0.2462,
+        "n": 130,
+        "events": 32.0,
+        "ci95": [
+         0.1324,
+         0.3782
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0756,
+        "n": 130,
+        "events": 9.83183755126809,
+        "ci95": [
+         0.0254,
+         0.1411
+        ]
+       },
+       "difference": {
+        "value": 0.1705,
+        "ci95": [
+         0.0892,
+         0.2641
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 130,
+       "without_other_states": 26,
+       "transfer": {
+        "value": 0.2462,
+        "n": 130,
+        "events": 32.0,
+        "ci95": [
+         0.1324,
+         0.3782
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0763,
+        "n": 130,
+        "events": 9.915556424705656,
+        "ci95": [
+         0.026,
+         0.1418
+        ]
+       },
+       "difference": {
+        "value": 0.1699,
+        "ci95": [
+         0.0886,
+         0.2634
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 64,
+      "space_complete": {
+       "observations": 69,
+       "without_other_states": 16,
+       "transfer": {
+        "value": 0.3623,
+        "n": 69,
+        "events": 25.0,
+        "ci95": [
+         0.1805,
+         0.5577
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1121,
+        "n": 69,
+        "events": 7.732142857142858,
+        "ci95": [
+         0.0233,
+         0.2192
+        ]
+       },
+       "difference": {
+        "value": 0.2503,
+        "ci95": [
+         0.1275,
+         0.3854
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 47,
+       "without_other_states": 12,
+       "transfer": {
+        "value": 0.1277,
+        "n": 47,
+        "events": 6.0,
+        "ci95": [
+         0.0263,
+         0.2553
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0475,
+        "n": 47,
+        "events": 2.230997079682937,
+        "ci95": [
+         0.0091,
+         0.099
+        ]
+       },
+       "difference": {
+        "value": 0.0802,
+        "ci95": [
+         0.0006,
+         0.1826
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 26,
+       "without_other_states": 3,
+       "transfer": {
+        "value": 0.3077,
+        "n": 26,
+        "events": 8.0,
+        "ci95": [
+         0.0455,
+         0.5833
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0894,
+        "n": 26,
+        "events": 2.3246753246753245,
+        "ci95": [
+         0.0,
+         0.2583
+        ]
+       },
+       "difference": {
+        "value": 0.2183,
+        "ci95": [
+         0.0235,
+         0.4505
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 29,
+         "transfers": 8,
+         "share": 0.2759
+        },
+        "not_labelled": {
+         "observations": 68,
+         "transfers": 22,
+         "share": 0.3235
+        },
+        "sound": {
+         "observations": 59,
+         "transfers": 6,
+         "share": 0.1017
+        }
+       },
+       "transfers_labelled": 14,
+       "transfers_from_defective_move": 8,
+       "share_from_defective_move": 0.5714
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 855,
+        "donor_violated": 21,
+        "p_recipient_given_donor": 0.381,
+        "p_recipient": 0.0573
+       },
+       "xlmr_large_squad2": {
+        "questions": 829,
+        "donor_violated": 41,
+        "p_recipient_given_donor": 0.3171,
+        "p_recipient": 0.0627
+       },
+       "mdeberta_squad2": {
+        "questions": 904,
+        "donor_violated": 19,
+        "p_recipient_given_donor": 0.5263,
+        "p_recipient": 0.0586
+       },
+       "mdeberta_ctrl": {
+        "questions": 903,
+        "donor_violated": 16,
+        "p_recipient_given_donor": 0.375,
+        "p_recipient": 0.0598
+       }
+      }
+     },
+     "mdeberta_ctrl": {
+      "protocol": {
+       "pairs": 320,
+       "transfers": 46,
+       "transfer_share": {
+        "value": 0.1437,
+        "ci95": [
+         0.0826,
+         0.2112
+        ]
+       },
+       "baseline_share": 0.0083,
+       "difference": {
+        "value": 0.1354,
+        "ci95": [
+         0.0761,
+         0.2016
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 279,
+       "without_other_states": 41,
+       "transfer": {
+        "value": 0.1326,
+        "n": 279,
+        "events": 37.0,
+        "ci95": [
+         0.0686,
+         0.2023
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0342,
+        "n": 279,
+        "events": 9.554665962845297,
+        "ci95": [
+         0.0125,
+         0.0618
+        ]
+       },
+       "difference": {
+        "value": 0.0984,
+        "ci95": [
+         0.0445,
+         0.1567
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 279,
+       "without_other_states": 41,
+       "transfer": {
+        "value": 0.1326,
+        "n": 279,
+        "events": 37.0,
+        "ci95": [
+         0.0686,
+         0.2023
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0348,
+        "n": 279,
+        "events": 9.69971812176781,
+        "ci95": [
+         0.0129,
+         0.0626
+        ]
+       },
+       "difference": {
+        "value": 0.0979,
+        "ci95": [
+         0.0436,
+         0.1563
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 100,
+      "space_complete": {
+       "observations": 181,
+       "without_other_states": 28,
+       "transfer": {
+        "value": 0.1492,
+        "n": 181,
+        "events": 27.0,
+        "ci95": [
+         0.0659,
+         0.2426
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0384,
+        "n": 181,
+        "events": 6.954401154401154,
+        "ci95": [
+         0.0079,
+         0.0772
+        ]
+       },
+       "difference": {
+        "value": 0.1107,
+        "ci95": [
+         0.041,
+         0.1872
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 112,
+       "without_other_states": 12,
+       "transfer": {
+        "value": 0.0446,
+        "n": 112,
+        "events": 5.0,
+        "ci95": [
+         0.0,
+         0.115
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0399,
+        "n": 112,
+        "events": 4.468686868686868,
+        "ci95": [
+         0.0074,
+         0.0869
+        ]
+       },
+       "difference": {
+        "value": 0.0047,
+        "ci95": [
+         -0.0232,
+         0.0375
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 51,
+       "without_other_states": 11,
+       "transfer": {
+        "value": 0.3137,
+        "n": 51,
+        "events": 16.0,
+        "ci95": [
+         0.1364,
+         0.5
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0658,
+        "n": 51,
+        "events": 3.357407665587,
+        "ci95": [
+         0.0147,
+         0.1138
+        ]
+       },
+       "difference": {
+        "value": 0.2479,
+        "ci95": [
+         0.0639,
+         0.4506
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 4,
+         "transfers": 4,
+         "share": 1.0
+        },
+        "defective_move": {
+         "observations": 62,
+         "transfers": 20,
+         "share": 0.3226
+        },
+        "not_labelled": {
+         "observations": 130,
+         "transfers": 17,
+         "share": 0.1308
+        },
+        "sound": {
+         "observations": 124,
+         "transfers": 5,
+         "share": 0.0403
+        }
+       },
+       "transfers_labelled": 29,
+       "transfers_from_defective_move": 20,
+       "share_from_defective_move": 0.6897
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 1033,
+        "donor_violated": 38,
+        "p_recipient_given_donor": 0.3158,
+        "p_recipient": 0.0232
+       },
+       "xlmr_large_squad2": {
+        "questions": 1077,
+        "donor_violated": 65,
+        "p_recipient_given_donor": 0.2308,
+        "p_recipient": 0.0241
+       },
+       "mdeberta_squad2": {
+        "questions": 1125,
+        "donor_violated": 38,
+        "p_recipient_given_donor": 0.2895,
+        "p_recipient": 0.0249
+       },
+       "mbert_tydiqa": {
+        "questions": 903,
+        "donor_violated": 54,
+        "p_recipient_given_donor": 0.1111,
+        "p_recipient": 0.0177
+       }
+      }
+     }
+    },
+    "all_recipients": {
+     "observations": 1015,
+     "without_other_states": 162,
+     "transfer": {
+      "value": 0.1714,
+      "n": 1015,
+      "events": 174.0,
+      "ci95": [
+       0.115,
+       0.2302
+      ]
+     },
+     "question_baseline": {
+      "value": 0.0436,
+      "n": 1015,
+      "events": 44.22133754696124,
+      "ci95": [
+       0.0257,
+       0.0628
+      ]
+     },
+     "difference": {
+      "value": 0.1279,
+      "ci95": [
+       0.0783,
+       0.1795
+      ]
+     },
+     "verdict": "above_0"
+    },
+    "all_recipients_labels": {
+     "by_label": {
+      "ambiguous": {
+       "observations": 18,
+       "transfers": 14,
+       "share": 0.7778
+      },
+      "defective_move": {
+       "observations": 212,
+       "transfers": 71,
+       "share": 0.3349
+      },
+      "not_labelled": {
+       "observations": 507,
+       "transfers": 104,
+       "share": 0.2051
+      },
+      "sound": {
+       "observations": 440,
+       "transfers": 25,
+       "share": 0.0568
+      }
+     },
+     "transfers_labelled": 110,
+     "transfers_from_defective_move": 71,
+     "share_from_defective_move": 0.6455
+    },
+    "corpus_verdicts": {
+     "protocol": "confirmed",
+     "question_baseline": "confirmed",
+     "question_baseline_undecided_asked": "confirmed",
+     "space_complete": "confirmed",
+     "sound_only": "not_confirmed",
+     "defective_only": "not_confirmed"
+    },
+    "anomalies": 0
+   }
+  },
+  "xquad_ru": {
+   "R1|P-base": {
+    "per_model": {
+     "mbert_squad1": {
+      "protocol": {
+       "pairs": 35,
+       "transfers": 6,
+       "transfer_share": {
+        "value": 0.1714,
+        "ci95": [
+         0.0244,
+         0.4074
+        ]
+       },
+       "baseline_share": 0.0331,
+       "difference": {
+        "value": 0.1383,
+        "ci95": [
+         -0.0108,
+         0.3726
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "question_baseline": {
+       "observations": 31,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.1935,
+        "n": 31,
+        "events": 6.0,
+        "ci95": [
+         0.0278,
+         0.4723
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1175,
+        "n": 31,
+        "events": 3.642857142857143,
+        "ci95": [
+         0.0,
+         0.2619
+        ]
+       },
+       "difference": {
+        "value": 0.076,
+        "ci95": [
+         -0.0649,
+         0.2743
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 31,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.1935,
+        "n": 31,
+        "events": 6.0,
+        "ci95": [
+         0.0278,
+         0.4723
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1175,
+        "n": 31,
+        "events": 3.642857142857143,
+        "ci95": [
+         0.0,
+         0.2619
+        ]
+       },
+       "difference": {
+        "value": 0.076,
+        "ci95": [
+         -0.0649,
+         0.2743
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "undecided": 0,
+      "space_complete": {
+       "observations": 31,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.1935,
+        "n": 31,
+        "events": 6.0,
+        "ci95": [
+         0.0278,
+         0.4723
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1175,
+        "n": 31,
+        "events": 3.642857142857143,
+        "ci95": [
+         0.0,
+         0.2619
+        ]
+       },
+       "difference": {
+        "value": 0.076,
+        "ci95": [
+         -0.0649,
+         0.2743
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "sound_only": {
+       "observations": 21,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0952,
+        "n": 21,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.3333
+        ]
+       },
+       "question_baseline": {
+        "value": 0.102,
+        "n": 21,
+        "events": 2.142857142857143,
+        "ci95": [
+         0.0,
+         0.2643
+        ]
+       },
+       "difference": {
+        "value": -0.0068,
+        "ci95": [
+         -0.1385,
+         0.1875
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 3,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.6667,
+        "n": 3,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         1.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.3333,
+        "n": 3,
+        "events": 1.0,
+        "ci95": [
+         0.0,
+         0.5
+        ]
+       },
+       "difference": {
+        "value": 0.3333,
+        "ci95": [
+         0.0,
+         0.5
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 4,
+         "transfers": 2,
+         "share": 0.5
+        },
+        "not_labelled": {
+         "observations": 9,
+         "transfers": 2,
+         "share": 0.2222
+        },
+        "sound": {
+         "observations": 22,
+         "transfers": 2,
+         "share": 0.0909
+        }
+       },
+       "transfers_labelled": 4,
+       "transfers_from_defective_move": 2,
+       "share_from_defective_move": 0.5
+      },
+      "question_level": {
+       "xlmr_large_squad2": {
+        "questions": 375,
+        "donor_violated": 6,
+        "p_recipient_given_donor": 0.5,
+        "p_recipient": 0.0213
+       },
+       "mdeberta_squad2": {
+        "questions": 360,
+        "donor_violated": 4,
+        "p_recipient_given_donor": 0.5,
+        "p_recipient": 0.0167
+       },
+       "xlmr_large_sberquad": {
+        "questions": 334,
+        "donor_violated": 7,
+        "p_recipient_given_donor": 0.1429,
+        "p_recipient": 0.018
+       },
+       "mdeberta_ctrl": {
+        "questions": 323,
+        "donor_violated": 7,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0186
+       }
+      }
+     },
+     "xlmr_large_squad2": {
+      "protocol": {
+       "pairs": 43,
+       "transfers": 5,
+       "transfer_share": {
+        "value": 0.1163,
+        "ci95": [
+         0.0,
+         0.3
+        ]
+       },
+       "baseline_share": 0.0117,
+       "difference": {
+        "value": 0.1045,
+        "ci95": [
+         -0.0071,
+         0.2838
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "question_baseline": {
+       "observations": 37,
+       "without_other_states": 6,
+       "transfer": {
+        "value": 0.1351,
+        "n": 37,
+        "events": 5.0,
+        "ci95": [
+         0.0,
+         0.3514
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0405,
+        "n": 37,
+        "events": 1.5,
+        "ci95": [
+         0.0,
+         0.1364
+        ]
+       },
+       "difference": {
+        "value": 0.0946,
+        "ci95": [
+         0.0,
+         0.2344
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 37,
+       "without_other_states": 6,
+       "transfer": {
+        "value": 0.1351,
+        "n": 37,
+        "events": 5.0,
+        "ci95": [
+         0.0,
+         0.3514
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0405,
+        "n": 37,
+        "events": 1.5,
+        "ci95": [
+         0.0,
+         0.1364
+        ]
+       },
+       "difference": {
+        "value": 0.0946,
+        "ci95": [
+         0.0,
+         0.2344
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "undecided": 3,
+      "space_complete": {
+       "observations": 34,
+       "without_other_states": 6,
+       "transfer": {
+        "value": 0.1471,
+        "n": 34,
+        "events": 5.0,
+        "ci95": [
+         0.0,
+         0.3846
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0441,
+        "n": 34,
+        "events": 1.5,
+        "ci95": [
+         0.0,
+         0.15
+        ]
+       },
+       "difference": {
+        "value": 0.1029,
+        "ci95": [
+         0.0,
+         0.2586
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "sound_only": {
+       "observations": 26,
+       "without_other_states": 2,
+       "transfer": {
+        "value": 0.0385,
+        "n": 26,
+        "events": 1.0,
+        "ci95": [
+         0.0,
+         0.15
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 26,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.0385,
+        "ci95": [
+         0.0,
+         0.15
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 3,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.6667,
+        "n": 3,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         1.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.3333,
+        "n": 3,
+        "events": 1.0,
+        "ci95": [
+         0.0,
+         0.5
+        ]
+       },
+       "difference": {
+        "value": 0.3333,
+        "ci95": [
+         0.0,
+         0.5
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 4,
+         "transfers": 2,
+         "share": 0.5
+        },
+        "not_labelled": {
+         "observations": 11,
+         "transfers": 2,
+         "share": 0.1818
+        },
+        "sound": {
+         "observations": 28,
+         "transfers": 1,
+         "share": 0.0357
+        }
+       },
+       "transfers_labelled": 3,
+       "transfers_from_defective_move": 2,
+       "share_from_defective_move": 0.6667
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 375,
+        "donor_violated": 8,
+        "p_recipient_given_donor": 0.375,
+        "p_recipient": 0.016
+       },
+       "mdeberta_squad2": {
+        "questions": 391,
+        "donor_violated": 7,
+        "p_recipient_given_donor": 0.1429,
+        "p_recipient": 0.0205
+       },
+       "xlmr_large_sberquad": {
+        "questions": 349,
+        "donor_violated": 6,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0115
+       },
+       "mdeberta_ctrl": {
+        "questions": 338,
+        "donor_violated": 9,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0237
+       }
+      }
+     },
+     "mdeberta_squad2": {
+      "protocol": {
+       "pairs": 42,
+       "transfers": 2,
+       "transfer_share": {
+        "value": 0.0476,
+        "ci95": [
+         0.0,
+         0.1429
+        ]
+       },
+       "baseline_share": 0.0117,
+       "difference": {
+        "value": 0.036,
+        "ci95": [
+         -0.0188,
+         0.1324
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline": {
+       "observations": 36,
+       "without_other_states": 6,
+       "transfer": {
+        "value": 0.0556,
+        "n": 36,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.1667
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0595,
+        "n": 36,
+        "events": 2.142857142857143,
+        "ci95": [
+         0.0,
+         0.1429
+        ]
+       },
+       "difference": {
+        "value": -0.004,
+        "ci95": [
+         -0.102,
+         0.0714
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 36,
+       "without_other_states": 6,
+       "transfer": {
+        "value": 0.0556,
+        "n": 36,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.1667
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0595,
+        "n": 36,
+        "events": 2.142857142857143,
+        "ci95": [
+         0.0,
+         0.1429
+        ]
+       },
+       "difference": {
+        "value": -0.004,
+        "ci95": [
+         -0.102,
+         0.0714
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "undecided": 3,
+      "space_complete": {
+       "observations": 33,
+       "without_other_states": 6,
+       "transfer": {
+        "value": 0.0606,
+        "n": 33,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.1778
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0649,
+        "n": 33,
+        "events": 2.142857142857143,
+        "ci95": [
+         0.0,
+         0.1558
+        ]
+       },
+       "difference": {
+        "value": -0.0043,
+        "ci95": [
+         -0.1143,
+         0.0784
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "sound_only": {
+       "observations": 25,
+       "without_other_states": 2,
+       "transfer": {
+        "value": 0.0,
+        "n": 25,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0457,
+        "n": 25,
+        "events": 1.1428571428571428,
+        "ci95": [
+         0.0,
+         0.1576
+        ]
+       },
+       "difference": {
+        "value": -0.0457,
+        "ci95": [
+         -0.1576,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 4,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.5,
+        "n": 4,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         1.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 4,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.5,
+        "ci95": [
+         0.0,
+         1.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 5,
+         "transfers": 2,
+         "share": 0.4
+        },
+        "not_labelled": {
+         "observations": 10,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "sound": {
+         "observations": 27,
+         "transfers": 0,
+         "share": 0.0
+        }
+       },
+       "transfers_labelled": 2,
+       "transfers_from_defective_move": 2,
+       "share_from_defective_move": 1.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 360,
+        "donor_violated": 6,
+        "p_recipient_given_donor": 0.3333,
+        "p_recipient": 0.0111
+       },
+       "xlmr_large_squad2": {
+        "questions": 391,
+        "donor_violated": 8,
+        "p_recipient_given_donor": 0.125,
+        "p_recipient": 0.0179
+       },
+       "xlmr_large_sberquad": {
+        "questions": 323,
+        "donor_violated": 6,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0124
+       },
+       "mdeberta_ctrl": {
+        "questions": 316,
+        "donor_violated": 9,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0095
+       }
+      }
+     },
+     "xlmr_large_sberquad": {
+      "protocol": {
+       "pairs": 32,
+       "transfers": 3,
+       "transfer_share": {
+        "value": 0.0938,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "baseline_share": 0.0093,
+       "difference": {
+        "value": 0.0845,
+        "ci95": [
+         -0.0094,
+         0.1864
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline": {
+       "observations": 28,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.1071,
+        "n": 28,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.2223
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1071,
+        "n": 28,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.2223
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 28,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.1071,
+        "n": 28,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.2223
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1071,
+        "n": 28,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.2223
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "undecided": 3,
+      "space_complete": {
+       "observations": 25,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.12,
+        "n": 25,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.2414
+        ]
+       },
+       "question_baseline": {
+        "value": 0.12,
+        "n": 25,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.2414
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "sound_only": {
+       "observations": 20,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.15,
+        "n": 20,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.3333
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1,
+        "n": 20,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.2667
+        ]
+       },
+       "difference": {
+        "value": 0.05,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 0,
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 1,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 10,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "sound": {
+         "observations": 21,
+         "transfers": 3,
+         "share": 0.1429
+        }
+       },
+       "transfers_labelled": 3,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 334,
+        "donor_violated": 6,
+        "p_recipient_given_donor": 0.1667,
+        "p_recipient": 0.021
+       },
+       "xlmr_large_squad2": {
+        "questions": 349,
+        "donor_violated": 4,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0172
+       },
+       "mdeberta_squad2": {
+        "questions": 323,
+        "donor_violated": 4,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0186
+       },
+       "mdeberta_ctrl": {
+        "questions": 352,
+        "donor_violated": 7,
+        "p_recipient_given_donor": 0.1429,
+        "p_recipient": 0.0114
+       }
+      }
+     },
+     "mdeberta_ctrl": {
+      "protocol": {
+       "pairs": 31,
+       "transfers": 2,
+       "transfer_share": {
+        "value": 0.0645,
+        "ci95": [
+         0.0,
+         0.1739
+        ]
+       },
+       "baseline_share": 0.0112,
+       "difference": {
+        "value": 0.0533,
+        "ci95": [
+         -0.0155,
+         0.1579
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline": {
+       "observations": 26,
+       "without_other_states": 5,
+       "transfer": {
+        "value": 0.0769,
+        "n": 26,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0769,
+        "n": 26,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 26,
+       "without_other_states": 5,
+       "transfer": {
+        "value": 0.0769,
+        "n": 26,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0769,
+        "n": 26,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "undecided": 0,
+      "space_complete": {
+       "observations": 26,
+       "without_other_states": 5,
+       "transfer": {
+        "value": 0.0769,
+        "n": 26,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0769,
+        "n": 26,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "sound_only": {
+       "observations": 19,
+       "without_other_states": 3,
+       "transfer": {
+        "value": 0.1053,
+        "n": 19,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.3077
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1053,
+        "n": 19,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.3077
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "defective_only": {
+       "observations": 0,
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "not_labelled": {
+         "observations": 9,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "sound": {
+         "observations": 22,
+         "transfers": 2,
+         "share": 0.0909
+        }
+       },
+       "transfers_labelled": 2,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 323,
+        "donor_violated": 6,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0217
+       },
+       "xlmr_large_squad2": {
+        "questions": 338,
+        "donor_violated": 8,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0266
+       },
+       "mdeberta_squad2": {
+        "questions": 316,
+        "donor_violated": 3,
+        "p_recipient_given_donor": 0.0,
+        "p_recipient": 0.0285
+       },
+       "xlmr_large_sberquad": {
+        "questions": 352,
+        "donor_violated": 4,
+        "p_recipient_given_donor": 0.25,
+        "p_recipient": 0.0199
+       }
+      }
+     }
+    },
+    "all_recipients": {
+     "observations": 158,
+     "without_other_states": 25,
+     "transfer": {
+      "value": 0.1139,
+      "n": 158,
+      "events": 18.0,
+      "ci95": [
+       0.0245,
+       0.2275
+      ]
+     },
+     "question_baseline": {
+      "value": 0.0778,
+      "n": 158,
+      "events": 12.285714285714285,
+      "ci95": [
+       0.0149,
+       0.14
+      ]
+     },
+     "difference": {
+      "value": 0.0362,
+      "ci95": [
+       -0.027,
+       0.1111
+      ]
+     },
+     "verdict": "contains_0"
+    },
+    "all_recipients_labels": {
+     "by_label": {
+      "defective_move": {
+       "observations": 14,
+       "transfers": 6,
+       "share": 0.4286
+      },
+      "not_labelled": {
+       "observations": 49,
+       "transfers": 4,
+       "share": 0.0816
+      },
+      "sound": {
+       "observations": 120,
+       "transfers": 8,
+       "share": 0.0667
+      }
+     },
+     "transfers_labelled": 14,
+     "transfers_from_defective_move": 6,
+     "share_from_defective_move": 0.4286
+    },
+    "corpus_verdicts": {
+     "protocol": "not_confirmed",
+     "question_baseline": "not_confirmed",
+     "question_baseline_undecided_asked": "not_confirmed",
+     "space_complete": "not_confirmed",
+     "sound_only": "not_confirmed",
+     "defective_only": "insufficient"
+    },
+    "anomalies": 0
+   },
+   "R2|P-wide": {
+    "per_model": {
+     "mbert_squad1": {
+      "protocol": {
+       "pairs": 150,
+       "transfers": 20,
+       "transfer_share": {
+        "value": 0.1333,
+        "ci95": [
+         0.053,
+         0.2387
+        ]
+       },
+       "baseline_share": 0.0294,
+       "difference": {
+        "value": 0.1039,
+        "ci95": [
+         0.0239,
+         0.2085
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 137,
+       "without_other_states": 13,
+       "transfer": {
+        "value": 0.146,
+        "n": 137,
+        "events": 20.0,
+        "ci95": [
+         0.0588,
+         0.2619
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0846,
+        "n": 137,
+        "events": 11.587131567657885,
+        "ci95": [
+         0.0343,
+         0.1489
+        ]
+       },
+       "difference": {
+        "value": 0.0614,
+        "ci95": [
+         -0.0151,
+         0.1476
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 137,
+       "without_other_states": 13,
+       "transfer": {
+        "value": 0.146,
+        "n": 137,
+        "events": 20.0,
+        "ci95": [
+         0.0588,
+         0.2619
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0863,
+        "n": 137,
+        "events": 11.817989417989416,
+        "ci95": [
+         0.0348,
+         0.1518
+        ]
+       },
+       "difference": {
+        "value": 0.0597,
+        "ci95": [
+         -0.0187,
+         0.1463
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "undecided": 59,
+      "space_complete": {
+       "observations": 73,
+       "without_other_states": 9,
+       "transfer": {
+        "value": 0.1507,
+        "n": 73,
+        "events": 11.0,
+        "ci95": [
+         0.0455,
+         0.3143
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0796,
+        "n": 73,
+        "events": 5.809523809523809,
+        "ci95": [
+         0.0165,
+         0.1726
+        ]
+       },
+       "difference": {
+        "value": 0.0711,
+        "ci95": [
+         0.0099,
+         0.1642
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 48,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.0625,
+        "n": 48,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.15
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0704,
+        "n": 48,
+        "events": 3.3769841269841265,
+        "ci95": [
+         0.0123,
+         0.1484
+        ]
+       },
+       "difference": {
+        "value": -0.0079,
+        "ci95": [
+         -0.0821,
+         0.0701
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 34,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.2941,
+        "n": 34,
+        "events": 10.0,
+        "ci95": [
+         0.0,
+         0.5333
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1258,
+        "n": 34,
+        "events": 4.278088238614554,
+        "ci95": [
+         0.0347,
+         0.2333
+        ]
+       },
+       "difference": {
+        "value": 0.1683,
+        "ci95": [
+         -0.0458,
+         0.348
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 4,
+         "transfers": 1,
+         "share": 0.25
+        },
+        "defective_move": {
+         "observations": 38,
+         "transfers": 10,
+         "share": 0.2632
+        },
+        "not_labelled": {
+         "observations": 56,
+         "transfers": 6,
+         "share": 0.1071
+        },
+        "sound": {
+         "observations": 52,
+         "transfers": 3,
+         "share": 0.0577
+        }
+       },
+       "transfers_labelled": 14,
+       "transfers_from_defective_move": 10,
+       "share_from_defective_move": 0.7143
+      },
+      "question_level": {
+       "xlmr_large_squad2": {
+        "questions": 527,
+        "donor_violated": 22,
+        "p_recipient_given_donor": 0.2727,
+        "p_recipient": 0.055
+       },
+       "mdeberta_squad2": {
+        "questions": 514,
+        "donor_violated": 14,
+        "p_recipient_given_donor": 0.2143,
+        "p_recipient": 0.0467
+       },
+       "xlmr_large_sberquad": {
+        "questions": 489,
+        "donor_violated": 22,
+        "p_recipient_given_donor": 0.1818,
+        "p_recipient": 0.0429
+       },
+       "mdeberta_ctrl": {
+        "questions": 469,
+        "donor_violated": 15,
+        "p_recipient_given_donor": 0.2,
+        "p_recipient": 0.0512
+       }
+      }
+     },
+     "xlmr_large_squad2": {
+      "protocol": {
+       "pairs": 198,
+       "transfers": 13,
+       "transfer_share": {
+        "value": 0.0657,
+        "ci95": [
+         0.0252,
+         0.1235
+        ]
+       },
+       "baseline_share": 0.017,
+       "difference": {
+        "value": 0.0487,
+        "ci95": [
+         0.0097,
+         0.1043
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 186,
+       "without_other_states": 12,
+       "transfer": {
+        "value": 0.0699,
+        "n": 186,
+        "events": 13.0,
+        "ci95": [
+         0.0268,
+         0.1324
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0225,
+        "n": 186,
+        "events": 4.191666666666666,
+        "ci95": [
+         0.0051,
+         0.0493
+        ]
+       },
+       "difference": {
+        "value": 0.0474,
+        "ci95": [
+         0.0127,
+         0.0925
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 186,
+       "without_other_states": 12,
+       "transfer": {
+        "value": 0.0699,
+        "n": 186,
+        "events": 13.0,
+        "ci95": [
+         0.0268,
+         0.1324
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0225,
+        "n": 186,
+        "events": 4.191666666666666,
+        "ci95": [
+         0.0051,
+         0.0493
+        ]
+       },
+       "difference": {
+        "value": 0.0474,
+        "ci95": [
+         0.0127,
+         0.0925
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "undecided": 80,
+      "space_complete": {
+       "observations": 111,
+       "without_other_states": 7,
+       "transfer": {
+        "value": 0.1171,
+        "n": 111,
+        "events": 13.0,
+        "ci95": [
+         0.049,
+         0.2097
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0378,
+        "n": 111,
+        "events": 4.191666666666666,
+        "ci95": [
+         0.009,
+         0.0806
+        ]
+       },
+       "difference": {
+        "value": 0.0794,
+        "ci95": [
+         0.0234,
+         0.1474
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "sound_only": {
+       "observations": 70,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.0286,
+        "n": 70,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.0789
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0231,
+        "n": 70,
+        "events": 1.6160714285714286,
+        "ci95": [
+         0.001,
+         0.0609
+        ]
+       },
+       "difference": {
+        "value": 0.0055,
+        "ci95": [
+         -0.0446,
+         0.0612
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 49,
+       "without_other_states": 4,
+       "transfer": {
+        "value": 0.1633,
+        "n": 49,
+        "events": 8.0,
+        "ci95": [
+         0.0385,
+         0.3793
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0322,
+        "n": 49,
+        "events": 1.575595238095238,
+        "ci95": [
+         0.0,
+         0.0967
+        ]
+       },
+       "difference": {
+        "value": 0.1311,
+        "ci95": [
+         0.0303,
+         0.304
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 5,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "defective_move": {
+         "observations": 53,
+         "transfers": 8,
+         "share": 0.1509
+        },
+        "not_labelled": {
+         "observations": 66,
+         "transfers": 3,
+         "share": 0.0455
+        },
+        "sound": {
+         "observations": 74,
+         "transfers": 2,
+         "share": 0.027
+        }
+       },
+       "transfers_labelled": 10,
+       "transfers_from_defective_move": 8,
+       "share_from_defective_move": 0.8
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 527,
+        "donor_violated": 29,
+        "p_recipient_given_donor": 0.2069,
+        "p_recipient": 0.0417
+       },
+       "mdeberta_squad2": {
+        "questions": 537,
+        "donor_violated": 22,
+        "p_recipient_given_donor": 0.2273,
+        "p_recipient": 0.0391
+       },
+       "xlmr_large_sberquad": {
+        "questions": 496,
+        "donor_violated": 24,
+        "p_recipient_given_donor": 0.0833,
+        "p_recipient": 0.0282
+       },
+       "mdeberta_ctrl": {
+        "questions": 473,
+        "donor_violated": 17,
+        "p_recipient_given_donor": 0.1765,
+        "p_recipient": 0.0444
+       }
+      }
+     },
+     "mdeberta_squad2": {
+      "protocol": {
+       "pairs": 184,
+       "transfers": 18,
+       "transfer_share": {
+        "value": 0.0978,
+        "ci95": [
+         0.0343,
+         0.1814
+        ]
+       },
+       "baseline_share": 0.0164,
+       "difference": {
+        "value": 0.0814,
+        "ci95": [
+         0.0205,
+         0.1628
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 172,
+       "without_other_states": 12,
+       "transfer": {
+        "value": 0.1047,
+        "n": 172,
+        "events": 18.0,
+        "ci95": [
+         0.037,
+         0.1942
+        ]
+       },
+       "question_baseline": {
+        "value": 0.057,
+        "n": 172,
+        "events": 9.796959459459458,
+        "ci95": [
+         0.0162,
+         0.1099
+        ]
+       },
+       "difference": {
+        "value": 0.0477,
+        "ci95": [
+         0.011,
+         0.0934
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 172,
+       "without_other_states": 12,
+       "transfer": {
+        "value": 0.1047,
+        "n": 172,
+        "events": 18.0,
+        "ci95": [
+         0.037,
+         0.1942
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0577,
+        "n": 172,
+        "events": 9.920833333333334,
+        "ci95": [
+         0.0163,
+         0.1114
+        ]
+       },
+       "difference": {
+        "value": 0.047,
+        "ci95": [
+         0.0098,
+         0.0929
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 76,
+      "space_complete": {
+       "observations": 99,
+       "without_other_states": 8,
+       "transfer": {
+        "value": 0.1717,
+        "n": 99,
+        "events": 17.0,
+        "ci95": [
+         0.0625,
+         0.2857
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0809,
+        "n": 99,
+        "events": 8.004166666666666,
+        "ci95": [
+         0.0204,
+         0.1451
+        ]
+       },
+       "difference": {
+        "value": 0.0909,
+        "ci95": [
+         0.0337,
+         0.1494
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 63,
+       "without_other_states": 7,
+       "transfer": {
+        "value": 0.0794,
+        "n": 63,
+        "events": 5.0,
+        "ci95": [
+         0.02,
+         0.1471
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0489,
+        "n": 63,
+        "events": 3.083333333333333,
+        "ci95": [
+         0.0081,
+         0.1009
+        ]
+       },
+       "difference": {
+        "value": 0.0304,
+        "ci95": [
+         -0.004,
+         0.0778
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 52,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.1346,
+        "n": 52,
+        "events": 7.0,
+        "ci95": [
+         0.0,
+         0.3443
+        ]
+       },
+       "question_baseline": {
+        "value": 0.051,
+        "n": 52,
+        "events": 2.65,
+        "ci95": [
+         0.0,
+         0.1552
+        ]
+       },
+       "difference": {
+        "value": 0.0837,
+        "ci95": [
+         -0.0085,
+         0.224
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 5,
+         "transfers": 1,
+         "share": 0.2
+        },
+        "defective_move": {
+         "observations": 53,
+         "transfers": 7,
+         "share": 0.1321
+        },
+        "not_labelled": {
+         "observations": 56,
+         "transfers": 5,
+         "share": 0.0893
+        },
+        "sound": {
+         "observations": 70,
+         "transfers": 5,
+         "share": 0.0714
+        }
+       },
+       "transfers_labelled": 13,
+       "transfers_from_defective_move": 7,
+       "share_from_defective_move": 0.5385
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 514,
+        "donor_violated": 24,
+        "p_recipient_given_donor": 0.125,
+        "p_recipient": 0.0272
+       },
+       "xlmr_large_squad2": {
+        "questions": 537,
+        "donor_violated": 21,
+        "p_recipient_given_donor": 0.2381,
+        "p_recipient": 0.041
+       },
+       "xlmr_large_sberquad": {
+        "questions": 465,
+        "donor_violated": 22,
+        "p_recipient_given_donor": 0.1818,
+        "p_recipient": 0.0366
+       },
+       "mdeberta_ctrl": {
+        "questions": 452,
+        "donor_violated": 19,
+        "p_recipient_given_donor": 0.1579,
+        "p_recipient": 0.031
+       }
+      }
+     },
+     "xlmr_large_sberquad": {
+      "protocol": {
+       "pairs": 155,
+       "transfers": 22,
+       "transfer_share": {
+        "value": 0.1419,
+        "ci95": [
+         0.0585,
+         0.2422
+        ]
+       },
+       "baseline_share": 0.0157,
+       "difference": {
+        "value": 0.1263,
+        "ci95": [
+         0.0452,
+         0.2244
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 140,
+       "without_other_states": 15,
+       "transfer": {
+        "value": 0.1571,
+        "n": 140,
+        "events": 22.0,
+        "ci95": [
+         0.0662,
+         0.265
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0717,
+        "n": 140,
+        "events": 10.042010582010581,
+        "ci95": [
+         0.0324,
+         0.1106
+        ]
+       },
+       "difference": {
+        "value": 0.0854,
+        "ci95": [
+         0.0199,
+         0.1668
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 140,
+       "without_other_states": 15,
+       "transfer": {
+        "value": 0.1571,
+        "n": 140,
+        "events": 22.0,
+        "ci95": [
+         0.0662,
+         0.265
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0723,
+        "n": 140,
+        "events": 10.117594046165475,
+        "ci95": [
+         0.0326,
+         0.1114
+        ]
+       },
+       "difference": {
+        "value": 0.0849,
+        "ci95": [
+         0.0191,
+         0.1661
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 59,
+      "space_complete": {
+       "observations": 80,
+       "without_other_states": 8,
+       "transfer": {
+        "value": 0.175,
+        "n": 80,
+        "events": 14.0,
+        "ci95": [
+         0.082,
+         0.274
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0795,
+        "n": 80,
+        "events": 6.357142857142857,
+        "ci95": [
+         0.0263,
+         0.1342
+        ]
+       },
+       "difference": {
+        "value": 0.0955,
+        "ci95": [
+         0.0397,
+         0.1531
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 59,
+       "without_other_states": 7,
+       "transfer": {
+        "value": 0.1356,
+        "n": 59,
+        "events": 8.0,
+        "ci95": [
+         0.0408,
+         0.25
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0538,
+        "n": 59,
+        "events": 3.1726190476190474,
+        "ci95": [
+         0.0125,
+         0.1051
+        ]
+       },
+       "difference": {
+        "value": 0.0818,
+        "ci95": [
+         0.0194,
+         0.1591
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 33,
+       "without_other_states": 5,
+       "transfer": {
+        "value": 0.2727,
+        "n": 33,
+        "events": 9.0,
+        "ci95": [
+         0.0,
+         0.5676
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0837,
+        "n": 33,
+        "events": 2.7605820105820102,
+        "ci95": [
+         0.0,
+         0.1345
+        ]
+       },
+       "difference": {
+        "value": 0.1891,
+        "ci95": [
+         -0.0714,
+         0.4481
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 2,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "defective_move": {
+         "observations": 38,
+         "transfers": 9,
+         "share": 0.2368
+        },
+        "not_labelled": {
+         "observations": 49,
+         "transfers": 5,
+         "share": 0.102
+        },
+        "sound": {
+         "observations": 66,
+         "transfers": 8,
+         "share": 0.1212
+        }
+       },
+       "transfers_labelled": 17,
+       "transfers_from_defective_move": 9,
+       "share_from_defective_move": 0.5294
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 489,
+        "donor_violated": 21,
+        "p_recipient_given_donor": 0.1905,
+        "p_recipient": 0.045
+       },
+       "xlmr_large_squad2": {
+        "questions": 496,
+        "donor_violated": 14,
+        "p_recipient_given_donor": 0.1429,
+        "p_recipient": 0.0484
+       },
+       "mdeberta_squad2": {
+        "questions": 465,
+        "donor_violated": 17,
+        "p_recipient_given_donor": 0.2353,
+        "p_recipient": 0.0473
+       },
+       "mdeberta_ctrl": {
+        "questions": 505,
+        "donor_violated": 19,
+        "p_recipient_given_donor": 0.3158,
+        "p_recipient": 0.0356
+       }
+      }
+     },
+     "mdeberta_ctrl": {
+      "protocol": {
+       "pairs": 144,
+       "transfers": 18,
+       "transfer_share": {
+        "value": 0.125,
+        "ci95": [
+         0.0397,
+         0.2229
+        ]
+       },
+       "baseline_share": 0.0189,
+       "difference": {
+        "value": 0.1061,
+        "ci95": [
+         0.0258,
+         0.1998
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 129,
+       "without_other_states": 15,
+       "transfer": {
+        "value": 0.1395,
+        "n": 129,
+        "events": 18.0,
+        "ci95": [
+         0.0455,
+         0.2475
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0742,
+        "n": 129,
+        "events": 9.57446275946276,
+        "ci95": [
+         0.017,
+         0.1365
+        ]
+       },
+       "difference": {
+        "value": 0.0653,
+        "ci95": [
+         0.0205,
+         0.1172
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 129,
+       "without_other_states": 15,
+       "transfer": {
+        "value": 0.1395,
+        "n": 129,
+        "events": 18.0,
+        "ci95": [
+         0.0455,
+         0.2475
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0748,
+        "n": 129,
+        "events": 9.652835920693063,
+        "ci95": [
+         0.0173,
+         0.1373
+        ]
+       },
+       "difference": {
+        "value": 0.0647,
+        "ci95": [
+         0.0203,
+         0.1166
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 48,
+      "space_complete": {
+       "observations": 82,
+       "without_other_states": 9,
+       "transfer": {
+        "value": 0.1585,
+        "n": 82,
+        "events": 13.0,
+        "ci95": [
+         0.0282,
+         0.3088
+        ]
+       },
+       "question_baseline": {
+        "value": 0.085,
+        "n": 82,
+        "events": 6.970238095238095,
+        "ci95": [
+         0.0065,
+         0.1732
+        ]
+       },
+       "difference": {
+        "value": 0.0735,
+        "ci95": [
+         0.0104,
+         0.1456
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 54,
+       "without_other_states": 6,
+       "transfer": {
+        "value": 0.0741,
+        "n": 54,
+        "events": 4.0,
+        "ci95": [
+         0.0,
+         0.2
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0386,
+        "n": 54,
+        "events": 2.0833333333333335,
+        "ci95": [
+         0.0,
+         0.1094
+        ]
+       },
+       "difference": {
+        "value": 0.0355,
+        "ci95": [
+         0.0,
+         0.0909
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 31,
+       "without_other_states": 3,
+       "transfer": {
+        "value": 0.2903,
+        "n": 31,
+        "events": 9.0,
+        "ci95": [
+         0.0,
+         0.5556
+        ]
+       },
+       "question_baseline": {
+        "value": 0.1464,
+        "n": 31,
+        "events": 4.53968253968254,
+        "ci95": [
+         0.0,
+         0.3039
+        ]
+       },
+       "difference": {
+        "value": 0.1439,
+        "ci95": [
+         0.0,
+         0.303
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 4,
+         "transfers": 2,
+         "share": 0.5
+        },
+        "defective_move": {
+         "observations": 34,
+         "transfers": 9,
+         "share": 0.2647
+        },
+        "not_labelled": {
+         "observations": 46,
+         "transfers": 3,
+         "share": 0.0652
+        },
+        "sound": {
+         "observations": 60,
+         "transfers": 4,
+         "share": 0.0667
+        }
+       },
+       "transfers_labelled": 15,
+       "transfers_from_defective_move": 9,
+       "share_from_defective_move": 0.6
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 469,
+        "donor_violated": 24,
+        "p_recipient_given_donor": 0.125,
+        "p_recipient": 0.032
+       },
+       "xlmr_large_squad2": {
+        "questions": 473,
+        "donor_violated": 21,
+        "p_recipient_given_donor": 0.1429,
+        "p_recipient": 0.0359
+       },
+       "mdeberta_squad2": {
+        "questions": 452,
+        "donor_violated": 14,
+        "p_recipient_given_donor": 0.2143,
+        "p_recipient": 0.042
+       },
+       "xlmr_large_sberquad": {
+        "questions": 505,
+        "donor_violated": 18,
+        "p_recipient_given_donor": 0.3333,
+        "p_recipient": 0.0376
+       }
+      }
+     }
+    },
+    "all_recipients": {
+     "observations": 764,
+     "without_other_states": 67,
+     "transfer": {
+      "value": 0.1191,
+      "n": 764,
+      "events": 91.0,
+      "ci95": [
+       0.0695,
+       0.1737
+      ]
+     },
+     "question_baseline": {
+      "value": 0.0592,
+      "n": 764,
+      "events": 45.19223103525735,
+      "ci95": [
+       0.0339,
+       0.0868
+      ]
+     },
+     "difference": {
+      "value": 0.06,
+      "ci95": [
+       0.0274,
+       0.0938
+      ]
+     },
+     "verdict": "above_0"
+    },
+    "all_recipients_labels": {
+     "by_label": {
+      "ambiguous": {
+       "observations": 20,
+       "transfers": 4,
+       "share": 0.2
+      },
+      "defective_move": {
+       "observations": 216,
+       "transfers": 43,
+       "share": 0.1991
+      },
+      "not_labelled": {
+       "observations": 273,
+       "transfers": 22,
+       "share": 0.0806
+      },
+      "sound": {
+       "observations": 322,
+       "transfers": 22,
+       "share": 0.0683
+      }
+     },
+     "transfers_labelled": 69,
+     "transfers_from_defective_move": 43,
+     "share_from_defective_move": 0.6232
+    },
+    "corpus_verdicts": {
+     "protocol": "confirmed",
+     "question_baseline": "confirmed",
+     "question_baseline_undecided_asked": "confirmed",
+     "space_complete": "confirmed",
+     "sound_only": "not_confirmed",
+     "defective_only": "not_confirmed"
+    },
+    "anomalies": 0
+   }
+  },
+  "sberquad_train_free": {
+   "R1|P-base": {
+    "per_model": {
+     "mbert_squad1": {
+      "protocol": {
+       "pairs": 204,
+       "transfers": 19,
+       "transfer_share": {
+        "value": 0.0931,
+        "ci95": [
+         0.05,
+         0.1422
+        ]
+       },
+       "baseline_share": 0.0145,
+       "difference": {
+        "value": 0.0786,
+        "ci95": [
+         0.0373,
+         0.1261
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 167,
+       "without_other_states": 37,
+       "transfer": {
+        "value": 0.0958,
+        "n": 167,
+        "events": 16.0,
+        "ci95": [
+         0.0469,
+         0.1534
+        ]
+       },
+       "question_baseline": {
+        "value": 0.038,
+        "n": 167,
+        "events": 6.343406593406593,
+        "ci95": [
+         0.0135,
+         0.0706
+        ]
+       },
+       "difference": {
+        "value": 0.0578,
+        "ci95": [
+         0.02,
+         0.1048
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 167,
+       "without_other_states": 37,
+       "transfer": {
+        "value": 0.0958,
+        "n": 167,
+        "events": 16.0,
+        "ci95": [
+         0.0469,
+         0.1534
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0381,
+        "n": 167,
+        "events": 6.368347338935575,
+        "ci95": [
+         0.0136,
+         0.0708
+        ]
+       },
+       "difference": {
+        "value": 0.0577,
+        "ci95": [
+         0.0199,
+         0.1045
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 27,
+      "space_complete": {
+       "observations": 138,
+       "without_other_states": 37,
+       "transfer": {
+        "value": 0.1014,
+        "n": 138,
+        "events": 14.0,
+        "ci95": [
+         0.0438,
+         0.169
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0445,
+        "n": 138,
+        "events": 6.142857142857142,
+        "ci95": [
+         0.0151,
+         0.0833
+        ]
+       },
+       "difference": {
+        "value": 0.0569,
+        "ci95": [
+         0.0132,
+         0.1118
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 35,
+       "without_other_states": 5,
+       "transfer": {
+        "value": 0.1143,
+        "n": 35,
+        "events": 4.0,
+        "ci95": [
+         0.0,
+         0.2439
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0195,
+        "n": 35,
+        "events": 0.6813186813186813,
+        "ci95": [
+         0.0,
+         0.0531
+        ]
+       },
+       "difference": {
+        "value": 0.0948,
+        "ci95": [
+         -0.02,
+         0.2289
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 3,
+       "without_other_states": 0,
+       "transfer": {
+        "value": 0.0,
+        "n": 3,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 3,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 3,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 161,
+         "transfers": 14,
+         "share": 0.087
+        },
+        "sound": {
+         "observations": 40,
+         "transfers": 5,
+         "share": 0.125
+        }
+       },
+       "transfers_labelled": 5,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "xlmr_large_squad2": {
+        "questions": 2146,
+        "donor_violated": 57,
+        "p_recipient_given_donor": 0.1404,
+        "p_recipient": 0.0294
+       },
+       "mdeberta_squad2": {
+        "questions": 2206,
+        "donor_violated": 22,
+        "p_recipient_given_donor": 0.1818,
+        "p_recipient": 0.0254
+       },
+       "mbert_tydiqa": {
+        "questions": 1846,
+        "donor_violated": 54,
+        "p_recipient_given_donor": 0.0926,
+        "p_recipient": 0.0184
+       },
+       "mdeberta_ctrl": {
+        "questions": 2210,
+        "donor_violated": 18,
+        "p_recipient_given_donor": 0.3889,
+        "p_recipient": 0.0303
+       }
+      }
+     },
+     "xlmr_large_squad2": {
+      "protocol": {
+       "pairs": 246,
+       "transfers": 28,
+       "transfer_share": {
+        "value": 0.1138,
+        "ci95": [
+         0.0449,
+         0.194
+        ]
+       },
+       "baseline_share": 0.0187,
+       "difference": {
+        "value": 0.0951,
+        "ci95": [
+         0.0287,
+         0.1723
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 202,
+       "without_other_states": 44,
+       "transfer": {
+        "value": 0.104,
+        "n": 202,
+        "events": 21.0,
+        "ci95": [
+         0.0452,
+         0.1694
+        ]
+       },
+       "question_baseline": {
+        "value": 0.059,
+        "n": 202,
+        "events": 11.910510078157138,
+        "ci95": [
+         0.0207,
+         0.106
+        ]
+       },
+       "difference": {
+        "value": 0.045,
+        "ci95": [
+         0.009,
+         0.0858
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 202,
+       "without_other_states": 44,
+       "transfer": {
+        "value": 0.104,
+        "n": 202,
+        "events": 21.0,
+        "ci95": [
+         0.0452,
+         0.1694
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0595,
+        "n": 202,
+        "events": 12.023289455642397,
+        "ci95": [
+         0.0207,
+         0.1075
+        ]
+       },
+       "difference": {
+        "value": 0.0444,
+        "ci95": [
+         0.0083,
+         0.0855
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 21,
+      "space_complete": {
+       "observations": 177,
+       "without_other_states": 39,
+       "transfer": {
+        "value": 0.096,
+        "n": 177,
+        "events": 17.0,
+        "ci95": [
+         0.0395,
+         0.1636
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0444,
+        "n": 177,
+        "events": 7.866666666666667,
+        "ci95": [
+         0.0174,
+         0.0758
+        ]
+       },
+       "difference": {
+        "value": 0.0516,
+        "ci95": [
+         0.0105,
+         0.0967
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 42,
+       "without_other_states": 13,
+       "transfer": {
+        "value": 0.0714,
+        "n": 42,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.1852
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0383,
+        "n": 42,
+        "events": 1.606711915535445,
+        "ci95": [
+         0.0,
+         0.1138
+        ]
+       },
+       "difference": {
+        "value": 0.0332,
+        "ci95": [
+         -0.0081,
+         0.0964
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 7,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0,
+        "n": 7,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 7,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 8,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 183,
+         "transfers": 19,
+         "share": 0.1038
+        },
+        "sound": {
+         "observations": 55,
+         "transfers": 9,
+         "share": 0.1636
+        }
+       },
+       "transfers_labelled": 9,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 2146,
+        "donor_violated": 63,
+        "p_recipient_given_donor": 0.127,
+        "p_recipient": 0.0266
+       },
+       "mdeberta_squad2": {
+        "questions": 2331,
+        "donor_violated": 46,
+        "p_recipient_given_donor": 0.1522,
+        "p_recipient": 0.0253
+       },
+       "mbert_tydiqa": {
+        "questions": 1808,
+        "donor_violated": 51,
+        "p_recipient_given_donor": 0.0784,
+        "p_recipient": 0.0249
+       },
+       "mdeberta_ctrl": {
+        "questions": 2347,
+        "donor_violated": 20,
+        "p_recipient_given_donor": 0.2,
+        "p_recipient": 0.0328
+       }
+      }
+     },
+     "mdeberta_squad2": {
+      "protocol": {
+       "pairs": 245,
+       "transfers": 23,
+       "transfer_share": {
+        "value": 0.0939,
+        "ci95": [
+         0.0424,
+         0.1556
+        ]
+       },
+       "baseline_share": 0.0127,
+       "difference": {
+        "value": 0.0812,
+        "ci95": [
+         0.0319,
+         0.1408
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 198,
+       "without_other_states": 47,
+       "transfer": {
+        "value": 0.1162,
+        "n": 198,
+        "events": 23.0,
+        "ci95": [
+         0.0532,
+         0.1897
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0616,
+        "n": 198,
+        "events": 12.191341991341991,
+        "ci95": [
+         0.021,
+         0.111
+        ]
+       },
+       "difference": {
+        "value": 0.0546,
+        "ci95": [
+         0.0152,
+         0.0996
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 198,
+       "without_other_states": 47,
+       "transfer": {
+        "value": 0.1162,
+        "n": 198,
+        "events": 23.0,
+        "ci95": [
+         0.0532,
+         0.1897
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0616,
+        "n": 198,
+        "events": 12.191341991341991,
+        "ci95": [
+         0.021,
+         0.111
+        ]
+       },
+       "difference": {
+        "value": 0.0546,
+        "ci95": [
+         0.0152,
+         0.0996
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 33,
+      "space_complete": {
+       "observations": 169,
+       "without_other_states": 42,
+       "transfer": {
+        "value": 0.1302,
+        "n": 169,
+        "events": 22.0,
+        "ci95": [
+         0.0578,
+         0.2118
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0681,
+        "n": 169,
+        "events": 11.50952380952381,
+        "ci95": [
+         0.0216,
+         0.1232
+        ]
+       },
+       "difference": {
+        "value": 0.0621,
+        "ci95": [
+         0.0162,
+         0.1136
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 40,
+       "without_other_states": 12,
+       "transfer": {
+        "value": 0.15,
+        "n": 40,
+        "events": 6.0,
+        "ci95": [
+         0.0323,
+         0.2812
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0795,
+        "n": 40,
+        "events": 3.1818181818181817,
+        "ci95": [
+         0.0125,
+         0.1742
+        ]
+       },
+       "difference": {
+        "value": 0.0705,
+        "ci95": [
+         -0.0185,
+         0.1842
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 5,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0,
+        "n": 5,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 5,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 6,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 187,
+         "transfers": 17,
+         "share": 0.0909
+        },
+        "sound": {
+         "observations": 52,
+         "transfers": 6,
+         "share": 0.1154
+        }
+       },
+       "transfers_labelled": 6,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 2206,
+        "donor_violated": 56,
+        "p_recipient_given_donor": 0.0714,
+        "p_recipient": 0.01
+       },
+       "xlmr_large_squad2": {
+        "questions": 2331,
+        "donor_violated": 59,
+        "p_recipient_given_donor": 0.1186,
+        "p_recipient": 0.0197
+       },
+       "mbert_tydiqa": {
+        "questions": 1917,
+        "donor_violated": 54,
+        "p_recipient_given_donor": 0.0741,
+        "p_recipient": 0.0089
+       },
+       "mdeberta_ctrl": {
+        "questions": 2392,
+        "donor_violated": 18,
+        "p_recipient_given_donor": 0.3333,
+        "p_recipient": 0.0196
+       }
+      }
+     },
+     "mbert_tydiqa": {
+      "protocol": {
+       "pairs": 161,
+       "transfers": 10,
+       "transfer_share": {
+        "value": 0.0621,
+        "ci95": [
+         0.026,
+         0.1056
+        ]
+       },
+       "baseline_share": 0.015,
+       "difference": {
+        "value": 0.0472,
+        "ci95": [
+         0.0122,
+         0.0893
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 130,
+       "without_other_states": 31,
+       "transfer": {
+        "value": 0.0538,
+        "n": 130,
+        "events": 7.0,
+        "ci95": [
+         0.0156,
+         0.1007
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0141,
+        "n": 130,
+        "events": 1.8265757231274473,
+        "ci95": [
+         0.0033,
+         0.0282
+        ]
+       },
+       "difference": {
+        "value": 0.0398,
+        "ci95": [
+         0.0019,
+         0.0837
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 130,
+       "without_other_states": 31,
+       "transfer": {
+        "value": 0.0538,
+        "n": 130,
+        "events": 7.0,
+        "ci95": [
+         0.0156,
+         0.1007
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0141,
+        "n": 130,
+        "events": 1.8326330532212887,
+        "ci95": [
+         0.0034,
+         0.0283
+        ]
+       },
+       "difference": {
+        "value": 0.0397,
+        "ci95": [
+         0.0019,
+         0.0836
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "undecided": 26,
+      "space_complete": {
+       "observations": 105,
+       "without_other_states": 26,
+       "transfer": {
+        "value": 0.0286,
+        "n": 105,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.0667
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0119,
+        "n": 105,
+        "events": 1.25,
+        "ci95": [
+         0.0,
+         0.0278
+        ]
+       },
+       "difference": {
+        "value": 0.0167,
+        "ci95": [
+         -0.0152,
+         0.0561
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "sound_only": {
+       "observations": 22,
+       "without_other_states": 7,
+       "transfer": {
+        "value": 0.1818,
+        "n": 22,
+        "events": 4.0,
+        "ci95": [
+         0.0,
+         0.4
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0253,
+        "n": 22,
+        "events": 0.557344953896678,
+        "ci95": [
+         0.0,
+         0.0583
+        ]
+       },
+       "difference": {
+        "value": 0.1565,
+        "ci95": [
+         -0.0021,
+         0.3451
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 4,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0,
+        "n": 4,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 4,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 5,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 127,
+         "transfers": 6,
+         "share": 0.0472
+        },
+        "sound": {
+         "observations": 29,
+         "transfers": 4,
+         "share": 0.1379
+        }
+       },
+       "transfers_labelled": 4,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 1846,
+        "donor_violated": 34,
+        "p_recipient_given_donor": 0.1471,
+        "p_recipient": 0.0293
+       },
+       "xlmr_large_squad2": {
+        "questions": 1808,
+        "donor_violated": 45,
+        "p_recipient_given_donor": 0.0889,
+        "p_recipient": 0.0282
+       },
+       "mdeberta_squad2": {
+        "questions": 1917,
+        "donor_violated": 17,
+        "p_recipient_given_donor": 0.2353,
+        "p_recipient": 0.0282
+       },
+       "mdeberta_ctrl": {
+        "questions": 1897,
+        "donor_violated": 13,
+        "p_recipient_given_donor": 0.2308,
+        "p_recipient": 0.03
+       }
+      }
+     },
+     "mdeberta_ctrl": {
+      "protocol": {
+       "pairs": 335,
+       "transfers": 25,
+       "transfer_share": {
+        "value": 0.0746,
+        "ci95": [
+         0.0305,
+         0.1233
+        ]
+       },
+       "baseline_share": 0.0061,
+       "difference": {
+        "value": 0.0686,
+        "ci95": [
+         0.026,
+         0.1154
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 281,
+       "without_other_states": 54,
+       "transfer": {
+        "value": 0.0819,
+        "n": 281,
+        "events": 23.0,
+        "ci95": [
+         0.0345,
+         0.1344
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0431,
+        "n": 281,
+        "events": 12.115864527629233,
+        "ci95": [
+         0.0138,
+         0.0772
+        ]
+       },
+       "difference": {
+        "value": 0.0387,
+        "ci95": [
+         0.013,
+         0.0673
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 281,
+       "without_other_states": 54,
+       "transfer": {
+        "value": 0.0819,
+        "n": 281,
+        "events": 23.0,
+        "ci95": [
+         0.0345,
+         0.1344
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0434,
+        "n": 281,
+        "events": 12.206773618538325,
+        "ci95": [
+         0.0139,
+         0.0777
+        ]
+       },
+       "difference": {
+        "value": 0.0384,
+        "ci95": [
+         0.0127,
+         0.0669
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 27,
+      "space_complete": {
+       "observations": 254,
+       "without_other_states": 49,
+       "transfer": {
+        "value": 0.0787,
+        "n": 254,
+        "events": 20.0,
+        "ci95": [
+         0.0302,
+         0.1346
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0381,
+        "n": 254,
+        "events": 9.666666666666666,
+        "ci95": [
+         0.01,
+         0.0724
+        ]
+       },
+       "difference": {
+        "value": 0.0407,
+        "ci95": [
+         0.0124,
+         0.0718
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 52,
+       "without_other_states": 13,
+       "transfer": {
+        "value": 0.0577,
+        "n": 52,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.1458
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0417,
+        "n": 52,
+        "events": 2.1666666666666665,
+        "ci95": [
+         0.0,
+         0.1007
+        ]
+       },
+       "difference": {
+        "value": 0.016,
+        "ci95": [
+         -0.0521,
+         0.1053
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 12,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0,
+        "n": 12,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0,
+        "n": 12,
+        "events": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "difference": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "verdict": "insufficient_data"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 13,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "not_labelled": {
+         "observations": 257,
+         "transfers": 20,
+         "share": 0.0778
+        },
+        "sound": {
+         "observations": 65,
+         "transfers": 5,
+         "share": 0.0769
+        }
+       },
+       "transfers_labelled": 5,
+       "transfers_from_defective_move": 0,
+       "share_from_defective_move": 0.0
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 2210,
+        "donor_violated": 67,
+        "p_recipient_given_donor": 0.1045,
+        "p_recipient": 0.0081
+       },
+       "xlmr_large_squad2": {
+        "questions": 2347,
+        "donor_violated": 77,
+        "p_recipient_given_donor": 0.0519,
+        "p_recipient": 0.0085
+       },
+       "mdeberta_squad2": {
+        "questions": 2392,
+        "donor_violated": 47,
+        "p_recipient_given_donor": 0.1277,
+        "p_recipient": 0.0075
+       },
+       "mbert_tydiqa": {
+        "questions": 1897,
+        "donor_violated": 57,
+        "p_recipient_given_donor": 0.0526,
+        "p_recipient": 0.0069
+       }
+      }
+     }
+    },
+    "all_recipients": {
+     "observations": 978,
+     "without_other_states": 213,
+     "transfer": {
+      "value": 0.092,
+      "n": 978,
+      "events": 90.0,
+      "ci95": [
+       0.0571,
+       0.1278
+      ]
+     },
+     "question_baseline": {
+      "value": 0.0454,
+      "n": 978,
+      "events": 44.387698913662405,
+      "ci95": [
+       0.0243,
+       0.0664
+      ]
+     },
+     "difference": {
+      "value": 0.0466,
+      "ci95": [
+       0.023,
+       0.072
+      ]
+     },
+     "verdict": "above_0"
+    },
+    "all_recipients_labels": {
+     "by_label": {
+      "defective_move": {
+       "observations": 35,
+       "transfers": 0,
+       "share": 0.0
+      },
+      "not_labelled": {
+       "observations": 915,
+       "transfers": 76,
+       "share": 0.0831
+      },
+      "sound": {
+       "observations": 241,
+       "transfers": 29,
+       "share": 0.1203
+      }
+     },
+     "transfers_labelled": 29,
+     "transfers_from_defective_move": 0,
+     "share_from_defective_move": 0.0
+    },
+    "corpus_verdicts": {
+     "protocol": "confirmed",
+     "question_baseline": "confirmed",
+     "question_baseline_undecided_asked": "confirmed",
+     "space_complete": "confirmed",
+     "sound_only": "not_confirmed",
+     "defective_only": "insufficient"
+    },
+    "anomalies": 0
+   },
+   "R2|P-wide": {
+    "per_model": {
+     "mbert_squad1": {
+      "protocol": {
+       "pairs": 660,
+       "transfers": 93,
+       "transfer_share": {
+        "value": 0.1409,
+        "ci95": [
+         0.1037,
+         0.1814
+        ]
+       },
+       "baseline_share": 0.0192,
+       "difference": {
+        "value": 0.1217,
+        "ci95": [
+         0.0855,
+         0.1611
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 620,
+       "without_other_states": 40,
+       "transfer": {
+        "value": 0.1387,
+        "n": 620,
+        "events": 86.0,
+        "ci95": [
+         0.1007,
+         0.1803
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0451,
+        "n": 620,
+        "events": 27.973001087873588,
+        "ci95": [
+         0.029,
+         0.0643
+        ]
+       },
+       "difference": {
+        "value": 0.0936,
+        "ci95": [
+         0.059,
+         0.1303
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 620,
+       "without_other_states": 40,
+       "transfer": {
+        "value": 0.1387,
+        "n": 620,
+        "events": 86.0,
+        "ci95": [
+         0.1007,
+         0.1803
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0453,
+        "n": 620,
+        "events": 28.065195983210693,
+        "ci95": [
+         0.0291,
+         0.0645
+        ]
+       },
+       "difference": {
+        "value": 0.0934,
+        "ci95": [
+         0.0589,
+         0.1301
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 192,
+      "space_complete": {
+       "observations": 413,
+       "without_other_states": 32,
+       "transfer": {
+        "value": 0.1525,
+        "n": 413,
+        "events": 63.0,
+        "ci95": [
+         0.1047,
+         0.2064
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0585,
+        "n": 413,
+        "events": 24.172510822510823,
+        "ci95": [
+         0.035,
+         0.0859
+        ]
+       },
+       "difference": {
+        "value": 0.094,
+        "ci95": [
+         0.0501,
+         0.141
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 72,
+       "without_other_states": 12,
+       "transfer": {
+        "value": 0.1667,
+        "n": 72,
+        "events": 12.0,
+        "ci95": [
+         0.0635,
+         0.2787
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0409,
+        "n": 72,
+        "events": 2.9465180011398497,
+        "ci95": [
+         0.0168,
+         0.0658
+        ]
+       },
+       "difference": {
+        "value": 0.1257,
+        "ci95": [
+         0.0275,
+         0.23
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 32,
+       "without_other_states": 0,
+       "transfer": {
+        "value": 0.0938,
+        "n": 32,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.1944
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0553,
+        "n": 32,
+        "events": 1.771199771199771,
+        "ci95": [
+         0.0127,
+         0.1099
+        ]
+       },
+       "difference": {
+        "value": 0.0384,
+        "ci95": [
+         -0.0366,
+         0.1266
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 1,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "defective_move": {
+         "observations": 32,
+         "transfers": 3,
+         "share": 0.0938
+        },
+        "not_labelled": {
+         "observations": 543,
+         "transfers": 77,
+         "share": 0.1418
+        },
+        "sound": {
+         "observations": 84,
+         "transfers": 13,
+         "share": 0.1548
+        }
+       },
+       "transfers_labelled": 16,
+       "transfers_from_defective_move": 3,
+       "share_from_defective_move": 0.1875
+      },
+      "question_level": {
+       "xlmr_large_squad2": {
+        "questions": 3194,
+        "donor_violated": 148,
+        "p_recipient_given_donor": 0.25,
+        "p_recipient": 0.0535
+       },
+       "mdeberta_squad2": {
+        "questions": 3327,
+        "donor_violated": 69,
+        "p_recipient_given_donor": 0.3478,
+        "p_recipient": 0.0466
+       },
+       "mbert_tydiqa": {
+        "questions": 2763,
+        "donor_violated": 147,
+        "p_recipient_given_donor": 0.2245,
+        "p_recipient": 0.038
+       },
+       "mdeberta_ctrl": {
+        "questions": 3343,
+        "donor_violated": 57,
+        "p_recipient_given_donor": 0.3509,
+        "p_recipient": 0.0529
+       }
+      }
+     },
+     "xlmr_large_squad2": {
+      "protocol": {
+       "pairs": 801,
+       "transfers": 95,
+       "transfer_share": {
+        "value": 0.1186,
+        "ci95": [
+         0.0845,
+         0.1565
+        ]
+       },
+       "baseline_share": 0.0188,
+       "difference": {
+        "value": 0.0998,
+        "ci95": [
+         0.0667,
+         0.1367
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 740,
+       "without_other_states": 61,
+       "transfer": {
+        "value": 0.1216,
+        "n": 740,
+        "events": 90.0,
+        "ci95": [
+         0.0867,
+         0.1608
+        ]
+       },
+       "question_baseline": {
+        "value": 0.051,
+        "n": 740,
+        "events": 37.70356756190809,
+        "ci95": [
+         0.0342,
+         0.0699
+        ]
+       },
+       "difference": {
+        "value": 0.0707,
+        "ci95": [
+         0.0407,
+         0.1029
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 740,
+       "without_other_states": 61,
+       "transfer": {
+        "value": 0.1216,
+        "n": 740,
+        "events": 90.0,
+        "ci95": [
+         0.0867,
+         0.1608
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0513,
+        "n": 740,
+        "events": 37.954227987907224,
+        "ci95": [
+         0.0344,
+         0.0705
+        ]
+       },
+       "difference": {
+        "value": 0.0703,
+        "ci95": [
+         0.0403,
+         0.1025
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 275,
+      "space_complete": {
+       "observations": 454,
+       "without_other_states": 49,
+       "transfer": {
+        "value": 0.1542,
+        "n": 454,
+        "events": 70.0,
+        "ci95": [
+         0.105,
+         0.2089
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0685,
+        "n": 454,
+        "events": 31.097141747141745,
+        "ci95": [
+         0.0443,
+         0.0951
+        ]
+       },
+       "difference": {
+        "value": 0.0857,
+        "ci95": [
+         0.046,
+         0.1297
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 108,
+       "without_other_states": 15,
+       "transfer": {
+        "value": 0.0648,
+        "n": 108,
+        "events": 7.0,
+        "ci95": [
+         0.0119,
+         0.1279
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0585,
+        "n": 108,
+        "events": 6.322177579165638,
+        "ci95": [
+         0.0245,
+         0.0985
+        ]
+       },
+       "difference": {
+        "value": 0.0063,
+        "ci95": [
+         -0.0367,
+         0.0555
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "defective_only": {
+       "observations": 39,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0513,
+        "n": 39,
+        "events": 2.0,
+        "ci95": [
+         0.0,
+         0.1667
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0678,
+        "n": 39,
+        "events": 2.644444444444445,
+        "ci95": [
+         0.0053,
+         0.1464
+        ]
+       },
+       "difference": {
+        "value": -0.0165,
+        "ci95": [
+         -0.097,
+         0.0578
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "defective_move": {
+         "observations": 40,
+         "transfers": 2,
+         "share": 0.05
+        },
+        "not_labelled": {
+         "observations": 638,
+         "transfers": 83,
+         "share": 0.1301
+        },
+        "sound": {
+         "observations": 123,
+         "transfers": 10,
+         "share": 0.0813
+        }
+       },
+       "transfers_labelled": 12,
+       "transfers_from_defective_move": 2,
+       "share_from_defective_move": 0.1667
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 3194,
+        "donor_violated": 171,
+        "p_recipient_given_donor": 0.2164,
+        "p_recipient": 0.0463
+       },
+       "mdeberta_squad2": {
+        "questions": 3484,
+        "donor_violated": 116,
+        "p_recipient_given_donor": 0.25,
+        "p_recipient": 0.0436
+       },
+       "mbert_tydiqa": {
+        "questions": 2708,
+        "donor_violated": 147,
+        "p_recipient_given_donor": 0.1837,
+        "p_recipient": 0.0428
+       },
+       "mdeberta_ctrl": {
+        "questions": 3503,
+        "donor_violated": 62,
+        "p_recipient_given_donor": 0.3548,
+        "p_recipient": 0.0511
+       }
+      }
+     },
+     "mdeberta_squad2": {
+      "protocol": {
+       "pairs": 802,
+       "transfers": 87,
+       "transfer_share": {
+        "value": 0.1085,
+        "ci95": [
+         0.0711,
+         0.1484
+        ]
+       },
+       "baseline_share": 0.0144,
+       "difference": {
+        "value": 0.0941,
+        "ci95": [
+         0.0586,
+         0.1324
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 742,
+       "without_other_states": 60,
+       "transfer": {
+        "value": 0.1159,
+        "n": 742,
+        "events": 86.0,
+        "ci95": [
+         0.0759,
+         0.1584
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0523,
+        "n": 742,
+        "events": 38.82034221418472,
+        "ci95": [
+         0.0293,
+         0.0792
+        ]
+       },
+       "difference": {
+        "value": 0.0636,
+        "ci95": [
+         0.0359,
+         0.0939
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 742,
+       "without_other_states": 60,
+       "transfer": {
+        "value": 0.1159,
+        "n": 742,
+        "events": 86.0,
+        "ci95": [
+         0.0759,
+         0.1584
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0527,
+        "n": 742,
+        "events": 39.07788230044809,
+        "ci95": [
+         0.0295,
+         0.0798
+        ]
+       },
+       "difference": {
+        "value": 0.0632,
+        "ci95": [
+         0.0356,
+         0.0936
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 267,
+      "space_complete": {
+       "observations": 458,
+       "without_other_states": 49,
+       "transfer": {
+        "value": 0.1266,
+        "n": 458,
+        "events": 58.0,
+        "ci95": [
+         0.078,
+         0.1792
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0549,
+        "n": 458,
+        "events": 25.12612942612943,
+        "ci95": [
+         0.0277,
+         0.0854
+        ]
+       },
+       "difference": {
+        "value": 0.0718,
+        "ci95": [
+         0.0369,
+         0.1108
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 99,
+       "without_other_states": 13,
+       "transfer": {
+        "value": 0.1313,
+        "n": 99,
+        "events": 13.0,
+        "ci95": [
+         0.0459,
+         0.2255
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0719,
+        "n": 99,
+        "events": 7.1158411359881955,
+        "ci95": [
+         0.0288,
+         0.1259
+        ]
+       },
+       "difference": {
+        "value": 0.0594,
+        "ci95": [
+         -0.003,
+         0.1363
+        ]
+       },
+       "verdict": "contains_0"
+      },
+      "defective_only": {
+       "observations": 46,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0652,
+        "n": 46,
+        "events": 3.0,
+        "ci95": [
+         0.0,
+         0.16
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0583,
+        "n": 46,
+        "events": 2.683447376995764,
+        "ci95": [
+         0.0012,
+         0.1418
+        ]
+       },
+       "difference": {
+        "value": 0.0069,
+        "ci95": [
+         -0.0305,
+         0.066
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 1,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "defective_move": {
+         "observations": 47,
+         "transfers": 3,
+         "share": 0.0638
+        },
+        "not_labelled": {
+         "observations": 642,
+         "transfers": 71,
+         "share": 0.1106
+        },
+        "sound": {
+         "observations": 112,
+         "transfers": 13,
+         "share": 0.1161
+        }
+       },
+       "transfers_labelled": 16,
+       "transfers_from_defective_move": 3,
+       "share_from_defective_move": 0.1875
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 3327,
+        "donor_violated": 155,
+        "p_recipient_given_donor": 0.1548,
+        "p_recipient": 0.0207
+       },
+       "xlmr_large_squad2": {
+        "questions": 3484,
+        "donor_violated": 152,
+        "p_recipient_given_donor": 0.1908,
+        "p_recipient": 0.0333
+       },
+       "mbert_tydiqa": {
+        "questions": 2882,
+        "donor_violated": 146,
+        "p_recipient_given_donor": 0.089,
+        "p_recipient": 0.0177
+       },
+       "mdeberta_ctrl": {
+        "questions": 3622,
+        "donor_violated": 62,
+        "p_recipient_given_donor": 0.2581,
+        "p_recipient": 0.0331
+       }
+      }
+     },
+     "mbert_tydiqa": {
+      "protocol": {
+       "pairs": 505,
+       "transfers": 89,
+       "transfer_share": {
+        "value": 0.1762,
+        "ci95": [
+         0.1231,
+         0.2319
+        ]
+       },
+       "baseline_share": 0.0206,
+       "difference": {
+        "value": 0.1556,
+        "ci95": [
+         0.1044,
+         0.2095
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 467,
+       "without_other_states": 38,
+       "transfer": {
+        "value": 0.1756,
+        "n": 467,
+        "events": 82.0,
+        "ci95": [
+         0.1192,
+         0.2357
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0575,
+        "n": 467,
+        "events": 26.848982033372792,
+        "ci95": [
+         0.0318,
+         0.0867
+        ]
+       },
+       "difference": {
+        "value": 0.1181,
+        "ci95": [
+         0.0765,
+         0.1614
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 467,
+       "without_other_states": 38,
+       "transfer": {
+        "value": 0.1756,
+        "n": 467,
+        "events": 82.0,
+        "ci95": [
+         0.1192,
+         0.2357
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0579,
+        "n": 467,
+        "events": 27.057892809804574,
+        "ci95": [
+         0.032,
+         0.0875
+        ]
+       },
+       "difference": {
+        "value": 0.1176,
+        "ci95": [
+         0.0762,
+         0.1609
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 130,
+      "space_complete": {
+       "observations": 310,
+       "without_other_states": 30,
+       "transfer": {
+        "value": 0.1581,
+        "n": 310,
+        "events": 49.0,
+        "ci95": [
+         0.1013,
+         0.219
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0477,
+        "n": 310,
+        "events": 14.777056277056278,
+        "ci95": [
+         0.0238,
+         0.0759
+        ]
+       },
+       "difference": {
+        "value": 0.1104,
+        "ci95": [
+         0.0626,
+         0.162
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 61,
+       "without_other_states": 8,
+       "transfer": {
+        "value": 0.1639,
+        "n": 61,
+        "events": 10.0,
+        "ci95": [
+         0.0675,
+         0.2769
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0645,
+        "n": 61,
+        "events": 3.934443777511005,
+        "ci95": [
+         0.0145,
+         0.133
+        ]
+       },
+       "difference": {
+        "value": 0.0994,
+        "ci95": [
+         0.0238,
+         0.1895
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 25,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.04,
+        "n": 25,
+        "events": 1.0,
+        "ci95": [
+         0.0,
+         0.1429
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0459,
+        "n": 25,
+        "events": 1.1470588235294117,
+        "ci95": [
+         0.0,
+         0.1499
+        ]
+       },
+       "difference": {
+        "value": -0.0059,
+        "ci95": [
+         -0.125,
+         0.1005
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 1,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "defective_move": {
+         "observations": 26,
+         "transfers": 2,
+         "share": 0.0769
+        },
+        "not_labelled": {
+         "observations": 409,
+         "transfers": 76,
+         "share": 0.1858
+        },
+        "sound": {
+         "observations": 69,
+         "transfers": 11,
+         "share": 0.1594
+        }
+       },
+       "transfers_labelled": 13,
+       "transfers_from_defective_move": 2,
+       "share_from_defective_move": 0.1538
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 2763,
+        "donor_violated": 105,
+        "p_recipient_given_donor": 0.3143,
+        "p_recipient": 0.0532
+       },
+       "xlmr_large_squad2": {
+        "questions": 2708,
+        "donor_violated": 116,
+        "p_recipient_given_donor": 0.2328,
+        "p_recipient": 0.0543
+       },
+       "mdeberta_squad2": {
+        "questions": 2882,
+        "donor_violated": 51,
+        "p_recipient_given_donor": 0.2549,
+        "p_recipient": 0.0507
+       },
+       "mdeberta_ctrl": {
+        "questions": 2849,
+        "donor_violated": 44,
+        "p_recipient_given_donor": 0.3182,
+        "p_recipient": 0.0537
+       }
+      }
+     },
+     "mdeberta_ctrl": {
+      "protocol": {
+       "pairs": 1009,
+       "transfers": 86,
+       "transfer_share": {
+        "value": 0.0852,
+        "ci95": [
+         0.054,
+         0.1202
+        ]
+       },
+       "baseline_share": 0.0075,
+       "difference": {
+        "value": 0.0777,
+        "ci95": [
+         0.0478,
+         0.1111
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline": {
+       "observations": 936,
+       "without_other_states": 73,
+       "transfer": {
+        "value": 0.0908,
+        "n": 936,
+        "events": 85.0,
+        "ci95": [
+         0.0577,
+         0.1276
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0326,
+        "n": 936,
+        "events": 30.51645971908577,
+        "ci95": [
+         0.0149,
+         0.0544
+        ]
+       },
+       "difference": {
+        "value": 0.0582,
+        "ci95": [
+         0.0375,
+         0.0809
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "question_baseline_undecided_asked": {
+       "observations": 936,
+       "without_other_states": 73,
+       "transfer": {
+        "value": 0.0908,
+        "n": 936,
+        "events": 85.0,
+        "ci95": [
+         0.0577,
+         0.1276
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0329,
+        "n": 936,
+        "events": 30.840462350441342,
+        "ci95": [
+         0.0151,
+         0.055
+        ]
+       },
+       "difference": {
+        "value": 0.0579,
+        "ci95": [
+         0.0372,
+         0.0803
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "undecided": 328,
+      "space_complete": {
+       "observations": 580,
+       "without_other_states": 62,
+       "transfer": {
+        "value": 0.081,
+        "n": 580,
+        "events": 47.0,
+        "ci95": [
+         0.0484,
+         0.1175
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0205,
+        "n": 580,
+        "events": 11.875430125430125,
+        "ci95": [
+         0.0098,
+         0.0332
+        ]
+       },
+       "difference": {
+        "value": 0.0606,
+        "ci95": [
+         0.0344,
+         0.0901
+        ]
+       },
+       "verdict": "above_0"
+      },
+      "sound_only": {
+       "observations": 124,
+       "without_other_states": 16,
+       "transfer": {
+        "value": 0.0806,
+        "n": 124,
+        "events": 10.0,
+        "ci95": [
+         0.0185,
+         0.156
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0348,
+        "n": 124,
+        "events": 4.3178107606679035,
+        "ci95": [
+         0.0128,
+         0.0611
+        ]
+       },
+       "difference": {
+        "value": 0.0458,
+        "ci95": [
+         -0.0003,
+         0.1074
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "defective_only": {
+       "observations": 56,
+       "without_other_states": 1,
+       "transfer": {
+        "value": 0.0179,
+        "n": 56,
+        "events": 1.0,
+        "ci95": [
+         0.0,
+         0.0638
+        ]
+       },
+       "question_baseline": {
+        "value": 0.0086,
+        "n": 56,
+        "events": 0.4839572192513369,
+        "ci95": [
+         0.0,
+         0.029
+        ]
+       },
+       "difference": {
+        "value": 0.0092,
+        "ci95": [
+         -0.0227,
+         0.0549
+        ]
+       },
+       "verdict": "few_events"
+      },
+      "labels": {
+       "by_label": {
+        "ambiguous": {
+         "observations": 1,
+         "transfers": 0,
+         "share": 0.0
+        },
+        "defective_move": {
+         "observations": 57,
+         "transfers": 1,
+         "share": 0.0175
+        },
+        "not_labelled": {
+         "observations": 811,
+         "transfers": 74,
+         "share": 0.0912
+        },
+        "sound": {
+         "observations": 140,
+         "transfers": 11,
+         "share": 0.0786
+        }
+       },
+       "transfers_labelled": 12,
+       "transfers_from_defective_move": 1,
+       "share_from_defective_move": 0.0833
+      },
+      "question_level": {
+       "mbert_squad1": {
+        "questions": 3343,
+        "donor_violated": 177,
+        "p_recipient_given_donor": 0.113,
+        "p_recipient": 0.0171
+       },
+       "xlmr_large_squad2": {
+        "questions": 3503,
+        "donor_violated": 179,
+        "p_recipient_given_donor": 0.1229,
+        "p_recipient": 0.0177
+       },
+       "mdeberta_squad2": {
+        "questions": 3622,
+        "donor_violated": 120,
+        "p_recipient_given_donor": 0.1333,
+        "p_recipient": 0.0171
+       },
+       "mbert_tydiqa": {
+        "questions": 2849,
+        "donor_violated": 153,
+        "p_recipient_given_donor": 0.0915,
+        "p_recipient": 0.0154
+       }
+      }
+     }
+    },
+    "all_recipients": {
+     "observations": 3505,
+     "without_other_states": 272,
+     "transfer": {
+      "value": 0.1224,
+      "n": 3505,
+      "events": 429.0,
+      "ci95": [
+       0.0941,
+       0.1526
+      ]
+     },
+     "question_baseline": {
+      "value": 0.0462,
+      "n": 3505,
+      "events": 161.86235261642494,
+      "ci95": [
+       0.0342,
+       0.0591
+      ]
+     },
+     "difference": {
+      "value": 0.0762,
+      "ci95": [
+       0.0533,
+       0.101
+      ]
+     },
+     "verdict": "above_0"
+    },
+    "all_recipients_labels": {
+     "by_label": {
+      "ambiguous": {
+       "observations": 4,
+       "transfers": 0,
+       "share": 0.0
+      },
+      "defective_move": {
+       "observations": 202,
+       "transfers": 11,
+       "share": 0.0545
+      },
+      "not_labelled": {
+       "observations": 3043,
+       "transfers": 381,
+       "share": 0.1252
+      },
+      "sound": {
+       "observations": 528,
+       "transfers": 58,
+       "share": 0.1098
+      }
+     },
+     "transfers_labelled": 69,
+     "transfers_from_defective_move": 11,
+     "share_from_defective_move": 0.1594
+    },
+    "corpus_verdicts": {
+     "protocol": "confirmed",
+     "question_baseline": "confirmed",
+     "question_baseline_undecided_asked": "confirmed",
+     "space_complete": "confirmed",
+     "sound_only": "not_confirmed",
+     "defective_only": "not_confirmed"
+    },
+    "anomalies": 0
+   }
+  }
+ },
+ "summary": {
+  "sberquad_val_eval|R1|P-base": {
+   "protocol": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "baseline_range": [
+     0.0066,
+     0.0269
+    ]
+   },
+   "question_baseline": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     0.0374,
+     0.0788
+    ]
+   },
+   "question_baseline_undecided_asked": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     0.0368,
+     0.0788
+    ]
+   },
+   "space_complete": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     0.0395,
+     0.0833
+    ]
+   },
+   "sound_only": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     -0.0383,
+     0.1176
+    ]
+   },
+   "defective_only": {
+    "verdict": "insufficient",
+    "shown": 0,
+    "difference_range": [
+     -0.1667,
+     0.0
+    ]
+   },
+   "question_baseline_range": [
+    0.0274,
+    0.1623
+   ],
+   "all_recipients": {
+    "question_baseline": {
+     "value": 0.0797,
+     "n": 310,
+     "events": 24.696918767507,
+     "ci95": [
+      0.0381,
+      0.1185
+     ]
+    },
+    "transfer": {
+     "value": 0.1355,
+     "n": 310,
+     "events": 42.0,
+     "ci95": [
+      0.0615,
+      0.2118
+     ]
+    },
+    "difference": {
+     "value": 0.0558,
+     "ci95": [
+      0.0096,
+      0.1038
+     ]
+    },
+    "verdict": "above_0"
+   },
+   "share_from_defective_move_range": [
+    0.0,
+    0.0
+   ],
+   "transfer_by_label_range": {
+    "sound": [
+     0.0192,
+     0.1579
+    ],
+    "defective_move": [
+     0.0,
+     0.0
+    ]
+   },
+   "question_level_range": {
+    "given_donor": [
+     0.05,
+     0.5
+    ],
+    "recipient": [
+     0.0089,
+     0.0433
+    ]
+   },
+   "undecided": 45,
+   "anomalies": 0
+  },
+  "sberquad_val_eval|R2|P-wide": {
+   "protocol": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "baseline_range": [
+     0.0083,
+     0.0253
+    ]
+   },
+   "question_baseline": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "difference_range": [
+     0.0984,
+     0.1705
+    ]
+   },
+   "question_baseline_undecided_asked": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "difference_range": [
+     0.0979,
+     0.1699
+    ]
+   },
+   "space_complete": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "difference_range": [
+     0.1107,
+     0.2503
+    ]
+   },
+   "sound_only": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     -0.0045,
+     0.0802
+    ]
+   },
+   "defective_only": {
+    "verdict": "not_confirmed",
+    "shown": 1,
+    "difference_range": [
+     0.1866,
+     0.3961
+    ]
+   },
+   "question_baseline_range": [
+    0.027,
+    0.0756
+   ],
+   "all_recipients": {
+    "question_baseline": {
+     "value": 0.0436,
+     "n": 1015,
+     "events": 44.22133754696124,
+     "ci95": [
+      0.0257,
+      0.0628
+     ]
+    },
+    "transfer": {
+     "value": 0.1714,
+     "n": 1015,
+     "events": 174.0,
+     "ci95": [
+      0.115,
+      0.2302
+     ]
+    },
+    "difference": {
+     "value": 0.1279,
+     "ci95": [
+      0.0783,
+      0.1795
+     ]
+    },
+    "verdict": "above_0"
+   },
+   "share_from_defective_move_range": [
+    0.5714,
+    0.75
+   ],
+   "transfer_by_label_range": {
+    "sound": [
+     0.023,
+     0.1017
+    ],
+    "defective_move": [
+     0.2553,
+     0.4211
+    ]
+   },
+   "question_level_range": {
+    "given_donor": [
+     0.1111,
+     0.5769
+    ],
+    "recipient": [
+     0.0177,
+     0.0627
+    ]
+   },
+   "undecided": 370,
+   "anomalies": 0
+  },
+  "xquad_ru|R1|P-base": {
+   "protocol": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "baseline_range": [
+     0.0093,
+     0.0331
+    ]
+   },
+   "question_baseline": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     -0.004,
+     0.0946
+    ]
+   },
+   "question_baseline_undecided_asked": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     -0.004,
+     0.0946
+    ]
+   },
+   "space_complete": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     -0.0043,
+     0.1029
+    ]
+   },
+   "sound_only": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     -0.0457,
+     0.05
+    ]
+   },
+   "defective_only": {
+    "verdict": "insufficient",
+    "shown": 0,
+    "difference_range": [
+     0.3333,
+     0.5
+    ]
+   },
+   "question_baseline_range": [
+    0.0405,
+    0.1175
+   ],
+   "all_recipients": {
+    "question_baseline": {
+     "value": 0.0778,
+     "n": 158,
+     "events": 12.285714285714285,
+     "ci95": [
+      0.0149,
+      0.14
+     ]
+    },
+    "transfer": {
+     "value": 0.1139,
+     "n": 158,
+     "events": 18.0,
+     "ci95": [
+      0.0245,
+      0.2275
+     ]
+    },
+    "difference": {
+     "value": 0.0362,
+     "ci95": [
+      -0.027,
+      0.1111
+     ]
+    },
+    "verdict": "contains_0"
+   },
+   "share_from_defective_move_range": [
+    0.0,
+    1.0
+   ],
+   "transfer_by_label_range": {
+    "sound": [
+     0.0,
+     0.1429
+    ],
+    "defective_move": [
+     0.0,
+     0.5
+    ]
+   },
+   "question_level_range": {
+    "given_donor": [
+     0.0,
+     0.5
+    ],
+    "recipient": [
+     0.0095,
+     0.0285
+    ]
+   },
+   "undecided": 9,
+   "anomalies": 0
+  },
+  "xquad_ru|R2|P-wide": {
+   "protocol": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "baseline_range": [
+     0.0157,
+     0.0294
+    ]
+   },
+   "question_baseline": {
+    "verdict": "confirmed",
+    "shown": 3,
+    "difference_range": [
+     0.0474,
+     0.0854
+    ]
+   },
+   "question_baseline_undecided_asked": {
+    "verdict": "confirmed",
+    "shown": 3,
+    "difference_range": [
+     0.047,
+     0.0849
+    ]
+   },
+   "space_complete": {
+    "verdict": "confirmed",
+    "shown": 4,
+    "difference_range": [
+     0.0711,
+     0.0955
+    ]
+   },
+   "sound_only": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     -0.0079,
+     0.0818
+    ]
+   },
+   "defective_only": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     0.0837,
+     0.1891
+    ]
+   },
+   "question_baseline_range": [
+    0.0225,
+    0.0846
+   ],
+   "all_recipients": {
+    "question_baseline": {
+     "value": 0.0592,
+     "n": 764,
+     "events": 45.19223103525735,
+     "ci95": [
+      0.0339,
+      0.0868
+     ]
+    },
+    "transfer": {
+     "value": 0.1191,
+     "n": 764,
+     "events": 91.0,
+     "ci95": [
+      0.0695,
+      0.1737
+     ]
+    },
+    "difference": {
+     "value": 0.06,
+     "ci95": [
+      0.0274,
+      0.0938
+     ]
+    },
+    "verdict": "above_0"
+   },
+   "share_from_defective_move_range": [
+    0.5294,
+    0.8
+   ],
+   "transfer_by_label_range": {
+    "sound": [
+     0.027,
+     0.1212
+    ],
+    "defective_move": [
+     0.1321,
+     0.2647
+    ]
+   },
+   "question_level_range": {
+    "given_donor": [
+     0.0833,
+     0.3333
+    ],
+    "recipient": [
+     0.0272,
+     0.055
+    ]
+   },
+   "undecided": 322,
+   "anomalies": 0
+  },
+  "sberquad_train_free|R1|P-base": {
+   "protocol": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "baseline_range": [
+     0.0061,
+     0.0187
+    ]
+   },
+   "question_baseline": {
+    "verdict": "confirmed",
+    "shown": 4,
+    "difference_range": [
+     0.0387,
+     0.0578
+    ]
+   },
+   "question_baseline_undecided_asked": {
+    "verdict": "confirmed",
+    "shown": 4,
+    "difference_range": [
+     0.0384,
+     0.0577
+    ]
+   },
+   "space_complete": {
+    "verdict": "confirmed",
+    "shown": 4,
+    "difference_range": [
+     0.0167,
+     0.0621
+    ]
+   },
+   "sound_only": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     0.016,
+     0.1565
+    ]
+   },
+   "defective_only": {
+    "verdict": "insufficient",
+    "shown": 0,
+    "difference_range": [
+     0.0,
+     0.0
+    ]
+   },
+   "question_baseline_range": [
+    0.0141,
+    0.0616
+   ],
+   "all_recipients": {
+    "question_baseline": {
+     "value": 0.0454,
+     "n": 978,
+     "events": 44.387698913662405,
+     "ci95": [
+      0.0243,
+      0.0664
+     ]
+    },
+    "transfer": {
+     "value": 0.092,
+     "n": 978,
+     "events": 90.0,
+     "ci95": [
+      0.0571,
+      0.1278
+     ]
+    },
+    "difference": {
+     "value": 0.0466,
+     "ci95": [
+      0.023,
+      0.072
+     ]
+    },
+    "verdict": "above_0"
+   },
+   "share_from_defective_move_range": [
+    0.0,
+    0.0
+   ],
+   "transfer_by_label_range": {
+    "sound": [
+     0.0769,
+     0.1636
+    ],
+    "defective_move": [
+     0.0,
+     0.0
+    ]
+   },
+   "question_level_range": {
+    "given_donor": [
+     0.0519,
+     0.3889
+    ],
+    "recipient": [
+     0.0069,
+     0.0328
+    ]
+   },
+   "undecided": 134,
+   "anomalies": 0
+  },
+  "sberquad_train_free|R2|P-wide": {
+   "protocol": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "baseline_range": [
+     0.0075,
+     0.0206
+    ]
+   },
+   "question_baseline": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "difference_range": [
+     0.0582,
+     0.1181
+    ]
+   },
+   "question_baseline_undecided_asked": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "difference_range": [
+     0.0579,
+     0.1176
+    ]
+   },
+   "space_complete": {
+    "verdict": "confirmed",
+    "shown": 5,
+    "difference_range": [
+     0.0606,
+     0.1104
+    ]
+   },
+   "sound_only": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     0.0063,
+     0.1257
+    ]
+   },
+   "defective_only": {
+    "verdict": "not_confirmed",
+    "shown": 0,
+    "difference_range": [
+     -0.0165,
+     0.0384
+    ]
+   },
+   "question_baseline_range": [
+    0.0326,
+    0.0575
+   ],
+   "all_recipients": {
+    "question_baseline": {
+     "value": 0.0462,
+     "n": 3505,
+     "events": 161.86235261642494,
+     "ci95": [
+      0.0342,
+      0.0591
+     ]
+    },
+    "transfer": {
+     "value": 0.1224,
+     "n": 3505,
+     "events": 429.0,
+     "ci95": [
+      0.0941,
+      0.1526
+     ]
+    },
+    "difference": {
+     "value": 0.0762,
+     "ci95": [
+      0.0533,
+      0.101
+     ]
+    },
+    "verdict": "above_0"
+   },
+   "share_from_defective_move_range": [
+    0.0833,
+    0.1875
+   ],
+   "transfer_by_label_range": {
+    "sound": [
+     0.0786,
+     0.1594
+    ],
+    "defective_move": [
+     0.0175,
+     0.0938
+    ]
+   },
+   "question_level_range": {
+    "given_donor": [
+     0.089,
+     0.3548
+    ],
+    "recipient": [
+     0.0154,
+     0.0543
+    ]
+   },
+   "undecided": 1192,
+   "anomalies": 0
+  }
+ },
+ "reproduced": true
+}

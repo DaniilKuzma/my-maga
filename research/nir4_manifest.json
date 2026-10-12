@@ -6019,6 +6019,699 @@
    "tests_discovered": 968,
    "task": "Второе ревью, Задача 5",
    "recorded_at_utc": "2026-10-12T05:24:12.414359+00:00"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "second_review_definitions-4",
+   "reason": "Второе ревью, Задача 6: уточнение (н) к определению (г): наблюдения Ц6, исключение своего состояния из базы по вопросу (неустановимый по записям случай — основной счёт и вариант), слово по правилу Ц6, источник меток, уровень вопроса; записано до подсчётов Задачи 6",
+   "files_sha256": {
+    "research/second_review_definitions.md": "e440acd524bdbff59584fecf040d07879fa75e7ee8cb081f601758aba032dc28"
+   },
+   "task": "Второе ревью, Задача 6",
+   "recorded_at_utc": "2026-10-12T05:32:56.333409+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "c6_controls",
+   "reason": "Второе ревью, Задача 6: Ц6: протокольные перенос и база, база по тому же вопросу, вариант «S(D) получателя пройден целиком», перенос по меткам разбора НИР-3, уровень вопроса (research/second_review_definitions.md (г), (н))",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "sberquad_val_eval|R1|P-base": {
+     "protocol": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "baseline_range": [
+       0.0066,
+       0.0269
+      ]
+     },
+     "question_baseline": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       0.0374,
+       0.0788
+      ]
+     },
+     "question_baseline_undecided_asked": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       0.0368,
+       0.0788
+      ]
+     },
+     "space_complete": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       0.0395,
+       0.0833
+      ]
+     },
+     "sound_only": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       -0.0383,
+       0.1176
+      ]
+     },
+     "defective_only": {
+      "verdict": "insufficient",
+      "shown": 0,
+      "difference_range": [
+       -0.1667,
+       0.0
+      ]
+     },
+     "question_baseline_range": [
+      0.0274,
+      0.1623
+     ],
+     "all_recipients": {
+      "question_baseline": {
+       "value": 0.0797,
+       "n": 310,
+       "events": 24.696918767507,
+       "ci95": [
+        0.0381,
+        0.1185
+       ]
+      },
+      "transfer": {
+       "value": 0.1355,
+       "n": 310,
+       "events": 42.0,
+       "ci95": [
+        0.0615,
+        0.2118
+       ]
+      },
+      "difference": {
+       "value": 0.0558,
+       "ci95": [
+        0.0096,
+        0.1038
+       ]
+      },
+      "verdict": "above_0"
+     },
+     "share_from_defective_move_range": [
+      0.0,
+      0.0
+     ],
+     "transfer_by_label_range": {
+      "sound": [
+       0.0192,
+       0.1579
+      ],
+      "defective_move": [
+       0.0,
+       0.0
+      ]
+     },
+     "question_level_range": {
+      "given_donor": [
+       0.05,
+       0.5
+      ],
+      "recipient": [
+       0.0089,
+       0.0433
+      ]
+     },
+     "undecided": 45,
+     "anomalies": 0
+    },
+    "sberquad_val_eval|R2|P-wide": {
+     "protocol": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "baseline_range": [
+       0.0083,
+       0.0253
+      ]
+     },
+     "question_baseline": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "difference_range": [
+       0.0984,
+       0.1705
+      ]
+     },
+     "question_baseline_undecided_asked": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "difference_range": [
+       0.0979,
+       0.1699
+      ]
+     },
+     "space_complete": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "difference_range": [
+       0.1107,
+       0.2503
+      ]
+     },
+     "sound_only": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       -0.0045,
+       0.0802
+      ]
+     },
+     "defective_only": {
+      "verdict": "not_confirmed",
+      "shown": 1,
+      "difference_range": [
+       0.1866,
+       0.3961
+      ]
+     },
+     "question_baseline_range": [
+      0.027,
+      0.0756
+     ],
+     "all_recipients": {
+      "question_baseline": {
+       "value": 0.0436,
+       "n": 1015,
+       "events": 44.22133754696124,
+       "ci95": [
+        0.0257,
+        0.0628
+       ]
+      },
+      "transfer": {
+       "value": 0.1714,
+       "n": 1015,
+       "events": 174.0,
+       "ci95": [
+        0.115,
+        0.2302
+       ]
+      },
+      "difference": {
+       "value": 0.1279,
+       "ci95": [
+        0.0783,
+        0.1795
+       ]
+      },
+      "verdict": "above_0"
+     },
+     "share_from_defective_move_range": [
+      0.5714,
+      0.75
+     ],
+     "transfer_by_label_range": {
+      "sound": [
+       0.023,
+       0.1017
+      ],
+      "defective_move": [
+       0.2553,
+       0.4211
+      ]
+     },
+     "question_level_range": {
+      "given_donor": [
+       0.1111,
+       0.5769
+      ],
+      "recipient": [
+       0.0177,
+       0.0627
+      ]
+     },
+     "undecided": 370,
+     "anomalies": 0
+    },
+    "xquad_ru|R1|P-base": {
+     "protocol": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "baseline_range": [
+       0.0093,
+       0.0331
+      ]
+     },
+     "question_baseline": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       -0.004,
+       0.0946
+      ]
+     },
+     "question_baseline_undecided_asked": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       -0.004,
+       0.0946
+      ]
+     },
+     "space_complete": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       -0.0043,
+       0.1029
+      ]
+     },
+     "sound_only": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       -0.0457,
+       0.05
+      ]
+     },
+     "defective_only": {
+      "verdict": "insufficient",
+      "shown": 0,
+      "difference_range": [
+       0.3333,
+       0.5
+      ]
+     },
+     "question_baseline_range": [
+      0.0405,
+      0.1175
+     ],
+     "all_recipients": {
+      "question_baseline": {
+       "value": 0.0778,
+       "n": 158,
+       "events": 12.285714285714285,
+       "ci95": [
+        0.0149,
+        0.14
+       ]
+      },
+      "transfer": {
+       "value": 0.1139,
+       "n": 158,
+       "events": 18.0,
+       "ci95": [
+        0.0245,
+        0.2275
+       ]
+      },
+      "difference": {
+       "value": 0.0362,
+       "ci95": [
+        -0.027,
+        0.1111
+       ]
+      },
+      "verdict": "contains_0"
+     },
+     "share_from_defective_move_range": [
+      0.0,
+      1.0
+     ],
+     "transfer_by_label_range": {
+      "sound": [
+       0.0,
+       0.1429
+      ],
+      "defective_move": [
+       0.0,
+       0.5
+      ]
+     },
+     "question_level_range": {
+      "given_donor": [
+       0.0,
+       0.5
+      ],
+      "recipient": [
+       0.0095,
+       0.0285
+      ]
+     },
+     "undecided": 9,
+     "anomalies": 0
+    },
+    "xquad_ru|R2|P-wide": {
+     "protocol": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "baseline_range": [
+       0.0157,
+       0.0294
+      ]
+     },
+     "question_baseline": {
+      "verdict": "confirmed",
+      "shown": 3,
+      "difference_range": [
+       0.0474,
+       0.0854
+      ]
+     },
+     "question_baseline_undecided_asked": {
+      "verdict": "confirmed",
+      "shown": 3,
+      "difference_range": [
+       0.047,
+       0.0849
+      ]
+     },
+     "space_complete": {
+      "verdict": "confirmed",
+      "shown": 4,
+      "difference_range": [
+       0.0711,
+       0.0955
+      ]
+     },
+     "sound_only": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       -0.0079,
+       0.0818
+      ]
+     },
+     "defective_only": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       0.0837,
+       0.1891
+      ]
+     },
+     "question_baseline_range": [
+      0.0225,
+      0.0846
+     ],
+     "all_recipients": {
+      "question_baseline": {
+       "value": 0.0592,
+       "n": 764,
+       "events": 45.19223103525735,
+       "ci95": [
+        0.0339,
+        0.0868
+       ]
+      },
+      "transfer": {
+       "value": 0.1191,
+       "n": 764,
+       "events": 91.0,
+       "ci95": [
+        0.0695,
+        0.1737
+       ]
+      },
+      "difference": {
+       "value": 0.06,
+       "ci95": [
+        0.0274,
+        0.0938
+       ]
+      },
+      "verdict": "above_0"
+     },
+     "share_from_defective_move_range": [
+      0.5294,
+      0.8
+     ],
+     "transfer_by_label_range": {
+      "sound": [
+       0.027,
+       0.1212
+      ],
+      "defective_move": [
+       0.1321,
+       0.2647
+      ]
+     },
+     "question_level_range": {
+      "given_donor": [
+       0.0833,
+       0.3333
+      ],
+      "recipient": [
+       0.0272,
+       0.055
+      ]
+     },
+     "undecided": 322,
+     "anomalies": 0
+    },
+    "sberquad_train_free|R1|P-base": {
+     "protocol": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "baseline_range": [
+       0.0061,
+       0.0187
+      ]
+     },
+     "question_baseline": {
+      "verdict": "confirmed",
+      "shown": 4,
+      "difference_range": [
+       0.0387,
+       0.0578
+      ]
+     },
+     "question_baseline_undecided_asked": {
+      "verdict": "confirmed",
+      "shown": 4,
+      "difference_range": [
+       0.0384,
+       0.0577
+      ]
+     },
+     "space_complete": {
+      "verdict": "confirmed",
+      "shown": 4,
+      "difference_range": [
+       0.0167,
+       0.0621
+      ]
+     },
+     "sound_only": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       0.016,
+       0.1565
+      ]
+     },
+     "defective_only": {
+      "verdict": "insufficient",
+      "shown": 0,
+      "difference_range": [
+       0.0,
+       0.0
+      ]
+     },
+     "question_baseline_range": [
+      0.0141,
+      0.0616
+     ],
+     "all_recipients": {
+      "question_baseline": {
+       "value": 0.0454,
+       "n": 978,
+       "events": 44.387698913662405,
+       "ci95": [
+        0.0243,
+        0.0664
+       ]
+      },
+      "transfer": {
+       "value": 0.092,
+       "n": 978,
+       "events": 90.0,
+       "ci95": [
+        0.0571,
+        0.1278
+       ]
+      },
+      "difference": {
+       "value": 0.0466,
+       "ci95": [
+        0.023,
+        0.072
+       ]
+      },
+      "verdict": "above_0"
+     },
+     "share_from_defective_move_range": [
+      0.0,
+      0.0
+     ],
+     "transfer_by_label_range": {
+      "sound": [
+       0.0769,
+       0.1636
+      ],
+      "defective_move": [
+       0.0,
+       0.0
+      ]
+     },
+     "question_level_range": {
+      "given_donor": [
+       0.0519,
+       0.3889
+      ],
+      "recipient": [
+       0.0069,
+       0.0328
+      ]
+     },
+     "undecided": 134,
+     "anomalies": 0
+    },
+    "sberquad_train_free|R2|P-wide": {
+     "protocol": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "baseline_range": [
+       0.0075,
+       0.0206
+      ]
+     },
+     "question_baseline": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "difference_range": [
+       0.0582,
+       0.1181
+      ]
+     },
+     "question_baseline_undecided_asked": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "difference_range": [
+       0.0579,
+       0.1176
+      ]
+     },
+     "space_complete": {
+      "verdict": "confirmed",
+      "shown": 5,
+      "difference_range": [
+       0.0606,
+       0.1104
+      ]
+     },
+     "sound_only": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       0.0063,
+       0.1257
+      ]
+     },
+     "defective_only": {
+      "verdict": "not_confirmed",
+      "shown": 0,
+      "difference_range": [
+       -0.0165,
+       0.0384
+      ]
+     },
+     "question_baseline_range": [
+      0.0326,
+      0.0575
+     ],
+     "all_recipients": {
+      "question_baseline": {
+       "value": 0.0462,
+       "n": 3505,
+       "events": 161.86235261642494,
+       "ci95": [
+        0.0342,
+        0.0591
+       ]
+      },
+      "transfer": {
+       "value": 0.1224,
+       "n": 3505,
+       "events": 429.0,
+       "ci95": [
+        0.0941,
+        0.1526
+       ]
+      },
+      "difference": {
+       "value": 0.0762,
+       "ci95": [
+        0.0533,
+        0.101
+       ]
+      },
+      "verdict": "above_0"
+     },
+     "share_from_defective_move_range": [
+      0.0833,
+      0.1875
+     ],
+     "transfer_by_label_range": {
+      "sound": [
+       0.0786,
+       0.1594
+      ],
+      "defective_move": [
+       0.0175,
+       0.0938
+      ]
+     },
+     "question_level_range": {
+      "given_donor": [
+       0.089,
+       0.3548
+      ],
+      "recipient": [
+       0.0154,
+       0.0543
+      ]
+     },
+     "undecided": 1192,
+     "anomalies": 0
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/c6_controls.json": "287fbcf67beee0aecb70d660a1b2856c433042b94b91f7ed044e9ed4b9312c8f"
+   },
+   "task": "Второе ревью, Задача 6",
+   "recorded_at_utc": "2026-10-12T05:35:37.217093+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 6",
+   "recorded_at_utc": "2026-10-12T05:36:39.426940+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "952198067e939772bf237f57aa3f01091d67c93bbe4191788aa04cb8cce8d0b0",
+   "reason": "команда c6-controls: Ц6 — протокольные перенос и база (read_c6), база по тому же вопросу, вариант «S(D) получателя пройден целиком», исправные и дефектные цепочки, метки разбора НИР-3, уровень вопроса (определения (г), (н)); read_searches хранит state_id нарушений"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 6",
+   "reason": "Второе ревью, Задача 6: research/NIR4.md — §32.6 (Ц6: база по вопросу, метки) и строка «Состояния»; README.md — сноска ⁶ к Ц6; tests/test_second_review.py — C6ControlsTest (3), C6ControlsResultTest (1)",
+   "files_sha256": {
+    "README.md": "fd7ab5845af96905c958f8997963ceb5d8ff1970a8769f400eadf2c21de482f8",
+    "research/NIR4.md": "7407e0d4552178f88ccbbcecd8254e6c1ec0c4b013152f8cf75dbe5758e6170e",
+    "tests/test_second_review.py": "c622288c388fccda36a9883e58e0fecc0290a980ec51923403985b3a4ac79c77"
+   },
+   "tests_discovered": 972,
+   "task": "Второе ревью, Задача 6",
+   "recorded_at_utc": "2026-10-12T05:36:50.784500+00:00"
   }
  ]
 }

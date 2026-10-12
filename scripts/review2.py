@@ -726,7 +726,8 @@ def read_searches(path):
                    "d": [v["depth"] for v in r["violations"]], "complete": r["space"]["complete"],
                    "capped": r["space"].get("depth_capped"), "by_depth": r["queries_by_depth"],
                    "divergence": [v["divergence"] for v in r["violations"]],
-                   "f1": [v["f1"] for v in r["violations"]], "source_f1": r["source_f1"]}
+                   "f1": [v["f1"] for v in r["violations"]], "source_f1": r["source_f1"],
+                   "sid": [v["state_id"] for v in r["violations"]]}
             if r["searched"]:
                 runs_["texts"].setdefault(r["input_index"], r["source_prediction"]["text"])
             if r["strategy"] == "S2":
@@ -1045,6 +1046,209 @@ def c1_spend(output=C1_SPEND, corpora=None):
     return document
 
 
+# ---- Задача 6: Ц6 — the baseline of the same question and the labels (definitions (г), (н)) -------------------------
+
+C6_CONTROLS = OUTPUT / "c6_controls.json"
+NOT_LABELLED = "not_labelled"
+
+
+def nir3_state_labels():
+    """{(corpus, state_id): label} of the review of NIR-3: the prior labels of the key (already in the vocabulary of
+    NIR-3) and the new labels of labels.jsonl by review item; an element without a label is absent."""
+    from scripts import nir3_eval as e
+    key = json.loads((e.REVIEW / "key.json").read_text(encoding="utf8"))
+    new = e.read_labels(e.REVIEW, key)
+    labels = {}
+    for item in key["items"]:
+        if item["prior"]:
+            labels[(item["corpus"], item["state_id"])] = item["prior"][0]
+        elif item["review_item"]:
+            labels[(item["corpus"], item["state_id"])] = new[item["review_item"]][0]
+    return labels
+
+
+def c6_observations(data, runs_, combo, recipient, corpus_name, labels):
+    """The observations of Ц6 of one recipient (the pairs of scripts/nir3_eval.py::read_c6) with the baseline of the
+    same question (definitions (н)): asked and violated other states of the same depth, the undecidable case apart."""
+    from scripts import nir3_eval as e
+    chains = e.minimal_chains(data, combo)
+    by_state = {t["state_id"]: t for t in data["transfer"]}
+    s2 = runs_[(combo, "S2")]
+    asked_depths = {int(d) for r in s2.values() if r["searched"] for d, k in r["by_depth"].items() if k}
+    out, anomalies = [], 0
+    for chain in chains.values():
+        sources = chain["found_by"] - {recipient}
+        answer = by_state[chain["state_id"]]["answers"].get(recipient)
+        run = s2.get(chain["input_index"])
+        if not sources or answer is None or run is None or not run["source_correct"] \
+                or chain["length"] not in asked_depths:
+            continue
+        depth, violated = chain["length"], not answer["correct"]
+        asked = int(run["by_depth"].get(str(depth), 0))
+        hit = sum(d == depth for d in run["d"])
+        own = chain["state_id"] in {s for s, d in zip(run["sid"], run["d"]) if d == depth}
+        undecided = False
+        if own:
+            asked, hit = asked - 1, hit - 1
+        elif run["complete"]:
+            asked -= 1
+            anomalies += violated  # a violated state of a space asked whole must be among the violations
+        elif not violated:
+            undecided = True
+        for donor in sorted(sources):
+            out.append({"context": chain["context_cluster"], "donor": donor, "violated": violated, "asked": asked,
+                        "hit": hit, "asked_alt": asked - 1 if undecided else asked, "undecided": undecided,
+                        "complete": run["complete"], "length": depth,
+                        "label": labels.get((corpus_name, chain["state_id"]), NOT_LABELLED)})
+    return out, anomalies
+
+
+def question_comparison(boot, observations, alt=False):
+    """Transfer against the baseline of the same question on the observations with other states (definitions (н))."""
+    from nir3 import reading as r
+    field = "asked_alt" if alt else "asked"
+    kept = [o for o in observations if o[field] > 0]
+    if not kept:
+        return {"observations": 0, "verdict": "insufficient_data"}
+    n = boot.vector((o["context"], 1.0) for o in kept)
+    t = boot.vector((o["context"], float(o["violated"])) for o in kept)
+    b = boot.vector((o["context"], o["hit"] / o[field]) for o in kept)
+    base = {"value": r.value(b.sum(), n.sum()), "n": int(n.sum()), "events": float(b.sum()),
+            "ci95": r.interval(boot.draws(b, n))}
+    transfer = boot.ratio(t, n)
+    difference = boot.paired(b, t, n)
+    return {"observations": len(kept), "without_other_states": len(observations) - len(kept),
+            "transfer": transfer, "question_baseline": base, "difference": difference,
+            "verdict": r.share_verdict(base, transfer, difference, len(kept))}
+
+
+def label_breakdown(observations):
+    groups = {}
+    for o in observations:
+        g = groups.setdefault(o["label"], {"observations": 0, "transfers": 0})
+        g["observations"] += 1
+        g["transfers"] += o["violated"]
+    for g in groups.values():
+        g["share"] = value_of(g["transfers"], g["observations"])
+    labelled = [o for o in observations if o["label"] != NOT_LABELLED and o["violated"]]
+    return {"by_label": dict(sorted(groups.items())),
+            "transfers_labelled": len(labelled),
+            "transfers_from_defective_move": sum(o["label"] == "defective_move" for o in labelled),
+            "share_from_defective_move": value_of(sum(o["label"] == "defective_move" for o in labelled),
+                                                  len(labelled))}
+
+
+def question_level(runs_by_model, combo, donor, recipient):
+    """(г): P(the recipient violated on a question | the donor violated there) against P(the recipient violated)."""
+    a, b = runs_by_model[donor][(combo, "S2")], runs_by_model[recipient][(combo, "S2")]
+    questions = [i for i in b if i in a and a[i]["searched"] and b[i]["searched"] and b[i]["source_correct"]]
+    donor_hit = [i for i in questions if a[i]["q"]]
+    return {"questions": len(questions), "donor_violated": len(donor_hit),
+            "p_recipient_given_donor": value_of(sum(bool(b[i]["q"]) for i in donor_hit), len(donor_hit)),
+            "p_recipient": value_of(sum(bool(b[i]["q"]) for i in questions), len(questions))}
+
+
+def c6_controls(output=C6_CONTROLS, corpora=None):
+    """c6_controls.json; the protocol transfer and baseline of every recipient must equal outputs/nir3/reading.json."""
+    from unittest import mock
+    from nir3 import reading as r
+    from scripts import nir3_eval as e
+    stored = json.loads((ROOT / "outputs/nir3/reading.json").read_text(encoding="utf8"))["corpora"]
+    combos = (e.SETTINGS["main_combo"], e.SETTINGS["second_combo"])
+    labels = nir3_state_labels()
+    document = {"schema": "review2_c6_controls", "task": task_of("Задача 6"),
+                "definitions": {DEFINITIONS: digest((ROOT / DEFINITIONS).read_bytes())}, "corpora": {},
+                "summary": {}}
+    mismatches = []
+    keys = ("pairs", "transfers", "transfer_share", "baseline_share", "difference")
+    for corpus_name in corpora or e.EVAL:
+        runs_by_model = {m: read_searches(e.RUNS / corpus_name / m / "searches.jsonl")
+                         for m in e.SETTINGS["corpora"][corpus_name]["models"]}
+        views = {str(e.RUNS / corpus_name / m / "searches.jsonl"): strict_view(rs, "V0")
+                 for m, rs in runs_by_model.items()}
+        with mock.patch.object(e, "compact_runs", lambda path: views[str(path)]):
+            data = e.corpus_data(corpus_name)
+        entry = {}
+        for combo in combos:
+            protocol = json.loads(json.dumps(e.read_c6(data, combo), default=sorted))
+            published = stored[corpus_name]["c6"][combo]["per_model"]
+            per_model, everyone, anomalies = {}, [], 0
+            for recipient in data["models"]:
+                if {k: protocol["per_model"][recipient].get(k) for k in keys} != \
+                        {k: published[recipient].get(k) for k in keys}:
+                    mismatches.append(f"{corpus_name}/{combo}/{recipient}")
+                observations, wrong = c6_observations(data, runs_by_model[recipient], combo, recipient, corpus_name,
+                                                      labels)
+                anomalies += wrong
+                everyone += observations
+                per_model[recipient] = {
+                    "protocol": {k: protocol["per_model"][recipient].get(k) for k in (*keys, "verdict")},
+                    "question_baseline": question_comparison(data["boot"], observations),
+                    "question_baseline_undecided_asked": question_comparison(data["boot"], observations, alt=True),
+                    "undecided": sum(o["undecided"] for o in observations),
+                    "space_complete": question_comparison(data["boot"], [o for o in observations if o["complete"]]),
+                    "sound_only": question_comparison(data["boot"], [o for o in observations
+                                                                     if o["label"] == "sound"]),
+                    "defective_only": question_comparison(data["boot"], [o for o in observations
+                                                                         if o["label"] == "defective_move"]),
+                    "labels": label_breakdown(observations),
+                    "question_level": {donor: question_level(runs_by_model, combo, donor, recipient)
+                                       for donor in data["models"] if donor != recipient}}
+            words = {name: {m: p[name]["verdict"] for m, p in per_model.items()}
+                     for name in ("question_baseline", "question_baseline_undecided_asked", "space_complete",
+                                  "sound_only", "defective_only")}
+            entry[combo] = {"per_model": per_model, "all_recipients": question_comparison(data["boot"], everyone),
+                            "all_recipients_labels": label_breakdown(everyone),
+                            "corpus_verdicts": {"protocol": protocol["corpus_verdict"],
+                                                **{name: r.majority(w.values()) for name, w in words.items()}},
+                            "anomalies": anomalies}
+            levels = [x for p in per_model.values() for x in p["question_level"].values()]
+            document["summary"][f"{corpus_name}|{combo}"] = {
+                "protocol": {"verdict": protocol["corpus_verdict"],
+                             "shown": sum(p["protocol"]["verdict"] == "above_0" for p in per_model.values()),
+                             "baseline_range": [min(p["protocol"]["baseline_share"] for p in per_model.values()),
+                                                max(p["protocol"]["baseline_share"] for p in per_model.values())]},
+                **{name: {"verdict": entry[combo]["corpus_verdicts"][name],
+                          "shown": sum(v == "above_0" for v in w.values()),
+                          "difference_range": [min(per_model[m][name]["difference"]["value"] for m in w
+                                                   if per_model[m][name]["observations"]),
+                                               max(per_model[m][name]["difference"]["value"] for m in w
+                                                   if per_model[m][name]["observations"])]
+                          if any(per_model[m][name]["observations"] for m in w) else None}
+                   for name, w in words.items()},
+                "question_baseline_range": [min(p["question_baseline"]["question_baseline"]["value"]
+                                                for p in per_model.values()),
+                                            max(p["question_baseline"]["question_baseline"]["value"]
+                                                for p in per_model.values())],
+                "all_recipients": {k: entry[combo]["all_recipients"][k] for k in ("question_baseline", "transfer",
+                                                                                 "difference", "verdict")},
+                "share_from_defective_move_range": [
+                    min(p["labels"]["share_from_defective_move"] for p in per_model.values()
+                        if p["labels"]["share_from_defective_move"] is not None),
+                    max(p["labels"]["share_from_defective_move"] for p in per_model.values()
+                        if p["labels"]["share_from_defective_move"] is not None)],
+                "transfer_by_label_range": {
+                    label: [min(p["labels"]["by_label"][label]["share"] for p in per_model.values()
+                                if label in p["labels"]["by_label"]),
+                            max(p["labels"]["by_label"][label]["share"] for p in per_model.values()
+                                if label in p["labels"]["by_label"])]
+                    for label in ("sound", "defective_move")},
+                "question_level_range": {
+                    "given_donor": [min(x["p_recipient_given_donor"] for x in levels
+                                        if x["p_recipient_given_donor"] is not None),
+                                    max(x["p_recipient_given_donor"] for x in levels
+                                        if x["p_recipient_given_donor"] is not None)],
+                    "recipient": [min(x["p_recipient"] for x in levels), max(x["p_recipient"] for x in levels)]},
+                "undecided": sum(p["undecided"] for p in per_model.values()), "anomalies": anomalies}
+        document["corpora"][corpus_name] = entry
+    document["reproduced"] = not mismatches
+    if mismatches:
+        raise SystemExit(f"the transfer of Ц6 differs from outputs/nir3/reading.json: {mismatches}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -1082,7 +1286,19 @@ def main(argv=None):
     command.add_argument("--register", action="store_true", help="запись addenda violation_measure_nir3 с хешем файла")
     command = commands.add_parser("c1-spend", help="Задача 5: Ц1 — фактические траты и сравнение при равных тратах")
     command.add_argument("--register", action="store_true", help="запись addenda c1_spend с хешем файла")
+    command = commands.add_parser("c6-controls", help="Задача 6: Ц6 — база по тому же вопросу, метки, уровень вопроса")
+    command.add_argument("--register", action="store_true", help="запись addenda c6_controls с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "c6-controls":
+        document = c6_controls()
+        if args.register:
+            register_result("c6_controls", "Задача 6", C6_CONTROLS, document["summary"],
+                            "Ц6: протокольные перенос и база, база по тому же вопросу, вариант «S(D) получателя "
+                            "пройден целиком», перенос по меткам разбора НИР-3, уровень вопроса "
+                            "(research/second_review_definitions.md (г), (н))")
+        print(json.dumps({"reproduced": document["reproduced"], "summary": document["summary"]}, ensure_ascii=False,
+                         indent=1))
+        return
     if args.command == "c1-spend":
         document = c1_spend()
         if args.register:

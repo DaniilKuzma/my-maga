@@ -422,5 +422,64 @@ class C1SpendResultTest(unittest.TestCase):
         self.assertEqual(entry["files_sha256"], {path: digest(review2.C1_SPEND.read_bytes())})
 
 
+
+class C6ControlsTest(unittest.TestCase):
+    """Задача 6: the baseline of the same question, the labels and the question level (definitions (г), (н))."""
+
+    def observation(self, context, violated, asked, hit, label="sound", undecided=False, complete=True):
+        return {"context": context, "donor": "d", "violated": violated, "asked": asked, "hit": hit,
+                "asked_alt": asked - 1 if undecided else asked, "undecided": undecided, "complete": complete,
+                "length": 2, "label": label}
+
+    def test_question_comparison(self):
+        from nir3 import reading
+        boot = reading.Bootstrap(["a", "b", "c"], count=200)
+        observations = [self.observation("a", True, 4, 1), self.observation("b", False, 2, 0),
+                        self.observation("c", True, 0, 0)]  # no other state: left out
+        found = review2.question_comparison(boot, observations)
+        self.assertEqual((found["observations"], found["without_other_states"]), (2, 1))
+        self.assertEqual(found["transfer"]["value"], 0.5)
+        self.assertEqual(found["question_baseline"]["value"], 0.125)  # (1/4 + 0/2) / 2
+        self.assertEqual(found["difference"]["value"], 0.375)
+        self.assertEqual(found["verdict"], "insufficient_data")  # fewer than 20 observations
+        undecided = [self.observation("a", False, 1, 1, undecided=True)]
+        self.assertEqual(review2.question_comparison(boot, undecided, alt=True)["observations"], 0)
+        self.assertEqual(review2.question_comparison(boot, [])["verdict"], "insufficient_data")
+
+    def test_labels(self):
+        observations = [self.observation("a", True, 1, 0, "defective_move"),
+                        self.observation("a", True, 1, 0, "defective_move"),
+                        self.observation("a", True, 1, 0, "sound"), self.observation("a", False, 1, 0, "sound"),
+                        self.observation("a", True, 1, 0, review2.NOT_LABELLED)]
+        found = review2.label_breakdown(observations)
+        self.assertEqual(found["by_label"]["sound"], {"observations": 2, "transfers": 1, "share": 0.5})
+        self.assertEqual((found["transfers_labelled"], found["transfers_from_defective_move"],
+                          found["share_from_defective_move"]), (3, 2, 0.6667))
+
+    def test_question_level(self):
+        def run(q, searched=True, correct=True):
+            return {"searched": searched, "source_correct": correct, "q": q}
+        donor = {("R1|P-base", "S2"): {1: run([3]), 2: run([]), 3: run([5]), 4: run([2])}}
+        recipient = {("R1|P-base", "S2"): {1: run([1]), 2: run([4]), 3: run([]), 4: run([1], correct=False)}}
+        found = review2.question_level({"d": donor, "r": recipient}, "R1|P-base", "d", "r")
+        self.assertEqual(found, {"questions": 3, "donor_violated": 2, "p_recipient_given_donor": 0.5,
+                                 "p_recipient": 0.6667})
+
+
+class C6ControlsResultTest(unittest.TestCase):
+    """Задача 6: the protocol cells of Ц6 are reproduced; the stored result is the registered file."""
+
+    def test_the_result(self):
+        document = load(review2.C6_CONTROLS)
+        self.assertTrue(document["reproduced"])
+        self.assertEqual(len(document["summary"]), 6)
+        self.assertEqual({k: v["anomalies"] for k, v in document["summary"].items()},
+                         {k: 0 for k in document["summary"]})
+        entry = review2.last_entry("c6_controls")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py c6-controls --register)")
+        path = review2.C6_CONTROLS.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.C6_CONTROLS.read_bytes())})
+
+
 if __name__ == "__main__":
     unittest.main()
