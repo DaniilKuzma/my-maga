@@ -6974,6 +6974,208 @@
    "tests_discovered": 976,
    "task": "Второе ревью, Задача 7",
    "recorded_at_utc": "2026-10-12T05:55:41.177780+00:00"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "second_review_definitions-5",
+   "reason": "Второе ревью, Задача 8: уточнение (о) к калибровке (к) по решению пользователя: случай «нулевая или почти нулевая группа», какие сравнения В1 на eval при V1 и V3–V6 держатся только на нём, доля ложных «показано» при нём (симуляция при V0, V1, V3–V6); записано до счёта калибровки",
+   "files_sha256": {
+    "research/second_review_definitions.md": "5a295b9ad08dbb1fbabfe9f4b0ac9d110bad2bc1a48f3c6385f4d893db6af103"
+   },
+   "task": "Второе ревью, Задача 8",
+   "recorded_at_utc": "2026-10-12T06:09:32.966079+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "small_numbers",
+   "reason": "Второе ревью, Задача 8: малые числа: калибровка перцентильного бутстрепа при нулевой гипотезе, случай «нулевая группа» и сравнения В1 на eval при V1, V3–V6, мощность П1 (research/second_review_definitions.md (и), (к), (о))",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "mbert_squad1": {
+     "family:argument_group_move - family:place_group_move": 0.216,
+     "family:place_group_move - family:time_group_move": 0.212,
+     "position:before_predicate_block - position:sentence_start": 0.23,
+     "position:before_head - position:sentence_start": 0.135
+    },
+    "shown_share_range": {
+     "mbert_squad1": [
+      0.0,
+      0.23
+     ],
+     "mbert_tydiqa": [
+      0.0,
+      0.219
+     ],
+     "mdeberta_squad2": [
+      0.0,
+      0.324
+     ],
+     "xlmr_large_squad2": [
+      0.0,
+      0.099
+     ]
+    },
+    "coverage_range_readable_groups": {
+     "mbert_squad1": [
+      0.706,
+      0.938
+     ],
+     "mbert_tydiqa": [
+      0.778,
+      0.953
+     ],
+     "mdeberta_squad2": [
+      0.636,
+      0.954
+     ],
+     "xlmr_large_squad2": [
+      0.884,
+      0.954
+     ]
+    },
+    "xquad_majority": {
+     "family:argument_group_move - family:place_group_move": 0.007,
+     "family:place_group_move - family:time_group_move": 0.005,
+     "position:after_predicate_block - position:before_head": 0.001,
+     "position:after_predicate_block - position:before_predicate_block": 0.001,
+     "position:after_predicate_block - position:sentence_start": 0.001,
+     "position:before_head - position:sentence_start": 0.012,
+     "position:before_predicate_block - position:sentence_start": 0.012,
+     "position:clause_start - position:sentence_start": 0.007
+    },
+    "xquad_any_pair_majority": 0.042,
+    "small_sides": {
+     "sberquad_val_eval": {
+      "groups": 44,
+      "below_5": 32,
+      "zero": 14
+     },
+     "xquad_ru": {
+      "groups": 40,
+      "below_5": 34,
+      "zero": 14
+     }
+    },
+    "zero_group": {
+     "V0": {
+      "instances": 28542,
+      "shown": 3619,
+      "shown_share": 0.1268,
+      "other_instances": 71458,
+      "other_shown": 1719,
+      "other_shown_share": 0.0241,
+      "any_pair_majority": 0.048
+     },
+     "V1": {
+      "instances": 17990,
+      "shown": 2767,
+      "shown_share": 0.1538,
+      "other_instances": 82010,
+      "other_shown": 1316,
+      "other_shown_share": 0.016,
+      "any_pair_majority": 0.038
+     },
+     "V3": {
+      "instances": 20166,
+      "shown": 2562,
+      "shown_share": 0.127,
+      "other_instances": 79834,
+      "other_shown": 1427,
+      "other_shown_share": 0.0179,
+      "any_pair_majority": 0.028
+     },
+     "V4": {
+      "instances": 26256,
+      "shown": 1853,
+      "shown_share": 0.0706,
+      "other_instances": 73744,
+      "other_shown": 987,
+      "other_shown_share": 0.0134,
+      "any_pair_majority": 0.011
+     },
+     "V5": {
+      "instances": 23600,
+      "shown": 2663,
+      "shown_share": 0.1128,
+      "other_instances": 76400,
+      "other_shown": 1524,
+      "other_shown_share": 0.0199,
+      "any_pair_majority": 0.024
+     },
+     "V6": {
+      "instances": 15997,
+      "shown": 2704,
+      "shown_share": 0.169,
+      "other_instances": 84003,
+      "other_shown": 1418,
+      "other_shown_share": 0.0169,
+      "any_pair_majority": 0.04
+     }
+    },
+    "b1_pairs": {
+     "V0": {},
+     "V1": {
+      "position: clause_start - sentence_start": true
+     },
+     "V3": {
+      "position: clause_start - sentence_start": true
+     },
+     "V4": {
+      "position: clause_start - sentence_start": true
+     },
+     "V5": {
+      "position: before_head - sentence_start": true
+     },
+     "V6": {
+      "position: clause_start - sentence_start": true
+     }
+    },
+    "power_p1": {
+     "P-base": {
+      "share": 0.2273,
+      "observations": 44
+     },
+     "P-strict": {
+      "share": 0.1515,
+      "observations": 33
+     },
+     "observed": 0.1252,
+     "expected": {
+      "-0.005": 0.05,
+      "-0.009": 0.0505
+     },
+     "observations_per_profile_for_0_8": 419
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/small_numbers.json": "a4f9d5bdb99c0cc9f166f3285624cd40e4840ad250e50c1c0d1a2c8aefe4fb41"
+   },
+   "task": "Второе ревью, Задача 8",
+   "recorded_at_utc": "2026-10-12T06:21:32.861844+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 8",
+   "recorded_at_utc": "2026-10-12T06:23:27.703952+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "6c713b54453865175be5ffd7fd5263665090a0eb124fad274624d63068e3f747",
+   "reason": "команды bootstrap-calibration (калибровка перцентильного бутстрепа при нулевой гипотезе на реальной структуре, случай «нулевая группа» и сравнения В1 на eval при V1, V3–V6, малые стороны; векторная схема сверяется со словами nir2/reading.py::compare) и power-p1 (мощность П1) — определения (и), (к), (о)"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 8",
+   "reason": "Второе ревью, Задача 8: research/NIR4.md — §32.8 (малые числа, мощность П1, аналоги, воспроизводимость R2) и строка «Состояния»; README.md — сноски ⁸ (В1 и В1 на E, по решению пользователя) и ⁹ (П1); TESTING.md — раздел «Второе ревью»: команды задач 1–8, минимальные состояния R2 и тег nir3-frozen, ложное предупреждение fix_mistral_regex; docs/cli.md — команды анализов scripts/review2.py; tests/test_second_review.py — SmallNumbersTest (4), SmallNumbersResultTest (1)",
+   "files_sha256": {
+    "README.md": "5e388bc6158471a6b55f5736a606d29191cf337dbf424cad63c6863ee6e25793",
+    "TESTING.md": "4b11232500ee065c41e2605f8a04399df4e82d5955d4745aca1107aff2b4e6c7",
+    "research/NIR4.md": "0638e6b256e35123b42fad486e102ed59714e539dfc2dc6cee7065c6702371a7",
+    "docs/cli.md": "2ab970825cdc10c660f54e406bfdbcf36d3ac288431d57d06ea0b7abdd6f3376",
+    "tests/test_second_review.py": "b7d30b4aaedd10ba67499ec3db21c90c359b7d50f9fefd94b35d16b3a291667d"
+   },
+   "tests_discovered": 981,
+   "task": "Второе ревью, Задача 8",
+   "recorded_at_utc": "2026-10-12T06:23:39.438515+00:00"
   }
  ]
 }

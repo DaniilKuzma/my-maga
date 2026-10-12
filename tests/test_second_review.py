@@ -533,5 +533,61 @@ class C3HtResultTest(unittest.TestCase):
         self.assertEqual((ht["total"], ht["ci95"]), (1497.7, [1432.1, 1563.3]))
 
 
+
+class SmallNumbersTest(unittest.TestCase):
+    """Задача 8: the zero-group case, the reading of a simulated comparison, the power of two shares (и), (к), (о)."""
+
+    def test_zero_group(self):
+        self.assertTrue(review2.zero_group(0, 5))
+        self.assertTrue(review2.zero_group(9, 1))
+        self.assertFalse(review2.zero_group(2, 9))
+        self.assertFalse(review2.zero_group(0, 4))
+        self.assertFalse(review2.zero_group(0, 0))
+
+    def test_word(self):
+        self.assertEqual(review2.word(0.001, 0.2, False), "above_0")
+        self.assertEqual(review2.word(-0.2, -0.0001, False), "below_0")
+        self.assertEqual(review2.word(0.0, 0.2, False), "not_shown")  # a bound of exactly 0 is not shown
+        self.assertEqual(review2.word(0.1, 0.2, True), "insufficient_data")
+
+    def test_power(self):
+        self.assertAlmostEqual(review2.power_two_shares(0.3, 50, 0.3, 50), 0.05, places=3)  # no difference: alpha
+        a, b = review2.power_two_shares(0.2, 100, 0.4, 100), review2.power_two_shares(0.4, 100, 0.2, 100)
+        self.assertAlmostEqual(a, b)
+        self.assertGreater(review2.power_two_shares(0.2, 400, 0.4, 400), a)
+        self.assertAlmostEqual(a, 0.876, delta=0.002)  # 0,2 against 0,4 at 100 each, the formula of (и) by hand
+
+    def test_simulation_of_a_small_structure(self):
+        from nir2 import metrics
+        records = []
+        for c in range(30):
+            for family in ("a", "b"):
+                records.append({"context_cluster": f"c{c}", "source_correct": True, "violation": (c + len(family)) % 7 == 0,
+                                "family": family, "position": "p"})
+        corpus = metrics.Corpus({r["context_cluster"] for r in records}, count=200)
+        structure = review2.Structure(corpus, records)
+        self.assertEqual([structure.name(k) for k in range(len(structure.groups))],
+                         ["family:a", "family:b", "position:p"])
+        self.assertEqual(structure.pairs, [(0, 1)])
+        found = review2.simulate(corpus, {"m": structure}, repeats=10, seed=1)
+        entry = found["models"]["m"]["pairs"]["family:a - family:b"]
+        self.assertEqual(entry["sizes"], [30, 30])
+        self.assertEqual(entry["zero_group"] + entry["other"], 10)
+        self.assertEqual(found["any_pair_majority"], 0.0)  # one model: the majority (3) never passes
+
+
+class SmallNumbersResultTest(unittest.TestCase):
+    """Задача 8: the vectorised reading reproduces nir2/reading.py::compare; the stored result is the registered file."""
+
+    def test_the_result(self):
+        document = load(review2.SMALL_NUMBERS)
+        self.assertEqual(document["reproduced"], {"sberquad_val_eval": True, "xquad_ru": True})
+        self.assertEqual(document["repeats"], 1000)
+        entry = review2.last_entry("small_numbers")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py bootstrap-calibration --register)")
+        path = review2.SMALL_NUMBERS.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.SMALL_NUMBERS.read_bytes())})
+
+
 if __name__ == "__main__":
     unittest.main()

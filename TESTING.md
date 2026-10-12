@@ -510,3 +510,25 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 .venv\Scripts\python.exe scripts/review_fixes.py case-codes --register    # -> outputs/nir4/review_fixes/equivalence_after_fixes_case_codes.json
 .venv\Scripts\python.exe scripts/review_fixes.py c6-baseline --register   # -> outputs/nir4/review_fixes/reading_recheck_c6_baseline.json (≈ 1 мин)
 ```
+
+## Второе ревью (11.10.2026)
+
+План — `PLAN_SECOND_REVIEW.md` по находкам `SECOND_REVIEW.md`; решения и числа — `research/NIR4.md` §32; определения анализов записаны до подсчётов — `research/second_review_definitions.md` (записи `protocol_addendum` / `second_review_definitions…`). Команды регистрации — `scripts/review2.py revise | reference | documents | definitions | addendum` (`docs/cli.md`). Анализы читают только сохранённые записи (модель не вызывается) и пишут счётчики, доли и интервалы в `outputs/nir4/review2/`; `--register` — запись `addenda` с `files_sha256` файла:
+
+```powershell
+.venv\Scripts\python.exe scripts/review2.py measure-nir2 --register            # Задача 2: мера нарушения НИР-2 по V0–V6 (≈ 2 мин)
+.venv\Scripts\python.exe scripts/review2.py verdicts-nir2 --register           # Задача 3: вердикты НИР-2 при V0–V6 (≈ 20 мин)
+.venv\Scripts\python.exe scripts/review2.py measure-nir3 --register            # Задача 4: мера нарушения в записях НИР-3 (≈ 15 мин)
+.venv\Scripts\python.exe scripts/review2.py c1-spend --register                # Задача 5: Ц1 — фактические и равные траты, знаковый тест
+.venv\Scripts\python.exe scripts/review2.py c6-controls --register             # Задача 6: Ц6 — база по тому же вопросу, метки
+.venv\Scripts\python.exe scripts/review2.py c3-strata --register               # Задача 7: Ц3 по слоям и рубрика
+.venv\Scripts\python.exe scripts/review2.py ht --register                      # Задача 7: интервалы оценки Хорвица — Томпсона
+.venv\Scripts\python.exe scripts/review2.py bootstrap-calibration --register   # Задача 8: калибровка бутстрепа, нулевые группы, мощность П1 (≈ 1 ч)
+.venv\Scripts\python.exe scripts/review2.py power-p1                           # Задача 8: мощность П1 (печать)
+```
+
+Каждая команда сначала воспроизводит записанные числа протокола (V0, Ц1, Ц6, Ц3, оценки) и останавливается, если они не совпали.
+
+**Минимальные состояния R2 и текущий код** (второе ревью, `SECOND_REVIEW.md` §14; Задача 8). 50 минимальных состояний R2 (9 / 10 / 31 по корпусам `sberquad_val_eval`, `xquad_ru`, `sberquad_train_free`) текущим кодом заново не строятся: патч правила регистра `recase_2026_10_05` (семестр 4) меняет тексты заново выведенных ходов R2, на основном корпусе 8 из 9 отличаются только регистром («Банк» → «банк»). Записи НИР-3 воспроизводятся командой `scripts/nir3_eval.py minimize` только на замороженном коде — теге `nir3-frozen`; утверждение `research/NIR3.md` о повторной сборке относится к нему.
+
+**Предупреждение transformers «fix_mistral_regex» ложное** (второе ревью, `SECOND_REVIEW.md` §14; проверено по коду transformers 5.17.0, `tokenization_utils_tokenizers.py::_patch_mistral_regex`). При загрузке токенизаторов `deepset/xlm-roberta-large-squad2`, `mrm8488/…-tydiqa-goldp`, `deepset/xlm-roberta-base-squad2`, `microsoft/mdeberta-v3-base` в журнале появляется «incorrect regex pattern … fix_mistral_regex». В их `config.json` нет поля `transformers_version`, и transformers не может исключить, что это токенизатор Mistral. Флаг `fix_mistral_regex` не передаётся, поэтому transformers только пишет предупреждение и токенизатор не меняет. Ответы моделей и записи от него не зависят; передавать `fix_mistral_regex=True` не нужно.

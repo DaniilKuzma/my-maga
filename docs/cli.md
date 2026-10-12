@@ -128,9 +128,18 @@ python scripts/review2.py reference --task "Задача 10"
 python scripts/review2.py documents --task "Задача 1" --reason ЧТО_ИЗМЕНЕНО
 python scripts/review2.py definitions --task "Задача 9" --reason ПРИЧИНА
 python scripts/review2.py addendum --kind protocol_addendum --key second_review_definitions --task "Задача 1" --file research/second_review_definitions.md --reason ПРИЧИНА
+python scripts/review2.py measure-nir2 --register
+python scripts/review2.py verdicts-nir2 --register
+python scripts/review2.py measure-nir3 --register
+python scripts/review2.py c1-spend --register
+python scripts/review2.py c6-controls --register
+python scripts/review2.py c3-strata --register
+python scripts/review2.py ht --register
+python scripts/review2.py bootstrap-calibration --register
+python scripts/review2.py power-p1
 ```
 
-Команды плана по второму ревью (`SECOND_REVIEW.md`, `PLAN_SECOND_REVIEW.md`; решения и числа — `research/NIR4.md` §32). `revise`, `reference`, `documents` и `definitions` — команды `scripts/review_fixes.py` с задачей «Второе ревью, Задача N». `addendum` — запись `addenda` манифеста семестра 4 вида `correction`, `review_fix`, `protocol_addendum` или `llm_run` с `files_sha256` файлов `--file` (определения анализа до его счёта, файл результата задачи); запись того же вида и ключа с другим содержанием отвергается — изменённый файл регистрируется под новым ключом. Определения анализов второго ревью — `research/second_review_definitions.md`, новые результаты — `outputs/nir4/review2/`.
+Команды плана по второму ревью (`SECOND_REVIEW.md`, `PLAN_SECOND_REVIEW.md`; решения и числа — `research/NIR4.md` §32). `revise`, `reference`, `documents` и `definitions` — команды `scripts/review_fixes.py` с задачей «Второе ревью, Задача N». `addendum` — запись `addenda` манифеста семестра 4 вида `correction`, `review_fix`, `protocol_addendum` или `llm_run` с `files_sha256` файлов `--file` (определения анализа до его счёта, файл результата задачи); запись того же вида и ключа с другим содержанием отвергается — изменённый файл регистрируется под новым ключом. Определения анализов второго ревью — `research/second_review_definitions.md`, новые результаты — `outputs/nir4/review2/`. Команды анализов (задачи 2–8: мера нарушения НИР-2 и НИР-3, вердикты НИР-2 при альтернативных определениях, Ц1, Ц6, Ц3, оценки Хорвица — Томпсона, калибровка бутстрепа и мощность П1) читают только сохранённые записи, сначала воспроизводят числа протокола и пишут счётчики в `outputs/nir4/review2/`; `--register` — запись `addenda` с `files_sha256` (`TESTING.md`, раздел «Второе ревью»).
 
 ## Скрипты задач семестра (воспроизведение)
 

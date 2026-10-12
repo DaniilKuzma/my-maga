@@ -1487,6 +1487,268 @@ def ht_intervals(output=HT_INTERVALS):
     return document
 
 
+# ---- Задача 8: small numbers — the calibration of the percentile bootstrap, the power of П1 (definitions (и), (к), (о))
+
+SMALL_NUMBERS = OUTPUT / "small_numbers.json"
+SIMULATION_SEED = 20261011
+REPEATS = 1000
+FIELDS = ("family", "position")
+ZERO_SIDE, EVENTS_SIDE = 1, 5  # (о): 0–1 violations against at least 5
+
+
+def zero_group(a, b):
+    """(о): one side has 0–1 violations, the other at least 5."""
+    return (a <= ZERO_SIDE and b >= EVENTS_SIDE) or (b <= ZERO_SIDE and a >= EVENTS_SIDE)
+
+
+def word(low, high, low_data):
+    """nir2/reading.py::verdict on a rounded interval."""
+    if low_data:
+        return "insufficient_data"
+    return "above_0" if low > 0 else "below_0" if high < 0 else "not_shown"
+
+
+class Structure:
+    """The records of one model on one corpus with a correct source (by the rule of a variant): their contexts and
+    groups; the resampling matrix of the corpus (as nir2/reading.py::load builds it)."""
+
+    def __init__(self, corpus, records):
+        import numpy as np
+        self.n = len(corpus.contexts)
+        rows = [r for r in records if r["source_correct"]]
+        self.context = np.array([corpus.position[r["context_cluster"]] for r in rows], dtype=np.int64)
+        self.violated = np.array([bool(r["violation"]) for r in rows])
+        self.p = float(self.violated.mean()) if len(rows) else 0.0
+        self.groups = []  # (field, value, member mask)
+        for field in FIELDS:
+            for value in sorted({r[field] for r in records}):
+                self.groups.append((field, value, np.array([r[field] == value for r in rows], dtype=bool)))
+        self.den = np.stack([np.bincount(self.context[m], minlength=self.n) for _, _, m in self.groups], axis=1)
+        self.sizes = self.den.sum(axis=0)
+        self.pairs = [(i, j) for i in range(len(self.groups)) for j in range(i + 1, len(self.groups))
+                      if self.groups[i][0] == self.groups[j][0]]
+
+    def name(self, k):
+        return f"{self.groups[k][0]}:{self.groups[k][1]}"
+
+    def counts(self, violated):
+        return [int(violated[m].sum()) for _, _, m in self.groups]
+
+
+def compare_all(weights, structure, violated, wd):
+    """Every pair of the structure on one outcome vector: (verdicts, low, high, coverage of the shares at p)."""
+    import numpy as np
+    from nir2 import metrics
+    num = np.stack([np.bincount(structure.context[m & violated], minlength=structure.n)
+                    for _, _, m in structure.groups], axis=1).astype(float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        shares = (weights @ num) / wd
+    low_data = structure.sizes < metrics.LOW_DATA
+    i, j = (np.array(x) for x in zip(*structure.pairs))
+    diffs = shares[:, i] - shares[:, j]
+    bounds = np.round(np.nanpercentile(diffs, [2.5, 97.5], axis=0), metrics.DIGITS)
+    verdicts = ["no_data" if not structure.sizes[a] or not structure.sizes[b]  # a group without a correct source
+                else word(bounds[0, k], bounds[1, k], low_data[a] or low_data[b])
+                for k, (a, b) in enumerate(structure.pairs)]
+    cover = np.round(np.nanpercentile(shares, [2.5, 97.5], axis=0), metrics.DIGITS)
+    covered = (cover[0] <= structure.p) & (structure.p <= cover[1])
+    return verdicts, covered
+
+
+def simulate(corpus, structures, repeats=REPEATS, seed=SIMULATION_SEED):
+    """(к), (о): the null hypothesis on the real structure of every model of a corpus, `repeats` repeats; the same
+    resampling matrix and the reading rule; per pair the shares of «shown», the zero-group case apart; the majority."""
+    import numpy as np
+    from nir2 import reading
+    rng = np.random.default_rng(seed)
+    weights = corpus.weights.astype(float)
+    wd = {m: weights @ s.den.astype(float) for m, s in structures.items()}
+    out = {m: {"p": round(s.p, 4), "records": int(len(s.context)),
+               "pairs": {f"{s.name(a)} - {s.name(b)}": {"sizes": [int(s.sizes[a]), int(s.sizes[b])], "above": 0,
+                                                        "below": 0, "zero_group": 0, "zero_group_shown": 0,
+                                                        "other": 0, "other_shown": 0}
+                         for a, b in s.pairs},
+               "coverage": [0] * len(s.groups)} for m, s in structures.items()}
+    majority = Counter()
+    any_majority = 0
+    for _ in range(repeats):
+        votes = defaultdict(Counter)
+        for m, s in structures.items():
+            violated = rng.random(len(s.context)) < s.p
+            verdicts, covered = compare_all(weights, s, violated, wd[m])
+            counts = s.counts(violated)
+            for (a, b), verdict in zip(s.pairs, verdicts):
+                entry = out[m]["pairs"][f"{s.name(a)} - {s.name(b)}"]
+                shown = verdict in ("above_0", "below_0")
+                entry["above"] += verdict == "above_0"
+                entry["below"] += verdict == "below_0"
+                kind = "zero_group" if zero_group(counts[a], counts[b]) else "other"
+                entry[kind] += 1
+                entry[f"{kind}_shown"] += shown
+                if shown:
+                    votes[f"{s.name(a)} - {s.name(b)}"][verdict] += 1
+            for k, c in enumerate(covered):
+                out[m]["coverage"][k] += bool(c)
+        passed = [pair for pair, v in votes.items() if max(v.values()) >= reading.MAJORITY]
+        majority.update(passed)
+        any_majority += bool(passed)
+    for m, s in structures.items():
+        for entry in out[m]["pairs"].values():
+            entry["shown_share"] = round((entry["above"] + entry["below"]) / repeats, 4)
+        out[m]["coverage"] = {s.name(k): round(c / repeats, 4) for k, c in enumerate(out[m]["coverage"])}
+        out[m]["group_sizes"] = {s.name(k): int(size) for k, size in enumerate(s.sizes)}
+    zero = sum(e["zero_group"] for m in out for e in out[m]["pairs"].values())
+    zero_shown = sum(e["zero_group_shown"] for m in out for e in out[m]["pairs"].values())
+    other = sum(e["other"] for m in out for e in out[m]["pairs"].values())
+    other_shown = sum(e["other_shown"] for m in out for e in out[m]["pairs"].values())
+    return {"repeats": repeats, "seed": seed, "models": out,
+            "majority": {pair: round(c / repeats, 4) for pair, c in sorted(majority.items())},
+            "any_pair_majority": round(any_majority / repeats, 4),
+            "zero_group": {"instances": zero, "shown": zero_shown, "shown_share": value_of(zero_shown, zero),
+                           "other_instances": other, "other_shown": other_shown,
+                           "other_shown_share": value_of(other_shown, other)}}
+
+
+def same_words(corpus, records_by_model, structures):
+    """The vectorised reading of compare_all on the real outcomes gives the words of nir2/reading.py::compare."""
+    from nir2 import reading
+    weights = corpus.weights.astype(float)
+    words = {field: reading.compare(corpus, records_by_model, field)["pairs"] for field in FIELDS}
+    for m, s in structures.items():
+        verdicts, _ = compare_all(weights, s, s.violated, weights @ s.den.astype(float))
+        for (a, b), verdict in zip(s.pairs, verdicts):
+            field = s.groups[a][0]
+            expected = words[field][f"{s.groups[a][1]} - {s.groups[b][1]}"]["models"][m]["verdict"]
+            if verdict != expected:
+                return False
+    return True
+
+
+def b1_on_zero_groups(corpus, records_by_model):
+    """(о): the pairs of В1 that pass the majority rule (nir2/reading.py::compare) and their models with the difference
+    above 0, the zero-group case marked by the violations of the records."""
+    from nir2 import reading
+    out = {}
+    for field in FIELDS:
+        found = reading.compare(corpus, records_by_model, field)
+        for pair, data in found["pairs"].items():
+            if data["reading"] == "not shown by the majority":
+                continue
+            f, g = pair.split(" - ")
+            side = data["above_0"] if len(data["above_0"]) >= reading.MAJORITY else data["below_0"]
+            models = {}
+            for m in side:
+                a = found["groups"][m][f]["violations"]
+                b = found["groups"][m][g]["violations"]
+                models[m] = {"violations": [a, b], "zero_group": zero_group(a, b)}
+            without = sum(not v["zero_group"] for v in models.values())
+            out[f"{field}: {pair}"] = {"reading": data["reading"], "models": models,
+                                       "holds_only_on_zero_groups": without < reading.MAJORITY}
+    return out
+
+
+def power_two_shares(p1, n1, p2, n2, z=Z95):
+    """(и): the power of the two-sided z test of two shares at the level 0,05 (normal approximation)."""
+    from statistics import NormalDist
+    pooled = (p1 * n1 + p2 * n2) / (n1 + n2)
+    se0 = (pooled * (1 - pooled) * (1 / n1 + 1 / n2)) ** 0.5
+    se1 = (p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2) ** 0.5
+    delta = abs(p1 - p2)
+    phi = NormalDist().cdf
+    return phi((delta - z * se0) / se1) + phi((-delta - z * se0) / se1)
+
+
+def power_p1():
+    """(и): the power of П1 at the observed shares, at the expected differences of the protocol, and the number of
+    observations per profile (equal) for the power 0,8 at the observed shares."""
+    p1 = json.loads((ROOT / "outputs/nir4/eval/reading.json").read_text(encoding="utf8"))["p1"]["lower"]
+    base, strict = p1["a"], p1["b"]  # a — P-base, b — P-strict (difference P-strict − P-base)
+    out = {"P-base": {"share": base["value"], "observations": base["n"]},
+           "P-strict": {"share": strict["value"], "observations": strict["n"]},
+           "observed": round(power_two_shares(base["value"], base["n"], strict["value"], strict["n"]), 4),
+           "expected": {}}
+    for delta in (-0.005, -0.009):
+        out["expected"][str(delta)] = round(power_two_shares(base["value"], base["n"], base["value"] + delta,
+                                                             strict["n"]), 4)
+    n = 2
+    while power_two_shares(base["value"], n, strict["value"], n) < 0.8:
+        n += 1
+    out["observations_per_profile_for_0_8"] = n
+    return out
+
+
+def small_numbers(output=SMALL_NUMBERS, repeats=REPEATS, variants_=("V0", "V1", "V3", "V4", "V5", "V6")):
+    """small_numbers.json: (к) — V0 on both corpora; (о) — the zero groups of В1 and their calibration on eval under
+    V0, V1, V3–V6; (и) — the power of П1."""
+    from nir2 import metrics, reading
+    from scripts import nir2_eval as ev
+    paths = [f"outputs/nir2/eval/suites/{c}/{s}/suite.jsonl" for c in ("sberquad_val_eval", "xquad_ru")
+             for s in ("S2", "S3")]
+    index = full_index(paths)
+    document = {"schema": "review2_small_numbers", "task": task_of("Задача 8"),
+                "definitions": {DEFINITIONS: digest((ROOT / DEFINITIONS).read_bytes())}, "repeats": repeats,
+                "calibration": {}, "b1_zero_groups": {}, "small_sides": {}}
+    for name in variants_:
+        with Variant(name, index):
+            corpora = reading.load(ev.named_runs())
+        for corpus_name, (corpus, kept) in corpora.items():
+            if name != "V0" and corpus_name != ev.MAIN:
+                continue
+            s2 = reading.layer_records(kept, "S2")
+            if name != "V0" or corpus_name == ev.MAIN:
+                document["b1_zero_groups"].setdefault(name, b1_on_zero_groups(corpus, s2) if corpus_name == ev.MAIN
+                                                      else {})
+            if name == "V0":
+                small = {}
+                for m, records in s2.items():
+                    for field in FIELDS:
+                        for v in sorted({r[field] for r in records}):
+                            k = sum(r["violation"] for r in records if r[field] == v)
+                            small[f"{m}|{field}:{v}"] = k
+                document["small_sides"][corpus_name] = {
+                    "groups": len(small), "below_5": sum(k < 5 for k in small.values()),
+                    "zero": sum(k == 0 for k in small.values()),
+                    "groups_below_5": sorted(g for g, k in small.items() if k < 5)}
+            structures = {m: Structure(corpus, records) for m, records in s2.items()}
+            if name == "V0":
+                document.setdefault("reproduced", {})[corpus_name] = same_words(corpus, s2, structures)
+                if not document["reproduced"][corpus_name]:
+                    raise SystemExit(f"{corpus_name}: the vectorised reading differs from nir2/reading.py::compare")
+            document["calibration"][f"{name}|{corpus_name}"] = simulate(corpus, structures, repeats)
+    document["power_p1"] = power_p1()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def small_numbers_summary(document):
+    """The numbers to compare with SECOND_REVIEW.md §5а, §5г and the counts of (о)."""
+    v0 = document["calibration"]["V0|sberquad_val_eval"]["models"]
+    named = ("family:argument_group_move - family:place_group_move", "family:place_group_move - family:time_group_move",
+             "position:before_predicate_block - position:sentence_start",
+             "position:before_head - position:sentence_start")
+    out = {"mbert_squad1": {k: v0["mbert_squad1"]["pairs"][k]["shown_share"] for k in named
+                            if k in v0["mbert_squad1"]["pairs"]},
+           "shown_share_range": {m: [min(e["shown_share"] for e in d["pairs"].values()),
+                                     max(e["shown_share"] for e in d["pairs"].values())] for m, d in v0.items()},
+           "coverage_range_readable_groups": {  # groups with at least LOW_DATA tests with a correct source
+               m: [min(c for g, c in d["coverage"].items() if d["group_sizes"][g] >= 20),
+                   max(c for g, c in d["coverage"].items() if d["group_sizes"][g] >= 20)] for m, d in v0.items()},
+           "xquad_majority": document["calibration"]["V0|xquad_ru"]["majority"],
+           "xquad_any_pair_majority": document["calibration"]["V0|xquad_ru"]["any_pair_majority"],
+           "small_sides": {c: {k: v for k, v in s.items() if k != "groups_below_5"}
+                           for c, s in document["small_sides"].items()},
+           "zero_group": {name: {**document["calibration"][f"{name}|sberquad_val_eval"]["zero_group"],
+                                 "any_pair_majority": document["calibration"][f"{name}|sberquad_val_eval"][
+                                     "any_pair_majority"]}
+                          for name in ("V0", "V1", "V3", "V4", "V5", "V6")
+                          if f"{name}|sberquad_val_eval" in document["calibration"]},
+           "b1_pairs": {name: {pair: d["holds_only_on_zero_groups"] for pair, d in pairs.items()}
+                        for name, pairs in document["b1_zero_groups"].items()},
+           "power_p1": document["power_p1"]}
+    return out
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -1530,7 +1792,27 @@ def main(argv=None):
     command.add_argument("--register", action="store_true", help="запись addenda c3_strata с хешем файла")
     command = commands.add_parser("ht", help="Задача 7: интервалы стратифицированной оценки Хорвица — Томпсона")
     command.add_argument("--register", action="store_true", help="запись addenda ht_intervals с хешем файла")
+    command = commands.add_parser("bootstrap-calibration", help="Задача 8: калибровка перцентильного бутстрепа, "
+                                                                "нулевые группы В1, мощность П1")
+    command.add_argument("--repeats", type=int, default=REPEATS, help="число повторов симуляции (протокол — 1000)")
+    command.add_argument("--register", action="store_true", help="запись addenda small_numbers с хешем файла")
+    command = commands.add_parser("power-p1", help="Задача 8: мощность сравнения П1 (печать)")
     args = cli.parse_args(argv)
+    if args.command == "power-p1":
+        print(json.dumps(power_p1(), ensure_ascii=False, indent=1))
+        return
+    if args.command == "bootstrap-calibration":
+        if args.register and args.repeats != REPEATS:
+            raise SystemExit(f"the registered calibration has {REPEATS} repeats")
+        document = small_numbers(repeats=args.repeats)
+        summary = small_numbers_summary(document)
+        if args.register:
+            register_result("small_numbers", "Задача 8", SMALL_NUMBERS, summary,
+                            "малые числа: калибровка перцентильного бутстрепа при нулевой гипотезе, случай "
+                            "«нулевая группа» и сравнения В1 на eval при V1, V3–V6, мощность П1 "
+                            "(research/second_review_definitions.md (и), (к), (о))")
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
     if args.command == "c3-strata":
         document = c3_strata()
         summary = {"slices": {k: v["lower"]["difference"] for k, v in document["slices"].items()},
