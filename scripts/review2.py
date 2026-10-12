@@ -25,6 +25,12 @@ detectors-unchanged [--register] — Задача 11: the frames of dev and eval
            current code with their three names (the guards focus and boundaries in the registry) against the stored
            records and counters, for the detectors whose module did not change -> outputs/nir4/review2/
            detectors_unchanged.json; --register — the entry kind "correction", key "detectors_unchanged".
+guards-scan [--packet] [--register], guards-reading [--register], detector-a [--register] — Задача 12 (definitions
+           (п)): the guards focus and boundaries on layer 1 of the stored spaces of NIR-3, on the ALLOW tests of S2 of
+           NIR-2 and on the chain states of semester 4 and the confirmed chains of NIR-3 -> guards_scan.json (counts
+           and ids); the packet of up to 120 flagged moves (hidden fields) and the share of defective ones among them
+           (labels of the assistant) -> guards_review/, guards_review.json; the acceptance of detector A read again
+           with §18.6 -> detector_a_acceptance.json.
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -2234,6 +2240,633 @@ def detectors_unchanged(output=DETECTORS_UNCHANGED, workers=None):
     return document
 
 
+# ---- Задача 12: the guards on the saved data, the review of the flagged moves, detector A (definitions (п)) ----------
+
+GUARDS_SCAN = OUTPUT / "guards_scan.json"
+GUARDS_REVIEW = OUTPUT / "guards_review"
+GUARDS_READING = OUTPUT / "guards_review.json"
+DETECTOR_A = OUTPUT / "detector_a_acceptance.json"
+GUARDS = ("focus", "boundaries")
+GUARD_CORPORA = ("sberquad_val_eval", "xquad_ru", "sberquad_train_free")
+LAYER1_CORPORA = ("sberquad_val_eval", "xquad_ru")
+LAYER1_COMBOS = ("R1|P-strict", "R1|P-base")
+S2_SUITES = {"sberquad_val_eval": "outputs/nir2/eval/suites/sberquad_val_eval/S2/suite.jsonl",
+             "xquad_ru": "outputs/nir2/eval/suites/xquad_ru/S2/suite.jsonl",
+             "sberquad_train_free": "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl"}
+STRONG = {"только", "лишь", "даже", "именно", "не", "ни", "ещё", "еще", "почти"}  # (п): the strong particles
+REVIEW_LIMIT = 120
+REVIEW_SEED = "review2-guards"
+E_CONTEXT = ("sberquad_train_free", 13005)  # SECOND_REVIEW.md §7: «РБК.Рейтинг», 6 ALLOW
+
+
+def guard_codes(parsed, move):
+    """{guard: codes} of the guards on a move (the first parse for both parses: the guards read only it)."""
+    from nir4.detectors import check_move
+    return check_move(parsed, parsed, move, GUARDS)
+
+
+def particle_before(parsed, move):
+    """The particle of F that is L(t) or prev(first(G)) when focus_neighbor fires: (where, word) or None."""
+    from nir4.detectors import Context, focus
+    ctx = Context(parsed, parsed, move)
+    for where, token in (("insertion", focus.left_of_insertion(ctx)), ("group", ctx.previous(ctx.first))):
+        if focus.particle(ctx, token):
+            return where, "хотя бы" if token["text"].lower() == "бы" else token["text"].lower()
+    return None
+
+
+def guards_init():
+    from nir3 import moves as mv
+    from scripts import nir4_detectors as det
+    det.WORKER["parse"] = mv.parser()
+
+
+CASE_CODES = {"capitalization_conflict", "uncertain_capital", "uncertain_lowercase"}  # method.md §17
+CONTROL = OUTPUT / "guards_enumeration_control.json"
+CONTROL_SEED = "review2-guards-control"
+CONTROL_PER_CORPUS = 70
+
+
+NIR2_FILES = {"sberquad_val_eval": "data/sberquad_val_eval.jsonl", "xquad_ru": "data/xquad_ru.jsonl",
+              "sberquad_train_free": "data/sberquad_train_free.jsonl"}  # the rows the S2 suites of NIR-2 number
+
+
+def source_hash(row):
+    from scripts.audit_sberquad import canonical
+    return digest(canonical(row))
+
+
+def nir2_rows(corpus):
+    with (ROOT / NIR2_FILES[corpus]).open(encoding="utf-8") as stream:
+        return [json.loads(line) for line in stream if line.strip()]
+
+
+def nir3_index(corpus):
+    """{SHA-256 of the source: the number of the question in NIR-3} (definitions (п), уточнение 2)."""
+    from scripts import nir3_eval
+    return {source_hash(row): i for i, row in enumerate(nir3_eval.rows_of(corpus))}
+
+
+def enumerated_moves(row):
+    """The moves of the source enumerated by the current core as the moves of the stored spaces (nir3/moves.py, the
+    configuration S2, the base of R1 — the hash of the source)."""
+    from nir3 import moves as mv
+    from scripts import nir4_detectors as det
+    return mv.enumerate_moves(row, det.WORKER["parse"], base=source_hash(row))["moves"]
+
+
+def move_key(move):
+    return (move["sentence_index"], move["family"], move["position"], move["group"]["start"], move["group"]["end"],
+            move["destination_original_offset"])
+
+
+def text_match(a, b):
+    return "exact" if a == b else "case" if a.lower() == b.lower() else "other"
+
+
+def control_question(job):
+    """One question of the control (definitions (п), уточнение): the stored moves of the source against the moves
+    enumerated again: keys, decisions, codes and texts."""
+    import pickle
+    import zlib
+    from scripts import nir3_eval  # noqa: F401  (the classes of the pickled spaces)
+    corpus, index, path = job
+    base = pickle.loads(zlib.decompress(Path(path).read_bytes()))["R1|P-base"]
+    stored = {move_key(m): m for m in base.source_moves}
+    moves = enumerated_moves(base.source)
+    again = {move_key(m): m for m in moves}
+    found = Counter(stored=len(stored), again=len(again), matched=len(set(stored) & set(again)),
+                    only_stored=len(set(stored) - set(again)), only_again=len(set(again) - set(stored)))
+    other = []
+    for key in sorted(set(stored) & set(again), key=str):
+        a, b = stored[key], again[key]
+        match = text_match(a["context"], b["context"])
+        found[f"text_{match}"] += 1
+        codes = set(a["decision"]["reason_codes"]) ^ set(b["decision"]["reason_codes"])
+        status = a["decision"]["status"] != b["decision"]["status"]
+        found["decision_differs"] += status
+        found["codes_differ"] += bool(codes)
+        explained = codes <= CASE_CODES and match in ("exact", "case")
+        if (status or codes or match != "exact") and not explained:
+            found["other_difference"] += 1
+            other.append(f"{index}:{a['move_id'][:12]}")
+    if found["only_stored"] or found["only_again"]:
+        other.append(f"{index}:keys")
+    return corpus, dict(found), other
+
+
+def guards_control(output=CONTROL, workers=None):
+    """The control of the way of definitions (п), уточнение: 70 questions per corpus with a stored space and ALLOW tests
+    of S2, the moves enumerated again against the stored ones."""
+    import time
+    from concurrent.futures import ProcessPoolExecutor
+    jobs = []
+    for corpus in GUARD_CORPORA:
+        directory = ROOT / "outputs/nir3/eval/runs/spaces" / corpus
+        have = {int(p_.name.split(".")[0]) for p_ in directory.glob("*.pkl.z")}
+        rows, index = nir2_rows(corpus), nir3_index(corpus)
+        mapped = {index[source_hash(rows[i])] for i in s2_tests(corpus) if source_hash(rows[i]) in index}
+        indices = sorted((i for i in mapped if i in have),
+                         key=lambda i: digest(f"{CONTROL_SEED}|{corpus}|{i}"))[:CONTROL_PER_CORPUS]
+        jobs += [(corpus, i, str(directory / f"{i}.pkl.z")) for i in indices]
+    started = time.time()
+    with ProcessPoolExecutor(workers, initializer=guards_init) as pool:
+        results = list(pool.map(control_question, jobs, chunksize=2))
+    by_corpus, other = {}, {}
+    for corpus, found, where in results:
+        total = by_corpus.setdefault(corpus, Counter(questions=0))
+        total["questions"] += 1
+        total.update(found)
+        if where:
+            other.setdefault(corpus, []).extend(where)
+    document = {"schema": "review2_guards_enumeration_control", "task": task_of("Задача 12"),
+                "definitions": "research/second_review_definitions.md (п), уточнение", "seed": CONTROL_SEED,
+                "per_corpus": CONTROL_PER_CORPUS, "seconds": round(time.time() - started, 1),
+                "corpora": {c: dict(v) for c, v in by_corpus.items()}, "other_differences": other,
+                "equal_up_to_case": not other}
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def guards_question(job):
+    """One question of the stored spaces: the guards on the moves of the source; layer 1 of R1|P-strict and R1|P-base;
+    the ALLOW tests of S2 matched to the moves of the source of R1|P-base."""
+    import pickle
+    import zlib
+    from scripts import nir3_eval, nir4_detectors as det  # noqa: F401  (the classes of the pickled spaces)
+    corpus, index, path, tests, row = job
+    if path is None:
+        return guards_question_enumerated(corpus, index, tests, row)
+    spaces_ = pickle.loads(zlib.decompress(Path(path).read_bytes()))
+    base = spaces_["R1|P-base"]
+    result = {"corpus": corpus, "input_index": index, "origin": "space", "layer1": {}, "tests": [], "codes": {},
+              "space": True}
+    if base.root is None:
+        result["tests"] = [{"test_id": t["test_id"], "nir2_index": t["nir2_index"], "move_id": None, "text": None}
+                           for t in tests]
+        return result
+    parsed = det.WORKER["parse"].parse(base.source["context"])
+    moves = {m["move_id"]: m for m in base.source_moves}
+    codes = {}
+
+    def coded(move_id):
+        if move_id not in codes:
+            move = moves[move_id]
+            found = guard_codes(parsed, move)
+            entry = {"codes": found, "family": move["family"], "position": move["position"]}
+            if "focus_neighbor" in found["focus"]:
+                entry["particle"] = particle_before(parsed, move)
+            codes[move_id] = entry
+        return codes[move_id]
+    if corpus in LAYER1_CORPORA:
+        for combo in LAYER1_COMBOS:
+            space = spaces_[combo]
+            layer = [s for s in space.representative.values() if len(s.moves) == 1]
+            result["layer1"][combo] = [{"state_id": s.state_id, "move_id": s.moves[0]["move_id"]} for s in layer]
+            for s in layer:
+                coded(s.moves[0]["move_id"])
+    source_ok = base.source_sha256
+    for test in tests:
+        match = None
+        if test["source_sha256"] == source_ok:
+            match = next((m for m in base.source_moves if (m["family"], m["position"], m["group"]["start"],
+                                                          m["group"]["end"], m["context"])
+                          == (test["family"], test["position"], test["start"], test["end"], test["context"])), None)
+        result["tests"].append({"test_id": test["test_id"], "nir2_index": test["nir2_index"],
+                                "move_id": match["move_id"] if match else None, "text": "exact" if match else None})
+        if match:
+            coded(match["move_id"])
+    result["codes"] = codes
+    return result
+
+
+def guards_question_enumerated(corpus, index, tests, row):
+    """A question without a stored space (definitions (п), уточнения 1 и 2; `index` — its number in NIR-2): the moves
+    of the source enumerated by the current core, the tests matched by family, position and group, the text after the
+    move compared."""
+    import time
+    from scripts import nir4_detectors as det
+    started = time.time()
+    moves = enumerated_moves(row)
+    parsed = det.WORKER["parse"].parse(row["context"])
+    result = {"corpus": corpus, "input_index": index, "origin": "nir2", "layer1": {}, "tests": [], "codes": {},
+              "space": False}
+    for test in tests:
+        same = [m for m in moves if (m["family"], m["position"], m["group"]["start"], m["group"]["end"])
+                == (test["family"], test["position"], test["start"], test["end"])]
+        match = next((m for m in same if m["context"] == test["context"]), same[0] if same else None)
+        text = text_match(match["context"], test["context"]) if match else None
+        result["tests"].append({"test_id": test["test_id"], "nir2_index": test["nir2_index"],
+                                "move_id": match["move_id"] if match else None, "text": text,
+                                "generator_status_now": match["decision"]["status"] if match else None})
+        if match and match["move_id"] not in result["codes"]:
+            found = guard_codes(parsed, match)
+            entry = {"codes": found, "family": match["family"], "position": match["position"]}
+            if "focus_neighbor" in found["focus"]:
+                entry["particle"] = particle_before(parsed, match)
+            result["codes"][match["move_id"]] = entry
+    result["seconds"] = round(time.time() - started, 3)
+    return result
+
+
+def guards_chain(job):
+    """One chain state: its steps derived again by the current core and the guards on every step."""
+    from scripts import nir3_eval, nir4_detectors as det
+    rows = det.WORKER.setdefault("rows", {})
+    if not rows:
+        rows.update({c: nir3_eval.rows_of(c) for c in GUARD_CORPORA})
+    source, state_id, export = job
+    steps, error = det.derive_steps(export, rows)
+    if error:
+        return {"source": source, "state_id": state_id, "error": error}
+    found = []
+    for text, move, old in steps:
+        codes = guard_codes(det.WORKER["parse"].parse(text), move)
+        found.append({"step": old["step"], "family": move["family"], "codes": codes})
+    return {"source": source, "state_id": state_id, "corpus": export["chain"]["corpus"],
+            "mode": export["chain"]["mode"], "steps": found}
+
+
+def s2_tests(corpus):
+    """{input_index: [ALLOW tests of S2]} of a corpus: id, source hash, family, position, group, text after the move."""
+    tests = defaultdict(list)
+    with (ROOT / S2_SUITES[corpus]).open(encoding="utf-8") as stream:
+        for line in stream:
+            record = json.loads(line)
+            if record["status"] != "ALLOW":
+                continue
+            primary = record["primary"]
+            tests[record["input_index"]].append({
+                "test_id": record["test_id"], "nir2_index": record["input_index"],
+                "source_sha256": record["source_sha256"], "family": primary["family"],
+                "position": primary["position"], "start": primary["group"]["start"], "end": primary["group"]["end"],
+                "context": record["new_context"]})
+    return tests
+
+
+def chain_jobs():
+    """(source, state_id, export) of the states of the four runs of the protocol of semester 4 and of the confirmed
+    critical chains of NIR-3 (the first mode of `found`, as scripts/nir4_detectors.py reproduce)."""
+    from scripts.nir4_patch import exports_of
+    jobs, seen = [], set()
+    for path in sorted((ROOT / "outputs/nir4/eval/runs").glob("*/*/*states.jsonl")):
+        run = path.parts[-3]
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                export = json.loads(line)
+                key = (run, export["chain"]["state_id"])
+                if export.get("chain") and key not in seen:
+                    seen.add(key)
+                    jobs.append((f"nir4|{run}", export["chain"]["state_id"], export))
+    chains = json.loads((ROOT / "outputs/nir3/critical_chains_confirmed.json").read_text(encoding="utf-8"))["chains"]
+    exports = exports_of(chains)
+    for chain_ in chains:
+        chosen = None
+        for found in chain_["found"]:
+            combo = found.split("|", 1)[1]
+            if (chain_["state_id"], combo) in exports:
+                chosen = exports[(chain_["state_id"], combo)]
+                break
+        jobs.append(("nir3|confirmed", chain_["state_id"], chosen))
+    return jobs
+
+
+def fired(entry):
+    return [c for g in GUARDS for c in entry["codes"][g]]
+
+
+def share_of(part, whole):
+    return round(part / whole, 4) if whole else None
+
+
+def guards_scan(output=GUARDS_SCAN, workers=None):
+    """guards_scan.json and the records of the questions (counts and ids only); returns (document, questions)."""
+    from concurrent.futures import ProcessPoolExecutor
+    from nir4.detectors import boundaries, focus
+    jobs = []
+    for corpus in GUARD_CORPORA:
+        tests = s2_tests(corpus)
+        directory = ROOT / "outputs/nir3/eval/runs/spaces" / corpus
+        have = {int(p_.name.split(".")[0]) for p_ in directory.glob("*.pkl.z")}
+        rows, index = nir2_rows(corpus), nir3_index(corpus)
+        by_space, enumerated = defaultdict(list), []
+        for i, found in sorted(tests.items()):
+            j = index.get(source_hash(rows[i]))
+            if j is not None and j in have:
+                by_space[j] += found
+            else:
+                enumerated.append((corpus, i, None, found, rows[i]))
+        spaces_ = sorted(have) if corpus in LAYER1_CORPORA else sorted(by_space)
+        jobs += [(corpus, j, str(directory / f"{j}.pkl.z"), by_space.get(j, []), None) for j in spaces_]
+        jobs += enumerated
+    codes_all = focus.CODES + boundaries.CODES
+    with ProcessPoolExecutor(workers, initializer=guards_init) as pool:
+        questions = list(pool.map(guards_question, jobs, chunksize=20))
+        chains = list(pool.map(guards_chain, [j for j in chain_jobs() if j[2] is not None], chunksize=4))
+    layer1, tests_part = {}, {}
+    for q in questions:
+        for combo, states in q["layer1"].items():
+            part = layer1.setdefault(f"{q['corpus']}|{combo}", {"states": 0, "flagged": 0, "by_code": Counter(),
+                                                               "flagged_ids": []})
+            for s_ in states:
+                entry = q["codes"][s_["move_id"]]
+                part["states"] += 1
+                if fired(entry):
+                    part["flagged"] += 1
+                    part["by_code"].update(fired(entry))
+                    part["flagged_ids"].append(s_["state_id"])
+        part = tests_part.setdefault(q["corpus"], {"tests": 0, "matched": 0, "flagged": 0, "by_code": Counter(),
+                                                   "questions_enumerated": 0, "tests_enumerated": 0,
+                                                   "enumeration_seconds": 0.0, "text": Counter(),
+                                                   "unmatched_ids": [], "text_other_ids": [],
+                                                   "strong_before_insertion": Counter(),
+                                                   "soft_before_insertion": Counter(),
+                                                   "particle_before_group": Counter(), "flagged_ids": []})
+        if not q.get("space", True):
+            part["questions_enumerated"] += 1
+            part["tests_enumerated"] += len(q["tests"])
+            part["enumeration_seconds"] = round(part["enumeration_seconds"] + q.get("seconds", 0), 3)
+        for t in q["tests"]:
+            part["tests"] += 1
+            if t["move_id"] is None:
+                part["unmatched_ids"].append(t["test_id"])
+                continue
+            part["text"][t["text"]] += 1
+            if t["text"] == "other":
+                part["text_other_ids"].append(t["test_id"])
+            part["matched"] += 1
+            entry = q["codes"][t["move_id"]]
+            if fired(entry):
+                part["flagged"] += 1
+                part["by_code"].update(fired(entry))
+                part["flagged_ids"].append(t["test_id"])
+            if entry.get("particle"):
+                where, word_ = entry["particle"]
+                key = ("strong_before_insertion" if word_ in STRONG else "soft_before_insertion") \
+                    if where == "insertion" else "particle_before_group"
+                part[key][word_] += 1
+    chain_part = {}
+    for c in chains:
+        part = chain_part.setdefault(c["source"], {"states": 0, "derived": 0, "not_derived": 0, "flagged": 0,
+                                                   "steps": 0, "flagged_steps": 0, "by_code": Counter(),
+                                                   "flagged_ids": [], "not_derived_ids": []})
+        part["states"] += 1
+        if "error" in c:
+            part["not_derived"] += 1
+            part["not_derived_ids"].append(c["state_id"])
+            continue
+        part["derived"] += 1
+        part["steps"] += len(c["steps"])
+        hits = [x for st in c["steps"] for x in fired(st)]
+        part["flagged_steps"] += sum(1 for st in c["steps"] if fired(st))
+        if hits:
+            part["flagged"] += 1
+            part["by_code"].update(hits)
+            part["flagged_ids"].append(c["state_id"])
+    for part in list(layer1.values()) + list(tests_part.values()) + list(chain_part.values()):
+        for key, value in list(part.items()):
+            if isinstance(value, Counter):
+                part[key] = {c: value[c] for c in codes_all if value[c]} if key == "by_code" else dict(value.most_common())
+        whole = part.get("states", part.get("matched"))
+        part["share"] = share_of(part["flagged"], whole)
+    for part in tests_part.values():
+        part["not_matched_or_other"] = len(part["unmatched_ids"]) + len(part["text_other_ids"])
+        part["not_matched_or_other_share"] = share_of(part["not_matched_or_other"], part["tests"])
+    e_corpus, e_index = E_CONTEXT
+    e_tests = [(q, t) for q in questions if q["corpus"] == e_corpus for t in q["tests"] if t["nir2_index"] == e_index]
+    e_check = {"corpus": e_corpus, "nir2_index": e_index, "allow_tests": len(e_tests),
+               "origin": sorted({q["origin"] for q, _ in e_tests}),
+               "matched": sum(t["move_id"] is not None for _, t in e_tests),
+               "text": dict(Counter(t["text"] for _, t in e_tests)),
+               "boundaries": sum(bool(t["move_id"] and q["codes"][t["move_id"]]["codes"]["boundaries"])
+                                 for q, t in e_tests),
+               "codes": dict(Counter(c for q, t in e_tests if t["move_id"]
+                                     for c in q["codes"][t["move_id"]]["codes"]["boundaries"]))}
+    document = {"schema": "review2_guards_scan", "task": task_of("Задача 12"), "written_at_utc": nir4_protocol.now(),
+                "definitions": "research/second_review_definitions.md (п); research/method.md §21",
+                "code": {path: digest((ROOT / path).read_bytes()) for path in
+                         ("nir4/detectors/__init__.py", "nir4/detectors/focus.py", "nir4/detectors/boundaries.py")},
+                "layer1": layer1, "s2_allow": tests_part, "chains": chain_part,
+                "checks": {"e_13005": e_check,
+                           "strong_particles_before_insertion": {c: tests_part[c]["strong_before_insertion"]
+                                                                 for c in tests_part},
+                           "strong_total": sum(sum(tests_part[c]["strong_before_insertion"].values())
+                                               for c in tests_part)}}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document, questions
+
+
+def guards_summary(document):
+    """The totals of guards_scan.json without the ids."""
+    def brief(part):
+        return {k: v for k, v in part.items() if not k.endswith("_ids")}
+    return {"layer1": {k: brief(v) for k, v in document["layer1"].items()},
+            "s2_allow": {k: brief(v) for k, v in document["s2_allow"].items()},
+            "chains": {k: brief(v) for k, v in document["chains"].items()}, "checks": document["checks"]}
+
+
+def review_population(questions):
+    """The distinct flagged moves of layer 1 and of the matched ALLOW tests of S2: {(corpus, index, move_id): entry}."""
+    found = {}
+    for q in questions:
+        ids = {s_["move_id"] for states in q["layer1"].values() for s_ in states}
+        ids |= {t["move_id"] for t in q["tests"] if t["move_id"]}
+        for move_id in ids:
+            entry = q["codes"][move_id]
+            if fired(entry):
+                key = (q["corpus"], q["origin"], q["input_index"], move_id)
+                found[key] = {**entry, "sources": sorted(
+                    [f"layer1|{c}" for c, states in q["layer1"].items() if any(x["move_id"] == move_id for x in states)]
+                    + (["s2_allow"] if any(t["move_id"] == move_id for t in q["tests"]) else []))}
+    return found
+
+
+def review_strata(population):
+    """The round-robin choice of definitions (п): codes in order, the next untaken move by the hash order."""
+    from nir4.detectors import boundaries, focus
+    order_ = {k: digest(f"{REVIEW_SEED}|{k[0]}|{k[1]}|{k[2]}|{k[3]}") for k in population}
+    strata = {c: sorted((k for k, e in population.items() if c in fired(e)), key=order_.get)
+              for c in focus.CODES + boundaries.CODES}
+    chosen, stratum = [], {}
+    while len(chosen) < REVIEW_LIMIT and any(strata.values()):
+        for code, keys in strata.items():
+            while keys and keys[0] in stratum:
+                keys.pop(0)
+            if keys and len(chosen) < REVIEW_LIMIT:
+                key = keys.pop(0)
+                stratum[key] = code
+                chosen.append(key)
+    return chosen, stratum
+
+
+def review_view(job):
+    """The packet view of one move (nir4/review.py::view) on its stored space, R1|P-base."""
+    import pickle
+    import zlib
+    from nir3 import chain, search
+    from nir4 import review
+    from scripts import nir3_eval, nir4_detectors as det
+    corpus, origin, index, move_id = job
+    if origin == "space":
+        path = ROOT / "outputs/nir3/eval/runs/spaces" / corpus / f"{index}.pkl.z"
+        base = pickle.loads(zlib.decompress(path.read_bytes()))["R1|P-base"]
+        root, moves = base.root, base.source_moves
+    else:  # definitions (п), уточнения 1 и 2: the row of NIR-2, the moves enumerated again
+        row = nir2_rows(corpus)[index]
+        moves = enumerated_moves(row)
+        root = chain.State.initial(row, corpus, index, "R1", "P-base")
+    move = next(m for m in moves if m["move_id"] == move_id)
+    parse = det.WORKER["parse"]
+    state = chain.apply(root, move)
+    before, after = nir3_eval.changed_sentences(parse, root.context, state.context)
+    moved_after = [list(span) for span in search.group_images(state)]
+    inverse = {target: original for original, target in state.mapping.items()}
+    moved_before = review.spans(inverse[q] for a, b in moved_after for q in range(a, b) if q in inverse)
+    return review.view(root.source["question"], root.context, state.context, [{"before": before, "after": after}],
+                       root.source["answers"]["text"], root.source["answers"]["answer_start"], state.mapped_answers(),
+                       moved_before, moved_after, parse)
+
+
+def guards_packet(questions, directory=GUARDS_REVIEW, workers=None):
+    """The packet of up to REVIEW_LIMIT flagged moves (hidden fields), its key and the template of the labels."""
+    from concurrent.futures import ProcessPoolExecutor
+    from scripts.audit_sberquad import canonical
+    if (directory / "packet.jsonl").exists():
+        raise SystemExit("the packet of the guards is built: once (definitions (п))")
+    population = review_population(questions)
+    chosen, stratum = review_strata(population)
+    with ProcessPoolExecutor(workers, initializer=guards_init) as pool:
+        views = list(pool.map(review_view, chosen, chunksize=2))
+    numbers = {k: f"G{n + 1:04d}" for n, k in enumerate(chosen)}
+    directory.mkdir(parents=True, exist_ok=True)
+    text = "".join(canonical({"item": numbers[k], **v}) + "\n" for k, v in zip(chosen, views))
+    nir4_protocol.write_atomic(directory / "packet.jsonl", text)
+    packet_sha256 = digest(text)
+    key = {"schema": "review2_guards_review_key", "definitions": "research/second_review_definitions.md (п)",
+           "independent": False, "seed": REVIEW_SEED, "limit": REVIEW_LIMIT, "population": len(population),
+           "population_by_code": dict(Counter(c for e in population.values() for c in fired(e))),
+           "packet_sha256": packet_sha256,
+           "items": [{"item": numbers[k], "corpus": k[0], "origin": k[1], "input_index": k[2], "move_id": k[3],
+                      "stratum": stratum[k], "codes": population[k]["codes"], "family": population[k]["family"],
+                      "position": population[k]["position"], "sources": population[k]["sources"]} for k in chosen]}
+    nir4_protocol.write_atomic(directory / "key.json", nir4_protocol.dump(key))
+    template = "".join(canonical({"item": numbers[k], "label": None, "note": "", "reviewer": None,
+                                  "independent": None, "packet_sha256": packet_sha256}) + "\n" for k in chosen)
+    nir4_protocol.write_atomic(directory / "labels.template.jsonl", template)
+    return key
+
+
+def wilson(k, n, z=1.96):
+    if not n:
+        return None
+    p_ = k / n
+    centre = (p_ + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * (p_ * (1 - p_) / n + z * z / (4 * n * n)) ** 0.5 / (1 + z * z / n)
+    return [round(centre - half, 4), round(centre + half, 4)]
+
+
+def distinct_texts(directory, key, labels):
+    """The items with the same texts before and after the move (other questions of one context) counted once: the
+    number of distinct texts and the share of defective among them (the label of the first item of a text)."""
+    first = {}
+    with (directory / "packet.jsonl").open(encoding="utf-8") as stream:
+        for line in stream:
+            view = json.loads(line)
+            first.setdefault(digest(view["context_before"] + "|" + view["context_after"]), view["item"])
+    defective = sum(labels[i]["label"] == "defective_move" for i in first.values())
+    return {"texts": len(first), "defective": defective, "share": share_of(defective, len(first)),
+            "wilson95": wilson(defective, len(first))}
+
+
+def guards_reading(directory=GUARDS_REVIEW, output=GUARDS_READING):
+    """The share of defective moves among the flagged ones: all and by code (descriptive, definitions (п))."""
+    key = json.loads((directory / "key.json").read_text(encoding="utf-8"))
+    labels = {}
+    with (directory / "labels.jsonl").open(encoding="utf-8") as stream:
+        for line in stream:
+            label = json.loads(line)
+            labels[label["item"]] = label
+    missing = [i["item"] for i in key["items"] if i["item"] not in labels]
+    if missing:
+        raise SystemExit(f"labels missing: {missing[:5]}")
+    if any(l["reviewer"] != "assistant" or l["independent"] is not False or l["packet_sha256"] != key["packet_sha256"]
+           for l in labels.values()):
+        raise SystemExit("a label is not of the assistant, independent: false, of this packet")
+
+    def part(items):
+        counts = Counter(labels[i["item"]]["label"] for i in items)
+        n, k = len(items), counts["defective_move"]
+        return {"items": n, "labels": dict(sorted(counts.items())), "defective": k, "share": share_of(k, n),
+                "wilson95": wilson(k, n), "ambiguous_as_defective": share_of(k + counts["ambiguous"], n)}
+    by_code = defaultdict(list)
+    for item in key["items"]:
+        for code in fired(item):
+            by_code[code].append(item)
+    document = {"schema": "review2_guards_review", "task": task_of("Задача 12"), "independent": False,
+                "definitions": "research/second_review_definitions.md (п)", "key_sha256": digest(
+                    (directory / "key.json").read_bytes()), "labels_sha256": digest((directory / "labels.jsonl")
+                                                                                     .read_bytes()),
+                "all": part(key["items"]), "by_code": {c: part(v) for c, v in by_code.items()},
+                "by_stratum": {c: part([i for i in key["items"] if i["stratum"] == c])
+                               for c in sorted({i["stratum"] for i in key["items"]})},
+                "by_guard": {g: part([i for i in key["items"] if i["codes"][g]]) for g in GUARDS},
+                "distinct_texts": distinct_texts(directory, key, labels),
+                "note": "descriptive: the share among the chosen flagged moves (round-robin by code), not an estimate "
+                        "over the whole population; the labels are the assistant's"}
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def detector_a_acceptance(output=DETECTOR_A):
+    """The acceptance of Задача 13 of semester 4 read again with detector A as method.md §18.6 has it (definitions (п)):
+    the codes of A on the items of its flagged half by the current code; the items it no longer flags leave the half."""
+    import copy
+    from nir3 import search
+    from nir4 import review
+    from scripts import nir4_detectors as det
+    key = json.loads((det.ACCEPTANCE / "key.json").read_text(encoding="utf-8"))
+    labels, missing = review.read_labels(det.ACCEPTANCE)
+    if missing:
+        raise SystemExit("labels of the acceptance missing")
+    det.init_worker(("predicate_attachment",))
+    rows = det.read_jsonl(det.FRAMES[det.EVAL][1])
+    by_number = {i["item"]: i for i in key["items"]}
+    flagged = key["halves"]["predicate_attachment"]["flagged"]
+    now = {}
+    for number in flagged:
+        item = by_number[number]
+        row = rows[item["input_index"]]
+        space = search.Space(row, det.EVAL, item["input_index"], "R1", "P-strict", det.WORKER["parse"],
+                             [search.sentence_moves("P-strict", det.WORKER["second"])])
+        move = next(m for m in space.source_moves if m["move_id"] == item["move_id"])
+        now[number] = det.codes_of(row["context"], [move])[move["move_id"]]["predicate_attachment"]
+    kept = [n for n in flagged if now[n]]
+    changed = copy.deepcopy(key)
+    changed["halves"]["predicate_attachment"]["flagged"] = kept
+    for item in changed["items"]:
+        if item["item"] in now:
+            item["codes"]["predicate_attachment"] = now[item["item"]]
+    former = det.acceptance_reading(key, labels)["predicate_attachment"]
+    reading = det.acceptance_reading(changed, labels)["predicate_attachment"]
+    left = [n for n in flagged if not now[n]]
+    document = {"schema": "review2_detector_a_acceptance", "task": task_of("Задача 12"),
+                "definitions": "research/method.md §18.6 (12.10.2026); research/second_review_definitions.md (п)",
+                "code": {"nir4/detectors/predicate_attachment.py": digest(
+                    (ROOT / "nir4/detectors/predicate_attachment.py").read_bytes())},
+                "acceptance": {"key.json": digest((det.ACCEPTANCE / "key.json").read_bytes()),
+                               "labels.jsonl": digest((det.ACCEPTANCE / "labels.jsonl").read_bytes())},
+                "flagged_half": {"former": len(flagged), "now": len(kept), "left": left,
+                                 "left_families": dict(Counter(by_number[n]["family"] for n in left)),
+                                 "left_labels": dict(Counter(labels[n]["label"] for n in left))},
+                "former": {k: former[k] for k in ("main", "accepted")},
+                "now": {k: reading[k] for k in ("main", "ambiguous_as_defective", "accepted", "flagged_by_code")},
+                "verdict": "descriptive: the verdict of semester 4 «not accepted» is not revised (§18.7)",
+                "independent": False}
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -2297,7 +2930,77 @@ def main(argv=None):
                                                               "текущим кодом против записанных (стражи в реестре)")
     command.add_argument("--register", action="store_true", help="запись addenda detectors_unchanged с хешем файла "
                                                                  "(только при равенстве)")
+    command = commands.add_parser("guards-control", help="Задача 12: контроль перечисления ходов заново на вопросах с "
+                                                         "хранимыми пространствами (до замера)")
+    command.add_argument("--register", action="store_true", help="запись addenda guards_enumeration_control")
+    command = commands.add_parser("guards-scan", help="Задача 12: стражи focus и boundaries на сохранённых данных "
+                                                      "(только счётчики и id), пакет разбора помеченного")
+    command.add_argument("--packet", action="store_true", help="построить пакет разбора (один раз)")
+    command.add_argument("--register", action="store_true", help="запись addenda guards_scan с хешем файла")
+    command = commands.add_parser("guards-reading", help="Задача 12: доля дефектных среди помеченных по меткам пакета")
+    command.add_argument("--register", action="store_true", help="запись addenda guards_review с хешами файлов")
+    command = commands.add_parser("detector-a", help="Задача 12: приёмка детектора А по §18.6 (новый файл)")
+    command.add_argument("--register", action="store_true", help="запись addenda detector_a_definition с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "guards-control":
+        document = guards_control()
+        if args.register:
+            if not document["equal_up_to_case"]:
+                raise SystemExit("the moves enumerated again differ otherwise: nothing is registered")
+            register_result("guards_enumeration_control-2", "Задача 12", CONTROL, document["corpora"],
+                            "контроль способа (research/second_review_definitions.md (п), уточнение): ходы исходника, "
+                            "перечисленные заново текущим ядром, против хранимых на 210 вопросах")
+        print(json.dumps({k: document[k] for k in ("corpora", "other_differences", "equal_up_to_case", "seconds")},
+                         ensure_ascii=False, indent=1))
+        return
+    if args.command == "guards-scan":
+        control = json.loads(CONTROL.read_text(encoding="utf-8")) if CONTROL.exists() else {}
+        if not control.get("equal_up_to_case"):
+            raise SystemExit("the control of the enumeration is not done or differs: scripts/review2.py guards-control")
+        document, questions = guards_scan()
+        over = {c: v["not_matched_or_other_share"] for c, v in document["s2_allow"].items()
+                if (v["not_matched_or_other_share"] or 0) > 0.01}
+        if over:
+            raise SystemExit(f"more than 1 % of the ALLOW tests unmatched or with another text: {over} — ask the user "
+                             "(definitions (п), уточнение); guards_scan.json is written, nothing else")
+        summary = guards_summary(document)
+        if args.packet:
+            key = guards_packet(questions)
+            summary["packet"] = {"items": len(key["items"]), "population": key["population"],
+                                 "strata": dict(Counter(i["stratum"] for i in key["items"]))}
+        if args.register:
+            register_result("guards_scan", "Задача 12", GUARDS_SCAN, guards_summary(document),
+                            "стражи focus и boundaries на сохранённых данных (research/second_review_definitions.md "
+                            "(п)): слой 1 хранимых пространств R1 / P-strict и P-base, ALLOW-тесты S2 НИР-2, состояния "
+                            "прогонов семестра 4 и подтверждённые цепочки НИР-3; только счётчики и id")
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
+    if args.command == "guards-reading":
+        document = guards_reading()
+        summary = {k: document[k] for k in ("all", "by_guard")}
+        if args.register:
+            files = [GUARDS_READING] + [GUARDS_REVIEW / n for n in ("packet.jsonl", "key.json", "labels.jsonl",
+                                                                    "labels.template.jsonl")]
+            addendum("correction", "guards_review", "Задача 12", "разбор помеченных стражами ходов: пакет со "
+                     "скрытыми полями, метки ассистента (independent: false), доля дефектных среди помеченных — "
+                     "описательно (research/second_review_definitions.md (п))",
+                     [Path(f).relative_to(ROOT).as_posix() for f in files], {"finding": "SECOND_REVIEW.md",
+                                                                              "totals": summary})
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
+    if args.command == "detector-a":
+        document = detector_a_acceptance()
+        summary = {"flagged_half": {k: document["flagged_half"][k] for k in ("former", "now", "left_families",
+                                                                             "left_labels")},
+                   "p1_former": document["former"]["main"]["flagged"]["share"],
+                   "p1_now": document["now"]["main"]["flagged"]["share"],
+                   "interval_now": document["now"]["main"]["interval"], "accepted_now": document["now"]["accepted"]}
+        if args.register:
+            register_result("detector_a_definition", "Задача 12", DETECTOR_A, summary,
+                            "детектор А по research/method.md §18.6: приёмка Задачи 13 семестра 4 прочитана заново "
+                            "(помеченная половина А по текущему коду); вердикт «не принят» не пересматривается")
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
     if args.command == "detectors-unchanged":
         document = detectors_unchanged()
         summary = {label: {k: v for k, v in frame.items() if k not in ("moves", "layer1")}

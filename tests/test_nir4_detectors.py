@@ -126,6 +126,28 @@ class PredicateAttachmentTest(unittest.TestCase):
         m = move(parsed, "argument_group_move", [3, 4], 3, 2, 1)
         self.assertEqual(codes(parsed, secondary, m), ["host_event_noun"])
 
+    def test_argument_move_no_x_after_a_sign_and_no_particle_x(self):
+        """method.md §18.6 (second review, Задача 12; SECOND_REVIEW.md §9): a sign right after last(G) — no X, even when
+        the parser hangs the comma on the adverbial; a particle or a member of B(p) is not X."""
+        # «Учёные обвинили соединение планет, несомненно, в 1345 году.»: the comma belongs to «несомненно» by the parse
+        spec = [("Учёные", "NOUN", "nsubj", 2, {"Case": "Nom"}), ("обвинили", "VERB", "root", 0, FIN),
+                ("соединение", "NOUN", "obj", 2, {"Case": "Acc"}), ("планет", "NOUN", "nmod", 3, {"Case": "Gen"}),
+                (",", "PUNCT", "punct", 6, None), ("несомненно", "ADV", "advmod", 2, None),
+                (",", "PUNCT", "punct", 6, None), ("в", "ADP", "case", 10, None), ("1345", "ADJ", "amod", 10, None),
+                ("году", "NOUN", "obl", 2, {"Case": "Loc"}), (".", "PUNCT", "punct", 2, None)]
+        _, parsed, secondary = sentence(spec, {6: 3})
+        m = move(parsed, "argument_group_move", [3, 4], 3, 2, 1)
+        self.assertIsNone(pa.adverbial(Context(parsed, secondary, m)))
+        self.assertEqual(codes(parsed, secondary, m), [])
+        # «Учёные обвинили соединение планет не в 1345 году.»: «не» (PART, B(p)) right after the group is not X
+        spec = [("Учёные", "NOUN", "nsubj", 2, {"Case": "Nom"}), ("обвинили", "VERB", "root", 0, FIN),
+                ("соединение", "NOUN", "obj", 2, {"Case": "Acc"}), ("планет", "NOUN", "nmod", 3, {"Case": "Gen"}),
+                ("не", "PART", "advmod", 2, None), ("в", "ADP", "case", 8, None), ("1345", "ADJ", "amod", 8, None),
+                ("году", "NOUN", "obl", 2, {"Case": "Loc"}), (".", "PUNCT", "punct", 2, None)]
+        _, parsed, secondary = sentence(spec, {5: 3})
+        m = move(parsed, "argument_group_move", [3, 4], 3, 2, 1)
+        self.assertIsNone(pa.adverbial(Context(parsed, secondary, m)))
+
     def test_left_word_punctuation_or_predicate_block_is_no_host(self):
         spec = CONJUNCTION[:3] + [(",", "PUNCT", "punct", 6, None)] + CONJUNCTION[3:]
         spec = [(w, p, r, h + (1 if h > 3 else 0), f) for w, p, r, h, f in spec]

@@ -7625,6 +7625,530 @@
    "tests_discovered": 1013,
    "task": "Второе ревью, Задача 11",
    "recorded_at_utc": "2026-10-12T11:47:55.333471+00:00"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "second_review_definitions-6",
+   "reason": "Второе ревью, Задача 12: раздел (п) research/second_review_definitions.md до счёта Задачи 12: совокупности замера стражей (слой 1 хранимых пространств R1 / P-strict и P-base, ALLOW-тесты S2 НИР-2, состояния прогонов семестра 4 и подтверждённые цепочки НИР-3), сверки, пакет разбора (страты по кодам, рубрика), пересчёт приёмки детектора А",
+   "files_sha256": {
+    "research/second_review_definitions.md": "6b2a8e5d6f3a27615a50fa715eaf0bb83440038e3e71f318e27c3ae51c81f445"
+   },
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:17:29.102923+00:00"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-6",
+   "definitions_sha256": {
+    "research/method.md": "760d020b12358a39c9c108add6cc0adbed6915411937c8f2cfea8574549331aa",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 12: research/method.md §18.6: детектор А приводится к записанному определению X у argument_group_move (знак после last(G) — X нет; частицы и члены B(p) не X) — до правки кода",
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:17:29.453783+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:19:03.154819+00:00",
+   "path": "nir4/detectors/predicate_attachment.py",
+   "frozen_sha256": "478c76e30a3cb13e2830116f197313f1c7cc0a91d19b4e14c9ddefbf5c025542",
+   "revised_sha256": "d05f7d05a0a3791eea331e757b16423f127c97efae83f097c2399b59fb8bafdf",
+   "reason": "детектор А приведён к research/method.md §18.6 (SECOND_REVIEW.md §9): у argument_group_move знак сразу после last(G) — X нет (Natasha подвешивает запятую к X, и поддерево начиналось с неё); частица и члены B(p) не являются X"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "second_review_definitions-7",
+   "reason": "Второе ревью, Задача 12: уточнение раздела (п) до счёта (решение пользователя 12.10.2026): ALLOW-тесты E без хранимых пространств — ходы исходника перечисляются текущим ядром, сопоставление по семейству, позиции и группе, текст после хода — отдельно; контроль способа на 210 вопросах с пространствами; порог 1 % несопоставленных",
+   "files_sha256": {
+    "research/second_review_definitions.md": "522a904f63319d694c31e2f25bce681956020dcf55ca0595db3ddba71f52eace"
+   },
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:25:07.949167+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "guards_enumeration_control",
+   "reason": "Второе ревью, Задача 12: контроль способа (research/second_review_definitions.md (п), уточнение): ходы исходника, перечисленные заново текущим ядром, против хранимых на 210 вопросах",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "sberquad_val_eval": {
+     "questions": 70,
+     "stored": 830,
+     "again": 830,
+     "matched": 830,
+     "only_stored": 0,
+     "only_again": 0,
+     "text_exact": 807,
+     "decision_differs": 3,
+     "codes_differ": 23,
+     "text_case": 23
+    },
+    "xquad_ru": {
+     "questions": 70,
+     "stored": 1121,
+     "again": 1121,
+     "matched": 1121,
+     "only_stored": 0,
+     "only_again": 0,
+     "text_exact": 1099,
+     "decision_differs": 4,
+     "codes_differ": 22,
+     "text_case": 22
+    },
+    "sberquad_train_free": {
+     "questions": 70,
+     "stored": 506,
+     "again": 506,
+     "matched": 506,
+     "only_stored": 0,
+     "only_again": 0,
+     "text_exact": 491,
+     "decision_differs": 0,
+     "codes_differ": 15,
+     "text_case": 15
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/guards_enumeration_control.json": "f3c39630c5dbd1e8748f7f3f3ec4e808f2c1e381b48f399f95289e862643bfb0"
+   },
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:26:23.376935+00:00"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "second_review_definitions-8",
+   "reason": "Второе ревью, Задача 12: техническое уточнение (п) до счёта: номера вопросов E в НИР-2 и НИР-3 различаются — тест S2 сопоставляется с хранимым пространством по хешу исходника; вопросы вне выборки НИР-3 перечисляются на строке НИР-2; контроль способа повторяется",
+   "files_sha256": {
+    "research/second_review_definitions.md": "23d9f2b36a942f9f1944b6e6550b34682e1c32696f9e305646d9d30ec6ca80e8"
+   },
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:28:49.830932+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "guards_enumeration_control-2",
+   "reason": "Второе ревью, Задача 12: контроль способа (research/second_review_definitions.md (п), уточнение): ходы исходника, перечисленные заново текущим ядром, против хранимых на 210 вопросах",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "sberquad_val_eval": {
+     "questions": 70,
+     "stored": 830,
+     "again": 830,
+     "matched": 830,
+     "only_stored": 0,
+     "only_again": 0,
+     "text_exact": 807,
+     "decision_differs": 3,
+     "codes_differ": 23,
+     "text_case": 23
+    },
+    "xquad_ru": {
+     "questions": 70,
+     "stored": 1121,
+     "again": 1121,
+     "matched": 1121,
+     "only_stored": 0,
+     "only_again": 0,
+     "text_exact": 1099,
+     "decision_differs": 4,
+     "codes_differ": 22,
+     "text_case": 22
+    },
+    "sberquad_train_free": {
+     "questions": 70,
+     "stored": 850,
+     "again": 850,
+     "matched": 850,
+     "only_stored": 0,
+     "only_again": 0,
+     "text_exact": 832,
+     "decision_differs": 0,
+     "codes_differ": 18,
+     "text_case": 18
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/guards_enumeration_control.json": "81947138f9b052e297f642a59da9de19c07459a571dbd51d98067407eeea9cbf"
+   },
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:29:36.222433+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:34:09.791295+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "ff3ebc327d7a31a8c17fb38d87bad12e51fc2984cfc4801999f357579885af71",
+   "reason": "команды guards-control, guards-scan, guards-reading, detector-a: замер стражей на сохранённых данных (слой 1 хранимых пространств, ALLOW-тесты S2 с сопоставлением по хешу исходника и перечислением заново для вопросов вне выборки НИР-3, состояния цепочек), пакет разбора помеченного, доля дефектных, пересчёт приёмки детектора А"
+  },
+  {
+   "kind": "correction",
+   "key": "guards_scan",
+   "reason": "Второе ревью, Задача 12: стражи focus и boundaries на сохранённых данных (research/second_review_definitions.md (п) и уточнения): слой 1 хранимых пространств R1 / P-strict и P-base, ALLOW-тесты S2 НИР-2, состояния прогонов семестра 4 и подтверждённые цепочки НИР-3; только счётчики и id",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "layer1": {
+     "sberquad_val_eval|R1|P-strict": {
+      "states": 2697,
+      "flagged": 236,
+      "by_code": {
+       "focus_neighbor": 45,
+       "negation_scope": 5,
+       "case_ambiguity": 101,
+       "initial_conjunction_particle": 43,
+       "local_start": 41,
+       "double_comma": 4
+      },
+      "share": 0.0875
+     },
+     "sberquad_val_eval|R1|P-base": {
+      "states": 3120,
+      "flagged": 295,
+      "by_code": {
+       "focus_neighbor": 57,
+       "negation_scope": 5,
+       "case_ambiguity": 134,
+       "initial_conjunction_particle": 47,
+       "local_start": 53,
+       "double_comma": 4
+      },
+      "share": 0.0946
+     },
+     "xquad_ru|R1|P-strict": {
+      "states": 1769,
+      "flagged": 141,
+      "by_code": {
+       "focus_neighbor": 22,
+       "case_ambiguity": 86,
+       "initial_conjunction_particle": 10,
+       "local_start": 14,
+       "inside_quotes": 5,
+       "source_comma": 4
+      },
+      "share": 0.0797
+     },
+     "xquad_ru|R1|P-base": {
+      "states": 1972,
+      "flagged": 171,
+      "by_code": {
+       "focus_neighbor": 22,
+       "case_ambiguity": 116,
+       "initial_conjunction_particle": 10,
+       "local_start": 14,
+       "inside_quotes": 5,
+       "source_comma": 4
+      },
+      "share": 0.0867
+     }
+    },
+    "s2_allow": {
+     "sberquad_val_eval": {
+      "tests": 680,
+      "matched": 680,
+      "flagged": 64,
+      "by_code": {
+       "focus_neighbor": 10,
+       "negation_scope": 1,
+       "case_ambiguity": 30,
+       "initial_conjunction_particle": 7,
+       "local_start": 16,
+       "double_comma": 1
+      },
+      "questions_enumerated": 0,
+      "tests_enumerated": 0,
+      "enumeration_seconds": 0.0,
+      "text": {
+       "exact": 680
+      },
+      "strong_before_insertion": {},
+      "soft_before_insertion": {},
+      "particle_before_group": {
+       "также": 6,
+       "ещё": 2,
+       "лишь": 1,
+       "всего": 1
+      },
+      "share": 0.0941,
+      "not_matched_or_other": 0,
+      "not_matched_or_other_share": 0.0
+     },
+     "xquad_ru": {
+      "tests": 430,
+      "matched": 430,
+      "flagged": 40,
+      "by_code": {
+       "focus_neighbor": 7,
+       "case_ambiguity": 29,
+       "initial_conjunction_particle": 1,
+       "local_start": 2,
+       "inside_quotes": 1
+      },
+      "questions_enumerated": 0,
+      "tests_enumerated": 0,
+      "enumeration_seconds": 0.0,
+      "text": {
+       "exact": 430
+      },
+      "strong_before_insertion": {},
+      "soft_before_insertion": {
+       "также": 7
+      },
+      "particle_before_group": {},
+      "share": 0.093,
+      "not_matched_or_other": 0,
+      "not_matched_or_other_share": 0.0
+     },
+     "sberquad_train_free": {
+      "tests": 4391,
+      "matched": 4391,
+      "flagged": 321,
+      "by_code": {
+       "focus_neighbor": 75,
+       "negation_scope": 6,
+       "case_ambiguity": 166,
+       "initial_conjunction_particle": 26,
+       "local_start": 45,
+       "double_comma": 4
+      },
+      "questions_enumerated": 1495,
+      "tests_enumerated": 2301,
+      "enumeration_seconds": 454.13,
+      "text": {
+       "exact": 4390,
+       "case": 1
+      },
+      "strong_before_insertion": {},
+      "soft_before_insertion": {
+       "также": 12,
+       "впервые": 9,
+       "снова": 1,
+       "вновь": 1,
+       "уже": 1
+      },
+      "particle_before_group": {
+       "также": 32,
+       "всего": 11,
+       "ещё": 6,
+       "впервые": 2
+      },
+      "share": 0.0731,
+      "not_matched_or_other": 0,
+      "not_matched_or_other_share": 0.0
+     }
+    },
+    "chains": {
+     "nir4|eval-sberquad-pbase": {
+      "states": 42,
+      "derived": 42,
+      "not_derived": 0,
+      "flagged": 7,
+      "steps": 64,
+      "flagged_steps": 7,
+      "by_code": {
+       "focus_neighbor": 3,
+       "case_ambiguity": 1,
+       "local_start": 3
+      },
+      "share": 0.1667
+     },
+     "nir4|eval-sberquad-pstrict": {
+      "states": 30,
+      "derived": 30,
+      "not_derived": 0,
+      "flagged": 3,
+      "steps": 46,
+      "flagged_steps": 3,
+      "by_code": {
+       "focus_neighbor": 2,
+       "case_ambiguity": 1
+      },
+      "share": 0.1
+     },
+     "nir4|eval-xquad-pbase": {
+      "states": 50,
+      "derived": 50,
+      "not_derived": 0,
+      "flagged": 13,
+      "steps": 93,
+      "flagged_steps": 18,
+      "by_code": {
+       "focus_neighbor": 2,
+       "case_ambiguity": 16
+      },
+      "share": 0.26
+     },
+     "nir4|eval-xquad-pstrict": {
+      "states": 34,
+      "derived": 34,
+      "not_derived": 0,
+      "flagged": 8,
+      "steps": 58,
+      "flagged_steps": 10,
+      "by_code": {
+       "focus_neighbor": 1,
+       "case_ambiguity": 9
+      },
+      "share": 0.2353
+     },
+     "nir3|confirmed": {
+      "states": 517,
+      "derived": 517,
+      "not_derived": 0,
+      "flagged": 84,
+      "steps": 904,
+      "flagged_steps": 97,
+      "by_code": {
+       "focus_neighbor": 9,
+       "negation_scope": 2,
+       "quantifier_order": 1,
+       "case_ambiguity": 75,
+       "initial_conjunction_particle": 3,
+       "local_start": 6,
+       "double_comma": 1
+      },
+      "share": 0.1625
+     }
+    },
+    "checks": {
+     "e_13005": {
+      "corpus": "sberquad_train_free",
+      "nir2_index": 13005,
+      "allow_tests": 6,
+      "origin": [
+       "nir2"
+      ],
+      "matched": 6,
+      "text": {
+       "exact": 6
+      },
+      "boundaries": 3,
+      "codes": {
+       "local_start": 3
+      }
+     },
+     "strong_particles_before_insertion": {
+      "sberquad_val_eval": {},
+      "xquad_ru": {},
+      "sberquad_train_free": {}
+     },
+     "strong_total": 0
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/guards_scan.json": "5130a31c94cab88780a7a8580dd9c089830781ef518bb940d7e3b22fa49aa330"
+   },
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:34:10.108537+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "detector_a_definition",
+   "reason": "Второе ревью, Задача 12: детектор А по research/method.md §18.6: приёмка Задачи 13 семестра 4 прочитана заново (помеченная половина А по текущему коду); вердикт «не принят» не пересматривается",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "flagged_half": {
+     "former": 60,
+     "now": 57,
+     "left_families": {
+      "argument_group_move": 3
+     },
+     "left_labels": {
+      "sound": 3
+     }
+    },
+    "p1_former": 0.2333,
+    "p1_now": 0.2456,
+    "interval_now": [
+     0.0929,
+     0.3384
+    ],
+    "accepted_now": false
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/detector_a_acceptance.json": "ff4aa24c5e85f9b91ef2436b7b56b53ef8c7a101c3810ec64e7f768d01927055"
+   },
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:34:10.127572+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "guards_review",
+   "reason": "Второе ревью, Задача 12: разбор помеченных стражами ходов: пакет со скрытыми полями, метки ассистента (independent: false), доля дефектных среди помеченных — описательно (research/second_review_definitions.md (п))",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "all": {
+     "items": 120,
+     "labels": {
+      "ambiguous": 1,
+      "defective_move": 51,
+      "sound": 68
+     },
+     "defective": 51,
+     "share": 0.425,
+     "wilson95": [
+      0.3402,
+      0.5144
+     ],
+     "ambiguous_as_defective": 0.4333
+    },
+    "by_guard": {
+     "focus": {
+      "items": 80,
+      "labels": {
+       "ambiguous": 1,
+       "defective_move": 38,
+       "sound": 41
+      },
+      "defective": 38,
+      "share": 0.475,
+      "wilson95": [
+       0.3692,
+       0.583
+      ],
+      "ambiguous_as_defective": 0.4875
+     },
+     "boundaries": {
+      "items": 40,
+      "labels": {
+       "defective_move": 13,
+       "sound": 27
+      },
+      "defective": 13,
+      "share": 0.325,
+      "wilson95": [
+       0.2008,
+       0.4798
+      ],
+      "ambiguous_as_defective": 0.325
+     }
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/guards_review.json": "969c5c5864fbd87399a986a0d48854eb1d1bf79ecfaab25df81474e327069fdc",
+    "outputs/nir4/review2/guards_review/packet.jsonl": "d4e2120e2874052a1a9be40d07bb256b827f428b9e3cec84cdcbb757f1d0d567",
+    "outputs/nir4/review2/guards_review/key.json": "3ce6174e0aa809c11dd9a004a3b1cb7dbdfe625506a7792f932a6a4bf365c892",
+    "outputs/nir4/review2/guards_review/labels.jsonl": "4f488d90f70eb7163a2f742e4a0512f3b790733cc9e77c5080005113310a7b54",
+    "outputs/nir4/review2/guards_review/labels.template.jsonl": "69b31b482b04336705cb14a40bb7f3b0f2bc45bf5da69c5413da9d52a8c5e251"
+   },
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:34:10.439838+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 12",
+   "reason": "Второе ревью, Задача 12: замер стражей и детектор А: README (строка в разделе семестра 4), research/NIR4.md §32.12 и строка «Состояния», research/method.md §18.6 (уточнение детектора А, method_md-6); тесты: test_second_review (+7 GuardsScanTest), test_nir4_detectors (+1: X у argument_group_move по §18.6)",
+   "files_sha256": {
+    "README.md": "11e06f670b9ae8a35accbfcae751faea601cd0382244badb3d40d59031e51431",
+    "research/NIR4.md": "662897bb41c7c3860c95a35799629ddcfc48a1aa9327610a4b850ad458673d8f",
+    "research/method.md": "760d020b12358a39c9c108add6cc0adbed6915411937c8f2cfea8574549331aa",
+    "tests/test_nir4_detectors.py": "65dee8b1253694c4c13fb0bcc72d264902f7d3afa34bc410b9bfbd4acb42beed",
+    "tests/test_second_review.py": "8bf24a611460f0f03572ed0763c1cc32ed61d9af3580c3b526eab8966f91bf03"
+   },
+   "tests_discovered": 1021,
+   "task": "Второе ревью, Задача 12",
+   "recorded_at_utc": "2026-10-12T12:37:09.757714+00:00"
   }
  ]
 }

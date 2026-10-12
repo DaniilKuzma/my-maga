@@ -8,7 +8,9 @@ of a sentence. The parser attaches such an adverbial to the predicate, so the ge
 
 X is the adverbial: G itself for the time, place and source families and for adverbial_clause_swap; for
 argument_group_move — the obl/advmod dependent of p that stays in place and whose subtree starts right after last(G)
-(none: the host_* conditions are not checked). L is prev(first(G)) for X = G and last(G) for argument_group_move.
+(none: the host_* conditions are not checked); no X when a punctuation sign stands right after last(G), and a particle
+or a member of B(p) is not X (method.md §18.6, second review Задача 12). L is prev(first(G)) for X = G and last(G) for
+argument_group_move.
 
 host_second_parser   — U-head(head of X) is a token of sigma outside X, not p and not in B(p); for
                        argument_group_move — U-head(head of X) lies in G;
@@ -47,10 +49,11 @@ def adverbial(ctx):
     if ctx.family in ADVERBIAL_FAMILIES or ctx.family == CLAUSE_SWAP:
         return ctx.group, ctx.head, ctx.previous(ctx.first)
     following = ctx.following(ctx.last)
-    if following is None or ctx.parent is None:
+    if following is None or ctx.parent is None or punctuation(following):  # a sign after last(G): no X (§18.6)
         return None
     for token in ctx.sigma:
-        if token["head_id"] == ctx.parent["id"] and token["rel"] in ADVERBIAL_RELS and token["id"] not in ctx.ids:
+        if (token["head_id"] == ctx.parent["id"] and token["rel"] in ADVERBIAL_RELS and token["id"] not in ctx.ids
+                and token["pos"] != "PART" and token["id"] not in ctx.block):  # not a particle, not B(p) (§18.6)
             subtree = ctx.subtree(token)
             if subtree[0]["id"] == following["id"]:
                 return subtree, token, ctx.last

@@ -1,0 +1,127 @@
+{
+ "schema": "review2_detector_a_acceptance",
+ "task": "Второе ревью, Задача 12",
+ "definitions": "research/method.md §18.6 (12.10.2026); research/second_review_definitions.md (п)",
+ "code": {
+  "nir4/detectors/predicate_attachment.py": "d05f7d05a0a3791eea331e757b16423f127c97efae83f097c2399b59fb8bafdf"
+ },
+ "acceptance": {
+  "key.json": "1ce02b09aa10eca7e21e3975b80d44861c7bce73290d2f7e3ebafbef13b1552e",
+  "labels.jsonl": "aa5d7d5051e69d549c056a250214ff4e89c678ac5e17b66a18331a48df149df1"
+ },
+ "flagged_half": {
+  "former": 60,
+  "now": 57,
+  "left": [
+   "D0163",
+   "D0185",
+   "D0071"
+  ],
+  "left_families": {
+   "argument_group_move": 3
+  },
+  "left_labels": {
+   "sound": 3
+  }
+ },
+ "former": {
+  "main": {
+   "flagged": {
+    "states": 60,
+    "defective": 14,
+    "share": 0.2333,
+    "labels": {
+     "defective_move": 14,
+     "sound": 46
+    }
+   },
+   "unflagged": {
+    "states": 60,
+    "defective": 2,
+    "share": 0.0333,
+    "labels": {
+     "defective_move": 2,
+     "sound": 58
+    }
+   },
+   "difference": 0.2,
+   "interval": [
+    0.0869,
+    0.3172
+   ]
+  },
+  "accepted": false
+ },
+ "now": {
+  "main": {
+   "flagged": {
+    "states": 57,
+    "defective": 14,
+    "share": 0.2456,
+    "labels": {
+     "defective_move": 14,
+     "sound": 43
+    }
+   },
+   "unflagged": {
+    "states": 60,
+    "defective": 2,
+    "share": 0.0333,
+    "labels": {
+     "defective_move": 2,
+     "sound": 58
+    }
+   },
+   "difference": 0.2123,
+   "interval": [
+    0.0929,
+    0.3384
+   ]
+  },
+  "ambiguous_as_defective": {
+   "flagged": {
+    "states": 57,
+    "defective": 14,
+    "share": 0.2456,
+    "labels": {
+     "defective_move": 14,
+     "sound": 43
+    }
+   },
+   "unflagged": {
+    "states": 60,
+    "defective": 2,
+    "share": 0.0333,
+    "labels": {
+     "defective_move": 2,
+     "sound": 58
+    }
+   },
+   "difference": 0.2123,
+   "interval": [
+    0.0929,
+    0.3384
+   ]
+  },
+  "accepted": false,
+  "flagged_by_code": {
+   "host_event_noun": {
+    "states": 19,
+    "defective": 6,
+    "share": 0.3158
+   },
+   "host_nonfinite": {
+    "states": 3,
+    "defective": 1,
+    "share": 0.3333
+   },
+   "host_second_parser": {
+    "states": 46,
+    "defective": 12,
+    "share": 0.2609
+   }
+  }
+ },
+ "verdict": "descriptive: the verdict of semester 4 «not accepted» is not revised (§18.7)",
+ "independent": false
+}

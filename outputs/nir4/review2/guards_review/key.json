@@ -1,0 +1,2376 @@
+{
+ "schema": "review2_guards_review_key",
+ "definitions": "research/second_review_definitions.md (п)",
+ "independent": false,
+ "seed": "review2-guards",
+ "limit": 120,
+ "population": 787,
+ "population_by_code": {
+  "case_ambiguity": 416,
+  "local_start": 112,
+  "focus_neighbor": 154,
+  "initial_conjunction_particle": 83,
+  "double_comma": 8,
+  "negation_scope": 11,
+  "inside_quotes": 5,
+  "source_comma": 4
+ },
+ "packet_sha256": "d4e2120e2874052a1a9be40d07bb256b827f428b9e3cec84cdcbb757f1d0d567",
+ "items": [
+  {
+   "item": "G0001",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 10344,
+   "move_id": "7b6e8bd7539ac60f4a86c7e3daaec94d8fdaa321cf970b994ac9d9123ddba76f",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0002",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2494,
+   "move_id": "22c437fc754e91bb28694a6f1ee2086dcd46ebd0387ceac8e53e9a9910bd782f",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0003",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 907,
+   "move_id": "d50469dfb4246aef8fd1e6eb49c6f573a55b30fa8e1516010e77aa9a4f3a8267",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base"
+   ]
+  },
+  {
+   "item": "G0004",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 279,
+   "move_id": "bf8b7d4e1806a28ca64803b47fe71788e3bbe90e613a83d5b033de0d86a6c559",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0005",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 19327,
+   "move_id": "72616096bc0707fbd96ec2146140f5ee6d8dbdc1b271fa7e5b2d34bd846dc512",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0006",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 186,
+   "move_id": "12529f4f29b615f3648be57dfdbc69bdcc1f5bafe4692e2351773fd1f2edd5c8",
+   "stratum": "inside_quotes",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "inside_quotes"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0007",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 264,
+   "move_id": "e3853746c214ae8d6da4f9925a4c9d849c69e0842beda0703eff4f9906507750",
+   "stratum": "double_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "double_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0008",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 603,
+   "move_id": "27fcacb0f41db46567bd1d33f54b739f2e289ce0589f729c40cd29e805ec5466",
+   "stratum": "source_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "source_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0009",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2438,
+   "move_id": "576ce9b9d8ca48608270645b21f9e6b468f70cf0247b6d68d894971be8a95a9e",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "layer1|R1|P-base"
+   ]
+  },
+  {
+   "item": "G0010",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1309,
+   "move_id": "541192c18ed226a0b7ac01127098039bbff6dedb3cde2fac8b5298625fb24b02",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0011",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 947,
+   "move_id": "40f2fec34e5bdb5bd3c4728fa1030a4d053e8a5dc4dffbbab518fba0fb5814df",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0012",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1069,
+   "move_id": "5f2a32dcaf097ac7194c6fa304499ab05fe601292ea40979d1277f6fd9022b2c",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0013",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 811,
+   "move_id": "962b2a5725de5edb445eeb5686194ea8dcff3f622a64a5fb7b6f41af9b4e207e",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0014",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 183,
+   "move_id": "10ef131618cc601a1d3c5af211f31601beb094a8f80193938bdfe3b33a7d6d70",
+   "stratum": "inside_quotes",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "inside_quotes"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0015",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 5859,
+   "move_id": "747c06d20cd285de5adb5a6304884a0f6c118a475aac66d83ef2a69a0ad3c377",
+   "stratum": "double_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "double_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0016",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 605,
+   "move_id": "ec8ac3cf1f66ca329409d1922b4b78be200e10cfa68e44bf13579c8fbb78c170",
+   "stratum": "source_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "source_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0017",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 699,
+   "move_id": "0a82044d45dd05e5ceed40ef32587ac5e664392524577e0f01b0a591ab4cd0ef",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "before_head",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0018",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 252,
+   "move_id": "1be789ed69e3ae1d4edb114716b0d14b1ce3b5c9f2f19e1156001380a0a72908",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0019",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 496,
+   "move_id": "7c31b8f443b78a9bd4f11ee11538f37db468755237d6f7ff36aeba0835ecd7b1",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0020",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 633,
+   "move_id": "584a4cc2d1ccc7855a9bca880de48b5c5097a2fa3b5a32c8d69ed7944b4a415e",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "focus_neighbor",
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0021",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2111,
+   "move_id": "aff7bb390eadd8db02427ca0c515e7ab0c68aaf28598b15ee00966652e9558e3",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0022",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 185,
+   "move_id": "2504a837d06d55d369458742db972f6223216cd3a270f2ccda5decff3657e0e8",
+   "stratum": "inside_quotes",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "inside_quotes"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0023",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 487,
+   "move_id": "e5c421d7d4cc3dd5dc6071611108d83e8403c4c33b35216a39a3e450c47f45f0",
+   "stratum": "double_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "double_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0024",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 606,
+   "move_id": "053bf5a6c44af021d72e83b3646c782ac1ed6976448fee56a6426ecdb9cf1c6c",
+   "stratum": "source_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "source_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0025",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 1097,
+   "move_id": "481aca3656ddaaaa3b733e4c2d2eabbda83afbd9166b08c4df4c0df1b43199fe",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0026",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 1467,
+   "move_id": "e27860786feee4b82dcbec149b250dc043273f5409a04300e9a0fe4c79fdb14c",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0027",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 2929,
+   "move_id": "928ed2c505c5241f3f90805dc365125cb73e13afb469ded6e363975e387849ca",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0028",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 610,
+   "move_id": "dfe63bad44f1851fabac024a66cc6a661980b434f44fba9b4d6d6d67fa33d775",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base"
+   ]
+  },
+  {
+   "item": "G0029",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 3099,
+   "move_id": "1bef245b7a89eabd6574ec6923c2eaf491c0a999f6ed9194e3cc5d62569fa41f",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base"
+   ]
+  },
+  {
+   "item": "G0030",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 182,
+   "move_id": "fdfb1f15a51a29d81b56c52ecec8a2ec72bfb41adedb5b4a7f9166b8dbd169b3",
+   "stratum": "inside_quotes",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "inside_quotes"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0031",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2883,
+   "move_id": "57f57addeb1f4f67206f737a2e8e8187aff7590ad421249ec458d9507b0a28b0",
+   "stratum": "double_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "double_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0032",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 602,
+   "move_id": "43a43017754148601916828ccc1eb287d0aeec852b5b1f7c34c13b2f57cf5a7a",
+   "stratum": "source_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "source_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0033",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2609,
+   "move_id": "cf54bc2576e4edeb7afd56a7b500cfda381d0fd9b3e4025c6b9d0b5d5e83afee",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "before_head",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0034",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2314,
+   "move_id": "259124d6bcde8a714f734497d4101a33fc5666b946df3dc19d06f1046af3f141",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "adverbial_clause_swap",
+   "position": "clause_swap",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0035",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1147,
+   "move_id": "3a48bd1cae36e8bf109c9340e8a21a8a0540580d9c03b829bdef4dc5f6b78f21",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base"
+   ]
+  },
+  {
+   "item": "G0036",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 3607,
+   "move_id": "cde6bc0f199a5fdb53b8bb3bfddc0aef503d1da904397704929dee55d722b08c",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0037",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 3117,
+   "move_id": "b04c3b213eecb157395fb10c6e733f5a7dc7e89534fdfe78b0baaed813ac2c08",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base"
+   ]
+  },
+  {
+   "item": "G0038",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 184,
+   "move_id": "1ed89947f745732f51e1de6632899513fbcc3e953edf891f080d11f9ec4d8ecb",
+   "stratum": "inside_quotes",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "inside_quotes"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0039",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1632,
+   "move_id": "88258315688e2de10108ef478f61a10b0980b4ff7d44cf9f68975e3056015959",
+   "stratum": "double_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "double_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0040",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 7213,
+   "move_id": "6ca8a47b3b8e74f3c7040fba90888234b686958c67c2bc3341fefc48fb1b5aa8",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0041",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 4054,
+   "move_id": "036f36c782028c4d098071c88457f6119b4387eb477a273435d8975fde0a1aa1",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0042",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2515,
+   "move_id": "76713df5fe74def9d8aff5f75fcc592378834ae245fca8d51e0260d5eb58e92f",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0043",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1941,
+   "move_id": "369498a90a4956b18ab8b260f8b8fedb17ac11251ea0e9122d33a26ceb0279c3",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0044",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 13008,
+   "move_id": "c3a0d82de690f1fcbb3017f172d5b80dbd081c52cee3724dd58ae883b08d17bd",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0045",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 10815,
+   "move_id": "feec4f35e785d6710e71b002f3f96a62bc290ef5aa11e405b01b03da49631e7b",
+   "stratum": "double_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "double_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0046",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2925,
+   "move_id": "e31055ffd0d51243a8b4d963b380b88a92662b78b486f93949f63a8dfe2595b7",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0047",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 507,
+   "move_id": "1b07a8bc1efbc0e707e2a4fd032f08c8b7c69cd01037f869b00b20a914292e6d",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "adverbial_clause_swap",
+   "position": "clause_swap",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0048",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 1069,
+   "move_id": "be86e369491e0deac2f1663a5c30157651bed1bb62f06473b7ed5ee693535f13",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0049",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 282,
+   "move_id": "09fd983ffadd75a5f975de714b366ca08ee45305cb5c76d4c33361736d41add4",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0050",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2580,
+   "move_id": "05b94fb761339b2de678655c24a5361f323d4590077303c4842df9bea26ef7d7",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0051",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 10142,
+   "move_id": "c8656d6192be20630ca79dac907a959cebc0edd38795fe0fe7eb2fec4c48590d",
+   "stratum": "double_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "double_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0052",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 9867,
+   "move_id": "6200f4d3119a40d76aa4c46ff81eab4e8644c5874b59fb2ab37b5183c9f804a5",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "before_head",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0053",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 511,
+   "move_id": "55c2ef96aa64aca56e8106f467cee88ed2c9f3740ebf3ea31cbeff99c8c74dd0",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0054",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 4150,
+   "move_id": "3330a210749dda20f56cbc425186fc69f9d6adc42857996258bee72af711c4be",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0055",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 761,
+   "move_id": "94160f1c5b01dcc93c2a9901565a5b14fd00c8bfd7b4a071c312e05d285b982d",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0056",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 13005,
+   "move_id": "efa6ea5c11e0a04974d417ff7b4cafbcde27801847812ab2d7e308c4e47f8a67",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0057",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 9470,
+   "move_id": "d918f8f89262e8be242fecb918a7be72d636f40546fb3dfa75c2239eb25dea8b",
+   "stratum": "double_comma",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "double_comma"
+    ]
+   },
+   "family": "source_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0058",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 7213,
+   "move_id": "80ae326889b188ebcc7dd79a78b966fd0df272b2d03c602b46d6e7c0bc600641",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0059",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 512,
+   "move_id": "a7f139755ccddf9d6b56c282e5e5cfefacf554ffc47d793f8cfbae328d8bffbc",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0060",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 1341,
+   "move_id": "cebb2ddc384fd1c16b6595ce78d1900fd4461aef71519af8eedce01f1d1360fe",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0061",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2579,
+   "move_id": "e299623264dd7a3fc82ff7b14a7de7ed3f7525e42fdac6b7acd06d9b05c59bec",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0062",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 850,
+   "move_id": "968657d4a1019e43ed7690c26dff1ac1ede12f1f720ca74db4ff9391231d5ff7",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0063",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 6059,
+   "move_id": "d2ba70903b7a4b26ed28c87d2c8d9cc3198b1e7b7577a372395873c40ce66c1b",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0064",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 508,
+   "move_id": "95115245bd4dcf6293a42b284eea36cc7f7190a8ec0022ef12b3fcabadf16c8b",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "adverbial_clause_swap",
+   "position": "clause_swap",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0065",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 15,
+   "move_id": "3f442eafc5448adc6ea7ee0b3af1832ce27c50dfef8e78efad8939b452317811",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0066",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2058,
+   "move_id": "c511a4b4c4767c9b55701391d0439169c6324fb249599f6ae985059ed76ddbc4",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0067",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 12527,
+   "move_id": "5a8d31059322cbfa14c82374aa4fd8f79734d45732dade121013a39d745c2910",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0068",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2898,
+   "move_id": "2a38dabab0c299c650d93220306024d2089008390b1ddc917af3d523a7bb860d",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0069",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 254,
+   "move_id": "cdfeab095557619a9ae22541d295726f04cbf1aa9493a1f99b4ec3159cf0d9aa",
+   "stratum": "negation_scope",
+   "codes": {
+    "focus": [
+     "negation_scope"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0070",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 7960,
+   "move_id": "52389ea9652dbd3fbb88a00e66e1488a4ccc852e6f5240dc4966054a5d19164e",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0071",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 762,
+   "move_id": "9c74d449de092f5796c069053042877dcd89224ee6776eee7bd69af923c0088a",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0072",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 16118,
+   "move_id": "26e71417651b64556dbb0c218e2dc4573026105be1ac8b09411c13b8986e3455",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0073",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 856,
+   "move_id": "7fa73f93a3b8bf824d6ad6f9f97f1136593947112a99c0c40a567a60b636eab6",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0074",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2152,
+   "move_id": "39a51303996e9b67ee81772d06cfa2b2d8a8823621c62226a50cca37280a08d5",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0075",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 760,
+   "move_id": "9dad8e7b738e9ac3f65522bbe30a21e0526944020b186dd9720904815c8eaec1",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0076",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 11520,
+   "move_id": "7f2d804bc2e5738b3ceb49c24b9b655baf3cd5b9002f162cae49e53394e9c572",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0077",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2609,
+   "move_id": "8a082c142b35fd3cea630b81861ae5758f710f1db50fe7547cefc06c80a98ba3",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0078",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 790,
+   "move_id": "ee11bd2184fc2b2029f501d3abad1f047b0bcd10484dc22d0d7a5f9a0c8c0314",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0079",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1653,
+   "move_id": "359412b8a1b6d356f21bcece6783b02bcf3ca69f86b1a6fbedd7ed3ff74a84a6",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0080",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 4317,
+   "move_id": "c240202bcac2e7b4d50893f1a4d8e354003b10f74255e918e6fb7a43a57373ca",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0081",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1677,
+   "move_id": "eb3833495266d0e095aaa1e96940803d5cf29560bc37bf66ff8270983d6aa4ac",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0082",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 2247,
+   "move_id": "28341aec599744b0f770e187124331be628db8064bfd6afc760bdd9c93d71461",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0083",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1244,
+   "move_id": "8c901a30c6a4ae07ff157bdd1b882e9aafabb54932645a2ca8346904d40e063e",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0084",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 19328,
+   "move_id": "9242f7c7b0299bf368f62c14f028e2f66e75af01e6e196a92ad8f6fd2b8998f6",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0085",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 594,
+   "move_id": "808e992a1bca42d481d08c62093c316b1040d22cb5c131f30c1f9838ace020a2",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0086",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 4835,
+   "move_id": "3472de374689662f0b1d58f3904024f4c73bce0642c800a8f44cc16e857726e4",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0087",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2578,
+   "move_id": "de71436d2d771362c13051453fb6c9d2d2d3a65a551f66448ff100e21c454968",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0088",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2686,
+   "move_id": "27858a838649328a7e2d618ee4bfb8500eff8cbfd316bebebe4c3a8b99e4281c",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0089",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 203,
+   "move_id": "1ec0a3dbe307b2bea6df3609e91f17f43d8c3b7bdf1a0e786d41fbfda748f13f",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "before_head",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0090",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 65,
+   "move_id": "5106cb43c0e7b7044b79641d0bedc850e3fdbdbd54ec157f3b2d9f9c0ae92fb2",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict",
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0091",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 278,
+   "move_id": "7540e70653873c9e2b99a86109df98c9e64c9976ae06c0d7f0e969760a815470",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0092",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 6503,
+   "move_id": "2b5715801c86aa0ca1be6739905e09f49349193949562fe1919fc5d4cf67bdac",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0093",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2078,
+   "move_id": "186f724c6f75785bc4ac94f55983e91e46291018135769bcbb794baf6b0bd969",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0094",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 18649,
+   "move_id": "2dc0d4421a50b08c5e2e9b46d4f29eaf32454ba369d4ec25cb6c0673b1936027",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0095",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 8045,
+   "move_id": "740f8a09bcbfa1485088f6bf137c5cab2118ef3f123a3310f23af9b6b9dca420",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0096",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 3577,
+   "move_id": "0bae3942b6da7583106413b06b1356e43e4c2b018be874fd10e86d0c90d05e7c",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0097",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 943,
+   "move_id": "80228620ca36ea8e6f09924aba668b5ed0e4d12f8e639a856abce95d6fc089e4",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0098",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 10868,
+   "move_id": "7cbf3ff6757c21d7f3b0df5f8b24f5f8fe3fb849e3ccf138ba74224d38fba0a5",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0099",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 3125,
+   "move_id": "f984d5222451959037936c32d818b3cde795832d5909380577fcb40fe8a2a04b",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0100",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 849,
+   "move_id": "39dc2d5577b29c8a17436718156083b610ee3eafd87ebd593a898913f86890c9",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "after_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0101",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2856,
+   "move_id": "dd770f5e15c953f8e5ca13c6df8b03ce6163befc8ef13ec52f6ac282b9959596",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0102",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1491,
+   "move_id": "30b9ec51926c39c7b5bdc4097ea5c07960f496bf79246d81115096edf9684227",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0103",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 10462,
+   "move_id": "5cea19cf24601324240e5cada20ebbcd683b8472b9a525989b9e49865d8a79c0",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0104",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 11519,
+   "move_id": "c892384d083aef2a3968289113773e28eeff5589cfe1589a0f86e4d1bd3db90b",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0105",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 2759,
+   "move_id": "5e649e1c34358a694f47f09537fdc3fa3428b7984a07941cab7ce5efaabcc9c8",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0106",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 13005,
+   "move_id": "deb939c39e95e5b01cab5f442a3a21bed69f5f3c13d660d3a1d20610f1150887",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0107",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1244,
+   "move_id": "4f1cbc61912eac641ffca505a186ff77729c592a76ae0a1cee2b4e82b8ffd9c2",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0108",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2966,
+   "move_id": "9eeabe15c92abe2b6aa1e61f719242b02183921e10f175883b05f0176b9c202e",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "clause_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0109",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2365,
+   "move_id": "44a801e807b0ff80818366fd612439ecb61ba2a0e5a86798d04a3e9d854ec8be",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "layer1|R1|P-base"
+   ]
+  },
+  {
+   "item": "G0110",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 437,
+   "move_id": "69b85156bb92f1bc7a4b887d99f4a2b6427bd2129c68c0c676c118de6505a737",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0111",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 6327,
+   "move_id": "2f48443d6644bfefb5eaaa1499f6ac1fe0f768ea65d2153ea158344737c5001c",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0112",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 474,
+   "move_id": "c2bb2406591455669b179c949e38314de126086b1a7edce58b0c62efcbdf8dd0",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0113",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 948,
+   "move_id": "5bd1f287fb17b8e11cf63fdf3b5d6e619073b328258fcd99d19b9c0508529f70",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "before_head",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0114",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 17123,
+   "move_id": "d52d6cdd125cbdbde3b322cce3941fad14fcffefa2bc13abf730796862774145",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0115",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 280,
+   "move_id": "ecbb85f44947862f9c53458dc7f0032ea4a4c4005492043b2f223df9a292b1ad",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0116",
+   "corpus": "sberquad_train_free",
+   "origin": "space",
+   "input_index": 4319,
+   "move_id": "3ae0e4efd764635d56cf8e9841f8792e61fefe62250e3b8088fb07d2589e1324",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0117",
+   "corpus": "xquad_ru",
+   "origin": "space",
+   "input_index": 89,
+   "move_id": "d5d93c7ab9d64d18dfa09b29233f9a2d0bf826a39293bf974af637d331268a53",
+   "stratum": "focus_neighbor",
+   "codes": {
+    "focus": [
+     "focus_neighbor"
+    ],
+    "boundaries": []
+   },
+   "family": "place_group_move",
+   "position": "before_head",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0118",
+   "corpus": "sberquad_train_free",
+   "origin": "nir2",
+   "input_index": 10180,
+   "move_id": "472ea329be5a36bcf70d440206afd3080d275b7dd9bb2590a65d1ff3446a81f9",
+   "stratum": "case_ambiguity",
+   "codes": {
+    "focus": [
+     "case_ambiguity"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "clause_start",
+   "sources": [
+    "s2_allow"
+   ]
+  },
+  {
+   "item": "G0119",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 1262,
+   "move_id": "1fe4464bd625f88725442f008658a490e814d3be7f35d90c2e5f43daf42ddbce",
+   "stratum": "initial_conjunction_particle",
+   "codes": {
+    "focus": [
+     "initial_conjunction_particle"
+    ],
+    "boundaries": []
+   },
+   "family": "argument_group_move",
+   "position": "sentence_start",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict"
+   ]
+  },
+  {
+   "item": "G0120",
+   "corpus": "sberquad_val_eval",
+   "origin": "space",
+   "input_index": 2110,
+   "move_id": "1b481b9dd30b2c73aead1ba4011f01310caf9c78ea6c0f9b44675e963a5d562b",
+   "stratum": "local_start",
+   "codes": {
+    "focus": [],
+    "boundaries": [
+     "local_start"
+    ]
+   },
+   "family": "time_group_move",
+   "position": "before_predicate_block",
+   "sources": [
+    "layer1|R1|P-base",
+    "layer1|R1|P-strict",
+    "s2_allow"
+   ]
+  }
+ ]
+}

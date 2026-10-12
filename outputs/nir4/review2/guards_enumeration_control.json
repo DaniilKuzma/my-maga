@@ -1,0 +1,48 @@
+{
+ "schema": "review2_guards_enumeration_control",
+ "task": "Второе ревью, Задача 12",
+ "definitions": "research/second_review_definitions.md (п), уточнение",
+ "seed": "review2-guards-control",
+ "per_corpus": 70,
+ "seconds": 5.4,
+ "corpora": {
+  "sberquad_val_eval": {
+   "questions": 70,
+   "stored": 830,
+   "again": 830,
+   "matched": 830,
+   "only_stored": 0,
+   "only_again": 0,
+   "text_exact": 807,
+   "decision_differs": 3,
+   "codes_differ": 23,
+   "text_case": 23
+  },
+  "xquad_ru": {
+   "questions": 70,
+   "stored": 1121,
+   "again": 1121,
+   "matched": 1121,
+   "only_stored": 0,
+   "only_again": 0,
+   "text_exact": 1099,
+   "decision_differs": 4,
+   "codes_differ": 22,
+   "text_case": 22
+  },
+  "sberquad_train_free": {
+   "questions": 70,
+   "stored": 850,
+   "again": 850,
+   "matched": 850,
+   "only_stored": 0,
+   "only_again": 0,
+   "text_exact": 832,
+   "decision_differs": 0,
+   "codes_differ": 18,
+   "text_case": 18
+  }
+ },
+ "other_differences": {},
+ "equal_up_to_case": true
+}

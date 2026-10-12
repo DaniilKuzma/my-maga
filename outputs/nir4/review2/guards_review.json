@@ -1,0 +1,286 @@
+{
+ "schema": "review2_guards_review",
+ "task": "Второе ревью, Задача 12",
+ "independent": false,
+ "definitions": "research/second_review_definitions.md (п)",
+ "key_sha256": "3ce6174e0aa809c11dd9a004a3b1cb7dbdfe625506a7792f932a6a4bf365c892",
+ "labels_sha256": "4f488d90f70eb7163a2f742e4a0512f3b790733cc9e77c5080005113310a7b54",
+ "all": {
+  "items": 120,
+  "labels": {
+   "ambiguous": 1,
+   "defective_move": 51,
+   "sound": 68
+  },
+  "defective": 51,
+  "share": 0.425,
+  "wilson95": [
+   0.3402,
+   0.5144
+  ],
+  "ambiguous_as_defective": 0.4333
+ },
+ "by_code": {
+  "focus_neighbor": {
+   "items": 24,
+   "labels": {
+    "defective_move": 7,
+    "sound": 17
+   },
+   "defective": 7,
+   "share": 0.2917,
+   "wilson95": [
+    0.1491,
+    0.4917
+   ],
+   "ambiguous_as_defective": 0.2917
+  },
+  "negation_scope": {
+   "items": 11,
+   "labels": {
+    "sound": 11
+   },
+   "defective": 0,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.2588
+   ],
+   "ambiguous_as_defective": 0.0
+  },
+  "case_ambiguity": {
+   "items": 23,
+   "labels": {
+    "ambiguous": 1,
+    "defective_move": 9,
+    "sound": 13
+   },
+   "defective": 9,
+   "share": 0.3913,
+   "wilson95": [
+    0.2216,
+    0.5921
+   ],
+   "ambiguous_as_defective": 0.4348
+  },
+  "initial_conjunction_particle": {
+   "items": 23,
+   "labels": {
+    "defective_move": 23
+   },
+   "defective": 23,
+   "share": 1.0,
+   "wilson95": [
+    0.8569,
+    1.0
+   ],
+   "ambiguous_as_defective": 1.0
+  },
+  "local_start": {
+   "items": 23,
+   "labels": {
+    "defective_move": 3,
+    "sound": 20
+   },
+   "defective": 3,
+   "share": 0.1304,
+   "wilson95": [
+    0.0454,
+    0.3213
+   ],
+   "ambiguous_as_defective": 0.1304
+  },
+  "inside_quotes": {
+   "items": 5,
+   "labels": {
+    "defective_move": 5
+   },
+   "defective": 5,
+   "share": 1.0,
+   "wilson95": [
+    0.5655,
+    1.0
+   ],
+   "ambiguous_as_defective": 1.0
+  },
+  "double_comma": {
+   "items": 8,
+   "labels": {
+    "defective_move": 1,
+    "sound": 7
+   },
+   "defective": 1,
+   "share": 0.125,
+   "wilson95": [
+    0.0224,
+    0.4709
+   ],
+   "ambiguous_as_defective": 0.125
+  },
+  "source_comma": {
+   "items": 4,
+   "labels": {
+    "defective_move": 4
+   },
+   "defective": 4,
+   "share": 1.0,
+   "wilson95": [
+    0.5101,
+    1.0
+   ],
+   "ambiguous_as_defective": 1.0
+  }
+ },
+ "by_stratum": {
+  "case_ambiguity": {
+   "items": 23,
+   "labels": {
+    "ambiguous": 1,
+    "defective_move": 9,
+    "sound": 13
+   },
+   "defective": 9,
+   "share": 0.3913,
+   "wilson95": [
+    0.2216,
+    0.5921
+   ],
+   "ambiguous_as_defective": 0.4348
+  },
+  "double_comma": {
+   "items": 8,
+   "labels": {
+    "defective_move": 1,
+    "sound": 7
+   },
+   "defective": 1,
+   "share": 0.125,
+   "wilson95": [
+    0.0224,
+    0.4709
+   ],
+   "ambiguous_as_defective": 0.125
+  },
+  "focus_neighbor": {
+   "items": 23,
+   "labels": {
+    "defective_move": 6,
+    "sound": 17
+   },
+   "defective": 6,
+   "share": 0.2609,
+   "wilson95": [
+    0.1255,
+    0.4647
+   ],
+   "ambiguous_as_defective": 0.2609
+  },
+  "initial_conjunction_particle": {
+   "items": 23,
+   "labels": {
+    "defective_move": 23
+   },
+   "defective": 23,
+   "share": 1.0,
+   "wilson95": [
+    0.8569,
+    1.0
+   ],
+   "ambiguous_as_defective": 1.0
+  },
+  "inside_quotes": {
+   "items": 5,
+   "labels": {
+    "defective_move": 5
+   },
+   "defective": 5,
+   "share": 1.0,
+   "wilson95": [
+    0.5655,
+    1.0
+   ],
+   "ambiguous_as_defective": 1.0
+  },
+  "local_start": {
+   "items": 23,
+   "labels": {
+    "defective_move": 3,
+    "sound": 20
+   },
+   "defective": 3,
+   "share": 0.1304,
+   "wilson95": [
+    0.0454,
+    0.3213
+   ],
+   "ambiguous_as_defective": 0.1304
+  },
+  "negation_scope": {
+   "items": 11,
+   "labels": {
+    "sound": 11
+   },
+   "defective": 0,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.2588
+   ],
+   "ambiguous_as_defective": 0.0
+  },
+  "source_comma": {
+   "items": 4,
+   "labels": {
+    "defective_move": 4
+   },
+   "defective": 4,
+   "share": 1.0,
+   "wilson95": [
+    0.5101,
+    1.0
+   ],
+   "ambiguous_as_defective": 1.0
+  }
+ },
+ "by_guard": {
+  "focus": {
+   "items": 80,
+   "labels": {
+    "ambiguous": 1,
+    "defective_move": 38,
+    "sound": 41
+   },
+   "defective": 38,
+   "share": 0.475,
+   "wilson95": [
+    0.3692,
+    0.583
+   ],
+   "ambiguous_as_defective": 0.4875
+  },
+  "boundaries": {
+   "items": 40,
+   "labels": {
+    "defective_move": 13,
+    "sound": 27
+   },
+   "defective": 13,
+   "share": 0.325,
+   "wilson95": [
+    0.2008,
+    0.4798
+   ],
+   "ambiguous_as_defective": 0.325
+  }
+ },
+ "distinct_texts": {
+  "texts": 100,
+  "defective": 38,
+  "share": 0.38,
+  "wilson95": [
+   0.291,
+   0.4779
+  ]
+ },
+ "note": "descriptive: the share among the chosen flagged moves (round-robin by code), not an estimate over the whole population; the labels are the assistant's"
+}

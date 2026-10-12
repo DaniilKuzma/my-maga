@@ -693,5 +693,96 @@ class DetectorsUnchangedTest(unittest.TestCase):
         path = review2.DETECTORS_UNCHANGED.relative_to(ROOT).as_posix()
         self.assertEqual(entry["files_sha256"], {path: digest(review2.DETECTORS_UNCHANGED.read_bytes())})
 
+
+class GuardsScanTest(unittest.TestCase):
+    """Задача 12 (definitions (п) and its two clarifications): the guards on the saved data, the review of the flagged
+    moves, the acceptance of detector A read again (method.md §18.6)."""
+
+    def test_round_robin_strata(self):
+        def entry(focus=(), boundaries=()):
+            return {"codes": {"focus": list(focus), "boundaries": list(boundaries)}}
+        population = {("c", "space", i, f"m{i}"): entry(["focus_neighbor"]) for i in range(5)}
+        population[("c", "space", 9, "m9")] = entry(["focus_neighbor"], ["local_start"])
+        population[("c", "space", 8, "m8")] = entry([], ["local_start"])
+        with mock.patch.object(review2, "REVIEW_LIMIT", 4):
+            chosen, stratum = review2.review_strata(population)
+        self.assertEqual(len(chosen), 4)
+        self.assertEqual(len(set(chosen)), 4)
+        self.assertEqual(set(stratum.values()), {"focus_neighbor", "local_start"})
+        self.assertEqual(sum(1 for v in stratum.values() if v == "local_start"), 2)
+
+    def test_wilson(self):
+        self.assertIsNone(review2.wilson(0, 0))
+        low, high = review2.wilson(51, 120)
+        self.assertTrue(low < 51 / 120 < high)
+
+    def test_text_match(self):
+        self.assertEqual(review2.text_match("Абв где.", "Абв где."), "exact")
+        self.assertEqual(review2.text_match("Абв где.", "абв где."), "case")
+        self.assertEqual(review2.text_match("Абв где.", "Абв ге."), "other")
+
+    def test_the_control(self):
+        document = load(review2.CONTROL)
+        self.assertTrue(document["equal_up_to_case"])
+        for corpus in review2.GUARD_CORPORA:
+            part = document["corpora"][corpus]
+            self.assertEqual(part["questions"], review2.CONTROL_PER_CORPUS)
+            self.assertEqual((part["only_stored"], part["only_again"]), (0, 0))
+        entry = review2.last_entry("guards_enumeration_control")
+        path = review2.CONTROL.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["key"], "guards_enumeration_control-2")
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.CONTROL.read_bytes())})
+
+    def test_the_scan(self):
+        document = load(review2.GUARDS_SCAN)
+        for corpus, part in document["s2_allow"].items():
+            self.assertLessEqual(part["not_matched_or_other_share"], 0.01, corpus)
+        self.assertEqual(document["checks"]["strong_total"], 0)
+        e = document["checks"]["e_13005"]
+        self.assertEqual(e["allow_tests"], 6)
+        self.assertGreater(e["boundaries"], 0)
+        for part in document["chains"].values():
+            self.assertEqual(part["not_derived"], 0)
+        self.assertEqual(document["chains"]["nir3|confirmed"]["states"], 517)
+        entry = review2.last_entry("guards_scan")
+        self.assertIsNotNone(entry, "not registered")
+        path = review2.GUARDS_SCAN.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.GUARDS_SCAN.read_bytes())})
+
+    def test_the_review(self):
+        directory = review2.GUARDS_REVIEW
+        key = load(directory / "key.json")
+        self.assertEqual(len(key["items"]), review2.REVIEW_LIMIT)
+        self.assertEqual(digest((directory / "packet.jsonl").read_text(encoding="utf-8")), key["packet_sha256"])
+        fields = {"item", "question", "gold_before", "gold_after", "answer_sentence_before", "answer_sentence_after",
+                  "steps", "context_before", "context_after", "answers_before", "answers_after", "moved_before",
+                  "moved_after"}
+        for line in (directory / "packet.jsonl").read_text(encoding="utf-8").splitlines():
+            self.assertEqual(set(json.loads(line)), fields)  # hidden: no codes, corpus, question number
+        labels = [json.loads(line) for line in (directory / "labels.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([l["item"] for l in labels], [i["item"] for i in key["items"]])
+        self.assertTrue(all(l["reviewer"] == "assistant" and l["independent"] is False for l in labels))
+        document = load(review2.GUARDS_READING)
+        self.assertFalse(document["independent"])
+        self.assertEqual(document["all"]["items"], review2.REVIEW_LIMIT)
+        self.assertEqual(document["labels_sha256"], digest((directory / "labels.jsonl").read_bytes()))
+        entry = review2.last_entry("guards_review")
+        self.assertIsNotNone(entry, "not registered")
+        self.assertEqual(entry["files_sha256"][review2.GUARDS_READING.relative_to(ROOT).as_posix()],
+                         digest(review2.GUARDS_READING.read_bytes()))
+
+    def test_detector_a(self):
+        document = load(review2.DETECTOR_A)
+        half = document["flagged_half"]
+        self.assertLessEqual(half["now"], half["former"])
+        self.assertEqual(half["left_families"], {"argument_group_move": half["former"] - half["now"]})
+        self.assertFalse(document["now"]["accepted"])
+        self.assertLess(document["now"]["main"]["flagged"]["share"], 0.5)
+        self.assertEqual(document["code"], {"nir4/detectors/predicate_attachment.py": digest(
+            (ROOT / "nir4/detectors/predicate_attachment.py").read_bytes())})
+        entry = review2.last_entry("detector_a_definition")
+        path = review2.DETECTOR_A.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.DETECTOR_A.read_bytes())})
+
 if __name__ == "__main__":
     unittest.main()
