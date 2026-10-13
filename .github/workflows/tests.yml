@@ -1,0 +1,43 @@
+# Тесты проекта на Linux (второе ревью, Задача 21; решение пользователя 13.10.2026).
+# Пять verify и восемь проверок целостности здесь не запускаются: им нужны .cache/ (веса моделей, кэши разборов,
+# выгрузки корпусов) и Python 3.12.1 замороженной проверки окружения (TESTING.md). Тесты, которым нужен внешний
+# файл, пропускаются через tests/needs.py; падений быть не должно.
+name: tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # тесты сверяют файлы с тегами nir1-frozen и nir3-frozen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-lock.txt
+            requirements-qa.txt
+            requirements-web.txt
+      - name: Зависимости
+        run: |
+          python -m pip install -r requirements-lock.txt
+          python -m pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -v -e '^torch==' -e '^--extra-index-url' requirements-qa.txt > "$RUNNER_TEMP/requirements-qa-cpu.txt"
+          python -m pip install -c requirements-lock.txt -r "$RUNNER_TEMP/requirements-qa-cpu.txt"
+          python -m pip install -r requirements-web.txt -c requirements-lock.txt -c "$RUNNER_TEMP/requirements-qa-cpu.txt"
+          python -m pip check
+      - name: Тесты
+        run: python -m unittest discover -s tests
