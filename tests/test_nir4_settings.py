@@ -196,7 +196,8 @@ class ContractTest(unittest.TestCase):
         text = nir4.DOCUMENT.read_text(encoding="utf8").split("### 4.2.")[1].split("### 4.3.")[0]
         table = re.findall(r"^\| `([a-z_]+)` \|", text, flags=re.M)
         self.assertEqual(table, list(settings.FIELDS))
-        self.assertEqual(set(settings.FIELDS) - set(settings.DEFAULTS), {"schema", "name", "model", "corpus"})
+        self.assertEqual(set(settings.FIELDS) - set(settings.DEFAULTS),
+                         {"schema", "name", "model", "corpus", *settings.OPTIONAL})  # optional: second review, Задача 17
         for field, facts in settings.FIELDS.items():
             self.assertIn("help", facts)
             self.assertEqual(facts.get("default"), settings.DEFAULTS.get(field))

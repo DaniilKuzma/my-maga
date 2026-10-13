@@ -11,6 +11,16 @@ Admission (NIR-2 §6.9, §9.1; protocol of NIR-3 §3): SberQuAD validation (dev 
 record, XQuAD by `xquad_metrics`, E_A for the five models of the NIR-3 protocol; the demonstration corpus for every
 model. The stub is admitted to the demonstration corpus and the dev part only: it never reads the evaluation corpora.
 
+Out of the protocol (second review, finding 11; PLAN_SECOND_REVIEW.md, Задача 17): a model of the user (settings
+`custom_model`: a Hugging Face id, a pinned commit, abstains) and a corpus of the user (settings `corpus_file`: JSONL rows
+of the project or a SQuAD JSON). The model is downloaded once at its commit into .cache/nir4_models/custom/<hf_id>@<rev12>
+(the same files already under .cache are copied, not downloaded), its record nir4_model.json there holds the SHA-256 of
+its files; a fast tokenizer and an AutoModelForQuestionAnswering are required; the readers are the adapters of NIR-2 and
+NIR-3 unchanged. The corpus is brought to the rows of the project in .cache/nir4_corpora/<sha16>.jsonl (sha16 — of the
+file given). Their names in normalized settings are custom__<hf_id with __>@<rev12> and custom__<sha16>. Such a run is
+out of the protocol: its familiarity with the corpus is not checked (out_of_protocol), and a model of the user reads the
+evaluation corpora only with that mark.
+
 The stub is the fake model of tests/test_nir3_search.py made a registry model: it answers the first reference, except
 an empty answer on a context that is not a context of the corpus and whose SHA-256 ends in 0–3 (a quarter of the
 changed contexts); the margin of its signal is a function of the context hash. No weights, no randomness.
@@ -19,6 +29,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
+import shutil
 
 from nir2 import models
 from scripts.audit_sberquad import canonical, digest
@@ -75,6 +87,20 @@ CORPORA = {
 }
 
 
+CUSTOM = "custom"  # the value of `model` or `corpus` in a settings file for a model or a corpus of the user
+CUSTOM_PREFIX = "custom__"
+CUSTOM_CACHE = NEW_CACHE / "custom"
+CUSTOM_RECORD = "nir4_model.json"
+CUSTOM_CORPORA = ROOT / ".cache/nir4_corpora"
+HF_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,95}/[A-Za-z0-9][A-Za-z0-9._-]{0,95}")
+REVISION = re.compile(r"[0-9a-f]{40}")
+# the files a model for extractive QA needs (weights in safetensors, else in pytorch_model*.bin)
+CUSTOM_FILES = re.compile(r"(config\.json|tokenizer\.json|tokenizer_config\.json|special_tokens_map\.json|"
+                          r"added_tokens\.json|vocab\.txt|vocab\.json|merges\.txt|sentencepiece\.bpe\.model|"
+                          r"spiece\.model|README\.md)")
+OUT_OF_PROTOCOL = "вне протокола: знакомство модели с корпусом не проверено"
+
+
 class RegistryError(ValueError):
     pass
 
@@ -88,6 +114,8 @@ def model_names():
 def origin(name):
     if name == STUB:
         return "stub"
+    if isinstance(name, str) and name.startswith(CUSTOM_PREFIX):
+        return "custom"
     if name in models.MODELS:
         return "nir2"
     if name in models.TRAINED:
@@ -105,6 +133,8 @@ def record_path(name):
         return None
     if kind == "nir4":
         return NEW_RECORDS / name / "model.json"
+    if kind == "custom":
+        return custom_dir(name) / CUSTOM_RECORD
     return COPY_RECORDS / name / "model.json" if name in COPIES else models.record_path(name)
 
 
@@ -113,6 +143,8 @@ def record(name):
     if path is None:
         return None
     if not path.exists():
+        if origin(name) == "custom":
+            raise RegistryError(f"своя модель {name} не загружена: python scripts/nir4.py model <файл настроек>")
         raise RegistryError(f"нет записи модели {name}: {path.relative_to(ROOT).as_posix()}")
     return json.loads(path.read_text(encoding="utf8"))
 
@@ -122,9 +154,14 @@ def needs_gpu(name):
 
 
 def admitted(name, corpus):
-    """(admitted, reason) of the model on the corpus."""
+    """(admitted, reason) of the model on the corpus. A model or a corpus of the user is admitted out of the protocol
+    (second review, Задача 17): a model of the user reads every corpus, the evaluation ones with that mark."""
+    if is_custom_corpus(corpus):
+        return True, f"свой корпус — {OUT_OF_PROTOCOL}"
     if corpus not in CORPORA:
         raise RegistryError(f"неизвестный корпус {corpus!r}; есть: {', '.join(CORPORA)}")
+    if origin(name) == "custom":
+        return True, f"своя модель — {OUT_OF_PROTOCOL}"
     if origin(name) == "stub":
         if corpus in STUB_CORPORA:
             return True, "подставная модель: демонстрационный корпус и dev"
@@ -143,7 +180,7 @@ def admitted(name, corpus):
 
 def excluded_contexts(name, corpus):
     """SHA-256 of the contexts of the corpus the model is not run on (the rule of scripts/nir3_eval.py)."""
-    if origin(name) == "stub":
+    if origin(name) in ("stub", "custom"):
         return set()
     excluded = set(record(name)["excluded_contexts"].get(corpus, []))
     if name == "mbert_tydiqa" and corpus == "sberquad_train_free":
@@ -237,6 +274,8 @@ def make_reader(name, reader="nir3", device="cuda", rows=()):
         return StubReader(rows)
     if origin(name) == "nir4":
         return new_reader(name, reader, device)
+    if origin(name) == "custom":
+        return new_reader(name, reader, device, custom_dir(name))
     if origin(name) == "nir3_copy":
         from scripts import nir3_ctrl_seeds
         nir3_ctrl_seeds.register()  # the copies in the registry of nir2/models.py for this process, as in NIR-3
@@ -253,10 +292,10 @@ def new_dir(name):
     return NEW_CACHE / f"{spec['hf_id'].replace('/', '__')}@{spec['revision'][:12]}"
 
 
-def new_files_changed(name):
+def new_files_changed(name, directory=None):
     """The files of the new model whose SHA-256 differs from its record (a missing file counts as changed)."""
     recorded = record(name)["files"]
-    directory = new_dir(name)
+    directory = directory or new_dir(name)
     return [f for f, facts in recorded.items()
             if not (directory / f).exists() or digest((directory / f).read_bytes()) != facts["sha256"]]
 
@@ -289,20 +328,22 @@ def download(name):
     return document
 
 
-def load_new(reader, name, device):
-    """nir2.models.Reader.__init__ for the new model: the files checked against its record, the spec and the directory
-    of this registry. The adapters and their settings are those of NIR-2 and NIR-3 unchanged."""
+def load_new(reader, name, device, directory=None):
+    """nir2.models.Reader.__init__ for the new model (or a model of the user in `directory`): the files checked against
+    its record, the spec and the directory of this registry. The adapters and their settings are those of NIR-2 and
+    NIR-3 unchanged."""
     import torch
     from transformers import AutoModelForQuestionAnswering, AutoTokenizer
-    changed = new_files_changed(name)
+    changed = new_files_changed(name, directory)
     if changed:
-        raise RegistryError(f"{name}: файлы модели изменены или отсутствуют: {changed} "
-                            "(python scripts/nir4_protocol.py model --download)")
+        bring = "python scripts/nir4.py model <файл настроек>" if directory else \
+            "python scripts/nir4_protocol.py model --download"
+        raise RegistryError(f"{name}: файлы модели изменены или отсутствуют: {changed} ({bring})")
     reader.name, reader.spec, reader.torch = name, record(name), torch
     reader.device = models.pick_device(device)
     torch.backends.cuda.matmul.allow_tf32 = models.SETTINGS["tf32"]
     torch.backends.cudnn.allow_tf32 = models.SETTINGS["tf32"]
-    directory = new_dir(name)
+    directory = directory or new_dir(name)
     reader.tokenizer = AutoTokenizer.from_pretrained(directory)
     if not reader.tokenizer.is_fast:
         raise RegistryError(f"{name}: для смещений символов нужен быстрый токенизатор")
@@ -311,17 +352,18 @@ def load_new(reader, name, device):
     reader.batch = models.BATCH_WINDOWS[reader.device]
 
 
-def new_reader(name, reader="nir3", device="cuda"):
-    """The reader of the new model: the adapter of NIR-3 (or of NIR-2) on its own files."""
+def new_reader(name, reader="nir3", device="cuda", directory=None):
+    """The reader of the new model (or of a model of the user in `directory`): the adapter of NIR-3 (or of NIR-2) on its
+    own files."""
     from nir3 import adapter
 
     class Nir3Reader(adapter.Reader):
         def __init__(self, name, device="cuda"):
-            load_new(self, name, device)
+            load_new(self, name, device, directory)
 
     class Nir2Reader(models.Reader):
         def __init__(self, name, device="cuda"):
-            load_new(self, name, device)
+            load_new(self, name, device, directory)
 
     return (Nir3Reader if reader == "nir3" else Nir2Reader)(name, device)
 
@@ -379,17 +421,226 @@ class StubReader:
         return [self.answer(context, self.located(context, question)) for context, question in pairs]
 
 
+# ---- a model of the user (second review, Задача 17) ---------------------------------------------------------
+
+def custom_name(spec):
+    """The name of a model of the user in normalized settings (usable in paths)."""
+    return f"{CUSTOM_PREFIX}{spec['hf_id'].replace('/', '__')}@{spec['revision'][:12]}"
+
+
+def custom_dir(name):
+    return CUSTOM_CACHE / name[len(CUSTOM_PREFIX):]
+
+
+def custom_problems(spec):
+    """The problems of a settings value `custom_model` ({hf_id, revision, abstains})."""
+    if not isinstance(spec, dict):
+        return [f"значение {json.dumps(spec, ensure_ascii=False)} — нужен объект с полями hf_id, revision, abstains"]
+    problems = [f"неизвестное поле `custom_model.{k}`" for k in spec if k not in ("hf_id", "revision", "abstains")]
+    if not (isinstance(spec.get("hf_id"), str) and HF_ID.fullmatch(spec["hf_id"])):
+        problems.append("поле `custom_model.hf_id`: нужен идентификатор Hugging Face вида «владелец/модель»")
+    if not (isinstance(spec.get("revision"), str) and REVISION.fullmatch(spec["revision"])):
+        problems.append("поле `custom_model.revision`: нужен коммит — 40 строчных шестнадцатеричных знаков")
+    if not isinstance(spec.get("abstains"), bool):
+        problems.append("поле `custom_model.abstains`: true (модель SQuAD 2.0 может не отвечать) или false")
+    return problems
+
+
+def local_copy(spec, file):
+    """The same file of the same commit already under .cache (the models of NIR-2 and semester 4), or None."""
+    folder = f"{spec['hf_id'].replace('/', '__')}@{spec['revision'][:12]}"
+    for base in (models.CACHE, NEW_CACHE):
+        path = base / folder / file
+        if path.is_file():
+            return path
+    return None
+
+
+def prepare_model(spec, fetch=None, listing=None):
+    """The record of a model of the user, downloaded once at its commit (second review, Задача 17): the files a QA
+    model needs, copied from .cache when they are there, else from Hugging Face; config.json must name an
+    architecture ...ForQuestionAnswering and the tokenizer must be fast. A record with other files or another
+    `abstains` is refused. fetch(hf_id, file, revision, directory) and listing(hf_id, revision) — for tests."""
+    problems = custom_problems(spec)
+    if problems:
+        raise RegistryError("; ".join(problems))
+    name = custom_name(spec)
+    directory = custom_dir(name)
+    path = directory / CUSTOM_RECORD
+    if path.exists():
+        found = json.loads(path.read_text(encoding="utf8"))
+        if found["revision"] != spec["revision"] or found["abstains"] != spec["abstains"]:
+            raise RegistryError(f"{name}: запись модели с другой ревизией или abstains — {path}")
+        changed = new_files_changed(name, directory)
+        if changed:
+            raise RegistryError(f"{name}: файлы модели изменены после загрузки: {changed}")
+        return found
+    if listing is None:
+        from huggingface_hub import HfApi
+        listing = lambda hf_id, revision: HfApi().list_repo_files(hf_id, revision=revision)  # noqa: E731
+    if fetch is None:
+        from huggingface_hub import hf_hub_download
+        fetch = lambda hf_id, file, revision, folder: hf_hub_download(hf_id, file, revision=revision,  # noqa: E731
+                                                                      local_dir=folder)
+    available = list(listing(spec["hf_id"], spec["revision"]))
+    weights = [f for f in available if f.endswith(".safetensors") or f == "model.safetensors.index.json"]
+    if not weights:
+        weights = [f for f in available if re.fullmatch(r"pytorch_model.*\.bin(\.index\.json)?", f)]
+    files = sorted({f for f in available if CUSTOM_FILES.fullmatch(f)} | set(weights))
+    if "config.json" not in files or not weights:
+        raise RegistryError(f"{spec['hf_id']}@{spec['revision'][:12]}: нет config.json или весов модели")
+    directory.mkdir(parents=True, exist_ok=True)
+    copied = []
+    for file in files:
+        source = local_copy(spec, file)
+        if source is not None:
+            (directory / file).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, directory / file)
+            copied.append(file)
+        else:
+            fetch(spec["hf_id"], file, spec["revision"], directory)
+    config = json.loads((directory / "config.json").read_text(encoding="utf8"))
+    architectures = config.get("architectures") or []
+    if not any(str(a).endswith("ForQuestionAnswering") for a in architectures):
+        raise RegistryError(f"{spec['hf_id']}: поддерживается только AutoModelForQuestionAnswering, а в config.json "
+                            f"архитектуры {architectures}")
+    from transformers import AutoTokenizer
+    if not AutoTokenizer.from_pretrained(directory).is_fast:
+        raise RegistryError(f"{spec['hf_id']}: для смещений символов нужен быстрый токенизатор")
+    hashes = {f: {"sha256": digest((directory / f).read_bytes()), "bytes": (directory / f).stat().st_size}
+              for f in files}
+    document = {"schema": "nir4_custom_model", "name": name, "registry": "custom", "hf_id": spec["hf_id"],
+                "revision": spec["revision"], "abstains": spec["abstains"], "architectures": architectures,
+                "files": hashes, "copied_from_cache": copied, "excluded_contexts": {}, "sberquad_metrics": None,
+                "xquad_metrics": None, "license": "не проверялась (своя модель пользователя)",
+                "out_of_protocol": OUT_OF_PROTOCOL, "settings": models.SETTINGS,
+                "settings_sha256": models.settings_sha256(),
+                "url": f"https://huggingface.co/{spec['hf_id']}/tree/{spec['revision']}", "packages": models.packages()}
+    path.write_bytes((json.dumps(document, ensure_ascii=False, indent=1) + "\n").encode("utf8"))
+    return document
+
+
+# ---- a corpus of the user (second review, Задача 17) --------------------------------------------------------
+
+def is_custom_corpus(corpus):
+    return isinstance(corpus, str) and corpus.startswith(CUSTOM_PREFIX)
+
+
+def corpus_rows(data):
+    """The rows of the project (id, context, question, answers {text, answer_start}) of a corpus file: JSONL of such
+    rows (kept as they are), or a SQuAD JSON (data → paragraphs → qas → rows with the title of the article; questions
+    without an answer are left out and counted)."""
+    text = data.decode("utf-8-sig")
+    rows, dropped = [], 0
+    try:
+        document = json.loads(text)
+    except ValueError:
+        document = None  # JSONL of several lines
+    if isinstance(document, dict) and isinstance(document.get("data"), list):
+        for article in document["data"]:
+            for paragraph in article.get("paragraphs", []):
+                for qa in paragraph.get("qas", []):
+                    answers = [a for a in qa.get("answers", []) if a.get("text")]
+                    if not answers:
+                        dropped += 1
+                        continue
+                    rows.append({"id": str(qa.get("id", len(rows))), "title": article.get("title", ""),
+                                 "context": paragraph["context"],
+                                 "question": qa["question"],
+                                 "answers": {"text": [a["text"] for a in answers],
+                                             "answer_start": [a["answer_start"] for a in answers]}})
+        return rows, "squad_json", dropped
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.strip():
+            row = json.loads(line)
+            if not all(k in row for k in ("context", "question", "answers")):
+                raise RegistryError(f"строка {number}: нужны поля context, question, answers")
+            rows.append(row)  # rows of the project are kept as they are
+    return rows, "jsonl", dropped
+
+
+def check_rows(rows):
+    """The input contract of the generator (nir1/generator.py::input_schema_ok) for every row; the number of answers
+    whose start does not point at their text (as in SberQuAD: the generator itself refuses such a question)."""
+    if not rows:
+        raise RegistryError("в корпусе нет ни одного вопроса с ответом")
+    from nir1.generator import input_schema_ok
+    misaligned = 0
+    for row in rows:
+        if not input_schema_ok(row):
+            raise RegistryError(f"вопрос {row['id']}: нужны непустые context и question, answers.text — строки, "
+                                "answers.answer_start — целые, поровну и не меньше одного")
+        misaligned += sum(row["context"][s:s + len(t)] != t
+                          for t, s in zip(row["answers"]["text"], row["answers"]["answer_start"]))
+    return misaligned
+
+
+def prepare_corpus(path_text):
+    """(name, facts) of a corpus file of the user: it is read, checked and written as rows of the project to
+    .cache/nir4_corpora/<sha16>.jsonl with its facts <sha16>.json (once: the same file gives the same name)."""
+    source = ROOT / path_text
+    try:
+        data = source.read_bytes()
+    except OSError as error:
+        raise RegistryError(f"файл корпуса не читается: {error}") from None
+    sha = digest(data)
+    name = f"{CUSTOM_PREFIX}{sha[:16]}"
+    facts_path = CUSTOM_CORPORA / f"{sha[:16]}.json"
+    if facts_path.exists():
+        facts = json.loads(facts_path.read_text(encoding="utf8"))
+        if facts["source_sha256"] == sha and (ROOT / facts["file"]).exists():
+            return name, facts
+    try:
+        rows, kind, dropped = corpus_rows(data)
+    except (ValueError, KeyError, TypeError) as error:
+        raise RegistryError(f"файл корпуса не разбирается как строки JSONL проекта или SQuAD JSON: {error}") from None
+    misaligned = check_rows(rows)
+    out = CUSTOM_CORPORA / f"{sha[:16]}.jsonl"
+    CUSTOM_CORPORA.mkdir(parents=True, exist_ok=True)
+    out.write_bytes("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows).encode("utf8"))
+    facts = {"schema": "nir4_custom_corpus", "name": name, "source": path_text, "source_sha256": sha, "format": kind,
+             "file": out.relative_to(ROOT).as_posix(), "sha256": digest(out.read_bytes()), "questions": len(rows),
+             "contexts": len({r["context"] for r in rows}), "dropped_without_answer": dropped,
+             "answers_misaligned": misaligned, "role": "custom",
+             "evaluation": False, "out_of_protocol": OUT_OF_PROTOCOL}
+    facts_path.write_bytes((json.dumps(facts, ensure_ascii=False, indent=1) + "\n").encode("utf8"))
+    return name, facts
+
+
+def custom_corpus(corpus):
+    path = CUSTOM_CORPORA / f"{corpus[len(CUSTOM_PREFIX):]}.json"
+    if not path.exists():
+        raise RegistryError(f"свой корпус {corpus} не подготовлен: проверьте файл настроек (поле corpus_file)")
+    return json.loads(path.read_text(encoding="utf8"))
+
+
+def corpus_entry(corpus):
+    """The facts of a corpus (file, role, evaluation, ...): of CORPORA, or of a corpus of the user."""
+    if is_custom_corpus(corpus):
+        return custom_corpus(corpus)
+    if corpus not in CORPORA:
+        raise RegistryError(f"неизвестный корпус {corpus!r}; есть: {', '.join(CORPORA)}")
+    return CORPORA[corpus]
+
+
+def out_of_protocol(s):
+    """The mark of a run with a model or a corpus of the user, None for the others."""
+    if origin(s["model"]) == "custom" or is_custom_corpus(s["corpus"]):
+        return OUT_OF_PROTOCOL
+    return None
+
+
 # ---- corpora -----------------------------------------------------------------------------------------------
 
 def corpus_path(corpus):
-    if corpus not in CORPORA:
-        raise RegistryError(f"неизвестный корпус {corpus!r}; есть: {', '.join(CORPORA)}")
-    return ROOT / CORPORA[corpus]["file"]
+    return ROOT / corpus_entry(corpus)["file"]
 
 
 def expected_sha256(corpus):
     """The pinned SHA-256 of the corpus file: of the registry for the demonstration corpus, of the frozen part of the
-    NIR-3 manifest for the corpora of NIR-2 and NIR-3."""
+    NIR-3 manifest for the corpora of NIR-2 and NIR-3, of its facts for a corpus of the user."""
+    if is_custom_corpus(corpus):
+        return custom_corpus(corpus)["sha256"]
     if "sha256" in CORPORA[corpus]:
         return CORPORA[corpus]["sha256"]
     frozen = json.loads(NIR3_MANIFEST.read_text(encoding="utf8"))["frozen"]["data_sha256"]
@@ -400,7 +651,7 @@ def check_corpus(corpus):
     """The SHA-256 of the corpus file if it matches the pin; RegistryError otherwise."""
     path = corpus_path(corpus)
     if not path.exists():
-        raise RegistryError(f"нет файла корпуса {corpus}: {CORPORA[corpus]['file']}")
+        raise RegistryError(f"нет файла корпуса {corpus}: {corpus_entry(corpus)['file']}")
     actual = digest(path.read_bytes())
     if actual != expected_sha256(corpus):
         raise RegistryError(f"файл корпуса {corpus} изменён: SHA-256 {actual[:12]}… вместо "

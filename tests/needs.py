@@ -39,6 +39,8 @@ COMMANDS = {
     ".cache/parses/": "python scripts/nir3_spaces.py dev (parses of the dev part into the parse cache)",
     ".cache/qa_model/salti__": "python scripts/qa_pilot.py model (the model of the QA pilot, README.md)",
     ".cache/qa_model/": "python scripts/nir2_train.py train (GPU; the trained control model)",
+    ".cache/nir4_models/custom/": "python scripts/nir4.py model nir4/data/custom_demo_settings.json (a model of the "
+                                  "user: copied from .cache or downloaded at its commit; second review, Задача 17)",
     ".cache/nir4_models/": "python scripts/nir4_protocol.py model --download (the new model of semester 4)",
     ".cache/nir2_models/": "python scripts/nir2_models.py download",
     "outputs/main_experiment/": "python scripts/main_experiment.py run sberquad --task З18 and run xquad --task З19 "

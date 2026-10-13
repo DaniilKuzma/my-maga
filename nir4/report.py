@@ -53,7 +53,7 @@ def model_facts(name):
 
 
 def corpus_facts(s, generate):
-    corpus = registry.CORPORA[s["corpus"]]
+    corpus = registry.corpus_entry(s["corpus"])
     facts = {"name": s["corpus"], "file": corpus["file"], "sha256": registry.expected_sha256(s["corpus"]),
              "role": corpus["role"]}
     if "questions" in corpus:  # the corpora of the protocols: their counts, the texts are not read
@@ -129,7 +129,14 @@ def build(run):
             "timing": {"started_utc": started, "finished_utc": finished,
                        "seconds": round(sum(m["seconds"] for m in stages.values()), 2),
                        "by_stage": {name: m["seconds"] for name, m in stages.items()}},
-            "device": devices}
+            "device": devices, **protocol_mark(s)}
+
+
+def protocol_mark(s):
+    """{"protocol": false, "protocol_note": ...} for a run with a model or a corpus of the user (second review,
+    Задача 17); nothing for the others, so their report.json is the same as before."""
+    note = registry.out_of_protocol(s)
+    return {"protocol": False, "protocol_note": note} if note else {}
 
 
 # ---- report.md ---------------------------------------------------------------------------------------------
@@ -170,8 +177,11 @@ def plain(value):
 def render(document):
     s, model, corpus = document["settings"], document["model"], document["corpus"]
     sample = corpus["sample"]
-    out = [f"# Отчёт прогона `{document['run']['name']}`", "",
-           f"- Каталог: `{document['run']['output']}`; создан {document['created_utc']}.",
+    out = [f"# Отчёт прогона `{document['run']['name']}`", ""]
+    if document.get("protocol") is False:
+        out += [f"**{document['protocol_note'][0].upper() + document['protocol_note'][1:]}.** Своя модель или свой "
+                "корпус: числа этого прогона не входят в выводы протоколов НИР.", ""]
+    out += [f"- Каталог: `{document['run']['output']}`; создан {document['created_utc']}.",
            f"- Модель: `{model['name']}`" + (" (подставная, без GPU)" if model["stub"] else
                                              f", revision `{model['revision']}`" +
                                              (f", `{model['hf_id']}`" if model["hf_id"] else "")) + ".",

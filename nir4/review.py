@@ -443,7 +443,7 @@ def reveal_check(run):
             before.append(item)
         elif reveals.moment(first) < reveals.moment(written[item]):
             before.append(item)
-    return {"journal": reveals.JOURNAL, "journal_kept": bool(registry.CORPORA[run.settings["corpus"]]["evaluation"]),
+    return {"journal": reveals.JOURNAL, "journal_kept": bool(registry.corpus_entry(run.settings["corpus"])["evaluation"]),
             "reveals": len(entries), "states_revealed": len({e["state_id"] for e in entries}),
             "packet_items_revealed": len(revealed), "revealed_before_label": len(before),
             "items_revealed_before_label": before, "label_time_unknown": unknown, "revealed": revealed}

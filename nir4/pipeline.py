@@ -547,7 +547,7 @@ def generator_complete(stage):
 def generate(run, max_records=None):
     s = run.settings
     stage = run.stage("generate")
-    inputs = {registry.CORPORA[s["corpus"]]["file"]: registry.check_corpus(s["corpus"])}
+    inputs = {registry.corpus_entry(s["corpus"])["file"]: registry.check_corpus(s["corpus"])}
     if stage.begin(inputs, code_hashes(GENERATE_CODE)):
         return stage.manifest
     input_path = stage.dir / "input.jsonl"
@@ -767,6 +767,7 @@ def test(run):
         raise PipelineError("этап test требует завершённого этапа generate")
     stage = run.stage("test")
     inputs = dict(generated.manifest["outputs"])
+    prepare_model(s)
     model_record = registry.record_path(s["model"])
     if model_record is not None:
         inputs[model_record.relative_to(ROOT).as_posix()] = digest(model_record.read_bytes())
@@ -830,8 +831,16 @@ def strategy_params(s, strategy):
     return params
 
 
+def prepare_model(s):
+    """A model of the user is downloaded (or checked) before its record enters the inputs of a stage (second review,
+    Задача 17; nir4/registry.py::prepare_model)."""
+    if registry.origin(s["model"]) == "custom":
+        registry.prepare_model(s["custom_model"])
+
+
 def chain_inputs(s):
-    inputs = {registry.CORPORA[s["corpus"]]["file"]: registry.check_corpus(s["corpus"])}
+    prepare_model(s)
+    inputs = {registry.corpus_entry(s["corpus"])["file"]: registry.check_corpus(s["corpus"])}
     model_record = registry.record_path(s["model"])
     if model_record is not None:
         inputs[model_record.relative_to(ROOT).as_posix()] = digest(model_record.read_bytes())

@@ -123,7 +123,11 @@ def run_summary(key, s, root):
     stages = stages_of(run)
     done = [n for n in pipeline.IMPLEMENTED if complete(stages, n)]
     corpus = registry.CORPORA.get(s.get("corpus"), {})
-    return {"key": key, "name": s.get("name"), "model": s.get("model"), "corpus": s.get("corpus"),
+    try:  # a model or a corpus of the user (second review, Задача 17)
+        note = registry.out_of_protocol(s) if "model" in s and "corpus" in s else None
+    except (registry.RegistryError, KeyError, TypeError):
+        note = None
+    return {"key": key, "protocol_note": note, "name": s.get("name"), "model": s.get("model"), "corpus": s.get("corpus"),
             "evaluation": bool(corpus.get("evaluation")), "kind": s.get("kind"), "mode": s.get("chain_mode"),
             "profile": s.get("profile"), "strategies": s.get("strategies", []), "budgets": s.get("budgets", []),
             "done": len(done), "stages": len(pipeline.IMPLEMENTED), "last": done[-1] if done else None,
@@ -596,7 +600,7 @@ def router(queue, templates):
                    "single": single, "reading": reading, "strategy_rows": rows, "charts": charts,
                    "several_strategies": len({r["strategy"] for r in rows}) > 1, "checker": checker,
                    "downloads": downloads, "layers": LAYERS, "divergence": DIVERGENCE, "classes": CLASSES,
-                   "reveals": reveals.summary(run_.dir) if registry.CORPORA[s["corpus"]]["evaluation"] else None,
+                   "reveals": reveals.summary(run_.dir) if registry.corpus_entry(s["corpus"])["evaluation"] else None,
                    "series": SERIES,
                    "chains": chains_context(run_, key, request.query_params)}
         return templates.TemplateResponse(request, "result.html", context)
@@ -619,7 +623,7 @@ def router(queue, templates):
         return run_, entry, chosen, shown
 
     def evaluation_of(run_):
-        return registry.CORPORA[run_.settings["corpus"]]["evaluation"]
+        return registry.corpus_entry(run_.settings["corpus"])["evaluation"]
 
     @routes.get("/results/chain", response_class=HTMLResponse)
     def chain_view(request: Request, run: str, state: str):

@@ -7,6 +7,8 @@
   python scripts/nir4.py verify <run>                           the outputs and inputs of the complete stages, their
                                                                 order and the labels against the opened key
   python scripts/nir4.py open-key <run>                         open the review key once every label is written
+  python scripts/nir4.py model <settings.json>                  download a model of the user (custom_model) and bring a
+                                                                corpus of the user (corpus_file) to the rows of the project
   python scripts/nir4.py checks [--only NAME ...]               the six checks of NIR-1–3 and the test of the snapshot
   run and resume also take --job ID (the job of the queue, nir4/jobs.py, that started the run) and every command
   --root DIR (the root the paths of a run are relative to: this project by default; the queue and tests give another)
@@ -128,9 +130,11 @@ def main(argv=None, root=ROOT):
     commands = cli.add_subparsers(dest="command", required=True)
     for name, help_text in (("run", "все этапы прогона по файлу настроек"), ("resume", "продолжить прогон"),
                             ("status", "состояние этапов"), ("report", "отчёт прогона"),
-                            ("verify", "сверка выходов этапов с хешами"), ("open-key", "открыть ключ разбора")):
+                            ("verify", "сверка выходов этапов с хешами"), ("open-key", "открыть ключ разбора"),
+                            ("model", "загрузить свою модель и подготовить свой корпус (вне протокола)")):
         command = commands.add_parser(name, help=help_text)
-        command.add_argument("target", help="файл настроек" if name == "run" else "каталог прогона или файл настроек")
+        command.add_argument("target", help="файл настроек" if name in ("run", "model") else
+                             "каталог прогона или файл настроек")
         if name in ("run", "resume"):
             command.add_argument("--until", default="report", choices=pipeline.IMPLEMENTED,
                                  help="последний этап (по умолчанию report)")
@@ -159,14 +163,26 @@ def main(argv=None, root=ROOT):
     try:
         # an absolute root: the stages work in it (chdir), so a relative root would move the prediction cache
         root = Path(args.root).resolve() if args.root else Path(root)
-        run = resolve(args.target, root, require_settings=args.command == "run")
+        run = resolve(args.target, root, require_settings=args.command in ("run", "model"))
         if args.command in ("run", "resume"):
             run.min_free_vram_mib = args.min_free_vram
             if args.job:
                 print(f"задача {args.job}: прогон {run.relative(run.dir)}", flush=True)
             execute(run, args.until)
+        elif args.command == "model":
+            note = registry.out_of_protocol(run.settings)
+            if registry.origin(run.settings["model"]) == "custom":
+                facts = registry.prepare_model(run.settings["custom_model"])
+                print(f"модель {facts['name']}: файлов {len(facts['files'])}, из кэша {len(facts['copied_from_cache'])}")
+            if registry.is_custom_corpus(run.settings["corpus"]):
+                facts = registry.corpus_entry(run.settings["corpus"])
+                print(f"корпус {facts['name']}: {facts['questions']} вопросов, {facts['contexts']} контекстов "
+                      f"({facts['format']}, без ответа пропущено {facts['dropped_without_answer']})")
+            print(note or "модель и корпус из реестра: загружать нечего")
         elif args.command == "status":
             print(f"прогон {run.relative(run.dir)}: модель {run.settings['model']}, корпус {run.settings['corpus']}")
+            if registry.out_of_protocol(run.settings):
+                print(registry.out_of_protocol(run.settings))
             for name in pipeline.IMPLEMENTED:
                 print(line(name, run.stage(name).manifest))
         elif args.command == "report":

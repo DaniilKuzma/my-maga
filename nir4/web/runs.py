@@ -53,11 +53,18 @@ LABELS = {
     "sample.fraction": "доля контекстов", "sample.seed": "семя выборки", "sample.limit": "первые N вопросов (пусто — все)",
     "review.cap_per_group": "предел на группу", "review.new_labels_limit": "предел новых меток",
     "review.order_seed": "семя порядка", "bootstrap.resamples": "перевыборок", "bootstrap.seed": "семя",
+    "custom_model": "Своя модель (вне протокола)", "custom_model.hf_id": "идентификатор Hugging Face (владелец/модель)",
+    "custom_model.revision": "коммит (40 знаков)", "custom_model.abstains": "может не отвечать (SQuAD 2.0)",
+    "corpus_file": "Свой корпус (вне протокола): файл JSONL или SQuAD JSON в проекте",
 }
 MAIN = ("name", "model", "corpus", "device", "kind", "chain_mode", "profile", "strategies", "budgets", "depth", "sample")
 NESTED_CHOICES = {"generator.families": settings_module.FAMILIES, "generator.guards": settings_module.DETECTORS,
                   **{f"generator.{k}": v for k, v in settings_module.GENERATOR_CHOICES.items()}}
-WIDGETS = {"list": "checkboxes", "list[int]": "intlist", "int": "int", "number": "number", "path|null": "path"}
+WIDGETS = {"list": "checkboxes", "list[int]": "intlist", "int": "int", "number": "number", "path|null": "path",
+           "file|null": "path"}
+# the fields of a model of the user (second review, Задача 17): left out of the settings while they are empty
+CUSTOM_SPECS = (("custom_model.hf_id", "text", ()), ("custom_model.revision", "text", ()),
+                ("custom_model.abstains", "select", ("false", "true")))
 
 
 # ---- the form from the schema ------------------------------------------------------------------------------
@@ -90,6 +97,11 @@ def specs():
     """[(top-level field, [widget specs])] in the order of the schema; an object has several specs, other fields one."""
     result = []
     for name, facts in settings_module.FIELDS.items():
+        if facts["type"] == "custom_model":
+            result.append((name, [{"path": path, "widget": widget, "label": LABELS.get(path, path), "help": None,
+                                   "choices": list(choices), "min": None, "max": None, "optional": True}
+                                  for path, widget, choices in CUSTOM_SPECS]))
+            continue
         if facts["type"] == "object":
             result.append((name, list(nested_specs(name, settings_module.DEFAULTS[name]))))
             continue
@@ -101,7 +113,8 @@ def specs():
             widget = WIDGETS[facts["type"]]
         result.append((name, [{"path": name, "widget": widget, "label": LABELS.get(name, name), "help": facts["help"],
                                "choices": list(facts.get("choices", ())), "min": facts.get("min"),
-                               "max": facts.get("max"), "required": bool(facts.get("required"))}]))
+                               "max": facts.get("max"), "required": bool(facts.get("required")),
+                               "optional": name in settings_module.OPTIONAL}]))
     return result
 
 
@@ -150,12 +163,19 @@ def layout(raw=None):
     """The form for a settings object (raw: as written in a file, not normalized; None — the defaults):
     {"main": [...], "more": [...]} of items {"name", "label", "help", "fields": [spec + "value"]}."""
     values = deep_merge({"schema": settings_module.SCHEMA, **settings_module.DEFAULTS}, raw or {})
+    for field in ("model", "corpus"):  # normalized settings of a model or a corpus of the user: the choice "custom"
+        if isinstance(values.get(field), str) and values[field].startswith(registry.CUSTOM_PREFIX):
+            values[field] = registry.CUSTOM
+    if isinstance(lookup(values, "custom_model.abstains"), bool):
+        values["custom_model"] = {**values["custom_model"],
+                                  "abstains": "true" if values["custom_model"]["abstains"] else "false"}
     groups = {"main": [], "more": []}
     for name, group in specs():
         fields = [{**spec, "value": shown(lookup(values, spec["path"]), spec["widget"])} for spec in group]
         facts = settings_module.FIELDS[name]
         groups["main" if name in MAIN else "more"].append(
-            {"name": name, "label": LABELS.get(name, name), "help": facts["help"], "object": facts["type"] == "object",
+            {"name": name, "label": LABELS.get(name, name), "help": facts["help"],
+             "object": facts["type"] in ("object", "custom_model"),
              "fields": fields})
     groups["main"].sort(key=lambda item: MAIN.index(item["name"]))
     return groups
@@ -174,8 +194,19 @@ def parse(form):
     """The settings object of a posted form (values the schema rejects are kept as typed, so its message shows them).
     An empty name, model or corpus is left out: the schema reports the missing field."""
     value = {}
+    custom = {}
     for spec in flat_specs():
         path, widget = spec["path"], spec["widget"]
+        if path.startswith("custom_model."):  # a model of the user: only when one of its fields is filled in
+            text = (form.get(path) or "").strip()
+            if text:
+                custom[path.split(".", 1)[1]] = {"true": True, "false": False}.get(text, text)                     if path.endswith("abstains") else text
+            continue
+        if path == "corpus_file":
+            text = (form.get(path) or "").strip()
+            if text:
+                value["corpus_file"] = text
+            continue
         if widget == "checkboxes":
             place(value, path, list(form.getlist(path)))
             continue
@@ -201,6 +232,8 @@ def parse(form):
             place(value, path, text.strip() or None)
         else:  # text, hidden
             place(value, path, text)
+    if any(k in custom for k in ("hf_id", "revision")):
+        value["custom_model"] = custom
     return value
 
 
@@ -286,6 +319,7 @@ def summary(normalized):
     return {"settings_sha256": settings_module.settings_sha256(normalized), "output": normalized["output"],
             "needs_gpu": normalized["device"] == "cuda", "deviations": deviation_rows(normalized),
             "admission": registry.admitted(normalized["model"], normalized["corpus"])[1], "sample": size,
+            "protocol_note": registry.out_of_protocol(normalized),
             "skipped": skipped, "settings": json.dumps(normalized, ensure_ascii=False, indent=1, sort_keys=True)}
 
 

@@ -3,6 +3,7 @@
 {% block content %}
 <p><a href="/results">← Результаты</a></p>
 <h2>Прогон <code>{{ summary.key }}</code></h2>
+{% if summary.protocol_note %}<p class="bad big">{{ summary.protocol_note | capitalize }}: своя модель или свой корпус, числа не входят в выводы протоколов НИР.</p>{% endif %}
 <div class="cards">
   <div class="card">
     <h3>Прогон</h3>

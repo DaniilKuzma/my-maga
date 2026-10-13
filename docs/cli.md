@@ -60,6 +60,14 @@ python scripts/nir4.py open-key outputs/nir4/runs/demo
 
 Только когда у всех элементов пакета есть метка в `packet/labels.jsonl`; после этого — `resume`, чтобы пересчитать чтение и отчёт.
 
+### `model` — своя модель и свой корпус
+
+```powershell
+python scripts/nir4.py model nir4/data/custom_demo_settings.json
+```
+
+Для настроек со своей моделью (`custom_model`) загружает её на закреплённой ревизии в `.cache/nir4_models/custom/`. Если файлы той же ревизии уже лежат в `.cache`, они копируются. Пишет запись с SHA-256 файлов и проверяет, что токенизатор быстрый, а модель — `AutoModelForQuestionAnswering`. Для своего корпуса (`corpus_file`) приводит файл к строкам проекта в `.cache/nir4_corpora/`. Этапы `test` и `search` делают то же сами, команда нужна, чтобы подготовить всё заранее. Такой прогон — вне протокола: знакомство модели с корпусом не проверено (второе ревью, Задача 17; [docs/user_guide.md](user_guide.md), раздел «Своя модель и свой корпус»).
+
 ### `checks` — проверки целостности
 
 ```powershell

@@ -5,6 +5,11 @@ field present, defaults filled in, lists in their canonical order, the run direc
 project-relative paths. Every problem is reported at once, in Russian, with the field, the value and what is allowed;
 an unknown field is an error with the nearest known name (a typo must not silently give a default).
 FIELDS describes the schema for the web form (Задача 16): type, default, allowed values, help.
+Two optional fields (second review, finding 11; PLAN_SECOND_REVIEW.md, Задача 17): `custom_model` ({hf_id, revision —
+a commit of 40 hex digits, abstains}) with "model": "custom", and `corpus_file` (a JSONL of rows of the project or a SQuAD
+JSON inside the project) with "corpus": "custom". They enter the normalized settings only when given, so the normalized
+settings and settings_sha256 of every former file stay the same; `model` and `corpus` then get the names of the registry
+(nir4/registry.py::custom_name, prepare_corpus), and normalizing normalized settings gives them again.
 """
 from __future__ import annotations
 
@@ -50,8 +55,10 @@ DEFAULTS = {
 FIELDS = {
     "schema": {"type": "string", "required": True, "choices": [SCHEMA], "help": "тип записи"},
     "name": {"type": "string", "required": True, "help": "имя прогона: строчные латинские буквы, цифры, «_», «.», «-»"},
-    "model": {"type": "string", "required": True, "choices": registry.model_names(), "help": "модель из реестра"},
-    "corpus": {"type": "string", "required": True, "choices": list(registry.CORPORA), "help": "корпус из реестра"},
+    "model": {"type": "string", "required": True, "choices": [*registry.model_names(), registry.CUSTOM],
+              "help": "модель из реестра; custom — своя модель (поле custom_model), вне протокола"},
+    "corpus": {"type": "string", "required": True, "choices": [*registry.CORPORA, registry.CUSTOM],
+               "help": "корпус из реестра; custom — свой корпус (поле corpus_file), вне протокола"},
     "kind": {"type": "string", "choices": list(KINDS),
              "help": "single_step — только одношаговые тесты; chains — ещё поиск цепочек и минимизация"},
     "chain_mode": {"type": "string", "choices": list(chain.MODES), "help": "режим цепочек (method.md §16.3)"},
@@ -73,7 +80,13 @@ FIELDS = {
     "bootstrap": {"type": "object", "help": "интервалы: число перевыборок и семя"},
     "min_free_disk_gb": {"type": "number", "min": 0, "help": "наименьшее свободное место перед долгими этапами, ГБ"},
     "output": {"type": "path|null", "help": "каталог прогона внутри outputs/nir4/ (по умолчанию outputs/nir4/runs/<name>)"},
+    # optional, without a default: present in normalized settings only when given (second review, Задача 17)
+    "custom_model": {"type": "custom_model", "help": "своя модель Hugging Face для извлечения ответа: hf_id, revision "
+                                                     "(коммит, 40 знаков), abstains; при \"model\": \"custom\""},
+    "corpus_file": {"type": "file|null", "help": "свой корпус: путь внутри проекта к JSONL строк проекта или SQuAD JSON; "
+                                                 "при \"corpus\": \"custom\""},
 }
+OPTIONAL = ("custom_model", "corpus_file")
 for _field, _default in DEFAULTS.items():
     FIELDS[_field]["default"] = _default
 del _field, _default
@@ -159,6 +172,67 @@ def inside(path_text, roots):
     return text if any(text == r or text.startswith(r + "/") for r in roots) else None
 
 
+def project_file(path_text):
+    """The POSIX path of a file inside the project (relative, without '..'), or None."""
+    if not isinstance(path_text, str) or not path_text.strip():
+        return None
+    path = PurePosixPath(path_text.replace("\\", "/"))
+    if path.is_absolute() or re.match(r"^[A-Za-z]:", path_text) or ".." in path.parts:
+        return None
+    return path.as_posix()
+
+
+def check_model(problems, value, result):
+    """`model` (and `custom_model`): a model of the registry, or a model of the user — then `model` becomes its name."""
+    model = value["model"]
+    if "custom_model" not in value and not (isinstance(model, str) and
+                                            (model == registry.CUSTOM or model.startswith(registry.CUSTOM_PREFIX))):
+        return choice(problems, "model", model, [*registry.model_names(), registry.CUSTOM])
+    if "custom_model" not in value:
+        problems.append(f"поле `model`: значение {show(model)} — своя модель задаётся полем custom_model")
+        return False
+    issues = registry.custom_problems(value["custom_model"])
+    if issues:
+        problems.extend(i if i.startswith("поле") or i.startswith("неизвестное") else f"поле `custom_model`: {i}"
+                        for i in issues)
+        return False
+    spec = {k: value["custom_model"][k] for k in ("hf_id", "revision", "abstains")}
+    name = registry.custom_name(spec)
+    if model not in (registry.CUSTOM, name):
+        problems.append(f"поле `model`: значение {show(model)} — со своей моделью нужно \"custom\"")
+        return False
+    result["model"], result["custom_model"] = name, spec
+    return True
+
+
+def check_corpus(problems, value, result):
+    """`corpus` (and `corpus_file`): a corpus of the registry, or a corpus file of the user — then `corpus` becomes its
+    name (by the SHA-256 of the file: a changed file gives another name and a stored run refuses)."""
+    corpus = value["corpus"]
+    if "corpus_file" not in value and not (isinstance(corpus, str) and
+                                           (corpus == registry.CUSTOM or corpus.startswith(registry.CUSTOM_PREFIX))):
+        return choice(problems, "corpus", corpus, [*registry.CORPORA, registry.CUSTOM])
+    if "corpus_file" not in value:
+        problems.append(f"поле `corpus`: значение {show(corpus)} — свой корпус задаётся полем corpus_file")
+        return False
+    path = project_file(value["corpus_file"])
+    if path is None:
+        problems.append(f"поле `corpus_file`: значение {show(value['corpus_file'])} — относительный путь к файлу внутри "
+                        "проекта, без «..»")
+        return False
+    try:
+        name, _ = registry.prepare_corpus(path)
+    except registry.RegistryError as error:
+        problems.append(f"поле `corpus_file`: {error}")
+        return False
+    if corpus not in (registry.CUSTOM, name):
+        problems.append(f"поле `corpus`: значение {show(corpus)} — со своим корпусом нужно \"custom\" (файл {path} "
+                        f"сейчас даёт {name}; если он изменился, это другой корпус)")
+        return False
+    result["corpus"], result["corpus_file"] = name, path
+    return True
+
+
 def check_strategies(problems, value):
     if not isinstance(value, list) or not value:
         problems.append(f"поле `strategies`: значение {show(value)} — нужен непустой список из "
@@ -223,12 +297,15 @@ def normalize(value):
     if "name" in value and not (isinstance(value["name"], str) and NAME.fullmatch(value["name"])):
         problems.append(f"поле `name`: значение {show(value['name'])} — строчные латинские буквы, цифры, «_», «.», «-», "
                         "не длиннее 64 знаков, первым — буква или цифра")
-    model_ok = "model" in value and choice(problems, "model", value["model"], registry.model_names())
-    corpus_ok = "corpus" in value and choice(problems, "corpus", value["corpus"], list(registry.CORPORA))
+    model_ok = "model" in value and check_model(problems, value, result)
+    corpus_ok = "corpus" in value and check_corpus(problems, value, result)
+    for field, base in (("custom_model", "model"), ("corpus_file", "corpus")):
+        if field in value and base not in value:
+            problems.append(f"поле `{field}`: нужно и поле `{base}` со значением \"custom\"")
     if model_ok and corpus_ok:
-        ok, reason = registry.admitted(value["model"], value["corpus"])
+        ok, reason = registry.admitted(result["model"], result["corpus"])
         if not ok:
-            problems.append(f"модель `{value['model']}` не допущена к корпусу `{value['corpus']}`: {reason}")
+            problems.append(f"модель `{result['model']}` не допущена к корпусу `{result['corpus']}`: {reason}")
     choice(problems, "kind", result["kind"], KINDS)
     choice(problems, "chain_mode", result["chain_mode"], chain.MODES)
     choice(problems, "profile", result["profile"], PROFILES, LATER_PROFILES)
@@ -255,7 +332,7 @@ def normalize(value):
     if sample["limit"] is not None:
         integer(problems, "sample.limit", sample["limit"], 1)
     if choice(problems, "device", result["device"], DEVICES) and model_ok:
-        if result["device"] == "cuda" and not registry.needs_gpu(value["model"]):
+        if result["device"] == "cuda" and not registry.needs_gpu(result["model"]):
             problems.append('поле `device`: модель stub не использует GPU — укажите "device": "cpu"')
     review = result["review"] = merged(problems, "review", result["review"], DEFAULTS["review"])
     integer(problems, "review.cap_per_group", review["cap_per_group"], 1)
@@ -319,7 +396,8 @@ def deviations(normalized):
     """Fields that differ from the defaults (the report lists them)."""
     defaults = {**DEFAULTS, "prediction_cache": f"{OUTPUT_ROOT}/cache/{normalized['reader']}",
                 "output": f"{OUTPUT_ROOT}/runs/{normalized['name']}"}
-    return {k: normalized[k] for k in DEFAULTS if normalized[k] != defaults[k]}
+    found = {k: normalized[k] for k in DEFAULTS if normalized[k] != defaults[k]}
+    return {**found, **{k: normalized[k] for k in OPTIONAL if k in normalized}}
 
 
 def output_dir(normalized):

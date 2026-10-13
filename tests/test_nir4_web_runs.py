@@ -118,7 +118,8 @@ class FormTest(unittest.TestCase):
                 return {leaf for k, v in value.items() for leaf in leaves(f"{prefix}.{k}", v)}
             return {prefix}
         expected = {"schema"} | {leaf for name, value in settings.DEFAULTS.items() for leaf in leaves(name, value)}
-        expected |= {name for name in settings.FIELDS if name not in settings.DEFAULTS}
+        expected |= {name for name in settings.FIELDS if name not in settings.DEFAULTS and name != "custom_model"}
+        expected |= {"custom_model.hf_id", "custom_model.revision", "custom_model.abstains"}  # second review, Задача 17
         self.assertEqual(paths, expected)
         widgets = {spec["path"]: spec["widget"] for spec in runs.flat_specs()}
         self.assertEqual((widgets["model"], widgets["strategies"], widgets["budgets"], widgets["depth"],

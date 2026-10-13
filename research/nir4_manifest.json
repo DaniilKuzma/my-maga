@@ -8357,6 +8357,141 @@
    "tests_discovered": 1054,
    "task": "Второе ревью, Задача 16",
    "recorded_at_utc": "2026-10-12T17:55:06.505108+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:09.690845+00:00",
+   "path": "nir4/registry.py",
+   "frozen_sha256": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+   "revised_sha256": "cee10060ac081e17e3f547580800ef7c015305b182776d85b3c7594ec99bae00",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — prepare_model (закреплённый коммит, SHA-256 файлов, копия из .cache, быстрый токенизатор, только AutoModelForQuestionAnswering), prepare_corpus (строки проекта из JSONL или SQuAD JSON), corpus_entry, out_of_protocol, допуск своей модели и корпуса"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:09.989518+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "90ffae6b7885ac846bb926ce4733908b56bc13ab2aadae8a440ca7600a8e68c0",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — необязательные поля custom_model и corpus_file (в нормализованных настройках только если заданы), выбор custom у model и corpus"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:10.290856+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "00fd464ff2983b4ea0bd52c35cf8c80b1e1ae66c551e6fd3fbea459accde1f48",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — подготовка своей модели перед этапами test и search, файл корпуса через registry.corpus_entry"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:10.603034+00:00",
+   "path": "nir4/report.py",
+   "frozen_sha256": "2b5ec9b5cafc5efbe5295e7673d52f511676cf397896ac555fae22e1dc5e4dd2",
+   "revised_sha256": "4309a152f7a6722ca080fc64076aa627b3bad42b037fb0bd0f44aaf242192fe1",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — пометка protocol: false и «вне протокола» в report.json и report.md только у прогонов со своей моделью или корпусом"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:10.913743+00:00",
+   "path": "nir4/review.py",
+   "frozen_sha256": "14965d15c417e79e75035d554ecbde90362f313f53208a7e14dcf1419e43d157",
+   "revised_sha256": "b774b052de25dba5eb9e429145818db6e077cb0e87f0b84ee20d44006ae21adf",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — registry.corpus_entry вместо CORPORA (свой корпус)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:11.216524+00:00",
+   "path": "nir4/web/runs.py",
+   "frozen_sha256": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "revised_sha256": "24273a7cd1a7d935a9e4c7840289c269ad278fd591c8057c6a349691ba0da1b5",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — поля формы своей модели и файла корпуса (пустые не попадают в настройки), пометка в проверке настроек"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:11.525353+00:00",
+   "path": "nir4/web/results.py",
+   "frozen_sha256": "f17a91772e557bea4ead9db56c872fb820ec3110cb13b7551a14db498081b5f9",
+   "revised_sha256": "c572cbe03b23a37f241330902140c241b9799fff41b82db57e8da9d922350616",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — пометка «вне протокола» в сводке прогона, registry.corpus_entry"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:11.827852+00:00",
+   "path": "nir4/web/templates/_check.html",
+   "frozen_sha256": "6387920a50dc7353e7c7f45771e9ec058f3b23d858f4e45127c5df1c7e8a22ef",
+   "revised_sha256": "f0b8801fdbdcecb8dfdee9e22f58576a1a8bcae9ec4dcef5ea3ad3e1881c3931",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — строка «Протокол» в проверке настроек"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:12.133557+00:00",
+   "path": "nir4/web/templates/result.html",
+   "frozen_sha256": "9b65427ce4a5b74072f2da4522a1eb0a656ee9f544b3c95991cc309bacef9e7d",
+   "revised_sha256": "e44d2ad74a317de6adf926d39f2f900c08e3652d40a7086a76702fdf52767de9",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — пометка «вне протокола» на странице прогона"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:12.444038+00:00",
+   "path": "nir4/web/templates/results.html",
+   "frozen_sha256": "6f887d5d4d5ad304a327a0c71c6032325c7e8e8b3bee049eb3825af48e59ba2a",
+   "revised_sha256": "d24841490e95c829dbc1e17d8473f5958d8ae6ce236e396a1a911f2eee01bd99",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — пометка «вне протокола» в списке прогонов"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:12.748483+00:00",
+   "path": "scripts/nir4.py",
+   "frozen_sha256": "7303f4a1c06decab283fffe7205afe26bae11a91d378174446fd2d4ea6df4eeb",
+   "revised_sha256": "33d7a100409277af56e97d60bcfd2c0537ac32dbe80ea496cb08574074c312e6",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — команда model, пометка в status"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:13.046771+00:00",
+   "path": "nir4/data/custom_demo_settings.json",
+   "frozen_sha256": null,
+   "revised_sha256": "d29f9a4539f4390cbdddfd22a3976b1adea4267f006239f5ec4059d156d6bb47",
+   "reason": "второе ревью, находка 11: своя модель и свой корпус (вне протокола) — пример настроек своей модели (дымовой тест на CPU)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:48:40.310373+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "2a56a105f05f39249f9d2e288e1f5500442797d3aff91cb545cd62f87d0fd1e4",
+   "reason": "Второе ревью, Задача 17: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; minimize: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; packet: nir4/pipeline.py, nir4/registry.py, nir4/review.py, nir4/settings.py; read: nir4/pipeline.py, nir4/registry.py, nir4/review.py, nir4/settings.py; search: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; test: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 17",
+   "reason": "Второе ревью, Задача 17: research/NIR4.md §32.17, контракт §4.2 и строка «Состояния»; docs/user_guide.md — раздел «Своя модель и свой корпус», docs/cli.md — команда model, docs/architecture.md; новый tests/test_nir4_custom.py (13); tests/test_nir4_settings.py, tests/test_nir4_web_runs.py, tests/needs.py",
+   "files_sha256": {
+    "research/NIR4.md": "114f5dfe1931d12f008047d7dc9aa4f6a68973a6ecf12a75a203ef8ee4a2c1e4",
+    "docs/architecture.md": "e95d860a87827b8204f2997139ce80aa79595fc2ad69688a49c7c4ebb04a50da",
+    "docs/user_guide.md": "42ddb8dc2b5865d4fecfb427b790bbe5cd4449ccc8884fb3aa1278353f70eff1",
+    "docs/cli.md": "9a524be207ad8f936e50535b3e15908ac0ca330ef20e4633a4ef305565f80a88",
+    "tests/needs.py": "32bf5ff52709c441b6bfea63cc2d859f4a25ec74f285e5f3dc19c198772dc7b7",
+    "tests/test_nir4_custom.py": "1b5a7d78ac211b5b50dab8f42c0ce10db1b02be6067f074698d9cf77c84195bf",
+    "tests/test_nir4_settings.py": "7261a0d47a551624282758dc7a7fd700eca45286b1095151e00dfe4c865ff899",
+    "tests/test_nir4_web_runs.py": "a42c4e98a3ad8208b25a00d292aa8d4f42dc542b046998ee85c83d7833de694d"
+   },
+   "tests_discovered": 1067,
+   "task": "Второе ревью, Задача 17",
+   "recorded_at_utc": "2026-10-13T05:49:22.759066+00:00"
   }
  ]
 }
