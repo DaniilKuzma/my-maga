@@ -10,7 +10,9 @@
       <div class="actions">
         <button type="button" class="primary" hx-post="/runs/submit" hx-target="#check" hx-swap="innerHTML">Поставить в очередь</button>
         <button type="button" hx-post="/runs/check" hx-target="#check" hx-swap="innerHTML">Проверить</button>
+        <button type="button" hx-post="/runs/recommended" hx-target="#form-fields" hx-swap="innerHTML">Рекомендуемые настройки</button>
       </div>
+      {% if recommended %}<p class="muted">Рекомендуемые настройки: профиль <code>{{ recommended["profile"] }}</code>, стратегии <code>{{ recommended["strategies"]|join(", ") }}</code>, бюджет <code>{{ recommended["budgets"]|join(", ") }}</code>, стражи <code>{{ recommended["generator.guards"]|join(", ") }}</code>; модель и корпус выбираете вы. Значения по умолчанию остаются прежними (руководство, раздел «Рекомендуемые настройки»).</p>{% endif %}
     </form>
     <aside class="side">
       <div id="check" class="card" aria-live="polite">{% include "_check.html" %}</div>

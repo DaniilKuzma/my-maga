@@ -9587,6 +9587,99 @@
    "tests_discovered": 1137,
    "task": "Доработка комплекса, Задача 2",
    "recorded_at_utc": "2026-10-13T15:25:48.738084+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "recommended_settings",
+   "reason": "Доработка комплекса, Задача 3: рекомендуемые настройки (nir4/data/recommended_settings.json: R1, P-strict, S1, бюджет 16, стражи focus и boundaries; страж case не принят, §33.1) и прогон демонстрации по ним против настроек демонстрации; значения по умолчанию не меняются",
+   "finding": "PLAN_NIR4_FINISH.md",
+   "totals": {
+    "default": {
+     "tests": {
+      "ALLOW": 7,
+      "DEFER": 6,
+      "B": 24
+     },
+     "states": 34,
+     "guards": null
+    },
+    "recommended": {
+     "tests": {
+      "ALLOW": 7,
+      "DEFER": 6,
+      "B": 24
+     },
+     "states": 28,
+     "guards": {
+      "allow_to_defer": 0,
+      "candidates": 24,
+      "flagged_ALLOW": 0,
+      "flagged_DEFER": 0,
+      "flagged_REJECT": 0
+     }
+    },
+    "taken_away": {
+     "allow_tests": 0,
+     "states": 6,
+     "admitted_source_moves": 2,
+     "violating_states": 2
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/finish/recommended_demo.json": "9c2191e562be960f23d062aa4a01c26ce7dbd5dd8b923caa3617967a542e6e1a",
+    "nir4/data/recommended_settings.json": "d8a3a465473edd7ef1718027ae150d8986971e0936e5699e385b38815b128b83"
+   },
+   "task": "Доработка комплекса, Задача 3",
+   "recorded_at_utc": "2026-10-13T15:44:12.138148+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 3",
+   "recorded_at_utc": "2026-10-13T15:46:10.023532+00:00",
+   "path": "nir4/web/runs.py",
+   "frozen_sha256": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "revised_sha256": "0529aab2537f7f620f8d76b6e2662980315eea583b1b735dcb185d2c26e94cbb",
+   "reason": "кнопка «Рекомендуемые настройки»: маршрут /runs/recommended подставляет профиль, стратегии, бюджеты и стражи из nir4/data/recommended_settings.json, остальные поля формы прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 3",
+   "recorded_at_utc": "2026-10-13T15:46:10.357569+00:00",
+   "path": "nir4/web/templates/runs.html",
+   "frozen_sha256": "1667a524b4ccffff73d089bf846f1d4ce4f871cc3a1d9de4150b282dc5aafc13",
+   "revised_sha256": "75dfb2339e91ae32b2547bfd7556df71103811b888b7e2724a3617868fdb9178",
+   "reason": "кнопка «Рекомендуемые настройки» и строка с их значениями"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 3",
+   "recorded_at_utc": "2026-10-13T15:46:10.675571+00:00",
+   "path": "nir4/data/recommended_settings.json",
+   "frozen_sha256": null,
+   "revised_sha256": "d8a3a465473edd7ef1718027ae150d8986971e0936e5699e385b38815b128b83",
+   "reason": "новый файл рекомендуемых настроек: R1, P-strict, S1, бюджет 16, стражи focus и boundaries (case не принят)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 3",
+   "recorded_at_utc": "2026-10-13T15:46:10.988801+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "088529652f3e9e7aa86a4f43a38f9b49b3f7ff8d66fe6bfb08b6396062330a99",
+   "reason": "команда recommended-demo: демонстрация по своим и по рекомендуемым настройкам"
+  },
+  {
+   "kind": "documents",
+   "key": "Доработка комплекса, Задача 3",
+   "reason": "Доработка комплекса, Задача 3: research/NIR4.md §33.3 и строка «Состояния»; docs/user_guide.md — раздел «Рекомендуемые настройки»; тесты: test_nir4_finish (+5)",
+   "files_sha256": {
+    "research/NIR4.md": "79a99d01d963f71e3ea3e2a1d3a113aae6265e922244b5bcb4be6902d4d36f8e",
+    "docs/user_guide.md": "88453051f64fc719c7e489704d94bcf8ca1c37de4c9c004fab8f1e332a902b73",
+    "tests/test_nir4_finish.py": "e63334d2edaa565693da978c65f1b5f0e4d6a4940c975a67e0fc3acf1dbb3e4d"
+   },
+   "tests_discovered": 1142,
+   "task": "Доработка комплекса, Задача 3",
+   "recorded_at_utc": "2026-10-13T15:46:38.997010+00:00"
   }
  ]
 }

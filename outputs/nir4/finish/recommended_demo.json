@@ -1,0 +1,101 @@
+{
+ "schema": "nir4_finish_recommended_demo",
+ "task": "Доработка комплекса, Задача 3",
+ "files_sha256": {
+  "nir4/data/demo_settings.json": "e002b88200a36d4895ad792cc709556c30fa85d1f2ab94a8ae5a2d18d9748719",
+  "nir4/data/recommended_settings.json": "d8a3a465473edd7ef1718027ae150d8986971e0936e5699e385b38815b128b83"
+ },
+ "runs": {
+  "default": {
+   "settings": "nir4/data/demo_settings.json",
+   "settings_sha256": "dbf34e3a37468f0f274e3843a0c1cf15c25ef08a472460497f60b4c2c5e4e0df",
+   "deviations": [
+    "device"
+   ],
+   "guards": [],
+   "counts": {
+    "questions": 11,
+    "tests": 24,
+    "layers": {
+     "ALLOW": 7,
+     "DEFER": 6,
+     "B": 24
+    },
+    "violations": {
+     "ALLOW": 3,
+     "DEFER": 1,
+     "B": 7
+    },
+    "guards": null,
+    "states_by_depth": [
+     18,
+     15,
+     1,
+     0
+    ],
+    "states": 34,
+    "source_moves": 102,
+    "admitted_source_moves": 18,
+    "violating_states": 4,
+    "searched": {
+     "R1|P-strict|S1": 6
+    },
+    "minimal_states": 4
+   }
+  },
+  "recommended": {
+   "settings": "nir4/data/recommended_settings.json",
+   "settings_sha256": "eb07919e99af9d0650f842d1f4b202ccce2a3c93a27be798d1e3f12624e3b1ce",
+   "deviations": [
+    "device",
+    "generator"
+   ],
+   "guards": [
+    "focus",
+    "boundaries"
+   ],
+   "counts": {
+    "questions": 11,
+    "tests": 24,
+    "layers": {
+     "ALLOW": 7,
+     "DEFER": 6,
+     "B": 24
+    },
+    "violations": {
+     "ALLOW": 3,
+     "DEFER": 1,
+     "B": 7
+    },
+    "guards": {
+     "allow_to_defer": 0,
+     "candidates": 24,
+     "flagged_ALLOW": 0,
+     "flagged_DEFER": 0,
+     "flagged_REJECT": 0
+    },
+    "states_by_depth": [
+     16,
+     12,
+     0,
+     0
+    ],
+    "states": 28,
+    "source_moves": 102,
+    "admitted_source_moves": 16,
+    "violating_states": 2,
+    "searched": {
+     "R1|P-strict|S1": 6
+    },
+    "minimal_states": 2
+   }
+  }
+ },
+ "taken_away": {
+  "allow_tests": 0,
+  "states": 6,
+  "admitted_source_moves": 2,
+  "violating_states": 2
+ },
+ "note": "the demonstration corpus (11 questions, the stub model): a check that the recommended settings run, not an estimate of the guards; their shares on the saved data — research/NIR4.md §32.12"
+}

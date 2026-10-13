@@ -1,6 +1,7 @@
 """The finishing of the complex of semester 4 (PLAN_NIR4_FINISH.md; scripts/review2.py, series «Доработка комплекса»).
 
-Задача 2 — the LLM in the complex: outputs/nir4/finish/llm_equivalence.json (no problems, the answers and events
+Задача 3 — the recommended settings: the file (schema, the guards by the decision on case, runs to the report), the
+button of the form, DEFAULTS unchanged, the demonstration and its entry. Задача 2 — the LLM in the complex: outputs/nir4/finish/llm_equivalence.json (no problems, the answers and events
 of Задача 15, the model not loaded, its entry llm_in_complex). Задача 1 — the guard case (research/method.md §22): the counting of flagged states on made-up results (at the step of
 the casing error or at any step, in one mode or in every mode, a state derived in no mode), the breakdown by code and by
 part of speech; the saved scan outputs/nir4/finish/case_scan.json — its decision follows the rule of §22.4 from its own
@@ -13,6 +14,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
+import tempfile
 import unittest
 
 from scripts import nir4_protocol, review2
@@ -198,6 +200,81 @@ class LLMEquivalenceTest(unittest.TestCase):
     def test_counts_and_ids_only(self):
         text = self.path.read_text(encoding="utf-8")
         self.assertLessEqual(set(re.findall("[А-Яа-яЁё]+", text)), {"Доработка", "комплекса", "Задача"})  # no texts
+
+
+DEFAULTS_SHA256 = "085e0363dcdfccd6d36cdca1de93ae91a395b1181fc665e12c73ed73eb65cba4"  # nir4/settings.py::DEFAULTS at f031f70
+
+
+class RecommendedSettingsTest(unittest.TestCase):
+    """Задача 3: the file of the recommended settings, the button of the form, the defaults kept, the demonstration."""
+
+    def test_the_file(self):
+        from nir4 import settings
+        s = settings.load(ROOT / "nir4/data/recommended_settings.json")
+        self.assertEqual(settings.normalize(s), s)
+        self.assertEqual((s["chain_mode"], s["profile"], s["strategies"], s["budgets"]), ("R1", "P-strict", ["S1"], [16]))
+        accepted = load(SCAN)["decision"]["accepted"]  # the guard case enters only if the rule of §22.4 accepted it
+        self.assertEqual(s["generator"]["guards"], ["focus", "boundaries"] + (["case"] if accepted else []))
+
+    def test_the_defaults_do_not_change(self):
+        from nir4 import settings
+        from scripts.audit_sberquad import canonical
+        self.assertEqual(digest(canonical(settings.DEFAULTS)), DEFAULTS_SHA256)
+        self.assertEqual(settings.DEFAULTS["generator"]["guards"], [])
+
+    def test_the_file_runs(self):
+        import tempfile
+        from nir4 import pipeline, settings
+        from scripts import nir4 as cli
+        s = settings.load(ROOT / "nir4/data/recommended_settings.json")
+        with tempfile.TemporaryDirectory() as temp:
+            done = pipeline.run_stages(s, "report", root=temp)
+            self.assertTrue(all(done[k]["status"] == "complete" for k in pipeline.IMPLEMENTED))
+            self.assertEqual(cli.verify(pipeline.Run(s, temp)), [])
+            self.assertIn("nir4/detectors/focus.py", done["search"]["code"])
+
+    def test_the_button(self):
+        from fastapi.testclient import TestClient
+        from starlette.datastructures import FormData
+        from nir4 import jobs, settings
+        from nir4.web import create_app, runs
+        raw = {"schema": "nir4_settings", "name": "mine", "model": "mbert_squad1", "corpus": "sberquad_val_dev",
+               "profile": "P-base", "strategies": ["S3", "S4"], "budgets": [8, 32], "chain_mode": "R2"}
+        pairs = [(f["path"], v) for group in runs.layout(raw).values() for item in group for f in item["fields"]
+                 for v in (f["value"] if f["widget"] == "checkboxes" else [f["value"]])]
+        filled = settings.normalize(runs.recommended(runs.parse(FormData(pairs))))
+        self.assertEqual((filled["profile"], filled["strategies"], filled["budgets"], filled["generator"]["guards"]),
+                         ("P-strict", ["S1"], [16], ["focus", "boundaries"]))
+        self.assertEqual((filled["model"], filled["corpus"], filled["chain_mode"], filled["name"]),
+                         ("mbert_squad1", "sberquad_val_dev", "R2", "mine"))  # the user's fields stay
+        with tempfile.TemporaryDirectory() as temp:
+            queue = jobs.Queue(root=Path(temp), gpu_probe=lambda: None, disk_probe=lambda p: 50.0)
+            with TestClient(create_app(queue, run_scheduler=False), base_url="http://127.0.0.1") as client:
+                page = client.get("/runs").text
+                self.assertIn("Рекомендуемые настройки</button>", page)
+                self.assertIn('hx-post="/runs/recommended"', page)
+                data = {}
+                for key, value in pairs:
+                    data.setdefault(key, []).append(value)
+                text = client.post("/runs/recommended", headers={"HX-Request": "true"}, data=data).text
+                self.assertIn('name="generator.guards" value="focus" checked', text)
+                self.assertIn('name="strategies" value="S1" checked', text)
+                self.assertNotIn('name="strategies" value="S3" checked', text)
+                self.assertIn('<option value="P-strict" selected>', text)
+                self.assertIn("Настройки прошли проверку", text)
+                self.assertEqual(client.post("/runs/recommended", data=data).status_code, 403)
+
+    def test_the_demonstration(self):
+        path = ROOT / "outputs/nir4/finish/recommended_demo.json"
+        document = load(path)
+        runs_, taken = document["runs"], document["taken_away"]
+        self.assertEqual(runs_["recommended"]["guards"], ["focus", "boundaries"])
+        self.assertEqual(taken["states"], runs_["default"]["counts"]["states"] - runs_["recommended"]["counts"]["states"])
+        self.assertGreaterEqual(min(taken.values()), 0)
+        entry = review2.last_entry("recommended_settings", load(nir4_protocol.MANIFEST))
+        self.assertEqual(entry["files_sha256"], {
+            "outputs/nir4/finish/recommended_demo.json": digest(path.read_bytes()),
+            "nir4/data/recommended_settings.json": digest((ROOT / "nir4/data/recommended_settings.json").read_bytes())})
 
 
 if __name__ == "__main__":

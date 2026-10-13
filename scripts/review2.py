@@ -54,6 +54,10 @@ llm-equivalence [--register] — Доработка комплекса, Зада
            the tests whose pairs are in the cache of Задача 15 — against the records of Задача 15 (their SHA-256 in
            analysis.json) and the counts of analysis.json; every miss checked against the text of the test of S2 (case
            only) -> outputs/nir4/finish/llm_equivalence.json; --register — the entry "correction", key "llm_in_complex".
+recommended-demo [--register] — Доработка комплекса, Задача 3: the demonstration (the stub, CPU) by its settings and by
+           nir4/data/recommended_settings.json, to the report: tests by layer, the guards on the candidates, the states
+           of S(D), the violating and minimal states -> outputs/nir4/finish/recommended_demo.json; --register — the entry
+           "correction", key "recommended_settings" (with the recommended settings file).
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -4230,6 +4234,60 @@ def llm_equivalence_summary(document):
             for c, v in document["corpora"].items()} | {"problems": document["problems"]}
 
 
+# ---- Доработка комплекса, Задача 3: the recommended settings on the demonstration --------------------------------
+
+RECOMMENDED_DEMO = FINISH_OUTPUT / "recommended_demo.json"
+RECOMMENDED_SETTINGS = "nir4/data/recommended_settings.json"
+DEMO_SETTINGS = "nir4/data/demo_settings.json"
+
+
+def demo_counts(run, done):
+    """The counts of a run of the demonstration: tests by layer, the guards on the candidates of the generator, the
+    states of the spaces S(D) by depth, the searches, the minimizations (counts only)."""
+    layers = [0] * run.settings["depth"]
+    admitted = moves = 0
+    for line in (run.dir / "search/spaces.jsonl").read_text(encoding="utf-8").splitlines():
+        record = json.loads(line)
+        layers = [a + b for a, b in zip(layers, record["layers"])]
+        admitted += record["admitted_source_moves"]
+        moves += record["source_moves"]
+    test = done["test"]["counts"]
+    return {"questions": done["generate"]["counts"]["questions"], "tests": test["tests"], "layers": test["layers"],
+            "violations": test["violations"], "guards": test.get("guards"),
+            "states_by_depth": layers, "states": sum(layers), "source_moves": moves,
+            "admitted_source_moves": admitted, "violating_states": done["search"]["counts"]["violating_states"],
+            "searched": {k: v["searched"] for k, v in done["search"]["counts"]["summary"].items()},
+            "minimal_states": done["minimize"]["counts"]["minimal_states"]}
+
+
+def recommended_demo(output=RECOMMENDED_DEMO):
+    """outputs/nir4/finish/recommended_demo.json: the demonstration (the stub, on the CPU) by the settings of the
+    demonstration and by the recommended settings, to the report; how many tests and states the guards take away."""
+    import tempfile
+    from nir4 import pipeline, settings as settings_module
+    runs = {}
+    with tempfile.TemporaryDirectory() as temp:
+        for key, path in (("default", DEMO_SETTINGS), ("recommended", RECOMMENDED_SETTINGS)):
+            s = settings_module.load(ROOT / path)
+            done = pipeline.run_stages(s, "report", root=temp)
+            runs[key] = {"settings": path, "settings_sha256": settings_module.settings_sha256(s),
+                         "deviations": sorted(settings_module.deviations(s)),
+                         "guards": s["generator"]["guards"], "counts": demo_counts(pipeline.Run(s, temp), done)}
+    default, chosen = runs["default"]["counts"], runs["recommended"]["counts"]
+    document = {"schema": "nir4_finish_recommended_demo", "task": task_of("Задача 3", FINISH),
+                "files_sha256": {p: digest((ROOT / p).read_bytes()) for p in (DEMO_SETTINGS, RECOMMENDED_SETTINGS)},
+                "runs": runs,
+                "taken_away": {"allow_tests": default["layers"].get("ALLOW", 0) - chosen["layers"].get("ALLOW", 0),
+                               "states": default["states"] - chosen["states"],
+                               "admitted_source_moves": default["admitted_source_moves"]
+                               - chosen["admitted_source_moves"],
+                               "violating_states": default["violating_states"] - chosen["violating_states"]},
+                "note": "the demonstration corpus (11 questions, the stub model): a check that the recommended settings "
+                        "run, not an estimate of the guards; their shares on the saved data — research/NIR4.md §32.12"}
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -4331,7 +4389,24 @@ def main(argv=None):
     command = commands.add_parser("llm-equivalence", help="Доработка комплекса, Задача 2: LLM через код комплекса на eval "
                                                           "и XQuAD против кэша и записей Задачи 15 (модель не грузится)")
     command.add_argument("--register", action="store_true", help="запись addenda llm_in_complex с хешем файла")
+    command = commands.add_parser("recommended-demo", help="Доработка комплекса, Задача 3: демонстрация по своим и по "
+                                                           "рекомендуемым настройкам — что убрали стражи")
+    command.add_argument("--register", action="store_true", help="запись addenda recommended_settings с хешами файлов")
     args = cli.parse_args(argv)
+    if args.command == "recommended-demo":
+        document = recommended_demo()
+        summary = {k: {"tests": v["counts"]["layers"], "states": v["counts"]["states"],
+                       "guards": v["counts"]["guards"]} for k, v in document["runs"].items()}
+        summary["taken_away"] = document["taken_away"]
+        if args.register:
+            addendum("correction", "recommended_settings", "Задача 3", "рекомендуемые настройки "
+                     "(nir4/data/recommended_settings.json: R1, P-strict, S1, бюджет 16, стражи focus и boundaries; "
+                     "страж case не принят, §33.1) и прогон демонстрации по ним против настроек демонстрации; значения "
+                     "по умолчанию не меняются",
+                     [RECOMMENDED_DEMO.relative_to(ROOT).as_posix(), RECOMMENDED_SETTINGS],
+                     {"finding": "PLAN_NIR4_FINISH.md", "totals": summary}, series=FINISH)
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
     if args.command == "llm-equivalence":
         document = llm_equivalence()
         summary = llm_equivalence_summary(document)

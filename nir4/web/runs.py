@@ -13,6 +13,10 @@ A generative model (PLAN_NIR4_FINISH.md, Задача 2) — the LLM of the regi
 «generative» — is read by the reader llm: the form puts it in place of the default reader; the schema refuses S3 and S4
 for it, and the page shows its message.
 
+The button «Рекомендуемые настройки» (PLAN_NIR4_FINISH.md, Задача 3) puts into the form the profile, the strategies, the
+budgets and the guards of nir4/data/recommended_settings.json; the model, the corpus and the other fields stay as they
+are. The defaults of the schema do not change.
+
 Requests that change something (check, upload, submit, stop, continue) must come from the pages: HTMX marks them with
 the header HX-Request, and an Origin, when the browser sends one, must be the local address.
 """
@@ -73,6 +77,8 @@ CUSTOM_SPECS = (("custom_model.kind", "select", ("", "generative")), ("custom_mo
                 ("custom_model.revision", "text", ()), ("custom_model.abstains", "select", ("false", "true")),
                 ("custom_model.quantization", "select", ("nf4", "bf16")))
 BF16 = "bf16"  # the form's name of "quantization": null
+RECOMMENDED = registry.ROOT / "nir4/data/recommended_settings.json"  # PLAN_NIR4_FINISH.md, Задача 3
+RECOMMENDED_FIELDS = ("profile", "strategies", "budgets", "generator.guards")  # what the button fills in
 
 
 # ---- the form from the schema ------------------------------------------------------------------------------
@@ -257,6 +263,20 @@ def parse(form):
     return value
 
 
+def recommended_values():
+    """{field: value} of the recommended settings the button puts into the form."""
+    source = json.loads(RECOMMENDED.read_text(encoding="utf-8"))
+    return {path: copy.deepcopy(lookup(source, path)) for path in RECOMMENDED_FIELDS}
+
+
+def recommended(value):
+    """The settings object of the form with the fields of the recommended settings; the rest as it is."""
+    result = copy.deepcopy(value)
+    for path, item in recommended_values().items():
+        place(result, path, item)
+    return result
+
+
 # ---- facts the page shows next to the form -----------------------------------------------------------------
 
 @lru_cache(maxsize=32)
@@ -422,7 +442,16 @@ def router(queue, templates):
         return page(request, "runs.html", {"page": "runs", "form": layout(), "stages": pipeline.IMPLEMENTED,
                                            "until": pipeline.IMPLEMENTED[-1], "check": None, "corpora": corpora(),
                                            "models": models(), "corpus_names": list(registry.CORPORA),
-                                           **jobs_context()})
+                                           "recommended": recommended_values(), **jobs_context()})
+
+    @routes.post("/runs/recommended", response_class=HTMLResponse, dependencies=[Depends(from_the_pages)])
+    async def recommended_form(request: Request):
+        async with request.form() as form:
+            value, until = parse(form), (form.get("until") or "").strip() or pipeline.IMPLEMENTED[-1]
+        value = recommended(value)
+        context = {"form": layout(value), "check": check(value), "stages": pipeline.IMPLEMENTED, "until": until,
+                   "oob": True}
+        return page(request, "_form.html", context)
 
     @routes.post("/runs/check", response_class=HTMLResponse, dependencies=[Depends(from_the_pages)])
     async def check_form(request: Request):
