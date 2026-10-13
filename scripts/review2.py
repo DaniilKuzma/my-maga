@@ -44,6 +44,10 @@ case-scan [--register] — Доработка комплекса, Задача 1
            casing error; their steps derived again by the current core) with the decision by the rule of §22.4, and on
            layer 1 of R1 / P-strict of the stored spaces of eval and XQuAD -> outputs/nir4/finish/case_scan.json
            (counts and ids); --register — the entry kind "correction", key "case_guard", series «Доработка комплекса».
+           --broad [--register] — after the scan, at the request of the user (13.10.2026): the same regression set
+           with the broad reading «the whole word or at least one part of a word with a hyphen outside the
+           dictionary», added to the file as the block broad_reading (descriptive; the decision does not change);
+           --register — the entry "correction", key "case_guard-2".
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -3896,12 +3900,114 @@ def case_scan(output=CASE_SCAN, workers=None):
     return document
 
 
+BROAD_NOTE = "после замера, на решение не влияет"
+
+
+def broad_outside(text):
+    """The broad reading of «outside the dictionary» (after the scan, not the definition of method.md §22.2): the whole
+    word unknown to the dictionary, or, for a word with a hyphen inside, at least one part."""
+    from nir4.detectors import case
+    parts = [part for part in text.split("-") if any(ch.isalpha() for ch in part)]
+    hyphen = "-" in text[1:-1] and len(parts) >= 2
+    return not case.known(text) or (hyphen and any(not case.known(part) for part in parts))
+
+
+def case_miss_reason(parsed, move):
+    """Why the guard is silent on a step, by the attributes of w only (no text)."""
+    from nir4.detectors import Context, case
+    ctx = Context(parsed, parsed, move)
+    word = ctx.sigma[0]
+    if word["pos"] == "PUNCT":
+        return "the first token of sigma is punctuation"
+    if case.leaves_start(ctx, word) is None:
+        return "w does not leave the start"
+    if case.known(word["text"]) and not case.name_reading(word["text"]):
+        return "known to the dictionary without a name reading"
+    return "other"
+
+
+def case_state_broad(job):
+    """case_state with the broad reading of «outside the dictionary» put into the guard for this job only, and the
+    reason of silence at every step."""
+    from scripts import nir3_eval, nir4_detectors as det
+    from nir4.detectors import case
+    rows = det.WORKER.setdefault("rows", {})
+    if not rows:
+        rows.update({c: nir3_eval.rows_of(c) for c in GUARD_CORPORA})
+    state_id, exports = job
+    result = {"state_id": state_id, "modes": {}}
+    narrow = case.outside_dictionary
+    case.outside_dictionary = broad_outside
+    try:
+        for mode, export in sorted(exports.items()):
+            steps, error = det.derive_steps(export, rows)
+            if error:
+                result["modes"][mode] = {"error": error}
+                continue
+            found = []
+            for text, move, old in steps:
+                parsed = det.WORKER["parse"].parse(text)
+                codes, pos = case_view(parsed, move)
+                entry = {"step": old["step"], "family": move["family"], "generator_status": move["decision"]["status"],
+                         "codes": codes[CASE], "pos": pos}
+                if not codes[CASE]:
+                    entry["silent"] = case_miss_reason(parsed, move)
+                found.append(entry)
+            result["modes"][mode] = {"steps": found}
+    finally:
+        case.outside_dictionary = narrow
+    return result
+
+
+def case_broad(output=CASE_SCAN, workers=None):
+    """The descriptive count of the user's request after the scan (13.10.2026): the regression set with the broad reading
+    of «outside the dictionary», added to case_scan.json as the block broad_reading; the fields of the scan, its rule
+    and its decision are kept as they are."""
+    from concurrent.futures import ProcessPoolExecutor
+    document = json.loads(Path(output).read_text(encoding="utf-8"))
+    if "broad_reading" in document:
+        raise SystemExit("the block broad_reading is there already")
+    not_fixed, unchanged = case_regression_states()
+    with ProcessPoolExecutor(workers, initializer=guards_init) as pool:
+        results = list(pool.map(case_state_broad, case_jobs(not_fixed + unchanged), chunksize=2))
+    regression = case_regression(not_fixed, unchanged, results)
+    by_id = {r["state_id"]: r for r in results}
+    silent = []
+    for state in not_fixed:
+        if state["state_id"] in regression["not_fixed"]["flagged_ids"]:
+            continue
+        reasons = sorted({s["silent"] for m in by_id[state["state_id"]]["modes"].values() for s in m.get("steps", [])
+                          if s["step"] == state["casing_step"] and "silent" in s})
+        silent.append({"state_id": state["state_id"], "class": state["class"], "reasons": reasons})
+    part, rest = regression["not_fixed"], regression["unchanged"]
+    document["broad_reading"] = {
+        "note": BROAD_NOTE,
+        "reading": "outside the dictionary: the whole word unknown to the dictionary, or, for a word with a hyphen "
+                   "inside, at least one part (the definition of method.md §22.2: for a word with a hyphen, at least "
+                   "one part only); the other conditions, the counting and the rule as in §22.4",
+        "not_fixed": {"states": part["states"], "flagged": part["flagged"], "by_class": part["by_class"],
+                      "by_code": part["by_code"], "flagged_ids": part["flagged_ids"], "not_flagged": silent},
+        "unchanged": {"states": rest["states"], "flagged": rest["flagged"], "by_code": rest["by_code"],
+                      "by_code_and_pos": rest["by_code_and_pos"], "flagged_by_label": rest["flagged_by_label"],
+                      "flagged_ids": rest["flagged_ids"]},
+        "added_to_narrow": {"not_fixed": sorted(set(part["flagged_ids"])
+                                                - set(document["regression"]["not_fixed"]["flagged_ids"])),
+                            "unchanged": sorted(set(rest["flagged_ids"])
+                                                - set(document["regression"]["unchanged"]["flagged_ids"]))}}
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def case_summary(document):
     regression, layer = document["regression"], document["layer1_r1_p_strict"]
     return {"not_fixed": f"{regression['not_fixed']['flagged']} / {regression['not_fixed']['states']}",
             "unchanged": f"{regression['unchanged']['flagged']} / {regression['unchanged']['states']}",
             "accepted": document["decision"]["accepted"],
-            "layer1": {c: f"{v['flagged']} / {v['states']} = {v['share']}" for c, v in layer.items()}}
+            "layer1": {c: f"{v['flagged']} / {v['states']} = {v['share']}" for c, v in layer.items()},
+            **({"broad_reading": {"note": document["broad_reading"]["note"],
+                                  "not_fixed": f"{document['broad_reading']['not_fixed']['flagged']} / 18",
+                                  "unchanged": f"{document['broad_reading']['unchanged']['flagged']} / 707"}}
+               if "broad_reading" in document else {})}
 
 
 def register_result(key, task, output, totals, reason):
@@ -4000,7 +4106,22 @@ def main(argv=None):
     command = commands.add_parser("case-scan", help="Доработка комплекса, Задача 1: страж регистра case на регрессионном "
                                                     "наборе 748 состояний (решение по правилу §22.4) и на слое 1")
     command.add_argument("--register", action="store_true", help="запись addenda case_guard с хешем файла")
+    command.add_argument("--broad", action="store_true", help="после замера: описательный счёт при широком прочтении "
+                                                              "«вне словаря» — блок broad_reading того же файла")
     args = cli.parse_args(argv)
+    if args.command == "case-scan" and args.broad:
+        document = case_broad() if args.register is False else json.loads(CASE_SCAN.read_text(encoding="utf-8"))
+        summary = case_summary(document)
+        if args.register:
+            if "broad_reading" not in document:
+                raise SystemExit("no block broad_reading: run case-scan --broad first")
+            addendum("correction", "case_guard-2", "Задача 1", "case_scan.json с блоком broad_reading: описательный счёт "
+                     "при широком прочтении «вне словаря» (целое слово или хотя бы одна часть слова через дефис) — "
+                     "после замера, на решение не влияет; поля замера, правило и решение §22.4 прежние",
+                     [CASE_SCAN.relative_to(ROOT).as_posix()], {"finding": "PLAN_NIR4_FINISH.md", "totals": summary},
+                     series=FINISH)
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
     if args.command == "case-scan":
         document = case_scan()
         summary = case_summary(document)

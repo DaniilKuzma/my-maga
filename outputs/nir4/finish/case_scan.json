@@ -317,5 +317,155 @@
    ]
   }
  },
- "seconds": 12.3
+ "seconds": 12.3,
+ "broad_reading": {
+  "note": "после замера, на решение не влияет",
+  "reading": "outside the dictionary: the whole word unknown to the dictionary, or, for a word with a hyphen inside, at least one part (the definition of method.md §22.2: for a word with a hyphen, at least one part only); the other conditions, the counting and the rule as in §22.4",
+  "not_fixed": {
+   "states": 18,
+   "flagged": 15,
+   "by_class": {
+    "capital_inside|no_propn_unknown": {
+     "states": 1,
+     "flagged": 0
+    },
+    "capital_inside|propn_unknown": {
+     "states": 6,
+     "flagged": 6
+    },
+    "lower_name|no_propn_only_common": {
+     "states": 2,
+     "flagged": 0
+    },
+    "lower_name|no_propn_unknown": {
+     "states": 9,
+     "flagged": 9
+    }
+   },
+   "by_code": {
+    "case_name_ambiguous": 7,
+    "case_name_unknown": 9,
+    "case_propn_unknown": 6
+   },
+   "flagged_ids": [
+    "08f6c18e6d7ff1da25fd9f6f09d217ee9214419270f9707c5c0ecae96bd6ee1c",
+    "1674960af5b4fd223fd77d31506787ef33a99b2907564c3d57bb114b5db84b63",
+    "1f36f67b30a80e2c55260e99b79ad9938eb8f21d02c71ac5d49a041807374095",
+    "313911fbd4e5d47ab0abf2c9e639eb91fd9fefd8196013af4096c5fa21fe98cf",
+    "48a48d8340972e3b95136b7836c8f9661c67ee23e818f6e2d8cb851c509ebbc0",
+    "4c56efbc0da22c3fe249981f0b2351a7c595fccd3dcd33a25cee1115d3dad513",
+    "523e0cbf6346e8fe81abc101c78addf6ec2bf217ddf966da7dd84df3cb6e5b54",
+    "84e8955e41d6dfab1cc1dcfeb7381538fd1128af272fe178a93cc28515666ca1",
+    "945671403989034c8e4e48d01363e5808ad9250b451a03175545863e82cabbdb",
+    "a9a3a550fb624fce42c42bfd1467780425ec6b5bef2f5245be3dd67ef92556d3",
+    "bf09beb4718e1825abf41ca0aaa48f454101c3416091d158287f84c32f1d9fff",
+    "d8dc8964a2f6eda7478e17bfc9beb74cc980ff5d1decb9dd3df97b4a2f859971",
+    "dfac1622192f91a315da2cc97f19588b52bd4a77c78ad553743c6013cc1ddad3",
+    "f33c3917035224070f87cc92aa1e406087f43833b8bee12d5a1c76ada10d363d",
+    "f8a80ab4436083ab77af1a4060acb17241ea39a668abc083fec1e51636594c02"
+   ],
+   "not_flagged": [
+    {
+     "state_id": "808b9088798b435c854d4702cf90c6324a9271fd272f8c6cc03cd17b84356445",
+     "class": "lower_name|no_propn_only_common",
+     "reasons": [
+      "known to the dictionary without a name reading"
+     ]
+    },
+    {
+     "state_id": "5ce48d4f6689b8488e3f45b455c27df607d5d00dddecd74cf8ad645ad2bf62cf",
+     "class": "lower_name|no_propn_only_common",
+     "reasons": [
+      "known to the dictionary without a name reading"
+     ]
+    },
+    {
+     "state_id": "d7b897454a8ce35bf3ac5061e3f4f12cfb3bb64fccd662ed8f3c8f85b95d52aa",
+     "class": "capital_inside|no_propn_unknown",
+     "reasons": [
+      "the first token of sigma is punctuation"
+     ]
+    }
+   ]
+  },
+  "unchanged": {
+   "states": 707,
+   "flagged": 37,
+   "by_code": {
+    "case_name_ambiguous": 2,
+    "case_name_unknown": 8,
+    "case_propn_unknown": 27,
+    "case_single_letter": 2
+   },
+   "by_code_and_pos": {
+    "case_name_ambiguous": {
+     "ADJ": 1,
+     "NOUN": 1
+    },
+    "case_name_unknown": {
+     "ADJ": 6,
+     "ADP": 2
+    },
+    "case_propn_unknown": {
+     "PROPN": 27
+    },
+    "case_single_letter": {
+     "PROPN": 2
+    }
+   },
+   "flagged_by_label": {
+    "ambiguous": 1,
+    "defective_move": 12,
+    "sound": 24
+   },
+   "flagged_ids": [
+    "0044002b1b3383026c00fdbaed41058617f2448ae546fc3842747f7854291e0e",
+    "0f21f493842cbf65415cc2dee1435599862f646a912a6ef3409963fea9fd9247",
+    "11991b0a812660258dd490486ab81627ffe350486c4214e4589c15240fa33840",
+    "1415b97f5145f87899ceab2a1f26666a0075aa266220098df1c7d0a830d6e3f6",
+    "1bfae7014d0939473d6dd83d0220aea7659c5fac7a558d298dd9b140ba019063",
+    "2787adedfc83503d54f486f66b61a36b750873b96d0f11f8cd8f9473fa0476b0",
+    "2ac16dcadb83b6d588871da8441010d280f6ef4c59d0ccac2d83fb169bf0eff6",
+    "2e0abe8f3cf56526633ef524908387a636291ec09eb7ab1353d4dadcb74ea599",
+    "31af4797f58bf035b43a9b8bdc398ae3536ca9b8e48d5d386094a6bceeef1513",
+    "561657a04eba849549b251603c3f7a8dc33efd889fef69dd86e9b6d5cbb58f05",
+    "565a44842cfc9be2b3c209c5927f573674c8aceb3a504437a0998951e46a2f65",
+    "5ef6c40a074f088689a367d216855d4dd28d844b7d9286bf800c263cbb6dbc46",
+    "6266afa00ed113a3611ca0a14666cb9d8c187b8056dbfdc7b3ef5bbecccac7ea",
+    "649cd295b5d44bb17b386e62f50f5be17b75a3bf489580f1c7daf6f7a416b735",
+    "67e16267636af556cc9e2f34f4908c2bdd26183429f465c159cbef1747469f21",
+    "6a774d174ca68359be62e4c2aec8a453642ba246c778bb71d64d784e514d0d26",
+    "6fbed0613a9c7c261c2e5327d121c2145a5ff15f59886b5816cc07123b951174",
+    "78ce4654c95bce429d4c6846dfe40692b60a388bc64982cf3066b172589bf79d",
+    "7bbde691bea4d1aa1d31f57d9d6bd2c399c7a7a5c6a3f0b37991efe24d95fa9d",
+    "8c9724e3d183bed5f71e3956bc26f52fa3a6a45cc289e621eb2ac60413faa9ca",
+    "8d714fb53f089c03da01ca8579a8a59c972c07a711d4efe1fd7e229c11e837c7",
+    "9450a7e1c33ab0bb5ea19f9ba2455ab388e4a7a2a024511581ce247349ba0ce7",
+    "ab646e3c7a11900b8b0ecbd2fb0481fe44e71ffd650f30299bb1795d216563f7",
+    "af5b2a2551c879d10d0429d339c363525ec388fe2000ce8ebef0ee642a6d315a",
+    "b2a293e63b64627d50032f8059f83430fc86f0dbc1cd47a9338b3daa37af26ca",
+    "b7decdd8753bbaf6e367141917ed86c4bf3b780503e7661f3a8d29e7b37e1ffc",
+    "c1843024f4d79955a52fc9da49440318f1761ea6fbc64c4806c6c591622514d0",
+    "c3158d15dacc23ede7a67f1074894fc463887166e1015c8dd711d48ff5b30f1c",
+    "c3bbbc4924fc1a1a2a8f4eb27eda378ff8472daff9c7a9d2ef877eb1673f570e",
+    "c5dff5d6fdf49063401be7e0c018f8feb9070c07d4c41a2e8208dff611a6d120",
+    "ceb1e77d720a4f7204af651d033d0cd9b0fdb1f8124dcabaf566a158170f0cc2",
+    "d74efeb47a7eb16e6e736b97067f4ed18308a39246d6b6ef226b16a5fa0b000e",
+    "df5b1c00d308c63dc76569069fe887ce65c3353d76a6de70319ec29098d7482c",
+    "ec6415cff2dc069a604b1ba8c39720db79d486e0eec97434416a5ee525c29847",
+    "f083d189d4a8b31aded803b43d0fa5b4a655616721e23a01a3ec7cbb6b6ea933",
+    "f090dd1001e29dfc57872c011dc7ae110d50ab0271d444ebe0549a55375e1bd5",
+    "f2ac84c51024fe1bfead0db2e6de00919742cf97ec7b9e24b0afc950fe33a9e1"
+   ]
+  },
+  "added_to_narrow": {
+   "not_fixed": [
+    "523e0cbf6346e8fe81abc101c78addf6ec2bf217ddf966da7dd84df3cb6e5b54",
+    "84e8955e41d6dfab1cc1dcfeb7381538fd1128af272fe178a93cc28515666ca1",
+    "a9a3a550fb624fce42c42bfd1467780425ec6b5bef2f5245be3dd67ef92556d3",
+    "f33c3917035224070f87cc92aa1e406087f43833b8bee12d5a1c76ada10d363d"
+   ],
+   "unchanged": []
+  }
+ }
 }

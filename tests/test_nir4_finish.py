@@ -4,7 +4,8 @@
 the casing error or at any step, in one mode or in every mode, a state derived in no mode), the breakdown by code and by
 part of speech; the saved scan outputs/nir4/finish/case_scan.json — its decision follows the rule of §22.4 from its own
 counts, it was counted after the definitions method_md-7 and method_md-8 by the registered code of the guard, it holds
-counts and ids only, and its entry case_guard pins it.
+counts and ids only, and its last entry (case_guard-2) pins it; the block broad_reading added after the scan at the
+request of the user (13.10.2026) is descriptive: the fields of the scan and its decision stay those of case_guard.
 """
 from __future__ import annotations
 
@@ -113,8 +114,8 @@ class CaseScanTest(unittest.TestCase):
         self.assertLess(entries["method_md-8"]["recorded_at_utc"], revisions[0]["recorded_at_utc"])
 
     def test_the_entry_pins_the_file(self):
-        entry = next(e for e in self.manifest["addenda"] if e.get("key") == "case_guard")
-        self.assertEqual(entry["kind"], "correction")
+        entry = review2.last_entry("case_guard", self.manifest)
+        self.assertEqual((entry["kind"], entry["key"]), ("correction", "case_guard-2"))
         self.assertEqual(entry["files_sha256"], {"outputs/nir4/finish/case_scan.json": digest(SCAN.read_bytes())})
         self.assertEqual(entry["totals"], review2.case_summary(self.document))
 
@@ -138,7 +139,24 @@ class CaseScanTest(unittest.TestCase):
             elif isinstance(value, str) and re.search("[А-Яа-яЁё]", value):
                 cyrillic.append(path)
         walk(self.document, "")
-        self.assertEqual(sorted(cyrillic), ["decision.words", "task"])  # no text of a corpus, only the record's words
+        # no text of a corpus, only the words of the record
+        self.assertEqual(sorted(cyrillic), ["broad_reading.note", "decision.words", "task"])
+
+    def test_the_broad_reading_is_descriptive(self):
+        """The broad reading «the whole word or at least one part of a word with a hyphen outside the dictionary» flags a
+        superset of the states the definition flags; the decision of the scan is that of its first entry."""
+        broad, regression = self.document["broad_reading"], self.document["regression"]
+        self.assertEqual(broad["note"], review2.BROAD_NOTE)
+        for part in ("not_fixed", "unchanged"):
+            narrow, wide = set(regression[part]["flagged_ids"]), set(broad[part]["flagged_ids"])
+            self.assertLessEqual(narrow, wide)
+            self.assertEqual(sorted(wide - narrow), broad["added_to_narrow"][part])
+        self.assertEqual(len(broad["not_fixed"]["not_flagged"]) + broad["not_fixed"]["flagged"], 18)
+        first = next(e for e in self.manifest["addenda"] if e.get("key") == "case_guard")
+        self.assertEqual(first["totals"]["accepted"], self.document["decision"]["accepted"])
+        self.assertEqual({k: first["totals"][k] for k in ("not_fixed", "unchanged")},
+                         {k: review2.case_summary(self.document)[k] for k in ("not_fixed", "unchanged")})
+        self.assertTrue(review2.broad_outside("Ростов-на-Дону") is False and review2.broad_outside("Кнутсдоттир"))
 
 
 if __name__ == "__main__":
