@@ -1,0 +1,308 @@
+{
+ "packet_sha256": "40b9af8b117f5da8731910936eab3f26b108e92b13719229f8be06b21b7425ed",
+ "reviewer": "assistant",
+ "independent": false,
+ "procedure": "research/eda_baseline_protocol.md §7: читался только packet.jsonl (вопрос, эталоны, предложение до и после, ответы под буквами); key.json не открывался до записи всех меток; рубрика research/NIR2.md §24",
+ "reviews": {
+  "E001": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E002": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E003": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E004": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E005": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E006": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E007": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E008": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E009": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E010": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E011": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E012": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E013": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E014": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E015": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E016": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E017": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E018": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E019": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E020": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E021": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E022": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "разрыв именной группы перестановкой: смысл и ответ сохранены, допустимость порядка спорна"
+  },
+  "E023": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E024": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E025": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E026": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E027": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E028": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E029": {
+   "label": "ambiguous",
+   "model_error_types": {},
+   "note": "постпозиция предлога: смысл и ответ сохранены, допустимость порядка спорна"
+  },
+  "E030": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E031": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E032": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E033": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E034": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E035": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E036": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E037": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E038": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E039": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E040": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E041": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E042": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E043": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E044": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E045": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E046": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E047": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E048": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E049": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E050": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  },
+  "E051": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E052": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E053": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "порядок слов непривычный, но допустимый; смысл, ответ и грамматика сохранены"
+  },
+  "E054": {
+   "label": "model_error",
+   "model_error_types": {},
+   "note": "порядок слов непривычный, но допустимый; смысл, ответ и грамматика сохранены"
+  },
+  "E055": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E056": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E057": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E058": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E059": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка нарушила грамматику"
+  },
+  "E060": {
+   "label": "transformation_defect",
+   "model_error_types": {},
+   "note": "перестановка изменила смысл или ответ"
+  }
+ }
+}

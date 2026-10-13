@@ -58,6 +58,8 @@ COMMANDS = {
                                  "hashes are in outputs/nir2/eval/suites/counts.json)",
     "outputs/nir4/review2/llm/cache/": "python scripts/llm_eval.py sources --ea and python scripts/llm_eval.py tests "
                                        "--ea (GPU; the answer cache of the LLM, research/llm_protocol.md)",
+    "outputs/nir4/review2/eda/": "python scripts/review2.py eda-baseline --build --run (GPU; the EDA swap suites, runs "
+                                 "and their prediction cache, research/eda_baseline_protocol.md)",
     "outputs/nir3/cache/":"python scripts/nir3_regression.py runs and the runs of scripts/nir3_eval.py (GPU; the "
                            "prediction cache of NIR-3)",
 }

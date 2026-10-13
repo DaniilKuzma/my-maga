@@ -3185,6 +3185,474 @@ def relocation_summary(document):
     return {"all": brief(document["all"]), **{k: brief(v) for k, v in document["categories"].items()}}
 
 
+# ---- Задача 20: the random swap of two words (EDA swap) on the sources of the ALLOW tests of S2 ---------------------
+
+EDA_PROTOCOL = "research/eda_baseline_protocol.md"
+EDA_KEY = "eda_baseline_protocol"
+EDA = OUTPUT / "eda"  # the export, suite, runs and cache: texts of the eval corpora, not in git
+EDA_CACHE = EDA / "cache"
+EDA_RESULT = OUTPUT / "eda_baseline.json"
+EDA_REVIEW = OUTPUT / "eda_review"
+EDA_CORPORA = ("sberquad_val_eval", "xquad_ru")
+EDA_SEED = "eda-baseline|"
+EDA_REVIEW_SEED = "eda-baseline-review|"
+EDA_LIMIT = 60
+EDA_LAYER = "EDA"
+EDA_NIR2_FALSE_ALARMS = {"sberquad_val_eval": {"ALLOW": 0.062, "B": 0.831}, "xquad_ru": {"ALLOW": 0.159, "B": 0.837}}
+
+
+def eda_registered():
+    """The protocol is pinned by its entry with the current hash, before any test is built or model called."""
+    entry = last_entry(EDA_KEY)
+    if not entry or entry["files_sha256"].get(EDA_PROTOCOL) != digest((ROOT / EDA_PROTOCOL).read_bytes()):
+        raise SystemExit(f"{EDA_PROTOCOL} is not registered with its current hash (addendum --key {EDA_KEY})")
+    return entry
+
+
+def changed_span(before, after):
+    """The sentence of `before` around its difference from `after` (scripts/qa_pilot.py::changed_sentence) as
+    [begin, stop) of `before`."""
+    start = 0
+    while start < min(len(before), len(after)) and before[start] == after[start]:
+        start += 1
+    tail = 0
+    while tail < min(len(before), len(after)) - start and before[-1 - tail] == after[-1 - tail]:
+        tail += 1
+    left, right = before.rfind(". ", 0, start), before.find(". ", len(before) - tail)
+    return (0 if left < 0 else left + 2), (len(before) if right < 0 else right + 1)
+
+
+def eda_tokens(text, begin, stop, golds):
+    """The maximal alphanumeric runs inside [begin, stop) that touch no gold span [(start, end)]."""
+    from scripts import check_word_integrity as words_
+    return [(a, b) for a, b in words_.words(text) if begin <= a and b <= stop
+            and not any(a < e and s < b for s, e in golds)]
+
+
+def eda_pair(text, tokens, source_sha256):
+    """The pair of tokens of the protocol (§3.4–3.5): pairs with different texts in order of position, one drawn by the
+    generator seeded with the hash of the question; None when there is no pair."""
+    import hashlib
+    import random
+    pairs = [(x, y) for i, x in enumerate(tokens) for y in tokens[i + 1:] if text[x[0]:x[1]] != text[y[0]:y[1]]]
+    if not pairs:
+        return None
+    rng = random.Random(int(hashlib.sha256((EDA_SEED + source_sha256).encode("utf8")).hexdigest(), 16))
+    return pairs[rng.randrange(len(pairs))]
+
+
+def eda_swap(text, first, second):
+    """(the text with the two tokens exchanged, the runs of its exact character map) (§3.6–3.7)."""
+    (a0, a1), (b0, b1) = first, second
+    new = text[:a0] + text[b0:b1] + text[a1:b0] + text[a0:a1] + text[b1:]
+    blocks = [(0, a0, 0), (b0, b1, a0), (a1, b0, a0 + b1 - b0), (a0, a1, a0 + b1 - b0 + b0 - a1), (b1, len(text), b1)]
+    runs = [{"source_start": s, "source_end": e, "target_start": t} for s, e, t in sorted(blocks) if e > s]
+    return new, runs
+
+
+def image(runs, position):
+    for run in runs:
+        if run["source_start"] <= position < run["source_end"]:
+            return run["target_start"] + position - run["source_start"]
+    raise ValueError("an unmapped position")
+
+
+def eda_test(test, corpus):
+    """(qa_handoff export, nir2_test record, details) of the EDA test of the question of `test` (the first ALLOW test
+    of its question), or (None, None, reason)."""
+    from nir2.suite import certificate_sha256
+    from scripts.audit_sberquad import canonical
+    source = test["source"]
+    text, answers = source["context"], source["answers"]
+    golds = [(s, s + len(t)) for t, s in zip(answers["text"], answers["answer_start"])]
+    begin, stop = changed_span(text, test["new_context"])
+    tokens = eda_tokens(text, begin, stop, golds)
+    pair = eda_pair(text, tokens, test["source_sha256"])
+    if pair is None:
+        return None, None, {"tokens": len(tokens)}
+    new, runs = eda_swap(text, *pair)
+    mapped = [{"source_answer_index": i, "status": "MAPPED", "source_text": t, "source_start": s, "text": t,
+               "start": image(runs, s), "end": image(runs, s) + len(t)}
+              for i, (t, s) in enumerate(zip(answers["text"], answers["answer_start"]))]
+    character_map = {"unit": "python_unicode_codepoint", "end_exclusive": True, "runs": runs,
+                     "unmapped_source": "deleted_join_whitespace", "unmapped_target": "inserted_join_whitespace"}
+    context_sha256 = digest(new)
+    export = {"schema": "qa_handoff", "id": f"{test['input_index']}:eda_swap:{context_sha256}",
+              "input_index": test["input_index"], "source": source, "source_sha256": test["source_sha256"],
+              "context": new, "question": source["question"],
+              "answers": {"text": [m["text"] for m in mapped], "answer_start": [m["start"] for m in mapped]},
+              "mapped_answers": mapped, "character_map": character_map, "capitalization_changes": [],
+              "punctuation_changes": [], "family": "eda_swap", "parser_check": "none",
+              "status": "AUTOMATIC_ALLOW_NOT_SEMANTICALLY_VERIFIED"}
+    view = [{k: m[k] for k in ("source_answer_index", "source_text", "source_start", "text", "start", "end")}
+            for m in mapped]
+    certificate = {"character_map": character_map, "capitalization_changes": [], "punctuation_changes": []}
+    starts = [m["start"] for m in mapped]
+    group = {"start": pair[0][0], "end": pair[1][1], "tokens": [list(pair[0]), list(pair[1])]}
+    record = {"schema": "nir2_test", "test_id": digest(canonical([corpus, test["source_sha256"], new, starts])),
+              "test_key": f"{test['source_sha256']}:{context_sha256}:{','.join(map(str, starts))}", "corpus": corpus,
+              "source": source, "source_sha256": test["source_sha256"], "context_cluster": digest(text),
+              "question": source["question"], "new_context": new, "new_context_sha256": context_sha256,
+              "mapped_answers": view, "status": EDA_LAYER, "reason_codes": [], "layers": [EDA_LAYER],
+              "primary": {"candidate_id": export["id"], "family": "eda_swap", "position": "random_swap",
+                          "group": group, "status": EDA_LAYER, "reason_codes": [],
+                          "certificate_sha256": certificate_sha256(test["source_sha256"], source["question"],
+                                                                   certificate, view)},
+              "certificate": certificate, "derivations": [], "input_index": test["input_index"],
+              "generator": {"eda_protocol": EDA_PROTOCOL, "first_allow_test": test["test_id"]}}
+    return export, record, {"tokens": len(tokens), "sentence": [begin, stop]}
+
+
+def s2_suite(corpus):
+    return ROOT / f"outputs/nir2/eval/suites/{corpus}/S2/suite.jsonl"
+
+
+def first_allow_tests(corpus):
+    """{source_sha256: the first ALLOW test of the question} in the order of the lines of the suite S2."""
+    first = {}
+    with open(s2_suite(corpus), encoding="utf8") as stream:
+        for line in stream:
+            test = json.loads(line)
+            if "ALLOW" in test["layers"] and test["source_sha256"] not in first:
+                first[test["source_sha256"]] = test
+    return first
+
+
+def eda_build(corpus, directory=None):
+    """The export and the suite of the EDA tests of a corpus in `directory` (default EDA/<corpus>), checked by both
+    checkers in separate processes; -> counts and hashes."""
+    import subprocess
+    from scripts.audit_sberquad import canonical
+    directory = Path(directory or EDA / corpus)
+    first = first_allow_tests(corpus)
+    exports, records, skipped, tokens = [], [], 0, []
+    for test in first.values():
+        export, record, details = eda_test(test, corpus)
+        tokens.append(details["tokens"])
+        if export is None:
+            skipped += 1
+            continue
+        exports.append(export)
+        records.append(record)
+    directory.mkdir(parents=True, exist_ok=True)
+    export_path, suite_path = directory / "export.jsonl", directory / "suite.jsonl"
+    nir4_protocol.write_atomic(export_path, "".join(json.dumps(e, ensure_ascii=False, sort_keys=True) + "\n"
+                                                    for e in exports))
+    nir4_protocol.write_atomic(suite_path, "".join(canonical(r) + "\n" for r in records))
+    checks = {}
+    for name, command in (("check_qa_export", [sys.executable, str(ROOT / "scripts/check_qa_export.py")]),
+                          ("check_word_integrity", [sys.executable, "-I", "-S",
+                                                    str(ROOT / "scripts/check_word_integrity.py")])):
+        done = subprocess.run([*command, str(export_path)], capture_output=True, text=True, encoding="utf-8")
+        if done.returncode:
+            raise SystemExit(f"{corpus}: {name} refuses the EDA export: {done.stderr[-500:]}")
+        result = json.loads(done.stdout)
+        checks[name] = {k: result[k] for k in ("records", "records_failed", "annotations") if k in result}
+    from statistics import median
+    return {"source_questions": len(first), "tests": len(records), "without_a_pair": skipped,
+            "contexts": len({r["context_cluster"] for r in records}),
+            "eligible_tokens": {"min": min(tokens), "median": median(tokens), "max": max(tokens)},
+            "checkers": checks, "export_sha256": digest(export_path.read_bytes()),
+            "suite_sha256": digest(suite_path.read_bytes())}
+
+
+def eda_models(corpus):
+    from nir2 import models, runner
+    return [m for m in models.MODELS if runner.admitted(m, corpus)]
+
+
+def eda_seed_cache(corpus, model, cache_dir=EDA_CACHE):
+    """The answers of the model on the sources (the source_prediction of the first ALLOW test of each question in its
+    S2 records) put into the cache of the EDA runs; the key the run computes must be the recorded cache_key."""
+    from nir2 import runner
+    identity = runner.model_identity(model)
+    cache = runner.Cache(cache_dir, identity)
+    records = {}
+    with open(ROOT / f"outputs/nir2/eval/runs/{corpus}/{model}/S2/predictions.jsonl", encoding="utf8") as stream:
+        for line in stream:
+            record = json.loads(line)
+            records[record["test_id"]] = record
+    entries, seen = [], set()
+    for test in first_allow_tests(corpus).values():
+        prediction = records[test["test_id"]]["source_prediction"]
+        key = cache.key(test["source"]["context"], test["question"])
+        if key != prediction["cache_key"]:
+            raise SystemExit(f"{corpus}/{model}: the key of the source differs from the recorded cache_key")
+        if key in seen or key in cache.entries:
+            continue
+        seen.add(key)
+        entries.append({"key": key, "device": "nir2_s2_records",
+                        **{f: prediction[f] for f in ("text", "start", "end", "score", "empty")}})
+    cache.add(entries)
+    return {"seeded": len(entries), "cache_directory": cache.directory.relative_to(ROOT).as_posix()}
+
+
+def gpu_snapshot():
+    import subprocess
+    try:
+        done = subprocess.run(["nvidia-smi", "--query-gpu=index,name,memory.used,memory.total,utilization.gpu",
+                               "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return {"error": str(error)}
+    cards = []
+    for line in done.stdout.strip().splitlines():
+        index, name, used, total, load = [x.strip() for x in line.split(",")]
+        cards.append({"index": int(index), "name": name, "memory_used_mib": int(used), "memory_total_mib": int(total),
+                      "utilization_percent": int(load)})
+    return {"at_utc": nir4_protocol.now(), "cards": cards}
+
+
+def eda_run_dir(corpus, model):
+    return EDA / "runs" / corpus / model
+
+
+def eda_run(corpus, model):
+    """One model on the EDA suite of a corpus through scripts/nir2_run.py (GPU) with the cache of the EDA runs; a
+    stopped run is continued with --resume. -> the GPU state before it and the summary of the run."""
+    import subprocess
+    directory = eda_run_dir(corpus, model)
+    manifest = directory / "run.json"
+    status = json.loads(manifest.read_text(encoding="utf8"))["status"] if manifest.exists() else None
+    before = gpu_snapshot()
+    if status != "complete":
+        seeded = eda_seed_cache(corpus, model)
+        done = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "scripts/nir2_run.py"), "--model", model,
+                               "--corpus", corpus, "--kind", "suite",
+                               "--input", (EDA / corpus / "suite.jsonl").relative_to(ROOT).as_posix(),
+                               "--output", directory.relative_to(ROOT).as_posix(),
+                               "--cache-dir", EDA_CACHE.relative_to(ROOT).as_posix(), *(["--resume"] if status else [])],
+                              cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        if done.returncode:
+            raise SystemExit(f"{corpus}/{model}: nir2_run.py failed: {done.stderr[-1500:]}")
+    else:
+        seeded = None
+    run = json.loads(manifest.read_text(encoding="utf8"))
+    if run["status"] != "complete":
+        raise SystemExit(f"{corpus}/{model}: the run stopped before the end; repeat the command to continue")
+    return {"gpu_before": before, "seeded": seeded, "invocations": run["invocations"]}
+
+
+def main_corpus(corpus_name):
+    """The resampling matrix of a corpus of the main experiment of NIR-2 (every run of summary.json, as
+    nir2_pairs builds it) and {model: the kept records of its S2 run}."""
+    from nir2 import metrics
+    summary = json.loads((ROOT / "outputs/nir2/eval/summary.json").read_text(encoding="utf8"))
+    runs = [metrics.read_run(ROOT / r["path"]) for r in summary["runs"] if r["corpus"] == corpus_name]
+    kept = {(r["suite"], r["model"]): metrics.admitted(r["records"], r["model"], corpus_name)[0] for r in runs}
+    corpus = metrics.Corpus({x["context_cluster"] for rs in kept.values() for x in rs})
+    return corpus, {m: rs for (s, m), rs in kept.items() if s == "S2"}
+
+
+def rate_draws(corpus, rows, num, den):
+    """rate() and its resampled ratios."""
+    import numpy as np
+    entry = rate(corpus, rows, num, den)
+    numerator, denominator = corpus.vector(rows, num), corpus.vector(rows, den)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return entry, (corpus.weights @ numerator) / (corpus.weights @ denominator)
+
+
+def eda_records(corpus, model):
+    from nir2 import metrics
+    run = metrics.read_run(eda_run_dir(corpus, model))
+    return metrics.admitted(run["records"], model, corpus)[0], run["predictions_sha256"]
+
+
+def eda_pair_measure(corpus_matrix, eda_rows, allow_rows):
+    """V0, V1 on the EDA tests and the ALLOW tests of the same sources, the paired difference EDA − ALLOW and the
+    descriptive numbers of the EDA tests."""
+    from nir2 import metrics
+    out = {}
+    for name in ("V0", "V1"):
+        eda, eda_draws = rate_draws(corpus_matrix, eda_rows, f"v_{name}", f"ok_{name}")
+        allow, allow_draws = rate_draws(corpus_matrix, allow_rows, f"v_{name}", f"ok_{name}")
+        out[name] = {"eda": {"violations": sum(r[f"v_{name}"] for r in eda_rows),
+                             "source_correct": sum(r[f"ok_{name}"] for r in eda_rows), "violation_rate": eda},
+                     "allow": {"violations": sum(r[f"v_{name}"] for r in allow_rows),
+                               "source_correct": sum(r[f"ok_{name}"] for r in allow_rows), "violation_rate": allow},
+                     "eda_minus_allow": {"value": round(eda["value"] - allow["value"], metrics.DIGITS),
+                                         "ci95": metrics.interval(eda_draws - allow_draws)}}
+    group = metrics.group(corpus_matrix, eda_rows)[0]
+    out["eda_descriptive"] = {"tests": len(eda_rows), "up": group["improved"],
+                              "changed_answer_share": round(group["inconsistent"] / len(eda_rows), metrics.DIGITS),
+                              "delta_f1": group["degradation"],
+                              "divergence_of_violations": group["divergence_of_violations"]}
+    return out
+
+
+def eda_analysis(builds=None, runs=None):
+    """{corpus: {models: {model: measure}, violating tests}} and the problems (ALLOW against measure_nir2.json)."""
+    measured = json.loads(MEASURE_NIR2.read_text(encoding="utf8"))
+    published = {(p["corpus"], p["model"]): p["layers"] for p in measured["pairs"] if p["group"] == "main"}
+    corpora, problems, violating = {}, [], {}
+    for corpus_name in EDA_CORPORA:
+        corpus_matrix, allow_records = main_corpus(corpus_name)
+        golds = gold_index([s2_suite(corpus_name).relative_to(ROOT).as_posix(),
+                            (EDA / corpus_name / "suite.jsonl").relative_to(ROOT).as_posix()])
+        part = {"models": {}}
+        violating[corpus_name] = defaultdict(dict)
+        for model in eda_models(corpus_name):
+            records, sha = eda_records(corpus_name, model)
+            eda_rows, eda_problems = measure_rows(records, golds)
+            allow_rows, allow_problems = measure_rows([r for r in allow_records[model] if "ALLOW" in r["layers"]],
+                                                      golds)
+            if eda_problems or allow_problems:
+                problems.append(f"{corpus_name}/{model}: {dict(eda_problems)} {dict(allow_problems)}")
+            entry = eda_pair_measure(corpus_matrix, eda_rows, allow_rows)
+            stored = published[(corpus_name, model)]
+            for name in ("V0", "V1"):
+                if entry[name]["allow"]["violation_rate"] != stored["ALLOW"]["variants"][name]["violation_rate"]:
+                    problems.append(f"{corpus_name}/{model}: ALLOW {name} differs from measure_nir2.json")
+            entry["b_layer_v0"] = stored["B"]["variants"]["V0"]["violation_rate"]
+            entry["predictions_sha256"] = sha
+            if runs:
+                entry["run"] = runs.get(f"{corpus_name}/{model}")
+            part["models"][model] = entry
+            for record in records:
+                if record["violation"]:
+                    violating[corpus_name][record["test_id"]][model] = record
+        if builds:
+            part["build"] = builds.get(corpus_name)
+        part["violating_tests"] = len(violating[corpus_name])
+        part["violation_pairs"] = sum(len(v) for v in violating[corpus_name].values())
+        part["source_correct_pairs"] = sum(e["V0"]["eda"]["source_correct"] for e in part["models"].values())
+        corpora[corpus_name] = part
+    return corpora, problems, violating
+
+
+def eda_allocation(counts, limit=EDA_LIMIT):
+    """Places of the review per corpus: all when the total is within the limit, else proportional by the largest
+    remainders, at least one per corpus with violating tests."""
+    total = sum(counts.values())
+    if total <= limit:
+        return dict(counts)
+    quotas = {c: limit * n / total for c, n in counts.items()}
+    places = {c: max(1 if counts[c] else 0, int(quotas[c])) for c in counts}
+    order = sorted(counts, key=lambda c: (-(quotas[c] - int(quotas[c])), c))
+    while sum(places.values()) < limit:
+        for c in order:
+            if sum(places.values()) < limit and places[c] < counts[c]:
+                places[c] += 1
+    return places
+
+
+def eda_packet(violating, directory=EDA_REVIEW):
+    """The review packet of the EDA tests violated by at least one model (protocol §7), made once."""
+    from nir2 import triage
+    from scripts.audit_sberquad import canonical
+    directory = Path(directory)
+    if (directory / "key.json").exists():
+        raise SystemExit("the EDA review packet exists; it is made once")
+    places = eda_allocation({c: len(v) for c, v in violating.items()})
+    chosen = []
+    for corpus_name in EDA_CORPORA:
+        ranked = sorted(violating[corpus_name], key=lambda t: (digest(EDA_REVIEW_SEED + t), t))
+        chosen += [(corpus_name, t) for t in ranked[:places[corpus_name]]]
+    tests = {}
+    for corpus_name in EDA_CORPORA:
+        with open(EDA / corpus_name / "suite.jsonl", encoding="utf8") as stream:
+            tests.update({t["test_id"]: t for t in map(json.loads, stream)})
+    units = sorted(chosen, key=lambda u: (digest(f"{EDA_REVIEW_SEED}packet|{u[1]}"), u[1]))
+    packet, items = [], {}
+    for number, (corpus_name, test_id) in enumerate(units, 1):
+        by_model = violating[corpus_name][test_id]
+        answers = sorted(by_model, key=lambda m: (digest(f"{EDA_REVIEW_SEED}answers|{test_id}|{m}"), m))
+        item = f"E{number:03d}"
+        packet.append(triage.packet_item(item, tests[test_id], [by_model[m] for m in answers]))
+        items[test_id] = {"test_id": test_id, "test_key": tests[test_id]["test_key"], "prior": None,
+                          "review_item": item, "answers": {chr(65 + i): m for i, m in enumerate(answers)},
+                          "corpus": corpus_name, "context_cluster": tests[test_id]["context_cluster"]}
+    directory.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(directory / "packet.jsonl", "".join(json.dumps(p, ensure_ascii=False) + "\n"
+                                                                   for p in packet))
+    key = {"schema": "review2_eda_review_key", "protocol": EDA_PROTOCOL, "seed": EDA_REVIEW_SEED,
+           "limit": EDA_LIMIT, "packet_sha256": digest((directory / "packet.jsonl").read_bytes()),
+           "rubric": triage.RUBRIC, "population": {c: len(v) for c, v in violating.items()}, "places": places,
+           "tests": items}
+    nir4_protocol.write_atomic(directory / "key.json", json.dumps(key, ensure_ascii=False, indent=1) + "\n")
+    template = {"packet_sha256": key["packet_sha256"], "reviewer": None, "independent": False, "procedure": None,
+                "reviews": {p["item"]: {"label": None, "model_error_types": {}, "note": ""} for p in packet}}
+    nir4_protocol.write_atomic(directory / "reviews.template.json",
+                               json.dumps(template, ensure_ascii=False, indent=1) + "\n")
+    return {"items": len(packet), "places": places, "population": key["population"]}
+
+
+def eda_reading(violating, corpora, directory=EDA_REVIEW):
+    """The false-alarm shares of the reviewed (test, model) pairs per corpus, pooled over the models, each pair weighted
+    by 1 / the inclusion probability of its test in the corpus (nir2/reading.py::pooled)."""
+    from nir2 import reading, triage
+    key, reviews, labels = triage.read_reviews(directory)
+    out = {"reviewer": reviews.get("reviewer"), "independent": reviews.get("independent"),
+           "packet_sha256": key["packet_sha256"], "corpora": {}}
+    for corpus_name in EDA_CORPORA:
+        corpus_matrix, _ = main_corpus(corpus_name)
+        population, places = key["population"][corpus_name], key["places"][corpus_name]
+        rows = [{"context_cluster": entry["context_cluster"], "test_id": test_id, "model": model,
+                 "label": labels[test_id]["label"], "weight": population / places}
+                for test_id, entry in sorted(key["tests"].items()) if entry["corpus"] == corpus_name
+                for model in sorted(violating[corpus_name][test_id])]
+        result, _ = reading.pooled(corpus_matrix, rows, corpora[corpus_name]["source_correct_pairs"])
+        result.update(tests_reviewed=places, violating_tests=population,
+                      test_labels=dict(sorted(Counter(labels[t]["label"] for t, e in key["tests"].items()
+                                                      if e["corpus"] == corpus_name).items())),
+                      nir2_false_alarm_lower=EDA_NIR2_FALSE_ALARMS[corpus_name])
+        out["corpora"][corpus_name] = result
+    return out
+
+
+def eda_baseline(build=False, run=False, packet=False, output=EDA_RESULT):
+    """eda_baseline.json (protocol research/eda_baseline_protocol.md): the build of the EDA suites, the runs, V0 and V1
+    against ALLOW, the review packet (once) and its reading when the labels are there; counts, ids and hashes only."""
+    eda_registered()
+    builds_path, runs_path = EDA / "builds.json", EDA / "runs.json"
+    if build:
+        builds = {c: eda_build(c) for c in EDA_CORPORA}
+        nir4_protocol.write_atomic(builds_path, json.dumps(builds, ensure_ascii=False, indent=1) + "\n")
+    builds = json.loads(builds_path.read_text(encoding="utf8"))
+    for corpus_name in EDA_CORPORA:
+        if digest((EDA / corpus_name / "suite.jsonl").read_bytes()) != builds[corpus_name]["suite_sha256"]:
+            raise SystemExit(f"{corpus_name}: the EDA suite differs from its build")
+    runs = json.loads(runs_path.read_text(encoding="utf8")) if runs_path.exists() else {}
+    if run:
+        for corpus_name in EDA_CORPORA:
+            for model in eda_models(corpus_name):
+                name = f"{corpus_name}/{model}"
+                if name not in runs:
+                    runs[name] = eda_run(corpus_name, model)
+                    nir4_protocol.write_atomic(runs_path, json.dumps(runs, ensure_ascii=False, indent=1) + "\n")
+    corpora, problems, violating = eda_analysis(builds, runs)
+    document = {"schema": "review2_eda_baseline", "task": task_of("Задача 20"), "finding": "SECOND_REVIEW.md §16",
+                "protocol": {EDA_PROTOCOL: digest((ROOT / EDA_PROTOCOL).read_bytes())},
+                "definitions": f"{DEFINITIONS} (а): V0, V1", "corpora": corpora, "problems": problems,
+                "not_in_git": [p.relative_to(ROOT).as_posix() for p in (EDA,)]}
+    if packet:
+        eda_packet(violating)
+    if (EDA_REVIEW / "key.json").exists():
+        key = json.loads((EDA_REVIEW / "key.json").read_text(encoding="utf8"))
+        document["packet"] = {"items": len(key["tests"]), "places": key["places"], "population": key["population"],
+                              "packet_sha256": key["packet_sha256"]}
+    if (EDA_REVIEW / "reviews.json").exists():
+        document["review"] = eda_reading(violating, corpora)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def eda_summary(document):
+    summary = {}
+    for corpus_name, part in document["corpora"].items():
+        summary[corpus_name] = {
+            "tests": part["build"]["tests"], "violating_tests": part["violating_tests"],
+            "models": {m: {name: {"eda": e[name]["eda"]["violation_rate"]["value"],
+                                  "allow": e[name]["allow"]["violation_rate"]["value"],
+                                  "difference": e[name]["eda_minus_allow"]}
+                           for name in ("V0", "V1")} for m, e in part["models"].items()}}
+        if "review" in document:
+            review = document["review"]["corpora"][corpus_name]
+            summary[corpus_name]["false_alarm"] = {k: review[k] for k in ("false_alarm", "false_alarm_upper")}
+    return summary
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -3265,7 +3733,32 @@ def main(argv=None):
     command = commands.add_parser("answer-relocation", help="Задача 19: повторный поиск строки ответа против "
                                                             "свидетельства (только счётчики)")
     command.add_argument("--register", action="store_true", help="запись addenda answer_relocation с хешем файла")
+    command = commands.add_parser("eda-baseline", help="Задача 20: случайная перестановка двух слов (EDA swap) на "
+                                                       "исходниках ALLOW-тестов S2 — набор, прогоны, V0 и V1 против "
+                                                       "ALLOW, разбор нарушений")
+    command.add_argument("--build", action="store_true", help="собрать экспорт и набор (оба проверщика)")
+    command.add_argument("--run", action="store_true", help="прогнать модели на GPU (ответы на исходниках — из "
+                                                            "записей S2)")
+    command.add_argument("--packet", action="store_true", help="построить пакет разбора (один раз)")
+    command.add_argument("--register", action="store_true", help="запись addenda eda_baseline с хешами файлов")
     args = cli.parse_args(argv)
+    if args.command == "eda-baseline":
+        document = eda_baseline(build=args.build, run=args.run, packet=args.packet)
+        if document["problems"]:
+            raise SystemExit(f"problems: {document['problems']}")
+        summary = eda_summary(document)
+        if args.register:
+            if "review" not in document:
+                raise SystemExit("the review is not read yet: nothing is registered")
+            files = [EDA_RESULT] + [EDA_REVIEW / n for n in ("packet.jsonl", "key.json", "reviews.json")]
+            addendum("correction", "eda_baseline", "Задача 20", "случайная перестановка двух слов (EDA swap) на "
+                     "исходниках ALLOW-тестов S2 eval и XQuAD (research/eda_baseline_protocol.md): доли нарушений V0 и "
+                     "V1 против ALLOW тех же исходников, разбор нарушенных тестов (метки ассистента, independent: "
+                     "false), доля ложных тревог — описательно",
+                     [Path(f).relative_to(ROOT).as_posix() for f in files],
+                     {"finding": "SECOND_REVIEW.md", "totals": summary})
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
     if args.command == "answer-relocation":
         document = answer_relocation()
         summary = relocation_summary(document)

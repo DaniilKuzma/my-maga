@@ -956,5 +956,136 @@ class AnswerRelocationTest(unittest.TestCase):
         self.assertEqual(entry["files_sha256"], {path: digest(review2.ANSWER_RELOCATION.read_bytes())})
 
 
+def eda_source_test(context, answer, new_context):
+    """A synthetic first ALLOW test: the source row with one gold and the context of the test."""
+    from scripts.audit_sberquad import canonical
+    source = {"id": 7, "title": "t", "context": context, "question": "Кто уехал?",
+              "answers": {"text": [answer], "answer_start": [context.index(answer)]}}
+    return {"test_id": "first", "input_index": 3, "source": source, "question": source["question"],
+            "source_sha256": digest(canonical(source)), "new_context": new_context, "layers": ["ALLOW"]}
+
+
+class EdaBaselineTest(unittest.TestCase):
+    """Задача 20 (research/eda_baseline_protocol.md): the EDA swap test, its checkers, the allocation of the review."""
+
+    def test_changed_span(self):
+        before = "Первое предложение. Иван в 1990 году уехал в Москву. Третье."
+        after = "Первое предложение. В 1990 году Иван уехал в Москву. Третье."
+        begin, stop = review2.changed_span(before, after)
+        self.assertEqual(before[begin:stop], "Иван в 1990 году уехал в Москву.")
+
+    def test_tokens_outside_the_golds(self):
+        text = "Иван в 1990 году уехал в Москву."
+        tokens = review2.eda_tokens(text, 0, len(text), [(text.index("Москву"), text.index("Москву") + 6)])
+        self.assertEqual([text[a:b] for a, b in tokens], ["Иван", "в", "1990", "году", "уехал", "в"])
+
+    def test_the_pair_is_seeded_and_different(self):
+        text = "в в в Иван"
+        tokens = review2.eda_tokens(text, 0, len(text), [])
+        pair = review2.eda_pair(text, tokens, "abc")
+        self.assertEqual(pair, review2.eda_pair(text, tokens, "abc"))
+        self.assertNotEqual(text[slice(*pair[0])], text[slice(*pair[1])])
+        self.assertIsNone(review2.eda_pair("в в", review2.eda_tokens("в в", 0, 3, []), "abc"))
+
+    def test_the_swap_passes_both_checkers(self):
+        from scripts import check_qa_export, check_word_integrity
+        test = eda_source_test("Первое предложение. Иван в 1990 году уехал в Москву. Третье.", "Москву",
+                               "Первое предложение. В 1990 году Иван уехал в Москву. Третье.")
+        export, record, details = review2.eda_test(test, "sberquad_val_eval")
+        self.assertEqual(check_qa_export.validate(export), 1)
+        check_word_integrity.validate(export)
+        context, new = test["source"]["context"], export["context"]
+        self.assertEqual(sorted(context.split()), sorted(new.split()))  # two words exchanged, nothing else
+        self.assertNotEqual(context, new)
+        self.assertEqual(new[:20], context[:20])  # outside the sentence nothing moves
+        self.assertEqual(new[export["answers"]["answer_start"][0]:][:6], "Москву")
+        self.assertEqual((record["status"], record["layers"], record["primary"]["family"]), ("EDA", ["EDA"], "eda_swap"))
+        self.assertEqual(details["sentence"], [20, 52])
+        start, end = record["primary"]["group"]["start"], record["primary"]["group"]["end"]
+        self.assertTrue(20 <= start < end <= 52)
+
+    def test_a_swap_around_the_answer_maps_it(self):
+        text = "Анна видела Ивана вчера."
+        new, runs = review2.eda_swap(text, (0, 4), (18, 23))  # «Анна» and «вчера» around «Ивана»
+        self.assertEqual(new, "вчера видела Ивана Анна.")
+        self.assertEqual(new[review2.image(runs, 12):][:5], "Ивана")
+
+    def test_allocation(self):
+        self.assertEqual(review2.eda_allocation({"a": 10, "b": 20}), {"a": 10, "b": 20})
+        self.assertEqual(review2.eda_allocation({"a": 90, "b": 30}), {"a": 45, "b": 15})
+        places = review2.eda_allocation({"a": 1000, "b": 1})
+        self.assertEqual((places["b"], sum(places.values())), (1, 60))
+        self.assertEqual(sum(review2.eda_allocation({"a": 77, "b": 41}).values()), 60)
+
+    def test_the_protocol_is_registered_first(self):
+        entry = review2.last_entry(review2.EDA_KEY)
+        self.assertIsNotNone(entry)
+        self.assertEqual(entry["files_sha256"], {review2.EDA_PROTOCOL: digest((ROOT / review2.EDA_PROTOCOL).read_bytes())})
+        self.assertNotIn(b"\r\n", (ROOT / review2.EDA_PROTOCOL).read_bytes())
+
+
+class EdaBaselineResultTest(unittest.TestCase):
+    """Задача 20: the stored result, the suites built again and the runs and the reading again from the cache."""
+
+    def test_the_result(self):
+        document = load(review2.EDA_RESULT)
+        self.assertEqual(document["protocol"], {review2.EDA_PROTOCOL: digest((ROOT / review2.EDA_PROTOCOL).read_bytes())})
+        self.assertEqual(document["problems"], [])
+        for corpus, part in document["corpora"].items():
+            build = part["build"]
+            self.assertEqual(build["checkers"]["check_word_integrity"]["records_failed"], 0)
+            self.assertEqual(build["checkers"]["check_qa_export"]["records"], build["tests"])
+            self.assertEqual(sorted(part["models"]), sorted(review2.eda_models(corpus)))
+        review = document["review"]
+        self.assertFalse(review["independent"])
+        self.assertLessEqual(document["packet"]["items"], review2.EDA_LIMIT)
+        self.assertNotIn('"new_context"', json.dumps(document))  # counts, ids and hashes only
+        entry = review2.last_entry("eda_baseline")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py eda-baseline --register)")
+        for path in (review2.EDA_RESULT, *(review2.EDA_REVIEW / n for n in ("packet.jsonl", "key.json", "reviews.json"))):
+            self.assertEqual(entry["files_sha256"][path.relative_to(ROOT).as_posix()], digest(path.read_bytes()))
+        reviews = load(review2.EDA_REVIEW / "reviews.json")
+        self.assertEqual((reviews["reviewer"], reviews["independent"]), ("assistant", False))
+        key = load(review2.EDA_REVIEW / "key.json")
+        fields = {"item", "question", "gold_before", "gold_after", "sentence_before", "sentence_after", "answers",
+                  "context", "new_context"}
+        for line in (review2.EDA_REVIEW / "packet.jsonl").read_text(encoding="utf-8").splitlines():
+            self.assertEqual(set(json.loads(line)), fields)  # hidden: model, corpus, layer, family
+        self.assertEqual(set(reviews["reviews"]), {t["review_item"] for t in key["tests"].values()})
+
+    def test_the_suites_built_again(self):
+        from tests import needs
+        needs.require(*(f"outputs/nir2/eval/suites/{c}/S2/suite.jsonl" for c in review2.EDA_CORPORA))
+        builds = {c: v["build"] for c, v in load(review2.EDA_RESULT)["corpora"].items()}
+        with tempfile.TemporaryDirectory() as folder:
+            for corpus in review2.EDA_CORPORA:
+                again = review2.eda_build(corpus, Path(folder) / corpus)
+                self.assertEqual({k: again[k] for k in ("export_sha256", "suite_sha256", "tests")},
+                                 {k: builds[corpus][k] for k in ("export_sha256", "suite_sha256", "tests")})
+
+    def test_the_runs_and_the_reading_again_from_the_cache(self):
+        """The runs made again from the cache (the model refused) give the same predictions; the result the same
+        bytes."""
+        from nir2 import runner
+        from tests import needs
+        needs.require("outputs/nir4/review2/eda/cache/", "outputs/nir4/review2/eda/runs/",
+                      *(f"outputs/nir4/review2/eda/{c}/suite.jsonl" for c in review2.EDA_CORPORA))
+        stored = load(review2.EDA_RESULT)
+
+        def refused():
+            raise AssertionError("the model is not loaded")
+        with tempfile.TemporaryDirectory() as folder:
+            for corpus in review2.EDA_CORPORA:
+                for model in review2.eda_models(corpus):
+                    manifest = runner.run(review2.EDA / corpus / "suite.jsonl", "suite", Path(folder) / corpus / model,
+                                          runner.model_identity(model), refused, corpus, cache_dir=review2.EDA_CACHE)
+                    self.assertEqual(manifest["invocations"][-1]["model_calls"], 0)
+                    self.assertEqual(manifest["predictions_sha256"],
+                                     stored["corpora"][corpus]["models"][model]["predictions_sha256"])
+            again = Path(folder) / "eda_baseline.json"
+            review2.eda_baseline(output=again)
+            self.assertEqual(again.read_bytes(), review2.EDA_RESULT.read_bytes())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,1204 @@
+{
+ "schema": "review2_eda_baseline",
+ "task": "Второе ревью, Задача 20",
+ "finding": "SECOND_REVIEW.md §16",
+ "protocol": {
+  "research/eda_baseline_protocol.md": "697b458567e1e1edc4dc4475c7ba466dda6849555640207f3a2ae0021cf9a8bb"
+ },
+ "definitions": "research/second_review_definitions.md (а): V0, V1",
+ "corpora": {
+  "sberquad_val_eval": {
+   "models": {
+    "mbert_squad1": {
+     "V0": {
+      "eda": {
+       "violations": 19,
+       "source_correct": 244,
+       "violation_rate": {
+        "value": 0.0779,
+        "ci95": [
+         0.0455,
+         0.1125
+        ]
+       }
+      },
+      "allow": {
+       "violations": 13,
+       "source_correct": 370,
+       "violation_rate": {
+        "value": 0.0351,
+        "ci95": [
+         0.0169,
+         0.0569
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0428,
+       "ci95": [
+        0.0076,
+        0.0788
+       ]
+      }
+     },
+     "V1": {
+      "eda": {
+       "violations": 12,
+       "source_correct": 244,
+       "violation_rate": {
+        "value": 0.0492,
+        "ci95": [
+         0.0237,
+         0.0779
+        ]
+       }
+      },
+      "allow": {
+       "violations": 9,
+       "source_correct": 370,
+       "violation_rate": {
+        "value": 0.0243,
+        "ci95": [
+         0.0088,
+         0.0434
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0249,
+       "ci95": [
+        -0.0038,
+        0.0544
+       ]
+      }
+     },
+     "eda_descriptive": {
+      "tests": 430,
+      "up": 9,
+      "changed_answer_share": 0.1186,
+      "delta_f1": {
+       "value": -0.0237,
+       "ci95": [
+        -0.0419,
+        -0.0063
+       ]
+      },
+      "divergence_of_violations": {
+       "empty": 0,
+       "boundary_shift": 8,
+       "inside_moved_group": 7,
+       "wrong_span": 4
+      }
+     },
+     "b_layer_v0": {
+      "value": 0.0915,
+      "ci95": [
+       0.0796,
+       0.1039
+      ]
+     },
+     "predictions_sha256": "32eb08b149f7f4bdcce4678d66a0a2ccd671feb59ca61b2b3e029bb3899230be",
+     "run": {
+      "gpu_before": {
+       "at_utc": "2026-10-13T07:14:37.875510+00:00",
+       "cards": [
+        {
+         "index": 0,
+         "name": "NVIDIA GeForce RTX 4070",
+         "memory_used_mib": 565,
+         "memory_total_mib": 12282,
+         "utilization_percent": 1
+        }
+       ]
+      },
+      "seeded": {
+       "seeded": 430,
+       "cache_directory": "outputs/nir4/review2/eda/cache/mbert_squad1/98fb6fbd277e5a6c/bae90ac0"
+      },
+      "invocations": [
+       {
+        "started_pairs_cached": 430,
+        "device": {
+         "device": "cuda",
+         "torch": "2.14.0+cu130",
+         "torch_cuda": "13.0",
+         "gpu": "NVIDIA GeForce RTX 4070",
+         "cudnn": 92400,
+         "driver": "610.62"
+        },
+        "model_calls": 430,
+        "stopped_by": null,
+        "seconds": 7.29,
+        "peak_ram_mb": 1045.6,
+        "peak_vram_mb": 948
+       }
+      ]
+     }
+    },
+    "xlmr_large_squad2": {
+     "V0": {
+      "eda": {
+       "violations": 31,
+       "source_correct": 268,
+       "violation_rate": {
+        "value": 0.1157,
+        "ci95": [
+         0.0793,
+         0.1541
+        ]
+       }
+      },
+      "allow": {
+       "violations": 35,
+       "source_correct": 412,
+       "violation_rate": {
+        "value": 0.085,
+        "ci95": [
+         0.0541,
+         0.1199
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0307,
+       "ci95": [
+        -0.0134,
+        0.0751
+       ]
+      }
+     },
+     "V1": {
+      "eda": {
+       "violations": 20,
+       "source_correct": 268,
+       "violation_rate": {
+        "value": 0.0746,
+        "ci95": [
+         0.0448,
+         0.1071
+        ]
+       }
+      },
+      "allow": {
+       "violations": 16,
+       "source_correct": 412,
+       "violation_rate": {
+        "value": 0.0388,
+        "ci95": [
+         0.0209,
+         0.0599
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0358,
+       "ci95": [
+        0.0002,
+        0.0729
+       ]
+      }
+     },
+     "eda_descriptive": {
+      "tests": 430,
+      "up": 8,
+      "changed_answer_share": 0.1442,
+      "delta_f1": {
+       "value": -0.0503,
+       "ci95": [
+        -0.0743,
+        -0.0278
+       ]
+      },
+      "divergence_of_violations": {
+       "empty": 15,
+       "boundary_shift": 12,
+       "inside_moved_group": 2,
+       "wrong_span": 2
+      }
+     },
+     "b_layer_v0": {
+      "value": 0.0911,
+      "ci95": [
+       0.0789,
+       0.1041
+      ]
+     },
+     "predictions_sha256": "57ea6b743df02247766553f513f2cd7a3d7db118a9bd6926ce9dcd4e4befc243",
+     "run": {
+      "gpu_before": {
+       "at_utc": "2026-10-13T07:14:48.046447+00:00",
+       "cards": [
+        {
+         "index": 0,
+         "name": "NVIDIA GeForce RTX 4070",
+         "memory_used_mib": 550,
+         "memory_total_mib": 12282,
+         "utilization_percent": 0
+        }
+       ]
+      },
+      "seeded": {
+       "seeded": 430,
+       "cache_directory": "outputs/nir4/review2/eda/cache/xlmr_large_squad2/98fb6fbd277e5a6c/bae90ac0"
+      },
+      "invocations": [
+       {
+        "started_pairs_cached": 430,
+        "device": {
+         "device": "cuda",
+         "torch": "2.14.0+cu130",
+         "torch_cuda": "13.0",
+         "gpu": "NVIDIA GeForce RTX 4070",
+         "cudnn": 92400,
+         "driver": "610.62"
+        },
+        "model_calls": 430,
+        "stopped_by": null,
+        "seconds": 15.71,
+        "peak_ram_mb": 1386.7,
+        "peak_vram_mb": 2490
+       }
+      ]
+     }
+    },
+    "mdeberta_squad2": {
+     "V0": {
+      "eda": {
+       "violations": 31,
+       "source_correct": 262,
+       "violation_rate": {
+        "value": 0.1183,
+        "ci95": [
+         0.0808,
+         0.1583
+        ]
+       }
+      },
+      "allow": {
+       "violations": 13,
+       "source_correct": 392,
+       "violation_rate": {
+        "value": 0.0332,
+        "ci95": [
+         0.0155,
+         0.0535
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0851,
+       "ci95": [
+        0.0449,
+        0.1264
+       ]
+      }
+     },
+     "V1": {
+      "eda": {
+       "violations": 25,
+       "source_correct": 262,
+       "violation_rate": {
+        "value": 0.0954,
+        "ci95": [
+         0.0618,
+         0.1325
+        ]
+       }
+      },
+      "allow": {
+       "violations": 2,
+       "source_correct": 392,
+       "violation_rate": {
+        "value": 0.0051,
+        "ci95": [
+         0.0,
+         0.0133
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0903,
+       "ci95": [
+        0.0567,
+        0.1267
+       ]
+      }
+     },
+     "eda_descriptive": {
+      "tests": 430,
+      "up": 7,
+      "changed_answer_share": 0.1279,
+      "delta_f1": {
+       "value": -0.0596,
+       "ci95": [
+        -0.0835,
+        -0.037
+       ]
+      },
+      "divergence_of_violations": {
+       "empty": 16,
+       "boundary_shift": 10,
+       "inside_moved_group": 4,
+       "wrong_span": 1
+      }
+     },
+     "b_layer_v0": {
+      "value": 0.065,
+      "ci95": [
+       0.0551,
+       0.0755
+      ]
+     },
+     "predictions_sha256": "9e2c537980e56e393d761ceb652159b0767954f4dfeebba813764e473b9ef993",
+     "run": {
+      "gpu_before": {
+       "at_utc": "2026-10-13T07:15:06.684477+00:00",
+       "cards": [
+        {
+         "index": 0,
+         "name": "NVIDIA GeForce RTX 4070",
+         "memory_used_mib": 554,
+         "memory_total_mib": 12282,
+         "utilization_percent": 1
+        }
+       ]
+      },
+      "seeded": {
+       "seeded": 430,
+       "cache_directory": "outputs/nir4/review2/eda/cache/mdeberta_squad2/98fb6fbd277e5a6c/bae90ac0"
+      },
+      "invocations": [
+       {
+        "started_pairs_cached": 430,
+        "device": {
+         "device": "cuda",
+         "torch": "2.14.0+cu130",
+         "torch_cuda": "13.0",
+         "gpu": "NVIDIA GeForce RTX 4070",
+         "cudnn": 92400,
+         "driver": "610.62"
+        },
+        "model_calls": 430,
+        "stopped_by": null,
+        "seconds": 12.09,
+        "peak_ram_mb": 1456.1,
+        "peak_vram_mb": 2278
+       }
+      ]
+     }
+    },
+    "mbert_tydiqa": {
+     "V0": {
+      "eda": {
+       "violations": 15,
+       "source_correct": 209,
+       "violation_rate": {
+        "value": 0.0718,
+        "ci95": [
+         0.0381,
+         0.1084
+        ]
+       }
+      },
+      "allow": {
+       "violations": 19,
+       "source_correct": 321,
+       "violation_rate": {
+        "value": 0.0592,
+        "ci95": [
+         0.0297,
+         0.0943
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0126,
+       "ci95": [
+        -0.0254,
+        0.0506
+       ]
+      }
+     },
+     "V1": {
+      "eda": {
+       "violations": 10,
+       "source_correct": 209,
+       "violation_rate": {
+        "value": 0.0478,
+        "ci95": [
+         0.0206,
+         0.0783
+        ]
+       }
+      },
+      "allow": {
+       "violations": 17,
+       "source_correct": 321,
+       "violation_rate": {
+        "value": 0.053,
+        "ci95": [
+         0.0247,
+         0.0867
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": -0.0052,
+       "ci95": [
+        -0.0446,
+        0.0332
+       ]
+      }
+     },
+     "eda_descriptive": {
+      "tests": 430,
+      "up": 7,
+      "changed_answer_share": 0.1233,
+      "delta_f1": {
+       "value": -0.0244,
+       "ci95": [
+        -0.0407,
+        -0.0085
+       ]
+      },
+      "divergence_of_violations": {
+       "empty": 0,
+       "boundary_shift": 8,
+       "inside_moved_group": 1,
+       "wrong_span": 6
+      }
+     },
+     "b_layer_v0": {
+      "value": 0.1056,
+      "ci95": [
+       0.0911,
+       0.1207
+      ]
+     },
+     "predictions_sha256": "91335f00f6c68b82e156bcd660346900ebead9f8520faff87a4be0867f97c111",
+     "run": {
+      "gpu_before": {
+       "at_utc": "2026-10-13T07:15:21.612211+00:00",
+       "cards": [
+        {
+         "index": 0,
+         "name": "NVIDIA GeForce RTX 4070",
+         "memory_used_mib": 551,
+         "memory_total_mib": 12282,
+         "utilization_percent": 0
+        }
+       ]
+      },
+      "seeded": {
+       "seeded": 430,
+       "cache_directory": "outputs/nir4/review2/eda/cache/mbert_tydiqa/98fb6fbd277e5a6c/bae90ac0"
+      },
+      "invocations": [
+       {
+        "started_pairs_cached": 430,
+        "device": {
+         "device": "cuda",
+         "torch": "2.14.0+cu130",
+         "torch_cuda": "13.0",
+         "gpu": "NVIDIA GeForce RTX 4070",
+         "cudnn": 92400,
+         "driver": "610.62"
+        },
+        "model_calls": 430,
+        "stopped_by": null,
+        "seconds": 7.42,
+        "peak_ram_mb": 1042.5,
+        "peak_vram_mb": 948
+       }
+      ]
+     }
+    }
+   },
+   "build": {
+    "source_questions": 430,
+    "tests": 430,
+    "without_a_pair": 0,
+    "contexts": 400,
+    "eligible_tokens": {
+     "min": 2,
+     "median": 15.0,
+     "max": 106
+    },
+    "checkers": {
+     "check_qa_export": {
+      "records": 430,
+      "annotations": 430
+     },
+     "check_word_integrity": {
+      "records": 430,
+      "records_failed": 0
+     }
+    },
+    "export_sha256": "fd5d6da70b9e0aaa0c529630b2af98df0d0c72d38bb3aa9df62727b5db37a1e5",
+    "suite_sha256": "c746b15de7df96bf3d2aae9f49e40e523558b039a895264d2b03372349366d2a"
+   },
+   "violating_tests": 70,
+   "violation_pairs": 96,
+   "source_correct_pairs": 983
+  },
+  "xquad_ru": {
+   "models": {
+    "mbert_squad1": {
+     "V0": {
+      "eda": {
+       "violations": 10,
+       "source_correct": 175,
+       "violation_rate": {
+        "value": 0.0571,
+        "ci95": [
+         0.0258,
+         0.0928
+        ]
+       }
+      },
+      "allow": {
+       "violations": 17,
+       "source_correct": 259,
+       "violation_rate": {
+        "value": 0.0656,
+        "ci95": [
+         0.0263,
+         0.1111
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": -0.0085,
+       "ci95": [
+        -0.0468,
+        0.0311
+       ]
+      }
+     },
+     "V1": {
+      "eda": {
+       "violations": 7,
+       "source_correct": 175,
+       "violation_rate": {
+        "value": 0.04,
+        "ci95": [
+         0.013,
+         0.071
+        ]
+       }
+      },
+      "allow": {
+       "violations": 7,
+       "source_correct": 259,
+       "violation_rate": {
+        "value": 0.027,
+        "ci95": [
+         0.0068,
+         0.0545
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.013,
+       "ci95": [
+        -0.018,
+        0.0455
+       ]
+      }
+     },
+     "eda_descriptive": {
+      "tests": 280,
+      "up": 7,
+      "changed_answer_share": 0.1571,
+      "delta_f1": {
+       "value": -0.0177,
+       "ci95": [
+        -0.04,
+        0.0038
+       ]
+      },
+      "divergence_of_violations": {
+       "empty": 0,
+       "boundary_shift": 5,
+       "inside_moved_group": 1,
+       "wrong_span": 4
+      }
+     },
+     "b_layer_v0": {
+      "value": 0.1069,
+      "ci95": [
+       0.0905,
+       0.1243
+      ]
+     },
+     "predictions_sha256": "88f5b3f4f2f512769b43e2c5a217f6630a70431cce15b9cd1a7930db4a6adb73",
+     "run": {
+      "gpu_before": {
+       "at_utc": "2026-10-13T07:15:31.810847+00:00",
+       "cards": [
+        {
+         "index": 0,
+         "name": "NVIDIA GeForce RTX 4070",
+         "memory_used_mib": 554,
+         "memory_total_mib": 12282,
+         "utilization_percent": 0
+        }
+       ]
+      },
+      "seeded": {
+       "seeded": 279,
+       "cache_directory": "outputs/nir4/review2/eda/cache/mbert_squad1/98fb6fbd277e5a6c/bae90ac0"
+      },
+      "invocations": [
+       {
+        "started_pairs_cached": 279,
+        "device": {
+         "device": "cuda",
+         "torch": "2.14.0+cu130",
+         "torch_cuda": "13.0",
+         "gpu": "NVIDIA GeForce RTX 4070",
+         "cudnn": 92400,
+         "driver": "610.62"
+        },
+        "model_calls": 280,
+        "stopped_by": null,
+        "seconds": 6.44,
+        "peak_ram_mb": 1043.3,
+        "peak_vram_mb": 962
+       }
+      ]
+     }
+    },
+    "xlmr_large_squad2": {
+     "V0": {
+      "eda": {
+       "violations": 16,
+       "source_correct": 179,
+       "violation_rate": {
+        "value": 0.0894,
+        "ci95": [
+         0.0519,
+         0.1314
+        ]
+       }
+      },
+      "allow": {
+       "violations": 11,
+       "source_correct": 266,
+       "violation_rate": {
+        "value": 0.0414,
+        "ci95": [
+         0.0151,
+         0.0725
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.048,
+       "ci95": [
+        0.0087,
+        0.0908
+       ]
+      }
+     },
+     "V1": {
+      "eda": {
+       "violations": 12,
+       "source_correct": 179,
+       "violation_rate": {
+        "value": 0.067,
+        "ci95": [
+         0.0341,
+         0.1053
+        ]
+       }
+      },
+      "allow": {
+       "violations": 9,
+       "source_correct": 266,
+       "violation_rate": {
+        "value": 0.0338,
+        "ci95": [
+         0.0112,
+         0.0627
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0332,
+       "ci95": [
+        -0.0032,
+        0.0728
+       ]
+      }
+     },
+     "eda_descriptive": {
+      "tests": 280,
+      "up": 5,
+      "changed_answer_share": 0.1429,
+      "delta_f1": {
+       "value": -0.0333,
+       "ci95": [
+        -0.0598,
+        -0.0081
+       ]
+      },
+      "divergence_of_violations": {
+       "empty": 8,
+       "boundary_shift": 6,
+       "inside_moved_group": 0,
+       "wrong_span": 2
+      }
+     },
+     "b_layer_v0": {
+      "value": 0.1029,
+      "ci95": [
+       0.0844,
+       0.1232
+      ]
+     },
+     "predictions_sha256": "64d77e71d418b774a5008fc50b7e1aad01983ca792ec8dccdb85e8f8ab1d0f63",
+     "run": {
+      "gpu_before": {
+       "at_utc": "2026-10-13T07:15:40.868816+00:00",
+       "cards": [
+        {
+         "index": 0,
+         "name": "NVIDIA GeForce RTX 4070",
+         "memory_used_mib": 551,
+         "memory_total_mib": 12282,
+         "utilization_percent": 0
+        }
+       ]
+      },
+      "seeded": {
+       "seeded": 279,
+       "cache_directory": "outputs/nir4/review2/eda/cache/xlmr_large_squad2/98fb6fbd277e5a6c/bae90ac0"
+      },
+      "invocations": [
+       {
+        "started_pairs_cached": 279,
+        "device": {
+         "device": "cuda",
+         "torch": "2.14.0+cu130",
+         "torch_cuda": "13.0",
+         "gpu": "NVIDIA GeForce RTX 4070",
+         "cudnn": 92400,
+         "driver": "610.62"
+        },
+        "model_calls": 280,
+        "stopped_by": null,
+        "seconds": 13.35,
+        "peak_ram_mb": 1383.8,
+        "peak_vram_mb": 2510
+       }
+      ]
+     }
+    },
+    "mdeberta_squad2": {
+     "V0": {
+      "eda": {
+       "violations": 21,
+       "source_correct": 176,
+       "violation_rate": {
+        "value": 0.1193,
+        "ci95": [
+         0.0757,
+         0.1684
+        ]
+       }
+      },
+      "allow": {
+       "violations": 7,
+       "source_correct": 262,
+       "violation_rate": {
+        "value": 0.0267,
+        "ci95": [
+         0.0044,
+         0.0524
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0926,
+       "ci95": [
+        0.0473,
+        0.1441
+       ]
+      }
+     },
+     "V1": {
+      "eda": {
+       "violations": 14,
+       "source_correct": 176,
+       "violation_rate": {
+        "value": 0.0795,
+        "ci95": [
+         0.0427,
+         0.1223
+        ]
+       }
+      },
+      "allow": {
+       "violations": 7,
+       "source_correct": 262,
+       "violation_rate": {
+        "value": 0.0267,
+        "ci95": [
+         0.0044,
+         0.0524
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0528,
+       "ci95": [
+        0.0155,
+        0.0976
+       ]
+      }
+     },
+     "eda_descriptive": {
+      "tests": 280,
+      "up": 8,
+      "changed_answer_share": 0.1536,
+      "delta_f1": {
+       "value": -0.0434,
+       "ci95": [
+        -0.0754,
+        -0.0144
+       ]
+      },
+      "divergence_of_violations": {
+       "empty": 10,
+       "boundary_shift": 7,
+       "inside_moved_group": 2,
+       "wrong_span": 2
+      }
+     },
+     "b_layer_v0": {
+      "value": 0.0926,
+      "ci95": [
+       0.0761,
+       0.11
+      ]
+     },
+     "predictions_sha256": "215e102d42a5b73b331dd35e686f65fa42f80e614a89e33e6c5b6bfb62b8da1c",
+     "run": {
+      "gpu_before": {
+       "at_utc": "2026-10-13T07:15:57.000541+00:00",
+       "cards": [
+        {
+         "index": 0,
+         "name": "NVIDIA GeForce RTX 4070",
+         "memory_used_mib": 551,
+         "memory_total_mib": 12282,
+         "utilization_percent": 0
+        }
+       ]
+      },
+      "seeded": {
+       "seeded": 279,
+       "cache_directory": "outputs/nir4/review2/eda/cache/mdeberta_squad2/98fb6fbd277e5a6c/bae90ac0"
+      },
+      "invocations": [
+       {
+        "started_pairs_cached": 279,
+        "device": {
+         "device": "cuda",
+         "torch": "2.14.0+cu130",
+         "torch_cuda": "13.0",
+         "gpu": "NVIDIA GeForce RTX 4070",
+         "cudnn": 92400,
+         "driver": "610.62"
+        },
+        "model_calls": 280,
+        "stopped_by": null,
+        "seconds": 10.2,
+        "peak_ram_mb": 1457.0,
+        "peak_vram_mb": 2393
+       }
+      ]
+     }
+    },
+    "xlmr_large_sberquad": {
+     "V0": {
+      "eda": {
+       "violations": 11,
+       "source_correct": 159,
+       "violation_rate": {
+        "value": 0.0692,
+        "ci95": [
+         0.0337,
+         0.1095
+        ]
+       }
+      },
+      "allow": {
+       "violations": 9,
+       "source_correct": 233,
+       "violation_rate": {
+        "value": 0.0386,
+        "ci95": [
+         0.0149,
+         0.0649
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0306,
+       "ci95": [
+        -0.0096,
+        0.0734
+       ]
+      }
+     },
+     "V1": {
+      "eda": {
+       "violations": 9,
+       "source_correct": 159,
+       "violation_rate": {
+        "value": 0.0566,
+        "ci95": [
+         0.0242,
+         0.093
+        ]
+       }
+      },
+      "allow": {
+       "violations": 4,
+       "source_correct": 233,
+       "violation_rate": {
+        "value": 0.0172,
+        "ci95": [
+         0.004,
+         0.0344
+        ]
+       }
+      },
+      "eda_minus_allow": {
+       "value": 0.0394,
+       "ci95": [
+        0.0067,
+        0.0757
+       ]
+      }
+     },
+     "eda_descriptive": {
+      "tests": 280,
+      "up": 6,
+      "changed_answer_share": 0.2179,
+      "delta_f1": {
+       "value": -0.0255,
+       "ci95": [
+        -0.0509,
+        -0.0012
+       ]
+      },
+      "divergence_of_violations": {
+       "empty": 0,
+       "boundary_shift": 6,
+       "inside_moved_group": 1,
+       "wrong_span": 4
+      }
+     },
+     "b_layer_v0": {
+      "value": 0.0795,
+      "ci95": [
+       0.0641,
+       0.0947
+      ]
+     },
+     "predictions_sha256": "e2d646809c78cc020f53adfae0ce9f2958337e1945810d758ea25000c73e83d4",
+     "run": {
+      "gpu_before": {
+       "at_utc": "2026-10-13T07:16:09.948885+00:00",
+       "cards": [
+        {
+         "index": 0,
+         "name": "NVIDIA GeForce RTX 4070",
+         "memory_used_mib": 550,
+         "memory_total_mib": 12282,
+         "utilization_percent": 1
+        }
+       ]
+      },
+      "seeded": {
+       "seeded": 279,
+       "cache_directory": "outputs/nir4/review2/eda/cache/xlmr_large_sberquad/98fb6fbd277e5a6c/bae90ac0"
+      },
+      "invocations": [
+       {
+        "started_pairs_cached": 279,
+        "device": {
+         "device": "cuda",
+         "torch": "2.14.0+cu130",
+         "torch_cuda": "13.0",
+         "gpu": "NVIDIA GeForce RTX 4070",
+         "cudnn": 92400,
+         "driver": "610.62"
+        },
+        "model_calls": 280,
+        "stopped_by": null,
+        "seconds": 13.44,
+        "peak_ram_mb": 1402.8,
+        "peak_vram_mb": 2510
+       }
+      ]
+     }
+    }
+   },
+   "build": {
+    "source_questions": 280,
+    "tests": 280,
+    "without_a_pair": 0,
+    "contexts": 129,
+    "eligible_tokens": {
+     "min": 3,
+     "median": 21.0,
+     "max": 48
+    },
+    "checkers": {
+     "check_qa_export": {
+      "records": 280,
+      "annotations": 280
+     },
+     "check_word_integrity": {
+      "records": 280,
+      "records_failed": 0
+     }
+    },
+    "export_sha256": "675ee9dcd15ec1b069483d8657ece152d58ea012e28ae61e335cd016a0b4f6df",
+    "suite_sha256": "6abad40f2aad9db1ad1cc4a04b5db481c546887d190f2f5ae7a3b1c58c5a039c"
+   },
+   "violating_tests": 43,
+   "violation_pairs": 58,
+   "source_correct_pairs": 689
+  }
+ },
+ "problems": [],
+ "not_in_git": [
+  "outputs/nir4/review2/eda"
+ ],
+ "packet": {
+  "items": 60,
+  "places": {
+   "sberquad_val_eval": 37,
+   "xquad_ru": 23
+  },
+  "population": {
+   "sberquad_val_eval": 70,
+   "xquad_ru": 43
+  },
+  "packet_sha256": "40b9af8b117f5da8731910936eab3f26b108e92b13719229f8be06b21b7425ed"
+ },
+ "review": {
+  "reviewer": "assistant",
+  "independent": false,
+  "packet_sha256": "40b9af8b117f5da8731910936eab3f26b108e92b13719229f8be06b21b7425ed",
+  "corpora": {
+   "sberquad_val_eval": {
+    "reviewed": 50,
+    "labels": {
+     "ambiguous": 3,
+     "model_error": 2,
+     "transformation_defect": 45
+    },
+    "weighted_violations": 94.59,
+    "model_error": {
+     "value": 0.04,
+     "ci95": [
+      0.0,
+      0.1081
+     ]
+    },
+    "false_alarm": {
+     "value": 0.9,
+     "ci95": [
+      0.7838,
+      0.9818
+     ]
+    },
+    "ambiguous": {
+     "value": 0.06,
+     "ci95": [
+      0.0,
+      0.1628
+     ]
+    },
+    "false_alarm_upper": {
+     "value": 0.96,
+     "ci95": [
+      0.8919,
+      1.0
+     ]
+    },
+    "per_100_tests": {
+     "lower": 8.66,
+     "upper": 9.24,
+     "source_correct": 983
+    },
+    "tests_reviewed": 37,
+    "violating_tests": 70,
+    "test_labels": {
+     "ambiguous": 2,
+     "model_error": 2,
+     "transformation_defect": 33
+    },
+    "nir2_false_alarm_lower": {
+     "ALLOW": 0.062,
+     "B": 0.831
+    }
+   },
+   "xquad_ru": {
+    "reviewed": 33,
+    "labels": {
+     "transformation_defect": 33
+    },
+    "weighted_violations": 61.7,
+    "model_error": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_alarm": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "ambiguous": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_alarm_upper": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "per_100_tests": {
+     "lower": 8.95,
+     "upper": 8.95,
+     "source_correct": 689
+    },
+    "tests_reviewed": 23,
+    "violating_tests": 43,
+    "test_labels": {
+     "transformation_defect": 23
+    },
+    "nir2_false_alarm_lower": {
+     "ALLOW": 0.159,
+     "B": 0.837
+    }
+   }
+  }
+ }
+}

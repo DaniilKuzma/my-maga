@@ -75,3 +75,6 @@ outputs/nir4/review2/llm/cache/
 outputs/nir4/review2/llm/predictions/
 # Второе ревью, Задача 16: блокировка каталога прогона (nir4/pipeline.py::RunLock) — состояние работающего процесса
 outputs/**/run.lock
+# Второе ревью, Задача 20: набор EDA swap, прогоны и кэш с текстами оценочных корпусов (research/eda_baseline_protocol.md §9);
+# в git — outputs/nir4/review2/eda_baseline.json и пакет разбора outputs/nir4/review2/eda_review/
+outputs/nir4/review2/eda/

@@ -8762,6 +8762,303 @@
    "tests_discovered": 1095,
    "task": "Второе ревью, Задача 19, дополнение",
    "recorded_at_utc": "2026-10-13T07:03:13.193830+00:00"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "eda_baseline_protocol",
+   "reason": "Второе ревью, Задача 20: протокол случайной перестановки двух слов (EDA swap) на исходниках ALLOW-тестов S2 eval и XQuAD — определение теста, набор в формате НИР-2, модели и прогон с ответами на исходниках из записей S2, показатели V0 и V1 против ALLOW, разбор до 60 нарушенных тестов по рубрике NIR2.md §24 — записан до генерации тестов и до первого вызова моделей",
+   "files_sha256": {
+    "research/eda_baseline_protocol.md": "697b458567e1e1edc4dc4475c7ba466dda6849555640207f3a2ae0021cf9a8bb"
+   },
+   "task": "Второе ревью, Задача 20",
+   "recorded_at_utc": "2026-10-13T07:12:12.602416+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "eda_baseline",
+   "reason": "Второе ревью, Задача 20: случайная перестановка двух слов (EDA swap) на исходниках ALLOW-тестов S2 eval и XQuAD (research/eda_baseline_protocol.md): доли нарушений V0 и V1 против ALLOW тех же исходников, разбор нарушенных тестов (метки ассистента, independent: false), доля ложных тревог — описательно",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "sberquad_val_eval": {
+     "tests": 430,
+     "violating_tests": 70,
+     "models": {
+      "mbert_squad1": {
+       "V0": {
+        "eda": 0.0779,
+        "allow": 0.0351,
+        "difference": {
+         "value": 0.0428,
+         "ci95": [
+          0.0076,
+          0.0788
+         ]
+        }
+       },
+       "V1": {
+        "eda": 0.0492,
+        "allow": 0.0243,
+        "difference": {
+         "value": 0.0249,
+         "ci95": [
+          -0.0038,
+          0.0544
+         ]
+        }
+       }
+      },
+      "xlmr_large_squad2": {
+       "V0": {
+        "eda": 0.1157,
+        "allow": 0.085,
+        "difference": {
+         "value": 0.0307,
+         "ci95": [
+          -0.0134,
+          0.0751
+         ]
+        }
+       },
+       "V1": {
+        "eda": 0.0746,
+        "allow": 0.0388,
+        "difference": {
+         "value": 0.0358,
+         "ci95": [
+          0.0002,
+          0.0729
+         ]
+        }
+       }
+      },
+      "mdeberta_squad2": {
+       "V0": {
+        "eda": 0.1183,
+        "allow": 0.0332,
+        "difference": {
+         "value": 0.0851,
+         "ci95": [
+          0.0449,
+          0.1264
+         ]
+        }
+       },
+       "V1": {
+        "eda": 0.0954,
+        "allow": 0.0051,
+        "difference": {
+         "value": 0.0903,
+         "ci95": [
+          0.0567,
+          0.1267
+         ]
+        }
+       }
+      },
+      "mbert_tydiqa": {
+       "V0": {
+        "eda": 0.0718,
+        "allow": 0.0592,
+        "difference": {
+         "value": 0.0126,
+         "ci95": [
+          -0.0254,
+          0.0506
+         ]
+        }
+       },
+       "V1": {
+        "eda": 0.0478,
+        "allow": 0.053,
+        "difference": {
+         "value": -0.0052,
+         "ci95": [
+          -0.0446,
+          0.0332
+         ]
+        }
+       }
+      }
+     },
+     "false_alarm": {
+      "false_alarm": {
+       "value": 0.9,
+       "ci95": [
+        0.7838,
+        0.9818
+       ]
+      },
+      "false_alarm_upper": {
+       "value": 0.96,
+       "ci95": [
+        0.8919,
+        1.0
+       ]
+      }
+     }
+    },
+    "xquad_ru": {
+     "tests": 280,
+     "violating_tests": 43,
+     "models": {
+      "mbert_squad1": {
+       "V0": {
+        "eda": 0.0571,
+        "allow": 0.0656,
+        "difference": {
+         "value": -0.0085,
+         "ci95": [
+          -0.0468,
+          0.0311
+         ]
+        }
+       },
+       "V1": {
+        "eda": 0.04,
+        "allow": 0.027,
+        "difference": {
+         "value": 0.013,
+         "ci95": [
+          -0.018,
+          0.0455
+         ]
+        }
+       }
+      },
+      "xlmr_large_squad2": {
+       "V0": {
+        "eda": 0.0894,
+        "allow": 0.0414,
+        "difference": {
+         "value": 0.048,
+         "ci95": [
+          0.0087,
+          0.0908
+         ]
+        }
+       },
+       "V1": {
+        "eda": 0.067,
+        "allow": 0.0338,
+        "difference": {
+         "value": 0.0332,
+         "ci95": [
+          -0.0032,
+          0.0728
+         ]
+        }
+       }
+      },
+      "mdeberta_squad2": {
+       "V0": {
+        "eda": 0.1193,
+        "allow": 0.0267,
+        "difference": {
+         "value": 0.0926,
+         "ci95": [
+          0.0473,
+          0.1441
+         ]
+        }
+       },
+       "V1": {
+        "eda": 0.0795,
+        "allow": 0.0267,
+        "difference": {
+         "value": 0.0528,
+         "ci95": [
+          0.0155,
+          0.0976
+         ]
+        }
+       }
+      },
+      "xlmr_large_sberquad": {
+       "V0": {
+        "eda": 0.0692,
+        "allow": 0.0386,
+        "difference": {
+         "value": 0.0306,
+         "ci95": [
+          -0.0096,
+          0.0734
+         ]
+        }
+       },
+       "V1": {
+        "eda": 0.0566,
+        "allow": 0.0172,
+        "difference": {
+         "value": 0.0394,
+         "ci95": [
+          0.0067,
+          0.0757
+         ]
+        }
+       }
+      }
+     },
+     "false_alarm": {
+      "false_alarm": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "false_alarm_upper": {
+       "value": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/eda_baseline.json": "7be6e66d9d7e0a1f7f321b0944c3ef1ef334dada4e633ff20ccd696409d94d33",
+    "outputs/nir4/review2/eda_review/packet.jsonl": "40b9af8b117f5da8731910936eab3f26b108e92b13719229f8be06b21b7425ed",
+    "outputs/nir4/review2/eda_review/key.json": "273ac448357c8d52b012ea783158fcbecff1bf9c4cf2707f10674b0544a3cda7",
+    "outputs/nir4/review2/eda_review/reviews.json": "705db9eda17e5087ad38fb554222c42b872056965cc3e3941514ddb1047a98e3"
+   },
+   "task": "Второе ревью, Задача 20",
+   "recorded_at_utc": "2026-10-13T07:18:31.131769+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 20",
+   "recorded_at_utc": "2026-10-13T07:18:31.488520+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "3f9c5772e90c5acea4b9b8fc1e110c97c0d4b2be1811a0c166b6b8278e81faeb",
+   "reason": "подкоманда eda-baseline: случайная перестановка двух слов (EDA swap) на исходниках ALLOW-тестов S2 по research/eda_baseline_protocol.md — набор в формате НИР-2 и оба проверщика, прогоны nir2_run.py с отдельным кэшем и ответами на исходниках из записей S2, V0 и V1 против ALLOW, пакет и чтение разбора"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 20",
+   "reason": "Второе ревью, Задача 20: случайная перестановка двух слов (EDA swap): research/NIR4.md §32.20 и строка «Состояния», README (строка о внешнем базовом методе), TESTING.md и docs/cli.md (команда eda-baseline), tests/test_second_review.py (EdaBaselineTest, EdaBaselineResultTest), tests/needs.py (каталог outputs/nir4/review2/eda/)",
+   "files_sha256": {
+    "README.md": "c19764513d63c8afda0c013c35269a2fec218be3a0da32506f1ff91b9425ec0c",
+    "TESTING.md": "8d94571a79fd1c7db5253bc7d5e9d9448a817d8da10b1991c32d8da494d06497",
+    "research/NIR4.md": "d4040dc1734fdf0ecee29df618c9f55b9d4a5366160f6e1b078dd8f86f2a1674",
+    "docs/cli.md": "78ceb9a18a7c6e8d53191248de4f78278f24c4e35f1290e0e9c1821d1e969480",
+    "tests/needs.py": "a9da312de6eae4f3fb43e9f471cee90f6ae2dddb0f5e210d323af06311e3a936",
+    "tests/test_second_review.py": "ba9dddc8e5c2a20b0958c76b75b3bcad21f69769d6d108f12a8f9e842239676a"
+   },
+   "tests_discovered": 1105,
+   "task": "Второе ревью, Задача 20",
+   "recorded_at_utc": "2026-10-13T07:25:16.924171+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "eda_review_template",
+   "reason": "Второе ревью, Задача 20: пустой шаблон меток пакета разбора EDA swap (research/eda_baseline_protocol.md §7), записанный вместе с пакетом; метки — reviews.json записи eda_baseline",
+   "files_sha256": {
+    "outputs/nir4/review2/eda_review/reviews.template.json": "699dd1961ab68a2049a21c928e748e9c011b849bb1cbc4012d091e181f0b013e"
+   },
+   "task": "Второе ревью, Задача 20",
+   "recorded_at_utc": "2026-10-13T07:30:14.895535+00:00"
   }
  ]
 }
