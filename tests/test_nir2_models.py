@@ -21,13 +21,6 @@ def ready(name):
             and not models.verify_files(name))
 
 
-def cuda():
-    if not HAS_TORCH:
-        return False
-    import torch
-    return torch.cuda.is_available()
-
-
 class ChooseTest(unittest.TestCase):
     def test_span_wins_over_lower_null_score(self):
         self.assertEqual(models.choose((3, 9, 7.5), 2.0, abstains=True),
@@ -146,7 +139,7 @@ class SyntheticAdapterTest(unittest.TestCase):
                 with self.subTest(model=name):
                     self.check(name, "cpu")
 
-    @unittest.skipUnless(cuda(), "CUDA not available")
+    @needs.cuda
     def test_all_models_gpu(self):
         for name in models.MODELS:
             if ready(name):
@@ -197,7 +190,7 @@ class PilotReproductionTest(unittest.TestCase):
     def test_cpu(self):
         self.check("cpu")
 
-    @unittest.skipUnless(cuda(), "CUDA not available")
+    @needs.cuda
     def test_gpu(self):
         self.check("cuda")
 

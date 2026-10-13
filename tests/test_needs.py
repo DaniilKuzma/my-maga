@@ -19,6 +19,9 @@ def named_paths():
     for name in [*models.MODELS, *models.DIAGNOSTIC, *models.TRAINED]:
         if models.record_path(name).exists():
             paths.update(needs.weights(name))
+    from nir4 import registry
+    for name in registry.NEW:
+        paths.update(needs.new_weights(name))
     for path in TESTS.glob("test_*.py"):
         if path.name == Path(__file__).name:  # its own examples name absent paths on purpose
             continue
@@ -72,6 +75,26 @@ class NeedsTest(unittest.TestCase):
             needs.require(absent)
         with self.assertRaises(KeyError):  # a path without its command is refused
             needs.need("outputs/unknown/run.jsonl")
+
+    def test_without_cuda_a_skip_with_its_reason(self):
+        """A GPU with CUDA is not a file: the same rule, with the reason and what brings it (second review, Задача 21)."""
+        from unittest import mock
+        ran = []
+
+        @needs.cuda
+        def on_the_gpu():
+            ran.append(True)
+        for reason in ("нет GPU с CUDA", "драйвером CUDA 13", "torch 2.14.0+cu130", "requirements-qa.txt"):
+            self.assertIn(reason, needs.CUDA_REASON)
+        with mock.patch.object(needs, "cuda_available", lambda: False):
+            with self.assertRaisesRegex(unittest.SkipTest, "нет GPU с CUDA"):
+                on_the_gpu()
+            with self.assertRaises(unittest.SkipTest):
+                needs.require_cuda()
+        with mock.patch.object(needs, "cuda_available", lambda: True):
+            on_the_gpu()
+            needs.require_cuda()
+        self.assertEqual(ran, [True])
 
 
 if __name__ == "__main__":

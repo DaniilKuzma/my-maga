@@ -23,21 +23,6 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def cuda():
-    try:
-        import torch
-        return torch.cuda.is_available()
-    except ImportError:
-        return False
-
-
-def weights():
-    try:
-        return not registry.new_files_changed(MODEL)
-    except registry.RegistryError:
-        return False
-
-
 def decimal(value, digits):
     return f"{value:.{digits}f}".replace(".", ",")
 
@@ -328,8 +313,10 @@ class ModelTest(unittest.TestCase):
         self.assertTrue(check["fits_beside_other_load"])
         self.assertEqual(check["dev"]["questions"], 773)
 
-    @unittest.skipUnless(cuda() and weights(), "CUDA or the files of the new model not available")
+    @needs.need(*needs.new_weights(MODEL))
+    @needs.cuda
     def test_reader_on_the_gpu(self):
+        self.assertEqual(registry.new_files_changed(MODEL), [])  # present files are the recorded ones
         reader = registry.make_reader(MODEL, "nir3", "cuda")
         pairs = [(protocol.SYNTHETIC, q) for q, _ in protocol.SYNTHETIC_QUESTIONS]
         answers = reader.predict(pairs)

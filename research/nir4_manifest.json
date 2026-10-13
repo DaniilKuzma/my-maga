@@ -9126,6 +9126,104 @@
    "tests_discovered": 1106,
    "task": "Второе ревью, Задача 21, -v в CI",
    "recorded_at_utc": "2026-10-13T10:20:17.562290+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "plan_nir2_texts",
+   "reason": "Второе ревью, Задача 21: правки PLAN_NIR2.md после снимков НИР-2 — цепочка версий 57ab959 → f28252a … 77fb09a → b262358; тесты снимка НИР-2 сверяют архивы history_2026_09_29_nir2_main и history_2026_10_01_nir2_extension (решение пользователя 13.10.2026)",
+   "retroactive": "зарегистрировано задним числом 13.10.2026; правки 01.10 и 05.10.2026 сделаны без записи addenda",
+   "groups": {
+    "дополнение плана: блок 6 и правки правил 1, 4, 7, 8 (f28252a); отметки задач 20–24 (5c077bd, 79e602e, 0272d00, 8ebf15b, 77fb09a)": [
+     "f28252a",
+     "5c077bd",
+     "79e602e",
+     "0272d00",
+     "8ebf15b",
+     "77fb09a"
+    ],
+    "тексты исключены из планов по решению пользователя (b262358)": [
+     "b262358"
+    ]
+   },
+   "chain": [
+    {
+     "version": "снимок главного эксперимента НИР-2 (history_2026_09_29_nir2_main, коммит 57ab959)",
+     "commit": "57ab959",
+     "date": "2026-09-29T20:04:26+03:00",
+     "sha256": "b91791dc3f2d4483674de3e403d752fd550a684cc12e2d685579479dafc3582c"
+    },
+    {
+     "commit": "f28252a",
+     "date": "2026-10-01T07:43:46+03:00",
+     "change": "добавлен блок 6 (дополнение НИР-2, задачи 20–24) и правки правил 1, 4, 7, 8",
+     "sha256": "7995081986fc35394a191c7f59d2b70ec9d1bc5f454d73d4eef87d364bc48f39"
+    },
+    {
+     "commit": "5c077bd",
+     "date": "2026-10-01T08:00:58+03:00",
+     "change": "отметка [x] Задачи 20",
+     "sha256": "978382a54a1ee3cac3e4300fcca56da8d4567c9e620a1c4a6f68ec70abdcb00e"
+    },
+    {
+     "commit": "79e602e",
+     "date": "2026-10-01T09:02:23+03:00",
+     "change": "отметка [x] Задачи 21",
+     "sha256": "2cb8eeed9f968ec9180568965d2986ba5cbc7fe401bbe5fc01dba1f6cb786aed"
+    },
+    {
+     "commit": "0272d00",
+     "date": "2026-10-01T10:52:59+03:00",
+     "change": "отметка [x] Задачи 22",
+     "sha256": "1610c0322857bbe422aecb2f26fc3fe7c91b4bbc736a0eedb120e463c6ecc4e6"
+    },
+    {
+     "commit": "8ebf15b",
+     "date": "2026-10-01T12:16:15+03:00",
+     "change": "отметка [x] Задачи 23",
+     "sha256": "547777f296ee080b2e3006bfb76090599683b2a41eccfef1fbb748f4d4b080fc"
+    },
+    {
+     "commit": "77fb09a",
+     "date": "2026-10-01T12:51:07+03:00",
+     "change": "отметка [x] Задачи 24 (эту версию записал снимок дополнения history_2026_10_01_nir2_extension)",
+     "sha256": "b7f5b80e3eeee33438be1789fdf6917494b1a567a2aec629ddabc2aedf0217b7"
+    },
+    {
+     "commit": "b262358",
+     "date": "2026-10-05T07:27:37+03:00",
+     "change": "строка «Параллельные обязательства НИР-1 …» заменена на «Тексты (отчёты, тезисы, статья) в планы не входят …»",
+     "sha256": "1bf0e4b04efec6c11a92678f74f600befeeb756081ca3e56185c1e8bfd4576a5"
+    }
+   ],
+   "order_checked_by_git": {
+    "f28252a": "2026-10-01T04:43:46Z — меняет только PLAN_NIR2.md, EXECUTOR_PROMPT_NIR2.md и строку research/CONTEXT.md",
+    "freeze_of_the_extension": "research/nir2_extension_manifest.json frozen_at_utc 2026-10-01T04:54:54Z",
+    "first_commit_of_the_protocol_manifest_and_data": "5c077bd 2026-10-01T05:00:58Z (research/nir2_extension_protocol.md, research/nir2_extension_manifest.json, data/sberquad_train_free.jsonl, data/ctrl_*.jsonl, outputs/nir2/extension/)",
+    "first_model_of_the_extension": "79e602e 2026-10-01T06:02:23Z (outputs/nir2/models/mdeberta_ctrl/)",
+    "conclusion": "блок 6 записан раньше заморозки протокола и манифеста дополнения и раньше любых его данных и прогонов"
+   },
+   "finding": "правки PLAN_NIR2.md после снимка главного эксперимента НИР-2 (семь коммитов: план дополнения, отметки задач, исключение текстов) не регистрировались, потому что тест снимка НИР-2 не выполнялся; зарегистрированы задним числом, на выводы не влияют",
+   "files_sha256": {
+    "PLAN_NIR2.md": "1bf0e4b04efec6c11a92678f74f600befeeb756081ca3e56185c1e8bfd4576a5"
+   },
+   "task": "Второе ревью, Задача 21",
+   "recorded_at_utc": "2026-10-13T10:59:06.257448+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 21, пропуски через needs",
+   "reason": "Второе ревью, Задача 21, пропуски через needs: tests/needs.py: needs.cuda (нет GPU с CUDA — что нужно) и needs.new_weights; 4 теста на GPU — @needs.cuda, test_reader_on_the_gpu — веса новой модели через needs и отказ при изменённых весах; tests/test_nir2_snapshot.py — архивы history_2026_09_29_nir2_main и history_2026_10_01_nir2_extension по правилам снимка НИР-3 (код, документы, манифесты, needs) и отрицательный контроль; tests/test_needs.py — needs.cuda и пути весов новой модели вне git (решение пользователя 13.10.2026)",
+   "files_sha256": {
+    "tests/needs.py": "2a69e715ff0d3709b52ddde8273dbd9599bc4b5113a079c13e788204a2075c8e",
+    "tests/test_needs.py": "93c1175de26e37d83bb9e2c775c2def13023fff0a8df55e07caafefc23e81954",
+    "tests/test_nir2_models.py": "4cea96eaa50f6f890eee049691250f4edd73cfced00ad48597f14d74c8b739c7",
+    "tests/test_nir2_snapshot.py": "569a31881af0e41696b515d36d5751598681a7ff427075b446149d415696beaa",
+    "tests/test_nir3_adapter.py": "49d28f7b879e846bf0b7b6b4b3d453eb7d26993997b48d825db7107c933ce5d0",
+    "tests/test_nir4_protocol.py": "5b49017d678b2972dbd603719dd75c48b8fb67cc0823ff56fca88fe5a3a9e338"
+   },
+   "tests_discovered": 1108,
+   "task": "Второе ревью, Задача 21, пропуски через needs",
+   "recorded_at_utc": "2026-10-13T11:00:31.551173+00:00"
   }
  ]
 }

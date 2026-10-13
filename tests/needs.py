@@ -108,6 +108,43 @@ def weights(name):
     return [(models.model_dir(name) / f).relative_to(ROOT).as_posix() for f in recorded]
 
 
+def new_weights(name):
+    """The files of the weights of a new model of semester 4 (nir4/registry.py::NEW), relative to the project."""
+    from nir4 import registry
+    return [(registry.new_dir(name) / f).relative_to(ROOT).as_posix() for f in registry.record(name)["files"]]
+
+
+# A GPU with CUDA is not a file, but a test that needs it is skipped by the same rule: with the reason and what brings
+# it (second review, Задача 21; decision of the user 13.10.2026).
+CUDA_REASON = ("нет GPU с CUDA — нужны NVIDIA GPU с драйвером CUDA 13 и torch 2.14.0+cu130 из requirements-qa.txt "
+               "(python -m pip install -c requirements-lock.txt -r requirements-qa.txt)")
+
+
+def cuda_available():
+    import importlib.util
+    if importlib.util.find_spec("torch") is None:
+        return False
+    import torch
+    return torch.cuda.is_available()
+
+
+def require_cuda():
+    """In a test, setUp or setUpClass: skip it without a GPU with CUDA (CUDA_REASON)."""
+    if not cuda_available():
+        raise unittest.SkipTest(CUDA_REASON)
+
+
+def cuda(test):
+    """A decorator of a test: skipped without a GPU with CUDA; torch is imported only when the test runs."""
+    import functools
+
+    @functools.wraps(test)
+    def run(*args, **kwargs):
+        require_cuda()
+        return test(*args, **kwargs)
+    return run
+
+
 def main_experiment_runs():
     """The run files of the main experiment registered in its manifest (addenda of kind "run")."""
     document = json.loads((ROOT / "research/main_experiment_manifest.json").read_text(encoding="utf8"))

@@ -23,13 +23,6 @@ def ready(name):
             and not models.verify_files(name))
 
 
-def cuda():
-    if not HAS_TORCH:
-        return False
-    import torch
-    return torch.cuda.is_available()
-
-
 QUESTION = "Как называлось слово, которое стояло в этом длинном тексте последним по порядку?"
 FILLER = "Погода в тот день была тёплой, и жители долго гуляли по широкой набережной. "
 LONG = FILLER * 70 + "Александр Пушкин родился в 1799 году в Москве."
@@ -191,7 +184,7 @@ class ModelTest(unittest.TestCase):
                 with self.subTest(model=name):
                     self.check(name, "cpu")
 
-    @unittest.skipUnless(cuda(), "CUDA not available")
+    @needs.cuda
     def test_all_models_gpu(self):
         for name in adapter.NAMES:
             if ready(name):
