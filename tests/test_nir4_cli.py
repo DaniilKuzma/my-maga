@@ -173,15 +173,18 @@ class GpuTest(unittest.TestCase):
         return run
 
     def test_nvidia_smi_is_parsed(self):
-        with mock.patch.object(subprocess, "run", self.fake("NVIDIA GeForce RTX 4070, 8800, 12282, 90, 610.62\n")):
-            state = pipeline.gpu_state()
-        self.assertEqual(state, {"gpu": "NVIDIA GeForce RTX 4070", "memory_used_mib": 8800, "memory_total_mib": 12282,
-                                 "memory_free_mib": 3482, "utilization_percent": 90, "driver": "610.62",
-                                 "processes": 2})
+        # the query of the second review, Задача 18: index and UUID of the card, the processes by the UUID of their card
+        card = "0, GPU-aaaa-0000, NVIDIA GeForce RTX 4070, 8800, 12282, 90, 610.62\n"
+        apps = "1, GPU-aaaa-0000\n2, GPU-aaaa-0000\n3, GPU-bbbb-1111\n"
+        with mock.patch.object(subprocess, "run", self.fake(card, apps)):
+            state = pipeline.gpu_state(environ={})
+        self.assertEqual(state, {"gpu": "NVIDIA GeForce RTX 4070", "index": 0, "memory_used_mib": 8800,
+                                 "memory_total_mib": 12282, "memory_free_mib": 3482, "utilization_percent": 90,
+                                 "driver": "610.62", "processes": 2})
         with mock.patch.object(subprocess, "run", self.fake("", code=9)):
-            self.assertIsNone(pipeline.gpu_state())
+            self.assertIsNone(pipeline.gpu_state(environ={}))
         with mock.patch.object(subprocess, "run", side_effect=OSError("no nvidia-smi")):
-            self.assertIsNone(pipeline.gpu_state())
+            self.assertIsNone(pipeline.gpu_state(environ={}))
 
     def test_busy_card_refuses_a_model_stage(self):
         model = settings.normalize({**json.loads(DEMO.read_text(encoding="utf8")), "model": "mbert_squad1",

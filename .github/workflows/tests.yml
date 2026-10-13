@@ -31,6 +31,12 @@ jobs:
             requirements-lock.txt
             requirements-qa.txt
             requirements-web.txt
+      - name: Место на диске
+        # кэш разборов НИР-3, этапы конвейера и очередь требуют не меньше 20 ГБ свободного места (правило 8 PLAN_NIR3.md);
+        # на runner свободно около 10 ГБ — удаляются предустановленные инструменты, которые проекту не нужны
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
       - name: Зависимости
         run: |
           python -m pip install -r requirements-lock.txt

@@ -10,6 +10,7 @@ from unittest import mock
 
 from scripts import nir4_protocol, review2, review_fixes
 from scripts.audit_sberquad import digest
+from tests import needs
 
 ROOT = review2.ROOT
 
@@ -181,6 +182,7 @@ class NewKindsTest(unittest.TestCase):
         return [{"kind": kind, "key": f"test_{kind}", "reason": "тест", "files_sha256": files, "task": "тест",
                  "recorded_at_utc": "2099-01-01T00:00:00+00:00"} for kind in ("protocol_addendum", "llm_run")]
 
+    @needs.udpipe  # verify reads the frozen environment, the model of UDPipe among it (the first CI run, Задача 21)
     def test_verify(self):
         with tempfile.TemporaryDirectory() as folder:
             manifest = Path(folder) / "nir4_manifest.json"

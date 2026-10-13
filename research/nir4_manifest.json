@@ -9091,6 +9091,19 @@
    "tests_discovered": 1106,
    "task": "Второе ревью, Задача 21, CI на Linux",
    "recorded_at_utc": "2026-10-13T08:14:42.203102+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 21, второй прогон CI",
+   "reason": "Второе ревью, Задача 21, второй прогон CI: тесты по второму прогону CI на Linux: test_nir4_cli::test_nvidia_smi_is_parsed — формат запроса nvidia-smi Задачи 18 (индекс и UUID карты; тест падал и на Windows); test_nir4_web::test_pinned_environment_unchanged — версии без метки сборки (+cu130 / +cpu); test_second_review::NewKindsTest::test_verify — @needs.udpipe",
+   "files_sha256": {
+    "tests/test_nir4_cli.py": "6cf2f60da6f1feba5a52e9bfe2922e59ee0796e2e0d7042cff9b6b42fb27a14a",
+    "tests/test_nir4_web.py": "94bc63aff1b36e1295b7f519224db3d54093564276f36d84d9aa94aec49d4821",
+    "tests/test_second_review.py": "d427afa8599ae4f9da5dbcb4bc3aa59a1653e1894aa30cb32e282fe3e8a0d8c5"
+   },
+   "tests_discovered": 1106,
+   "task": "Второе ревью, Задача 21, второй прогон CI",
+   "recorded_at_utc": "2026-10-13T08:31:19.959757+00:00"
   }
  ]
 }
