@@ -9235,6 +9235,27 @@
    "tests_discovered": 1108,
    "task": "Второе ревью, Задача 21, пропуски — §32.21",
    "recorded_at_utc": "2026-10-13T11:11:14.458455+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 22",
+   "recorded_at_utc": "2026-10-13T11:37:15.344464+00:00",
+   "path": "scripts/nir4_snapshot.py",
+   "frozen_sha256": null,
+   "revised_sha256": "0499875eb9f019be72fd8154ff13ce0ab0c44f95446918ab99b48912c994151b",
+   "reason": "requirements-llm.txt (Задача 14) — в DOCUMENTS снимка: изменение после снимка требует записи documents"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 22",
+   "reason": "Второе ревью, Задача 22: requirements-llm.txt — в документах снимка (scripts/nir4_snapshot.py::DOCUMENTS); README — ссылка на сводку SECOND_REVIEW_FIXES.md и состояние на 13.10.2026",
+   "files_sha256": {
+    "README.md": "46205a701e384860ad1c7d0cdd9bd6667a1605ff3db3ca3cac30b6aade616a02",
+    "requirements-llm.txt": "102c7023d26eaeae0be80b1986948affc060703fff02cdcdefe70802f5812d99"
+   },
+   "tests_discovered": 1108,
+   "task": "Второе ревью, Задача 22",
+   "recorded_at_utc": "2026-10-13T11:37:52.062648+00:00"
   }
  ]
 }

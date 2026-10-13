@@ -40,7 +40,8 @@ RUNNING = "NIR4_SNAPSHOT_RUNNING"  # set for the test run: the stored snapshot i
 CHECKING = "NIR4_SNAPSHOT_CHECKING"  # set for the eight checks: the snapshot is written, its checks are being run
 DOCUMENTS = ["README.md", "TESTING.md", "PLAN_NIR4.md", "research/NIR4.md", "research/nir4_protocol.md",
              "research/nir4_manifest.json", "research/method.md", "docs/architecture.md", "docs/user_guide.md",
-             "docs/cli.md", "requirements-lock.txt", "requirements-qa.txt", "requirements-web.txt"]
+             "docs/cli.md", "requirements-lock.txt", "requirements-qa.txt", "requirements-web.txt",
+             "requirements-llm.txt"]  # second review, Задача 14: the packages of the LLM reader
 DATA = ["data/sberquad_val_dev.jsonl", "data/sberquad_val_eval.jsonl", "data/xquad_ru.jsonl",
         "data/sberquad_train_free.jsonl"]
 WEIGHTS = (("nir2_protocol_verify_weights", ["scripts/nir2_protocol.py", "verify", "--weights"]),
