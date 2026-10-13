@@ -158,7 +158,13 @@ def kill_tree(pid, created):
     else:
         import signal
         try:
-            os.killpg(os.getpgid(int(pid)), signal.SIGTERM)
+            group = os.getpgid(int(pid))
+            # the group only when the job leads it (launch: start_new_session); never the group of this process —
+            # it would end the server or the test runner with its shell (second review, Задача 21: the first CI run)
+            if group == int(pid) and group != os.getpgrp():
+                os.killpg(group, signal.SIGTERM)
+            else:
+                os.kill(int(pid), signal.SIGTERM)
         except OSError:
             pass
     return True

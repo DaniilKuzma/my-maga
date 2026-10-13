@@ -46,6 +46,20 @@ class ProcessTest(unittest.TestCase):
             self.assertTrue(jobs.alive(4321, "Mon Oct 12 18:30:00 2026"))
             self.assertFalse(jobs.alive(4321, "Mon Oct 12 18:29:59 2026"))
 
+    def test_kill_tree_ends_a_group_only_when_the_job_leads_it(self):
+        """POSIX (second review, Задача 21, the first CI run on Linux): a job launched with start_new_session leads its
+        group, and the group is ended; a process in another group — in the group of this process above all — is ended
+        alone, so the server or the test runner with its shell is not."""
+        for group, own, expected in ((4321, 99, "killpg"), (77, 99, "kill"), (4321, 4321, "kill")):
+            calls = []
+            with mock.patch.object(jobs.os, "name", "posix"), mock.patch.object(jobs, "alive", lambda p, c: True), \
+                    mock.patch.object(jobs.os, "getpgid", lambda pid: group, create=True), \
+                    mock.patch.object(jobs.os, "getpgrp", lambda: own, create=True), \
+                    mock.patch.object(jobs.os, "killpg", lambda g, s: calls.append(("killpg", g)), create=True), \
+                    mock.patch.object(jobs.os, "kill", lambda p, s: calls.append(("kill", p))):
+                self.assertTrue(jobs.kill_tree(4321, "t"))
+            self.assertEqual(calls, [(expected, 4321)], (group, own))
+
     def test_this_process_on_this_system(self):
         self.assertIsNotNone(jobs.process_created(os.getpid()))
         self.assertTrue(jobs.alive(os.getpid(), jobs.process_created(os.getpid())))

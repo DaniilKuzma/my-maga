@@ -9071,6 +9071,26 @@
    "tests_discovered": 1105,
    "task": "Второе ревью, Задача 21",
    "recorded_at_utc": "2026-10-13T08:03:19.009704+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 21",
+   "recorded_at_utc": "2026-10-13T08:14:31.126995+00:00",
+   "path": "nir4/jobs.py",
+   "frozen_sha256": "fd7f60f2374aaffd35b2e4bcc473d33b91ff9c59b4c96407c219c2d43a734d71",
+   "revised_sha256": "f0e1f0d804d0f607ef486b0978cdd94dfb529b204876d5ad64c70b10a766afd0",
+   "reason": "kill_tree на POSIX: группа процессов завершается, только если задача её возглавляет (запуск start_new_session) и это не группа самого процесса; иначе — только процесс. Первый прогон CI на Linux: RestartTest завершал killpg группу unittest вместе с оболочкой шага (подтверждение находки 12 запуском)"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 21, CI на Linux",
+   "reason": "Второе ревью, Задача 21, CI на Linux: tests/test_nir4_portability.py: kill_tree завершает группу, только если задача её возглавляет, и никогда — группу самого процесса (найдено первым прогоном CI на Linux)",
+   "files_sha256": {
+    "tests/test_nir4_portability.py": "b3077170f577fc83afe9ef86f356775594d07f2d08a9ffce2434816c90a9005b"
+   },
+   "tests_discovered": 1106,
+   "task": "Второе ревью, Задача 21, CI на Linux",
+   "recorded_at_utc": "2026-10-13T08:14:42.203102+00:00"
   }
  ]
 }
