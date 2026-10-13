@@ -714,16 +714,28 @@ def test_metrics(s, suite_records, source_records):
 
 
 GUARD_EXPLANATION = "Детектор риска {name} (research/method.md §18): {code}; ход отложен опцией generator.guards"
+# the guards of the second review (method.md §21) and the guard case (§22); the detectors of semester 4 keep the text above
+GUARD_SECTIONS = {"focus": "§21", "boundaries": "§21", "case": "§22"}
+GUARD_OF_REVIEW = "Страж {name} (research/method.md {section}): {code}; ход отложен опцией generator.guards"
+
+
+def guard_message(name, code):
+    """The explanation of a code of the detector or guard `name`."""
+    if name in GUARD_SECTIONS:
+        return GUARD_OF_REVIEW.format(name=name, section=GUARD_SECTIONS[name], code=code)
+    return GUARD_EXPLANATION.format(name=name, code=code)
 
 
 def guard_explanation(code):
-    """The explanation of a reason code: the generator's message, or the detector that owns the code."""
+    """The explanation of a reason code: the generator's message, or the detector or guard that owns the code (every
+    module of nir4/detectors: before PLAN_NIR4_FINISH.md, Задача 1 a code of the guards focus and boundaries raised
+    StopIteration here)."""
     from nir1.generator import MESSAGES
-    from nir4.detectors import coordination, group_integrity, predicate_attachment
+    from nir4.detectors import modules
     if code in MESSAGES:
         return MESSAGES[code]
-    owner = next(m.NAME for m in (predicate_attachment, group_integrity, coordination) if code in m.CODES)
-    return GUARD_EXPLANATION.format(name=owner, code=code)
+    owner = next(m.NAME for m in modules() if code in m.CODES)
+    return guard_message(owner, code)
 
 
 def record_decision(candidates):
@@ -769,7 +781,7 @@ def guard_generator_run(source_dir, target_dir, names):
                     candidate["decision"] = {
                         "status": "DEFER", "reason_codes": list(old["reason_codes"]) + [code for _, code in fired],
                         "explanations": [guard_explanation(r) for r in old["reason_codes"]]
-                        + [GUARD_EXPLANATION.format(name=name, code=code) for name, code in fired]}
+                        + [guard_message(name, code) for name, code in fired]}
                     demoted.add(suite.export_id(record, candidate))
             record["pre_guard_decision"] = record["decision"]
             record["decision"] = record_decision(candidates)

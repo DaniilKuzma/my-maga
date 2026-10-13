@@ -122,6 +122,29 @@ class WrappersTest(unittest.TestCase):
                 review2.main(argv)
             self.assertEqual((called.call_args.args, called.call_args.kwargs), expected, name)
 
+    def test_the_series(self):
+        """PLAN_NIR4_FINISH.md, rule 1: --series "Доработка комплекса" names the entries «Доработка комплекса, Задача N»;
+        without it the series is «Второе ревью»."""
+        self.assertEqual(review2.task_of("Задача 2", review2.FINISH), "Доработка комплекса, Задача 2")
+        task, series = "Доработка комплекса, Задача 1", ["--series", "Доработка комплекса"]
+        cases = (
+            (["revise", "--path", "nir4/jobs.py", "--task", "Задача 1", "--reason", "R", *series], review_fixes,
+             "revise", (("nir4/jobs.py", task, "R"), {})),
+            (["reference", "--task", "Задача 1", *series], review_fixes, "reference", ((task,), {})),
+            (["documents", "--task", "Задача 1", "--reason", "R", *series], review_fixes, "register_documents",
+             ((task, "R"), {})),
+            (["definitions", "--task", "Задача 1", "--reason", "R", *series], nir4_protocol, "record_definitions",
+             (("Задача 1: R", task), {})))
+        for argv, module, name, expected in cases:
+            with mock.patch.object(module, name, return_value=[]) as called, mock.patch("builtins.print"):
+                review2.main(argv)
+            self.assertEqual((called.call_args.args, called.call_args.kwargs), expected, name)
+        with mock.patch.object(nir4_protocol, "add_addenda", return_value=[]) as called, mock.patch("builtins.print"):
+            review2.main(["addendum", "--kind", "correction", "--key", "k", "--task", "Задача 1", "--reason", "R",
+                          *series])
+        entries, recorded = called.call_args.args
+        self.assertEqual((entries[0]["reason"], recorded), (f"{task}: R", task))
+
 
 class AddendumTest(unittest.TestCase):
     """Задача 1: `addendum` writes one entry with files_sha256 into (a copy of) the manifest of semester 4."""

@@ -34,8 +34,9 @@ PROFILES = profiles.PROFILES
 # none was accepted, so the profile is not formed and the default stays P-strict (research/NIR4.md §17)
 LATER_PROFILES = {"P-guard": "профиль P-guard не образован: при приёмке (Задача 13) ни один детектор не принят, "
                              "по умолчанию — P-strict; детекторы можно включить опцией `generator.guards`"}
-# = nir4.detectors.detectors() (tested): the detectors of semester 4 and the guards of the second review (Задача 11)
-DETECTORS = ("predicate_attachment", "group_integrity", "coordination", "focus", "boundaries")
+# = nir4.detectors.detectors() (tested): the detectors of semester 4, the guards of the second review (Задача 11) and the
+# guard case (PLAN_NIR4_FINISH.md, Задача 1)
+DETECTORS = ("predicate_attachment", "group_integrity", "coordination", "focus", "boundaries", "case")
 DEVICES = ("cuda", "cpu")
 GENERATOR_CHOICES = {"candidates": ("first", "all"), "positions": ("start", "clause"), "casing": ("strict", "lexicon"),
                      "parser_check": ("none", "subtree"), "locality": ("none", "boundary"),

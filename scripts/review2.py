@@ -1,6 +1,7 @@
 """The second review of the project (SECOND_REVIEW.md, 11.10.2026; PLAN_SECOND_REVIEW.md).
 
-The commands of registration wrap those of scripts/review_fixes.py (unchanged) with the task prefixed by «Второе ревью»:
+The commands of registration wrap those of scripts/review_fixes.py (unchanged) with the task prefixed by its series —
+«Второе ревью» by default; --series "Доработка комплекса" for the plan PLAN_NIR4_FINISH.md (its rule 1):
 revise --path P --task T --reason R — a code revision of P in every manifest that freezes it (review_fixes.revise).
 reference --task T — the reference of the demonstration made again after a change of the code of the stages; the
            outputs of every stage must be byte for byte those of the former reference (review_fixes.reference).
@@ -38,6 +39,11 @@ answer-relocation [--register] — Задача 19 (definitions (р)): the answe
            text of every saved ALLOW export and chain state — the first exact occurrence and the first one regardless
            of case — against the position certified by the character map: matched, another occurrence, not found;
            the same on the source as a control -> answer_relocation.json (counts only).
+case-scan [--register] — Доработка комплекса, Задача 1 (research/method.md §22): the guard case on the regression set of
+           748 labelled states (the 18 casing errors the patch recase_2026_10_05 did not fix, the 707 states without a
+           casing error; their steps derived again by the current core) with the decision by the rule of §22.4, and on
+           layer 1 of R1 / P-strict of the stored spaces of eval and XQuAD -> outputs/nir4/finish/case_scan.json
+           (counts and ids); --register — the entry kind "correction", key "case_guard", series «Доработка комплекса».
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -54,16 +60,17 @@ if str(ROOT) not in sys.path:
 from scripts import nir4_protocol, review_fixes  # noqa: E402
 from scripts.audit_sberquad import digest  # noqa: E402
 
-TASK = "Второе ревью"
+TASK = "Второе ревью"  # the default series of the entries (--series)
+FINISH = "Доработка комплекса"  # the series of PLAN_NIR4_FINISH.md
 OUTPUT = ROOT / "outputs/nir4/review2"  # the new results of the plan (PLAN_SECOND_REVIEW.md, rule 5)
 DEFINITIONS = "research/second_review_definitions.md"  # the definitions of the analyses, before they are counted
 DEFINITIONS_KEY = "second_review_definitions"
 KINDS = ("correction", "review_fix", "protocol_addendum", "llm_run")  # the kinds this plan records with `addendum`
 
 
-def task_of(task):
-    """«Второе ревью, Задача N» — the task as it is recorded."""
-    return f"{TASK}, {task}"
+def task_of(task, series=TASK):
+    """«<series>, Задача N» — the task as it is recorded: «Второе ревью, Задача N», «Доработка комплекса, Задача N»."""
+    return f"{series}, {task}"
 
 
 def files_sha256(files, root=ROOT):
@@ -82,9 +89,9 @@ def files_sha256(files, root=ROOT):
     return found
 
 
-def addendum(kind, key, task, reason, files=(), fields=None, manifest=nir4_protocol.MANIFEST, root=ROOT):
-    """An addenda entry {kind, key, reason, **fields, files_sha256} of the manifest of semester 4; [] when the same
-    entry is there already, SystemExit when an entry of that kind and key differs."""
+def addendum(kind, key, task, reason, files=(), fields=None, manifest=nir4_protocol.MANIFEST, root=ROOT, series=TASK):
+    """An addenda entry {kind, key, reason, **fields, files_sha256} of the manifest of semester 4 for the task of the
+    series; [] when the same entry is there already, SystemExit when an entry of that kind and key differs."""
     if kind not in KINDS:
         raise SystemExit(f"{kind}: not a kind of this plan ({', '.join(KINDS)}); code_revision — `revise`, documents — "
                          "`documents`, definitions — `definitions`")
@@ -92,10 +99,10 @@ def addendum(kind, key, task, reason, files=(), fields=None, manifest=nir4_proto
     clash = {"kind", "key", "reason", "files_sha256", "task", "recorded_at_utc"} & set(fields)
     if clash:
         raise SystemExit(f"--fields may not set {sorted(clash)}")
-    entry = {"kind": kind, "key": key, "reason": f"{task_of(task)}: {reason}", **fields}
+    entry = {"kind": kind, "key": key, "reason": f"{task_of(task, series)}: {reason}", **fields}
     if files:
         entry["files_sha256"] = files_sha256(files, root)
-    return nir4_protocol.add_addenda([entry], task_of(task), manifest=manifest)
+    return nir4_protocol.add_addenda([entry], task_of(task, series), manifest=manifest)
 
 
 def last_entry(key, document=None, manifest=nir4_protocol.MANIFEST):
@@ -3653,6 +3660,250 @@ def eda_summary(document):
     return summary
 
 
+# ---- Доработка комплекса, Задача 1: the guard case (PLAN_NIR4_FINISH.md; research/method.md §22) --------------------
+
+FINISH_OUTPUT = ROOT / "outputs/nir4/finish"  # the results of PLAN_NIR4_FINISH.md (counts, ids and hashes only)
+CASE_SCAN = FINISH_OUTPUT / "case_scan.json"
+CASE = "case"
+CASE_RULE = {"not_fixed_min": 15, "not_fixed_of": 18, "unchanged_max": 35, "unchanged_of": 707}  # method.md §22.4
+CASE_DEFINITIONS = ("method_md-7", "method_md-8")  # §22 and its clarification §22.6, recorded before the scan
+CASE_CLASSES = {  # the class of a casing error the patch did not fix: (kind, reason) of outputs/nir4/recase/regression.json
+    ("capital_inside", "PROPN, unknown to the dictionary: the rule keeps the behaviour before the patch"):
+        "capital_inside|propn_unknown",
+    ("capital_inside", "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"):
+        "capital_inside|no_propn_unknown",
+    ("lower_name", "no PROPN tag, unknown to the dictionary: the rule keeps the behaviour before the patch"):
+        "lower_name|no_propn_unknown",
+    ("lower_name", "no PROPN tag, only common readings: the rule keeps the behaviour before the patch"):
+        "lower_name|no_propn_only_common"}
+
+
+def case_view(parsed, move, names=(CASE,)):
+    """{guard: codes} of the guards `names` on a move and the part of speech of the formerly initial word w (the first
+    token of sigma by the first parser; method.md §22.2) — no text."""
+    from nir4.detectors import Context, check_move
+    return check_move(parsed, parsed, move, names), Context(parsed, parsed, move).sigma[0]["pos"]
+
+
+def case_state(job):
+    """One labelled state of the regression set: its steps derived again by the current core in each mode (as
+    scripts/nir4_detectors.py::reproduce) and the guard case on every step."""
+    from scripts import nir3_eval, nir4_detectors as det
+    rows = det.WORKER.setdefault("rows", {})
+    if not rows:
+        rows.update({c: nir3_eval.rows_of(c) for c in GUARD_CORPORA})
+    state_id, exports = job
+    result = {"state_id": state_id, "modes": {}}
+    for mode, export in sorted(exports.items()):
+        steps, error = det.derive_steps(export, rows)
+        if error:
+            result["modes"][mode] = {"error": error}
+            continue
+        found = []
+        for text, move, old in steps:
+            codes, pos = case_view(det.WORKER["parse"].parse(text), move)
+            found.append({"step": old["step"], "family": move["family"], "generator_status": move["decision"]["status"],
+                          "codes": codes[CASE], "pos": pos})
+        result["modes"][mode] = {"steps": found}
+    return result
+
+
+def case_layer1_question(job):
+    """Layer 1 of R1|P-strict of one question of the stored spaces of NIR-3: the guard case and the guards focus and
+    boundaries on the move of every state of length 1 (the moves of the source, its first parse; method.md §22.5)."""
+    import pickle
+    import zlib
+    from scripts import nir3_eval, nir4_detectors as det  # noqa: F401  (the classes of the pickled spaces)
+    corpus, index, path = job
+    spaces_ = pickle.loads(zlib.decompress(Path(path).read_bytes()))
+    base, space = spaces_["R1|P-base"], spaces_["R1|P-strict"]
+    result = {"corpus": corpus, "input_index": index, "states": []}
+    if base.root is None:
+        return result
+    parsed = det.WORKER["parse"].parse(base.source["context"])
+    moves = {m["move_id"]: m for m in base.source_moves}
+    for state in space.representative.values():
+        if len(state.moves) != 1:
+            continue
+        move = moves[state.moves[0]["move_id"]]
+        codes, pos = case_view(parsed, move, (CASE,) + GUARDS)
+        result["states"].append({"state_id": state.state_id, "codes": codes, "pos": pos,
+                                 "generator_status": move["decision"]["status"]})
+    return result
+
+
+def case_regression_states():
+    """(the 18 casing errors the patch did not fix with their class and step, the 707 states without a casing error):
+    the labelled states of outputs/nir3/recase_regression.json; the 18 — outputs/nir4/recase/regression.json, fixed
+    false (method.md §22.4)."""
+    nir3_set = json.loads((ROOT / "outputs/nir3/recase_regression.json").read_text(encoding="utf-8"))
+    patched = json.loads((ROOT / "outputs/nir4/recase/regression.json").read_text(encoding="utf-8"))
+    by_id = {s["state_id"]: s for s in nir3_set["casing"]}
+    not_fixed = []
+    for entry in patched["regression_set"]["casing"]:
+        if not entry["fixed"]:
+            state = by_id[entry["state_id"]]
+            not_fixed.append({**state, "class": CASE_CLASSES[(entry["kind"], entry["reason"])],
+                              "casing_step": state["casing"]["step"]})
+    return not_fixed, nir3_set["unchanged"]
+
+
+def case_jobs(states):
+    """(state id, {mode: export}): one export per mode among the combinations the state was found in (as reproduce)."""
+    from scripts.nir4_patch import exports_of
+    exports = exports_of(states)
+    jobs = []
+    for state in states:
+        chosen = {}
+        for found in state["found"]:
+            combo = found.split("|", 1)[1]
+            mode = combo.split("|")[0]
+            if mode not in chosen and (state["state_id"], combo) in exports:
+                chosen[mode] = exports[(state["state_id"], combo)]
+        jobs.append((state["state_id"], chosen))
+    return jobs
+
+
+def case_flags(result, step=None):
+    """(flagged in at least one derived mode, in every derived mode, the steps flagged) at the step `step` or at any
+    step; a state derived in no mode is not flagged."""
+    modes = [m for m in result["modes"].values() if "steps" in m]
+    flagged = [[s for s in m["steps"] if s["codes"] and (step is None or s["step"] == step)] for m in modes]
+    return any(flagged), bool(modes) and all(flagged), [s for found in flagged for s in found]
+
+
+def case_breakdown(steps_of_states):
+    """{by_code, by_pos, by_code_and_pos}: the states counted once per code and per part of speech of w over their
+    flagged steps (method.md §22.6, decision of the user: which code gives false flags)."""
+    by_code, by_pos, by_both = Counter(), Counter(), defaultdict(Counter)
+    for steps in steps_of_states:
+        codes = {c for s in steps for c in s["codes"]}
+        pairs = {(c, s["pos"]) for s in steps for c in s["codes"]}
+        by_code.update(codes)
+        by_pos.update({s["pos"] for s in steps})
+        for code, pos in pairs:
+            by_both[code][pos] += 1
+    return {"by_code": dict(sorted(by_code.items())), "by_pos": dict(sorted(by_pos.items())),
+            "by_code_and_pos": {c: dict(sorted(v.items())) for c, v in sorted(by_both.items())}}
+
+
+def case_regression(not_fixed, unchanged, results):
+    by_id = {r["state_id"]: r for r in results}
+    derived = {i for i, r in by_id.items() if any("steps" in m for m in r["modes"].values())}
+    errors = Counter(m["error"].split(":", 1)[1].strip() for r in results for m in r["modes"].values() if "error" in m)
+    part = {"states": len(not_fixed), "not_derived": sorted(s["state_id"] for s in not_fixed
+                                                            if s["state_id"] not in derived)}
+    at_step = {s["state_id"]: case_flags(by_id[s["state_id"]], s["casing_step"]) for s in not_fixed}
+    any_step = {s["state_id"]: case_flags(by_id[s["state_id"]]) for s in not_fixed}
+    part.update({
+        "flagged": sum(f[0] for f in at_step.values()),
+        "flagged_every_mode": sum(f[1] for f in at_step.values()),
+        "flagged_any_step": sum(f[0] for f in any_step.values()),
+        "by_class": {c: {"states": sum(1 for s in not_fixed if s["class"] == c),
+                         "flagged": sum(at_step[s["state_id"]][0] for s in not_fixed if s["class"] == c)}
+                     for c in sorted({s["class"] for s in not_fixed})},
+        "casing_step_generator_status": dict(sorted(Counter(
+            next(x["generator_status"] for m in by_id[s["state_id"]]["modes"].values() for x in m.get("steps", [])
+                 if x["step"] == s["casing_step"]) for s in not_fixed if s["state_id"] in derived).items())),
+        **case_breakdown([at_step[i][2] for i in sorted(at_step) if at_step[i][0]]),
+        "flagged_ids": sorted(i for i, f in at_step.items() if f[0]),
+        "not_flagged_ids": sorted(i for i, f in at_step.items() if not f[0])})
+    flags = {s["state_id"]: case_flags(by_id[s["state_id"]]) for s in unchanged}
+    rest = {"states": len(unchanged),
+            "not_derived": sorted(s["state_id"] for s in unchanged if s["state_id"] not in derived),
+            "flagged": sum(f[0] for f in flags.values()), "flagged_every_mode": sum(f[1] for f in flags.values()),
+            "flagged_by_label": dict(sorted(Counter(s["label"] for s in unchanged if flags[s["state_id"]][0]).items())),
+            "labels": dict(sorted(Counter(s["label"] for s in unchanged).items())),
+            "flagged_steps_generator_status": dict(sorted(Counter(
+                x["generator_status"] for f in flags.values() for x in f[2]).items())),
+            **case_breakdown([flags[i][2] for i in sorted(flags) if flags[i][0]]),
+            "flagged_ids": sorted(i for i, f in flags.items() if f[0])}
+    return {"counted_states": len(not_fixed) + len(unchanged), "derived": len(derived),
+            "errors": dict(sorted(errors.items())), "not_fixed": part, "unchanged": rest}
+
+
+def case_layer1(results):
+    by_corpus = {}
+    for corpus in LAYER1_CORPORA:
+        states = [s for r in results if r["corpus"] == corpus for s in r["states"]]
+        flagged = [s for s in states if s["codes"][CASE]]
+        others = [s for s in states if any(s["codes"][g] for g in GUARDS)]
+        union = [s for s in states if any(s["codes"].values())]
+        by_corpus[corpus] = {
+            "questions": sum(1 for r in results if r["corpus"] == corpus),
+            "questions_with_layer1": sum(1 for r in results if r["corpus"] == corpus and r["states"]),
+            "states": len(states), "flagged": len(flagged), "share": share_of(len(flagged), len(states)),
+            "flagged_by_generator_status": dict(sorted(Counter(s["generator_status"] for s in flagged).items())),
+            **case_breakdown([[{"codes": s["codes"][CASE], "pos": s["pos"]}] for s in flagged]),
+            "focus_boundaries": {"flagged": len(others), "share": share_of(len(others), len(states))},
+            "with_focus_boundaries": {"flagged": len(union), "share": share_of(len(union), len(states))},
+            "only_case": len([s for s in flagged if not any(s["codes"][g] for g in GUARDS)]),
+            "flagged_ids": sorted(f"{r['input_index']}:{s['state_id'][:16]}" for r in results if r["corpus"] == corpus
+                                  for s in r["states"] if s["codes"][CASE])}
+    return by_corpus
+
+
+def case_scan(output=CASE_SCAN, workers=None):
+    """outputs/nir4/finish/case_scan.json (counts and ids only): the guard case on the regression set of 748 labelled
+    states with the decision by the rule of method.md §22.4, and on layer 1 of R1|P-strict of eval and XQuAD (§22.5)."""
+    import time
+    from concurrent.futures import ProcessPoolExecutor
+    from nir4.pipeline import code_hashes
+    manifest = json.loads(nir4_protocol.MANIFEST.read_text(encoding="utf-8"))
+    entries = {e["key"]: e for e in manifest["addenda"] if e.get("kind") == "definitions"}
+    if any(k not in entries for k in CASE_DEFINITIONS):
+        raise SystemExit(f"the definitions {CASE_DEFINITIONS} are not recorded: nothing is counted")
+    method = digest((ROOT / "research/method.md").read_bytes())
+    if entries[CASE_DEFINITIONS[-1]]["definitions_sha256"]["research/method.md"] != method:
+        raise SystemExit("research/method.md differs from its entry method_md-8: nothing is counted")
+    not_fixed, unchanged = case_regression_states()
+    started = time.time()
+    layer_jobs = []
+    for corpus in LAYER1_CORPORA:
+        directory = ROOT / "outputs/nir3/eval/runs/spaces" / corpus
+        layer_jobs += [(corpus, int(p_.name.split(".")[0]), str(p_)) for p_ in
+                       sorted(directory.glob("*.pkl.z"), key=lambda p_: int(p_.name.split(".")[0]))]
+    with ProcessPoolExecutor(workers, initializer=guards_init) as pool:
+        states = list(pool.map(case_state, case_jobs(not_fixed + unchanged), chunksize=2))
+        layer = list(pool.map(case_layer1_question, layer_jobs, chunksize=4))
+    regression = case_regression(not_fixed, unchanged, states)
+    flagged, false_flags = regression["not_fixed"]["flagged"], regression["unchanged"]["flagged"]
+    accepted = (flagged >= CASE_RULE["not_fixed_min"] and false_flags <= CASE_RULE["unchanged_max"]
+                and regression["not_fixed"]["states"] == CASE_RULE["not_fixed_of"]
+                and regression["unchanged"]["states"] == CASE_RULE["unchanged_of"])
+    document = {
+        "schema": "nir4_finish_case_scan", "task": task_of("Задача 1", FINISH),
+        "definitions": {"research/method.md": method, "entries": list(CASE_DEFINITIONS), "sections": "§22, §22.6"},
+        "code": code_hashes(["nir4/detectors/*.py", "scripts/review2.py"]),
+        "independent": False,
+        "labels": "the labels of the regression set are those of the review of NIR-3 (the assistant, independent: "
+                  "false); the classes of the 18 — outputs/nir4/recase/regression.json",
+        "sources": {p: digest((ROOT / p).read_bytes()) for p in ("outputs/nir3/recase_regression.json",
+                                                                  "outputs/nir4/recase/regression.json")},
+        "rule": {**CASE_RULE, "text": "the guard enters the recommended settings if it flags at least 15 of the 18 "
+                                      "casing errors the patch did not fix (at the step of the error, in at least one "
+                                      "mode) and at most 35 of the 707 states without a casing error (any step, at "
+                                      "least one mode); otherwise it stays an option (research/method.md §22.4)"},
+        "decision": {"not_fixed_flagged": flagged, "unchanged_flagged": false_flags, "accepted": accepted,
+                     "words": ("принят: входит в рекомендуемые настройки" if accepted
+                               else "не принят: остаётся опцией generator.guards")},
+        "regression_set": {"labelled": 748, "casing": 41, "fixed_by_the_patch": 41 - len(not_fixed),
+                           "not_fixed": len(not_fixed), "unchanged": len(unchanged),
+                           "note": "the 23 casing errors the patch fixed are not counted (method.md §22.4)"},
+        "regression": regression, "layer1_r1_p_strict": case_layer1(layer),
+        "seconds": round(time.time() - started, 1)}
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def case_summary(document):
+    regression, layer = document["regression"], document["layer1_r1_p_strict"]
+    return {"not_fixed": f"{regression['not_fixed']['flagged']} / {regression['not_fixed']['states']}",
+            "unchanged": f"{regression['unchanged']['flagged']} / {regression['unchanged']['states']}",
+            "accepted": document["decision"]["accepted"],
+            "layer1": {c: f"{v['flagged']} / {v['states']} = {v['share']}" for c, v in layer.items()}}
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -3665,20 +3916,25 @@ def main(argv=None):
     command = commands.add_parser("revise", help="записать ревизию кода во все манифесты, которые его замораживают")
     command.add_argument("--path", required=True, help="изменённый или новый файл кода относительно проекта")
     command.add_argument("--task", required=True, help="задача плана второго ревью, например «Задача 1»")
+    command.add_argument("--series", default=TASK, help="серия записей: «Второе ревью» (по умолчанию) или «Доработка комплекса»")
     command.add_argument("--reason", required=True, help="почему изменён код")
     command = commands.add_parser("reference", help="переснять эталон демонстрации после правки кода этапов: выходы "
                                                     "должны совпасть с прежними байт в байт")
     command.add_argument("--task", required=True, help="задача плана второго ревью, например «Задача 10»")
+    command.add_argument("--series", default=TASK, help="серия записей: «Второе ревью» (по умолчанию) или «Доработка комплекса»")
     command = commands.add_parser("documents", help="запись addenda с документами и тестами, изменёнными после снимка")
     command.add_argument("--task", required=True, help="задача плана второго ревью, например «Задача 1»")
+    command.add_argument("--series", default=TASK, help="серия записей: «Второе ревью» (по умолчанию) или «Доработка комплекса»")
     command.add_argument("--reason", required=True, help="что изменено в документах и тестах")
     command = commands.add_parser("definitions", help="записать хеши определений (research/method.md, NIR2.md)")
     command.add_argument("--task", required=True, help="задача плана второго ревью, например «Задача 9»")
+    command.add_argument("--series", default=TASK, help="серия записей: «Второе ревью» (по умолчанию) или «Доработка комплекса»")
     command.add_argument("--reason", required=True, help="почему записываются (или изменены) определения")
     command = commands.add_parser("addendum", help="запись addenda манифеста семестра 4 с files_sha256")
     command.add_argument("--kind", required=True, choices=KINDS, help="вид записи")
     command.add_argument("--key", required=True, help="ключ записи, например second_review_definitions")
     command.add_argument("--task", required=True, help="задача плана второго ревью, например «Задача 1»")
+    command.add_argument("--series", default=TASK, help="серия записей: «Второе ревью» (по умолчанию) или «Доработка комплекса»")
     command.add_argument("--reason", required=True, help="что записывается и почему")
     command.add_argument("--file", action="append", default=[], help="файл, чей SHA-256 входит в запись (несколько)")
     command.add_argument("--fields", default=None, help="дополнительные поля записи — объект JSON")
@@ -3741,7 +3997,21 @@ def main(argv=None):
                                                             "записей S2)")
     command.add_argument("--packet", action="store_true", help="построить пакет разбора (один раз)")
     command.add_argument("--register", action="store_true", help="запись addenda eda_baseline с хешами файлов")
+    command = commands.add_parser("case-scan", help="Доработка комплекса, Задача 1: страж регистра case на регрессионном "
+                                                    "наборе 748 состояний (решение по правилу §22.4) и на слое 1")
+    command.add_argument("--register", action="store_true", help="запись addenda case_guard с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "case-scan":
+        document = case_scan()
+        summary = case_summary(document)
+        if args.register:
+            addendum("correction", "case_guard", "Задача 1", "страж регистра case (research/method.md §22, §22.6) на "
+                     "регрессионном наборе 748 размеченных состояний — решение по правилу приёмки §22.4, записанному до "
+                     "замера, — и на слое 1 R1 / P-strict eval и XQuAD (описательно)",
+                     [CASE_SCAN.relative_to(ROOT).as_posix()], {"finding": "PLAN_NIR4_FINISH.md", "totals": summary},
+                     series=FINISH)
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
     if args.command == "eda-baseline":
         document = eda_baseline(build=args.build, run=args.run, packet=args.packet)
         if document["problems"]:
@@ -3976,19 +4246,19 @@ def main(argv=None):
                          ensure_ascii=False, indent=1))
         return
     if args.command == "revise":
-        result = review_fixes.revise(args.path, task_of(args.task), args.reason)
+        result = review_fixes.revise(args.path, task_of(args.task, args.series), args.reason)
     elif args.command == "reference":
-        result = review_fixes.reference(task_of(args.task))
+        result = review_fixes.reference(task_of(args.task, args.series))
     elif args.command == "documents":
-        result = review_fixes.register_documents(task_of(args.task), args.reason)
+        result = review_fixes.register_documents(task_of(args.task, args.series), args.reason)
     elif args.command == "definitions":
-        added = nir4_protocol.record_definitions(f"{args.task}: {args.reason}", task_of(args.task))
+        added = nir4_protocol.record_definitions(f"{args.task}: {args.reason}", task_of(args.task, args.series))
         result = [{k: e[k] for k in ("key", "definitions_sha256")} for e in added]
     else:
         fields = json.loads(args.fields) if args.fields else None
         if fields is not None and not isinstance(fields, dict):
             raise SystemExit("--fields: an object JSON")
-        added = addendum(args.kind, args.key, args.task, args.reason, args.file, fields)
+        added = addendum(args.kind, args.key, args.task, args.reason, args.file, fields, series=args.series)
         result = [{k: e.get(k) for k in ("kind", "key", "files_sha256")} for e in added] or "the same entry is there"
     print(json.dumps(result, ensure_ascii=False, indent=1))
 

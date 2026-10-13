@@ -9277,6 +9277,130 @@
    "tests_discovered": 1108,
    "task": "Второе ревью, Задача 22, итог",
    "recorded_at_utc": "2026-10-13T12:58:27.632648+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:21:00.060438+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "c04bb1d1769bd5ea053eda9ab0a1a090cb8d98d1dcfa64c2cd58e7c9d8d54c38",
+   "reason": "параметр --series (PLAN_NIR4_FINISH.md, правило 1): записи серии «Доработка комплекса, Задача N»; по умолчанию — «Второе ревью»"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-7",
+   "definitions_sha256": {
+    "research/method.md": "feb21bcdbde50c6af374f1759f268ac015358fd093df66f5101bf5b2343afbbe",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 1: research/method.md §22 «Страж регистра case»: слово, условия case_propn_unknown, case_name_unknown, case_name_ambiguous, case_single_letter и правило приёмки в рекомендуемые настройки (≥ 15 из 18, ≤ 35 из 707) — до кода стража и до замера",
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:22:06.065150+00:00"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-8",
+   "definitions_sha256": {
+    "research/method.md": "041dbdcc7d522ba92d8f3a2044f44e48358b16247576586a8aef6f038e6ddfab",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 1: research/method.md §22.6, уточнение 13.10.2026 (решение пользователя, до замера): case_name_ambiguous не применяется к словам с меткой ADP, ADV, CCONJ, SCONJ, PART первого разборщика; правило приёмки прежнее",
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:26:18.871960+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:29:40.856373+00:00",
+   "path": "nir4/detectors/case.py",
+   "frozen_sha256": null,
+   "revised_sha256": "0b2d6bf3ab910c3112b9469d5d5bc600d6624c8eb41a21766975157c7667f110",
+   "reason": "новый страж регистра case (research/method.md §22, уточнение §22.6): case_propn_unknown, case_name_unknown, case_name_ambiguous, case_single_letter; опция generator.guards, ядро НИР-1 не меняется"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:29:41.191068+00:00",
+   "path": "nir4/detectors/__init__.py",
+   "frozen_sha256": "a8892b5ff77a8e8cbfb02339ad16bb96a7ce68e6363d6f9ab888a486fd17d353",
+   "revised_sha256": "21743582d71594b3c86af163fce2c13c91dbb86622e84a3ddfba9cf76f6bc935",
+   "reason": "страж case в detectors(); modules() — модули детекторов и стражей для пояснений кодов; Context.sentence — запись предложения σ (начало σ для стража case)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:29:41.515568+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "5998fabbacd3df85208d932168b088caed8ac01fa452a538c7a3b480a4ec10ff",
+   "reason": "DETECTORS: выбор case в generator.guards; значения по умолчанию не меняются"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:29:41.836712+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "913586b494f429591085f565661a70312fd13a88e52a4b7304e517ed08aac714",
+   "reason": "guard_explanation: владелец кода — любой модуль nir4/detectors (раньше коды стражей focus и boundaries давали StopIteration, и этап generate со стражами падал); guard_message — пояснения стражей §21 и §22, тексты трёх детекторов семестра 4 прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:33:47.199582+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "ed277313250812fe16075b662131ee733b3694807a34cd40f35b761a9ae39f88",
+   "reason": "команда case-scan: страж регистра case на регрессионном наборе (решение по правилу method.md §22.4) и на слое 1 R1 / P-strict -> outputs/nir4/finish/case_scan.json; запись case_guard"
+  },
+  {
+   "kind": "correction",
+   "key": "case_guard",
+   "reason": "Доработка комплекса, Задача 1: страж регистра case (research/method.md §22, §22.6) на регрессионном наборе 748 размеченных состояний — решение по правилу приёмки §22.4, записанному до замера, — и на слое 1 R1 / P-strict eval и XQuAD (описательно)",
+   "finding": "PLAN_NIR4_FINISH.md",
+   "totals": {
+    "not_fixed": "11 / 18",
+    "unchanged": "37 / 707",
+    "accepted": false,
+    "layer1": {
+     "sberquad_val_eval": "18 / 2697 = 0.0067",
+     "xquad_ru": "18 / 1769 = 0.0102"
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/finish/case_scan.json": "d3dd624bde1b68b0ddf74da305ced59d14c9126de8fc5fa01c0cfda2fb9fe941"
+   },
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:33:59.825029+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:35:52.298664+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "bb0cd73cbed690f9ec80233ec59c224e84407032f24121736b737d496543f8af",
+   "reason": "Доработка комплекса, Задача 1: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py, nir4/settings.py; minimize: nir4/pipeline.py, nir4/settings.py; packet: nir4/pipeline.py, nir4/settings.py; read: nir4/pipeline.py, nir4/settings.py; search: nir4/pipeline.py, nir4/settings.py; test: nir4/pipeline.py, nir4/settings.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "documents",
+   "key": "Доработка комплекса, Задача 1",
+   "reason": "Доработка комплекса, Задача 1: research/method.md §22 (страж регистра case, уточнение §22.6), research/NIR4.md §33 и §33.1, строка «Состояния»; docs/user_guide.md — страж case, docs/cli.md — --series и case-scan, docs/architecture.md — стражи; тесты: test_nir4_guards (+7), новый test_nir4_finish (7), test_second_review (+1), test_nir4_detectors (реестр)",
+   "files_sha256": {
+    "research/NIR4.md": "cf7467161b07dd9c8eb3de06ed2cf2edd8fccd97ebd75a859586bc79299c8309",
+    "research/method.md": "041dbdcc7d522ba92d8f3a2044f44e48358b16247576586a8aef6f038e6ddfab",
+    "docs/architecture.md": "903e41b3a0774eb2f4c6c76c9b7c69dae9033cfd62740e49d79c5f4663dd0d70",
+    "docs/user_guide.md": "1679bf1160138ff77e20746bd920523e4c0facbea7f027cb724b5a349962cd12",
+    "docs/cli.md": "3c98f038d4ead083fffc7f6ae526ed6396dbd823afe12553a49364d2a42d763e",
+    "tests/test_nir4_detectors.py": "83a78a1b5cf3310c27db661472b8f792e28da0ffceaa7116e81517786e4aa358",
+    "tests/test_nir4_finish.py": "867b76d74b411f3430fb72e1ae23248d65f7da17a883a30a935b64432ac07a32",
+    "tests/test_nir4_guards.py": "be9de3c16b16351d41a623c2cdfc14fa8eda9bd2a6e2a69195142b1f70519f22",
+    "tests/test_second_review.py": "2eb5fad641aae17ac0e1e9f338be3de1ef775cc0597f0a7be22078643a07a752"
+   },
+   "tests_discovered": 1123,
+   "task": "Доработка комплекса, Задача 1",
+   "recorded_at_utc": "2026-10-13T14:39:22.613232+00:00"
   }
  ]
 }

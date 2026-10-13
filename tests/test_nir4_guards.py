@@ -1,11 +1,15 @@
 """The guards focus and boundaries of the second review (PLAN_SECOND_REVIEW.md, Задача 11; research/method.md §21;
-nir4/detectors/focus.py, nir4/detectors/boundaries.py).
+nir4/detectors/focus.py, nir4/detectors/boundaries.py) and the guard case (PLAN_NIR4_FINISH.md, Задача 1; research/
+method.md §22; nir4/detectors/case.py).
 
 The synthetic cases of SECOND_REVIEW.md §6, §7, §9 on the parser of the generator: every guard fires on its case, the
 same sentences without the particle, the quotation marks or the dash and the harmless layouts do not fire it (the
 decisions of the user 12.10.2026: the plain start of a sentence is not a local start; case_ambiguity — the order of
 subject, object and predicate). apply(): ALLOW → DEFER, the decision of the generator kept. Rule 10 of the plan: the
 new choices of generator.guards do not change the normalized settings nor settings_sha256 of any saved settings file.
+The guard case on hand-made sentences whose text after the move the casing rule of the core makes (move_with_map, the
+pymorphy3 dictionary): the four codes, the negative controls (a dictionary word without a name reading and a PROPN of
+the dictionary leave the start — silent), the clarification of method.md §22.6; the explanations of every code.
 """
 from __future__ import annotations
 
@@ -14,12 +18,13 @@ import json
 from pathlib import Path
 import unittest
 
-from nir4 import detectors, settings
-from nir4.detectors import boundaries, focus
+from nir4 import detectors, pipeline, settings
+from nir4.detectors import Context, boundaries, case, focus
 
 ROOT = Path(__file__).resolve().parents[1]
 HAS_NATASHA = importlib.util.find_spec("natasha") is not None
 GUARDS = ("focus", "boundaries")
+OF_REVIEWS = ("focus", "boundaries", "case")  # the guards of the second review and of PLAN_NIR4_FINISH.md
 
 # (sentence, answer, family, position, the text after the move, guard, code) — SECOND_REVIEW.md §6, §7, §9
 FIRING = [
@@ -102,9 +107,27 @@ def row_of(text, answer):
 
 class RegistryTest(unittest.TestCase):
     def test_the_guards_are_detectors(self):
-        self.assertEqual(list(detectors.detectors())[-2:], list(GUARDS))
+        self.assertEqual(list(detectors.detectors())[-3:], list(OF_REVIEWS))
         self.assertEqual(settings.DETECTORS, tuple(detectors.detectors()))
-        self.assertEqual((focus.NAME, boundaries.NAME), GUARDS)
+        self.assertEqual(tuple(m.NAME for m in detectors.modules()), settings.DETECTORS)
+        self.assertEqual((focus.NAME, boundaries.NAME, case.NAME), OF_REVIEWS)
+
+    def test_every_code_is_explained(self):
+        """PLAN_NIR4_FINISH.md, Задача 1: guard_explanation knew only the codes of the three detectors of semester 4 and
+        raised StopIteration on a code of focus or boundaries, so the stage generate with these guards failed."""
+        for module in detectors.modules():
+            for code in module.CODES:
+                with self.subTest(code=code):
+                    text = pipeline.guard_explanation(code)
+                    self.assertIn(module.NAME, text)
+                    self.assertIn(code, text)
+        self.assertEqual(pipeline.guard_explanation("host_event_noun"),
+                         "Детектор риска predicate_attachment (research/method.md §18): host_event_noun; ход отложен "
+                         "опцией generator.guards")
+        candidates = [{"decision": {"status": "DEFER", "reason_codes": ["focus_neighbor", "case_propn_unknown"]}}]
+        self.assertEqual(pipeline.record_decision(candidates)["explanations"],
+                         [pipeline.guard_message("focus", "focus_neighbor"),
+                          pipeline.guard_message("case", "case_propn_unknown")])
 
     def test_marks(self):
         token = {"text": "...", "pos": "PUNCT"}
@@ -163,6 +186,113 @@ class SyntheticCasesTest(unittest.TestCase):
         self.assertEqual(guarded["decision"]["status"], "ALLOW")
         self.assertEqual(by_position["after_predicate_block"]["profile_status"], "ALLOW")
         self.assertEqual(by_position["sentence_start"]["profile_status"], "REJECT")
+
+
+def cased(spec, group, destination):
+    """A hand-made sentence spec [(word, pos, rel, head (1-based, 0 — root))] and the move of the tokens `group` (1-based)
+    before the token `destination`: (parsed, move) with the text after the move and the character map that the casing
+    rule of the core makes (scripts/audit_sberquad.py::move_with_map, research/method.md §17)."""
+    from nir1.generator import compact_mapping
+    from scripts.audit_sberquad import move_with_map
+    tokens, text = [], ""
+    for i, (word, pos, rel, head) in enumerate(spec, 1):
+        if text and word != ".":
+            text += " "
+        tokens.append({"id": f"1_{i}", "text": word, "start": len(text), "stop": len(text) + len(word), "pos": pos,
+                       "feats": {}, "head_id": f"1_{head}", "rel": rel})
+        text += word
+    parsed = {"tokens": tokens, "sentences": [{"start": 0, "stop": len(text), "text": text,
+                                               "token_ids": [t["id"] for t in tokens]}]}
+    members = [tokens[i - 1] for i in group]
+    start, end, offset = members[0]["start"], members[-1]["stop"], tokens[destination - 1]["start"]
+    changed, positions, _ = move_with_map(text, start, end, offset, 0, tokens)
+    move = {"family": "time_group_move", "position": "sentence_start", "sentence_index": 0, "move_id": "m",
+            "group": {"token_ids": [t["id"] for t in members], "head_id": members[-1]["id"],
+                      "parent_id": members[-1]["head_id"], "start": start, "end": end},
+            "destination_original_offset": offset, "context": changed, "character_map": compact_mapping(positions),
+            "decision": {"status": "ALLOW", "reason_codes": []}, "profile_status": "ALLOW"}
+    return parsed, move
+
+
+def time_first(subject, pos):
+    """«<subject> открылся в 1990 году.» with the time group moved to the start of the sentence."""
+    return cased([(subject, pos, "nsubj", 2), ("открылся", "VERB", "root", 0), ("в", "ADP", "case", 5),
+                  ("1990", "ADJ", "amod", 5), ("году", "NOUN", "obl", 2), (".", "PUNCT", "punct", 2)], [3, 4, 5], 1)
+
+
+class CaseGuardTest(unittest.TestCase):
+    """The guard case (research/method.md §22) on hand-made parses; the dictionary is that of pymorphy3."""
+
+    def codes(self, parsed, move):
+        return case.check(Context(parsed, parsed, move))
+
+    def test_the_four_codes(self):
+        cases = [
+            ("Блумзберри-Холл", "PROPN", ["case_propn_unknown"]),  # a compound PROPN, one part outside the dictionary
+            ("Кнутсдоттир", "NOUN", ["case_name_unknown"]),  # a name outside the dictionary, lowered by §17
+            ("Роза", "NOUN", ["case_name_ambiguous"]),  # a common noun with a name reading
+            ("Вера", "NOUN", ["case_name_ambiguous"]),
+        ]
+        for word, pos, expected in cases:
+            with self.subTest(word=word):
+                parsed, move = time_first(word, pos)
+                self.assertTrue(move["context"].startswith("В 1990 году "), move["context"])
+                self.assertEqual(self.codes(parsed, move), expected)
+        # «А» tagged PROPN keeps its capital inside the sentence (§17, п. 1: a single letter as before)
+        parsed, move = cased([("А", "PROPN", "cc", 3), ("Иван", "PROPN", "nsubj", 3), ("приехал", "VERB", "root", 0),
+                              ("в", "ADP", "case", 6), ("1990", "ADJ", "amod", 6), ("году", "NOUN", "obl", 3),
+                              (".", "PUNCT", "punct", 3)], [4, 5, 6], 1)
+        self.assertEqual(move["context"], "В 1990 году А Иван приехал.")
+        self.assertEqual(self.codes(parsed, move), ["case_single_letter"])
+
+    def test_negative_controls(self):
+        for word, pos in (("Город", "NOUN"), ("Москва", "PROPN"), ("Ростов-на-Дону", "PROPN"), ("КВТЗ", "NOUN")):
+            with self.subTest(word=word):  # dictionary words; a PROPN of the dictionary; an acronym §17 keeps
+                parsed, move = time_first(word, pos)
+                self.assertEqual(self.codes(parsed, move), [])
+        # «А» as a conjunction is lowered; «В» as a preposition: no name reading counts (method.md §22.6)
+        parsed, move = cased([("А", "CCONJ", "cc", 3), ("Иван", "PROPN", "nsubj", 3), ("приехал", "VERB", "root", 0),
+                              ("в", "ADP", "case", 6), ("1990", "ADJ", "amod", 6), ("году", "NOUN", "obl", 3),
+                              (".", "PUNCT", "punct", 3)], [4, 5, 6], 1)
+        self.assertEqual(move["context"], "В 1990 году а Иван приехал.")
+        self.assertEqual(self.codes(parsed, move), [])
+        parsed, move = cased([("В", "ADP", "case", 3), ("1990", "ADJ", "amod", 3), ("году", "NOUN", "obl", 5),
+                              ("Кнутсдоттир", "PROPN", "nsubj", 5), ("приехала", "VERB", "root", 0),
+                              (".", "PUNCT", "punct", 5)], [4], 1)
+        self.assertEqual(move["context"], "Кнутсдоттир в 1990 году приехала.")
+        self.assertEqual(self.codes(parsed, move), [])
+        self.assertTrue(case.name_reading("В") and case.name_reading("По"))  # an initial; Surn
+
+    def test_the_word_stays_first(self):
+        parsed, move = cased([("Кнутсдоттир", "NOUN", "nsubj", 2), ("приехала", "VERB", "root", 0),
+                              ("в", "ADP", "case", 5), ("1990", "ADJ", "amod", 5), ("году", "NOUN", "obl", 2),
+                              (".", "PUNCT", "punct", 2)], [3, 4, 5], 2)
+        self.assertEqual(move["context"], "Кнутсдоттир в 1990 году приехала.")
+        self.assertEqual(self.codes(parsed, move), [])
+
+    def test_definitions(self):
+        from nir1.generator import SAFE_LOWERCASE_POS
+        self.assertEqual(case.SERVICE, SAFE_LOWERCASE_POS)
+        self.assertTrue(case.outside_dictionary("Блумзберри-Холл"))  # «блумзберри» is not known
+        self.assertFalse(case.outside_dictionary("Ростов-на-Дону"))
+        self.assertTrue(case.outside_dictionary("Кнутсдоттир"))
+        self.assertEqual(case.CODES, ("case_propn_unknown", "case_name_unknown", "case_name_ambiguous",
+                                      "case_single_letter"))
+
+    def test_apply_allow_to_defer(self):
+        parsed, move = time_first("Блумзберри-Холл", "PROPN")
+        row = {"context": parsed["sentences"][0]["text"]}
+        detectors.apply([move], row, FakeParse(parsed), FakeParse(parsed), ["case"])
+        self.assertEqual((move["guard_status_before"], move["profile_status"]), ("ALLOW", "DEFER"))
+        self.assertEqual(move["guard_checks"], {"case": ["case_propn_unknown"]})
+        self.assertEqual(move["decision"]["status"], "ALLOW")
+
+    def test_settings(self):
+        """The choice "case" of generator.guards; the default stays without guards (PLAN_NIR4_FINISH.md, rule 7)."""
+        value = json.loads((ROOT / "nir4/data/demo_settings.json").read_text(encoding="utf-8"))
+        value["generator"] = {**value.get("generator", {}), "guards": ["case", "focus"]}
+        self.assertEqual(settings.normalize(value)["generator"]["guards"], ["focus", "case"])
+        self.assertEqual(settings.DEFAULTS["generator"]["guards"], [])
 
 
 class SavedSettingsTest(unittest.TestCase):

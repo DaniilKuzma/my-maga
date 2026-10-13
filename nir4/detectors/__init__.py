@@ -1,6 +1,7 @@
 """Risk detectors of semester 4 for the defect classes of the review of NIR-3 (PLAN_NIR4.md, block 3;
-research/method.md §18) and the guards focus and boundaries of the second review (PLAN_SECOND_REVIEW.md, Задача 11;
-research/method.md §21), which work the same way.
+research/method.md §18), the guards focus and boundaries of the second review (PLAN_SECOND_REVIEW.md, Задача 11;
+research/method.md §21) and the guard case of the finishing of the complex (PLAN_NIR4_FINISH.md, Задача 1; research/
+method.md §22), which work the same way.
 
 A detector reads the parses of the text a move is enumerated on (the source in R1, the current state in R2) — the
 first parser (Natasha, the parser of the generator) and the second one (UDPipe on the shared segmentation, the
@@ -9,9 +10,9 @@ conditions that hold (method.md §18.2). apply() marks the moves of a text after
 a move with the profile status ALLOW becomes DEFER if a detector fires, DEFER and REJECT do not change, and the
 codes are written to every move. The decision of the generator (move["decision"]) is kept.
 
-The notation of method.md §18.2 is the attribute names of Context: sigma (the sentence), group (G), head (h),
-parent (p), destination (t), block (B(p)), crossed, main (M of adverbial_clause_swap), previous/following (prev,
-next), second_head (U-head), chain_up, nonfinite, time words.
+The notation of method.md §18.2 is the attribute names of Context: sigma (the sentence; its record — sentence), group
+(G), head (h), parent (p), destination (t), block (B(p)), crossed, main (M of adverbial_clause_swap),
+previous/following (prev, next), second_head (U-head), chain_up, nonfinite, time words.
 """
 from __future__ import annotations
 
@@ -45,6 +46,7 @@ class Context:
 
     def __init__(self, parsed, secondary, move):
         sentence = parsed["sentences"][move["sentence_index"]]
+        self.sentence = sentence
         ids = set(sentence["token_ids"])
         self.sigma = [t for t in parsed["tokens"] if t["id"] in ids]
         self.lookup = {t["id"]: t for t in self.sigma}
@@ -139,11 +141,20 @@ def shared_segmentation(parsed, secondary):
 
 
 def detectors():
-    """name -> check(context) -> list of codes. The detectors of задачи 10–12 (method.md §18.3–18.5) and the guards
-    focus and boundaries of the second review (PLAN_SECOND_REVIEW.md, Задача 11; method.md §21)."""
-    from nir4.detectors import boundaries, coordination, focus, group_integrity, predicate_attachment
+    """name -> check(context) -> list of codes. The detectors of задачи 10–12 (method.md §18.3–18.5), the guards
+    focus and boundaries of the second review (PLAN_SECOND_REVIEW.md, Задача 11; method.md §21) and the guard case
+    (PLAN_NIR4_FINISH.md, Задача 1; method.md §22). The checks are named one by one: the analysis of the code of the
+    stages (tests/test_nir4_stage_code.py) follows module attributes."""
+    from nir4.detectors import boundaries, case, coordination, focus, group_integrity, predicate_attachment
     return {predicate_attachment.NAME: predicate_attachment.check, group_integrity.NAME: group_integrity.check,
-            coordination.NAME: coordination.check, focus.NAME: focus.check, boundaries.NAME: boundaries.check}
+            coordination.NAME: coordination.check, focus.NAME: focus.check, boundaries.NAME: boundaries.check,
+            case.NAME: case.check}
+
+
+def modules():
+    """The modules of the detectors and guards in the order of detectors(); each has NAME, CODES and check."""
+    from nir4.detectors import boundaries, case, coordination, focus, group_integrity, predicate_attachment
+    return (predicate_attachment, group_integrity, coordination, focus, boundaries, case)
 
 
 def check_move(parsed, secondary, move, names):
