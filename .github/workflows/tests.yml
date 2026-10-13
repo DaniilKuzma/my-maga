@@ -46,4 +46,4 @@ jobs:
           python -m pip install -r requirements-web.txt -c requirements-lock.txt -c "$RUNNER_TEMP/requirements-qa-cpu.txt"
           python -m pip check
       - name: Тесты
-        run: python -m unittest discover -s tests
+        run: python -m unittest discover -s tests -v  # -v: причина каждого пропуска в журнале (решение пользователя 13.10.2026)
