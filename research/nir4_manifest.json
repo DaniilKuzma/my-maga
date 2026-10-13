@@ -9680,6 +9680,35 @@
    "tests_discovered": 1142,
    "task": "Доработка комплекса, Задача 3",
    "recorded_at_utc": "2026-10-13T15:46:38.997010+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 3а",
+   "recorded_at_utc": "2026-10-13T18:09:32.348520+00:00",
+   "path": "scripts/nir4_install_check.py",
+   "frozen_sha256": "035bfdda7fe818358a2e1316161360856f81dc002fca432309f02995d9f02f29",
+   "revised_sha256": "7df479cbb56b9f9c8476fd8b3e64b6efa303ce2a8f59f9070cbcdc5c7113b739",
+   "reason": "эталон демонстрации сравнивается по статусу и выходам этапов: отличие кода этапов от эталона — сведение (code_changed), а не ошибка; check не отказывает при устаревших хешах кода и записывает их (правило 12 PLAN_NIR4_FINISH.md); nir4/data/demo_reference.json не меняется"
+  },
+  {
+   "kind": "documents",
+   "key": "Доработка комплекса, Задача 3а",
+   "reason": "Доработка комплекса, Задача 3а: разморозка вперёд (правило 12 PLAN_NIR4_FINISH.md): тест снимка семестра 4 и снимков НИР-2 больше не сверяет документы, тесты и число тестов, новые результаты — без записей, эталон демонстрации — по выходам этапов; это последняя запись documents, дальше она не нужна",
+   "files_sha256": {
+    "README.md": "11dfab11da2523d810bdf9370141751512bcfadc83eb1c65a214ca7ea83a42d5",
+    "TESTING.md": "045ca05af252d8c60697a87fd84c18fdc7e445e6d5afff48c78dcaa3568ea1f7",
+    "research/NIR4.md": "6efa64f23d157470c8f024beb94481d46586c3138424b297f1a597b09a927dd5",
+    "docs/architecture.md": "57a63f7d99a24c90b212747c8f2d561be59788d7edca587256a77f9946adc022",
+    "docs/user_guide.md": "b83edef16adcff8b1f17acecdaa20748505cb3296a6e2ec211eecb89a4518ee0",
+    "docs/cli.md": "191399e2b5d3d800aaec28d0fc4fbc3d31470034b75098fa987bd419e2965d6c",
+    "tests/test_nir2_snapshot.py": "efe47d047016b783a3dbc7ad073f3b93b0daac49fba43fdd2acd8c974a46084b",
+    "tests/test_nir4_install_check.py": "b26b8679db1ee1264ee4a384cdc8df587c84cde44225de7394b09ab3a90b7647",
+    "tests/test_nir4_snapshot.py": "33dde0074783a1cc2ee714372a91427566b9e49606a1f00cb4b6a10f4a9ad5bb",
+    "tests/test_second_review.py": "a6e1e41483eb4801578b3188b96fc764965da155b36506f591e7a384e5d633d8"
+   },
+   "tests_discovered": 1146,
+   "task": "Доработка комплекса, Задача 3а",
+   "recorded_at_utc": "2026-10-13T18:35:25.986946+00:00"
   }
  ]
 }

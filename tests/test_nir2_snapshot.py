@@ -7,11 +7,15 @@ import unittest
 from scripts import nir2_snapshot as snapshot, nir3_snapshot, nir4_snapshot
 from scripts.audit_sberquad import digest
 from tests import needs
+from tests.test_nir4_snapshot import FROZEN_DOCUMENTS
 
 EXTENSION_ARCHIVE = nir3_snapshot.ARCHIVE  # the snapshot of NIR-2 with the extension, archived by that of NIR-3
 MANIFESTS = ["research/main_experiment_manifest.json", "research/nir2_manifest.json",
              "research/nir2_extension_manifest.json", "research/nir3_manifest.json", "research/nir4_manifest.json"]
 DEFINITIONS = {"research/method.md", "research/NIR2.md"}  # the paths the entries of kind definitions pin
+# PLAN_NIR4_FINISH.md, Задача 3а (rule 12): the living documents the snapshot of semester 4 holds change without a record
+# (README.md, TESTING.md), as tests/test_nir3_snapshot.py leaves them to it; the definitions and the pins stay checked
+LIVING = set(nir4_snapshot.DOCUMENTS) - DEFINITIONS - set(FROZEN_DOCUMENTS) - {nir4_snapshot.MANIFEST}
 
 
 def later_records(checked_at):
@@ -61,7 +65,8 @@ class SnapshotTest(unittest.TestCase):
     def test_nir2_snapshot_matches_the_files(self):
         """Every file of the two archived snapshots of NIR-2: code — as in the snapshot or as a code_revision recorded
         after it; documents — as in the snapshot or as the last files_sha256 recorded after it (research/method.md and
-        research/NIR2.md also as the last definitions_sha256); manifests — with their addenda cut to the moment of the
+        research/NIR2.md also as the last definitions_sha256; README.md and TESTING.md — not checked since
+        PLAN_NIR4_FINISH.md, Задача 3а); manifests — with their addenda cut to the moment of the
         snapshot; any other file as in the snapshot; a file left out of git and missing on a clone is a skip through
         tests/needs.py."""
         for key, archive in self.archives().items():
@@ -81,6 +86,8 @@ class SnapshotTest(unittest.TestCase):
                     if path in code or path.endswith(".py"):
                         if actual != expected:
                             self.assertIn(actual, revised.get(path, set()), "changed without a documented revision")
+                    elif path in LIVING:
+                        continue
                     elif path in snapshot.DOCUMENTS:
                         self.assertEqual(actual, recorded.get(path, expected), "changed without a record")
                     else:

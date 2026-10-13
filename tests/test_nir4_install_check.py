@@ -1,12 +1,13 @@
 """The clean installation (PLAN_NIR4.md, Задача 20; scripts/nir4_install_check.py; research/NIR4.md §24).
 
-The three files of pins agree; pip freeze is compared with them; the summary of unittest is read; the reference of
-the demonstration run is current (the code of every stage is the code it was made with) and the comparison with it
-finds a changed output, a changed code and a missing stage; the stored result outputs/nir4/clean_install.json passed
+The three files of pins agree; pip freeze is compared with them; the summary of unittest is read; the demonstration
+run gives the outputs of its reference, and the comparison with it finds a changed output and a missing stage, while a
+changed code of a stage is a fact it reports (PLAN_NIR4_FINISH.md, Задача 3а); the stored result outputs/nir4/clean_install.json passed
 and was made with the current files of pins; the jobs of the queue run with the interpreter of the server. The
 installation itself is not repeated here (it needs the network or the cache of pip and some minutes).
 """
 import copy
+import importlib.util
 import json
 import os
 import sys
@@ -15,6 +16,7 @@ import unittest
 from pathlib import Path
 
 from nir4 import jobs, settings
+from tests import needs
 
 ROOT = jobs.ROOT
 sys.path.insert(0, str(ROOT))
@@ -90,23 +92,38 @@ class ReferenceTest(unittest.TestCase):
     def setUp(self):
         self.reference = json.loads((ROOT / check.REFERENCE).read_text(encoding="utf-8"))
 
-    def test_the_reference_is_current(self):
+    def test_the_reference(self):
+        """Made with the settings of the demonstration, every stage complete; the stages whose code changed since are a
+        fact (Задача 3а), not a failure."""
         self.assertEqual(self.reference["settings"], settings.load(ROOT / check.DEMO))
+        self.assertEqual(self.reference["settings_sha256"], settings.settings_sha256(settings.load(ROOT / check.DEMO)))
         self.assertEqual(sorted(self.reference["stages"]), sorted(check.STAGES))
         self.assertTrue(all(s["status"] == "complete" for s in self.reference["stages"].values()))
-        self.assertEqual(check.stale_stages(self.reference), [],
-                         "код этапов изменился: python scripts/nir4_install_check.py reference")
+        self.assertLessEqual(set(check.stale_stages(self.reference)), set(check.STAGES))
 
     def test_comparison_with_the_reference(self):
         observed = copy.deepcopy(self.reference["stages"])
-        self.assertEqual(check.compare_demo(observed, self.reference), [])
+        self.assertEqual((check.compare_demo(observed, self.reference), check.code_changed(observed, self.reference)),
+                         ([], []))
         name = next(iter(observed["read"]["outputs"]))
         observed["read"]["outputs"][name] = "0" * 64
         observed["search"]["code"] = {}
+        observed["minimize"]["code"] = {"nir4/pipeline.py": "0" * 64}
         del observed["packet"]
         problems = check.compare_demo(observed, self.reference)
-        self.assertEqual(problems, ["search: код этапа отличается от кода эталона — эталон устарел",
-                                    "packet: этап не завершён", f"read: отличаются {name}"])
+        self.assertEqual(problems, ["packet: этап не завершён", f"read: отличаются {name}"])
+        self.assertEqual(check.code_changed(observed, self.reference), ["search", "minimize"])
+
+    @unittest.skipUnless(importlib.util.find_spec("natasha") and importlib.util.find_spec("ufal"),
+                         "natasha or ufal.udpipe not installed")
+    @needs.udpipe  # the profile P-strict of the demonstration parses with UDPipe
+    def test_the_demonstration_gives_its_outputs(self):
+        """The demonstration run (the stub, every stage, a temporary root) gives the outputs of the reference."""
+        with tempfile.TemporaryDirectory(prefix="nir4-reference-test-") as temp:
+            code, output, _, records = check.demo_run(sys.executable, temp, Path(temp) / "demo.log")
+            self.assertEqual(code, 0, output[-check.TAIL:])
+        self.assertEqual(check.compare_demo(records, self.reference), [])
+        self.assertEqual(list(records), list(check.STAGES))
 
 
 class ResultTest(unittest.TestCase):

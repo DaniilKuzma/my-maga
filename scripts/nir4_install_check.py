@@ -14,15 +14,18 @@ check:
    does not hide it on Windows: the tests that need it are skipped; the jobs of the queue and the generator run with the
    new interpreter too);
 4. the demonstration run of the pipeline with the stub (nir4/data/demo_settings.json, every stage, a temporary root),
-   its stage records compared with the stored reference nir4/data/demo_reference.json;
+   its stage records compared with the stored reference nir4/data/demo_reference.json: the status and the outputs of
+   every stage (a code of a stage other than that of the reference is recorded, not a problem; PLAN_NIR4_FINISH.md,
+   Задача 3а);
 5. the result — outputs/nir4/clean_install.json (with the SHA-256 of the three files of pins), or the file of --result:
    the check of Задача 25 writes outputs/nir4/handover/clean_install.json, because the file of Задача 20 is a frozen
    basis of the protocol of semester 4 (research/nir4_protocol.md §10); the environment and the temporary root are
    removed unless --keep.
 
 reference: the demonstration run in the working environment, written to nir4/data/demo_reference.json — for every
-stage up to read the hashes of its code and of its outputs. The code hashes tell whether the reference is current: a
-test compares them with the code of the project (when the code of a stage changes, the reference is made again).
+stage up to read the hashes of its code and of its outputs. Since PLAN_NIR4_FINISH.md, Задача 3а (rule 12) the
+reference is compared by the outputs of the stages: a changed code of a stage is a fact the comparison reports
+(code_changed, stale_stages), and the reference is not made again; nir4/data/demo_reference.json does not change.
 
 The check is a new Python environment with the caches kept (новое окружение Python при сохранённых кэшах; REVIEW.md,
 finding 13): the weights of the models, the pinned SberQuAD download, the caches of parses and the UDPipe model stay in
@@ -166,7 +169,8 @@ def stage_records(run_dir):
 
 
 def compare_demo(observed, reference):
-    """Every stage of the reference complete, with the same code and the same outputs."""
+    """Every stage of the reference complete, with the same outputs (PLAN_NIR4_FINISH.md, Задача 3а: the code of a
+    stage is not compared — code_changed tells it)."""
     problems = []
     for name in STAGES:
         mine, theirs = observed.get(name), reference["stages"].get(name)
@@ -174,8 +178,6 @@ def compare_demo(observed, reference):
             problems.append(f"{name}: нет в эталоне")
         elif mine is None or mine["status"] != "complete":
             problems.append(f"{name}: этап не завершён")
-        elif mine["code"] != theirs["code"]:
-            problems.append(f"{name}: код этапа отличается от кода эталона — эталон устарел")
         else:
             differ = sorted(k for k in set(mine["outputs"]) | set(theirs["outputs"])
                             if mine["outputs"].get(k) != theirs["outputs"].get(k))
@@ -184,12 +186,18 @@ def compare_demo(observed, reference):
     return problems
 
 
+def code_changed(observed, reference):
+    """The stages whose code in the run differs from the code of the reference: a fact, not a problem."""
+    return [name for name in STAGES if name in observed and name in reference["stages"]
+            and observed[name]["code"] != reference["stages"][name]["code"]]
+
+
 def current_code(settings_value):
     return {name: STAGE_CODE[name](settings_value) for name in STAGES}
 
 
 def stale_stages(reference):
-    """The stages whose code changed since the reference was made."""
+    """The stages whose code changed since the reference was made (a fact since Задача 3а, not a problem)."""
     code = current_code(reference["settings"])
     return [name for name in STAGES if reference["stages"][name]["code"] != code[name]]
 
@@ -247,9 +255,8 @@ def make_reference():
 def check(workdir=None, keep=False, tests="all", result_path=RESULT):
     reference = json.loads((ROOT / REFERENCE).read_text(encoding="utf-8"))
     stale = stale_stages(reference)
-    if stale:
-        raise SystemExit(f"эталон {REFERENCE.as_posix()} устарел (код этапов {', '.join(stale)} изменился): "
-                         "python scripts/nir4_install_check.py reference")
+    if stale:  # PLAN_NIR4_FINISH.md, Задача 3а: the outputs are compared, the changed code is recorded
+        print(f"код этапов {', '.join(stale)} изменился после эталона: сравниваются выходы этапов", flush=True)
     base = base_interpreter()
     temp = Path(tempfile.mkdtemp(prefix="nir4-clean-", dir=workdir))
     venv, logs = temp / "venv", temp / "logs"
@@ -257,7 +264,7 @@ def check(workdir=None, keep=False, tests="all", result_path=RESULT):
     result = {"schema": "nir4_clean_install", "checked_at_utc": now(), "commit": git_commit(),
               "platform": sys.platform, "workdir": "временный каталог (удалён)" if not keep else str(temp),
               "pins": {f: digest((ROOT / f).read_bytes()) for f in PINS}, "check": CHECK, "caches": cache_state(),
-              "steps": {}}
+              "reference_code_changed": stale, "steps": {}}
     kept = [name for name, state in result["caches"].items() if state["present"]]
     print(f"проверка: {CHECK}; кэши .cache/: {', '.join(kept) or 'нет'}", flush=True)
     try:
@@ -301,7 +308,8 @@ def check(workdir=None, keep=False, tests="all", result_path=RESULT):
         problems = compare_demo(records, reference) if code == 0 else [f"прогон завершился с кодом {code}"]
         result["steps"]["demo"] = {"settings": DEMO.as_posix(), "reference": REFERENCE.as_posix(),
                                    "reference_made_utc": reference["made_utc"], "stages": list(records),
-                                   "equal": not problems, "problems": problems, "seconds": seconds,
+                                   "equal": not problems, "problems": problems,
+                                   "code_changed": code_changed(records, reference), "seconds": seconds,
                                    "tail": output[-TAIL:] if problems else None}
         print(f"демонстрационный прогон: {'совпал с эталоном' if not problems else '; '.join(problems)} "
               f"({seconds} с)", flush=True)

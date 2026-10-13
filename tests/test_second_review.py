@@ -216,7 +216,7 @@ class NewKindsTest(unittest.TestCase):
 
     def snapshot_test(self, entries):
         from tests import test_nir4_snapshot
-        case = test_nir4_snapshot.SnapshotTest("test_new_result_files_need_an_entry")
+        case = test_nir4_snapshot.SnapshotTest("test_the_entries_after_the_snapshot")
         result = unittest.TestResult()
         with mock.patch.object(test_nir4_snapshot.SnapshotTest, "later", lambda self: entries):
             case.run(result)

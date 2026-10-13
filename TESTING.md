@@ -559,3 +559,20 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 **Минимальные состояния R2 и текущий код** (второе ревью, `SECOND_REVIEW.md` §14; Задача 8). 50 минимальных состояний R2 (9 / 10 / 31 по корпусам `sberquad_val_eval`, `xquad_ru`, `sberquad_train_free`) текущим кодом заново не строятся: патч правила регистра `recase_2026_10_05` (семестр 4) меняет тексты заново выведенных ходов R2, на основном корпусе 8 из 9 отличаются только регистром («Банк» → «банк»). Записи НИР-3 воспроизводятся командой `scripts/nir3_eval.py minimize` только на замороженном коде — теге `nir3-frozen`; утверждение `research/NIR3.md` о повторной сборке относится к нему.
 
 **Предупреждение transformers «fix_mistral_regex» ложное** (второе ревью, `SECOND_REVIEW.md` §14; проверено по коду transformers 5.17.0, `tokenization_utils_tokenizers.py::_patch_mistral_regex`). При загрузке токенизаторов `deepset/xlm-roberta-large-squad2`, `mrm8488/…-tydiqa-goldp`, `deepset/xlm-roberta-base-squad2`, `microsoft/mdeberta-v3-base` в журнале появляется «incorrect regex pattern … fix_mistral_regex». В их `config.json` нет поля `transformers_version`, и transformers не может исключить, что это токенизатор Mistral. Флаг `fix_mistral_regex` не передаётся, поэтому transformers только пишет предупреждение и токенизатор не меняет. Ответы моделей и записи от него не зависят; передавать `fix_mistral_regex=True` не нужно.
+
+## Доработка комплекса (13.10.2026)
+
+План — `PLAN_NIR4_FINISH.md`; решения и числа — `research/NIR4.md` §33. Записи — `scripts/review2.py … --series "Доработка комплекса" --task "Задача N"`.
+
+**Заморозить прошлое, не замораживать новое** (Задача 3а, правило 12 плана; тег `freeze-end`):
+- под записями — только прошлое: замороженный код (`revise`), определения `research/method.md` и `research/NIR2.md` (`definitions`), данные и записанные результаты, протоколы, ядро НИР-1, `requirements-lock.txt`, `requirements-qa.txt`, `requirements-web.txt`;
+- документы, тесты и новые файлы результатов меняются без записей; число тестов не регистрируется;
+- эталон демонстрации `nir4/data/demo_reference.json` не переснимается: демонстрация сравнивается с ним по статусу и выходам этапов, изменённый код этапов — сведение;
+- снимок `research/verification.json` не переснимается. Последняя запись `documents` — «Доработка комплекса, Задача 3а».
+
+```powershell
+.venv\Scripts\python.exe scripts/review2.py revise --path nir4/jobs.py --task "Задача 4" --series "Доработка комплекса" --reason ПРИЧИНА
+.venv\Scripts\python.exe scripts/review2.py definitions --task "Задача 6" --series "Доработка комплекса" --reason ПРИЧИНА
+.venv\Scripts\python.exe -m unittest tests.test_nir4_snapshot                 # прошлое как в снимке; документы, тесты и новые результаты не сверяются (FrozenPastTest)
+.venv\Scripts\python.exe -m unittest tests.test_nir4_install_check.ReferenceTest   # демонстрация даёт выходы эталона (нужна модель UDPipe)
+```
