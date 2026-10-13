@@ -9,6 +9,10 @@ of the stages and the estimate of the remaining time (nir4/jobs.py::stage_progre
 stages, the settings and the log; stop and continue go through the queue. HTMX refreshes the parts of the pages
 without reloading them.
 
+A generative model (PLAN_NIR4_FINISH.md, Задача 2) — the LLM of the registry or a model of the user with the kind
+«generative» — is read by the reader llm: the form puts it in place of the default reader; the schema refuses S3 and S4
+for it, and the page shows its message.
+
 Requests that change something (check, upload, submit, stop, continue) must come from the pages: HTMX marks them with
 the header HX-Request, and an Origin, when the browser sends one, must be the local address.
 """
@@ -55,6 +59,8 @@ LABELS = {
     "review.order_seed": "семя порядка", "bootstrap.resamples": "перевыборок", "bootstrap.seed": "семя",
     "custom_model": "Своя модель (вне протокола)", "custom_model.hf_id": "идентификатор Hugging Face (владелец/модель)",
     "custom_model.revision": "коммит (40 знаков)", "custom_model.abstains": "может не отвечать (SQuAD 2.0)",
+    "custom_model.kind": "вид модели: пусто — извлечение ответа, generative — генеративная (LLM)",
+    "custom_model.quantization": "квантование генеративной модели: nf4 или bf16 (без квантования)",
     "corpus_file": "Свой корпус (вне протокола): файл JSONL или SQuAD JSON в проекте",
 }
 MAIN = ("name", "model", "corpus", "device", "kind", "chain_mode", "profile", "strategies", "budgets", "depth", "sample")
@@ -63,8 +69,10 @@ NESTED_CHOICES = {"generator.families": settings_module.FAMILIES, "generator.gua
 WIDGETS = {"list": "checkboxes", "list[int]": "intlist", "int": "int", "number": "number", "path|null": "path",
            "file|null": "path"}
 # the fields of a model of the user (second review, Задача 17): left out of the settings while they are empty
-CUSTOM_SPECS = (("custom_model.hf_id", "text", ()), ("custom_model.revision", "text", ()),
-                ("custom_model.abstains", "select", ("false", "true")))
+CUSTOM_SPECS = (("custom_model.kind", "select", ("", "generative")), ("custom_model.hf_id", "text", ()),
+                ("custom_model.revision", "text", ()), ("custom_model.abstains", "select", ("false", "true")),
+                ("custom_model.quantization", "select", ("nf4", "bf16")))
+BF16 = "bf16"  # the form's name of "quantization": null
 
 
 # ---- the form from the schema ------------------------------------------------------------------------------
@@ -169,6 +177,9 @@ def layout(raw=None):
     if isinstance(lookup(values, "custom_model.abstains"), bool):
         values["custom_model"] = {**values["custom_model"],
                                   "abstains": "true" if values["custom_model"]["abstains"] else "false"}
+    if isinstance(values.get("custom_model"), dict) and values["custom_model"].get("kind") == "generative" \
+            and values["custom_model"].get("quantization") is None:
+        values["custom_model"] = {**values["custom_model"], "quantization": BF16}
     groups = {"main": [], "more": []}
     for name, group in specs():
         fields = [{**spec, "value": shown(lookup(values, spec["path"]), spec["widget"])} for spec in group]
@@ -233,7 +244,16 @@ def parse(form):
         else:  # text, hidden
             place(value, path, text)
     if any(k in custom for k in ("hf_id", "revision")):
+        if custom.get("kind") == "generative":  # PLAN_NIR4_FINISH.md, Задача 2: no abstains, the quantization
+            custom.pop("abstains", None)
+            custom["quantization"] = None if custom.get("quantization") in (None, BF16) else custom["quantization"]
+        else:
+            custom.pop("quantization", None)
         value["custom_model"] = custom
+    generative = value.get("model") == registry.LLM or (value.get("model") == registry.CUSTOM and
+                                                         custom.get("kind") == "generative")
+    if generative and value.get("reader") == settings_module.DEFAULTS["reader"]:
+        value["reader"] = "llm"  # the reader of a generative model; another reader chosen on purpose is refused
     return value
 
 

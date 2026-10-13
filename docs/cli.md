@@ -66,7 +66,7 @@ python scripts/nir4.py open-key outputs/nir4/runs/demo
 python scripts/nir4.py model nir4/data/custom_demo_settings.json
 ```
 
-Для настроек со своей моделью (`custom_model`) загружает её на закреплённой ревизии в `.cache/nir4_models/custom/`. Если файлы той же ревизии уже лежат в `.cache`, они копируются. Пишет запись с SHA-256 файлов и проверяет, что токенизатор быстрый, а модель — `AutoModelForQuestionAnswering`. Для своего корпуса (`corpus_file`) приводит файл к строкам проекта в `.cache/nir4_corpora/`. Этапы `test` и `search` делают то же сами, команда нужна, чтобы подготовить всё заранее. Такой прогон — вне протокола: знакомство модели с корпусом не проверено (второе ревью, Задача 17; [docs/user_guide.md](user_guide.md), раздел «Своя модель и свой корпус»).
+Для настроек со своей моделью (`custom_model`) загружает её на закреплённой ревизии в `.cache/nir4_models/custom/` (генеративную, `"kind": "generative"`, — в `.cache/nir4_llm/`, запись — в `.cache/nir4_models/custom/`; доработка комплекса, Задача 2). Если файлы той же ревизии уже лежат в `.cache`, они копируются. Пишет запись с SHA-256 файлов и проверяет, что токенизатор быстрый, а модель — `AutoModelForQuestionAnswering`. Для своего корпуса (`corpus_file`) приводит файл к строкам проекта в `.cache/nir4_corpora/`. Этапы `test` и `search` делают то же сами, команда нужна, чтобы подготовить всё заранее. Такой прогон — вне протокола: знакомство модели с корпусом не проверено (второе ревью, Задача 17; [docs/user_guide.md](user_guide.md), раздел «Своя модель и свой корпус»).
 
 ### `checks` — проверки целостности
 
@@ -161,9 +161,17 @@ python scripts/review2.py eda-baseline --register
 python scripts/review2.py revise --path nir4/detectors/case.py --task "Задача 1" --series "Доработка комплекса" --reason ПРИЧИНА
 python scripts/review2.py definitions --task "Задача 1" --series "Доработка комплекса" --reason ПРИЧИНА
 python scripts/review2.py case-scan --register
+python scripts/review2.py case-scan --broad --register
+python scripts/review2.py llm-equivalence --register
 ```
 
-Те же команды регистрации с `--series "Доработка комплекса"` пишут записи «Доработка комплекса, Задача N»; без параметра серия — «Второе ревью». `case-scan [--register]` (Задача 1, `research/method.md` §22) — страж регистра `case` на регрессионном наборе: 18 ошибок регистра, которые не исправил патч `recase_2026_10_05`, и 707 состояний без ошибки регистра. Шаги состояний выводятся заново текущим ядром, решение принимается по правилу §22.4. Там же замер на слое 1 R1 / P-strict хранимых пространств `sberquad_val_eval` и `xquad_ru` → `outputs/nir4/finish/case_scan.json` (только счётчики и id); `--register` — запись `correction` / `case_guard`. Решения и числа — `research/NIR4.md` §33.
+Те же команды регистрации с `--series "Доработка комплекса"` пишут записи «Доработка комплекса, Задача N»; без параметра серия — «Второе ревью». `case-scan [--register]` (Задача 1, `research/method.md` §22) — страж регистра `case` на регрессионном наборе: 18 ошибок регистра, которые не исправил патч `recase_2026_10_05`, и 707 состояний без ошибки регистра. Шаги состояний выводятся заново текущим ядром, решение принимается по правилу §22.4. Там же замер на слое 1 R1 / P-strict хранимых пространств `sberquad_val_eval` и `xquad_ru` → `outputs/nir4/finish/case_scan.json` (только счётчики и id); `--register` — запись `correction` / `case_guard`. `case-scan --broad [--register]` — после замера, по просьбе пользователя: тот же набор при широком прочтении «вне словаря» (целое слово или хотя бы одна часть слова через дефис), блок `broad_reading` того же файла, запись `case_guard-2`; на решение не влияет. `llm-equivalence [--register]` (Задача 2) — LLM через код комплекса на `sberquad_val_eval` и `xquad_ru`, загрузка модели запрещена:
+- этап `generate` комплекса (S2, весь корпус) во временном корне `.cache/nir4_finish_llm_equivalence/`;
+- набор тестов этапа `test`, его ALLOW-тесты;
+- раннер НИР-2 с читателем `llm` на тестах, чьи пары есть в кэше Задачи 15 второго ревью;
+- записи сверяются с предсказаниями Задачи 15 (их SHA-256 — в `analysis.json`) и с числами `analysis.json`; каждый промах кэша сверяется с текстом теста набора S2 (отличие только в регистре).
+
+Результат — `outputs/nir4/finish/llm_equivalence.json`; `--register` — запись `correction` / `llm_in_complex`. Решения и числа — `research/NIR4.md` §33.
 
 ## `scripts/llm_eval.py` — проверка на LLM (второе ревью)
 

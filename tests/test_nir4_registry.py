@@ -70,7 +70,7 @@ class ModelRegistryTest(unittest.TestCase):
         names = registry.model_names()
         self.assertEqual(names[:5], list(models.MODELS))
         self.assertEqual([registry.origin(n) for n in names[5:]],
-                         ["nir2_trained", "nir3_copy", "nir3_copy", "nir4", "stub"])
+                         ["nir2_trained", "nir3_copy", "nir3_copy", "nir4", "llm", "stub"])  # llm: PLAN_NIR4_FINISH.md
         with self.assertRaisesRegex(registry.RegistryError, "неизвестная модель"):
             registry.origin("gpt")
         self.assertFalse(registry.needs_gpu("stub"))

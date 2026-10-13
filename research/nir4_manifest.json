@@ -9447,6 +9447,146 @@
    "tests_discovered": 1124,
    "task": "Доработка комплекса, Задача 1, широкое прочтение",
    "recorded_at_utc": "2026-10-13T14:53:58.514429+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:12:57.543708+00:00",
+   "path": "nir4/llm_reader.py",
+   "frozen_sha256": null,
+   "revised_sha256": "9cd21d9e16fb91e17375c04410ec03931418556e6ba5e89341c33137731c248b",
+   "reason": "новый читатель llm генеративной модели: запрос, декодирование, постобработка и ключ кэша nir4/llm.py; сырые ответы прогона в <prediction_cache>/llm_raw, кэш второго ревью только читается; outside_text по §4 протокола LLM"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:12:57.863702+00:00",
+   "path": "nir4/registry.py",
+   "frozen_sha256": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+   "revised_sha256": "9800ab663d32ea1fd04167cf91a011bda6d0f352d5895a706acbdcab4bb03d5f",
+   "reason": "LLM второго ревью — модель реестра; своя генеративная модель (custom_model kind generative, prepare_generative с SHA-256 файлов, вне протокола); читатель llm, тождества кэшей, min_free_mib"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:12:58.220043+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "ba84abb2cab88383634f7effaeb19b831fd36dd871ef8d18d625f631258fc20f",
+   "reason": "генеративная модель: читатель llm (ставится сам), отказ S3, S4, CPU и другого читателя; поля custom_model генеративной модели; DEFAULTS прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:12:58.569843+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "ab9a41e931695c7c2449bd2a773470a454347968668896aa574eaef8243c1a66",
+   "reason": "читатель llm в этапах test, search, minimize: проверка карты по min_free_mib перед загрузкой, test/llm_run и test/run/predictions.jsonl с типом расхождения §4 протокола LLM, код читателя в коде этапов только с генеративной моделью"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:12:58.918676+00:00",
+   "path": "nir4/web/runs.py",
+   "frozen_sha256": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "revised_sha256": "7a767045afbfbae02d18861ae16187354099b158f762e1f29df8c94c06d71bfe",
+   "reason": "форма: вид и квантование своей генеративной модели, читатель llm вместо читателя по умолчанию для генеративной модели"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:12:59.282993+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "86648a7e13414833bbf3435a17bf8c3c7bee69441a2a0e852cb686eb9f912df9",
+   "reason": "команда llm-equivalence: LLM через код комплекса на eval и XQuAD против кэша и записей Задачи 15 без загрузки модели; импорт canonical"
+  },
+  {
+   "kind": "correction",
+   "key": "llm_in_complex",
+   "reason": "Доработка комплекса, Задача 2: LLM в комплексе: модель второго ревью — модель реестра, читатель llm (nir4/llm_reader.py); сверка через код комплекса на eval и XQuAD с кэшем и записями Задачи 15 без загрузки модели (уточнение 13.10.2026)",
+   "finding": "PLAN_NIR4_FINISH.md",
+   "totals": {
+    "sberquad_val_eval": {
+     "pairs_cached": "1102 / 1102",
+     "misses": 0,
+     "explained": 0,
+     "records_equal": "676 / 676",
+     "violations_v0": 32,
+     "equal_to_analysis": true
+    },
+    "xquad_ru": {
+     "pairs_cached": "697 / 697",
+     "misses": 0,
+     "explained": 0,
+     "records_equal": "424 / 424",
+     "violations_v0": 11,
+     "equal_to_analysis": true
+    },
+    "problems": []
+   },
+   "files_sha256": {
+    "outputs/nir4/finish/llm_equivalence.json": "42dd1dc6cec3319e424d4dd722259e16aeb55f083891b36979f378e81a50cc9a"
+   },
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:13:12.197945+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:13:28.173059+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "35862eef4bd426ecb1f94d02da772f23a13593a45cbb8e4a636c5bd0a370fb32",
+   "reason": "Доработка комплекса, Задача 2: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; minimize: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; packet: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; read: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; search: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; test: nir4/pipeline.py, nir4/registry.py, nir4/settings.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:14:50.671061+00:00",
+   "path": "scripts/nir4.py",
+   "frozen_sha256": "7303f4a1c06decab283fffe7205afe26bae11a91d378174446fd2d4ea6df4eeb",
+   "revised_sha256": "a4c82fb3ffc4435bda1a7c9720d09603b49d1561640e78affae6f48c91342d63",
+   "reason": "команда model: запись своей генеративной модели (файлы, квантование) без поля copied_from_cache"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:25:16.466148+00:00",
+   "path": "nir4/registry.py",
+   "frozen_sha256": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+   "revised_sha256": "0556a591ee2526f177e3f76038a5bdf8eba32bbb2885c12697f1a48b5be00f7e",
+   "reason": "LLM_RECORD — путь записи LLM константой реестра (= nir4.llm.RECORD): отчёт и реестр не зависят от кода nir4/llm.py"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 2, повтор",
+   "recorded_at_utc": "2026-10-13T15:25:32.139920+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "d1a7ce38236d195d17796a79b4e65b1461125aaaf708879e9704be5768952da9",
+   "reason": "Доработка комплекса, Задача 2, повтор: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/registry.py; minimize: nir4/registry.py; packet: nir4/registry.py; read: nir4/registry.py; search: nir4/registry.py; test: nir4/registry.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "documents",
+   "key": "Доработка комплекса, Задача 2",
+   "reason": "Доработка комплекса, Задача 2: research/NIR4.md §33.2 и строка «Состояния»; docs/user_guide.md — раздел «LLM в комплексе» (requirements-llm.txt — необходимое условие), docs/architecture.md, docs/cli.md; requirements-llm.txt — комментарий; тесты: новый test_nir4_llm_complex (10), test_nir4_finish (+3), test_nir4_web_runs, test_nir4_stage_code, test_nir4_registry",
+   "files_sha256": {
+    "research/NIR4.md": "355e3ec8d56db482b7d0651049906b1783f3c8998f24873f184073b471c4076c",
+    "docs/architecture.md": "c4e16a4f8e6af0243809ab7f9d3766598eed2d1d68f3f486e14ff8d2cf547547",
+    "docs/user_guide.md": "fca88c340e4fea613f6cb68e2e15bd2291283f5048bb97fc0357d9e2c6347123",
+    "docs/cli.md": "e657ab8d96e0fd0c25d5543e3a99fd480a122378d6ed56d8ffe07d5e93686679",
+    "requirements-llm.txt": "74a04b1165e5941c910eeefabaef123489e54ea5c60c325dc513984bdda25a09",
+    "tests/test_nir4_finish.py": "a3ad04de77c46a5d3063ab6761c040b6554fe0fcb2639386350067950fa80300",
+    "tests/test_nir4_llm_complex.py": "113ef7547340ed4436346739beb35e4021952f86bae60175d1c01ece9d3b7704",
+    "tests/test_nir4_registry.py": "1a39fa252766fb91a24ee6e4883231a2cc8adb2379dfaea5dc6b9781c962d99e",
+    "tests/test_nir4_stage_code.py": "1821fff0829e85e819c63091348649e5bfc0c89c4fed42174ecf2b00d9d3b2f2",
+    "tests/test_nir4_web_runs.py": "738d5a93997222827ada8e1db5ab0acd4df3e53996f1f66c486a8198f01987b5"
+   },
+   "tests_discovered": 1137,
+   "task": "Доработка комплекса, Задача 2",
+   "recorded_at_utc": "2026-10-13T15:25:48.738084+00:00"
   }
  ]
 }

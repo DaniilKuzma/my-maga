@@ -15,12 +15,15 @@ from functools import lru_cache
 from pathlib import Path
 import unittest
 
-from nir4 import pipeline, reading, report, review, settings
+from nir4 import pipeline, reading, registry, report, review, settings
 
 ROOT = pipeline.ROOT
 PACKAGES = ("nir1", "nir2", "nir3", "nir4", "scripts")
 PIPELINE = "nir4/pipeline.py"
 GUARD_UNITS = {(PIPELINE, "guard_generator_run"), (PIPELINE, "guard_explanation"), (PIPELINE, "record_decision")}
+# the reader llm runs only with a generative model (PLAN_NIR4_FINISH.md, Задача 2): its modules are checked against the
+# code list of a stage with a generative model (pipeline.stage_code adds registry.LLM_CODE then)
+LLM_MODULES = "nir4/llm"
 DEMO = settings.load(ROOT / "nir4/data/demo_settings.json")
 
 
@@ -120,8 +123,10 @@ def listed(patterns):
     return {p.relative_to(ROOT).as_posix() for pattern in patterns for p in ROOT.glob(pattern) if p.is_file()}
 
 
-def code_of(patterns, guards):
+def code_of(patterns, guards, generative=False):
     s = {**DEMO, "generator": {**DEMO["generator"], "guards": ["predicate_attachment"] if guards else []}}
+    if generative:
+        s["model"] = registry.LLM
     return set(pipeline.stage_code(patterns, s))
 
 
@@ -140,10 +145,12 @@ class StageCodeTest(unittest.TestCase):
     def test_every_used_module_is_in_the_code_of_its_stage(self):
         for stage, (entries, patterns) in STAGES.items():
             with self.subTest(stage=stage, guards=False):
-                found = used(entries, frozenset(GUARD_UNITS | {"nir4/detectors/"}))
+                found = used(entries, frozenset(GUARD_UNITS | {"nir4/detectors/", LLM_MODULES}))
                 self.assertEqual(sorted(found - code_of(patterns, False)), [])
             with self.subTest(stage=stage, guards=True):
-                self.assertEqual(sorted(used(entries) - code_of(patterns, True)), [])
+                self.assertEqual(sorted(used(entries, frozenset({LLM_MODULES})) - code_of(patterns, True)), [])
+            with self.subTest(stage=stage, guards=True, generative=True):
+                self.assertEqual(sorted(used(entries) - code_of(patterns, True, True)), [])
 
     def test_report(self):
         self.assertEqual(sorted(used([("nir4/report.py", "report_stage")]) - listed(report.REPORT_CODE)), [])

@@ -1,0 +1,197 @@
+{
+ "schema": "nir4_finish_llm_equivalence",
+ "task": "Доработка комплекса, Задача 2",
+ "model": {
+  "name": "qwen2.5-7b-instruct-nf4",
+  "record_sha256": "fa2d48558f690bd6f3501ff0bdd380e5ded8f66547485dab063aaee0546b5a2e",
+  "settings_sha256": "57269b8e6309b3728fbbe6bbf0d6a8349ace7cefe23835738595045d2fef77a4"
+ },
+ "analysis_sha256": "936cb38a5e6a662e9ac197567c4906b68e01baa849ebfab6f200f02a37696593",
+ "code": {
+  "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+  "nir2/runner.py": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+  "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+  "nir4/llm.py": "cade94635bec4ca2753eaf8d6e401fd8195e2971b0ae3cbc81979023a9fd282f",
+  "nir4/llm_reader.py": "9cd21d9e16fb91e17375c04410ec03931418556e6ba5e89341c33137731c248b",
+  "nir4/pipeline.py": "ab9a41e931695c7c2449bd2a773470a454347968668896aa574eaef8243c1a66",
+  "nir4/registry.py": "9800ab663d32ea1fd04167cf91a011bda6d0f352d5895a706acbdcab4bb03d5f",
+  "nir4/settings.py": "ba84abb2cab88383634f7effaeb19b831fd36dd871ef8d18d625f631258fc20f",
+  "scripts/review2.py": "86648a7e13414833bbf3435a17bf8c3c7bee69441a2a0e852cb686eb9f912df9"
+ },
+ "root": ".cache/nir4_finish_llm_equivalence",
+ "way": "the stage generate of the complex (S2, the whole corpus) -> the suite of the stage test (nir2/suite.py) -> its ALLOW tests -> the runner of NIR-2 with the reader llm, the model refused, on the tests whose pairs are in the cache of Задача 15; the full stage test is not run (it needs answers on the layers DEFER and B, out of the protocol of the LLM)",
+ "corpora": {
+  "sberquad_val_eval": {
+   "settings_sha256": "99b5588b08c36389971cb3c6887f5acebfe64f4e722e6b89ad9e735c7bafb9f5",
+   "suite": {
+    "tests": 5035,
+    "allow_complex": 676,
+    "allow_s2": 680,
+    "allow_same_text": 676,
+    "allow_case_only": 0,
+    "allow_unexplained": 0,
+    "s2_allow_not_in_complex_allow": {
+     "tests": 4,
+     "where": {
+      "DEFER|casing codes": 4
+     }
+    }
+   },
+   "pairs": {
+    "sources": {
+     "distinct": 426,
+     "cached": 426,
+     "missed": 0
+    },
+    "tests": {
+     "distinct": 676,
+     "cached": 676,
+     "missed": 0
+    }
+   },
+   "misses": {
+    "tests": 0,
+    "explained_case_only_after_recase": 0,
+    "unexplained": []
+   },
+   "runner": {
+    "tests": 676,
+    "not_tests_of_s2": [],
+    "pairs_asked_of_the_reader": 1102,
+    "model_calls": 0,
+    "reader_made": 1,
+    "generator_loaded": false,
+    "predictions_sha256": "ea20cab162af3864c4aa675d26092d85d50a9f2a460ffe33b60bab95869fce37"
+   },
+   "raw_answers_same": "676 / 676",
+   "records_equal_to_task15": "676 / 676",
+   "events": {
+    "complex": {
+     "tests": 676,
+     "source_correct": 399,
+     "violations_v0": 32,
+     "down": 32,
+     "up": 24,
+     "outside_text": 14
+    },
+    "task15_same_tests": {
+     "tests": 676,
+     "source_correct": 399,
+     "violations_v0": 32,
+     "down": 32,
+     "up": 24,
+     "outside_text": 14
+    },
+    "complex_and_task15_on_the_rest": {
+     "tests": 680,
+     "source_correct": 401,
+     "violations_v0": 33,
+     "down": 33,
+     "up": 25,
+     "outside_text": 15
+    },
+    "analysis_json": {
+     "tests": 680,
+     "source_correct": 401,
+     "violations_v0": 33,
+     "down": 33,
+     "up": 25
+    },
+    "equal_on_same_tests": true,
+    "equal_to_analysis": true,
+    "partition": "676 same + 0 case only + 4 S2 only = 680 of 680"
+   },
+   "task15_predictions": {
+    "path": "outputs/nir4/review2/llm/predictions/sberquad_val_eval.jsonl",
+    "sha256": "b65faacb9e8999d30780fceacc0f202abf0ed8a76112ea39bba592b3c9aad77b"
+   }
+  },
+  "xquad_ru": {
+   "settings_sha256": "20e5e0964dd7257fe178659248cf7486f67d8075951b34bc8f471dcbeda4cc43",
+   "suite": {
+    "tests": 3196,
+    "allow_complex": 424,
+    "allow_s2": 430,
+    "allow_same_text": 424,
+    "allow_case_only": 0,
+    "allow_unexplained": 0,
+    "s2_allow_not_in_complex_allow": {
+     "tests": 6,
+     "where": {
+      "DEFER|casing codes": 6
+     }
+    }
+   },
+   "pairs": {
+    "sources": {
+     "distinct": 274,
+     "cached": 274,
+     "missed": 0
+    },
+    "tests": {
+     "distinct": 423,
+     "cached": 423,
+     "missed": 0
+    }
+   },
+   "misses": {
+    "tests": 0,
+    "explained_case_only_after_recase": 0,
+    "unexplained": []
+   },
+   "runner": {
+    "tests": 424,
+    "not_tests_of_s2": [],
+    "pairs_asked_of_the_reader": 697,
+    "model_calls": 0,
+    "reader_made": 1,
+    "generator_loaded": false,
+    "predictions_sha256": "e70c8c05388609b33dd4a4c18b771b59159bdc2fb9c0767571de596bc687d7ca"
+   },
+   "raw_answers_same": "424 / 424",
+   "records_equal_to_task15": "424 / 424",
+   "events": {
+    "complex": {
+     "tests": 424,
+     "source_correct": 238,
+     "violations_v0": 11,
+     "down": 11,
+     "up": 16,
+     "outside_text": 8
+    },
+    "task15_same_tests": {
+     "tests": 424,
+     "source_correct": 238,
+     "violations_v0": 11,
+     "down": 11,
+     "up": 16,
+     "outside_text": 8
+    },
+    "complex_and_task15_on_the_rest": {
+     "tests": 430,
+     "source_correct": 243,
+     "violations_v0": 13,
+     "down": 13,
+     "up": 16,
+     "outside_text": 8
+    },
+    "analysis_json": {
+     "tests": 430,
+     "source_correct": 243,
+     "violations_v0": 13,
+     "down": 13,
+     "up": 16
+    },
+    "equal_on_same_tests": true,
+    "equal_to_analysis": true,
+    "partition": "424 same + 0 case only + 6 S2 only = 430 of 430"
+   },
+   "task15_predictions": {
+    "path": "outputs/nir4/review2/llm/predictions/xquad_ru.jsonl",
+    "sha256": "2d2cb2979604309165095c40c5bfa2271023fc39626dadf5ec47e5c6426b0397"
+   }
+  }
+ },
+ "problems": [],
+ "seconds": 7.8
+}

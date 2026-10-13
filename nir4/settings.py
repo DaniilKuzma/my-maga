@@ -10,6 +10,10 @@ a commit of 40 hex digits, abstains}) with "model": "custom", and `corpus_file` 
 JSON inside the project) with "corpus": "custom". They enter the normalized settings only when given, so the normalized
 settings and settings_sha256 of every former file stay the same; `model` and `corpus` then get the names of the registry
 (nir4/registry.py::custom_name, prepare_corpus), and normalizing normalized settings gives them again.
+A generative model (PLAN_NIR4_FINISH.md, Задача 2: the LLM of the registry or `custom_model` with "kind": "generative",
+hf_id, revision, quantization "nf4" or null) is read by the reader `llm` — given, or filled in when the field is absent
+(another reader is refused, and `llm` for another model); it runs on the GPU only, and the strategies S3 and S4, which
+need the signal of logits (research/method.md §16.8), are refused for it. DEFAULTS do not change.
 """
 from __future__ import annotations
 
@@ -38,6 +42,7 @@ LATER_PROFILES = {"P-guard": "профиль P-guard не образован: п
 # guard case (PLAN_NIR4_FINISH.md, Задача 1)
 DETECTORS = ("predicate_attachment", "group_integrity", "coordination", "focus", "boundaries", "case")
 DEVICES = ("cuda", "cpu")
+GENERATIVE_REFUSED = ("S3", "S4")  # the strategies a generative model cannot run: no signal of logits (method.md §16.8)
 GENERATOR_CHOICES = {"candidates": ("first", "all"), "positions": ("start", "clause"), "casing": ("strict", "lexicon"),
                      "parser_check": ("none", "subtree"), "locality": ("none", "boundary"),
                      "attachment_guards": ("none", "tree")}
@@ -65,7 +70,8 @@ FIELDS = {
              "help": "single_step — только одношаговые тесты; chains — ещё поиск цепочек и минимизация"},
     "chain_mode": {"type": "string", "choices": list(chain.MODES), "help": "режим цепочек (method.md §16.3)"},
     "profile": {"type": "string", "choices": list(PROFILES), "help": "профиль допустимости шага"},
-    "strategies": {"type": "list", "choices": list(search.STRATEGIES), "help": "стратегии поиска"},
+    "strategies": {"type": "list", "choices": list(search.STRATEGIES),
+                   "help": "стратегии поиска; для генеративной модели — только S0, S1, S2"},
     "budgets": {"type": "list[int]", "help": "бюджеты запросов на вопрос, по возрастанию"},
     "depth": {"type": "int", "min": 1, "max": 4, "help": "наибольшая длина цепочки D"},
     "depth_cap": {"type": "int", "min": 1, "help": "ограничение тяжёлых вопросов |S(d)|"},
@@ -74,7 +80,8 @@ FIELDS = {
     "k_int": {"type": "int", "min": 2, "max": 8, "help": "предел полной проверки взаимодействия"},
     "generator": {"type": "object", "help": "конфигурация генератора этапа generate (по умолчанию S2 НИР-2)"},
     "reader": {"type": "string", "choices": list(registry.READERS),
-               "help": "nir3 — окна до конца текста; nir2 — адаптер записей НИР-2 (эквивалентность)"},
+               "help": "nir3 — окна до конца текста; nir2 — адаптер записей НИР-2 (эквивалентность); llm — "
+                       "генеративная модель (ставится сам)"},
     "sample": {"type": "object", "help": "fraction — доля контекстов по хешу; seed; limit — первые N вопросов"},
     "device": {"type": "string", "choices": list(DEVICES), "help": "cuda; cpu — только явно"},
     "prediction_cache": {"type": "path|null", "help": "каталог кэша предсказаний (по умолчанию outputs/nir4/cache/<reader>)"},
@@ -84,7 +91,9 @@ FIELDS = {
     "output": {"type": "path|null", "help": "каталог прогона внутри outputs/nir4/ (по умолчанию outputs/nir4/runs/<name>)"},
     # optional, without a default: present in normalized settings only when given (second review, Задача 17)
     "custom_model": {"type": "custom_model", "help": "своя модель Hugging Face для извлечения ответа: hf_id, revision "
-                                                     "(коммит, 40 знаков), abstains; при \"model\": \"custom\""},
+                                                     "(коммит, 40 знаков), abstains; генеративная — kind: generative, "
+                                                     "hf_id, revision, quantization (nf4 или null); при \"model\": "
+                                                     "\"custom\""},
     "corpus_file": {"type": "file|null", "help": "свой корпус: путь внутри проекта к JSONL строк проекта или SQuAD JSON; "
                                                  "при \"corpus\": \"custom\""},
 }
@@ -204,7 +213,7 @@ def check_model(problems, value, result):
         problems.extend(i if i.startswith("поле") or i.startswith("неизвестное") else f"поле `custom_model`: {i}"
                         for i in issues)
         return False
-    spec = {k: value["custom_model"][k] for k in ("hf_id", "revision", "abstains")}
+    spec = {k: value["custom_model"][k] for k in registry.custom_fields(value["custom_model"])}
     name = registry.custom_name(spec)
     if model not in (registry.CUSTOM, name):
         problems.append(f"поле `model`: значение {show(model)} — со своей моделью нужно \"custom\"")
@@ -330,6 +339,23 @@ def normalize(value):
         integer(problems, f"strategy_params.{strategy}.{key}", params[strategy][key], 1)
     result["strategy_params"] = params
     result["generator"] = check_generator(problems, result["generator"])
+    if model_ok and registry.generative(result["model"]):  # PLAN_NIR4_FINISH.md, Задача 2
+        if "reader" not in value:
+            result["reader"] = "llm"
+        elif result["reader"] != "llm":
+            problems.append(f"поле `reader`: значение {show(result['reader'])} — генеративную модель читает только "
+                            "\"llm\" (поле можно не указывать)")
+        hidden = [x for x in result["strategies"] if x in GENERATIVE_REFUSED] if isinstance(result["strategies"],
+                                                                                            list) else []
+        if hidden:
+            problems.append(f"поле `strategies`: стратегии {', '.join(hidden)} недоступны для генеративной модели — им нужен "
+                            "сигнал логитов эталонного ответа (research/method.md §16.8); можно S0, S1, S2")
+        if result["device"] == "cpu":
+            problems.append('поле `device`: генеративная модель работает только на GPU (research/llm_protocol.md §2) — '
+                            'укажите "device": "cuda"')
+    elif model_ok and result["reader"] == "llm":
+        problems.append(f"поле `reader`: \"llm\" — только для генеративной модели, а `{result['model']}` извлекает "
+                        "ответ; допустимо nir3, nir2")
     choice(problems, "reader", result["reader"], registry.READERS)
     sample = result["sample"] = merged(problems, "sample", result["sample"], DEFAULTS["sample"])
     fraction = sample["fraction"]

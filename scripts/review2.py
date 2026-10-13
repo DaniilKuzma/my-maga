@@ -48,6 +48,12 @@ case-scan [--register] — Доработка комплекса, Задача 1
            with the broad reading «the whole word or at least one part of a word with a hyphen outside the
            dictionary», added to the file as the block broad_reading (descriptive; the decision does not change);
            --register — the entry "correction", key "case_guard-2".
+llm-equivalence [--register] — Доработка комплекса, Задача 2 (уточнение 13.10.2026): the LLM through the code of the
+           complex on eval and XQuAD — the stage generate (S2, the whole corpus) in .cache/nir4_finish_llm_equivalence/,
+           the suite of the stage test, its ALLOW tests, the runner of NIR-2 with the reader llm, the model refused, on
+           the tests whose pairs are in the cache of Задача 15 — against the records of Задача 15 (their SHA-256 in
+           analysis.json) and the counts of analysis.json; every miss checked against the text of the test of S2 (case
+           only) -> outputs/nir4/finish/llm_equivalence.json; --register — the entry "correction", key "llm_in_complex".
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -62,7 +68,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts import nir4_protocol, review_fixes  # noqa: E402
-from scripts.audit_sberquad import digest  # noqa: E402
+from scripts.audit_sberquad import canonical, digest  # noqa: E402
 
 TASK = "Второе ревью"  # the default series of the entries (--series)
 FINISH = "Доработка комплекса"  # the series of PLAN_NIR4_FINISH.md
@@ -4010,6 +4016,220 @@ def case_summary(document):
                if "broad_reading" in document else {})}
 
 
+# ---- Доработка комплекса, Задача 2: the LLM in the complex against the cache of Задача 15 -------------------------
+
+LLM_EQUIVALENCE = FINISH_OUTPUT / "llm_equivalence.json"
+LLM_EQ_ROOT = ROOT / ".cache/nir4_finish_llm_equivalence"  # the root of the runs (not in git, not outputs/nir4/eval/)
+LLM_EQ_CORPORA = ("sberquad_val_eval", "xquad_ru")
+LLM_ANALYSIS = ROOT / "outputs/nir4/review2/llm/analysis.json"
+EVENT_FIELDS = ("source_em", "source_f1", "source_correct", "test_em", "test_f1", "test_correct", "violation",
+                "consistent", "degradation", "divergence", "divergence_llm")
+VIEW_FIELDS = ("text", "start", "end", "empty")
+
+
+class ModelRefused(RuntimeError):
+    pass
+
+
+def refused_generator(*args, **kwargs):
+    raise ModelRefused("the model must not be loaded on an evaluation corpus (PLAN_NIR4_FINISH.md, Задача 2)")
+
+
+def llm_eq_settings(corpus):
+    """The settings of the run of the complex: the LLM, the corpus, single_step, the generator of S2 (the defaults)."""
+    from nir4 import registry, settings as settings_module
+    return settings_module.normalize({"schema": "nir4_settings", "name": f"llm-equivalence-{corpus.replace('_', '-')}",
+                                      "model": registry.LLM, "corpus": corpus, "kind": "single_step"})
+
+
+def llm_eq_suite(s, root):
+    """The ALLOW tests of the suite the stage test of the complex builds from its stage generate (nir2/suite.py)."""
+    from contextlib import chdir
+    from nir2 import suite
+    from nir4 import pipeline
+    run = pipeline.Run(s, root)
+    with chdir(run.root):
+        tests, _ = suite.build(run.relative(run.stage("generate").dir / "run.jsonl"), s["corpus"],
+                               require_config=False)
+    return run, tests
+
+
+def pair_view(record):
+    return {"source_prediction": {k: record["source_prediction"][k] for k in VIEW_FIELDS},
+            "test_prediction": {k: record["test_prediction"][k] for k in VIEW_FIELDS},
+            **{k: record[k] for k in EVENT_FIELDS}}
+
+
+def event_counts(records):
+    return {"tests": len(records), "source_correct": sum(r["source_correct"] for r in records),
+            "violations_v0": sum(r["violation"] for r in records),
+            "down": sum(r["violation"] for r in records),
+            "up": sum((not r["source_correct"]) and r["test_correct"] for r in records),
+            "outside_text": sum(r["divergence_llm"] == "outside_text" for r in records)}
+
+
+def llm_eq_corpus(corpus, root):
+    """One corpus: the run of the stage generate of the complex, the ALLOW tests of its suite, the pairs in the cache of
+    Задача 15, the misses against the tests of the suite S2 (the text differs only in case), the runner of NIR-2 with the
+    reader llm (the model refused) on the tests whose pairs are cached, and the records against those of Задача 15."""
+    import tempfile
+    from unittest import mock
+    from nir2 import runner
+    from nir4 import llm, llm_reader, pipeline, registry
+    from scripts import llm_eval
+    s = llm_eq_settings(corpus)
+    with mock.patch.object(llm, "Generator", refused_generator):
+        pipeline.run_stages(s, "generate", root=root)
+    run, tests = llm_eq_suite(s, root)
+    allow = [t for t in tests if "ALLOW" in t["layers"]]
+    facts = llm.record()
+    protocol = llm.Cache(facts)
+    s2 = llm_eval.allow_items(corpus)
+    by_lower = defaultdict(list)
+    for item in s2:
+        by_lower[(item["source_sha256"], item["question"], item["new_context"].lower())].append(item)
+    s2_ids = {item["test_id"] for item in s2}
+    matched, case_only, unexplained = [], [], []
+    source_pairs, test_pairs = {}, {}
+    for test in allow:
+        source_key = protocol.key(test["source"]["context"], test["question"])
+        test_key = protocol.key(test["new_context"], test["question"])
+        source_pairs[source_key] = source_key in protocol.entries
+        test_pairs[test_key] = test_key in protocol.entries
+        if source_pairs[source_key] and test_pairs[test_key]:
+            matched.append(test)
+            continue
+        counterpart = by_lower.get((test["source_sha256"], test["question"], test["new_context"].lower()), [])
+        if source_pairs[source_key] and counterpart and all(c["new_context"] != test["new_context"]
+                                                             for c in counterpart):
+            case_only.append({"test_id": test["test_id"], "s2_test_id": counterpart[0]["test_id"]})
+        else:
+            unexplained.append({"test_id": test["test_id"], "source_cached": source_pairs[source_key],
+                                "s2_counterpart": bool(counterpart)})
+    complex_ids = {t["test_id"] for t in allow}
+    explained_s2 = {c["s2_test_id"] for c in case_only}
+    s2_only = sorted(item["test_id"] for item in s2 if item["test_id"] not in complex_ids
+                     and item["test_id"] not in explained_s2)
+    lowered_all = {(t["source_sha256"], t["question"], t["new_context"].lower()): t for t in tests}
+    s2_only_status = Counter()
+    for item in s2:
+        if item["test_id"] in s2_only:
+            found = lowered_all.get((item["source_sha256"], item["question"], item["new_context"].lower()))
+            codes = set(found["reason_codes"]) if found else set()
+            s2_only_status["not in the suite" if found is None else
+                           f"{found['status']}|{'casing codes' if codes & CASE_CODES else 'other codes'}"] += 1
+    work = Path(root) / "equivalence" / corpus
+    if work.exists():
+        import shutil
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    suite_path = work / "suite_allow_cached.jsonl"
+    suite_path.write_text("".join(canonical(t) + "\n" for t in matched), encoding="utf-8")
+    identity = registry.runner_identity(registry.LLM, "llm")
+    adapter = registry.adapter_sha256(registry.LLM, "llm")
+    readers = []
+
+    def make_reader():
+        readers.append(registry.make_reader(registry.LLM, "llm", s["device"], cache_dir=work / "cache",
+                                            before_load=refused_generator))
+        return readers[-1]
+    with mock.patch.object(llm, "Generator", refused_generator), tempfile.TemporaryDirectory() as temp:
+        manifest = runner.run(suite_path, "suite", Path(temp) / "run", identity, make_reader, corpus,
+                              cache_dir=work / "cache", adapter_sha256=adapter)
+        raw_records = pipeline.records_of(Path(temp) / "run/predictions.jsonl")
+    if manifest["status"] != "complete":
+        raise SystemExit(f"{corpus}: the run of the runner is not complete")
+    records = [llm_reader.outside_text(r) for r in raw_records]
+    reader = readers[0] if readers else None
+    raw_same = sum(reader.entry(t["new_context"], t["question"])["raw"] == protocol.get(t["new_context"],
+                                                                                       t["question"])["raw"]
+                   and reader.entry(t["source"]["context"], t["question"])["raw"]
+                   == protocol.get(t["source"]["context"], t["question"])["raw"] for t in matched) if reader else 0
+    analysis = json.loads(LLM_ANALYSIS.read_text(encoding="utf-8"))
+    pinned = analysis["corpora"][corpus]["predictions"]
+    task15_path = ROOT / pinned["path"]
+    if digest(task15_path.read_bytes()) != pinned["sha256"]:
+        raise SystemExit(f"{pinned['path']}: SHA-256 differs from analysis.json")
+    task15 = {r["test_id"]: r for r in pipeline.records_of(task15_path)}
+    outside_s2 = sorted(r["test_id"] for r in records if r["test_id"] not in task15)  # cached text, other S2 test
+    records = [r for r in records if r["test_id"] in task15]
+    equal = sum(pair_view(r) == pair_view(task15[r["test_id"]]) for r in records)
+    same_tests = [task15[r["test_id"]] for r in records]
+    missed_s2 = [task15[c["s2_test_id"]] for c in case_only] + [task15[i] for i in s2_only]
+    measure = analysis["corpora"][corpus]["llm"]["measure"]
+    from_analysis = {"tests": measure["tests"], "source_correct": measure["variants"]["V0"]["source_correct"],
+                     "violations_v0": measure["variants"]["V0"]["violations"],
+                     "down": measure["transitions"]["down"], "up": measure["transitions"]["up"]}
+    combined = event_counts(records + missed_s2)
+    return {
+        "settings_sha256": pipeline.settings_module.settings_sha256(s),
+        "suite": {"tests": len(tests), "allow_complex": len(allow), "allow_s2": len(s2),
+                  "allow_same_text": sum(t["test_id"] in s2_ids for t in allow),
+                  "allow_case_only": len(case_only), "allow_unexplained": len(unexplained),
+                  "s2_allow_not_in_complex_allow": {"tests": len(s2_only), "where": dict(sorted(s2_only_status.items()))}},
+        "pairs": {"sources": {"distinct": len(source_pairs), "cached": sum(source_pairs.values()),
+                              "missed": len(source_pairs) - sum(source_pairs.values())},
+                  "tests": {"distinct": len(test_pairs), "cached": sum(test_pairs.values()),
+                            "missed": len(test_pairs) - sum(test_pairs.values())}},
+        "misses": {"tests": len(case_only) + len(unexplained), "explained_case_only_after_recase": len(case_only),
+                   "unexplained": unexplained},
+        "runner": {"tests": len(records) + len(outside_s2), "not_tests_of_s2": outside_s2,
+                   "pairs_asked_of_the_reader": sum(i["model_calls"] for i in manifest["invocations"]),
+                   "model_calls": sum(r.model_calls for r in readers), "reader_made": len(readers),
+                   "generator_loaded": any(r.generator is not None for r in readers),
+                   "predictions_sha256": manifest["predictions_sha256"]},
+        "raw_answers_same": f"{raw_same} / {len(matched)}",
+        "records_equal_to_task15": f"{equal} / {len(records)}",
+        "events": {"complex": event_counts(records), "task15_same_tests": event_counts(same_tests),
+                   "complex_and_task15_on_the_rest": combined, "analysis_json": from_analysis,
+                   "equal_on_same_tests": event_counts(records) == event_counts(same_tests),
+                   "equal_to_analysis": {k: combined[k] for k in from_analysis} == from_analysis,
+                   "partition": f"{len(records)} same + {len(case_only)} case only + {len(s2_only)} S2 only = "
+                                f"{len(records) + len(case_only) + len(s2_only)} of {len(s2)}"},
+        "task15_predictions": pinned}
+
+
+def llm_equivalence(output=LLM_EQUIVALENCE, root=LLM_EQ_ROOT):
+    """outputs/nir4/finish/llm_equivalence.json (counts and ids): the LLM through the code of the complex against the
+    cache and the records of Задача 15 of the second review on eval and XQuAD (PLAN_NIR4_FINISH.md, Задача 2, уточнение
+    13.10.2026); the model is never loaded."""
+    import time
+    from nir4 import llm, pipeline, registry
+    started = time.time()
+    corpora = {corpus: llm_eq_corpus(corpus, root) for corpus in LLM_EQ_CORPORA}
+    problems = [f"{c}: {n} unexplained misses" for c, v in corpora.items()
+                if (n := len(v["misses"]["unexplained"]))]
+    problems += [f"{c}: records differ" for c, v in corpora.items()
+                 if v["records_equal_to_task15"].split(" / ")[0] != v["records_equal_to_task15"].split(" / ")[1]]
+    problems += [f"{c}: events differ" for c, v in corpora.items()
+                 if not (v["events"]["equal_on_same_tests"] and v["events"]["equal_to_analysis"])]
+    problems += [f"{c}: the model was asked" for c, v in corpora.items()
+                 if v["runner"]["model_calls"] or v["runner"]["generator_loaded"]]
+    document = {"schema": "nir4_finish_llm_equivalence", "task": task_of("Задача 2", FINISH),
+                "model": {"name": registry.LLM, "record_sha256": digest(llm.RECORD.read_bytes()),
+                          "settings_sha256": registry.llm_settings_sha256(registry.LLM)},
+                "analysis_sha256": digest(LLM_ANALYSIS.read_bytes()),
+                "code": pipeline.code_hashes(["nir4/llm.py", "nir4/llm_reader.py", "nir4/registry.py",
+                                              "nir4/pipeline.py", "nir4/settings.py", "nir2/runner.py",
+                                              "nir2/suite.py", "nir2/oracle.py", "scripts/review2.py"]),
+                "root": root.relative_to(ROOT).as_posix(), "way": "the stage generate of the complex (S2, the whole "
+                "corpus) -> the suite of the stage test (nir2/suite.py) -> its ALLOW tests -> the runner of NIR-2 with "
+                "the reader llm, the model refused, on the tests whose pairs are in the cache of Задача 15; the full "
+                "stage test is not run (it needs answers on the layers DEFER and B, out of the protocol of the LLM)",
+                "corpora": corpora, "problems": problems, "seconds": round(time.time() - started, 1)}
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def llm_equivalence_summary(document):
+    return {c: {"pairs_cached": f"{v['pairs']['sources']['cached'] + v['pairs']['tests']['cached']} / "
+                                f"{v['pairs']['sources']['distinct'] + v['pairs']['tests']['distinct']}",
+                "misses": v["misses"]["tests"], "explained": v["misses"]["explained_case_only_after_recase"],
+                "records_equal": v["records_equal_to_task15"], "violations_v0": v["events"]["complex"]["violations_v0"],
+                "equal_to_analysis": v["events"]["equal_to_analysis"]}
+            for c, v in document["corpora"].items()} | {"problems": document["problems"]}
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -4108,7 +4328,23 @@ def main(argv=None):
     command.add_argument("--register", action="store_true", help="запись addenda case_guard с хешем файла")
     command.add_argument("--broad", action="store_true", help="после замера: описательный счёт при широком прочтении "
                                                               "«вне словаря» — блок broad_reading того же файла")
+    command = commands.add_parser("llm-equivalence", help="Доработка комплекса, Задача 2: LLM через код комплекса на eval "
+                                                          "и XQuAD против кэша и записей Задачи 15 (модель не грузится)")
+    command.add_argument("--register", action="store_true", help="запись addenda llm_in_complex с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "llm-equivalence":
+        document = llm_equivalence()
+        summary = llm_equivalence_summary(document)
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        if document["problems"]:
+            raise SystemExit(f"problems: {document['problems']} — stop and ask (PLAN_NIR4_FINISH.md, Задача 2)")
+        if args.register:
+            addendum("correction", "llm_in_complex", "Задача 2", "LLM в комплексе: модель второго ревью — модель реестра, "
+                     "читатель llm (nir4/llm_reader.py); сверка через код комплекса на eval и XQuAD с кэшем и записями "
+                     "Задачи 15 без загрузки модели (уточнение 13.10.2026)",
+                     [LLM_EQUIVALENCE.relative_to(ROOT).as_posix()], {"finding": "PLAN_NIR4_FINISH.md",
+                                                                       "totals": summary}, series=FINISH)
+        return
     if args.command == "case-scan" and args.broad:
         document = case_broad() if args.register is False else json.loads(CASE_SCAN.read_text(encoding="utf-8"))
         summary = case_summary(document)

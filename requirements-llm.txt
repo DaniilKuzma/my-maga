@@ -6,7 +6,8 @@
 # (scripts/llm_eval.py install-check -> outputs/nir4/review2/llm/model.json).
 # Установка:
 #   python -m pip install -c requirements-lock.txt -r requirements-llm.txt
-# Генератор, НИР-2, НИР-3 и комплекс эти пакеты не используют.
+# Генератор, НИР-2 и НИР-3 эти пакеты не используют; комплекс — только с генеративной моделью
+# (доработка комплекса, PLAN_NIR4_FINISH.md, Задача 2: читатель llm, nir4/llm_reader.py).
 bitsandbytes==0.50.2
 accelerate==1.15.0
 # зависимость accelerate

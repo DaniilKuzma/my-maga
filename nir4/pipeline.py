@@ -25,6 +25,12 @@ minimize — every distinct violating state minimized with re-certification (nir
   violation repeated from the cache, Q_min at every budget; the lines of scripts/nir3_eval.py.
 packet, read, report — nir4/review.py, nir4/reading.py, nir4/report.py.
 The kind single_step skips search and minimize (status skipped).
+A generative model (PLAN_NIR4_FINISH.md, Задача 2; nir4/registry.py) is read by the reader llm (nir4/llm_reader.py): its
+raw answers in <prediction_cache>/llm_raw with the key of nir4/llm.py, the raw answers of the check of the second review
+read too; the model is loaded on the first missing answer, after the check of the card against the larger of
+--min-free-vram and the free memory its record names. In test the runner of NIR-2 writes test/llm_run/, and
+test/run/predictions.jsonl holds its records with the type of divergence of research/llm_protocol.md §4 (outside_text,
+counted as wrong_span; nir4/llm_reader.py::outside_text). search runs S0–S2 only (the settings refuse S3, S4).
 One process at a time works in a run directory (second review, finding 10; PLAN_SECOND_REVIEW.md, Задача 16): run_stages
 and scripts/nir4.py hold the exclusive lock <run>/run.lock (RunLock, the way of nir4/web/app.py::ServerLock) while the
 stages run; a second process is refused with the pid of the first, and the queue keeps its job waiting. stage.json is
@@ -101,8 +107,10 @@ def now():
 
 
 def stage_code(patterns, s):
-    """The code hashes of a stage: its patterns and, with generator.guards, the detectors."""
-    return code_hashes(tuple(patterns) + (DETECTOR_CODE if s["generator"]["guards"] else ()))
+    """The code hashes of a stage: its patterns and, with generator.guards, the detectors; with a generative model, the
+    reader llm (runs of other models keep the code hashes they had)."""
+    return code_hashes(tuple(patterns) + (DETECTOR_CODE if s["generator"]["guards"] else ())
+                       + (registry.LLM_CODE if registry.generative(s["model"]) else ()))
 
 
 def code_hashes(patterns):
@@ -300,6 +308,8 @@ def process_reader(s, kind, stage, rows=()):
     released, the card checked (Stage.check_gpu) and the model loaded. The stub (no GPU; its answers depend on the rows
     of the corpus) is loaded for every reader, as before."""
     key = (s["model"], kind, s["device"])
+    if registry.generative(s["model"]):
+        return llm_process_reader(s, stage, key)
 
     def load():
         if not registry.needs_gpu(s["model"]):
@@ -316,14 +326,31 @@ def process_reader(s, kind, stage, rows=()):
     return registry.LazyReader(load)
 
 
+def llm_process_reader(s, stage, key):
+    """The reader llm of a generative model (PLAN_NIR4_FINISH.md, Задача 2): made at once (it loads nothing), shared by
+    the stages of this process like the other readers; its model is loaded on the first answer missing in the caches,
+    after the check of the card of the current stage against the larger of --min-free-vram and the memory of the
+    record of the model. A reader whose model is loaded already is noted as reused."""
+    key = (*key, str(stage.run.cache))
+    if key not in LOADED:
+        release_reader()
+        LOADED[key] = registry.make_reader(s["model"], "llm", s["device"], cache_dir=stage.run.cache)
+    reader = LOADED[key]
+    if reader.generator is not None:
+        stage.note_reused_reader()
+    reader.before_load = lambda: stage.check_gpu(registry.min_free_mib(s["model"]))
+    return registry.LazyReader(lambda: reader)
+
+
 def oracle_of(s, run, stage, rows=()):
     """registry.oracle with the reader of process_reader (the NIR-3 adapter): the oracle of NIR-3 for the stages search
     and minimize, its cache under the prediction cache of the run."""
     from nir3 import oracle as nir3_oracle
-    reader = process_reader(s, "nir3", stage, rows)
+    kind = "llm" if registry.generative(s["model"]) else "nir3"
+    reader = process_reader(s, kind, stage, rows)
     return nir3_oracle.Oracle(s["model"], s["device"], cache_dir=run.cache, reader=reader,
                               identity=registry.oracle_identity(s["model"]),
-                              adapter_sha256=registry.adapter_sha256(s["model"], "nir3"))
+                              adapter_sha256=registry.adapter_sha256(s["model"], kind))
 
 
 class Run:
@@ -441,10 +468,11 @@ class Stage:
             self.write()
         return self.manifest
 
-    def check_gpu(self):
+    def check_gpu(self, minimum=None):
         """require_gpu right before the model is loaded (never for answers from the cache); the state of the card goes
-        into the manifest (gpu_before)."""
-        self.manifest["gpu_before"] = require_gpu(self.run.settings, self.run.min_free_vram_mib)
+        into the manifest (gpu_before). `minimum` — the memory the model itself needs (a generative model: its record),
+        the larger of it and --min-free-vram is required."""
+        self.manifest["gpu_before"] = require_gpu(self.run.settings, max(self.run.min_free_vram_mib, minimum or 0))
         self.write()
 
     def note_reused_reader(self):
@@ -617,7 +645,7 @@ class Heartbeat:
 
 
 def device_info(model, device):
-    if not registry.needs_gpu(model):
+    if not registry.needs_gpu(model) or registry.generative(model):  # the card of a generative model: gpu_before
         return {"device": device, "model": model}
     from nir2 import models
     return models.device_info(device)
@@ -834,7 +862,15 @@ def test(run):
         outputs += [stage.dir / "guarded" / name for name in ("run.jsonl", "run.allowed.jsonl", "run.manifest.json",
                                                               "guards.json")]
     suite_records = []
-    if built["tests"]:
+    if built["tests"] and registry.generative(s["model"]):  # PLAN_NIR4_FINISH.md, Задача 2
+        from nir4 import llm_reader
+        model_run(run, stage, "suite", stage.dir / "suite.jsonl", stage.dir / "llm_run", factory, source_pairs,
+                  overall)
+        suite_records = [llm_reader.outside_text(r) for r in records_of(stage.dir / "llm_run/predictions.jsonl")]
+        (stage.dir / "run").mkdir(parents=True, exist_ok=True)
+        write_atomic(stage.dir / "run/predictions.jsonl", "".join(canonical(r) + "\n" for r in suite_records))
+        outputs += [stage.dir / "llm_run/predictions.jsonl", stage.dir / "run/predictions.jsonl"]
+    elif built["tests"]:
         model_run(run, stage, "suite", stage.dir / "suite.jsonl", stage.dir / "run", factory, source_pairs, overall)
         suite_records = records_of(stage.dir / "run/predictions.jsonl")
         outputs.append(stage.dir / "run/predictions.jsonl")
@@ -849,6 +885,8 @@ def test(run):
               "source_correct": {k: v["source_correct"] for k, v in layers.items()}}
     if guards:
         counts["guards"] = json.loads((stage.dir / "guarded" / "guards.json").read_text(encoding="utf8"))["counts"]
+    if registry.generative(s["model"]):
+        counts["outside_text"] = sum(r["divergence_llm"] == "outside_text" for r in suite_records)
     stage.progress(overall, overall, {"part": "metrics"})
     return stage.finish(outputs, counts, device_info(s["model"], s["device"]))
 

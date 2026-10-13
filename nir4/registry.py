@@ -21,6 +21,14 @@ file given). Their names in normalized settings are custom__<hf_id with __>@<rev
 out of the protocol: its familiarity with the corpus is not checked (out_of_protocol), and a model of the user reads the
 evaluation corpora only with that mark.
 
+Generative models (PLAN_NIR4_FINISH.md, Задача 2): the model of the check on an LLM of the second review (LLM: its
+record outputs/nir4/review2/llm/model.json, research/llm_protocol.md) and a generative model of the user (`custom_model`
+with "kind": "generative": hf_id, a pinned commit, quantization "nf4" or null; its files under .cache/nir4_llm/<hf_id>@
+<rev12> as those of the LLM, its record with their SHA-256 under .cache/nir4_models/custom/; out of the protocol). Their
+reader is `llm` (nir4/llm_reader.py: the request, decoding, postprocessing and cache of nir4/llm.py); they have no signal
+of logits, so S3 and S4 are refused (nir4/settings.py). The LLM is admitted to every corpus of the registry and runs on
+all contexts (research/llm_protocol.md §5: no exclusions).
+
 The stub is the fake model of tests/test_nir3_search.py made a registry model: it answers the first reference, except
 an empty answer on a context that is not a context of the corpus and whose SHA-256 ends in 0–3 (a quarter of the
 changed contexts); the margin of its signal is a function of the context hash. No weights, no randomness.
@@ -42,7 +50,11 @@ TYDIQA_ON_E = ROOT / "outputs/nir2/extension/data_manifest.json"
 FIVE_ON_E_A = ("mbert_squad1", "xlmr_large_squad2", "mdeberta_squad2", "mbert_tydiqa", "mdeberta_ctrl")
 COPIES = ("mdeberta_ctrl_20261002", "mdeberta_ctrl_20261003")  # scripts/nir3_ctrl_seeds.py
 COPY_RECORDS = ROOT / "outputs/nir3/ctrl_seeds/models"
-READERS = ("nir3", "nir2")
+READERS = ("nir3", "nir2", "llm")  # llm — the reader of a generative model (PLAN_NIR4_FINISH.md, Задача 2)
+LLM = "qwen2.5-7b-instruct-nf4"  # the model of the check on an LLM (second review, Задачи 14–15; nir4/llm.py::CANDIDATES)
+GENERATIVE_MARK = "__gen-"  # in the name of a generative model of the user: custom__<hf_id>@<rev12>__gen-<nf4|bf16>
+LLM_CODE = ("nir4/llm.py", "nir4/llm_reader.py")  # the code of the reader llm
+LLM_RECORD = ROOT / "outputs/nir4/review2/llm/model.json"  # = nir4.llm.RECORD (tested): the report reads no code of llm
 
 # The new model of the protocol of semester 4, chosen by the admission rules of NIR-2 (research/NIR2.md §9; the rule of
 # the choice and the candidates — research/nir4_protocol.md §3, outputs/nir4/eval/model_choice.json). Card facts read
@@ -108,7 +120,12 @@ class RegistryError(ValueError):
 # ---- models ------------------------------------------------------------------------------------------------
 
 def model_names():
-    return [*models.MODELS, *models.TRAINED, *COPIES, *NEW, STUB]
+    return [*models.MODELS, *models.TRAINED, *COPIES, *NEW, LLM, STUB]
+
+
+def generative(name):
+    """A generative model: the LLM of the second review or a generative model of the user."""
+    return name == LLM or (isinstance(name, str) and name.startswith(CUSTOM_PREFIX) and GENERATIVE_MARK in name)
 
 
 def origin(name):
@@ -124,6 +141,8 @@ def origin(name):
         return "nir3_copy"
     if name in NEW:
         return "nir4"
+    if name == LLM:
+        return "llm"
     raise RegistryError(f"неизвестная модель {name!r}; есть: {', '.join(model_names())}")
 
 
@@ -133,6 +152,8 @@ def record_path(name):
         return None
     if kind == "nir4":
         return NEW_RECORDS / name / "model.json"
+    if kind == "llm":
+        return LLM_RECORD
     if kind == "custom":
         return custom_dir(name) / CUSTOM_RECORD
     return COPY_RECORDS / name / "model.json" if name in COPIES else models.record_path(name)
@@ -162,6 +183,8 @@ def admitted(name, corpus):
         raise RegistryError(f"неизвестный корпус {corpus!r}; есть: {', '.join(CORPORA)}")
     if origin(name) == "custom":
         return True, f"своя модель — {OUT_OF_PROTOCOL}"
+    if origin(name) == "llm":
+        return True, "модель проверки на LLM (research/llm_protocol.md §5) открыта всем корпусам реестра"
     if origin(name) == "stub":
         if corpus in STUB_CORPORA:
             return True, "подставная модель: демонстрационный корпус и dev"
@@ -180,7 +203,7 @@ def admitted(name, corpus):
 
 def excluded_contexts(name, corpus):
     """SHA-256 of the contexts of the corpus the model is not run on (the rule of scripts/nir3_eval.py)."""
-    if origin(name) in ("stub", "custom"):
+    if origin(name) in ("stub", "custom", "llm"):
         return set()
     excluded = set(record(name)["excluded_contexts"].get(corpus, []))
     if name == "mbert_tydiqa" and corpus == "sberquad_train_free":
@@ -192,9 +215,34 @@ def stub_settings_sha256():
     return digest(canonical(STUB_SETTINGS))
 
 
+def llm_facts(name):
+    """The facts of a generative model in the form of nir4/llm.py (name, hf_id, revision, quantization, files,
+    chat_template_sha256, eos_token_id): the record of the LLM or of a generative model of the user."""
+    if not generative(name):
+        raise RegistryError(f"{name}: не генеративная модель")
+    return record(name)
+
+
+def llm_settings_sha256(name):
+    from nir4 import llm
+    return llm.settings_sha256(llm_facts(name))
+
+
+def min_free_mib(name):
+    """The free video memory a generative model needs before it is loaded (its record), else None."""
+    if not generative(name):
+        return None
+    facts = llm_facts(name)
+    return facts.get("min_free_mib_before_load", facts.get("min_free_mib"))
+
+
 def oracle_identity(name):
-    """The model part of the cache key of nir3/oracle.py (stages search and minimize): as nir3.oracle.identity_of."""
+    """The model part of the cache key of nir3/oracle.py (stages search and minimize): as nir3.oracle.identity_of; a
+    generative model has no signal (S3 and S4 are refused)."""
     from nir3 import adapter, oracle
+    if generative(name):
+        return {"model": name, "revision": record(name)["revision"], "settings_sha256": llm_settings_sha256(name),
+                "signal": "none: a generative model (nir4/llm_reader.py)"}
     if origin(name) == "stub":
         return {"model": STUB, "revision": "0", "settings_sha256": stub_settings_sha256(), "signal": oracle.SIGNAL}
     return {"model": name, "revision": record(name)["revision"], "settings_sha256": adapter.settings_sha256(),
@@ -207,6 +255,13 @@ def runner_identity(name, reader="nir3"):
     the NIR-3 adapter, as scripts/nir3_regression.py::identity. The stub answers alike with either reader."""
     if reader not in READERS:
         raise RegistryError(f"неизвестный читатель {reader!r}; есть: {', '.join(READERS)}")
+    if generative(name) != (reader == "llm"):
+        raise RegistryError(f"читатель llm — для генеративной модели и только для неё ({name}, {reader})")
+    if generative(name):
+        facts = llm_facts(name)
+        return {"model": name, "revision": facts["revision"], "hf_id": facts["hf_id"],
+                "files_sha256": {f: v["sha256"] for f, v in facts["files"].items()},
+                "settings_sha256": llm_settings_sha256(name)}
     if origin(name) == "stub":
         return {"model": STUB, "revision": "0", "hf_id": None, "files_sha256": {},
                 "settings_sha256": stub_settings_sha256()}
@@ -229,6 +284,8 @@ def adapter_sha256(name, reader="nir3"):
         raise RegistryError(f"неизвестный читатель {reader!r}; есть: {', '.join(READERS)}")
     if origin(name) == "stub":
         return "stub"
+    if reader == "llm":
+        return digest(canonical({path: digest((ROOT / path).read_bytes()) for path in LLM_CODE}))
     return digest((ROOT / ("nir3/adapter.py" if reader == "nir3" else "nir2/models.py")).read_bytes())
 
 
@@ -262,14 +319,21 @@ def oracle(name, device="cuda", cache_dir=None, rows=(), before_load=None):
     NIR-3 adapter, or the stub (which needs the rows of the corpus), loaded on the first missing answer after
     `before_load`."""
     from nir3 import oracle as nir3_oracle
-    reader = LazyReader(lambda: make_reader(name, "nir3", device, rows), before_load)
+    kind = "llm" if generative(name) else "nir3"
+    reader = LazyReader(lambda: make_reader(name, kind, device, rows), before_load)
     return nir3_oracle.Oracle(name, device, cache_dir=cache_dir or nir3_oracle.CACHE, reader=reader,
-                              identity=oracle_identity(name), adapter_sha256=adapter_sha256(name, "nir3"))
+                              identity=oracle_identity(name), adapter_sha256=adapter_sha256(name, kind))
 
 
-def make_reader(name, reader="nir3", device="cuda", rows=()):
+def make_reader(name, reader="nir3", device="cuda", rows=(), cache_dir=None, before_load=None):
     """The reader of the model: nir3.adapter.Reader or nir2.models.Reader (weights checked, GPU by default), or the
-    stub, which needs the rows of the corpus (their contexts are the sources it always answers correctly)."""
+    stub, which needs the rows of the corpus (their contexts are the sources it always answers correctly); for a
+    generative model the reader llm (nir4/llm_reader.py) with its raw answers under <cache_dir>/llm_raw, its model
+    loaded on the first missing answer after before_load."""
+    if generative(name):
+        from nir4 import llm_reader
+        directory = Path(cache_dir or ROOT / "outputs/nir4/cache/llm") / llm_reader.RAW
+        return llm_reader.Reader(llm_facts(name), device, directory, before_load=before_load)
     if origin(name) == "stub":
         return StubReader(rows)
     if origin(name) == "nir4":
@@ -424,24 +488,46 @@ class StubReader:
 # ---- a model of the user (second review, Задача 17) ---------------------------------------------------------
 
 def custom_name(spec):
-    """The name of a model of the user in normalized settings (usable in paths)."""
-    return f"{CUSTOM_PREFIX}{spec['hf_id'].replace('/', '__')}@{spec['revision'][:12]}"
+    """The name of a model of the user in normalized settings (usable in paths); a generative one ends in
+    __gen-nf4 or __gen-bf16."""
+    name = f"{CUSTOM_PREFIX}{spec['hf_id'].replace('/', '__')}@{spec['revision'][:12]}"
+    if spec.get("kind") == "generative":
+        name += f"{GENERATIVE_MARK}{spec['quantization'] or 'bf16'}"
+    return name
 
 
 def custom_dir(name):
     return CUSTOM_CACHE / name[len(CUSTOM_PREFIX):]
 
 
+CUSTOM_FIELDS = ("hf_id", "revision", "abstains")
+GENERATIVE_FIELDS = ("kind", "hf_id", "revision", "quantization")
+
+
+def custom_fields(spec):
+    """The fields of a value `custom_model`: of a generative model ("kind": "generative") or of an extractive one."""
+    return GENERATIVE_FIELDS if isinstance(spec, dict) and spec.get("kind") == "generative" else CUSTOM_FIELDS
+
+
 def custom_problems(spec):
-    """The problems of a settings value `custom_model` ({hf_id, revision, abstains})."""
+    """The problems of a settings value `custom_model`: {hf_id, revision, abstains} of an extractive model, or
+    {"kind": "generative", hf_id, revision, quantization: "nf4" or null} of a generative one."""
     if not isinstance(spec, dict):
-        return [f"значение {json.dumps(spec, ensure_ascii=False)} — нужен объект с полями hf_id, revision, abstains"]
-    problems = [f"неизвестное поле `custom_model.{k}`" for k in spec if k not in ("hf_id", "revision", "abstains")]
+        return [f"значение {json.dumps(spec, ensure_ascii=False)} — нужен объект с полями hf_id, revision, abstains "
+                "(или kind: generative, hf_id, revision, quantization)"]
+    if "kind" in spec and spec["kind"] != "generative":
+        return [f"поле `custom_model.kind`: значение {json.dumps(spec['kind'], ensure_ascii=False)} — допустимо "
+                "только \"generative\" (без поля — модель для извлечения ответа)"]
+    fields = custom_fields(spec)
+    problems = [f"неизвестное поле `custom_model.{k}`" for k in spec if k not in fields]
     if not (isinstance(spec.get("hf_id"), str) and HF_ID.fullmatch(spec["hf_id"])):
         problems.append("поле `custom_model.hf_id`: нужен идентификатор Hugging Face вида «владелец/модель»")
     if not (isinstance(spec.get("revision"), str) and REVISION.fullmatch(spec["revision"])):
         problems.append("поле `custom_model.revision`: нужен коммит — 40 строчных шестнадцатеричных знаков")
-    if not isinstance(spec.get("abstains"), bool):
+    if fields == GENERATIVE_FIELDS:
+        if "quantization" not in spec or spec["quantization"] not in ("nf4", None):
+            problems.append("поле `custom_model.quantization`: \"nf4\" (4 бита) или null (bf16)")
+    elif not isinstance(spec.get("abstains"), bool):
         problems.append("поле `custom_model.abstains`: true (модель SQuAD 2.0 может не отвечать) или false")
     return problems
 
@@ -464,6 +550,8 @@ def prepare_model(spec, fetch=None, listing=None):
     problems = custom_problems(spec)
     if problems:
         raise RegistryError("; ".join(problems))
+    if spec.get("kind") == "generative":
+        return prepare_generative(spec, fetch, listing)
     name = custom_name(spec)
     directory = custom_dir(name)
     path = directory / CUSTOM_RECORD
@@ -516,6 +604,95 @@ def prepare_model(spec, fetch=None, listing=None):
                 "out_of_protocol": OUT_OF_PROTOCOL, "settings": models.SETTINGS,
                 "settings_sha256": models.settings_sha256(),
                 "url": f"https://huggingface.co/{spec['hf_id']}/tree/{spec['revision']}", "packages": models.packages()}
+    path.write_bytes((json.dumps(document, ensure_ascii=False, indent=1) + "\n").encode("utf8"))
+    return document
+
+
+# the files of a generative model (PLAN_NIR4_FINISH.md, Задача 2): configuration, generation settings, tokenizer, chat
+# template and the weights in safetensors
+GENERATIVE_FILES = re.compile(r"(config\.json|generation_config\.json|tokenizer\.json|tokenizer_config\.json|"
+                              r"special_tokens_map\.json|added_tokens\.json|vocab\.json|merges\.txt|"
+                              r"chat_template\.jinja|README\.md|LICENSE)")
+NF4_SHARE = 0.3  # the share of the bf16 weights an NF4 model takes on the card (7B: 15 GB of files -> 5.8 GB peak)
+LOAD_OVERHEAD_MIB = 1024
+
+
+def chat_template(directory):
+    """The chat template of a model: tokenizer_config.json (chat_template) or chat_template.jinja; None if none."""
+    config = directory / "tokenizer_config.json"
+    if config.is_file():
+        template = json.loads(config.read_text(encoding="utf8")).get("chat_template")
+        if isinstance(template, str):
+            return template
+    jinja = directory / "chat_template.jinja"
+    return jinja.read_text(encoding="utf8") if jinja.is_file() else None
+
+
+def prepare_generative(spec, fetch=None, listing=None):
+    """The record of a generative model of the user (PLAN_NIR4_FINISH.md, Задача 2), downloaded once at its commit into
+    the directory of nir4/llm.py (.cache/nir4_llm/<hf_id>@<rev12>; files already there are kept): config.json must name
+    an architecture ...ForCausalLM, a chat template and the end tokens must be there; the record (in the form of
+    outputs/nir4/review2/llm/model.json: name, hf_id, revision, quantization, files with SHA-256, chat_template_sha256,
+    eos_token_id) goes to .cache/nir4_models/custom/<name>/nir4_model.json. The free video memory before a load is an
+    estimate from the size of the weights. A record of another commit or quantization, or changed files, is refused."""
+    from nir4 import llm
+    name = custom_name(spec)
+    path = custom_dir(name) / CUSTOM_RECORD
+    facts = {"hf_id": spec["hf_id"], "revision": spec["revision"]}
+    directory = llm.model_dir(facts)
+    if path.exists():
+        found = json.loads(path.read_text(encoding="utf8"))
+        if found["revision"] != spec["revision"] or found["quantization"] != spec["quantization"]:
+            raise RegistryError(f"{name}: запись модели с другой ревизией или квантованием — {path}")
+        changed = llm.verify_files(found)
+        if changed:
+            raise RegistryError(f"{name}: файлы модели изменены после загрузки: {changed}")
+        return found
+    if listing is None:
+        from huggingface_hub import HfApi
+        listing = lambda hf_id, revision: HfApi().list_repo_files(hf_id, revision=revision)  # noqa: E731
+    if fetch is None:
+        from huggingface_hub import hf_hub_download
+        fetch = lambda hf_id, file, revision, folder: hf_hub_download(hf_id, file, revision=revision,  # noqa: E731
+                                                                      local_dir=folder)
+    available = list(listing(spec["hf_id"], spec["revision"]))
+    weights = [f for f in available if f.endswith(".safetensors") or f == "model.safetensors.index.json"]
+    files = sorted({f for f in available if GENERATIVE_FILES.fullmatch(f)} | set(weights))
+    if "config.json" not in files or not weights:
+        raise RegistryError(f"{spec['hf_id']}@{spec['revision'][:12]}: нет config.json или весов safetensors")
+    directory.mkdir(parents=True, exist_ok=True)
+    for file in files:
+        if not (directory / file).is_file():
+            fetch(spec["hf_id"], file, spec["revision"], directory)
+    config = json.loads((directory / "config.json").read_text(encoding="utf8"))
+    architectures = config.get("architectures") or []
+    if not any(str(a).endswith("ForCausalLM") for a in architectures):
+        raise RegistryError(f"{spec['hf_id']}: генеративная модель — AutoModelForCausalLM, а в config.json "
+                            f"архитектуры {architectures}")
+    template = chat_template(directory)
+    if template is None:
+        raise RegistryError(f"{spec['hf_id']}: нет шаблона чата (tokenizer_config.json или chat_template.jinja)")
+    generation = directory / "generation_config.json"
+    eos = json.loads(generation.read_text(encoding="utf8")).get("eos_token_id") if generation.is_file() else None
+    if eos is None:
+        eos = config.get("eos_token_id")
+    if eos is None:
+        raise RegistryError(f"{spec['hf_id']}: нет eos_token_id в generation_config.json и config.json")
+    hashes = {f: {"sha256": digest((directory / f).read_bytes()), "bytes": (directory / f).stat().st_size}
+              for f in files}
+    weights_mib = sum(v["bytes"] for f, v in hashes.items() if f.endswith(".safetensors")) / 2 ** 20
+    document = {"schema": "nir4_custom_llm", "name": name, "registry": "custom", "kind": "generative",
+                "hf_id": spec["hf_id"], "revision": spec["revision"], "quantization": spec["quantization"],
+                "architectures": architectures, "files": hashes, "chat_template_sha256": digest(template),
+                "eos_token_id": eos if isinstance(eos, list) else [eos],
+                "min_free_mib": round(weights_mib * (NF4_SHARE if spec["quantization"] == "nf4" else 1.0)
+                                      + LOAD_OVERHEAD_MIB),
+                "min_free_mib_rule": f"weights MiB × {NF4_SHARE} (nf4) or × 1 (bf16) + {LOAD_OVERHEAD_MIB}",
+                "license": "не проверялась (своя модель пользователя)", "out_of_protocol": OUT_OF_PROTOCOL,
+                "url": f"https://huggingface.co/{spec['hf_id']}/tree/{spec['revision']}"}
+    document["settings"] = llm.settings(document)
+    document["settings_sha256"] = llm.settings_sha256(document)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes((json.dumps(document, ensure_ascii=False, indent=1) + "\n").encode("utf8"))
     return document
 

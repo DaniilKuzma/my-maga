@@ -173,7 +173,12 @@ def main(argv=None, root=ROOT):
             note = registry.out_of_protocol(run.settings)
             if registry.origin(run.settings["model"]) == "custom":
                 facts = registry.prepare_model(run.settings["custom_model"])
-                print(f"модель {facts['name']}: файлов {len(facts['files'])}, из кэша {len(facts['copied_from_cache'])}")
+                if facts.get("kind") == "generative":  # PLAN_NIR4_FINISH.md, Задача 2
+                    print(f"модель {facts['name']}: файлов {len(facts['files'])}, генеративная, квантование "
+                          f"{facts['quantization'] or 'нет (bf16)'}")
+                else:
+                    print(f"модель {facts['name']}: файлов {len(facts['files'])}, из кэша "
+                          f"{len(facts['copied_from_cache'])}")
             if registry.is_custom_corpus(run.settings["corpus"]):
                 facts = registry.corpus_entry(run.settings["corpus"])
                 print(f"корпус {facts['name']}: {facts['questions']} вопросов, {facts['contexts']} контекстов "

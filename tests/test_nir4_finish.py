@@ -1,6 +1,7 @@
 """The finishing of the complex of semester 4 (PLAN_NIR4_FINISH.md; scripts/review2.py, series «Доработка комплекса»).
 
-Задача 1 — the guard case (research/method.md §22): the counting of flagged states on made-up results (at the step of
+Задача 2 — the LLM in the complex: outputs/nir4/finish/llm_equivalence.json (no problems, the answers and events
+of Задача 15, the model not loaded, its entry llm_in_complex). Задача 1 — the guard case (research/method.md §22): the counting of flagged states on made-up results (at the step of
 the casing error or at any step, in one mode or in every mode, a state derived in no mode), the breakdown by code and by
 part of speech; the saved scan outputs/nir4/finish/case_scan.json — its decision follows the rule of §22.4 from its own
 counts, it was counted after the definitions method_md-7 and method_md-8 by the registered code of the guard, it holds
@@ -157,6 +158,46 @@ class CaseScanTest(unittest.TestCase):
         self.assertEqual({k: first["totals"][k] for k in ("not_fixed", "unchanged")},
                          {k: review2.case_summary(self.document)[k] for k in ("not_fixed", "unchanged")})
         self.assertTrue(review2.broad_outside("Ростов-на-Дону") is False and review2.broad_outside("Кнутсдоттир"))
+
+
+class LLMEquivalenceTest(unittest.TestCase):
+    """Задача 2 (уточнение 13.10.2026): the LLM through the code of the complex on eval and XQuAD against the cache and
+    the records of Задача 15 of the second review, the model never loaded."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.path = ROOT / "outputs/nir4/finish/llm_equivalence.json"
+        cls.document = load(cls.path)
+
+    def test_the_answers_and_events_are_those_of_task_15(self):
+        self.assertEqual(self.document["problems"], [])
+        self.assertEqual(sorted(self.document["corpora"]), ["sberquad_val_eval", "xquad_ru"])
+        analysis = ROOT / "outputs/nir4/review2/llm/analysis.json"
+        self.assertEqual(self.document["analysis_sha256"], digest(analysis.read_bytes()))
+        for corpus, found in self.document["corpora"].items():
+            with self.subTest(corpus=corpus):
+                runner, events = found["runner"], found["events"]
+                self.assertEqual((runner["model_calls"], runner["generator_loaded"]), (0, False))
+                done, total = map(int, found["records_equal_to_task15"].split(" / "))
+                self.assertEqual(done, total)
+                self.assertEqual(found["raw_answers_same"], f"{total} / {total}")
+                self.assertTrue(events["equal_on_same_tests"] and events["equal_to_analysis"])
+                self.assertEqual(found["misses"]["unexplained"], [])
+                suite = found["suite"]
+                self.assertEqual(suite["allow_same_text"] + suite["allow_case_only"]
+                                 + suite["s2_allow_not_in_complex_allow"]["tests"], suite["allow_s2"])
+                self.assertEqual(found["pairs"]["sources"]["missed"], 0)
+
+    def test_the_entry_pins_the_file(self):
+        entry = review2.last_entry("llm_in_complex", load(nir4_protocol.MANIFEST))
+        self.assertEqual((entry["kind"], entry["task"]), ("correction", "Доработка комплекса, Задача 2"))
+        self.assertEqual(entry["files_sha256"], {"outputs/nir4/finish/llm_equivalence.json":
+                                                 digest(self.path.read_bytes())})
+        self.assertEqual(entry["totals"], review2.llm_equivalence_summary(self.document))
+
+    def test_counts_and_ids_only(self):
+        text = self.path.read_text(encoding="utf-8")
+        self.assertLessEqual(set(re.findall("[А-Яа-яЁё]+", text)), {"Доработка", "комплекса", "Задача"})  # no texts
 
 
 if __name__ == "__main__":
