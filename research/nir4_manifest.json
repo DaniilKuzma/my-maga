@@ -8492,6 +8492,85 @@
    "tests_discovered": 1067,
    "task": "Второе ревью, Задача 17",
    "recorded_at_utc": "2026-10-13T05:49:22.759066+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 18",
+   "recorded_at_utc": "2026-10-13T06:22:41.235226+00:00",
+   "path": "nir4/jobs.py",
+   "frozen_sha256": "fd7f60f2374aaffd35b2e4bcc473d33b91ff9c59b4c96407c219c2d43a734d71",
+   "revised_sha256": "080549e8246c0e47773d3640168fd4dcaf0f8834d735905b512d6a490554fe72",
+   "reason": "второе ревью, находки 12–13: переносимость и тесты против выживших мутаций — опознание процесса без /proc через ps -o lstart= (macOS, BSD); каталоги задач сравниваются без учёта регистра (settings.fold)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 18",
+   "recorded_at_utc": "2026-10-13T06:22:41.551578+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "45ce89eec6fb9acb6496d46d519a740aa6b79bd107dd4127f501d3b537a9ce3e",
+   "reason": "второе ревью, находки 12–13: переносимость и тесты против выживших мутаций — gpu_state и require_gpu — по карте, выбранной CUDA_VISIBLE_DEVICES (индекс или UUID), visible_card"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 18",
+   "recorded_at_utc": "2026-10-13T06:22:41.858415+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "23800e4d1e2117387b8a0411fd9af20bdb7267ce86b2b897c86362fa601e65ff",
+   "reason": "второе ревью, находки 12–13: переносимость и тесты против выживших мутаций — fold: зарезервированные каталоги сравниваются без учёта регистра (os.path.normcase)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 18",
+   "recorded_at_utc": "2026-10-13T06:22:42.175333+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "23fc6e9a834dc5cd7e87cde1409b7036d1496311c8bff5cd14f71679d04176f0",
+   "reason": "второе ревью, находки 12–13: переносимость и тесты против выживших мутаций — подкоманда mutations: 13 мутаций в копии модуля через sys.modules, тесты падают на мутанте и проходят на коде"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 18",
+   "recorded_at_utc": "2026-10-13T06:22:57.946438+00:00",
+   "path": "nir4/data/demo_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "748f59303533a55d9c1d3c78e73b5f5f3ad5dba8317e37bc6c26ce8a88731503",
+   "reason": "Второе ревью, Задача 18: эталон демонстрационного прогона снят заново после правки кода этапов (scripts/review_fixes.py reference); сменился хеш кода этапов — generate: nir4/pipeline.py, nir4/settings.py; minimize: nir4/pipeline.py, nir4/settings.py; packet: nir4/pipeline.py, nir4/settings.py; read: nir4/pipeline.py, nir4/settings.py; search: nir4/pipeline.py, nir4/settings.py; test: nir4/pipeline.py, nir4/settings.py; выходы всех 6 этапов байт в байт равны прежнему эталону"
+  },
+  {
+   "kind": "correction",
+   "key": "mutations",
+   "reason": "Второе ревью, Задача 18: тесты против 13 выживших мутаций SECOND_REVIEW.md §13 (S1–S4, D1–D3, J1–J3, P1, P2, P4): каждая мутация — копия модуля в sys.modules, её тесты падают на мутанте и проходят на коде",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "killed": 13,
+    "passing_on_the_code": 13,
+    "total": 13
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/mutations.json": "864822e90c416db56a3d70e87b5050d3110c7f0d00e83524838ed0c1d36eddc1"
+   },
+   "task": "Второе ревью, Задача 18",
+   "recorded_at_utc": "2026-10-13T06:23:07.588249+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 18",
+   "reason": "Второе ревью, Задача 18: research/NIR4.md §32.18 и строка «Состояния»; README.md и TESTING.md — Python 3.12.1, команды POSIX, команда mutations; docs/user_guide.md, docs/cli.md — команды Linux/macOS; новые tests/test_nir4_portability.py (9), tests/test_review2_mutants.py (13); tests/test_nir4_docs.py — оба интерпретатора",
+   "files_sha256": {
+    "README.md": "fc6cb04794e8d1f44b6bd500ba12d3de350b5b5719505573bdd6d3aa3bc48e91",
+    "TESTING.md": "0f726b9f1dab7a4ab2e25d3de6bdd2761b0699a829d7bffcb382627e90951242",
+    "research/NIR4.md": "ed8d9bc4ab88d6ac15660009affd66907ffbb074d2de97de122bd2131ab95d1a",
+    "docs/user_guide.md": "aee5352ed2badb2534c7651f31b04369ed373d10ee70c94d86f6f04d93d107bc",
+    "docs/cli.md": "c63ec26840ba2e0c77eb6597aef22ade5f7606457e4c0d96d8cb37c0a0f439ca",
+    "tests/test_nir4_docs.py": "46b63e45534477aa88d9d1c20dcb1f48669685cd0f5cef2318bb1bc0c7a8d281",
+    "tests/test_nir4_portability.py": "af0fe079c9b3f8786104fa536cea42de1cd801ce56bb9de7eb32128f1e7ca0a9",
+    "tests/test_review2_mutants.py": "cea34f262fdb7879710c2c72a9723d4095373fd3488b95d11de8a16d1a70ae65"
+   },
+   "tests_discovered": 1089,
+   "task": "Второе ревью, Задача 18",
+   "recorded_at_utc": "2026-10-13T06:24:36.112267+00:00"
   }
  ]
 }

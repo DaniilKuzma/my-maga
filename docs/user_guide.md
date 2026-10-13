@@ -6,13 +6,23 @@ ALLOW генератора означает, что перестановка п�
 
 ## 1. Установка
 
-Windows, Python 3.12.1; для настоящих моделей — GPU NVIDIA с драйвером для CUDA 13.0 и новее (проверено на RTX 4070 12 ГБ). Подставной модели `stub` GPU не нужен.
+Windows (Linux и macOS — ниже), Python 3.12; пять `verify` и восемь проверок целостности требуют ровно Python 3.12.1 (версия записана в замороженной проверке окружения главного эксперимента). Для настоящих моделей — GPU NVIDIA с драйвером для CUDA 13.0 и новее (проверено на RTX 4070 12 ГБ). Подставной модели `stub` GPU не нужен.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -X utf8 -m pip install -r requirements-lock.txt
 .venv\Scripts\python.exe -X utf8 -m pip install -c requirements-lock.txt -r requirements-qa.txt
 .venv\Scripts\python.exe -X utf8 -m pip install -r requirements-web.txt -c requirements-lock.txt -c requirements-qa.txt
+```
+
+
+Linux и macOS (второе ревью, Задача 18) — те же шаги с интерпретатором `.venv/bin/python`. Колесо `torch==2.14.0+cu130` из `requirements-qa.txt` есть для Linux, а не для macOS: там настоящие модели не ставятся, подставная модель работает без них.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -X utf8 -m pip install -r requirements-lock.txt
+.venv/bin/python -X utf8 -m pip install -c requirements-lock.txt -r requirements-qa.txt
+.venv/bin/python -X utf8 -m pip install -r requirements-web.txt -c requirements-lock.txt -c requirements-qa.txt
 ```
 
 `-X utf8` обязателен: в файлах зависимостей комментарии по-русски, и без режима UTF-8 pip читает их в кодировке Windows и останавливается. Веса моделей скачиваются командой `python scripts/nir2_models.py download` (в `.cache/nir2_models/`, хеши сверяются).
@@ -31,6 +41,10 @@ python -m venv .venv
 .venv\Scripts\python.exe -m nir4.web
 ```
 
+```bash
+.venv/bin/python -m nir4.web
+```
+
 Откройте http://127.0.0.1:8000/ (другой порт — `--port 8765`). Остановка — Ctrl+C. На одном корне работает только один сервер: второй запуск на том же корне, даже на другом порту, сообщит pid работающего сервера и завершится. Второй сервер рядом запускают только с другим `--root`, например временным, как ниже. Сервер слушает только этот компьютер и не обращается в сеть. Задачи выполняются отдельными процессами. Если процесс задачи оборвался вместе с сервером, задача получит «ошибка», и кнопка «Продолжить» доведёт её с того места, где она остановилась.
 
 **После перезапуска сервера.** Процесс задачи переживает остановку сервера по Ctrl+C. Очередь узнаёт его после перезапуска по номеру процесса (pid) и времени его создания, которые записаны при запуске.
@@ -42,6 +56,10 @@ python -m venv .venv
 
 ```powershell
 .venv\Scripts\python.exe -m nir4.web --port 8765 --root $env:TEMP\nir4-web
+```
+
+```bash
+.venv/bin/python -m nir4.web --port 8765 --root /tmp/nir4-web
 ```
 
 Страницы: «Очередь» (карта, диск, задачи), «Прогоны» (`/runs`), «Результаты» (`/results`), «Разбор» (`/review`), «Целостность» (`/integrity`).

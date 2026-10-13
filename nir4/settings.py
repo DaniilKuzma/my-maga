@@ -17,6 +17,7 @@ import copy
 import difflib
 import json
 import math
+import os
 from pathlib import Path, PurePosixPath
 import re
 
@@ -159,6 +160,12 @@ def merged(problems, field, value, default):
         return copy.deepcopy(default)
     problems.extend(unknown(f"{field}.", value, list(default)))
     return {**copy.deepcopy(default), **{k: v for k, v in value.items() if k in default}}
+
+
+def fold(path_text):
+    """A path for comparison: without case where the file system ignores it (os.path.normcase: Windows), with «/»
+    (second review, finding 12: outputs/nir4/Cache/x is the cache on Windows)."""
+    return os.path.normcase(path_text).replace("\\", "/")
 
 
 def inside(path_text, roots):
@@ -361,7 +368,7 @@ def normalize(value):
         if output is None or output == OUTPUT_ROOT:
             problems.append(f"поле `output`: значение {show(result['output'])} — относительный путь внутри "
                             f"{OUTPUT_ROOT}/, без «..»")
-        elif inside(output, [f"{OUTPUT_ROOT}/{d}" for d in RESERVED]):
+        elif inside(fold(output), [fold(f"{OUTPUT_ROOT}/{d}") for d in RESERVED]):
             problems.append(f"поле `output`: каталоги {', '.join(f'{OUTPUT_ROOT}/{d}/' for d in RESERVED)} заняты "
                             "кэшем и журналами задач")
         result["output"] = output

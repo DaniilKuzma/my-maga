@@ -15,6 +15,16 @@ python -m venv .venv
 .venv\Scripts\python.exe scripts/nir2_models.py download    # веса моделей в .cache/nir2_models, хеши сверяются с outputs/nir2/models/*/model.json
 ```
 
+Linux и macOS (второе ревью, Задача 18) — те же команды с `.venv/bin/python` (окружение — `python3 -m venv .venv`); колесо `torch==2.14.0+cu130` есть для Linux, для macOS нет.
+
+```bash
+.venv/bin/python -X utf8 -m pip install -r requirements-lock.txt
+.venv/bin/python -X utf8 -m pip install -c requirements-lock.txt -r requirements-qa.txt
+.venv/bin/python -X utf8 -m pip install -r requirements-web.txt -c requirements-lock.txt -c requirements-qa.txt
+```
+
+**Ограничение: Python 3.12.1.** Замороженная проверка окружения главного эксперимента (`scripts/main_experiment.py`, ядро НИР-1) записала версию Python 3.12.1, и `scripts/nir4_protocol.py verify` её сравнивает. Поэтому пять `verify` и восемь проверок `scripts/nir4.py checks` дают `intact` только на Python 3.12.1. На другой версии 3.12 комплекс работает, а эти проверки сообщают расхождение окружения. Требование не меняется: ядро НИР-1 заморожено (`PLAN_SECOND_REVIEW.md` §3; второе ревью, находка 12).
+
 `-X utf8` обязателен: в файлах зависимостей комментарии по-русски в UTF-8, а pip 23.2.1 без режима UTF-8 читает их в кодировке локали Windows (cp1251) и останавливается с `UnicodeDecodeError` (найдено проверкой чистой установки, `scripts/nir4_install_check.py`, Задача 20 семестра 4). Проверка установки — новое окружение Python при сохранённых кэшах: `python scripts/nir4_install_check.py check` (веса моделей, выгрузка SberQuAD, кэш разборов и модель UDPipe остаются в `.cache/`, итог записывает, какие были, — поле `caches`; результат — `outputs/nir4/clean_install.json`; проверка Задачи 25 — `--result outputs/nir4/handover/clean_install.json`, потому что файл Задачи 20 заморожен протоколом семестра 4).
 
 `requirements-qa.txt` ставит `torch==2.14.0+cu130` с индекса PyTorch, а также `transformers`, `sentencepiece` и `protobuf` с закреплёнными версиями. Модели генератора (Natasha) ставятся из `requirements-lock.txt`.
@@ -527,6 +537,7 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 .venv\Scripts\python.exe scripts/review2.py power-p1                           # Задача 8: мощность П1 (печать)
 .venv\Scripts\python.exe scripts/review2.py word-integrity-scan --register     # Задача 9: целостность слов во всех экспортах и состояниях (≈ 30 мин)
 .venv\Scripts\python.exe scripts/review2.py word-integrity-equivalence --run --register   # Задача 10: прогон эквивалентности из кэша с проверкой в конвейере против прогона кода до правки, состояния хранимых пространств НИР-3 (≈ 10 мин + 15 мин)
+.venv\Scripts\python.exe scripts/review2.py mutations --register                       # Задача 18: тесты tests/test_review2_mutants.py против 13 выживших мутаций — на мутанте падают, на коде проходят (≈ 10 с)
 ```
 
 **Целостность слов** (Задача 9, `research/method.md` §20, `SECOND_REVIEW.md` §8). Автономный проверщик только на стандартной библиотеке, как `scripts/check_qa_export.py`: W1 — каждое слово нового текста — образ одного целого слова источника по карте символов; W2 — смена регистра только у первой буквы слова; W3 — правок запятых не больше, чем шагов `source_group_move`; W4 — текст изменён; у состояний цепочек — и каждый шаг по восстановленным промежуточным текстам (W0). Код выхода 1 при отказе; печатаются только счётчики и номера строк:

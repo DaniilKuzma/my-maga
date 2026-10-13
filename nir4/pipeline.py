@@ -213,22 +213,48 @@ def free_gb(path):
     return shutil.disk_usage(probe).free / 2 ** 30
 
 
-def gpu_state():
-    """The card by nvidia-smi: name, memory used and total (MiB), utilization (%), driver, number of compute
-    processes (their names are not kept); None without nvidia-smi."""
+def visible_card(rows, visible):
+    """The row of nvidia-smi of the card the process sees first (second review, finding 12): CUDA_VISIBLE_DEVICES — an
+    index or a UUID (or its prefix) — names it; without the variable, card 0; an empty value, -1 or a name of no card —
+    None (no card is visible)."""
+    if visible is None:
+        return rows[0] if rows else None
+    first = visible.split(",")[0].strip()
+    if not first or first.startswith("-"):
+        return None
+    for row in rows:
+        if (first.isdigit() and row["index"] == first) or (not first.isdigit() and row["uuid"].startswith(first)):
+            return row
+    return None
+
+
+def gpu_state(environ=None):
+    """The card by nvidia-smi — the one CUDA_VISIBLE_DEVICES makes the first card of the process (visible_card): name,
+    memory used and total (MiB), utilization (%), driver, its index, number of compute processes on it (their names
+    are not kept); None without nvidia-smi or without a visible card."""
+    environ = os.environ if environ is None else environ
     try:
-        card = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.used,memory.total,utilization.gpu,driver_version",
-                               "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=30)
-        apps = subprocess.run(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"],
+        card = subprocess.run(["nvidia-smi", "--query-gpu=index,uuid,name,memory.used,memory.total,utilization.gpu,"
+                               "driver_version", "--format=csv,noheader,nounits"], capture_output=True, text=True,
+                              timeout=30)
+        apps = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,gpu_uuid", "--format=csv,noheader"],
                               capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.SubprocessError):
         return None
     if card.returncode or not card.stdout.strip():
         return None
-    name, used, total, utilization, driver = [x.strip() for x in card.stdout.strip().splitlines()[0].split(",")]
-    return {"gpu": name, "memory_used_mib": int(used), "memory_total_mib": int(total),
-            "memory_free_mib": int(total) - int(used), "utilization_percent": int(utilization), "driver": driver,
-            "processes": len([l for l in apps.stdout.splitlines() if l.strip()])}
+    rows = []
+    for line in card.stdout.strip().splitlines():
+        index, uuid, name, used, total, utilization, driver = [x.strip() for x in line.split(",")]
+        rows.append({"index": index, "uuid": uuid, "gpu": name, "used": used, "total": total,
+                     "utilization": utilization, "driver": driver})
+    row = visible_card(rows, environ.get("CUDA_VISIBLE_DEVICES"))
+    if row is None:
+        return None
+    processes = [l for l in apps.stdout.splitlines() if l.strip() and l.split(",")[-1].strip() == row["uuid"]]
+    return {"gpu": row["gpu"], "index": int(row["index"]), "memory_used_mib": int(row["used"]),
+            "memory_total_mib": int(row["total"]), "memory_free_mib": int(row["total"]) - int(row["used"]),
+            "utilization_percent": int(row["utilization"]), "driver": row["driver"], "processes": len(processes)}
 
 
 def require_gpu(s, minimum=MIN_FREE_VRAM_MIB):

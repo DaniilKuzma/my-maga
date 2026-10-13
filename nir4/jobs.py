@@ -93,9 +93,27 @@ def free_gb(path):
     return measure(path)
 
 
+def ps_started(pid, run=subprocess.run):
+    """The start time of a running process by `ps -o stat= -o lstart= -p <pid>` (macOS, BSD: systems without /proc;
+    second review, finding 12): the text of lstart, or None for no such process or a zombie."""
+    try:
+        done = run(["ps", "-o", "stat=", "-o", "lstart=", "-p", str(int(pid))], capture_output=True, text=True,
+                   timeout=10)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+    line = done.stdout.strip()
+    if done.returncode or not line:
+        return None
+    state, _, started = line.partition(" ")
+    if state.startswith("Z"):
+        return None
+    return " ".join(started.split()) or None
+
+
 def process_created(pid):
-    """The creation time of the running process with this pid — Windows: GetProcessTimes (100 ns since 1601), else the
-    start time of /proc/<pid>/stat (clock ticks since boot) — or None when no such process runs."""
+    """The creation time of the running process with this pid — Windows: GetProcessTimes (100 ns since 1601), Linux: the
+    start time of /proc/<pid>/stat (clock ticks since boot), a system without /proc (macOS, BSD): the start time of
+    `ps` (ps_started) — or None when no such process runs."""
     if not pid:
         return None
     if os.name == "nt":
@@ -115,6 +133,8 @@ def process_created(pid):
             return (times[0].dwHighDateTime << 32) | times[0].dwLowDateTime
         finally:
             kernel.CloseHandle(handle)
+    if not Path("/proc/self/stat").exists():
+        return ps_started(pid)
     try:
         stat = Path(f"/proc/{int(pid)}/stat").read_text()
         return int(stat.rsplit(")", 1)[1].split()[19])
@@ -299,7 +319,8 @@ class Queue:
         created = now()
         job_id = "j" + created[:19].replace("-", "").replace(":", "") + "-" + sha[:8]
         with self.connect(immediate=True) as db:  # the check and the insert see one state of the registry
-            busy = [j for j in self.jobs(db) if j["state"] in ACTIVE and j["output"] == normalized["output"]]
+            busy = [j for j in self.jobs(db) if j["state"] in ACTIVE
+                    and settings_module.fold(j["output"]) == settings_module.fold(normalized["output"])]
             if busy:
                 raise JobError(f"каталог прогона {normalized['output']} занят задачей {busy[0]['id']} "
                                f"({busy[0]['state']})")

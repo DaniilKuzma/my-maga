@@ -31,6 +31,9 @@ guards-scan [--packet] [--register], guards-reading [--register], detector-a [--
            and ids); the packet of up to 120 flagged moves (hidden fields) and the share of defective ones among them
            (labels of the assistant) -> guards_review/, guards_review.json; the acceptance of detector A read again
            with §18.6 -> detector_a_acceptance.json.
+mutations [--register] — Задача 18 (SECOND_REVIEW.md §13): the 13 mutations that survived the suites of the review, each
+           applied to a copy of its module put into sys.modules in a separate process; the tests of
+           tests/test_review2_mutants.py named for it must fail there and pass on the code -> mutations.json.
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -2867,6 +2870,118 @@ def detector_a_acceptance(output=DETECTOR_A):
     return document
 
 
+# ---- Задача 18: the tests against the mutations that survived (SECOND_REVIEW.md §13) ----------------------------
+
+MUTATIONS_OUT = OUTPUT / "mutations.json"
+MUTANTS = "tests.test_review2_mutants"
+# id, module, the text replaced (once in the module), the mutated text, what the mutation does, the tests that kill it
+MUTATIONS = [
+    ("S1", "nir3.search", 'if misses >= params["tries"]:', 'if misses > params["tries"]:',
+     "S1 stops one miss later (>= → >)", ["SearchMutantsTest.test_s1_stops_after_exactly_tries_misses"]),
+    ("S2", "nir3.search", '(stop if stop in ("tries", "strategy") else "budget")',
+     '(stop if stop in ("strategy",) else "budget")', "S1 writes tries as budget in stopped_by",
+     ["SearchMutantsTest.test_s2_s1_records_tries_as_its_stop"]),
+    ("S3", "nir3.search", "return digest(canonical([seed, state.state_id]))",
+     "return digest(canonical([0, state.state_id]))", "the hash order does not depend on the seed",
+     ["SearchMutantsTest.test_s3_hash_order_depends_on_the_seed"]),
+    ("S4", "nir3.search", "if child.state_id not in seen:", "if True:",
+     "the candidates of the beam of S4 keep repeats", ["SearchMutantsTest.test_s4_beam_candidates_without_repeats"]),
+    ("D1", "nir4.detectors.predicate_attachment", 'len(before["text"]) > 3', 'len(before["text"]) >= 3',
+     "detector A: a full stop after a word of 3 letters ends a sentence (> 3 → >= 3)",
+     ["DetectorMutantsTest.test_d1_a_three_letter_word_before_a_dot_is_no_sentence_end"]),
+    ("D2", "nir4.detectors.group_integrity",
+     "return number_a is None or number_b is None or number_a == number_b",
+     "return number_a is not None and number_b is not None and number_a == number_b",
+     "detector B: agreement in number needs Number on both tokens",
+     ["DetectorMutantsTest.test_d2_number_agrees_when_one_side_has_no_number"]),
+    ("D3", "nir4.detectors.group_integrity", "return after is not None and numeric(after)", "return after is not None",
+     "detector B: in a range the token after «по / до / —» need not be a number",
+     ["DetectorMutantsTest.test_d3_a_range_needs_a_number_after_its_word"]),
+    ("J1", "nir4.jobs", "elif (code == 0 or code is None) and self.finished(job):",
+     "elif code == 0 and self.finished(job):", "a job finished while the server was stopped becomes failed",
+     ["QueueMutantsTest.test_j1_a_job_finished_while_the_server_was_down_is_complete"]),
+    ("J2", "nir4.jobs", 'busy = {j["needs_gpu"] for j in jobs if j["state"] in WORKING}',
+     'busy = {j["needs_gpu"] for j in jobs if j["state"] == "running"}',
+     "the slot of a device is busy only in the state running",
+     ["QueueMutantsTest.test_j2_a_starting_job_holds_the_slot_of_its_device"]),
+    ("J3", "nir4.jobs", 'if j["state"] in ACTIVE\n                    and settings_module.fold',
+     'if j["state"] in ("queued", "running")\n                    and settings_module.fold',
+     "the directory of a run is busy only in the states queued and running",
+     ["QueueMutantsTest.test_j3_a_starting_or_stopping_job_holds_its_directory"]),
+    ("P1", "nir4.pipeline", 'if derived and changed == ["inputs"]:',
+     'if derived and changed and set(changed) <= {"inputs", "code"}:',
+     "a derived stage is computed again when its code changed",
+     ["PipelineMutantsTest.test_p1_a_derived_stage_refuses_changed_code"]),
+    ("P2", "nir4.pipeline", 'if violation["query_index"] <= b:', 'if violation["query_index"] < b:',
+     "Q_min leaves out the violation found at the budget (<= → <)",
+     ["PipelineMutantsTest.test_p2_q_min_counts_the_violation_found_at_the_budget"]),
+    ("P4", "nir4.pipeline", 'if not all(q["record_same"] for q in qmins):', "if False:",
+     "the check «the search repeated from the cache = its record» removed",
+     ["PipelineMutantsTest.test_p4_a_search_repeated_from_the_cache_must_give_its_record"]),
+]
+MUTATION_RUNNER = """
+import importlib, importlib.util, json, os, sys, types, unittest
+spec = json.loads(sys.argv[1])
+sys.path.insert(0, spec["root"])
+if spec.get("old") is not None:
+    name, path = spec["module"], spec["path"]
+    parent, _, leaf = name.rpartition(".")
+    package = importlib.import_module(parent)
+    source = open(path, encoding="utf-8").read()
+    if source.count(spec["old"]) != 1:
+        raise SystemExit("the text to mutate is not in the module exactly once")
+    module = types.ModuleType(name)
+    module.__file__, module.__package__ = path, parent
+    module.__spec__ = importlib.util.spec_from_file_location(name, path)
+    sys.modules[name] = module
+    exec(compile(source.replace(spec["old"], spec["new"]), path, "exec"), module.__dict__)
+    setattr(package, leaf, module)
+with open(os.devnull, "w") as sink:
+    result = unittest.TextTestRunner(stream=sink, verbosity=0).run(
+        unittest.defaultTestLoader.loadTestsFromNames(spec["tests"]))
+print(json.dumps({"run": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
+                  "skipped": len(result.skipped)}))
+"""
+
+
+def mutation_run(module, tests, old=None, new=None):
+    """{run, failures, errors, skipped} of the tests in a separate process, with the module mutated when old is given."""
+    import subprocess
+    path = ROOT / (module.replace(".", "/") + ".py")
+    spec = {"root": str(ROOT), "module": module, "path": str(path), "old": old, "new": new,
+            "tests": [f"{MUTANTS}.{t}" for t in tests]}
+    done = subprocess.run([sys.executable, "-X", "utf8", "-c", MUTATION_RUNNER, json.dumps(spec)], cwd=ROOT,
+                          capture_output=True, text=True, encoding="utf-8")
+    lines = [l for l in done.stdout.splitlines() if l.startswith("{")]
+    if done.returncode or not lines:
+        raise SystemExit(f"{module}: the run of the tests failed: {done.stderr[-1500:]}")
+    return json.loads(lines[-1])
+
+
+def mutations(output=MUTATIONS_OUT):
+    """mutations.json: every mutation of MUTATIONS killed by its tests (they fail on the mutant, pass on the code)."""
+    rows = []
+    for key, module, old, new, what, tests in MUTATIONS:
+        path = ROOT / (module.replace(".", "/") + ".py")
+        source = path.read_text(encoding="utf-8")
+        line = source[:source.index(old)].count("\n") + 1 if source.count(old) == 1 else None
+        real = mutation_run(module, tests)
+        mutant = mutation_run(module, tests, old, new)
+        rows.append({"id": key, "module": path.relative_to(ROOT).as_posix(), "line": line, "mutation": what,
+                     "tests": [f"{MUTANTS}.{t}" for t in tests], "module_sha256": digest(path.read_bytes()),
+                     "on_the_code": real, "on_the_mutant": mutant,
+                     "passes_on_the_code": real["run"] > 0 and real["failures"] + real["errors"] + real["skipped"] == 0,
+                     "killed": mutant["run"] > 0 and mutant["failures"] + mutant["errors"] > 0 and mutant["skipped"] == 0})
+    document = {"schema": "review2_mutations", "task": task_of("Задача 18"), "finding": "SECOND_REVIEW.md §13",
+                "tests": "tests/test_review2_mutants.py",
+                "tests_sha256": digest((ROOT / "tests/test_review2_mutants.py").read_bytes()), "mutations": rows,
+                "killed": sum(r["killed"] for r in rows), "passing_on_the_code": sum(r["passes_on_the_code"] for r in rows),
+                "total": len(rows)}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -2941,7 +3056,22 @@ def main(argv=None):
     command.add_argument("--register", action="store_true", help="запись addenda guards_review с хешами файлов")
     command = commands.add_parser("detector-a", help="Задача 12: приёмка детектора А по §18.6 (новый файл)")
     command.add_argument("--register", action="store_true", help="запись addenda detector_a_definition с хешем файла")
+    command = commands.add_parser("mutations", help="Задача 18: тесты против 13 выживших мутаций — на мутанте падают, "
+                                                    "на коде проходят")
+    command.add_argument("--register", action="store_true", help="запись addenda mutations с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "mutations":
+        document = mutations()
+        summary = {k: document[k] for k in ("killed", "passing_on_the_code", "total")}
+        if args.register:
+            if document["killed"] != document["total"] or document["passing_on_the_code"] != document["total"]:
+                raise SystemExit(f"not every mutation is killed by tests passing on the code: {summary}")
+            register_result("mutations", "Задача 18", MUTATIONS_OUT, summary,
+                            "тесты против 13 выживших мутаций SECOND_REVIEW.md §13 (S1–S4, D1–D3, J1–J3, P1, P2, P4): "
+                            "каждая мутация — копия модуля в sys.modules, её тесты падают на мутанте и проходят на коде")
+        print(json.dumps({**summary, "mutations": {r["id"]: r["killed"] for r in document["mutations"]}},
+                         ensure_ascii=False, indent=1))
+        return
     if args.command == "guards-control":
         document = guards_control()
         if args.register:

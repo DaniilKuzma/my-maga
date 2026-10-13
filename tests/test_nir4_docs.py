@@ -19,7 +19,7 @@ from nir4 import jobs
 ROOT = jobs.ROOT
 DOCS = ROOT / "docs"
 FILES = ("architecture.md", "user_guide.md", "cli.md")
-INTERPRETER = re.compile(r"^(python|\.venv[\\/]Scripts[\\/]python\.exe)$")
+INTERPRETER = re.compile(r"^(python|\.venv[\\/]Scripts[\\/]python\.exe|\.venv/bin/python)$")  # POSIX: second review, Задача 18
 PROJECT_PATH = re.compile(r"^(nir[1-4]|scripts|research|docs|tests|requirements)[\w./-]*$")
 
 
@@ -32,7 +32,7 @@ def code_lines(document):
     lines = []
     for block in re.findall(r"```[a-z]*\n(.*?)```", document, re.S):
         lines += [line.split("#", 1)[0].strip() for line in block.splitlines()]
-    lines += re.findall(r"`((?:python|\.venv\\Scripts\\python\.exe) [^`]+)`", document)
+    lines += re.findall(r"`((?:python|\.venv\\Scripts\\python\.exe|\.venv/bin/python) [^`]+)`", document)
     return [line for line in lines if line and INTERPRETER.match(line.split()[0]) and "<" not in line]  # no templates
 
 

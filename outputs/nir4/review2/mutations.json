@@ -1,0 +1,324 @@
+{
+ "schema": "review2_mutations",
+ "task": "Второе ревью, Задача 18",
+ "finding": "SECOND_REVIEW.md §13",
+ "tests": "tests/test_review2_mutants.py",
+ "tests_sha256": "cea34f262fdb7879710c2c72a9723d4095373fd3488b95d11de8a16d1a70ae65",
+ "mutations": [
+  {
+   "id": "S1",
+   "module": "nir3/search.py",
+   "line": 368,
+   "mutation": "S1 stops one miss later (>= → >)",
+   "tests": [
+    "tests.test_review2_mutants.SearchMutantsTest.test_s1_stops_after_exactly_tries_misses"
+   ],
+   "module_sha256": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "S2",
+   "module": "nir3/search.py",
+   "line": 471,
+   "mutation": "S1 writes tries as budget in stopped_by",
+   "tests": [
+    "tests.test_review2_mutants.SearchMutantsTest.test_s2_s1_records_tries_as_its_stop"
+   ],
+   "module_sha256": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "S3",
+   "module": "nir3/search.py",
+   "line": 80,
+   "mutation": "the hash order does not depend on the seed",
+   "tests": [
+    "tests.test_review2_mutants.SearchMutantsTest.test_s3_hash_order_depends_on_the_seed"
+   ],
+   "module_sha256": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "S4",
+   "module": "nir3/search.py",
+   "line": 413,
+   "mutation": "the candidates of the beam of S4 keep repeats",
+   "tests": [
+    "tests.test_review2_mutants.SearchMutantsTest.test_s4_beam_candidates_without_repeats"
+   ],
+   "module_sha256": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "D1",
+   "module": "nir4/detectors/predicate_attachment.py",
+   "line": 83,
+   "mutation": "detector A: a full stop after a word of 3 letters ends a sentence (> 3 → >= 3)",
+   "tests": [
+    "tests.test_review2_mutants.DetectorMutantsTest.test_d1_a_three_letter_word_before_a_dot_is_no_sentence_end"
+   ],
+   "module_sha256": "d05f7d05a0a3791eea331e757b16423f127c97efae83f097c2399b59fb8bafdf",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "D2",
+   "module": "nir4/detectors/group_integrity.py",
+   "line": 65,
+   "mutation": "detector B: agreement in number needs Number on both tokens",
+   "tests": [
+    "tests.test_review2_mutants.DetectorMutantsTest.test_d2_number_agrees_when_one_side_has_no_number"
+   ],
+   "module_sha256": "7079526ec297dca20236d10370e81c84332b0058fad7ba822083222da103df5a",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "D3",
+   "module": "nir4/detectors/group_integrity.py",
+   "line": 94,
+   "mutation": "detector B: in a range the token after «по / до / —» need not be a number",
+   "tests": [
+    "tests.test_review2_mutants.DetectorMutantsTest.test_d3_a_range_needs_a_number_after_its_word"
+   ],
+   "module_sha256": "7079526ec297dca20236d10370e81c84332b0058fad7ba822083222da103df5a",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "J1",
+   "module": "nir4/jobs.py",
+   "line": 457,
+   "mutation": "a job finished while the server was stopped becomes failed",
+   "tests": [
+    "tests.test_review2_mutants.QueueMutantsTest.test_j1_a_job_finished_while_the_server_was_down_is_complete"
+   ],
+   "module_sha256": "080549e8246c0e47773d3640168fd4dcaf0f8834d735905b512d6a490554fe72",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "J2",
+   "module": "nir4/jobs.py",
+   "line": 554,
+   "mutation": "the slot of a device is busy only in the state running",
+   "tests": [
+    "tests.test_review2_mutants.QueueMutantsTest.test_j2_a_starting_job_holds_the_slot_of_its_device"
+   ],
+   "module_sha256": "080549e8246c0e47773d3640168fd4dcaf0f8834d735905b512d6a490554fe72",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "J3",
+   "module": "nir4/jobs.py",
+   "line": 322,
+   "mutation": "the directory of a run is busy only in the states queued and running",
+   "tests": [
+    "tests.test_review2_mutants.QueueMutantsTest.test_j3_a_starting_or_stopping_job_holds_its_directory"
+   ],
+   "module_sha256": "080549e8246c0e47773d3640168fd4dcaf0f8834d735905b512d6a490554fe72",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "P1",
+   "module": "nir4/pipeline.py",
+   "line": 401,
+   "mutation": "a derived stage is computed again when its code changed",
+   "tests": [
+    "tests.test_review2_mutants.PipelineMutantsTest.test_p1_a_derived_stage_refuses_changed_code"
+   ],
+   "module_sha256": "45ce89eec6fb9acb6496d46d519a740aa6b79bd107dd4127f501d3b537a9ce3e",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "P2",
+   "module": "nir4/pipeline.py",
+   "line": 1030,
+   "mutation": "Q_min leaves out the violation found at the budget (<= → <)",
+   "tests": [
+    "tests.test_review2_mutants.PipelineMutantsTest.test_p2_q_min_counts_the_violation_found_at_the_budget"
+   ],
+   "module_sha256": "45ce89eec6fb9acb6496d46d519a740aa6b79bd107dd4127f501d3b537a9ce3e",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "P4",
+   "module": "nir4/pipeline.py",
+   "line": 1082,
+   "mutation": "the check «the search repeated from the cache = its record» removed",
+   "tests": [
+    "tests.test_review2_mutants.PipelineMutantsTest.test_p4_a_search_repeated_from_the_cache_must_give_its_record"
+   ],
+   "module_sha256": "45ce89eec6fb9acb6496d46d519a740aa6b79bd107dd4127f501d3b537a9ce3e",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  }
+ ],
+ "killed": 13,
+ "passing_on_the_code": 13,
+ "total": 13
+}

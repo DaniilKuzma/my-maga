@@ -22,7 +22,7 @@ python -m venv .venv
 .venv/Scripts/python.exe -m unittest discover -s tests
 ```
 
-- Python 3.12, только CPU, без обучения.
+- Python 3.12, только CPU, без обучения. Пять `verify` и восемь проверок целостности дают `intact` только на Python 3.12.1: эту версию записала замороженная проверка окружения главного эксперимента, ядро НИР-1 не меняется (второе ревью, Задача 18; `TESTING.md`). Команды для Linux и macOS — с `.venv/bin/python` (`TESTING.md`, `docs/user_guide.md`).
 - `requirements-lock.txt` — полный закреплённый набор; `requirements-audit.txt` — прямые зависимости.
 - Модель UDPipe для режима `--parser-check subtree` лежит в `.cache/udpipe/`. На другой машине загрузите `MODEL_URL` из `nir1/second_parser.py` в путь `DEFAULT_MODEL`; SHA-256 проверяется при открытии. Модель 45,9 МБ, [условия CC BY-NC-SA](https://ufal.mff.cuni.cz/udpipe/1/models).
 - Проверка чистой установки — `research/verification.json`, раздел `clean_install`; комплекса семестра 4 — `scripts/nir4_install_check.py check` (новое окружение Python при сохранённых кэшах: веса моделей, выгрузка SberQuAD, кэш разборов и модель UDPipe остаются в `.cache/`, итог записывает, какие из них были (`caches`); на клоне без `.cache/` тесты, которым он нужен, пропускаются), результат — `outputs/nir4/clean_install.json`.
