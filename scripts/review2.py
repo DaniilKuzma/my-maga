@@ -34,6 +34,10 @@ guards-scan [--packet] [--register], guards-reading [--register], detector-a [--
 mutations [--register] — Задача 18 (SECOND_REVIEW.md §13): the 13 mutations that survived the suites of the review, each
            applied to a copy of its module put into sys.modules in a separate process; the tests of
            tests/test_review2_mutants.py named for it must fail there and pass on the code -> mutations.json.
+answer-relocation [--register] — Задача 19 (definitions (р)): the answer string of the source searched again in the
+           text of every saved ALLOW export and chain state — the first exact occurrence and the first one regardless
+           of case — against the position certified by the character map: matched, another occurrence, not found;
+           the same on the source as a control -> answer_relocation.json (counts only).
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -2982,6 +2986,205 @@ def mutations(output=MUTATIONS_OUT):
     return document
 
 
+# ---- Задача 19: the answer string searched again against the certificate (definitions (р)) -------------------------
+
+ANSWER_RELOCATION = OUTPUT / "answer_relocation.json"
+RELOCATION_SCOPE = ("main_experiment", "nir2_s2", "nir3_states", "nir4_states")  # the plan; "other" apart
+RELOCATION_SKIPPED = "outputs/nir4/review2/"  # not in git: the copies of the equivalence run of Задача 10
+MATCHED, OTHER_OCCURRENCE, NOT_FOUND = "matched", "other_occurrence", "not_found"
+RELOCATION_CATEGORIES = (MATCHED, OTHER_OCCURRENCE, NOT_FOUND)
+SEARCHES = ("exact", "nocase")  # (а) str.find, (б) the first occurrence regardless of case
+
+
+def relocated_at(context, answer, nocase=False):
+    """(а) the first exact occurrence of `answer` in `context`; (б) the first one regardless of case (character by
+    character, the positions those of `context`); −1 when there is none."""
+    import re
+    if not nocase:
+        return context.find(answer)
+    found = re.search(re.escape(answer), context, re.IGNORECASE)
+    return found.start() if found else -1
+
+
+def relocation_category(context, answer, start, nocase=False):
+    """matched — the search finds the certified occurrence; other_occurrence — another one; not_found — none."""
+    at = relocated_at(context, answer, nocase)
+    return NOT_FOUND if at < 0 else MATCHED if at == start else OTHER_OCCURRENCE
+
+
+def occurrences(context, answer):
+    """The exact occurrences of `answer` in `context`, overlapping ones too: 0 / 1 / 2 / 3+."""
+    count, at = 0, context.find(answer)
+    while at >= 0 and count < 3:
+        count += 1
+        at = context.find(answer, at + 1)
+    return "3+" if count >= 3 else str(count)
+
+
+def relocation_kind(path, record):
+    """The category of a record of `path` (definitions (р)); None — outside the population."""
+    if path.startswith(RELOCATION_SKIPPED):
+        return None
+    if record.get("chain"):
+        return "nir3_states" if path.startswith("outputs/nir3/") else "nir4_states" if path.startswith(
+            "outputs/nir4/") else "other"
+    if path.startswith("outputs/main_experiment/"):
+        return "main_experiment"
+    if path.startswith(("outputs/nir2/eval/gen/", "outputs/nir2/extension/gen/")) and "/S2/" in path:
+        return "nir2_s2"
+    return "other"
+
+
+def relocation_corpus(path, record, kind):
+    if record.get("chain"):
+        return record["chain"]["corpus"]
+    parts = path.split("/")
+    return f"main_experiment/{parts[2]}" if kind == "main_experiment" else parts[4] if kind == "nir2_s2" else "other"
+
+
+def relocation_rows(record):
+    """Per annotation: {search: (category on the source, category on the test)}, the case of the answer changed by the
+    certificate, the class of length of the answer string and of its exact occurrences in the test."""
+    source, context = record["source"], record["context"]
+    rows = []
+    for i, (answer, start) in enumerate(zip(source["answers"]["text"], source["answers"]["answer_start"])):
+        certified = record["answers"]["answer_start"][i]
+        rows.append({**{search: (relocation_category(source["context"], answer, start, search == "nocase"),
+                                 relocation_category(context, answer, certified, search == "nocase"))
+                        for search in SEARCHES},
+                     "case_changed": record["answers"]["text"][i] != answer, "length": length_class([answer]),
+                     "occurrences": occurrences(context, answer)})
+    return rows
+
+
+def relocation_counts():
+    return {"records": 0, "tests": 0, "annotations": 0,
+            **{search: {"test": Counter(), "source": Counter(), "source_to_test": Counter(), "tests_wrong": 0,
+                        "introduced": 0, "tests_introduced": 0} for search in SEARCHES},
+            "by": defaultdict(lambda: defaultdict(lambda: {"annotations": 0, **{s: Counter() for s in SEARCHES}}))}
+
+
+def relocation_add(counts, rows, where):
+    """One distinct test into `counts`; `where` — {breakdown: value} of the test."""
+    counts["tests"] += 1
+    counts["annotations"] += len(rows)
+    for search in SEARCHES:
+        part = counts[search]
+        wrong = introduced = False
+        for row in rows:
+            source, test = row[search]
+            part["test"][test] += 1
+            part["source"][source] += 1
+            part["source_to_test"][f"{source}->{test}"] += 1
+            wrong |= test != MATCHED
+            if source == MATCHED and test != MATCHED:
+                part["introduced"] += 1
+                introduced = True
+        part["tests_wrong"] += wrong
+        part["tests_introduced"] += introduced
+    for row in rows:
+        for name, value in {**where, **{k: str(row[k]).lower() for k in ("case_changed", "length", "occurrences")}}.items():
+            cell = counts["by"][name][value]
+            cell["annotations"] += 1
+            for search in SEARCHES:
+                cell[search][row[search][1]] += 1
+
+
+def relocation_document(counts):
+    """The counts of a category as written: the categories in their order, the shares of the errors."""
+    n, tests = counts["annotations"], counts["tests"]
+
+    def ordered(counter):
+        return {c: counter.get(c, 0) for c in RELOCATION_CATEGORIES}
+
+    def searched(part):
+        wrong = n - part["test"].get(MATCHED, 0)
+        return {"test": ordered(part["test"]), "source": ordered(part["source"]),
+                "source_to_test": dict(sorted(part["source_to_test"].items())),
+                "wrong": wrong, "wrong_share": share_of(wrong, n),
+                "tests_wrong": part["tests_wrong"], "tests_wrong_share": share_of(part["tests_wrong"], tests),
+                "introduced": part["introduced"], "introduced_share": share_of(part["introduced"], n),
+                "tests_introduced": part["tests_introduced"],
+                "tests_introduced_share": share_of(part["tests_introduced"], tests),
+                "source_not_matched": n - part["source"].get(MATCHED, 0)}
+
+    by = {name: {value: {"annotations": cell["annotations"],
+                         **{s: {**ordered(cell[s]), "wrong_share": share_of(cell["annotations"] - cell[s].get(MATCHED, 0),
+                                                                           cell["annotations"])}
+                            for s in SEARCHES}}
+                 for value, cell in sorted(values.items())}
+          for name, values in sorted(counts["by"].items())}
+    return {"records": counts["records"], "tests": tests, "annotations": n,
+            **{s: searched(counts[s]) for s in SEARCHES}, "by": by}
+
+
+def answer_relocation(output=ANSWER_RELOCATION):
+    """answer_relocation.json: the answer string of the source searched again in every saved ALLOW export and chain
+    state (definitions (р)) against the certified position; counts only."""
+    files = sorted({p for pattern in ("**/*.allowed.jsonl", "**/states.jsonl", "**/minimal_states.jsonl")
+                    for p in (ROOT / "outputs").glob(pattern) if p.is_file()})
+    categories = defaultdict(relocation_counts)
+    everything = relocation_counts()
+    seen, seen_all = defaultdict(set), set()
+    used, not_qa_handoff = [], 0
+    for path in files:
+        relative = path.relative_to(ROOT).as_posix()
+        if relative.startswith(RELOCATION_SKIPPED):
+            continue
+        used.append(relative)
+        with open(path, encoding="utf-8-sig") as stream:
+            for line in stream:
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                if record.get("schema") != "qa_handoff":
+                    not_qa_handoff += 1
+                    continue
+                kind = relocation_kind(relative, record)
+                counts = categories[kind]
+                counts["records"] += 1
+                key = digest(json.dumps([record["context"], record["source_sha256"], record["answers"]],
+                                        ensure_ascii=False, sort_keys=True).encode("utf8"))
+                if key in seen[kind]:
+                    continue
+                seen[kind].add(key)
+                rows = relocation_rows(record)
+                chain = record.get("chain")
+                where = {"family": f"chain_depth_{chain['depth']}" if chain else record.get("family", "unknown")}
+                if kind != "other":
+                    where["corpus"] = relocation_corpus(relative, record, kind)
+                if chain:
+                    where["mode"] = chain["mode"]
+                relocation_add(counts, rows, where)
+                if kind in RELOCATION_SCOPE:
+                    everything["records"] += 1
+                    if key not in seen_all:
+                        seen_all.add(key)
+                        relocation_add(everything, rows, {"category": kind, **where})
+    document = {"schema": "review2_answer_relocation", "task": task_of("Задача 19"),
+                "finding": "SECOND_REVIEW.md §17 (contribution B)",
+                "definitions": f"{DEFINITIONS} (р)",
+                "searches": {"exact": "(а) context.find(answer): the first exact occurrence (RuTransform, TAPE)",
+                             "nocase": "(б) the first occurrence regardless of case (close to is_legal of TextFlint)"},
+                "files": len(used), "not_qa_handoff": not_qa_handoff, "skipped": RELOCATION_SKIPPED,
+                "scope": list(RELOCATION_SCOPE),
+                "all": relocation_document(everything),
+                "categories": {k: relocation_document(categories[k]) for k in (*RELOCATION_SCOPE, "other")
+                               if k in categories}}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def relocation_summary(document):
+    def brief(part):
+        return {"tests": part["tests"], "annotations": part["annotations"],
+                **{s: {**part[s]["test"], **{k: part[s][k] for k in ("wrong_share", "tests_wrong", "introduced",
+                                                                      "source_not_matched")}}
+                   for s in SEARCHES}}
+    return {"all": brief(document["all"]), **{k: brief(v) for k, v in document["categories"].items()}}
+
+
 def register_result(key, task, output, totals, reason):
     """The entry kind "correction" of a result file of a task, with its totals and files_sha256."""
     return addendum("correction", key, task, reason, [Path(output).relative_to(ROOT).as_posix()],
@@ -3059,7 +3262,20 @@ def main(argv=None):
     command = commands.add_parser("mutations", help="Задача 18: тесты против 13 выживших мутаций — на мутанте падают, "
                                                     "на коде проходят")
     command.add_argument("--register", action="store_true", help="запись addenda mutations с хешем файла")
+    command = commands.add_parser("answer-relocation", help="Задача 19: повторный поиск строки ответа против "
+                                                            "свидетельства (только счётчики)")
+    command.add_argument("--register", action="store_true", help="запись addenda answer_relocation с хешем файла")
     args = cli.parse_args(argv)
+    if args.command == "answer-relocation":
+        document = answer_relocation()
+        summary = relocation_summary(document)
+        if args.register:
+            register_result("answer_relocation", "Задача 19", ANSWER_RELOCATION, summary,
+                            "повторный поиск строки ответа исходника в тексте теста (точный и без учёта регистра) "
+                            "против позиции по свидетельству переноса разметки на всех сохранённых экспортах ALLOW и "
+                            "состояниях цепочек (research/second_review_definitions.md (р)); только счётчики")
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
     if args.command == "mutations":
         document = mutations()
         summary = {k: document[k] for k in ("killed", "passing_on_the_code", "total")}

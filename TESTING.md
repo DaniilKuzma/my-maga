@@ -538,6 +538,7 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 .venv\Scripts\python.exe scripts/review2.py word-integrity-scan --register     # Задача 9: целостность слов во всех экспортах и состояниях (≈ 30 мин)
 .venv\Scripts\python.exe scripts/review2.py word-integrity-equivalence --run --register   # Задача 10: прогон эквивалентности из кэша с проверкой в конвейере против прогона кода до правки, состояния хранимых пространств НИР-3 (≈ 10 мин + 15 мин)
 .venv\Scripts\python.exe scripts/review2.py mutations --register                       # Задача 18: тесты tests/test_review2_mutants.py против 13 выживших мутаций — на мутанте падают, на коде проходят (≈ 10 с)
+.venv\Scripts\python.exe scripts/review2.py answer-relocation --register               # Задача 19: повторный поиск строки ответа (точный и без учёта регистра) против позиции по свидетельству на всех экспортах ALLOW и состояниях (≈ 10 с)
 ```
 
 **Целостность слов** (Задача 9, `research/method.md` §20, `SECOND_REVIEW.md` §8). Автономный проверщик только на стандартной библиотеке, как `scripts/check_qa_export.py`: W1 — каждое слово нового текста — образ одного целого слова источника по карте символов; W2 — смена регистра только у первой буквы слова; W3 — правок запятых не больше, чем шагов `source_group_move`; W4 — текст изменён; у состояний цепочек — и каждый шаг по восстановленным промежуточным текстам (W0). Код выхода 1 при отказе; печатаются только счётчики и номера строк:

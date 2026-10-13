@@ -1,0 +1,2298 @@
+{
+ "schema": "review2_answer_relocation",
+ "task": "Второе ревью, Задача 19",
+ "finding": "SECOND_REVIEW.md §17 (contribution B)",
+ "definitions": "research/second_review_definitions.md (р)",
+ "searches": {
+  "exact": "(а) context.find(answer): the first exact occurrence (RuTransform, TAPE)",
+  "nocase": "(б) the first occurrence regardless of case (close to is_legal of TextFlint)"
+ },
+ "files": 125,
+ "not_qa_handoff": 9,
+ "skipped": "outputs/nir4/review2/",
+ "scope": [
+  "main_experiment",
+  "nir2_s2",
+  "nir3_states",
+  "nir4_states"
+ ],
+ "all": {
+  "records": 25246,
+  "tests": 24365,
+  "annotations": 24365,
+  "exact": {
+   "test": {
+    "matched": 19758,
+    "other_occurrence": 618,
+    "not_found": 3989
+   },
+   "source": {
+    "matched": 23864,
+    "other_occurrence": 501,
+    "not_found": 0
+   },
+   "source_to_test": {
+    "matched->matched": 19758,
+    "matched->not_found": 3989,
+    "matched->other_occurrence": 117,
+    "other_occurrence->other_occurrence": 501
+   },
+   "wrong": 4607,
+   "wrong_share": 0.1891,
+   "tests_wrong": 4607,
+   "tests_wrong_share": 0.1891,
+   "introduced": 4106,
+   "introduced_share": 0.1685,
+   "tests_introduced": 4106,
+   "tests_introduced_share": 0.1685,
+   "source_not_matched": 501
+  },
+  "nocase": {
+   "test": {
+    "matched": 23816,
+    "other_occurrence": 549,
+    "not_found": 0
+   },
+   "source": {
+    "matched": 23816,
+    "other_occurrence": 549,
+    "not_found": 0
+   },
+   "source_to_test": {
+    "matched->matched": 23816,
+    "other_occurrence->other_occurrence": 549
+   },
+   "wrong": 549,
+   "wrong_share": 0.0225,
+   "tests_wrong": 549,
+   "tests_wrong_share": 0.0225,
+   "introduced": 0,
+   "introduced_share": 0.0,
+   "tests_introduced": 0,
+   "tests_introduced_share": 0.0,
+   "source_not_matched": 549
+  },
+  "by": {
+   "case_changed": {
+    "false": {
+     "annotations": 20253,
+     "exact": {
+      "matched": 19758,
+      "other_occurrence": 495,
+      "not_found": 0,
+      "wrong_share": 0.0244
+     },
+     "nocase": {
+      "matched": 19751,
+      "other_occurrence": 502,
+      "not_found": 0,
+      "wrong_share": 0.0248
+     }
+    },
+    "true": {
+     "annotations": 4112,
+     "exact": {
+      "matched": 0,
+      "other_occurrence": 123,
+      "not_found": 3989,
+      "wrong_share": 1.0
+     },
+     "nocase": {
+      "matched": 4065,
+      "other_occurrence": 47,
+      "not_found": 0,
+      "wrong_share": 0.0114
+     }
+    }
+   },
+   "category": {
+    "main_experiment": {
+     "annotations": 1586,
+     "exact": {
+      "matched": 1327,
+      "other_occurrence": 26,
+      "not_found": 233,
+      "wrong_share": 0.1633
+     },
+     "nocase": {
+      "matched": 1562,
+      "other_occurrence": 24,
+      "not_found": 0,
+      "wrong_share": 0.0151
+     }
+    },
+    "nir2_s2": {
+     "annotations": 5071,
+     "exact": {
+      "matched": 3926,
+      "other_occurrence": 71,
+      "not_found": 1074,
+      "wrong_share": 0.2258
+     },
+     "nocase": {
+      "matched": 5003,
+      "other_occurrence": 68,
+      "not_found": 0,
+      "wrong_share": 0.0134
+     }
+    },
+    "nir3_states": {
+     "annotations": 17657,
+     "exact": {
+      "matched": 14466,
+      "other_occurrence": 521,
+      "not_found": 2670,
+      "wrong_share": 0.1807
+     },
+     "nocase": {
+      "matched": 17200,
+      "other_occurrence": 457,
+      "not_found": 0,
+      "wrong_share": 0.0259
+     }
+    },
+    "nir4_states": {
+     "annotations": 51,
+     "exact": {
+      "matched": 39,
+      "other_occurrence": 0,
+      "not_found": 12,
+      "wrong_share": 0.2353
+     },
+     "nocase": {
+      "matched": 51,
+      "other_occurrence": 0,
+      "not_found": 0,
+      "wrong_share": 0.0
+     }
+    }
+   },
+   "corpus": {
+    "main_experiment/sberquad": {
+     "annotations": 1105,
+     "exact": {
+      "matched": 869,
+      "other_occurrence": 18,
+      "not_found": 218,
+      "wrong_share": 0.2136
+     },
+     "nocase": {
+      "matched": 1089,
+      "other_occurrence": 16,
+      "not_found": 0,
+      "wrong_share": 0.0145
+     }
+    },
+    "main_experiment/xquad": {
+     "annotations": 481,
+     "exact": {
+      "matched": 458,
+      "other_occurrence": 8,
+      "not_found": 15,
+      "wrong_share": 0.0478
+     },
+     "nocase": {
+      "matched": 473,
+      "other_occurrence": 8,
+      "not_found": 0,
+      "wrong_share": 0.0166
+     }
+    },
+    "sberquad_train_free": {
+     "annotations": 15589,
+     "exact": {
+      "matched": 12508,
+      "other_occurrence": 326,
+      "not_found": 2755,
+      "wrong_share": 0.1976
+     },
+     "nocase": {
+      "matched": 15293,
+      "other_occurrence": 296,
+      "not_found": 0,
+      "wrong_share": 0.019
+     }
+    },
+    "sberquad_val_dev": {
+     "annotations": 18,
+     "exact": {
+      "matched": 17,
+      "other_occurrence": 0,
+      "not_found": 1,
+      "wrong_share": 0.0556
+     },
+     "nocase": {
+      "matched": 18,
+      "other_occurrence": 0,
+      "not_found": 0,
+      "wrong_share": 0.0
+     }
+    },
+    "sberquad_val_eval": {
+     "annotations": 4332,
+     "exact": {
+      "matched": 3321,
+      "other_occurrence": 137,
+      "not_found": 874,
+      "wrong_share": 0.2334
+     },
+     "nocase": {
+      "matched": 4196,
+      "other_occurrence": 136,
+      "not_found": 0,
+      "wrong_share": 0.0314
+     }
+    },
+    "xquad_ru": {
+     "annotations": 2840,
+     "exact": {
+      "matched": 2585,
+      "other_occurrence": 129,
+      "not_found": 126,
+      "wrong_share": 0.0898
+     },
+     "nocase": {
+      "matched": 2747,
+      "other_occurrence": 93,
+      "not_found": 0,
+      "wrong_share": 0.0327
+     }
+    }
+   },
+   "family": {
+    "adverbial_clause_swap": {
+     "annotations": 14,
+     "exact": {
+      "matched": 10,
+      "other_occurrence": 0,
+      "not_found": 4,
+      "wrong_share": 0.2857
+     },
+     "nocase": {
+      "matched": 14,
+      "other_occurrence": 0,
+      "not_found": 0,
+      "wrong_share": 0.0
+     }
+    },
+    "argument_group_move": {
+     "annotations": 2867,
+     "exact": {
+      "matched": 2317,
+      "other_occurrence": 47,
+      "not_found": 503,
+      "wrong_share": 0.1918
+     },
+     "nocase": {
+      "matched": 2826,
+      "other_occurrence": 41,
+      "not_found": 0,
+      "wrong_share": 0.0143
+     }
+    },
+    "chain_depth_1": {
+     "annotations": 859,
+     "exact": {
+      "matched": 739,
+      "other_occurrence": 27,
+      "not_found": 93,
+      "wrong_share": 0.1397
+     },
+     "nocase": {
+      "matched": 836,
+      "other_occurrence": 23,
+      "not_found": 0,
+      "wrong_share": 0.0268
+     }
+    },
+    "chain_depth_2": {
+     "annotations": 4143,
+     "exact": {
+      "matched": 3373,
+      "other_occurrence": 115,
+      "not_found": 655,
+      "wrong_share": 0.1859
+     },
+     "nocase": {
+      "matched": 4045,
+      "other_occurrence": 98,
+      "not_found": 0,
+      "wrong_share": 0.0237
+     }
+    },
+    "chain_depth_3": {
+     "annotations": 6989,
+     "exact": {
+      "matched": 5713,
+      "other_occurrence": 207,
+      "not_found": 1069,
+      "wrong_share": 0.1826
+     },
+     "nocase": {
+      "matched": 6807,
+      "other_occurrence": 182,
+      "not_found": 0,
+      "wrong_share": 0.026
+     }
+    },
+    "chain_depth_4": {
+     "annotations": 5717,
+     "exact": {
+      "matched": 4680,
+      "other_occurrence": 172,
+      "not_found": 865,
+      "wrong_share": 0.1814
+     },
+     "nocase": {
+      "matched": 5563,
+      "other_occurrence": 154,
+      "not_found": 0,
+      "wrong_share": 0.0269
+     }
+    },
+    "place_group_move": {
+     "annotations": 762,
+     "exact": {
+      "matched": 667,
+      "other_occurrence": 13,
+      "not_found": 82,
+      "wrong_share": 0.1247
+     },
+     "nocase": {
+      "matched": 749,
+      "other_occurrence": 13,
+      "not_found": 0,
+      "wrong_share": 0.0171
+     }
+    },
+    "source_group_move": {
+     "annotations": 7,
+     "exact": {
+      "matched": 6,
+      "other_occurrence": 0,
+      "not_found": 1,
+      "wrong_share": 0.1429
+     },
+     "nocase": {
+      "matched": 7,
+      "other_occurrence": 0,
+      "not_found": 0,
+      "wrong_share": 0.0
+     }
+    },
+    "time_group_move": {
+     "annotations": 3007,
+     "exact": {
+      "matched": 2253,
+      "other_occurrence": 37,
+      "not_found": 717,
+      "wrong_share": 0.2507
+     },
+     "nocase": {
+      "matched": 2969,
+      "other_occurrence": 38,
+      "not_found": 0,
+      "wrong_share": 0.0126
+     }
+    }
+   },
+   "length": {
+    "1": {
+     "annotations": 5220,
+     "exact": {
+      "matched": 4515,
+      "other_occurrence": 453,
+      "not_found": 252,
+      "wrong_share": 0.1351
+     },
+     "nocase": {
+      "matched": 4790,
+      "other_occurrence": 430,
+      "not_found": 0,
+      "wrong_share": 0.0824
+     }
+    },
+    "2": {
+     "annotations": 5340,
+     "exact": {
+      "matched": 4602,
+      "other_occurrence": 84,
+      "not_found": 654,
+      "wrong_share": 0.1382
+     },
+     "nocase": {
+      "matched": 5308,
+      "other_occurrence": 32,
+      "not_found": 0,
+      "wrong_share": 0.006
+     }
+    },
+    "3": {
+     "annotations": 6388,
+     "exact": {
+      "matched": 4016,
+      "other_occurrence": 80,
+      "not_found": 2292,
+      "wrong_share": 0.3713
+     },
+     "nocase": {
+      "matched": 6302,
+      "other_occurrence": 86,
+      "not_found": 0,
+      "wrong_share": 0.0135
+     }
+    },
+    "4-5": {
+     "annotations": 5163,
+     "exact": {
+      "matched": 4538,
+      "other_occurrence": 1,
+      "not_found": 624,
+      "wrong_share": 0.1211
+     },
+     "nocase": {
+      "matched": 5162,
+      "other_occurrence": 1,
+      "not_found": 0,
+      "wrong_share": 0.0002
+     }
+    },
+    "6+": {
+     "annotations": 2254,
+     "exact": {
+      "matched": 2087,
+      "other_occurrence": 0,
+      "not_found": 167,
+      "wrong_share": 0.0741
+     },
+     "nocase": {
+      "matched": 2254,
+      "other_occurrence": 0,
+      "not_found": 0,
+      "wrong_share": 0.0
+     }
+    }
+   },
+   "mode": {
+    "R1": {
+     "annotations": 9924,
+     "exact": {
+      "matched": 8038,
+      "other_occurrence": 312,
+      "not_found": 1574,
+      "wrong_share": 0.19
+     },
+     "nocase": {
+      "matched": 9635,
+      "other_occurrence": 289,
+      "not_found": 0,
+      "wrong_share": 0.0291
+     }
+    },
+    "R2": {
+     "annotations": 7784,
+     "exact": {
+      "matched": 6467,
+      "other_occurrence": 209,
+      "not_found": 1108,
+      "wrong_share": 0.1692
+     },
+     "nocase": {
+      "matched": 7616,
+      "other_occurrence": 168,
+      "not_found": 0,
+      "wrong_share": 0.0216
+     }
+    }
+   },
+   "occurrences": {
+    "0": {
+     "annotations": 3989,
+     "exact": {
+      "matched": 0,
+      "other_occurrence": 0,
+      "not_found": 3989,
+      "wrong_share": 1.0
+     },
+     "nocase": {
+      "matched": 3982,
+      "other_occurrence": 7,
+      "not_found": 0,
+      "wrong_share": 0.0018
+     }
+    },
+    "1": {
+     "annotations": 18707,
+     "exact": {
+      "matched": 18591,
+      "other_occurrence": 116,
+      "not_found": 0,
+      "wrong_share": 0.0062
+     },
+     "nocase": {
+      "matched": 18663,
+      "other_occurrence": 44,
+      "not_found": 0,
+      "wrong_share": 0.0024
+     }
+    },
+    "2": {
+     "annotations": 1087,
+     "exact": {
+      "matched": 870,
+      "other_occurrence": 217,
+      "not_found": 0,
+      "wrong_share": 0.1996
+     },
+     "nocase": {
+      "matched": 873,
+      "other_occurrence": 214,
+      "not_found": 0,
+      "wrong_share": 0.1969
+     }
+    },
+    "3+": {
+     "annotations": 582,
+     "exact": {
+      "matched": 297,
+      "other_occurrence": 285,
+      "not_found": 0,
+      "wrong_share": 0.4897
+     },
+     "nocase": {
+      "matched": 298,
+      "other_occurrence": 284,
+      "not_found": 0,
+      "wrong_share": 0.488
+     }
+    }
+   }
+  }
+ },
+ "categories": {
+  "main_experiment": {
+   "records": 6004,
+   "tests": 1586,
+   "annotations": 1586,
+   "exact": {
+    "test": {
+     "matched": 1327,
+     "other_occurrence": 26,
+     "not_found": 233
+    },
+    "source": {
+     "matched": 1563,
+     "other_occurrence": 23,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 1327,
+     "matched->not_found": 233,
+     "matched->other_occurrence": 3,
+     "other_occurrence->other_occurrence": 23
+    },
+    "wrong": 259,
+    "wrong_share": 0.1633,
+    "tests_wrong": 259,
+    "tests_wrong_share": 0.1633,
+    "introduced": 236,
+    "introduced_share": 0.1488,
+    "tests_introduced": 236,
+    "tests_introduced_share": 0.1488,
+    "source_not_matched": 23
+   },
+   "nocase": {
+    "test": {
+     "matched": 1562,
+     "other_occurrence": 24,
+     "not_found": 0
+    },
+    "source": {
+     "matched": 1562,
+     "other_occurrence": 24,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 1562,
+     "other_occurrence->other_occurrence": 24
+    },
+    "wrong": 24,
+    "wrong_share": 0.0151,
+    "tests_wrong": 24,
+    "tests_wrong_share": 0.0151,
+    "introduced": 0,
+    "introduced_share": 0.0,
+    "tests_introduced": 0,
+    "tests_introduced_share": 0.0,
+    "source_not_matched": 24
+   },
+   "by": {
+    "case_changed": {
+     "false": {
+      "annotations": 1346,
+      "exact": {
+       "matched": 1327,
+       "other_occurrence": 19,
+       "not_found": 0,
+       "wrong_share": 0.0141
+      },
+      "nocase": {
+       "matched": 1327,
+       "other_occurrence": 19,
+       "not_found": 0,
+       "wrong_share": 0.0141
+      }
+     },
+     "true": {
+      "annotations": 240,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 7,
+       "not_found": 233,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 235,
+       "other_occurrence": 5,
+       "not_found": 0,
+       "wrong_share": 0.0208
+      }
+     }
+    },
+    "corpus": {
+     "main_experiment/sberquad": {
+      "annotations": 1105,
+      "exact": {
+       "matched": 869,
+       "other_occurrence": 18,
+       "not_found": 218,
+       "wrong_share": 0.2136
+      },
+      "nocase": {
+       "matched": 1089,
+       "other_occurrence": 16,
+       "not_found": 0,
+       "wrong_share": 0.0145
+      }
+     },
+     "main_experiment/xquad": {
+      "annotations": 481,
+      "exact": {
+       "matched": 458,
+       "other_occurrence": 8,
+       "not_found": 15,
+       "wrong_share": 0.0478
+      },
+      "nocase": {
+       "matched": 473,
+       "other_occurrence": 8,
+       "not_found": 0,
+       "wrong_share": 0.0166
+      }
+     }
+    },
+    "family": {
+     "adverbial_clause_swap": {
+      "annotations": 7,
+      "exact": {
+       "matched": 5,
+       "other_occurrence": 0,
+       "not_found": 2,
+       "wrong_share": 0.2857
+      },
+      "nocase": {
+       "matched": 7,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "argument_group_move": {
+      "annotations": 737,
+      "exact": {
+       "matched": 598,
+       "other_occurrence": 13,
+       "not_found": 126,
+       "wrong_share": 0.1886
+      },
+      "nocase": {
+       "matched": 725,
+       "other_occurrence": 12,
+       "not_found": 0,
+       "wrong_share": 0.0163
+      }
+     },
+     "place_group_move": {
+      "annotations": 170,
+      "exact": {
+       "matched": 162,
+       "other_occurrence": 1,
+       "not_found": 7,
+       "wrong_share": 0.0471
+      },
+      "nocase": {
+       "matched": 169,
+       "other_occurrence": 1,
+       "not_found": 0,
+       "wrong_share": 0.0059
+      }
+     },
+     "source_group_move": {
+      "annotations": 2,
+      "exact": {
+       "matched": 2,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      },
+      "nocase": {
+       "matched": 2,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "time_group_move": {
+      "annotations": 670,
+      "exact": {
+       "matched": 560,
+       "other_occurrence": 12,
+       "not_found": 98,
+       "wrong_share": 0.1642
+      },
+      "nocase": {
+       "matched": 659,
+       "other_occurrence": 11,
+       "not_found": 0,
+       "wrong_share": 0.0164
+      }
+     }
+    },
+    "length": {
+     "1": {
+      "annotations": 367,
+      "exact": {
+       "matched": 341,
+       "other_occurrence": 15,
+       "not_found": 11,
+       "wrong_share": 0.0708
+      },
+      "nocase": {
+       "matched": 353,
+       "other_occurrence": 14,
+       "not_found": 0,
+       "wrong_share": 0.0381
+      }
+     },
+     "2": {
+      "annotations": 400,
+      "exact": {
+       "matched": 355,
+       "other_occurrence": 7,
+       "not_found": 38,
+       "wrong_share": 0.1125
+      },
+      "nocase": {
+       "matched": 394,
+       "other_occurrence": 6,
+       "not_found": 0,
+       "wrong_share": 0.015
+      }
+     },
+     "3": {
+      "annotations": 423,
+      "exact": {
+       "matched": 284,
+       "other_occurrence": 4,
+       "not_found": 135,
+       "wrong_share": 0.3286
+      },
+      "nocase": {
+       "matched": 419,
+       "other_occurrence": 4,
+       "not_found": 0,
+       "wrong_share": 0.0095
+      }
+     },
+     "4-5": {
+      "annotations": 291,
+      "exact": {
+       "matched": 252,
+       "other_occurrence": 0,
+       "not_found": 39,
+       "wrong_share": 0.134
+      },
+      "nocase": {
+       "matched": 291,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "6+": {
+      "annotations": 105,
+      "exact": {
+       "matched": 95,
+       "other_occurrence": 0,
+       "not_found": 10,
+       "wrong_share": 0.0952
+      },
+      "nocase": {
+       "matched": 105,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    },
+    "occurrences": {
+     "0": {
+      "annotations": 233,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 0,
+       "not_found": 233,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 232,
+       "other_occurrence": 1,
+       "not_found": 0,
+       "wrong_share": 0.0043
+      }
+     },
+     "1": {
+      "annotations": 1271,
+      "exact": {
+       "matched": 1265,
+       "other_occurrence": 6,
+       "not_found": 0,
+       "wrong_share": 0.0047
+      },
+      "nocase": {
+       "matched": 1267,
+       "other_occurrence": 4,
+       "not_found": 0,
+       "wrong_share": 0.0031
+      }
+     },
+     "2": {
+      "annotations": 63,
+      "exact": {
+       "matched": 47,
+       "other_occurrence": 16,
+       "not_found": 0,
+       "wrong_share": 0.254
+      },
+      "nocase": {
+       "matched": 47,
+       "other_occurrence": 16,
+       "not_found": 0,
+       "wrong_share": 0.254
+      }
+     },
+     "3+": {
+      "annotations": 19,
+      "exact": {
+       "matched": 15,
+       "other_occurrence": 4,
+       "not_found": 0,
+       "wrong_share": 0.2105
+      },
+      "nocase": {
+       "matched": 16,
+       "other_occurrence": 3,
+       "not_found": 0,
+       "wrong_share": 0.1579
+      }
+     }
+    }
+   }
+  },
+  "nir2_s2": {
+   "records": 5501,
+   "tests": 5501,
+   "annotations": 5501,
+   "exact": {
+    "test": {
+     "matched": 4342,
+     "other_occurrence": 78,
+     "not_found": 1081
+    },
+    "source": {
+     "matched": 5437,
+     "other_occurrence": 64,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 4342,
+     "matched->not_found": 1081,
+     "matched->other_occurrence": 14,
+     "other_occurrence->other_occurrence": 64
+    },
+    "wrong": 1159,
+    "wrong_share": 0.2107,
+    "tests_wrong": 1159,
+    "tests_wrong_share": 0.2107,
+    "introduced": 1095,
+    "introduced_share": 0.1991,
+    "tests_introduced": 1095,
+    "tests_introduced_share": 0.1991,
+    "source_not_matched": 64
+   },
+   "nocase": {
+    "test": {
+     "matched": 5426,
+     "other_occurrence": 75,
+     "not_found": 0
+    },
+    "source": {
+     "matched": 5426,
+     "other_occurrence": 75,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 5426,
+     "other_occurrence->other_occurrence": 75
+    },
+    "wrong": 75,
+    "wrong_share": 0.0136,
+    "tests_wrong": 75,
+    "tests_wrong_share": 0.0136,
+    "introduced": 0,
+    "introduced_share": 0.0,
+    "tests_introduced": 0,
+    "tests_introduced_share": 0.0,
+    "source_not_matched": 75
+   },
+   "by": {
+    "case_changed": {
+     "false": {
+      "annotations": 4399,
+      "exact": {
+       "matched": 4342,
+       "other_occurrence": 57,
+       "not_found": 0,
+       "wrong_share": 0.013
+      },
+      "nocase": {
+       "matched": 4337,
+       "other_occurrence": 62,
+       "not_found": 0,
+       "wrong_share": 0.0141
+      }
+     },
+     "true": {
+      "annotations": 1102,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 21,
+       "not_found": 1081,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 1089,
+       "other_occurrence": 13,
+       "not_found": 0,
+       "wrong_share": 0.0118
+      }
+     }
+    },
+    "corpus": {
+     "sberquad_train_free": {
+      "annotations": 4391,
+      "exact": {
+       "matched": 3410,
+       "other_occurrence": 57,
+       "not_found": 924,
+       "wrong_share": 0.2234
+      },
+      "nocase": {
+       "matched": 4336,
+       "other_occurrence": 55,
+       "not_found": 0,
+       "wrong_share": 0.0125
+      }
+     },
+     "sberquad_val_eval": {
+      "annotations": 680,
+      "exact": {
+       "matched": 516,
+       "other_occurrence": 14,
+       "not_found": 150,
+       "wrong_share": 0.2412
+      },
+      "nocase": {
+       "matched": 667,
+       "other_occurrence": 13,
+       "not_found": 0,
+       "wrong_share": 0.0191
+      }
+     },
+     "xquad_ru": {
+      "annotations": 430,
+      "exact": {
+       "matched": 416,
+       "other_occurrence": 7,
+       "not_found": 7,
+       "wrong_share": 0.0326
+      },
+      "nocase": {
+       "matched": 423,
+       "other_occurrence": 7,
+       "not_found": 0,
+       "wrong_share": 0.0163
+      }
+     }
+    },
+    "family": {
+     "adverbial_clause_swap": {
+      "annotations": 8,
+      "exact": {
+       "matched": 6,
+       "other_occurrence": 0,
+       "not_found": 2,
+       "wrong_share": 0.25
+      },
+      "nocase": {
+       "matched": 8,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "argument_group_move": {
+      "annotations": 2320,
+      "exact": {
+       "matched": 1900,
+       "other_occurrence": 36,
+       "not_found": 384,
+       "wrong_share": 0.181
+      },
+      "nocase": {
+       "matched": 2289,
+       "other_occurrence": 31,
+       "not_found": 0,
+       "wrong_share": 0.0134
+      }
+     },
+     "place_group_move": {
+      "annotations": 632,
+      "exact": {
+       "matched": 545,
+       "other_occurrence": 12,
+       "not_found": 75,
+       "wrong_share": 0.1377
+      },
+      "nocase": {
+       "matched": 620,
+       "other_occurrence": 12,
+       "not_found": 0,
+       "wrong_share": 0.019
+      }
+     },
+     "source_group_move": {
+      "annotations": 5,
+      "exact": {
+       "matched": 4,
+       "other_occurrence": 0,
+       "not_found": 1,
+       "wrong_share": 0.2
+      },
+      "nocase": {
+       "matched": 5,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "time_group_move": {
+      "annotations": 2536,
+      "exact": {
+       "matched": 1887,
+       "other_occurrence": 30,
+       "not_found": 619,
+       "wrong_share": 0.2559
+      },
+      "nocase": {
+       "matched": 2504,
+       "other_occurrence": 32,
+       "not_found": 0,
+       "wrong_share": 0.0126
+      }
+     }
+    },
+    "length": {
+     "1": {
+      "annotations": 927,
+      "exact": {
+       "matched": 850,
+       "other_occurrence": 48,
+       "not_found": 29,
+       "wrong_share": 0.0831
+      },
+      "nocase": {
+       "matched": 884,
+       "other_occurrence": 43,
+       "not_found": 0,
+       "wrong_share": 0.0464
+      }
+     },
+     "2": {
+      "annotations": 1339,
+      "exact": {
+       "matched": 1061,
+       "other_occurrence": 25,
+       "not_found": 253,
+       "wrong_share": 0.2076
+      },
+      "nocase": {
+       "matched": 1318,
+       "other_occurrence": 21,
+       "not_found": 0,
+       "wrong_share": 0.0157
+      }
+     },
+     "3": {
+      "annotations": 1605,
+      "exact": {
+       "matched": 1006,
+       "other_occurrence": 4,
+       "not_found": 595,
+       "wrong_share": 0.3732
+      },
+      "nocase": {
+       "matched": 1595,
+       "other_occurrence": 10,
+       "not_found": 0,
+       "wrong_share": 0.0062
+      }
+     },
+     "4-5": {
+      "annotations": 1141,
+      "exact": {
+       "matched": 974,
+       "other_occurrence": 1,
+       "not_found": 166,
+       "wrong_share": 0.1464
+      },
+      "nocase": {
+       "matched": 1140,
+       "other_occurrence": 1,
+       "not_found": 0,
+       "wrong_share": 0.0009
+      }
+     },
+     "6+": {
+      "annotations": 489,
+      "exact": {
+       "matched": 451,
+       "other_occurrence": 0,
+       "not_found": 38,
+       "wrong_share": 0.0777
+      },
+      "nocase": {
+       "matched": 489,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    },
+    "occurrences": {
+     "0": {
+      "annotations": 1081,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 0,
+       "not_found": 1081,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 1075,
+       "other_occurrence": 6,
+       "not_found": 0,
+       "wrong_share": 0.0056
+      }
+     },
+     "1": {
+      "annotations": 4166,
+      "exact": {
+       "matched": 4147,
+       "other_occurrence": 19,
+       "not_found": 0,
+       "wrong_share": 0.0046
+      },
+      "nocase": {
+       "matched": 4154,
+       "other_occurrence": 12,
+       "not_found": 0,
+       "wrong_share": 0.0029
+      }
+     },
+     "2": {
+      "annotations": 183,
+      "exact": {
+       "matched": 136,
+       "other_occurrence": 47,
+       "not_found": 0,
+       "wrong_share": 0.2568
+      },
+      "nocase": {
+       "matched": 138,
+       "other_occurrence": 45,
+       "not_found": 0,
+       "wrong_share": 0.2459
+      }
+     },
+     "3+": {
+      "annotations": 71,
+      "exact": {
+       "matched": 59,
+       "other_occurrence": 12,
+       "not_found": 0,
+       "wrong_share": 0.169
+      },
+      "nocase": {
+       "matched": 59,
+       "other_occurrence": 12,
+       "not_found": 0,
+       "wrong_share": 0.169
+      }
+     }
+    }
+   }
+  },
+  "nir3_states": {
+   "records": 48347,
+   "tests": 17996,
+   "annotations": 17996,
+   "exact": {
+    "test": {
+     "matched": 14704,
+     "other_occurrence": 525,
+     "not_found": 2767
+    },
+    "source": {
+     "matched": 17574,
+     "other_occurrence": 422,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 14704,
+     "matched->not_found": 2767,
+     "matched->other_occurrence": 103,
+     "other_occurrence->other_occurrence": 422
+    },
+    "wrong": 3292,
+    "wrong_share": 0.1829,
+    "tests_wrong": 3292,
+    "tests_wrong_share": 0.1829,
+    "introduced": 2870,
+    "introduced_share": 0.1595,
+    "tests_introduced": 2870,
+    "tests_introduced_share": 0.1595,
+    "source_not_matched": 422
+   },
+   "nocase": {
+    "test": {
+     "matched": 17538,
+     "other_occurrence": 458,
+     "not_found": 0
+    },
+    "source": {
+     "matched": 17538,
+     "other_occurrence": 458,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 17538,
+     "other_occurrence->other_occurrence": 458
+    },
+    "wrong": 458,
+    "wrong_share": 0.0255,
+    "tests_wrong": 458,
+    "tests_wrong_share": 0.0255,
+    "introduced": 0,
+    "introduced_share": 0.0,
+    "tests_introduced": 0,
+    "tests_introduced_share": 0.0,
+    "source_not_matched": 458
+   },
+   "by": {
+    "case_changed": {
+     "false": {
+      "annotations": 15131,
+      "exact": {
+       "matched": 14704,
+       "other_occurrence": 427,
+       "not_found": 0,
+       "wrong_share": 0.0282
+      },
+      "nocase": {
+       "matched": 14702,
+       "other_occurrence": 429,
+       "not_found": 0,
+       "wrong_share": 0.0284
+      }
+     },
+     "true": {
+      "annotations": 2865,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 98,
+       "not_found": 2767,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 2836,
+       "other_occurrence": 29,
+       "not_found": 0,
+       "wrong_share": 0.0101
+      }
+     }
+    },
+    "corpus": {
+     "sberquad_train_free": {
+      "annotations": 11409,
+      "exact": {
+       "matched": 9244,
+       "other_occurrence": 273,
+       "not_found": 1892,
+       "wrong_share": 0.1898
+      },
+      "nocase": {
+       "matched": 11167,
+       "other_occurrence": 242,
+       "not_found": 0,
+       "wrong_share": 0.0212
+      }
+     },
+     "sberquad_val_dev": {
+      "annotations": 18,
+      "exact": {
+       "matched": 17,
+       "other_occurrence": 0,
+       "not_found": 1,
+       "wrong_share": 0.0556
+      },
+      "nocase": {
+       "matched": 18,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "sberquad_val_eval": {
+      "annotations": 3704,
+      "exact": {
+       "matched": 2840,
+       "other_occurrence": 123,
+       "not_found": 741,
+       "wrong_share": 0.2333
+      },
+      "nocase": {
+       "matched": 3581,
+       "other_occurrence": 123,
+       "not_found": 0,
+       "wrong_share": 0.0332
+      }
+     },
+     "xquad_ru": {
+      "annotations": 2865,
+      "exact": {
+       "matched": 2603,
+       "other_occurrence": 129,
+       "not_found": 133,
+       "wrong_share": 0.0914
+      },
+      "nocase": {
+       "matched": 2772,
+       "other_occurrence": 93,
+       "not_found": 0,
+       "wrong_share": 0.0325
+      }
+     }
+    },
+    "family": {
+     "chain_depth_1": {
+      "annotations": 1183,
+      "exact": {
+       "matched": 962,
+       "other_occurrence": 31,
+       "not_found": 190,
+       "wrong_share": 0.1868
+      },
+      "nocase": {
+       "matched": 1159,
+       "other_occurrence": 24,
+       "not_found": 0,
+       "wrong_share": 0.0203
+      }
+     },
+     "chain_depth_2": {
+      "annotations": 4115,
+      "exact": {
+       "matched": 3355,
+       "other_occurrence": 115,
+       "not_found": 645,
+       "wrong_share": 0.1847
+      },
+      "nocase": {
+       "matched": 4017,
+       "other_occurrence": 98,
+       "not_found": 0,
+       "wrong_share": 0.0238
+      }
+     },
+     "chain_depth_3": {
+      "annotations": 6981,
+      "exact": {
+       "matched": 5707,
+       "other_occurrence": 207,
+       "not_found": 1067,
+       "wrong_share": 0.1825
+      },
+      "nocase": {
+       "matched": 6799,
+       "other_occurrence": 182,
+       "not_found": 0,
+       "wrong_share": 0.0261
+      }
+     },
+     "chain_depth_4": {
+      "annotations": 5717,
+      "exact": {
+       "matched": 4680,
+       "other_occurrence": 172,
+       "not_found": 865,
+       "wrong_share": 0.1814
+      },
+      "nocase": {
+       "matched": 5563,
+       "other_occurrence": 154,
+       "not_found": 0,
+       "wrong_share": 0.0269
+      }
+     }
+    },
+    "length": {
+     "1": {
+      "annotations": 4152,
+      "exact": {
+       "matched": 3529,
+       "other_occurrence": 399,
+       "not_found": 224,
+       "wrong_share": 0.15
+      },
+      "nocase": {
+       "matched": 3773,
+       "other_occurrence": 379,
+       "not_found": 0,
+       "wrong_share": 0.0913
+      }
+     },
+     "2": {
+      "annotations": 3766,
+      "exact": {
+       "matched": 3334,
+       "other_occurrence": 53,
+       "not_found": 379,
+       "wrong_share": 0.1147
+      },
+      "nocase": {
+       "matched": 3760,
+       "other_occurrence": 6,
+       "not_found": 0,
+       "wrong_share": 0.0016
+      }
+     },
+     "3": {
+      "annotations": 4510,
+      "exact": {
+       "matched": 2827,
+       "other_occurrence": 73,
+       "not_found": 1610,
+       "wrong_share": 0.3732
+      },
+      "nocase": {
+       "matched": 4437,
+       "other_occurrence": 73,
+       "not_found": 0,
+       "wrong_share": 0.0162
+      }
+     },
+     "4-5": {
+      "annotations": 3852,
+      "exact": {
+       "matched": 3421,
+       "other_occurrence": 0,
+       "not_found": 431,
+       "wrong_share": 0.1119
+      },
+      "nocase": {
+       "matched": 3852,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "6+": {
+      "annotations": 1716,
+      "exact": {
+       "matched": 1593,
+       "other_occurrence": 0,
+       "not_found": 123,
+       "wrong_share": 0.0717
+      },
+      "nocase": {
+       "matched": 1716,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    },
+    "mode": {
+     "R1": {
+      "annotations": 10212,
+      "exact": {
+       "matched": 8237,
+       "other_occurrence": 316,
+       "not_found": 1659,
+       "wrong_share": 0.1934
+      },
+      "nocase": {
+       "matched": 9922,
+       "other_occurrence": 290,
+       "not_found": 0,
+       "wrong_share": 0.0284
+      }
+     },
+     "R2": {
+      "annotations": 7784,
+      "exact": {
+       "matched": 6467,
+       "other_occurrence": 209,
+       "not_found": 1108,
+       "wrong_share": 0.1692
+      },
+      "nocase": {
+       "matched": 7616,
+       "other_occurrence": 168,
+       "not_found": 0,
+       "wrong_share": 0.0216
+      }
+     }
+    },
+    "occurrences": {
+     "0": {
+      "annotations": 2767,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 0,
+       "not_found": 2767,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 2767,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "1": {
+      "annotations": 13859,
+      "exact": {
+       "matched": 13766,
+       "other_occurrence": 93,
+       "not_found": 0,
+       "wrong_share": 0.0067
+      },
+      "nocase": {
+       "matched": 13831,
+       "other_occurrence": 28,
+       "not_found": 0,
+       "wrong_share": 0.002
+      }
+     },
+     "2": {
+      "annotations": 867,
+      "exact": {
+       "matched": 705,
+       "other_occurrence": 162,
+       "not_found": 0,
+       "wrong_share": 0.1869
+      },
+      "nocase": {
+       "matched": 707,
+       "other_occurrence": 160,
+       "not_found": 0,
+       "wrong_share": 0.1845
+      }
+     },
+     "3+": {
+      "annotations": 503,
+      "exact": {
+       "matched": 233,
+       "other_occurrence": 270,
+       "not_found": 0,
+       "wrong_share": 0.5368
+      },
+      "nocase": {
+       "matched": 233,
+       "other_occurrence": 270,
+       "not_found": 0,
+       "wrong_share": 0.5368
+      }
+     }
+    }
+   }
+  },
+  "nir4_states": {
+   "records": 664,
+   "tests": 163,
+   "annotations": 163,
+   "exact": {
+    "test": {
+     "matched": 132,
+     "other_occurrence": 0,
+     "not_found": 31
+    },
+    "source": {
+     "matched": 163,
+     "other_occurrence": 0,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 132,
+     "matched->not_found": 31
+    },
+    "wrong": 31,
+    "wrong_share": 0.1902,
+    "tests_wrong": 31,
+    "tests_wrong_share": 0.1902,
+    "introduced": 31,
+    "introduced_share": 0.1902,
+    "tests_introduced": 31,
+    "tests_introduced_share": 0.1902,
+    "source_not_matched": 0
+   },
+   "nocase": {
+    "test": {
+     "matched": 163,
+     "other_occurrence": 0,
+     "not_found": 0
+    },
+    "source": {
+     "matched": 163,
+     "other_occurrence": 0,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 163
+    },
+    "wrong": 0,
+    "wrong_share": 0.0,
+    "tests_wrong": 0,
+    "tests_wrong_share": 0.0,
+    "introduced": 0,
+    "introduced_share": 0.0,
+    "tests_introduced": 0,
+    "tests_introduced_share": 0.0,
+    "source_not_matched": 0
+   },
+   "by": {
+    "case_changed": {
+     "false": {
+      "annotations": 132,
+      "exact": {
+       "matched": 132,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      },
+      "nocase": {
+       "matched": 132,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "true": {
+      "annotations": 31,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 0,
+       "not_found": 31,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 31,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    },
+    "corpus": {
+     "sberquad_val_eval": {
+      "annotations": 111,
+      "exact": {
+       "matched": 84,
+       "other_occurrence": 0,
+       "not_found": 27,
+       "wrong_share": 0.2432
+      },
+      "nocase": {
+       "matched": 111,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "xquad_ru": {
+      "annotations": 52,
+      "exact": {
+       "matched": 48,
+       "other_occurrence": 0,
+       "not_found": 4,
+       "wrong_share": 0.0769
+      },
+      "nocase": {
+       "matched": 52,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    },
+    "family": {
+     "chain_depth_1": {
+      "annotations": 55,
+      "exact": {
+       "matched": 43,
+       "other_occurrence": 0,
+       "not_found": 12,
+       "wrong_share": 0.2182
+      },
+      "nocase": {
+       "matched": 55,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "chain_depth_2": {
+      "annotations": 61,
+      "exact": {
+       "matched": 45,
+       "other_occurrence": 0,
+       "not_found": 16,
+       "wrong_share": 0.2623
+      },
+      "nocase": {
+       "matched": 61,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "chain_depth_3": {
+      "annotations": 34,
+      "exact": {
+       "matched": 31,
+       "other_occurrence": 0,
+       "not_found": 3,
+       "wrong_share": 0.0882
+      },
+      "nocase": {
+       "matched": 34,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "chain_depth_4": {
+      "annotations": 13,
+      "exact": {
+       "matched": 13,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      },
+      "nocase": {
+       "matched": 13,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    },
+    "length": {
+     "1": {
+      "annotations": 38,
+      "exact": {
+       "matched": 31,
+       "other_occurrence": 0,
+       "not_found": 7,
+       "wrong_share": 0.1842
+      },
+      "nocase": {
+       "matched": 38,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "2": {
+      "annotations": 8,
+      "exact": {
+       "matched": 8,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      },
+      "nocase": {
+       "matched": 8,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "3": {
+      "annotations": 36,
+      "exact": {
+       "matched": 20,
+       "other_occurrence": 0,
+       "not_found": 16,
+       "wrong_share": 0.4444
+      },
+      "nocase": {
+       "matched": 36,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "4-5": {
+      "annotations": 77,
+      "exact": {
+       "matched": 70,
+       "other_occurrence": 0,
+       "not_found": 7,
+       "wrong_share": 0.0909
+      },
+      "nocase": {
+       "matched": 77,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "6+": {
+      "annotations": 4,
+      "exact": {
+       "matched": 3,
+       "other_occurrence": 0,
+       "not_found": 1,
+       "wrong_share": 0.25
+      },
+      "nocase": {
+       "matched": 4,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    },
+    "mode": {
+     "R1": {
+      "annotations": 163,
+      "exact": {
+       "matched": 132,
+       "other_occurrence": 0,
+       "not_found": 31,
+       "wrong_share": 0.1902
+      },
+      "nocase": {
+       "matched": 163,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    },
+    "occurrences": {
+     "0": {
+      "annotations": 31,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 0,
+       "not_found": 31,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 31,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "1": {
+      "annotations": 123,
+      "exact": {
+       "matched": 123,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      },
+      "nocase": {
+       "matched": 123,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "2": {
+      "annotations": 8,
+      "exact": {
+       "matched": 8,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      },
+      "nocase": {
+       "matched": 8,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "3+": {
+      "annotations": 1,
+      "exact": {
+       "matched": 1,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      },
+      "nocase": {
+       "matched": 1,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    }
+   }
+  },
+  "other": {
+   "records": 9485,
+   "tests": 2029,
+   "annotations": 2271,
+   "exact": {
+    "test": {
+     "matched": 1910,
+     "other_occurrence": 40,
+     "not_found": 321
+    },
+    "source": {
+     "matched": 2238,
+     "other_occurrence": 33,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 1910,
+     "matched->not_found": 321,
+     "matched->other_occurrence": 7,
+     "other_occurrence->other_occurrence": 33
+    },
+    "wrong": 361,
+    "wrong_share": 0.159,
+    "tests_wrong": 361,
+    "tests_wrong_share": 0.1779,
+    "introduced": 328,
+    "introduced_share": 0.1444,
+    "tests_introduced": 328,
+    "tests_introduced_share": 0.1617,
+    "source_not_matched": 33
+   },
+   "nocase": {
+    "test": {
+     "matched": 2235,
+     "other_occurrence": 36,
+     "not_found": 0
+    },
+    "source": {
+     "matched": 2235,
+     "other_occurrence": 36,
+     "not_found": 0
+    },
+    "source_to_test": {
+     "matched->matched": 2235,
+     "other_occurrence->other_occurrence": 36
+    },
+    "wrong": 36,
+    "wrong_share": 0.0159,
+    "tests_wrong": 36,
+    "tests_wrong_share": 0.0177,
+    "introduced": 0,
+    "introduced_share": 0.0,
+    "tests_introduced": 0,
+    "tests_introduced_share": 0.0,
+    "source_not_matched": 36
+   },
+   "by": {
+    "case_changed": {
+     "false": {
+      "annotations": 1938,
+      "exact": {
+       "matched": 1910,
+       "other_occurrence": 28,
+       "not_found": 0,
+       "wrong_share": 0.0144
+      },
+      "nocase": {
+       "matched": 1907,
+       "other_occurrence": 31,
+       "not_found": 0,
+       "wrong_share": 0.016
+      }
+     },
+     "true": {
+      "annotations": 333,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 12,
+       "not_found": 321,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 328,
+       "other_occurrence": 5,
+       "not_found": 0,
+       "wrong_share": 0.015
+      }
+     }
+    },
+    "family": {
+     "adverbial_clause_swap": {
+      "annotations": 10,
+      "exact": {
+       "matched": 7,
+       "other_occurrence": 0,
+       "not_found": 3,
+       "wrong_share": 0.3
+      },
+      "nocase": {
+       "matched": 10,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "argument_group_move": {
+      "annotations": 997,
+      "exact": {
+       "matched": 861,
+       "other_occurrence": 16,
+       "not_found": 120,
+       "wrong_share": 0.1364
+      },
+      "nocase": {
+       "matched": 981,
+       "other_occurrence": 16,
+       "not_found": 0,
+       "wrong_share": 0.016
+      }
+     },
+     "place_group_move": {
+      "annotations": 264,
+      "exact": {
+       "matched": 232,
+       "other_occurrence": 8,
+       "not_found": 24,
+       "wrong_share": 0.1212
+      },
+      "nocase": {
+       "matched": 259,
+       "other_occurrence": 5,
+       "not_found": 0,
+       "wrong_share": 0.0189
+      }
+     },
+     "source_group_move": {
+      "annotations": 9,
+      "exact": {
+       "matched": 9,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      },
+      "nocase": {
+       "matched": 9,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "time_group_move": {
+      "annotations": 991,
+      "exact": {
+       "matched": 801,
+       "other_occurrence": 16,
+       "not_found": 174,
+       "wrong_share": 0.1917
+      },
+      "nocase": {
+       "matched": 976,
+       "other_occurrence": 15,
+       "not_found": 0,
+       "wrong_share": 0.0151
+      }
+     }
+    },
+    "length": {
+     "1": {
+      "annotations": 633,
+      "exact": {
+       "matched": 601,
+       "other_occurrence": 18,
+       "not_found": 14,
+       "wrong_share": 0.0506
+      },
+      "nocase": {
+       "matched": 614,
+       "other_occurrence": 19,
+       "not_found": 0,
+       "wrong_share": 0.03
+      }
+     },
+     "2": {
+      "annotations": 611,
+      "exact": {
+       "matched": 494,
+       "other_occurrence": 17,
+       "not_found": 100,
+       "wrong_share": 0.1915
+      },
+      "nocase": {
+       "matched": 599,
+       "other_occurrence": 12,
+       "not_found": 0,
+       "wrong_share": 0.0196
+      }
+     },
+     "3": {
+      "annotations": 491,
+      "exact": {
+       "matched": 330,
+       "other_occurrence": 4,
+       "not_found": 157,
+       "wrong_share": 0.3279
+      },
+      "nocase": {
+       "matched": 487,
+       "other_occurrence": 4,
+       "not_found": 0,
+       "wrong_share": 0.0081
+      }
+     },
+     "4-5": {
+      "annotations": 373,
+      "exact": {
+       "matched": 339,
+       "other_occurrence": 1,
+       "not_found": 33,
+       "wrong_share": 0.0912
+      },
+      "nocase": {
+       "matched": 372,
+       "other_occurrence": 1,
+       "not_found": 0,
+       "wrong_share": 0.0027
+      }
+     },
+     "6+": {
+      "annotations": 163,
+      "exact": {
+       "matched": 146,
+       "other_occurrence": 0,
+       "not_found": 17,
+       "wrong_share": 0.1043
+      },
+      "nocase": {
+       "matched": 163,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     }
+    },
+    "occurrences": {
+     "0": {
+      "annotations": 321,
+      "exact": {
+       "matched": 0,
+       "other_occurrence": 0,
+       "not_found": 321,
+       "wrong_share": 1.0
+      },
+      "nocase": {
+       "matched": 321,
+       "other_occurrence": 0,
+       "not_found": 0,
+       "wrong_share": 0.0
+      }
+     },
+     "1": {
+      "annotations": 1859,
+      "exact": {
+       "matched": 1848,
+       "other_occurrence": 11,
+       "not_found": 0,
+       "wrong_share": 0.0059
+      },
+      "nocase": {
+       "matched": 1851,
+       "other_occurrence": 8,
+       "not_found": 0,
+       "wrong_share": 0.0043
+      }
+     },
+     "2": {
+      "annotations": 70,
+      "exact": {
+       "matched": 47,
+       "other_occurrence": 23,
+       "not_found": 0,
+       "wrong_share": 0.3286
+      },
+      "nocase": {
+       "matched": 48,
+       "other_occurrence": 22,
+       "not_found": 0,
+       "wrong_share": 0.3143
+      }
+     },
+     "3+": {
+      "annotations": 21,
+      "exact": {
+       "matched": 15,
+       "other_occurrence": 6,
+       "not_found": 0,
+       "wrong_share": 0.2857
+      },
+      "nocase": {
+       "matched": 15,
+       "other_occurrence": 6,
+       "not_found": 0,
+       "wrong_share": 0.2857
+      }
+     }
+    }
+   }
+  }
+ }
+}

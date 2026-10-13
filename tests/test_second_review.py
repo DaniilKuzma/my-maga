@@ -80,7 +80,15 @@ class LLMProtocolTest(unittest.TestCase):
             again = Path(folder) / "analysis.json"
             with mock.patch.object(llm_eval.llm, "Generator", side_effect=AssertionError("the model is not loaded")):
                 llm_eval.analysis(ea=ea, output=again, write_predictions=True)
-            self.assertEqual(again.read_bytes(), stored.read_bytes())
+            # the analysis names the SHA-256 of the definitions file, which later tasks extend by new sections
+            # (Задача 19: (р)); the stored one must be a registered version of it, the rest the same bytes
+            used = load(stored)["definitions"][review2.DEFINITIONS]
+            registered = [e["files_sha256"][review2.DEFINITIONS] for e in load(nir4_protocol.MANIFEST)["addenda"]
+                          if e.get("kind") == "protocol_addendum"
+                          and str(e.get("key", "")).startswith(review2.DEFINITIONS_KEY)]
+            self.assertIn(used, registered)
+            current = digest((ROOT / review2.DEFINITIONS).read_bytes())
+            self.assertEqual(again.read_bytes().replace(current.encode(), used.encode()), stored.read_bytes())
 
     def test_line_endings_lf(self):
         for path in ("research/llm_protocol.md", "nir4/llm.py", "scripts/llm_eval.py", "tests/test_llm_eval.py",
@@ -833,6 +841,120 @@ class GuardsScanTest(unittest.TestCase):
         entry = review2.last_entry("detector_a_definition")
         path = review2.DETECTOR_A.relative_to(ROOT).as_posix()
         self.assertEqual(entry["files_sha256"], {path: digest(review2.DETECTOR_A.read_bytes())})
+
+
+def relocation_record(source, answer, test, test_answer, start=None):
+    """A synthetic test: the source context with `answer` at its first occurrence (or `start`), the test context with
+    the certified answer `test_answer` at its last occurrence in `test`."""
+    start = source.index(answer) if start is None else start
+    return {"source": {"context": source, "answers": {"text": [answer], "answer_start": [start]}}, "context": test,
+            "answers": {"text": [test_answer], "answer_start": [test.rindex(test_answer)]}}
+
+
+class AnswerRelocationTest(unittest.TestCase):
+    """Задача 19 (definitions (р)): the answer string searched again against the certified position."""
+
+    def test_a_repeated_answer_string(self):
+        # the group with another occurrence of the answer string moves before the certified one
+        record = relocation_record("Иван поздравил Петра в день рождения Петра.", "Петра",
+                                   "В день рождения Петра Иван поздравил Петра.", "Петра")
+        [row] = review2.relocation_rows(record)
+        self.assertEqual(row["exact"], (review2.MATCHED, review2.OTHER_OCCURRENCE))
+        self.assertEqual(row["nocase"], (review2.MATCHED, review2.OTHER_OCCURRENCE))
+        self.assertEqual((row["occurrences"], row["case_changed"], row["length"]), ("2", False, "1"))
+        # the certified occurrence is not the first one already in the source: an error of the corpus, not introduced
+        record = relocation_record("Анна дала Петру тетрадь, а Иван дал Петру книгу.", "Петру",
+                                   "Анна дала Петру тетрадь, а Петру Иван дал книгу.", "Петру", start=36)
+        [row] = review2.relocation_rows(record)
+        self.assertEqual(row["exact"], (review2.OTHER_OCCURRENCE, review2.OTHER_OCCURRENCE))
+
+    def test_the_case_changed_at_the_start(self):
+        record = relocation_record("Летом Иван уехал.", "Летом", "Иван уехал летом.", "летом")
+        [row] = review2.relocation_rows(record)
+        self.assertEqual(row["exact"], (review2.MATCHED, review2.NOT_FOUND))
+        self.assertEqual(row["nocase"], (review2.MATCHED, review2.MATCHED))
+        self.assertTrue(row["case_changed"])
+        self.assertEqual(row["occurrences"], "0")
+
+    def test_a_moved_answer(self):
+        record = relocation_record("Иван уехал в Москву в 1990 году.", "в Москву",
+                                   "В 1990 году Иван уехал в Москву.", "в Москву")
+        [row] = review2.relocation_rows(record)
+        self.assertEqual(row["exact"], (review2.MATCHED, review2.MATCHED))
+        self.assertEqual(row["length"], "2")
+        # the answer itself moved to the start of the sentence: its first letter changes case
+        record = relocation_record("Иван уехал в 1990 году.", "в 1990 году", "В 1990 году Иван уехал.", "В 1990 году")
+        [row] = review2.relocation_rows(record)
+        self.assertEqual(row["exact"], (review2.MATCHED, review2.NOT_FOUND))
+        self.assertEqual(row["nocase"], (review2.MATCHED, review2.MATCHED))
+        self.assertEqual(row["length"], "3")
+
+    def test_counts(self):
+        counts = review2.relocation_counts()
+        review2.relocation_add(counts, review2.relocation_rows(relocation_record(
+            "Иван поздравил Петра в день рождения Петра.", "Петра", "В день рождения Петра Иван поздравил Петра.",
+            "Петра")), {"corpus": "x"})
+        review2.relocation_add(counts, review2.relocation_rows(relocation_record(
+            "Летом Иван уехал.", "Летом", "Иван уехал летом.", "летом")), {"corpus": "y"})
+        review2.relocation_add(counts, review2.relocation_rows(relocation_record(
+            "Анна дала Петру тетрадь, а Иван дал Петру книгу.", "Петру",
+            "Анна дала Петру тетрадь, а Петру Иван дал книгу.", "Петру", start=36)), {"corpus": "x"})
+        document = review2.relocation_document(counts)
+        self.assertEqual((document["tests"], document["annotations"]), (3, 3))
+        exact, nocase = document["exact"], document["nocase"]
+        self.assertEqual(exact["test"], {"matched": 0, "other_occurrence": 2, "not_found": 1})
+        self.assertEqual((exact["wrong"], exact["tests_wrong"], exact["introduced"], exact["source_not_matched"]),
+                         (3, 3, 2, 1))
+        self.assertEqual(nocase["test"], {"matched": 1, "other_occurrence": 2, "not_found": 0})
+        self.assertEqual((nocase["wrong"], nocase["introduced"]), (2, 1))
+        self.assertEqual(exact["source_to_test"], {"matched->not_found": 1, "matched->other_occurrence": 1,
+                                                   "other_occurrence->other_occurrence": 1})
+        self.assertEqual(document["by"]["corpus"]["x"]["exact"]["other_occurrence"], 2)
+        self.assertEqual(document["by"]["case_changed"]["true"]["annotations"], 1)
+        self.assertEqual(document["by"]["corpus"]["y"]["nocase"]["wrong_share"], 0.0)
+
+    def test_kinds(self):
+        chain = {"chain": {"corpus": "xquad_ru"}}
+        self.assertEqual(review2.relocation_kind("outputs/main_experiment/xquad/M0/run.allowed.jsonl", {}),
+                         "main_experiment")
+        self.assertEqual(review2.relocation_corpus("outputs/main_experiment/xquad/M0/run.allowed.jsonl", {},
+                                                   "main_experiment"), "main_experiment/xquad")
+        path = "outputs/nir2/extension/gen/sberquad_train_free/S2/run.allowed.jsonl"
+        self.assertEqual(review2.relocation_kind(path, {}), "nir2_s2")
+        self.assertEqual(review2.relocation_corpus(path, {}, "nir2_s2"), "sberquad_train_free")
+        self.assertEqual(review2.relocation_kind("outputs/nir2/eval/gen/xquad_ru/S3/run.allowed.jsonl", {}), "other")
+        self.assertEqual(review2.relocation_kind("outputs/nir3/eval/runs/xquad_ru/m/states.jsonl", chain),
+                         "nir3_states")
+        self.assertEqual(review2.relocation_kind("outputs/nir3/search/nir2_dev/gen/run.allowed.jsonl", {}), "other")
+        self.assertEqual(review2.relocation_kind("outputs/nir4/eval/runs/r/search/states.jsonl", chain), "nir4_states")
+        self.assertEqual(review2.relocation_kind("outputs/nir4/eval/runs/r/generate/run.allowed.jsonl", {}), "other")
+        self.assertIsNone(review2.relocation_kind("outputs/nir4/review2/equivalence_run/search/states.jsonl", chain))
+        self.assertEqual(review2.relocation_corpus("outputs/nir4/eval/runs/r/search/states.jsonl", chain,
+                                                   "nir4_states"), "xquad_ru")
+        self.assertEqual([review2.occurrences("аааа", "аа"), review2.occurrences("абв", "г")], ["3+", "0"])
+
+    def test_the_result(self):
+        document = load(review2.ANSWER_RELOCATION)
+        self.assertEqual(document["scope"], list(review2.RELOCATION_SCOPE))
+        # 6004 ALLOW records of the main experiment (Задача 9); the configurations share tests (M0 … M2 ⊂ M2_L)
+        self.assertEqual(document["categories"]["main_experiment"]["records"], 6004)
+        self.assertEqual(document["categories"]["nir2_s2"]["tests"], 680 + 430 + 4391)
+        self.assertEqual(document["categories"]["nir3_states"]["records"], 48347)
+        for part in (document["all"], *document["categories"].values()):
+            for search in review2.SEARCHES:
+                self.assertEqual(sum(part[search]["test"].values()), part["annotations"])
+                self.assertEqual(sum(part[search]["source"].values()), part["annotations"])
+                self.assertLessEqual(part[search]["introduced"], part[search]["wrong"])
+            # an exact occurrence is one regardless of case too: (б) misses no more than (а)
+            self.assertGreaterEqual(part["exact"]["test"]["not_found"], part["nocase"]["test"]["not_found"])
+        self.assertLessEqual(document["all"]["tests"], sum(document["categories"][k]["tests"]
+                                                           for k in review2.RELOCATION_SCOPE))
+        self.assertNotIn('"context"', json.dumps(document))  # counts only
+        entry = review2.last_entry("answer_relocation")
+        self.assertIsNotNone(entry, "not registered (scripts/review2.py answer-relocation --register)")
+        path = review2.ANSWER_RELOCATION.relative_to(ROOT).as_posix()
+        self.assertEqual(entry["files_sha256"], {path: digest(review2.ANSWER_RELOCATION.read_bytes())})
+
 
 if __name__ == "__main__":
     unittest.main()

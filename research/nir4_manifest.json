@@ -8571,6 +8571,197 @@
    "tests_discovered": 1089,
    "task": "Второе ревью, Задача 18",
    "recorded_at_utc": "2026-10-13T06:24:36.112267+00:00"
+  },
+  {
+   "kind": "protocol_addendum",
+   "key": "second_review_definitions-9",
+   "reason": "Второе ревью, Задача 19: раздел (р) research/second_review_definitions.md до счёта Задачи 19: повторный поиск строки ответа против свидетельства — совокупность и категории записей, различные тесты, аннотация, точный поиск и поиск без учёта регистра, категории «совпало» / «другое вхождение» / «не найдено», контроль на исходнике, разбивки",
+   "files_sha256": {
+    "research/second_review_definitions.md": "091f340cc3b5a7438cbcf28cd095de0566d95488e30880d7bf2212bdd3834943"
+   },
+   "task": "Второе ревью, Задача 19",
+   "recorded_at_utc": "2026-10-13T06:52:06.644356+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "answer_relocation",
+   "reason": "Второе ревью, Задача 19: повторный поиск строки ответа исходника в тексте теста (точный и без учёта регистра) против позиции по свидетельству переноса разметки на всех сохранённых экспортах ALLOW и состояниях цепочек (research/second_review_definitions.md (р)); только счётчики",
+   "finding": "SECOND_REVIEW.md",
+   "totals": {
+    "all": {
+     "tests": 24365,
+     "annotations": 24365,
+     "exact": {
+      "matched": 19758,
+      "other_occurrence": 618,
+      "not_found": 3989,
+      "wrong_share": 0.1891,
+      "tests_wrong": 4607,
+      "introduced": 4106,
+      "source_not_matched": 501
+     },
+     "nocase": {
+      "matched": 23816,
+      "other_occurrence": 549,
+      "not_found": 0,
+      "wrong_share": 0.0225,
+      "tests_wrong": 549,
+      "introduced": 0,
+      "source_not_matched": 549
+     }
+    },
+    "main_experiment": {
+     "tests": 1586,
+     "annotations": 1586,
+     "exact": {
+      "matched": 1327,
+      "other_occurrence": 26,
+      "not_found": 233,
+      "wrong_share": 0.1633,
+      "tests_wrong": 259,
+      "introduced": 236,
+      "source_not_matched": 23
+     },
+     "nocase": {
+      "matched": 1562,
+      "other_occurrence": 24,
+      "not_found": 0,
+      "wrong_share": 0.0151,
+      "tests_wrong": 24,
+      "introduced": 0,
+      "source_not_matched": 24
+     }
+    },
+    "nir2_s2": {
+     "tests": 5501,
+     "annotations": 5501,
+     "exact": {
+      "matched": 4342,
+      "other_occurrence": 78,
+      "not_found": 1081,
+      "wrong_share": 0.2107,
+      "tests_wrong": 1159,
+      "introduced": 1095,
+      "source_not_matched": 64
+     },
+     "nocase": {
+      "matched": 5426,
+      "other_occurrence": 75,
+      "not_found": 0,
+      "wrong_share": 0.0136,
+      "tests_wrong": 75,
+      "introduced": 0,
+      "source_not_matched": 75
+     }
+    },
+    "nir3_states": {
+     "tests": 17996,
+     "annotations": 17996,
+     "exact": {
+      "matched": 14704,
+      "other_occurrence": 525,
+      "not_found": 2767,
+      "wrong_share": 0.1829,
+      "tests_wrong": 3292,
+      "introduced": 2870,
+      "source_not_matched": 422
+     },
+     "nocase": {
+      "matched": 17538,
+      "other_occurrence": 458,
+      "not_found": 0,
+      "wrong_share": 0.0255,
+      "tests_wrong": 458,
+      "introduced": 0,
+      "source_not_matched": 458
+     }
+    },
+    "nir4_states": {
+     "tests": 163,
+     "annotations": 163,
+     "exact": {
+      "matched": 132,
+      "other_occurrence": 0,
+      "not_found": 31,
+      "wrong_share": 0.1902,
+      "tests_wrong": 31,
+      "introduced": 31,
+      "source_not_matched": 0
+     },
+     "nocase": {
+      "matched": 163,
+      "other_occurrence": 0,
+      "not_found": 0,
+      "wrong_share": 0.0,
+      "tests_wrong": 0,
+      "introduced": 0,
+      "source_not_matched": 0
+     }
+    },
+    "other": {
+     "tests": 2029,
+     "annotations": 2271,
+     "exact": {
+      "matched": 1910,
+      "other_occurrence": 40,
+      "not_found": 321,
+      "wrong_share": 0.159,
+      "tests_wrong": 361,
+      "introduced": 328,
+      "source_not_matched": 33
+     },
+     "nocase": {
+      "matched": 2235,
+      "other_occurrence": 36,
+      "not_found": 0,
+      "wrong_share": 0.0159,
+      "tests_wrong": 36,
+      "introduced": 0,
+      "source_not_matched": 36
+     }
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/review2/answer_relocation.json": "e646b940aefdbc214376a0a38c163ece58106a9e1a42afa67d6ef990241b946c"
+   },
+   "task": "Второе ревью, Задача 19",
+   "recorded_at_utc": "2026-10-13T06:55:01.693122+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Второе ревью, Задача 19",
+   "recorded_at_utc": "2026-10-13T06:55:08.085072+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "e5394dd6207de638794667b68022167c7d5b3c2e21c2f0268f8a29a184d91212",
+   "reason": "подкоманда answer-relocation: повторный поиск строки ответа (точный и без учёта регистра) против позиции по свидетельству на всех сохранённых экспортах ALLOW и состояниях цепочек (research/second_review_definitions.md (р))"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 19",
+   "reason": "Второе ревью, Задача 19: повторный поиск строки ответа против свидетельства: research/NIR4.md §32.19 и строка «Состояния», README (строка к признаку B), TESTING.md и docs/cli.md (команда answer-relocation), tests/test_second_review.py (AnswerRelocationTest)",
+   "files_sha256": {
+    "README.md": "b32c865bb5e994f95ddaa765ee0099f1825b9e36147e9704fb97811755967785",
+    "TESTING.md": "86fc01a96037d14735cb0b6da639949e3302104dab69ff2ec4d7e021ab57b6e4",
+    "research/NIR4.md": "41760cf4845fb2acdd4a3d86de0c6516052d648fd2ed3b1adc6c94b48f49e142",
+    "docs/cli.md": "b23e8348d3b515ecd4d4253a16cc9f5e1ec1f75c2f54b01691f45bdb4587f132",
+    "tests/test_second_review.py": "0c007b74cd132afd89c5bc6aa0e01aff84b5da67571bdb6524b2b21747548f1b"
+   },
+   "tests_discovered": 1095,
+   "task": "Второе ревью, Задача 19",
+   "recorded_at_utc": "2026-10-13T06:57:17.502417+00:00"
+  },
+  {
+   "kind": "documents",
+   "key": "Второе ревью, Задача 19, дополнение",
+   "reason": "Второе ревью, Задача 19, дополнение: тест повторного анализа LLM (Задача 15) уточнён: записанный хеш файла определений — одна из его зарегистрированных версий, остальные байты те же; research/NIR4.md §32.19 — об этом",
+   "files_sha256": {
+    "research/NIR4.md": "cb3970259bc2088e594bd4eaf7db7bc2c833714c1833f0a5fb2c892460453aed",
+    "tests/test_second_review.py": "7dce4dc945fed925af5c60d3200e03da725ad1123b06d27c3c6ff26591331814"
+   },
+   "tests_discovered": 1095,
+   "task": "Второе ревью, Задача 19, дополнение",
+   "recorded_at_utc": "2026-10-13T07:03:13.193830+00:00"
   }
  ]
 }
