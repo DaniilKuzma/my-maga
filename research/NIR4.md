@@ -3022,7 +3022,7 @@
 
 - **Тесты, переписанные по правилу 12** (`tests/test_second_review.py`): запись `protocol_addendum` закрепляет начало `research/second_review_definitions.md` до разделов третьего ревью, а каждый следующий раздел помечен «третье ревью» (`DefinitionsTest`); хеш проверщика в результате Задачи 10 — записанная версия файла, а не обязательно текущая (`WordIntegrityPipelineTest`).
 - **Регистрация.** `definitions` `method_md-9`, `method_md-10`. `code_revision` (манифест семестра 4): `scripts/check_word_integrity.py` (×2), `nir4/detectors/boundaries.py`, `scripts/review2.py` (×3). Разделы (с)–(у) — коммитами git до счёта, без `protocol_addendum` (правило 12).
-- **Проверка.** Тесты затронутых модулей (`test_check_word_integrity` 12, `test_nir4_glue` 4, `test_nir4_finish` 22, `test_second_review` 80, `test_nir4_guards`, `test_nir4_detectors`, `test_nir4_docs`, `test_nir4_snapshot`, `test_nir4_install_check`, `test_review2_mutants`, `test_nir4_finish_mutants`, `test_nir4_web_flow`, `test_nir4_web_integrity`, `test_nir4_cli`, `test_nir4_chains`) — 261 OK; пять `verify` и `checks` — intact. CI: CI_LINE
+- **Проверка.** Тесты затронутых модулей (`test_check_word_integrity` 12, `test_nir4_glue` 4, `test_nir4_finish` 22, `test_second_review` 80, `test_nir4_guards`, `test_nir4_detectors`, `test_nir4_docs`, `test_nir4_snapshot`, `test_nir4_install_check`, `test_review2_mutants`, `test_nir4_finish_mutants`, `test_nir4_web_flow`, `test_nir4_web_integrity`, `test_nir4_cli`, `test_nir4_chains`) — 261 OK; пять `verify` и `checks` — intact. CI на Linux — прогон 38547428726 (`0564f9c`): 1213 тестов, OK, 155 пропусков.
 
 ## Состояние
 
