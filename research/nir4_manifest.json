@@ -10001,6 +10001,24 @@
    "frozen_sha256": null,
    "revised_sha256": "58f3f1cc9a543b62ed4bdecb68188caa356c5d433f949e4d8cfa47801af61129",
    "reason": "флаг --without-w5: сборка EDA второго ревью (Задача 20) — проверщиком W0–W4, как в её протоколе (решение пользователя 14.10.2026)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 7",
+   "recorded_at_utc": "2026-10-14T10:59:29.483243+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "6c03a8e64eae99765ed2fd11d64354135cc99cac5e436613ebb5b3e222539b87",
+   "reason": "команда distant-moves — ход вдали от ответа, определения (ф), ответы только из кэша НИР-3"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 7",
+   "recorded_at_utc": "2026-10-14T11:04:52.017466+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "8f5b860cfdd212eab966e964cfccd33bf2c2e87c7b1ecc9ac08811dcdd0ff43d",
+   "reason": "distant-moves: разность и отношение из неокруглённых долей"
   }
  ]
 }

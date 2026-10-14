@@ -331,5 +331,29 @@ class ThirdReviewConclusionsTest(unittest.TestCase):
         self.assertEqual(load(finish / "guards_scan_glue.json")["checks"]["e_13005"]["boundaries"], 5)
 
 
+class DistantMovesTest(unittest.TestCase):
+    """Задача 7 (definitions (ф)): the measures of one triple on synthetic records and the stored result."""
+
+    def test_the_measures(self):
+        records = [("x", True, True, -0.5), ("x", True, False, 0.0), ("y", False, False, 0.0), ("y", False, False, 0.0),
+                   ("z", False, True, -1.0), ("z", False, False, 0.0), ("z", False, False, 0.0), ("z", False, False, 0.0)]
+        found = review2.distant_stats(records)
+        self.assertEqual((found["inside"]["states"], found["inside"]["violations"], found["inside"]["share"]["value"]),
+                         (2, 1, 0.5))
+        self.assertEqual((found["outside"]["states"], found["outside"]["share"]["value"]), (6, round(1 / 6, 4)))
+        self.assertEqual(found["difference_inside_minus_outside"]["value"], round(0.5 - 1 / 6, 4))
+        self.assertEqual(found["ratio_outside_over_inside"]["value"], round((1 / 6) / 0.5, 4))
+        self.assertEqual((found["inside"]["delta_f1"]["value"], found["contexts"]), (-0.25, 3))
+
+    def test_the_stored_result(self):
+        document = load(ROOT / "outputs/nir4/finish/distant_moves.json")
+        self.assertEqual(document["cache_misses"], 0)
+        self.assertEqual(sorted(document["corpora"]), ["sberquad_train_free", "sberquad_val_eval", "xquad_ru"])
+        for corpus, part in document["corpora"].items():
+            for combo, value in part["by_combo"].items():
+                self.assertEqual(len(value["models"]), 5, (corpus, combo))
+                self.assertTrue(value["local_action_shown"], (corpus, combo))
+
+
 if __name__ == "__main__":
     unittest.main()

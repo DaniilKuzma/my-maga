@@ -63,6 +63,10 @@ p1-power-nested, b2-common, false-alarms-per-test — Доработка ком�
            populations, В2′ and В2 on the common tests, the false alarms of В3/В5 by distinct tests ->
            outputs/nir4/finish/p1_power_nested.json, b2_common_support.json, false_alarms_per_test.json (counts, shares,
            intervals; no texts, no ids; no addenda entry: PLAN_NIR4_FINISH.md, rule 12).
+distant-moves — Доработка комплекса, Задача 7 (definitions (ф)): the states of depth 1 of the stored spaces of NIR-3
+           (R1 / P-base, R2 / P-wide), the move in the sentence of the answer or outside it, the answers only from the
+           prediction cache of NIR-3 (a miss stops), the questions with a correct source -> outputs/nir4/finish/
+           distant_moves.json (counts, shares, intervals).
 glue-scan — Доработка комплекса, Задача 6 (research/method.md §21.5): the scan of the guards of Задача 12 by the guard
            boundaries with the glue of sentences -> outputs/nir4/finish/guards_scan_glue.json (descriptive).
 w5-scan, w5-equivalence — Доработка комплекса, Задача 6 (THIRD_REVIEW.md, finding 13; research/method.md §20, W5): the
@@ -4672,6 +4676,113 @@ def glue_scan(output=GLUE_SCAN):
     return document
 
 
+DISTANT = FINISH_OUTPUT / "distant_moves.json"
+DISTANT_COMBOS = ("R1|P-base", "R2|P-wide")
+
+
+def distant_stats(records):
+    """(ф): the measures of one triple model — corpus — combo; records — (context, inside, violation, ΔF1)."""
+    import numpy as np
+    from nir2 import metrics
+    contexts = sorted({r[0] for r in records})
+    corpus = metrics.Corpus(contexts)
+    index = np.array([corpus.position[r[0]] for r in records], dtype=np.int64)
+    inside = np.array([r[1] for r in records], dtype=bool)
+    violation = np.array([float(r[2]) for r in records])
+    delta = np.array([r[3] for r in records])
+    ones = np.ones(len(records))
+
+    def vector(mask, values):
+        return np.bincount(index[mask], weights=values[mask], minlength=len(contexts))
+    out, draws = {}, {}
+    for name, mask in (("inside", inside), ("outside", ~inside)):
+        n, v, f = vector(mask, ones), vector(mask, violation), vector(mask, delta)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            draws[name] = (corpus.weights @ v) / (corpus.weights @ n)
+            mean = (corpus.weights @ f) / (corpus.weights @ n)
+        states = int(mask.sum())
+        out[name] = {"states": states, "violations": int(violation[mask].sum()),
+                     "share": {"value": round(float(v.sum() / n.sum()), 4) if states else None,
+                               "ci95": metrics.interval(draws[name]) if states else None},
+                     "delta_f1": {"value": round(float(f.sum() / n.sum()), 4) if states else None,
+                                  "ci95": metrics.interval(mean) if states else None}}
+    both = out["inside"]["states"] and out["outside"]["states"]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        difference, ratio = draws["inside"] - draws["outside"], draws["outside"] / draws["inside"]
+    a = out["inside"]["violations"] / out["inside"]["states"] if out["inside"]["states"] else None
+    b = out["outside"]["violations"] / out["outside"]["states"] if out["outside"]["states"] else None
+    out["difference_inside_minus_outside"] = {"value": round(a - b, 4) if both else None,
+                                              "ci95": metrics.interval(difference) if both else None}
+    out["ratio_outside_over_inside"] = {"value": round(b / a, 4) if both and a else None,
+                                        "ci95": metrics.interval(ratio) if both else None}
+    low = lambda entry: entry["ci95"][0] if entry and entry.get("ci95") else None  # noqa: E731
+    out["background"] = bool(out["outside"]["states"]) and (low(out["outside"]["share"]) or 0) > 0
+    out["local_action"] = bool(both) and (low(out["difference_inside_minus_outside"]) or 0) > 0
+    out["contexts"] = len(contexts)
+    return out
+
+
+def distant_moves(output=DISTANT):
+    """distant_moves.json: (ф) — the moves of depth 1 in the sentence of the answer and outside it, the answers only from
+    the prediction cache of NIR-3 (a miss stops the count; the model is never loaded)."""
+    from collections import Counter
+    from nir3 import oracle
+    from scripts import nir3_eval as ev
+    document = {"schema": "finish_distant_moves", "task": task_of("Задача 7", FINISH),
+                "definitions": "research/second_review_definitions.md (ф)",
+                "finding": "THIRD_REVIEW.md §2, item 2", "combos": list(DISTANT_COMBOS), "corpora": {}}
+    for corpus in ev.EVAL:
+        rows = ev.rows_of(corpus)
+        names = list(ev.SETTINGS["corpora"][corpus]["models"])
+        oracles = {m: oracle.Oracle(m, device="cpu") for m in names}
+        excluded = {m: ev.excluded_contexts(corpus, m) for m in names}
+        data = {(m, c): [] for m in names for c in DISTANT_COMBOS}
+        misses, counts = Counter(), Counter()
+        for index, row in enumerate(rows):
+            if not ev.stored_path(corpus, index).exists():
+                continue
+            spaces = ev.load_spaces(corpus, index)
+            context = digest(row["context"])
+            for combo in DISTANT_COMBOS:
+                space = spaces[combo]
+                if space.root is None:
+                    counts[f"{combo}|no_moves"] += 1
+                    continue
+                layer = space.traverse(1)[0]
+                for name in names:
+                    if context in excluded[name]:
+                        continue
+                    cache = oracles[name]
+                    source = cache.entries.get(cache.key(space.source))
+                    if source is None:
+                        misses[f"{name}|{combo}|source"] += 1
+                        continue
+                    if not source["correct"]:
+                        counts[f"{name}|{combo}|source_incorrect"] += 1
+                        continue
+                    for state in layer:
+                        entry = cache.entries.get(cache.key(state.row()))
+                        if entry is None:
+                            misses[f"{name}|{combo}|state"] += 1
+                            continue
+                        data[(name, combo)].append((context, bool(state.moves[0]["answer_sentence"]),
+                                                    not entry["correct"], entry["f1"] - source["f1"]))
+        if misses:
+            raise SystemExit(f"{corpus}: cache misses of NIR-3 {dict(misses)}: the count stops (the model is not "
+                             "called; PLAN_NIR4_FINISH.md, Задача 7)")
+        part = {"models": names, "skipped": dict(sorted(counts.items())), "by_combo": {}}
+        for combo in DISTANT_COMBOS:
+            models_ = {name: distant_stats(data[(name, combo)]) for name in names if data[(name, combo)]}
+            local = sum(v["local_action"] for v in models_.values())
+            part["by_combo"][combo] = {"models": models_, "background_models": sum(v["background"] for v in models_.values()),
+                                       "local_action_models": local,
+                                       "local_action_shown": local >= 3}
+        document["corpora"][corpus] = part
+    document["cache_misses"] = 0
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def registered_outputs(command):
     """The result files a command with --register writes and pins (the files of its addenda entry)."""
     files = {
@@ -4791,6 +4902,8 @@ def main(argv=None):
     command.add_argument("--no-run", action="store_true", help="только сверка уже сделанного прогона")
     commands.add_parser("glue-scan", help="Доработка комплекса, Задача 6: скан стражей Задачи 12 стражем «границы» со "
                                            "склейкой предложений (новый файл)")
+    commands.add_parser("distant-moves", help="Доработка комплекса, Задача 7: ходы глубины 1 в предложении ответа и вне "
+                                               "его, ответы только из кэша НИР-3, определения (ф)")
     commands.add_parser("finish-mutations", help="Доработка комплекса, Задача 4: тесты против 7 выживших мутаций "
                                                   "научного ядра (третье ревью, находка 10)")
     command = commands.add_parser("answer-relocation", help="Задача 19: повторный поиск строки ответа против "
@@ -4893,6 +5006,12 @@ def main(argv=None):
                             "против позиции по свидетельству переноса разметки на всех сохранённых экспортах ALLOW и "
                             "состояниях цепочек (research/second_review_definitions.md (р)); только счётчики")
         print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
+    if args.command == "distant-moves":
+        document = distant_moves()
+        brief = {c: {combo: {"local_action_models": v["local_action_models"], "background_models": v["background_models"]}
+                     for combo, v in part["by_combo"].items()} for c, part in document["corpora"].items()}
+        print(json.dumps(brief, ensure_ascii=False, indent=1))
         return
     if args.command == "glue-scan":
         document = glue_scan()
