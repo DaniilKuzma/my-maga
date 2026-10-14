@@ -585,3 +585,19 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 .venv\Scripts\python.exe scripts/nir4_install_check.py check
 .venv\Scripts\python.exe scripts/nir4_snapshot.py write
 ```
+
+**Уточнения выводов и ход вдали от ответа** (задачи 6–7, `THIRD_REVIEW.md`, находки 11–14; определения (с)–(ф) `research/second_review_definitions.md` записаны коммитами до счёта). Только сохранённые записи и кэш предсказаний, модели не вызываются; результаты — `outputs/nir4/finish/`:
+
+```powershell
+.venv\Scripts\python.exe scripts/review2.py p1-power-nested         # (с) мощность П1 при вложенных совокупностях (≈ 30 мин, симуляция)
+.venv\Scripts\python.exe scripts/review2.py b2-common               # (т) В2′ и В2 на общих вопросах
+.venv\Scripts\python.exe scripts/review2.py false-alarms-per-test   # (у) ложные тревоги В3/В5 по различным тестам
+.venv\Scripts\python.exe scripts/review2.py w5-scan                 # правило W5 на всех экспортах и состояниях (≈ 30 мин)
+.venv\Scripts\python.exe scripts/review2.py w5-equivalence          # прогон эквивалентности кодом с W5 из кэша (≈ 12 мин)
+.venv\Scripts\python.exe scripts/review2.py glue-scan               # стражи §32.12 со склейкой предложений (≈ 1 мин)
+.venv\Scripts\python.exe scripts/review2.py distant-moves           # (ф) ход вдали от ответа, кэш НИР-3 (≈ 4 мин)
+.venv\Scripts\python.exe scripts/review2.py finish-mutations        # тесты против 7 выживших мутантов (≈ 1 мин)
+.venv\Scripts\python.exe -m unittest tests.test_nir4_finish tests.test_nir4_glue tests.test_check_word_integrity
+```
+
+Сборка EDA второго ревью вызывает проверщик целостности слов с `--without-w5` — как в её протоколе (решение пользователя 14.10.2026).
