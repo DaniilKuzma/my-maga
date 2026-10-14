@@ -9925,6 +9925,28 @@
    "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
    "revised_sha256": "06d3bd0d74544465b471556a0cf3da3965c07e35ab8238322b8efb720c0801db",
    "reason": "до первого этапа сначала корпус (клон с CRLF узнаётся по концам строк), потом модель UDPipe (находка 2)"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-9",
+   "definitions_sha256": {
+    "research/method.md": "a47a634508716360c4237cd1395aa30efa0fa5785e004f4e38abdcb310412518",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 6: research/method.md §20: правило W5 — перенос одного непрерывного блока слов (третье ревью, находка 13), до кода",
+   "task": "Доработка комплекса, Задача 6",
+   "recorded_at_utc": "2026-10-14T09:14:09.644487+00:00"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-10",
+   "definitions_sha256": {
+    "research/method.md": "7116e9fe20064b2f5ef965bd152513ab4a76220faf2c57b4c3fa9f9b43a7c657",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 6: research/method.md §21.5: страж «границы» — склейка предложений в пересекаемом отрезке, код sentence_glue (третье ревью, находка 13; E #13005 — решение пользователя 14.10.2026), до кода",
+   "task": "Доработка комплекса, Задача 6",
+   "recorded_at_utc": "2026-10-14T09:14:22.204634+00:00"
   }
  ]
 }
