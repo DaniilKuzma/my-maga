@@ -362,7 +362,40 @@ def summary(normalized):
             "needs_gpu": normalized["device"] == "cuda", "deviations": deviation_rows(normalized),
             "admission": registry.admitted(normalized["model"], normalized["corpus"])[1], "sample": size,
             "protocol_note": registry.out_of_protocol(normalized),
-            "skipped": skipped, "settings": json.dumps(normalized, ensure_ascii=False, indent=1, sort_keys=True)}
+            "skipped": skipped, "environment": environment(normalized),
+            "settings": json.dumps(normalized, ensure_ascii=False, indent=1, sort_keys=True)}
+
+
+def environment(normalized):
+    """The readiness of the environment for the settings, apart from the schema (THIRD_REVIEW.md, finding 2): the
+    corpus file against its pin (CRLF told apart) and the model of UDPipe when a stage parses with it. [{what, ok,
+    message}]; settings_sha256 does not depend on it."""
+    found = []
+    corpus = normalized["corpus"]
+    path = registry.corpus_path(corpus)
+    if not path.exists():
+        found.append({"what": "Корпус", "ok": False, "message": f"нет файла {registry.corpus_entry(corpus)['file']}"})
+    else:
+        stat = path.stat()
+        sha = file_facts(registry.corpus_entry(corpus)["file"], stat.st_size, stat.st_mtime_ns)[0]
+        if sha == registry.expected_sha256(corpus):
+            found.append({"what": "Корпус", "ok": True, "message": "файл совпадает с закреплённым (SHA-256)"})
+        else:
+            try:
+                registry.check_corpus(corpus)
+            except registry.RegistryError as error:
+                found.append({"what": "Корпус", "ok": False, "message": str(error)})
+    stages = sorted(pipeline.udpipe_stages(normalized), key=pipeline.IMPLEMENTED.index)
+    if not stages:
+        found.append({"what": "UDPipe", "ok": True, "message": "не нужен этим настройкам"})
+    else:
+        from nir1.second_parser import DEFAULT_MODEL
+        stat = DEFAULT_MODEL.stat() if DEFAULT_MODEL.is_file() else None
+        state = pipeline.udpipe_state(str(DEFAULT_MODEL), stat and stat.st_size, stat and stat.st_mtime_ns)
+        found.append({"what": "UDPipe", "ok": state is None,
+                      "message": f"модель есть, нужна этапам {', '.join(stages)}" if state is None else
+                      f"нужна этапам {', '.join(stages)}: {state} — {pipeline.UDPIPE_COMMAND}"})
+    return found
 
 
 def check(value):

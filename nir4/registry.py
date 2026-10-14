@@ -111,6 +111,7 @@ CUSTOM_FILES = re.compile(r"(config\.json|tokenizer\.json|tokenizer_config\.json
                           r"added_tokens\.json|vocab\.txt|vocab\.json|merges\.txt|sentencepiece\.bpe\.model|"
                           r"spiece\.model|README\.md)")
 OUT_OF_PROTOCOL = "вне протокола: знакомство модели с корпусом не проверено"
+CLONE_COMMAND = "git clone -c core.autocrlf=false https://github.com/DaniilKuzma/my-maga.git"  # = nir4/doctor.py::CLONE
 
 
 class RegistryError(ValueError):
@@ -919,8 +920,14 @@ def check_corpus(corpus):
     path = corpus_path(corpus)
     if not path.exists():
         raise RegistryError(f"нет файла корпуса {corpus}: {corpus_entry(corpus)['file']}")
-    actual = digest(path.read_bytes())
+    data = path.read_bytes()
+    actual = digest(data)
     if actual != expected_sha256(corpus):
+        if digest(data.replace(b"\r\n", b"\n")) == expected_sha256(corpus):  # THIRD_REVIEW.md, finding 2
+            raise RegistryError(f"файл корпуса {corpus} с концами строк CRLF ({corpus_entry(corpus)['file']}): клон "
+                                "сделан с core.autocrlf=true (так Git для Windows делает по умолчанию), и закреплённые "
+                                f"хеши расходятся — {CLONE_COMMAND}; все такие файлы покажет python scripts/nir4.py "
+                                "doctor")
         raise RegistryError(f"файл корпуса {corpus} изменён: SHA-256 {actual[:12]}… вместо "
                             f"{expected_sha256(corpus)[:12]}…")
     return actual

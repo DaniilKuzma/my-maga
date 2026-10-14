@@ -83,6 +83,41 @@ def passed(code, output, expected):
     return last == expected
 
 
+PATH = re.compile(r"[\w.-]+(?:/[\w.-]+)+")
+
+
+def ignored(project, path):
+    """Whether git ignores the path (a file left out of git: the heavy records, the downloads of .cache/)."""
+    try:
+        done = subprocess.run(["git", "-C", str(project), "check-ignore", "-q", path], capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return done.returncode == 0
+
+
+def command_of(path):
+    """The command that brings a file left out of git (tests/needs.py, COMMANDS), or None."""
+    try:
+        from tests import needs
+        return needs.command_of(path)
+    except (ImportError, KeyError):
+        return None
+
+
+def missing_data(output, project=ROOT):
+    """[{path, command}] of the files a failed check names that are missing and left out of git: on a clone the check
+    of the protocol of NIR-3 reports «data changed» about a file that is simply not there (THIRD_REVIEW.md, finding 2)."""
+    found = []
+    for path in dict.fromkeys(PATH.findall(output)):
+        if not (Path(project) / path).exists() and ignored(project, path):
+            found.append({"path": path, "command": command_of(path)})
+    return found
+
+
+def no_data_note(missing):
+    return "нет данных: " + "; ".join(f"{m['path']} — {m['command'] or 'файл вне git'}" for m in missing)
+
+
 def git_commit(project):
     try:
         done = subprocess.run(["git", "-C", str(project), "rev-parse", "HEAD"], capture_output=True, text=True,
@@ -116,9 +151,13 @@ def run(chosen=None, root=None, job=None, python=None, project=ROOT, say=print):
                  else "failed", "skipped": skipped_of(output) if expected == "OK" else None,
                  "seconds": round(time.perf_counter() - started, 1),
                  "output_tail": output.strip()[-TAIL:], "finished_utc": now()}
+        if entry["status"] == "failed":
+            missing = missing_data(output, project)
+            if missing:  # a file left out of git is not there: no data, not a changed one (THIRD_REVIEW.md, finding 2)
+                entry.update(status="no_data", missing=missing, note=no_data_note(missing))
         document["checks"].append(entry)
         pipeline.write_atomic(path, pipeline.dump(document))
-        say(f"{name}: {entry['status']} ({entry['seconds']} с)")
+        say(f"{name}: {entry.get('note') or entry['status']} ({entry['seconds']} с)")
     document["finished_utc"] = now()
     pipeline.write_atomic(path, pipeline.dump(document))
     return document

@@ -1,0 +1,9 @@
+# Демонстрация комплекса без GPU (доработка комплекса, Задача 5; THIRD_REVIEW.md, находка 2): командная строка и
+# веб-интерфейс на подставной модели. requirements-web.txt не меняется (его хеш закреплён в протоколе семестра 4), а
+# Jinja2 и MarkupSafe закреплены только в requirements-qa.txt как зависимости torch — здесь те же версии, без torch.
+# Установка (режим UTF-8 обязателен: комментарии по-русски):
+#   python -X utf8 -m pip install -r requirements-demo.txt
+-r requirements-lock.txt
+-r requirements-web.txt
+Jinja2==3.1.6
+MarkupSafe==3.0.3

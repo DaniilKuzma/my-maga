@@ -19,6 +19,11 @@
   {% if s.protocol_note %}<dt>Протокол</dt><dd class="bad">{{ s.protocol_note }}</dd>{% endif %}
   {% if s.skipped %}<dt>Пропускаются</dt><dd>{{ s.skipped | join(", ") }} (single_step)</dd>{% endif %}
 </dl>
+<h4>Готовность окружения</h4>
+<dl class="facts">{% for e in s.environment %}
+  <dt>{{ e.what }}</dt><dd class="{{ 'ok' if e.ok else 'bad' }}">{{ "✓" if e.ok else "✗" }} {{ e.message }}</dd>{% endfor %}
+</dl>
+{% if not (s.environment | selectattr("ok", "equalto", false) | list | length == 0) %}<p class="bad">Окружение не готово: прогон откажет до первого этапа, которому нужно отмеченное ✗ (python scripts/nir4.py doctor покажет всё).</p>{% endif %}
 <p>Отклонения от значений по умолчанию:{% if not s.deviations %} нет{% endif %}</p>
 {% if s.deviations %}<ul class="deviations">{% for key, value in s.deviations %}<li><code>{{ key }}</code> = <code>{{ value }}</code></li>{% endfor %}</ul>{% endif %}
 <details><summary>Нормализованные настройки</summary><pre class="settings">{{ s.settings }}</pre></details>

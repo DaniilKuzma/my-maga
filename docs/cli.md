@@ -81,6 +81,29 @@ python scripts/nir4.py checks --only nir1_core snapshot
 
 Восемь проверок — шесть проверок заморозки НИР-1–3, тест снимка и сверка протокола семестра 4 (с Задачи 23): `nir1_core`, `nir2_data`, `nir2_protocol`, `nir2_extension_protocol`, `nir2_extension_data`, `nir3_protocol`, `snapshot`, `nir4_protocol`. Проверяется всегда этот проект; результат — `<root>/outputs/nir4/logs/checks/<id>.json`. Код выхода 1, если хоть одна проверка не прошла. `--job ID` — задача очереди (ставит страница «Целостность»).
 
+
+### `doctor` — проверка окружения
+
+```powershell
+python scripts/nir4.py doctor
+python scripts/nir4.py doctor --download-udpipe
+```
+
+Доработка комплекса, Задача 5 (`THIRD_REVIEW.md`, находка 2). Проверяет, ничего не меняя в проекте:
+- Python — 3.12; пять `verify` и восемь проверок — только на 3.12.1;
+- концы строк — файлы, которые в git хранятся с LF, а в рабочем дереве — с CRLF (`git ls-files --eol`; без git — по SHA-256 демонстрационного корпуса с заменой CRLF на LF);
+- модель UDPipe — есть ли, совпадает ли SHA-256;
+- пакеты демонстрации (`requirements-demo.txt`) и прогонов на GPU (torch с CUDA, transformers);
+- свободное место против `min_free_disk_gb` (20 ГБ);
+- карту и свободную видеопамять.
+
+На каждую проблему печатает готовую команду для PowerShell и для POSIX. Код выхода 0, если демонстрация (командная строка и интерфейс) запустится; GPU, torch и transformers ей не нужны, их отсутствие — замечание. `--download-udpipe` сначала скачивает модель UDPipe по `nir1/second_parser.py::MODEL_URL` средствами Python (без curl) в `.cache/udpipe/`: каталоги создаются, SHA-256 сверяется до того, как файл встаёт на место; файл с верным хешем не перекачивается.
+
+С той же задачи прогон отказывает понятной строкой вместо traceback:
+- корпус с концами строк CRLF — сообщение про концы строк и команда клонирования;
+- этапу, который разбирает UDPipe (P-strict, стражи, `parser_check: subtree`), нет модели — до первого такого этапа, с командой `doctor --download-udpipe`; задача очереди получает то же сообщение.
+
+С `--root` команды `run`, `resume` и `report` печатают полный путь отчёта.
 ## `python -m nir4.web` — веб-интерфейс
 
 ```powershell

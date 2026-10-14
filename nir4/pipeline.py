@@ -45,6 +45,7 @@ from __future__ import annotations
 from collections import Counter
 from contextlib import chdir, contextmanager
 from datetime import datetime, timezone
+from functools import lru_cache
 import gc
 import json
 import os
@@ -1171,11 +1172,60 @@ STAGES = {"generate": generate, "test": test, "search": search_stage, "minimize"
           "packet": packet_stage, "read": read_stage, "report": report_stage}
 
 
+def udpipe_stages(s):
+    """The stages that parse with the model of UDPipe (the second parser): generate with generator.parser_check
+    subtree, test with generator.guards, search and minimize of a run of chains with P-strict or guards."""
+    stages = set()
+    if s["generator"].get("parser_check") == "subtree":
+        stages.add("generate")
+    if s["generator"]["guards"]:
+        stages.add("test")
+    if s["kind"] == "chains" and (s["profile"] == "P-strict" or s["generator"]["guards"]):
+        stages |= {"search", "minimize"}
+    return stages
+
+
+UDPIPE_COMMAND = "python scripts/nir4.py doctor --download-udpipe"
+
+
+@lru_cache(maxsize=4)
+def udpipe_state(path, size, mtime_ns):
+    """None when the model of UDPipe at `path` has the pinned SHA-256, else what is wrong (cached by size and time)."""
+    from nir1.second_parser import MODEL_SHA256
+    if size is None:
+        return "нет файла"
+    return None if digest(Path(path).read_bytes()) == MODEL_SHA256 else "SHA-256 не совпадает с закреплённым"
+
+
+def udpipe_problem(run, until="report"):
+    """Why the stages of `run` up to `until` that still have to run cannot parse with UDPipe (the model missing or
+    changed), with the command that brings it; None when it is there or no such stage is left (THIRD_REVIEW.md,
+    finding 2: the search stage of the demonstration ended in a bare traceback without the model)."""
+    from nir1.second_parser import DEFAULT_MODEL
+    left = [n for n in IMPLEMENTED[:IMPLEMENTED.index(until) + 1] if n in udpipe_stages(run.settings)
+            and (run.stage(n).manifest or {}).get("status") not in ("complete", "skipped")]
+    if not left:
+        return None
+    stat = DEFAULT_MODEL.stat() if DEFAULT_MODEL.is_file() else None
+    state = udpipe_state(str(DEFAULT_MODEL), stat and stat.st_size, stat and stat.st_mtime_ns)
+    if state is None:
+        return None
+    return (f"этапам {', '.join(left)} нужна модель UDPipe .cache/udpipe/{DEFAULT_MODEL.name} ({state}): с ней "
+            f"разбирают профиль P-strict и стражи — {UDPIPE_COMMAND}")
+
+
+def require_udpipe(run, until="report"):
+    problem = udpipe_problem(run, until)
+    if problem:
+        raise PipelineError(problem)
+
+
 def run_stages(normalized, until="report", root=None):
     """The stages in their order up to `until` (included); returns the manifests of the stages."""
     if until not in IMPLEMENTED:
         raise PipelineError(f"этап {until!r} ещё не реализован; есть: {', '.join(IMPLEMENTED)}")
     run = Run(normalized, root)
+    require_udpipe(run, until)  # before the first stage (THIRD_REVIEW.md, finding 2)
     done = {}
     with run.locked():
         run.open()

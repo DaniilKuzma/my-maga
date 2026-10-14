@@ -12,12 +12,12 @@
         <td><code>{{ c.name }}</code></td>
         <td>{{ c.title }}</td>
         <td><code>{{ c.command }}</code></td>
-        <td>{% if r %}<span class="{{ 'ok' if r.status == 'intact' else 'bad' }}">{{ "✓ intact" if r.status == "intact" else "✗ не прошла" }}</span>{% else %}<span class="muted">не запускалась</span>{% endif %}</td>
+        <td>{% if r %}<span class="{{ 'ok' if r.status == 'intact' else 'bad' }}">{{ "✓ intact" if r.status == "intact" else ("нет данных" if r.status == "no_data" else "✗ не прошла") }}</span>{% else %}<span class="muted">не запускалась</span>{% endif %}</td>
         <td>{{ r.finished_utc if r else "—" }}</td>
         <td>{{ (r.seconds | duration) if r else "—" }}</td>
         <td>{% if r %}<a href="/runs/{{ r.job }}"><code>{{ r.job[:20] }}</code></a>{% else %}—{% endif %}</td>
       </tr>
-      {% if r and r.status != "intact" %}<tr class="error"><td colspan="7"><pre>{{ r.output_tail }}</pre></td></tr>{% endif %}
+      {% if r and r.status == "no_data" %}<tr class="error"><td colspan="7">{% for m in r.missing %}<p>нет данных: <code>{{ m.path }}</code> — {% if m.command %}<code>{{ m.command }}</code>{% else %}файл вне git{% endif %}</p>{% endfor %}</td></tr>{% elif r and r.status != "intact" %}<tr class="error"><td colspan="7"><pre>{{ r.output_tail }}</pre></td></tr>{% endif %}
     {% endfor %}
     </tbody>
   </table>

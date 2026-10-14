@@ -20,13 +20,38 @@
 - Одна instruct-LLM (Qwen2.5-7B-Instruct, NF4) на тех же наборах: доля нарушений 0,054–0,090, у верхней границы энкодеров и выше (§32.15).
 - Все смысловые оценки — ассистента (`independent: false`), независимой проверки людьми нет.
 
-**Как запустить** (Windows; для Linux и macOS — `.venv/bin/python`, полная установка — раздел «Установка и проверка» и [docs/user_guide.md](docs/user_guide.md)):
+**Как запустить** демонстрацию — подставная модель на демонстрационном корпусе, без GPU. Нужны Git, Python 3.12, около 1 ГБ на пакеты и 20 ГБ свободного места: этапы проверяют `min_free_disk_gb`, хотя демонстрация пишет мегабайты. Блок копируется целиком. `-c core.autocrlf=false` обязателен: Git для Windows по умолчанию заменяет LF на CRLF, и тогда расходятся все закреплённые хеши (корпусов, манифестов, кода).
+
+Windows (PowerShell):
 
 ```powershell
-.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-lock.txt -r requirements-web.txt   # после python -m venv .venv
-.venv\Scripts\python.exe -m unittest discover -s tests                                             # тесты; без .cache/ часть пропускается
-.venv\Scripts\python.exe scripts/nir4.py run nir4/data/demo_settings.json                          # демонстрационный прогон комплекса без GPU
+git clone -c core.autocrlf=false https://github.com/DaniilKuzma/my-maga.git
+cd my-maga
+python -m venv .venv
+.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-demo.txt
+.venv\Scripts\python.exe scripts/nir4.py doctor --download-udpipe
+.venv\Scripts\python.exe scripts/nir4.py run nir4/data/demo_settings.json
+.venv\Scripts\python.exe -m nir4.web
 ```
+
+Linux и macOS:
+
+```bash
+git clone -c core.autocrlf=false https://github.com/DaniilKuzma/my-maga.git
+cd my-maga
+python3 -m venv .venv
+.venv/bin/python -X utf8 -m pip install -r requirements-demo.txt
+.venv/bin/python scripts/nir4.py doctor --download-udpipe
+.venv/bin/python scripts/nir4.py run nir4/data/demo_settings.json
+.venv/bin/python -m nir4.web
+```
+
+- `python` — Python 3.12. Если их несколько: `py -3.12 -m venv .venv` (Windows), `python3.12 -m venv .venv` (POSIX).
+- `-X utf8` нужен pip: в файлах зависимостей комментарии по-русски.
+- `doctor` проверяет Python, концы строк, модель UDPipe, пакеты, место на диске и карту и на каждую проблему печатает команду. `--download-udpipe` скачивает модель UDPipe (45,9 МБ, [CC BY-NC-SA](https://ufal.mff.cuni.cz/udpipe/1/models)) в `.cache/udpipe/` и сверяет SHA-256.
+- Прогон пишет в `outputs/nir4/runs/demo/` (каталог вне git); отчёт — `report.md` там же.
+- Интерфейс открывается по адресу http://127.0.0.1:8000/; остановка — Ctrl+C.
+- Полная установка для прогонов моделей на GPU — раздел «Установка и проверка», тесты и проверки — [TESTING.md](TESTING.md).
 
 **Где документы:** метод — [research/method.md](research/method.md); генератор — [GENERATOR.md](GENERATOR.md); протоколы и манифесты — `research/*_protocol.md`, `research/*_manifest.json`; ход работы — [research/PROGRESS_REPORT.md](research/PROGRESS_REPORT.md); команды проверки — [TESTING.md](TESTING.md); комплекс — [docs/](docs/user_guide.md).
 
@@ -44,15 +69,22 @@
 
 ## Установка и проверка
 
+Демонстрация без GPU — блок «Как запустить» выше (`requirements-demo.txt`). Полная установка для прогонов моделей на GPU (NVIDIA, драйвер CUDA 13; колесо `torch==2.14.0+cu130` около 2 ГБ, для Linux и Windows):
+
 ```powershell
+git clone -c core.autocrlf=false https://github.com/DaniilKuzma/my-maga.git
+cd my-maga
 python -m venv .venv
-.venv/Scripts/python.exe -X utf8 -m pip install -r requirements-lock.txt
-.venv/Scripts/python.exe -m unittest discover -s tests
+.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-lock.txt
+.venv\Scripts\python.exe -X utf8 -m pip install -c requirements-lock.txt -r requirements-qa.txt
+.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-web.txt -c requirements-lock.txt -c requirements-qa.txt
+.venv\Scripts\python.exe scripts/nir4.py doctor --download-udpipe
+.venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
 - Python 3.12. Генератор, проверщики и тесты работают на CPU; прогоны моделей НИР-2–4 и обучение контрольной модели НИР-2 — на GPU (разделы ниже). Пять `verify` и восемь проверок целостности дают `intact` только на Python 3.12.1: эту версию записала замороженная проверка окружения главного эксперимента, ядро НИР-1 не меняется (второе ревью, Задача 18; `TESTING.md`). Команды для Linux и macOS — с `.venv/bin/python` (`TESTING.md`, `docs/user_guide.md`).
 - `requirements-lock.txt` — полный закреплённый набор; `requirements-audit.txt` — прямые зависимости.
-- Модель UDPipe для режима `--parser-check subtree` лежит в `.cache/udpipe/`. На другой машине загрузите `MODEL_URL` из `nir1/second_parser.py` в путь `DEFAULT_MODEL`; SHA-256 проверяется при открытии. Модель 45,9 МБ, [условия CC BY-NC-SA](https://ufal.mff.cuni.cz/udpipe/1/models).
+- Модель UDPipe (`.cache/udpipe/`) нужна профилю P-strict (он по умолчанию), стражам и режиму `--parser-check subtree`. Её скачивает `scripts/nir4.py doctor --download-udpipe` (по `MODEL_URL` из `nir1/second_parser.py`, SHA-256 сверяется). Модель 45,9 МБ, [условия CC BY-NC-SA](https://ufal.mff.cuni.cz/udpipe/1/models).
 - Проверка чистой установки — `research/verification.json`, раздел `clean_install`; комплекса семестра 4 — `scripts/nir4_install_check.py check` (новое окружение Python при сохранённых кэшах: веса моделей, выгрузка SberQuAD, кэш разборов и модель UDPipe остаются в `.cache/`, итог записывает, какие из них были (`caches`); на клоне без `.cache/` тесты, которым он нужен, пропускаются), результат — `outputs/nir4/clean_install.json`.
 - `-X utf8` обязателен: в файлах зависимостей комментарии по-русски в UTF-8, а pip 23.2.1 без режима UTF-8 читает их в кодировке локали Windows (cp1251) и останавливается с `UnicodeDecodeError` (найдено проверкой чистой установки, `scripts/nir4_install_check.py`, Задача 20 семестра 4).
 - Замороженное ядро НИР-1 — тег git `nir1-frozen`. После него в НИР-2 (Задача 9а) исправлены две краевые ошибки ядра (`load_checkpoints` при строке `null`, `jsonl_lines` при U+2028 внутри JSON-строки); патчи записаны в `post_freeze_patches` манифеста главного эксперимента, `main_experiment.py verify` их принимает, демонстрации и ранги 1–100 перегенерированы без изменений записей (`scripts/nir2_patch.py`).
@@ -323,12 +355,13 @@ python scripts/nir3_snapshot.py                # тесты, шесть пров
 **Быстрый старт** (подставная модель на демонстрационном корпусе, без GPU):
 
 ```powershell
+.venv\Scripts\python.exe scripts/nir4.py doctor                            # окружение: концы строк, UDPipe, пакеты, диск, карта
 .venv\Scripts\python.exe -m nir4.web                                      # интерфейс: http://127.0.0.1:8000/
 .venv\Scripts\python.exe scripts/nir4.py run nir4/data/demo_settings.json   # тот же прогон из командной строки
 .venv\Scripts\python.exe scripts/nir4.py checks                            # шесть проверок НИР-1–3, тест снимка и сверка протокола семестра 4
-.venv\Scripts\python.exe scripts/nir4_install_check.py check               # новое окружение Python при сохранённых кэшах и сверка
-.venv\Scripts\python.exe scripts/nir4_snapshot.py write                     # снимок проверки -> research/verification.json (≈ 25 мин)
 ```
+
+Проверка установки в новом окружении и снимок проверки — долгие команды разработчика, они в [TESTING.md](TESTING.md).
 
 **Что сделано:**
 - конвейер `generate → test → search → minimize → packet → read → report` с манифестами этапов, контрольными точками и продолжением; на нетронутом ядре он воспроизвёл записи НИР-2 и НИР-3 — байт в байт без полей хешей кода (`NIR4.md` §10);

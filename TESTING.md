@@ -576,3 +576,12 @@ D:\my-maga\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_corpus_integr
 .venv\Scripts\python.exe -m unittest tests.test_nir4_snapshot                 # прошлое как в снимке; документы, тесты и новые результаты не сверяются (FrozenPastTest)
 .venv\Scripts\python.exe -m unittest tests.test_nir4_install_check.ReferenceTest   # демонстрация даёт выходы эталона (нужна модель UDPipe)
 ```
+
+**Запуск на чужой машине** (Задача 5, `THIRD_REVIEW.md`, находка 2). Демонстрация без GPU ставится из `requirements-demo.txt` (README, «Как запустить»). `doctor` проверяет окружение и печатает команды для PowerShell и POSIX; тесты — `tests.test_nir4_doctor`. Долгие команды разработчика, убранные из «Быстрого старта» README: проверка установки в новом окружении (≈ 20 мин) и снимок проверки (≈ 25 мин; с Задачи 3а не переснимается — правило 12):
+
+```powershell
+.venv\Scripts\python.exe scripts/nir4.py doctor --download-udpipe
+.venv\Scripts\python.exe -m unittest tests.test_nir4_doctor
+.venv\Scripts\python.exe scripts/nir4_install_check.py check
+.venv\Scripts\python.exe scripts/nir4_snapshot.py write
+```

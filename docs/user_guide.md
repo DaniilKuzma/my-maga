@@ -6,7 +6,31 @@ ALLOW генератора означает, что перестановка п�
 
 ## 1. Установка
 
-Windows (Linux и macOS — ниже), Python 3.12; пять `verify` и восемь проверок целостности требуют ровно Python 3.12.1 (версия записана в замороженной проверке окружения главного эксперимента). Для настоящих моделей — GPU NVIDIA с драйвером для CUDA 13.0 и новее (проверено на RTX 4070 12 ГБ). Подставной модели `stub` GPU не нужен.
+**Демонстрация без GPU** (подставная модель `stub`, командная строка и интерфейс; доработка комплекса, Задача 5). Тот же рецепт, что в README, «Как запустить»: клон без замены концов строк, окружение, `requirements-demo.txt` (закреплённые пакеты, веб-слой и Jinja2, без torch), проверка окружения со скачиванием модели UDPipe.
+
+```powershell
+git clone -c core.autocrlf=false https://github.com/DaniilKuzma/my-maga.git
+cd my-maga
+python -m venv .venv
+.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-demo.txt
+.venv\Scripts\python.exe scripts/nir4.py doctor --download-udpipe
+.venv\Scripts\python.exe scripts/nir4.py run nir4/data/demo_settings.json
+.venv\Scripts\python.exe -m nir4.web
+```
+
+```bash
+git clone -c core.autocrlf=false https://github.com/DaniilKuzma/my-maga.git
+cd my-maga
+python3 -m venv .venv
+.venv/bin/python -X utf8 -m pip install -r requirements-demo.txt
+.venv/bin/python scripts/nir4.py doctor --download-udpipe
+.venv/bin/python scripts/nir4.py run nir4/data/demo_settings.json
+.venv/bin/python -m nir4.web
+```
+
+Без `-c core.autocrlf=false` Git для Windows заменяет LF на CRLF, закреплённые хеши расходятся, и прогон откажет с сообщением о концах строк; `doctor` покажет такие файлы и команду. Этапы проверяют 20 ГБ свободного места (`min_free_disk_gb`), хотя демонстрация пишет мегабайты.
+
+**Полная установка для GPU.** Windows (Linux и macOS — ниже), Python 3.12; пять `verify` и восемь проверок целостности требуют ровно Python 3.12.1 (версия записана в замороженной проверке окружения главного эксперимента). Для настоящих моделей — GPU NVIDIA с драйвером для CUDA 13.0 и новее (проверено на RTX 4070 12 ГБ). Подставной модели `stub` GPU не нужен.
 
 ```powershell
 python -m venv .venv

@@ -9844,6 +9844,78 @@
    "frozen_sha256": "b130fd16be79bd0f809ab8832c7474ed7dfcd703c763b928e24f1c7d808776d8",
    "revised_sha256": "4d1be684e7ec2bcf5e566bc665f0fefa9e52fd020937f79b2d5c51af680abcba",
    "reason": "«—» вместо None в счётчиках прогресса (находка 9)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 5",
+   "recorded_at_utc": "2026-10-14T06:48:49.280248+00:00",
+   "path": "scripts/nir4.py",
+   "frozen_sha256": "7303f4a1c06decab283fffe7205afe26bae11a91d378174446fd2d4ea6df4eeb",
+   "revised_sha256": "cc38d0bf0043afdaa171c59567f73da2b10724738f35bfc641bd7435f3a9c0d2",
+   "reason": "команда doctor [--download-udpipe]; UDPipe до первого этапа; полный путь отчёта при --root (находка 2)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 5",
+   "recorded_at_utc": "2026-10-14T06:48:49.632892+00:00",
+   "path": "nir4/doctor.py",
+   "frozen_sha256": null,
+   "revised_sha256": "ea89f99e28ac43aeceda51f43db299e2a9be87d3c710c31edfbe64f071534270",
+   "reason": "новый модуль: проверка окружения doctor и скачивание модели UDPipe (THIRD_REVIEW.md, находка 2); новый файл списка кода — запись, без которой verify и тест снимка не intact"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 5",
+   "recorded_at_utc": "2026-10-14T06:48:49.970672+00:00",
+   "path": "nir4/web/runs.py",
+   "frozen_sha256": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "revised_sha256": "5d75cd32d71d6a95090bff6265c2002f435762e2437de5bca89c850f001f6a3e",
+   "reason": "готовность окружения в проверке настроек отдельно от схемы: корпус и модель UDPipe (находка 2)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 5",
+   "recorded_at_utc": "2026-10-14T06:48:50.305703+00:00",
+   "path": "nir4/web/templates/_check.html",
+   "frozen_sha256": "6387920a50dc7353e7c7f45771e9ec058f3b23d858f4e45127c5df1c7e8a22ef",
+   "revised_sha256": "b49455b786cc7a77450a831c3fc6cdd5715543499bd44e886dfbb30036a1f18d",
+   "reason": "блок «Готовность окружения» (находка 2)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 5",
+   "recorded_at_utc": "2026-10-14T06:48:50.646932+00:00",
+   "path": "nir4/registry.py",
+   "frozen_sha256": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+   "revised_sha256": "a4f8f5febc345cf30dac784ae728e40da8e7a263aae05ea1684cf76c6ee28608",
+   "reason": "check_corpus: корпус с концами строк CRLF — сообщение про концы строк и команда клонирования (находка 2)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 5",
+   "recorded_at_utc": "2026-10-14T06:48:50.982121+00:00",
+   "path": "nir4/web/templates/_integrity_checks.html",
+   "frozen_sha256": "f2f2698e609740a05c6bea26bad1d75f2b2ae961db01e016c97e0057f934724c",
+   "revised_sha256": "70cce05733d9d5076ede936d45d5e07ce6a3a92808298ee0ec4b636f031cb366",
+   "reason": "состояние «нет данных» с файлом и командой (находка 2)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 5",
+   "recorded_at_utc": "2026-10-14T06:48:51.329905+00:00",
+   "path": "nir4/checks.py",
+   "frozen_sha256": "65e3caaf1af5c8afe24010e61790f603bfbd78c383b93f1162e69a50da1ac045",
+   "revised_sha256": "6f638d5f6b4d1b6c96ba36e1714b32f54cf676a2006f20328b8bfa9cd865ec38",
+   "reason": "отсутствующий gitignored файл в выводе проверки — состояние no_data «нет данных: файл — команда», а не «data changed» (находка 2)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 5",
+   "recorded_at_utc": "2026-10-14T06:48:51.659274+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "9bfa1ce7f536e20db365077c928905c7f7d1a24ca26d9a002180a2e381a31695",
+   "reason": "udpipe_stages, udpipe_problem, require_udpipe — модель UDPipe проверяется до первого этапа, которому она нужна (находка 2)"
   }
  ]
 }

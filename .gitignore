@@ -45,6 +45,9 @@ outputs/nir4/jobs.sqlite-*
 outputs/nir4/jobs.lock
 outputs/nir4/logs/
 outputs/nir4/cache/
+# Доработка комплекса, Задача 5 (THIRD_REVIEW.md, находка 2): каталог прогонов по умолчанию — демонстрация без --root
+# пишет сюда; в git здесь ничего нет
+outputs/nir4/runs/
 # Семестр 4: тяжёлые воспроизводимые записи прогонов конвейера, часть с текстами корпусов (хеши — в stage.json этапов)
 outputs/nir4/**/generate/input.jsonl
 outputs/nir4/**/run.allowed.jsonl

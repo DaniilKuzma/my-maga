@@ -10,6 +10,8 @@
   python scripts/nir4.py model <settings.json>                  download a model of the user (custom_model) and bring a
                                                                 corpus of the user (corpus_file) to the rows of the project
   python scripts/nir4.py checks [--only NAME ...]               the six checks of NIR-1–3 and the test of the snapshot
+  python scripts/nir4.py doctor [--download-udpipe]             the environment: Python, line endings, the model of
+                                                                UDPipe, the packages, the disk, the card (nir4/doctor.py)
   run and resume also take --job ID (the job of the queue, nir4/jobs.py, that started the run) and every command
   --root DIR (the root the paths of a run are relative to: this project by default; the queue and tests give another)
 
@@ -63,15 +65,22 @@ def line(name, manifest):
     return f"{name}: {STATUS.get(manifest['status'], manifest['status'])} ({done}, {manifest['seconds']:.1f} с)"
 
 
-def execute(run, until):
+def shown(run, path, absolute):
+    """A path of the run as printed: relative to the root, or full when the root was given (--root): the current
+    directory is then not the root (THIRD_REVIEW.md, finding 2)."""
+    return str(path.resolve()) if absolute else run.relative(path)
+
+
+def execute(run, until, absolute=False):
     if until not in pipeline.IMPLEMENTED:
         raise pipeline.PipelineError(f"этап {until!r} неизвестен; есть: {', '.join(pipeline.IMPLEMENTED)}")
+    pipeline.require_udpipe(run, until)  # before the first stage that parses with it (THIRD_REVIEW.md, finding 2)
     with run.locked():  # one process in a run directory (second review, finding 10)
         run.open()
         for name in pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until) + 1]:
             print(line(name, pipeline.STAGES[name](run)), flush=True)
     if (run.dir / "report.md").exists() and until == "report":
-        print(f"отчёт: {run.relative(run.dir / 'report.md')}")
+        print(f"отчёт: {shown(run, run.dir / 'report.md', absolute)}")
 
 
 def inside(run, path):
@@ -151,7 +160,23 @@ def main(argv=None, root=ROOT):
     command.add_argument("--job", metavar="ID", help="задача очереди (nir4/jobs.py), которая их запустила")
     command.add_argument("--root", metavar="КАТАЛОГ", help="корень, в outputs/nir4/logs/checks/ которого пишется "
                                                            "результат (проверяется всегда этот проект)")
+    command = commands.add_parser("doctor", help="проверка окружения: Python, концы строк, модель UDPipe, пакеты, диск, "
+                                                  "карта; ничего не меняет (доработка комплекса, Задача 5)")
+    command.add_argument("--download-udpipe", action="store_true",
+                         help="сначала скачать модель UDPipe в .cache/udpipe/ (SHA-256 проверяется)")
     args = cli.parse_args(argv)
+    if args.command == "doctor":
+        from nir4 import doctor
+        if args.download_udpipe:
+            try:
+                path = doctor.download_udpipe()
+            except (OSError, ValueError) as error:  # urllib.error.URLError is an OSError
+                print(f"модель UDPipe не скачана: {error}", file=sys.stderr)
+                return 1
+            print(f"модель UDPipe: {doctor.relative(path)}")
+        lines, ready = doctor.render(doctor.diagnose())
+        print("\n".join(lines))
+        return 0 if ready else 1
     if args.command == "checks":
         if args.job:
             print(f"задача {args.job}: проверки целостности", flush=True)
@@ -168,7 +193,7 @@ def main(argv=None, root=ROOT):
             run.min_free_vram_mib = args.min_free_vram
             if args.job:
                 print(f"задача {args.job}: прогон {run.relative(run.dir)}", flush=True)
-            execute(run, args.until)
+            execute(run, args.until, absolute=bool(args.root))
         elif args.command == "model":
             note = registry.out_of_protocol(run.settings)
             if registry.origin(run.settings["model"]) == "custom":
@@ -193,7 +218,7 @@ def main(argv=None, root=ROOT):
         elif args.command == "report":
             with run.locked():
                 pipeline.report_stage(run)
-            print(f"отчёт: {run.relative(run.dir / 'report.md')}")
+            print(f"отчёт: {shown(run, run.dir / 'report.md', bool(args.root))}")
         elif args.command == "verify":
             problems = verify(run)
             print("\n".join(problems) if problems else "intact")
