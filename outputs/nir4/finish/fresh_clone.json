@@ -1,0 +1,129 @@
+{
+ "schema": "nir4_fresh_clone",
+ "task": "Доработка комплекса, Задача 5",
+ "url": "https://github.com/DaniilKuzma/my-maga.git",
+ "platform": "win32",
+ "gpu": "скрыт (CUDA_VISIBLE_DEVICES=-1)",
+ "workdir": "временный каталог системы (удалён)",
+ "readme": "README.md, «Как запустить» (PowerShell)",
+ "clone_default_git": {
+  "clone": {
+   "exit": 0,
+   "seconds": 20.6,
+   "commit": "1ca52338a256104c791f0661493a7564b1440e92",
+   "core_autocrlf": "true"
+  },
+  "doctor": {
+   "exit": 1,
+   "seconds": 5.8,
+   "line_endings_problem": true,
+   "crlf_files": 1144,
+   "command_printed": true
+  },
+  "demo": {
+   "exit": 1,
+   "seconds": 0.3,
+   "message_line_endings": true,
+   "traceback": false
+  },
+  "in_place_fix": {
+   "exits": [
+    0,
+    0,
+    0
+   ],
+   "line_endings_ok_after": true
+  }
+ },
+ "clone_autocrlf_false": {
+  "clone": {
+   "exit": 0,
+   "seconds": 23.0,
+   "commit": "1ca52338a256104c791f0661493a7564b1440e92"
+  },
+  "venv": {
+   "exit": 0,
+   "seconds": 10.9,
+   "python": "Python 3.12.1"
+  },
+  "install": {
+   "exit": 0,
+   "seconds": 37.9,
+   "torch_installed": false,
+   "jinja2_installed": true,
+   "pip_check_exit": 0
+  },
+  "doctor": {
+   "exit": 0,
+   "seconds": 19.9,
+   "ready": true,
+   "udpipe_sha256": "16894d425ee328ace668a9d2f7ea5ff945468247d146333e8688f9200fa114e2",
+   "marks": [
+    "✓ python",
+    "✓ line_endings",
+    "✓ udpipe",
+    "✓ packages_demo",
+    "· packages_gpu",
+    "✓ disk",
+    "· gpu"
+   ]
+  },
+  "demo_cli": {
+   "exit": 0,
+   "seconds": 18.1,
+   "stages": [
+    "generate",
+    "test",
+    "search",
+    "minimize",
+    "packet",
+    "read"
+   ],
+   "problems": [],
+   "code_changed": [
+    "generate",
+    "test",
+    "search",
+    "minimize",
+    "packet",
+    "read"
+   ],
+   "report_line": "отчёт",
+   "git_status_clean": true
+  },
+  "web": {
+   "submit_status": 200,
+   "queued": true,
+   "job_state": "complete",
+   "results_page_status": 200,
+   "forbidden_without_hx": 403,
+   "seconds": 20.2
+  },
+  "tests_without_udpipe": {
+   "exit": 0,
+   "wall_seconds": 525.3,
+   "ran": 1058,
+   "seconds": 519.204,
+   "ok": true,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 154,
+   "skipped_through_needs": 154,
+   "other_skip_reasons": []
+  },
+  "tests_with_udpipe": {
+   "exit": 0,
+   "wall_seconds": 1130.0,
+   "ran": 1153,
+   "seconds": 1125.422,
+   "ok": true,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 60,
+   "skipped_through_needs": 60,
+   "other_skip_reasons": []
+  }
+ },
+ "seconds": 1823.2,
+ "removed": true
+}
