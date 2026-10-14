@@ -29,10 +29,18 @@ class DefinitionsTest(unittest.TestCase):
     """Задача 1: the definitions of the analyses are pinned before they are counted."""
 
     def test_the_file_is_that_of_its_last_entry(self):
+        """The last entry pins the file up to the sections of the third review; since PLAN_NIR4_FINISH.md, Задача 3а
+        (rule 12) a section of the third review is pinned by its commit before the counting, without an entry: every
+        section after the registered part is marked «третье ревью»."""
         entry = review2.last_entry(review2.DEFINITIONS_KEY)
         self.assertIsNotNone(entry, "the definitions are not registered (scripts/review2.py addendum)")
         self.assertEqual(entry["kind"], "protocol_addendum")
-        self.assertEqual(entry["files_sha256"], {review2.DEFINITIONS: digest((ROOT / review2.DEFINITIONS).read_bytes())})
+        text = (ROOT / review2.DEFINITIONS).read_text(encoding="utf-8")
+        cut = text.find("\n## (с)")
+        registered = text[:cut] if cut >= 0 else text
+        self.assertEqual(entry["files_sha256"], {review2.DEFINITIONS: digest(registered.encode("utf-8"))})
+        later = [line for line in text[len(registered):].splitlines() if line.startswith("## ")]
+        self.assertTrue(all("третье ревью" in line for line in later), later)
 
     def test_line_endings_lf(self):
         for path in (review2.DEFINITIONS, "scripts/review2.py", "tests/test_second_review.py"):
@@ -759,8 +767,14 @@ class WordIntegrityPipelineTest(unittest.TestCase):
         self.assertEqual(spaces["words_changed"], spaces["failed"])
         self.assertEqual(spaces["named_in_records"], 0)
         self.assertEqual(sum(v["violations"] for v in spaces["affected_searches"].values()), 0)
-        self.assertEqual(document["checker"], {"scripts/check_word_integrity.py": digest(
-            (ROOT / "scripts/check_word_integrity.py").read_bytes())})
+        # the checker of the run: a recorded version of the file (frozen, or by a code revision: W5 came after it,
+        # PLAN_NIR4_FINISH.md, Задача 6)
+        manifest = load(nir4_protocol.MANIFEST)
+        path = "scripts/check_word_integrity.py"
+        recorded = {manifest["frozen"]["code_sha256"].get(path)} | {
+            e["revised_sha256"] for e in manifest["addenda"] if e.get("kind") == "code_revision" and e["path"] == path}
+        self.assertIn(document["checker"][path], recorded)
+        self.assertEqual(list(document["checker"]), [path])
         entry = review2.last_entry("word_integrity_pipeline")
         self.assertIsNotNone(entry, "not registered (scripts/review2.py word-integrity-equivalence --register)")
         path = review2.WORD_INTEGRITY_EQUIVALENCE.relative_to(ROOT).as_posix()

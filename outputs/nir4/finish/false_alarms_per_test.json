@@ -1,0 +1,340 @@
+{
+ "schema": "finish_false_alarms_per_test",
+ "task": "Доработка комплекса, Задача 6",
+ "definitions": "research/second_review_definitions.md (у)",
+ "finding": "THIRD_REVIEW.md, finding 14",
+ "corpora": {
+  "sberquad_val_eval": {
+   "S2": {
+    "by_pairs": {
+     "pairs": 80,
+     "false_alarm": {
+      "value": 0.0625,
+      "ci95": [
+       0.0,
+       0.1528
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.1,
+      "ci95": [
+       0.0122,
+       0.213
+      ]
+     }
+    },
+    "by_tests": {
+     "tests": 62,
+     "false_alarm_tests": 3,
+     "false_alarm": {
+      "value": 0.0484,
+      "ci95": [
+       0.0,
+       0.1077
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.0645,
+      "ci95": [
+       0.0145,
+       0.1324
+      ]
+     }
+    },
+    "pairs_per_test": {
+     "false_alarm": 1.667,
+     "other": 1.271
+    }
+   },
+   "S3": {
+    "by_pairs": {
+     "pairs": 77,
+     "false_alarm": {
+      "value": 0.0649,
+      "ci95": [
+       0.0,
+       0.1585
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.1039,
+      "ci95": [
+       0.0125,
+       0.2209
+      ]
+     }
+    },
+    "by_tests": {
+     "tests": 59,
+     "false_alarm_tests": 3,
+     "false_alarm": {
+      "value": 0.0508,
+      "ci95": [
+       0.0,
+       0.1132
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.0678,
+      "ci95": [
+       0.0152,
+       0.1379
+      ]
+     }
+    },
+    "pairs_per_test": {
+     "false_alarm": 1.667,
+     "other": 1.286
+    }
+   },
+   "D": {
+    "by_pairs": {
+     "pairs": 80,
+     "false_alarm": {
+      "value": 0.3625,
+      "ci95": [
+       0.2188,
+       0.506
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.375,
+      "ci95": [
+       0.2308,
+       0.5169
+      ]
+     }
+    },
+    "by_tests": {
+     "tests": 60,
+     "false_alarm_tests": 17,
+     "false_alarm": {
+      "value": 0.2833,
+      "ci95": [
+       0.1695,
+       0.4068
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.3,
+      "ci95": [
+       0.1833,
+       0.4255
+      ]
+     }
+    },
+    "pairs_per_test": {
+     "false_alarm": 1.706,
+     "other": 1.186
+    }
+   },
+   "B": {
+    "by_pairs": {
+     "pairs": 300,
+     "false_alarm": {
+      "value": 0.8314,
+      "ci95": [
+       0.7815,
+       0.8772
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.8375,
+      "ci95": [
+       0.7889,
+       0.8823
+      ]
+     }
+    },
+    "by_tests": {
+     "tests": 271,
+     "false_alarm_tests": 223,
+     "false_alarm": {
+      "value": 0.8229,
+      "ci95": [
+       0.7738,
+       0.8687
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.8303,
+      "ci95": [
+       0.7815,
+       0.875
+      ]
+     }
+    },
+    "pairs_per_test": {
+     "false_alarm": 1.117,
+     "other": 1.062
+    }
+   }
+  },
+  "xquad_ru": {
+   "S2": {
+    "by_pairs": {
+     "pairs": 44,
+     "false_alarm": {
+      "value": 0.1591,
+      "ci95": [
+       0.0222,
+       0.3208
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.2045,
+      "ci95": [
+       0.0222,
+       0.4359
+      ]
+     }
+    },
+    "by_tests": {
+     "tests": 39,
+     "false_alarm_tests": 4,
+     "false_alarm": {
+      "value": 0.1026,
+      "ci95": [
+       0.0204,
+       0.2258
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.1282,
+      "ci95": [
+       0.0217,
+       0.2857
+      ]
+     }
+    },
+    "pairs_per_test": {
+     "false_alarm": 1.75,
+     "other": 1.057
+    }
+   },
+   "S3": {
+    "by_pairs": {
+     "pairs": 43,
+     "false_alarm": {
+      "value": 0.1628,
+      "ci95": [
+       0.0227,
+       0.3269
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.2093,
+      "ci95": [
+       0.0227,
+       0.4464
+      ]
+     }
+    },
+    "by_tests": {
+     "tests": 38,
+     "false_alarm_tests": 4,
+     "false_alarm": {
+      "value": 0.1053,
+      "ci95": [
+       0.0208,
+       0.2333
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.1316,
+      "ci95": [
+       0.0217,
+       0.2963
+      ]
+     }
+    },
+    "pairs_per_test": {
+     "false_alarm": 1.75,
+     "other": 1.059
+    }
+   },
+   "D": {
+    "by_pairs": {
+     "pairs": 51,
+     "false_alarm": {
+      "value": 0.2745,
+      "ci95": [
+       0.119,
+       0.45
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.3922,
+      "ci95": [
+       0.225,
+       0.5769
+      ]
+     }
+    },
+    "by_tests": {
+     "tests": 46,
+     "false_alarm_tests": 11,
+     "false_alarm": {
+      "value": 0.2391,
+      "ci95": [
+       0.1042,
+       0.4
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.3696,
+      "ci95": [
+       0.2188,
+       0.5405
+      ]
+     }
+    },
+    "pairs_per_test": {
+     "false_alarm": 1.273,
+     "other": 1.057
+    }
+   },
+   "B": {
+    "by_pairs": {
+     "pairs": 300,
+     "false_alarm": {
+      "value": 0.8374,
+      "ci95": [
+       0.7798,
+       0.8894
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.8759,
+      "ci95": [
+       0.8254,
+       0.9203
+      ]
+     }
+    },
+    "by_tests": {
+     "tests": 257,
+     "false_alarm_tests": 212,
+     "false_alarm": {
+      "value": 0.8249,
+      "ci95": [
+       0.7664,
+       0.8794
+      ]
+     },
+     "false_alarm_upper": {
+      "value": 0.856,
+      "ci95": [
+       0.8017,
+       0.9064
+      ]
+     }
+    },
+    "pairs_per_test": {
+     "false_alarm": 1.184,
+     "other": 1.089
+    }
+   }
+  }
+ }
+}

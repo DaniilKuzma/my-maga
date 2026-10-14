@@ -1,0 +1,107 @@
+{
+ "schema": "finish_word_integrity_w5_equivalence",
+ "task": "Доработка комплекса, Задача 6",
+ "written_at_utc": "2026-10-14T09:47:36.807669+00:00",
+ "run": "outputs/nir4/finish/equivalence_w5_run",
+ "run_in_git": false,
+ "settings_sha256": "7485ad594c528c045f58716f94b72043287412b27d6c2c1167635888fecac28a",
+ "checker": {
+  "scripts/check_word_integrity.py": "f0df86bbb3862780f45308f76b0289db6a52077a042d5f272fb831bbcf6e7665"
+ },
+ "against": {
+  "run": "outputs/nir4/review2/equivalence_run",
+  "what": "the run of Задача 10 of the second review (W1–W4)",
+  "directory_renamed_in_files": 9,
+  "outputs": {
+   "generate": {
+    "generate/checker.json": "bytes",
+    "generate/input.jsonl": "bytes",
+    "generate/run.allowed.jsonl": "bytes",
+    "generate/run.jsonl": "bytes",
+    "generate/run.manifest.json": "bytes"
+   },
+   "test": {
+    "test/metrics.json": "bytes",
+    "test/run/predictions.jsonl": "bytes",
+    "test/sources/predictions.jsonl": "bytes",
+    "test/suite.json": "bytes",
+    "test/suite.jsonl": "bytes"
+   },
+   "search": {
+    "search/search_run.json": "bytes",
+    "search/searches.jsonl": "bytes",
+    "search/spaces.jsonl": "bytes",
+    "search/states.jsonl": "bytes"
+   },
+   "minimize": {
+    "minimize/minimal_states.jsonl": "bytes",
+    "minimize/minimizations.jsonl": "bytes"
+   }
+  },
+  "stage_fields": {
+   "generate": [],
+   "test": [
+    "device.driver"
+   ],
+   "search": [
+    "device.driver"
+   ],
+   "minimize": [
+    "device.driver"
+   ]
+  },
+  "equal": false,
+  "allowed": "the code hashes and cache_directory of stage.json, the times; the CRLF of search/searches.jsonl, minimize/minimizations.jsonl of the former code and the hashes of these files"
+ },
+ "model_calls": {
+  "test": 0,
+  "search": 0,
+  "minimize": 0
+ },
+ "word_integrity_of_the_run": {
+  "generate/run.allowed.jsonl": {
+   "records": 676,
+   "chain_states": 0,
+   "certificates": {
+    "composite": 676,
+    "steps": 0
+   },
+   "records_failed": 0
+  },
+  "search/states.jsonl": {
+   "records": 76,
+   "chain_states": 76,
+   "certificates": {
+    "composite": 76,
+    "steps": 179
+   },
+   "records_failed": 0
+  },
+  "minimize/minimal_states.jsonl": {
+   "records": 23,
+   "chain_states": 23,
+   "certificates": {
+    "composite": 23,
+    "steps": 28
+   },
+   "records_failed": 0
+  }
+ },
+ "outputs_equal_byte_for_byte": true,
+ "stage_json_device_fields": {
+  "differ": {
+   "test": [
+    "device.driver"
+   ],
+   "search": [
+    "device.driver"
+   ],
+   "minimize": [
+    "device.driver"
+   ]
+  },
+  "note": "device — the card and its driver at the time of the run (nir4/pipeline.py::device_info), not the code; any other field of stage.json that differs is a problem"
+ },
+ "problems": [],
+ "equal": true
+}

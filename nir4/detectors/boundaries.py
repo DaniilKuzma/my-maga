@@ -17,7 +17,11 @@ double_comma    — source_group_move, layout comma_both_sides, and A (the words
                   nsubj:pass, obj or iobj, without a participle or a converb;
 source_comma    — source_group_move, layout final_without_comma, the group not starting with «по словам», «по мнению»;
 correlative_end — adverbial_clause_swap, the last words of M are a correlative of CORRELATIVES;
-double_space    — the move deletes a comma that has whitespace before it in the text before the move.
+double_space    — the move deletes a comma that has whitespace before it in the text before the move;
+sentence_glue   — (third review, finding 13; method.md §21.5, 14.10.2026) the segment the move crosses — the characters
+                  of sigma between the group and the place of insertion — holds a glue of sentences: end marks right
+                  before a word with a capital, no whitespace between, the word before the marks longer than one letter
+                  (not an initial). Found on the characters of sigma: the tokenizer may keep «РБК.Рейтинг» one token.
 """
 from __future__ import annotations
 
@@ -25,7 +29,9 @@ from nir4.detectors import CLAUSE_SWAP
 from nir4.detectors.focus import left_of_insertion, right_of_insertion, word
 
 NAME = "boundaries"
-CODES = ("local_start", "inside_quotes", "double_comma", "source_comma", "correlative_end", "double_space")
+CODES = ("local_start", "inside_quotes", "double_comma", "source_comma", "correlative_end", "double_space",
+         "sentence_glue")
+GLUE_MARKS = ".!?…"  # the end marks E by characters (a run of dots is the ellipsis, method.md §21.4)
 BOUNDARY = {"«", "„", '"', "(", ":", "—", "–", "-", "…"}
 END = {".", "!", "?", "…"}
 SOURCE = "source_group_move"
@@ -156,6 +162,33 @@ def double_space(ctx):
     return any(i > 0 and (i - 1 not in image or text[image[i - 1]].isspace()) for i in deleted)
 
 
+def glues(sentence):
+    """The positions (in the context) of the first end mark of every glue of sentences of sigma (method.md §21.5)."""
+    text, base = sentence["text"], sentence["start"]
+    found, i = [], 0
+    while i < len(text):
+        if text[i] not in GLUE_MARKS:
+            i += 1
+            continue
+        j = i
+        while j < len(text) and text[j] in GLUE_MARKS:
+            j += 1
+        k = i
+        while k > 0 and text[k - 1].isalnum():
+            k -= 1
+        if j < len(text) and text[j].isupper() and i - k > 1:
+            found.append(base + i)
+        i = j
+    return found
+
+
+def sentence_glue(ctx):
+    """The segment the move crosses holds a glue: [t, start(first(G))) or [stop(last(G)), t) (method.md §21.5)."""
+    t = ctx.destination
+    begin, end = (t, ctx.first["start"]) if t <= ctx.first["start"] else (ctx.last["stop"], t)
+    return any(begin <= position < end for position in glues(ctx.sentence))
+
+
 def check(ctx):
     """The codes of guard D that hold for the move of the context (method.md §21.3), in the order of CODES."""
     if not ctx.group or ctx.parent is None:
@@ -173,4 +206,6 @@ def check(ctx):
         found.add("correlative_end")
     if double_space(ctx):
         found.add("double_space")
+    if sentence_glue(ctx):
+        found.add("sentence_glue")
     return [c for c in CODES if c in found]

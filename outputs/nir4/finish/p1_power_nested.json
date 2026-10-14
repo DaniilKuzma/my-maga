@@ -1,0 +1,90 @@
+{
+ "schema": "finish_p1_power_nested",
+ "task": "Доработка комплекса, Задача 6",
+ "definitions": "research/second_review_definitions.md (с)",
+ "finding": "THIRD_REVIEW.md, finding 11",
+ "nesting": {
+  "P-base": 44,
+  "P-strict": 33,
+  "common": 33,
+  "only_P_base": 11,
+  "only_P_strict": 0,
+  "labels_differ": 0,
+  "weights": [
+   1.0
+  ],
+  "by_corpus": {
+   "sberquad_val_eval": {
+    "common": 16,
+    "only_P_base": 6
+   },
+   "xquad_ru": {
+    "common": 17,
+    "only_P_base": 5
+   }
+  }
+ },
+ "nested": true,
+ "observed": {
+  "false_alarms": {
+   "common": 5.0,
+   "only_P_base": 5.0
+  },
+  "p_common": 0.1515,
+  "p_only_P_base": 0.4545,
+  "P-base": 0.2273,
+  "P-strict": 0.1515,
+  "delta": -0.0758,
+  "delta_by_formula": -0.0758,
+  "delta_of_the_protocol": -0.0758,
+  "se_nested": 0.0406,
+  "se_independent": 0.0888,
+  "se_from_the_interval_of_the_protocol": 0.0503,
+  "interval_of_the_protocol": [
+   -0.1882,
+   0.0091
+  ]
+ },
+ "power": {
+  "observed": {
+   "delta": -0.0758,
+   "p_common": 0.1515,
+   "p_only_P_base": 0.4545,
+   "se_nested": 0.0406,
+   "wald": 0.4618,
+   "simulated": 0.43,
+   "observed_power_descriptive": true
+  },
+  "expected_-0.005": {
+   "delta": -0.005,
+   "p_common": 0.1515,
+   "p_only_P_base": 0.1715,
+   "se_nested": 0.0324,
+   "wald": 0.0527,
+   "simulated": 0.015,
+   "observed_power_descriptive": false
+  },
+  "expected_-0.009": {
+   "delta": -0.009,
+   "p_common": 0.1515,
+   "p_only_P_base": 0.1875,
+   "se_nested": 0.0333,
+   "wald": 0.0584,
+   "simulated": 0.027,
+   "observed_power_descriptive": false
+  }
+ },
+ "data_for_0_8": {
+  "wald_multiplier": 2.26,
+  "simulated": {
+   "2": 0.736,
+   "3": 0.892
+  },
+  "wald_at": {
+   "2": 0.7504,
+   "3": 0.8976
+  }
+ },
+ "repeats": 1000,
+ "seed": 20261014
+}

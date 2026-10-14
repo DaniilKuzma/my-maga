@@ -294,5 +294,56 @@ class RulesTest(unittest.TestCase):
         self.assertIn(("W4", "step 1"), words.record_failures(same))
 
 
+class OneBlockTest(unittest.TestCase):
+    """W5 (research/method.md §20.3; THIRD_REVIEW.md, finding 13): the words of the new text are those of the source
+    with one contiguous block moved. A full reversal and a swap of two non-adjacent words have an honest map and keep
+    every word whole (they pass W1–W4) and fail W5."""
+
+    SOURCE = "Иван переехал в Москву в 1990 году."
+
+    def permuted(self, order):
+        """A one-step export of SOURCE with its words in `order`, joined by single spaces, the final dot kept."""
+        spans = words.words(self.SOURCE)
+        pieces, mapping, at = [], {}, 0
+        for n, k in enumerate(order):
+            a, b = spans[k]
+            if n:
+                pieces.append(" ")
+                at += 1
+            mapping.update({i: at + i - a for i in range(a, b)})
+            pieces.append(self.SOURCE[a:b])
+            at += b - a
+        mapping[len(self.SOURCE) - 1] = at
+        pieces.append(".")
+        return {"schema": "qa_handoff", "source": {"context": self.SOURCE}, "context": "".join(pieces),
+                "character_map": {"runs": runs_of(mapping)}, "capitalization_changes": [], "family": "time_group_move"}
+
+    def rules(self, record):
+        return {rule for rule, _ in words.record_failures(record)}
+
+    def test_reversal_and_a_swap_of_two_words_are_refused(self):
+        self.assertEqual(self.rules(self.permuted([6, 5, 4, 3, 2, 1, 0])), {"W5"})
+        self.assertEqual(self.rules(self.permuted([0, 5, 2, 3, 4, 1, 6])), {"W5"})  # «переехал» and «1990» swapped
+
+    def test_one_block_moved_passes(self):
+        for order in ([4, 5, 6, 0, 1, 2, 3], [0, 1, 4, 5, 6, 2, 3], [1, 0, 2, 3, 4, 5, 6], [0, 2, 3, 4, 5, 6, 1]):
+            with self.subTest(order=order):
+                self.assertEqual(self.rules(self.permuted(order)), set())
+        self.assertEqual(self.rules(self.permuted(list(range(7)))), {"W4"})  # unchanged: W4, not W5
+
+    def test_the_order_of_the_words(self):
+        self.assertTrue(words.one_block([2, 3, 0, 1]))
+        self.assertTrue(words.one_block([0, 2, 3, 1]))
+        self.assertFalse(words.one_block([3, 2, 1, 0]))
+        self.assertFalse(words.one_block([0, 3, 2, 1, 4]))
+
+    def test_not_on_the_composite_certificate_of_a_chain(self):
+        record = self.permuted([6, 5, 4, 3, 2, 1, 0])
+        certificate = {k: record[k] for k in ("character_map", "capitalization_changes")}
+        self.assertIn("W5", words.certificate_failures(self.SOURCE, record["context"], certificate, None))
+        self.assertNotIn("W5", words.certificate_failures(self.SOURCE, record["context"], certificate, None,
+                                                         block=False))
+
+
 if __name__ == "__main__":
     unittest.main()

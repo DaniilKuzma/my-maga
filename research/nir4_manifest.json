@@ -9947,6 +9947,60 @@
    "reason": "Задача 6: research/method.md §21.5: страж «границы» — склейка предложений в пересекаемом отрезке, код sentence_glue (третье ревью, находка 13; E #13005 — решение пользователя 14.10.2026), до кода",
    "task": "Доработка комплекса, Задача 6",
    "recorded_at_utc": "2026-10-14T09:14:22.204634+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 6",
+   "recorded_at_utc": "2026-10-14T09:49:35.562994+00:00",
+   "path": "scripts/check_word_integrity.py",
+   "frozen_sha256": null,
+   "revised_sha256": "f0df86bbb3862780f45308f76b0289db6a52077a042d5f272fb831bbcf6e7665",
+   "reason": "правило W5 — перенос одного непрерывного блока слов (research/method.md §20.3, method_md-9; третье ревью, находка 13)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 6",
+   "recorded_at_utc": "2026-10-14T09:49:36.163612+00:00",
+   "path": "nir4/detectors/boundaries.py",
+   "frozen_sha256": null,
+   "revised_sha256": "27b6a139cc08eb374e878f213f2c2cd0423ff180f60d8a2a133386a932fde10f",
+   "reason": "код sentence_glue — склейка предложений в пересекаемом отрезке (research/method.md §21.5, method_md-10; третье ревью, находка 13)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 6",
+   "recorded_at_utc": "2026-10-14T09:49:36.721908+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "4cdfa2953ada2cd1714125b60c39fda978b2ef0a10453dd5754e7aec92697fd5",
+   "reason": "команды p1-power-nested, b2-common, false-alarms-per-test, w5-scan, w5-equivalence, glue-scan (разделы (с)–(у), W5, §21.5)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 6",
+   "recorded_at_utc": "2026-10-14T09:50:56.032904+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "4f981bfd65f1f039c68a6182fdbddfe7f7b453faf00cbdd635aa5fa2faca15a6",
+   "reason": "glue-scan: документ скана из кортежа guards_scan"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 6",
+   "recorded_at_utc": "2026-10-14T10:01:40.876505+00:00",
+   "path": "scripts/check_word_integrity.py",
+   "frozen_sha256": null,
+   "revised_sha256": "fc9c5f2cad861c2ed73a6fbf917258076cd5413a8d5cd9339c97daa3c35d3fab",
+   "reason": "флаг --without-w5: сборка EDA второго ревью (Задача 20) — проверщиком W0–W4, как в её протоколе (решение пользователя 14.10.2026)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 6",
+   "recorded_at_utc": "2026-10-14T10:01:41.267129+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "58f3f1cc9a543b62ed4bdecb68188caa356c5d433f949e4d8cfa47801af61129",
+   "reason": "флаг --without-w5: сборка EDA второго ревью (Задача 20) — проверщиком W0–W4, как в её протоколе (решение пользователя 14.10.2026)"
   }
  ]
 }

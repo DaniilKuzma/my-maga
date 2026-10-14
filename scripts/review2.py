@@ -58,6 +58,17 @@ recommended-demo [--register] — Доработка комплекса, Зад�
            nir4/data/recommended_settings.json, to the report: tests by layer, the guards on the candidates, the states
            of S(D), the violating and minimal states -> outputs/nir4/finish/recommended_demo.json; --register — the entry
            "correction", key "recommended_settings" (with the recommended settings file).
+p1-power-nested, b2-common, false-alarms-per-test — Доработка комплекса, Задача 6 (THIRD_REVIEW.md, findings 11, 12,
+           14; definitions (с), (т), (у) of research/second_review_definitions.md): the power of П1 with nested
+           populations, В2′ and В2 on the common tests, the false alarms of В3/В5 by distinct tests ->
+           outputs/nir4/finish/p1_power_nested.json, b2_common_support.json, false_alarms_per_test.json (counts, shares,
+           intervals; no texts, no ids; no addenda entry: PLAN_NIR4_FINISH.md, rule 12).
+glue-scan — Доработка комплекса, Задача 6 (research/method.md §21.5): the scan of the guards of Задача 12 by the guard
+           boundaries with the glue of sentences -> outputs/nir4/finish/guards_scan_glue.json (descriptive).
+w5-scan, w5-equivalence — Доработка комплекса, Задача 6 (THIRD_REVIEW.md, finding 13; research/method.md §20, W5): the
+           scan of Задача 9 by the checker with W5 -> outputs/nir4/finish/word_integrity_scan_w5.json; the equivalence
+           run by the code with W5 from the cache (outputs/nir4/finish/equivalence_w5_run/, not in git) against the run
+           of Задача 10 -> outputs/nir4/finish/word_integrity_w5_equivalence.json.
 finish-mutations — Доработка комплекса, Задача 4 (THIRD_REVIEW.md, finding 10): the seven mutations of the scientific
            core that survived (O1, M2, O3, M3, M4, M5, N1), each applied to a copy of its module; the tests of
            tests/test_nir4_finish_mutants.py named for it must fail there and pass on the code
@@ -3414,7 +3425,10 @@ def eda_build(corpus, directory=None):
     checks = {}
     for name, command in (("check_qa_export", [sys.executable, str(ROOT / "scripts/check_qa_export.py")]),
                           ("check_word_integrity", [sys.executable, "-I", "-S",
-                                                    str(ROOT / "scripts/check_word_integrity.py")])):
+                                                    str(ROOT / "scripts/check_word_integrity.py"),
+                                                    # the checker of the protocol of the EDA swap (Задача 20): W1–W4;
+                                                    # W5 refuses most random swaps (decision of the user 14.10.2026)
+                                                    "--without-w5"])):
         done = subprocess.run([*command, str(export_path)], capture_output=True, text=True, encoding="utf-8")
         if done.returncode:
             raise SystemExit(f"{corpus}: {name} refuses the EDA export: {done.stderr[-500:]}")
@@ -4345,6 +4359,319 @@ def register_result(key, task, output, totals, reason):
                     {"finding": "SECOND_REVIEW.md", "totals": totals})
 
 
+# ---- Доработка комплекса, Задача 6: definitions (с), (т), (у) of the third review --------------------------------
+
+P1_NESTED = FINISH_OUTPUT / "p1_power_nested.json"
+B2_COMMON = FINISH_OUTPUT / "b2_common_support.json"
+FALSE_ALARMS_PER_TEST = FINISH_OUTPUT / "false_alarms_per_test.json"
+NESTED_SEED = 20261014
+NESTED_REPEATS = 1000
+
+
+def nested_parts(observations):
+    """(с): the observations of P-base and P-strict by (corpus, state_id), the common, only P-base, only P-strict keys
+    and the common keys whose labels differ."""
+    base = {(o["corpus"], o["state_id"]): o for o in observations if o["profile"] == "P-base"}
+    strict = {(o["corpus"], o["state_id"]): o for o in observations if o["profile"] == "P-strict"}
+    common = sorted(set(base) & set(strict))
+    return (base, strict, common, sorted(set(base) - set(strict)), sorted(set(strict) - set(base)),
+            [k for k in common if base[k]["label"] != strict[k]["label"]])
+
+
+def wald_power(delta, se, z=Z95):
+    from statistics import NormalDist
+    phi = NormalDist().cdf
+    return phi(abs(delta) / se - z) + phi(-abs(delta) / se - z) if se else None
+
+
+def nested_se(p_c, n_c, p_o, n_o):
+    return (n_o / (n_c + n_o)) * (p_c * (1 - p_c) / n_c + p_o * (1 - p_o) / n_o) ** 0.5
+
+
+def simulated_power(base, strict, common, only_base, p_c, p_o, repeats, seed, copies=1):
+    """(с): the share of repeats read «confirmed» by the code of the protocol (compare, verdict_p1) when the labels are
+    drawn: one label Bernoulli(p_c) for a common state on both profiles, Bernoulli(p_o) for a state of P-base only;
+    with `copies`, every state repeated in a new context."""
+    import random
+    from scripts import nir4_protocol as protocol
+    rng = random.Random(seed)
+    confirmed = 0
+    for _ in range(repeats):
+        a, b = [], []
+        for copy in range(copies):
+            drawn = {k: rng.random() < p_c for k in common}
+            drawn.update({k: rng.random() < p_o for k in only_base})
+            for key, observation in base.items():
+                label = protocol.FALSE_ALARM[0] if drawn[key] else "sound"
+                fresh = {**observation, "label": label, "context": f"{observation['context']}#{copy}",
+                         "state_id": f"{observation['state_id']}#{copy}"}
+                a.append(fresh)
+                if key in strict:
+                    b.append({**strict[key], "label": label, "context": fresh["context"], "state_id": fresh["state_id"]})
+        result = protocol.compare(a, b)
+        confirmed += protocol.verdict_p1(result) == "confirmed"
+    return round(confirmed / repeats, 4)
+
+
+def p1_power_nested(output=P1_NESTED, repeats=NESTED_REPEATS, seed=NESTED_SEED):
+    """p1_power_nested.json: (с) — the power of П1 with the populations of P-strict nested in those of P-base."""
+    from scripts import nir4_protocol as protocol
+    observations = [o for name in protocol.RUNS for o in protocol.observations_of(name)]
+    base, strict, common, only_base, only_strict, mismatched = nested_parts(observations)
+    weight = lambda keys: sum(base[k]["weight"] for k in keys)  # noqa: E731
+    hits = lambda keys: sum(base[k]["weight"] for k in keys if protocol.false_alarm(base[k]))  # noqa: E731
+    stored = json.loads((ROOT / "outputs/nir4/eval/reading.json").read_text(encoding="utf8"))["p1"]["lower"]
+    document = {"schema": "finish_p1_power_nested", "task": task_of("Задача 6", FINISH),
+                "definitions": "research/second_review_definitions.md (с)", "finding": "THIRD_REVIEW.md, finding 11",
+                "nesting": {"P-base": len(base), "P-strict": len(strict), "common": len(common),
+                            "only_P_base": len(only_base), "only_P_strict": len(only_strict),
+                            "labels_differ": len(mismatched),
+                            "weights": sorted({o["weight"] for o in observations}),
+                            "by_corpus": {c: {"common": sum(k[0] == c for k in common),
+                                              "only_P_base": sum(k[0] == c for k in only_base)}
+                                          for c in sorted({k[0] for k in base})}},
+                "nested": not only_strict and not mismatched}
+    if not document["nested"]:
+        document["note"] = "the populations are not nested or the labels differ: (с) does not apply"
+        nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+        return document
+    n_c, n_o = weight(common), weight(only_base)
+    big_n = n_c + n_o
+    p_c, p_o = hits(common) / n_c, hits(only_base) / n_o
+    p_base, p_strict = (n_c * p_c + n_o * p_o) / big_n, p_c
+    delta = p_strict - p_base
+    se = nested_se(p_c, n_c, p_o, n_o)
+    se_independent = (p_base * (1 - p_base) / big_n + p_strict * (1 - p_strict) / n_c) ** 0.5
+    low, high = stored["difference"]["ci95"]
+    z80 = 0.8416212335729143
+    document["observed"] = {
+        "false_alarms": {"common": hits(common), "only_P_base": hits(only_base)},
+        "p_common": round(p_c, 4), "p_only_P_base": round(p_o, 4), "P-base": round(p_base, 4),
+        "P-strict": round(p_strict, 4), "delta": round(delta, 4),
+        "delta_by_formula": round((n_o / big_n) * (p_c - p_o), 4), "delta_of_the_protocol": stored["difference"]["value"],
+        "se_nested": round(se, 4), "se_independent": round(se_independent, 4),
+        "se_from_the_interval_of_the_protocol": round((high - low) / 2 / Z95, 4),
+        "interval_of_the_protocol": [low, high]}
+    powers = {}
+    for name, value in (("observed", delta), ("expected_-0.005", -0.005), ("expected_-0.009", -0.009)):
+        q_o = p_o if name == "observed" else p_c - value * big_n / n_o
+        se_ = nested_se(p_c, n_c, q_o, n_o)
+        powers[name] = {"delta": round(value, 4), "p_common": round(p_c, 4), "p_only_P_base": round(q_o, 4),
+                        "se_nested": round(se_, 4), "wald": round(wald_power(value, se_), 4),
+                        "simulated": simulated_power(base, strict, common, only_base, p_c, q_o, repeats, seed),
+                        "observed_power_descriptive": name == "observed"}
+    document["power"] = powers
+    k = ((Z95 + z80) * se / abs(delta)) ** 2
+    document["data_for_0_8"] = {
+        "wald_multiplier": round(k, 2),
+        "simulated": {str(c): simulated_power(base, strict, common, only_base, p_c, p_o, repeats, seed, copies=c)
+                      for c in (2, 3)},
+        "wald_at": {str(c): round(wald_power(delta, se / c ** 0.5), 4) for c in (2, 3)}}
+    document["repeats"], document["seed"] = repeats, seed
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def mcnemar(b, c):
+    """The exact two-sided McNemar test: min(1, 2 P(X <= min(b, c))), X ~ Bin(b + c, 1/2)."""
+    from math import comb
+    n = b + c
+    if not n:
+        return None
+    return min(1.0, 2 * sum(comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
+
+
+def common_support(first, second, names):
+    """(т): one comparison first − second on the tests both models have with a correct source."""
+    import numpy as np
+    from nir2 import metrics
+    a, b = {r["test_id"]: r for r in first}, {r["test_id"]: r for r in second}
+    both = set(a) & set(b)
+    common = sorted(t for t in both if a[t]["source_correct"] and b[t]["source_correct"])
+    only_first = [t for t in both if a[t]["source_correct"] and not b[t]["source_correct"]]
+    only_second = [t for t in both if b[t]["source_correct"] and not a[t]["source_correct"]]
+    out = {"comparison": f"{names[0]} - {names[1]}", "tests": {names[0]: len(a), names[1]: len(b)},
+           "in_one_model_only": len(set(a) ^ set(b)), "common": len(common),
+           "source_correct_only_first": len(only_first), "source_correct_only_second": len(only_second),
+           "of_them_refusals_of_the_other_on_the_source": {
+               "only_first": sum(bool(b[t]["source_prediction"].get("empty")) for t in only_first),
+               "only_second": sum(bool(a[t]["source_prediction"].get("empty")) for t in only_second)}}
+    if not common:
+        return out
+    rows_a, rows_b = [a[t] for t in common], [b[t] for t in common]
+
+    def counted(skip_refusal):
+        keep = lambda r: r["violation"] and not (skip_refusal and r["divergence"] == "empty")  # noqa: E731
+        va, vb = sum(map(keep, rows_a)), sum(map(keep, rows_b))
+        disc_a = sum(keep(x) and not keep(y) for x, y in zip(rows_a, rows_b))
+        disc_b = sum(keep(y) and not keep(x) for x, y in zip(rows_a, rows_b))
+        return va, vb, disc_a, disc_b, keep
+    va, vb, disc_a, disc_b, keep = counted(False)
+    corpus = metrics.Corpus({r["context_cluster"] for r in rows_a})
+    index = np.array([corpus.position[r["context_cluster"]] for r in rows_a], dtype=np.int64)
+    size = len(corpus.contexts)
+    numerator = np.bincount(index, weights=np.array([float(keep(x)) - float(keep(y)) for x, y in zip(rows_a, rows_b)]),
+                            minlength=size)
+    denominator = np.bincount(index, minlength=size).astype(float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        draws = (corpus.weights @ numerator) / (corpus.weights @ denominator)
+    finite = draws[np.isfinite(draws)]
+    out.update({
+        "violations": {names[0]: va, names[1]: vb},
+        "shares": {names[0]: round(va / len(common), 4), names[1]: round(vb / len(common), 4)},
+        "difference": {"value": round((va - vb) / len(common), 4), "ci95": metrics.interval(draws),
+                       "share_of_resamples_at_or_above_0": round(float((finite >= 0).mean()), 4),
+                       "share_of_resamples_at_or_below_0": round(float((finite <= 0).mean()), 4)},
+        "discordant": {"only_first": disc_a, "only_second": disc_b, "contexts": len(
+            {r["context_cluster"] for x, r in zip(rows_a, rows_b) if keep(x) != keep(r)})},
+        "mcnemar_p": mcnemar(disc_a, disc_b)})
+    ra, rb, da, db, _ = counted(True)
+    out["refusal_channel"] = {
+        "violations_by_refusal": {names[0]: va - ra, names[1]: vb - rb},
+        "without_refusals": {"violations": {names[0]: ra, names[1]: rb},
+                             "discordant": {"only_first": da, "only_second": db}, "mcnemar_p": mcnemar(da, db)}}
+    return out
+
+
+def b2_common(output=B2_COMMON):
+    """b2_common_support.json: (т) — В2′ and В2 on the tests with a correct source of both models."""
+    from nir2 import extension_reading as ext, reading
+    from scripts import nir2_eval as ev
+    document = {"schema": "finish_b2_common_support", "task": task_of("Задача 6", FINISH),
+                "definitions": "research/second_review_definitions.md (т)", "finding": "THIRD_REVIEW.md, finding 12",
+                "B2_prime": {}, "B2": {}}
+    loaded = ext.load()
+    for label in (ext.MAIN, ext.E_A, ext.TRANSFER):
+        _, kept, _ = loaded[label]
+        first, second = ([x for x in kept[("S2", m)] if "ALLOW" in x["layers"]] for m in (ext.CONTROL, ext.PAIR))
+        document["B2_prime"][label] = common_support(first, second, (ext.CONTROL, ext.PAIR))
+    corpora = reading.load(ev.named_runs())
+    one, two = reading.MAIN_B2
+    for name in ("xquad_ru", "sberquad_val_eval"):
+        s2 = reading.layer_records(corpora[name][1], "S2")
+        if one in s2 and two in s2:
+            document["B2"][name] = {**common_support(s2[one], s2[two], (one, two)),
+                                    "role": "B2" if name == "xquad_ru" else "descriptive"}
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def false_alarms_per_test(output=FALSE_ALARMS_PER_TEST):
+    """false_alarms_per_test.json: (у) — the shares of false alarms of В3 and В5 by pairs (the protocol) and by
+    distinct tests (one label per test, no weights)."""
+    from nir2 import metrics, reading
+    key, labels, _, _, _ = main_review_inputs()
+    document = {"schema": "finish_false_alarms_per_test", "task": task_of("Задача 6", FINISH),
+                "definitions": "research/second_review_definitions.md (у)", "finding": "THIRD_REVIEW.md, finding 14",
+                "corpora": {}}
+    for corpus_name in sorted({g["corpus"] for g in key["groups"].values()}):
+        groups = [g for g in key["groups"].values() if g["corpus"] == corpus_name]
+        corpus = metrics.Corpus({i["context_cluster"] for g in groups for i in g["items"]} or {"-"})
+        layers = {}
+        for layer in reading.LAYERS:
+            rows, _, _ = reading.review_rows(key, labels, corpus_name, layer)
+            if not rows:
+                continue
+            pairs, _ = reading.pooled(corpus, rows)
+            tests = {}
+            for row in rows:
+                tests.setdefault(row["test_id"], {**row, "weight": 1.0, "pairs": 0})["pairs"] += 1
+            per_test, _ = reading.pooled(corpus, list(tests.values()))
+            false = [t for t in tests.values() if t["label"] in reading.FALSE_LABELS]
+            other = [t for t in tests.values() if t["label"] not in reading.FALSE_LABELS]
+            mean = lambda xs: round(sum(t["pairs"] for t in xs) / len(xs), 3) if xs else None  # noqa: E731
+            layers[layer] = {
+                "by_pairs": {"pairs": len(rows), "false_alarm": pairs["false_alarm"],
+                             "false_alarm_upper": pairs["false_alarm_upper"]},
+                "by_tests": {"tests": len(tests), "false_alarm_tests": len(false),
+                             "false_alarm": per_test["false_alarm"], "false_alarm_upper": per_test["false_alarm_upper"]},
+                "pairs_per_test": {"false_alarm": mean(false), "other": mean(other)}}
+        document["corpora"][corpus_name] = layers
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+W5_SCAN = FINISH_OUTPUT / "word_integrity_scan_w5.json"
+W5_EQUIVALENCE = FINISH_OUTPUT / "word_integrity_w5_equivalence.json"
+W5_RUN = "outputs/nir4/finish/equivalence_w5_run"  # the equivalence run by the code with W5 (.gitignore)
+
+
+def w5_scan(output=W5_SCAN):
+    """word_integrity_scan_w5.json: the scan of Задача 9 of the second review (every saved export and chain state, the
+    moves of the stored spaces of NIR-3) by the checker with W5 (research/method.md §20.3; THIRD_REVIEW.md, finding
+    13), written under a new name — word_integrity_scan.json of Задача 9 is not rewritten."""
+    document = word_integrity_scan(output)
+    document.update({"schema": "finish_word_integrity_scan_w5", "task": task_of("Задача 6", FINISH),
+                     "definitions": "research/method.md §20 (W1–W5; W5 — method_md-9)",
+                     "former": "outputs/nir4/review2/word_integrity_scan.json (W1–W4, Задача 9 of the second review)",
+                     "w5_failures": {"exports_and_states": sum(c["failures"].get("W5", 0)
+                                                               for k, c in document["categories"].items()
+                                                               if k != "nir3_space_moves"),
+                                     "space_moves": {d: v.get("W5", 0)
+                                                     for d, v in document["space_moves"]["by_decision"].items()}}})
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+def w5_equivalence(output=W5_EQUIVALENCE, run=True):
+    """word_integrity_w5_equivalence.json: the equivalence run of Задача 6 of semester 4 by the code with W5 (every
+    answer from the prediction cache) against the run of Задача 10 of the second review by the code with W1–W4
+    (outputs/nir4/review2/equivalence_run): every output byte for byte (scripts/review_fixes.py::against_pre_review,
+    the name of the run directory replaced), the model calls 0, the integrity of words W1–W5 of the run."""
+    import tempfile
+    from nir4 import settings
+    directory = ROOT / W5_RUN
+    if run:
+        run_equivalence(W5_RUN)
+    with tempfile.TemporaryDirectory(prefix="finish-w5-") as temp:
+        renamed = relocated(ROOT / EQUIVALENCE_RUN, Path(temp) / "former", EQUIVALENCE_RUN, W5_RUN)
+        same = review_fixes.against_pre_review(directory, Path(temp) / "former")
+    calls = review_fixes.pre_review_calls(directory)
+    exports = run_exports_checked(directory)
+    s = settings.normalize({**json.loads((directory / "settings.json").read_text(encoding="utf8"))})
+    outputs_equal = all(how != "differs" for found in same["outputs"].values() for how in found.values())
+    environment = {stage: fields for stage, fields in same["stage_fields"].items() if fields}
+    other_fields = {stage: [f for f in fields if not f.startswith("device.")] for stage, fields in environment.items()}
+    problems = [f"вызовы модели: {calls}"] if any(calls.values()) else []
+    problems += [] if outputs_equal else ["выходы этапов отличаются от прогона Задачи 10 (W1–W4)"]
+    problems += [f"поля stage.json: {other_fields}"] if any(other_fields.values()) else []
+    problems += [f"целостность слов: {name}" for name, c in exports.items() if c["records_failed"]]
+    document = {"schema": "finish_word_integrity_w5_equivalence", "task": task_of("Задача 6", FINISH),
+                "written_at_utc": nir4_protocol.now(), "run": W5_RUN, "run_in_git": False,
+                "settings_sha256": settings.settings_sha256(s),
+                "checker": {"scripts/check_word_integrity.py": digest((ROOT / "scripts/check_word_integrity.py")
+                                                                      .read_bytes())},
+                "against": {"run": EQUIVALENCE_RUN, "what": "the run of Задача 10 of the second review (W1–W4)",
+                            "directory_renamed_in_files": renamed, **same},
+                "model_calls": calls, "word_integrity_of_the_run": exports, "outputs_equal_byte_for_byte": outputs_equal,
+                "stage_json_device_fields": {"differ": environment,
+                                             "note": "device — the card and its driver at the time of the run "
+                                                     "(nir4/pipeline.py::device_info), not the code; any other field of "
+                                                     "stage.json that differs is a problem"},
+                "problems": problems, "equal": not problems}
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+GLUE_SCAN = FINISH_OUTPUT / "guards_scan_glue.json"
+
+
+def glue_scan(output=GLUE_SCAN):
+    """guards_scan_glue.json: the scan of Задача 12 of the second review (the guards focus and boundaries on layer 1, the
+    ALLOW tests of S2 and the states of chains) by the guard boundaries with the glue of sentences (research/method.md
+    §21.5; THIRD_REVIEW.md, finding 13), written under a new name — guards_scan.json of §32.12 is not rewritten."""
+    import time
+    started = time.time()
+    document, _ = guards_scan(output)
+    document.update({"schema": "finish_guards_scan_glue", "task": task_of("Задача 6", FINISH),
+                     "definitions": "research/method.md §21 with §21.5 (method_md-10); research/second_review_"
+                                    "definitions.md (п)",
+                     "former": "outputs/nir4/review2/guards_scan.json (§32.12, the guard before §21.5)",
+                     "seconds": round(time.time() - started, 1)})
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
 def registered_outputs(command):
     """The result files a command with --register writes and pins (the files of its addenda entry)."""
     files = {
@@ -4452,6 +4779,18 @@ def main(argv=None):
     command = commands.add_parser("mutations", help="Задача 18: тесты против 13 выживших мутаций — на мутанте падают, "
                                                     "на коде проходят")
     command.add_argument("--register", action="store_true", help="запись addenda mutations с хешем файла")
+    commands.add_parser("p1-power-nested", help="Доработка комплекса, Задача 6: мощность П1 при вложенных "
+                                                 "совокупностях, определения (с) (≈ 10 мин)")
+    commands.add_parser("b2-common", help="Доработка комплекса, Задача 6: В2′ и В2 на общих вопросах, определения (т)")
+    commands.add_parser("false-alarms-per-test", help="Доработка комплекса, Задача 6: ложные тревоги В3/В5 по "
+                                                      "различным тестам, определения (у)")
+    commands.add_parser("w5-scan", help="Доработка комплекса, Задача 6: скан целостности слов Задачи 9 проверщиком с W5 "
+                                         "(новый файл; ≈ 30 мин)")
+    command = commands.add_parser("w5-equivalence", help="Доработка комплекса, Задача 6: прогон эквивалентности кодом с "
+                                                         "W5 из кэша против прогона Задачи 10 (≈ 10 мин)")
+    command.add_argument("--no-run", action="store_true", help="только сверка уже сделанного прогона")
+    commands.add_parser("glue-scan", help="Доработка комплекса, Задача 6: скан стражей Задачи 12 стражем «границы» со "
+                                           "склейкой предложений (новый файл)")
     commands.add_parser("finish-mutations", help="Доработка комплекса, Задача 4: тесты против 7 выживших мутаций "
                                                   "научного ядра (третье ревью, находка 10)")
     command = commands.add_parser("answer-relocation", help="Задача 19: повторный поиск строки ответа против "
@@ -4554,6 +4893,27 @@ def main(argv=None):
                             "против позиции по свидетельству переноса разметки на всех сохранённых экспортах ALLOW и "
                             "состояниях цепочек (research/second_review_definitions.md (р)); только счётчики")
         print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
+    if args.command == "glue-scan":
+        document = glue_scan()
+        print(json.dumps({"seconds": document["seconds"], "checks": document.get("checks", {}).get("e_13005")},
+                         ensure_ascii=False, indent=1))
+        return
+    if args.command == "w5-scan":
+        document = w5_scan()
+        print(json.dumps({"totals": document["totals"], "w5_failures": document["w5_failures"]}, ensure_ascii=False,
+                         indent=1))
+        return
+    if args.command == "w5-equivalence":
+        document = w5_equivalence(run=not args.no_run)
+        print(json.dumps({"equal": document["equal"], "problems": document["problems"],
+                          "model_calls": document["model_calls"]}, ensure_ascii=False, indent=1))
+        return
+    if args.command in ("p1-power-nested", "b2-common", "false-alarms-per-test"):
+        document = {"p1-power-nested": p1_power_nested, "b2-common": b2_common,
+                    "false-alarms-per-test": false_alarms_per_test}[args.command]()
+        print(json.dumps({k: v for k, v in document.items() if k not in ("schema", "task")}, ensure_ascii=False,
+                         indent=1)[:6000])
         return
     if args.command == "finish-mutations":
         document = finish_mutations()

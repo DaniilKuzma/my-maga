@@ -279,5 +279,57 @@ class RecommendedSettingsTest(unittest.TestCase):
             "nir4/data/recommended_settings.json": digest((ROOT / "nir4/data/recommended_settings.json").read_bytes())})
 
 
+class ThirdReviewConclusionsTest(unittest.TestCase):
+    """Задача 6 (THIRD_REVIEW.md, findings 11–14): the formulas of the definitions (с), (т) on known numbers, the
+    comparison on common tests on synthetic records, and the stored results of the task."""
+
+    def test_the_formulas(self):
+        self.assertAlmostEqual(review2.nested_se(5 / 33, 33, 5 / 11, 11), 0.0406, places=4)
+        delta = (11 / 44) * (5 / 33 - 5 / 11)  # (с): the observed difference of П1
+        self.assertAlmostEqual(review2.wald_power(delta, review2.nested_se(5 / 33, 33, 5 / 11, 11)), 0.4618, places=4)
+        self.assertAlmostEqual(review2.wald_power(0.0, 0.05), 0.05, places=3)  # the level at no difference
+        self.assertAlmostEqual(review2.mcnemar(3, 10), 0.0923, places=4)
+        self.assertAlmostEqual(review2.mcnemar(6, 35), 4.87e-06, places=7)
+        self.assertEqual(review2.mcnemar(4, 4), 1.0)
+        self.assertIsNone(review2.mcnemar(0, 0))
+
+    def test_common_support_on_synthetic_records(self):
+        def record(test, source_correct, violation, context, divergence=None, refused=False):
+            return {"test_id": test, "source_correct": source_correct, "violation": violation, "context_cluster": context,
+                    "divergence": divergence, "source_prediction": {"empty": refused}}
+        first = [record("a", True, True, "x"), record("b", True, False, "x"), record("c", True, False, "y"),
+                 record("d", True, False, "y")]
+        second = [record("a", True, False, "x"), record("b", True, True, "x", "empty"), record("c", True, True, "y"),
+                  record("d", False, False, "y", refused=True), record("e", True, True, "z")]
+        found = review2.common_support(first, second, ("one", "two"))
+        self.assertEqual((found["common"], found["source_correct_only_first"], found["in_one_model_only"]), (3, 1, 1))
+        self.assertEqual(found["of_them_refusals_of_the_other_on_the_source"], {"only_first": 1, "only_second": 0})
+        self.assertEqual(found["violations"], {"one": 1, "two": 2})
+        self.assertEqual(found["discordant"], {"only_first": 1, "only_second": 2, "contexts": 2})
+        self.assertEqual(found["difference"]["value"], round(-1 / 3, 4))
+        self.assertEqual(found["refusal_channel"]["violations_by_refusal"], {"one": 0, "two": 1})
+
+    def test_the_stored_results(self):
+        finish = ROOT / "outputs/nir4/finish"
+        p1 = load(finish / "p1_power_nested.json")
+        self.assertTrue(p1["nested"])
+        self.assertEqual((p1["nesting"]["common"], p1["nesting"]["only_P_base"]), (33, 11))
+        self.assertEqual(p1["observed"]["delta"], load(ROOT / "outputs/nir4/eval/reading.json")["p1"]["lower"]
+                         ["difference"]["value"])
+        b2 = load(finish / "b2_common_support.json")
+        self.assertEqual((b2["B2_prime"]["sberquad_val_eval"]["common"],
+                          b2["B2_prime"]["sberquad_val_eval"]["violations"]),
+                         (357, {"mdeberta_ctrl": 5, "mdeberta_squad2": 12}))
+        alarms = load(finish / "false_alarms_per_test.json")["corpora"]
+        self.assertEqual([alarms[c][l]["by_tests"]["false_alarm"]["value"] for c, l in
+                          (("sberquad_val_eval", "S2"), ("sberquad_val_eval", "D"), ("xquad_ru", "S2"))],
+                         [0.0484, 0.2833, 0.1026])
+        scan = load(finish / "word_integrity_scan_w5.json")
+        self.assertEqual((scan["totals"]["records_failed"], scan["w5_failures"]["exports_and_states"]), (0, 0))
+        equivalence = load(finish / "word_integrity_w5_equivalence.json")
+        self.assertTrue(equivalence["equal"] and equivalence["outputs_equal_byte_for_byte"])
+        self.assertEqual(load(finish / "guards_scan_glue.json")["checks"]["e_13005"]["boundaries"], 5)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,231 @@
+{
+ "schema": "finish_b2_common_support",
+ "task": "Доработка комплекса, Задача 6",
+ "definitions": "research/second_review_definitions.md (т)",
+ "finding": "THIRD_REVIEW.md, finding 12",
+ "B2_prime": {
+  "sberquad_val_eval": {
+   "comparison": "mdeberta_ctrl - mdeberta_squad2",
+   "tests": {
+    "mdeberta_ctrl": 680,
+    "mdeberta_squad2": 680
+   },
+   "in_one_model_only": 0,
+   "common": 357,
+   "source_correct_only_first": 237,
+   "source_correct_only_second": 35,
+   "of_them_refusals_of_the_other_on_the_source": {
+    "only_first": 6,
+    "only_second": 0
+   },
+   "violations": {
+    "mdeberta_ctrl": 5,
+    "mdeberta_squad2": 12
+   },
+   "shares": {
+    "mdeberta_ctrl": 0.014,
+    "mdeberta_squad2": 0.0336
+   },
+   "difference": {
+    "value": -0.0196,
+    "ci95": [
+     -0.0419,
+     0.0
+    ],
+    "share_of_resamples_at_or_above_0": 0.0385,
+    "share_of_resamples_at_or_below_0": 0.9795
+   },
+   "discordant": {
+    "only_first": 3,
+    "only_second": 10,
+    "contexts": 12
+   },
+   "mcnemar_p": 0.09228515625,
+   "refusal_channel": {
+    "violations_by_refusal": {
+     "mdeberta_ctrl": 0,
+     "mdeberta_squad2": 0
+    },
+    "without_refusals": {
+     "violations": {
+      "mdeberta_ctrl": 5,
+      "mdeberta_squad2": 12
+     },
+     "discordant": {
+      "only_first": 3,
+      "only_second": 10
+     },
+     "mcnemar_p": 0.09228515625
+    }
+   }
+  },
+  "sberquad_train_free_a": {
+   "comparison": "mdeberta_ctrl - mdeberta_squad2",
+   "tests": {
+    "mdeberta_ctrl": 2090,
+    "mdeberta_squad2": 2090
+   },
+   "in_one_model_only": 0,
+   "common": 1094,
+   "source_correct_only_first": 671,
+   "source_correct_only_second": 125,
+   "of_them_refusals_of_the_other_on_the_source": {
+    "only_first": 48,
+    "only_second": 0
+   },
+   "violations": {
+    "mdeberta_ctrl": 16,
+    "mdeberta_squad2": 45
+   },
+   "shares": {
+    "mdeberta_ctrl": 0.0146,
+    "mdeberta_squad2": 0.0411
+   },
+   "difference": {
+    "value": -0.0265,
+    "ci95": [
+     -0.0408,
+     -0.0134
+    ],
+    "share_of_resamples_at_or_above_0": 0.0,
+    "share_of_resamples_at_or_below_0": 1.0
+   },
+   "discordant": {
+    "only_first": 6,
+    "only_second": 35,
+    "contexts": 32
+   },
+   "mcnemar_p": 4.873598300036974e-06,
+   "refusal_channel": {
+    "violations_by_refusal": {
+     "mdeberta_ctrl": 0,
+     "mdeberta_squad2": 3
+    },
+    "without_refusals": {
+     "violations": {
+      "mdeberta_ctrl": 16,
+      "mdeberta_squad2": 42
+     },
+     "discordant": {
+      "only_first": 8,
+      "only_second": 34
+     },
+     "mcnemar_p": 6.877111491121468e-05
+    }
+   }
+  },
+  "xquad_ru": {
+   "comparison": "mdeberta_ctrl - mdeberta_squad2",
+   "tests": {
+    "mdeberta_ctrl": 430,
+    "mdeberta_squad2": 430
+   },
+   "in_one_model_only": 0,
+   "common": 189,
+   "source_correct_only_first": 49,
+   "source_correct_only_second": 73,
+   "of_them_refusals_of_the_other_on_the_source": {
+    "only_first": 14,
+    "only_second": 0
+   },
+   "violations": {
+    "mdeberta_ctrl": 6,
+    "mdeberta_squad2": 5
+   },
+   "shares": {
+    "mdeberta_ctrl": 0.0317,
+    "mdeberta_squad2": 0.0265
+   },
+   "difference": {
+    "value": 0.0053,
+    "ci95": [
+     -0.0176,
+     0.029
+    ],
+    "share_of_resamples_at_or_above_0": 0.7466,
+    "share_of_resamples_at_or_below_0": 0.4212
+   },
+   "discordant": {
+    "only_first": 6,
+    "only_second": 5,
+    "contexts": 6
+   },
+   "mcnemar_p": 1.0,
+   "refusal_channel": {
+    "violations_by_refusal": {
+     "mdeberta_ctrl": 0,
+     "mdeberta_squad2": 1
+    },
+    "without_refusals": {
+     "violations": {
+      "mdeberta_ctrl": 6,
+      "mdeberta_squad2": 4
+     },
+     "discordant": {
+      "only_first": 6,
+      "only_second": 4
+     },
+     "mcnemar_p": 0.75390625
+    }
+   }
+  }
+ },
+ "B2": {
+  "xquad_ru": {
+   "comparison": "xlmr_large_sberquad - xlmr_large_squad2",
+   "tests": {
+    "xlmr_large_sberquad": 430,
+    "xlmr_large_squad2": 430
+   },
+   "in_one_model_only": 0,
+   "common": 189,
+   "source_correct_only_first": 44,
+   "source_correct_only_second": 77,
+   "of_them_refusals_of_the_other_on_the_source": {
+    "only_first": 15,
+    "only_second": 0
+   },
+   "violations": {
+    "xlmr_large_sberquad": 6,
+    "xlmr_large_squad2": 3
+   },
+   "shares": {
+    "xlmr_large_sberquad": 0.0317,
+    "xlmr_large_squad2": 0.0159
+   },
+   "difference": {
+    "value": 0.0159,
+    "ci95": [
+     -0.0171,
+     0.0497
+    ],
+    "share_of_resamples_at_or_above_0": 0.8594,
+    "share_of_resamples_at_or_below_0": 0.2277
+   },
+   "discordant": {
+    "only_first": 6,
+    "only_second": 3,
+    "contexts": 8
+   },
+   "mcnemar_p": 0.5078125,
+   "refusal_channel": {
+    "violations_by_refusal": {
+     "xlmr_large_sberquad": 0,
+     "xlmr_large_squad2": 3
+    },
+    "without_refusals": {
+     "violations": {
+      "xlmr_large_sberquad": 6,
+      "xlmr_large_squad2": 0
+     },
+     "discordant": {
+      "only_first": 6,
+      "only_second": 0
+     },
+     "mcnemar_p": 0.03125
+    }
+   },
+   "role": "B2"
+  }
+ }
+}
