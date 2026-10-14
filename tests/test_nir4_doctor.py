@@ -164,6 +164,17 @@ class ErrorsTest(unittest.TestCase):
             self.assertIn("doctor --download-udpipe", err)
             self.assertNotIn("Traceback", err)
 
+    def test_line_endings_before_udpipe(self):
+        """A clone with CRLF and without the model of UDPipe: the run names the line endings first."""
+        with tempfile.TemporaryDirectory(dir=ROOT / ".cache") as temp:
+            copy = Path(temp) / "demo.jsonl"
+            copy.write_bytes((ROOT / registry.CORPORA["demo"]["file"]).read_bytes().replace(b"\n", b"\r\n"))
+            entry = {**registry.CORPORA["demo"], "file": copy.relative_to(ROOT).as_posix()}
+            with mock.patch.dict(registry.CORPORA, {"demo": entry}), \
+                    mock.patch("nir1.second_parser.DEFAULT_MODEL", Path(temp) / "absent.udpipe"):
+                with self.assertRaisesRegex(registry.RegistryError, "с концами строк CRLF"):
+                    pipeline.run_stages(settings.normalize(DEMO), "report", root=temp)
+
     def test_the_readiness_in_the_form(self):
         from nir4.web import runs
         ready = runs.check(DEMO)["summary"]["environment"]

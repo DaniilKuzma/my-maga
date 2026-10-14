@@ -1215,6 +1215,10 @@ def udpipe_problem(run, until="report"):
 
 
 def require_udpipe(run, until="report"):
+    """Before the first stage: the corpus file against its pin (a clone with CRLF is told by its line endings), then
+    the model of UDPipe for the stages that parse with it (THIRD_REVIEW.md, finding 2)."""
+    if (run.stage("generate").manifest or {}).get("status") not in ("complete", "skipped"):
+        registry.check_corpus(run.settings["corpus"])
     problem = udpipe_problem(run, until)
     if problem:
         raise PipelineError(problem)

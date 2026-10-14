@@ -9916,6 +9916,15 @@
    "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
    "revised_sha256": "9bfa1ce7f536e20db365077c928905c7f7d1a24ca26d9a002180a2e381a31695",
    "reason": "udpipe_stages, udpipe_problem, require_udpipe — модель UDPipe проверяется до первого этапа, которому она нужна (находка 2)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 5",
+   "recorded_at_utc": "2026-10-14T06:53:06.437271+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "06d3bd0d74544465b471556a0cf3da3965c07e35ab8238322b8efb720c0801db",
+   "reason": "до первого этапа сначала корпус (клон с CRLF узнаётся по концам строк), потом модель UDPipe (находка 2)"
   }
  ]
 }
