@@ -2891,7 +2891,7 @@
   - `nir4/llm.py::Cache` читает чанки сырых ответов через `str.splitlines()`: сырой ответ LLM с U+2028 разорвал бы строку кэша. В записанном кэше второго ревью таких строк нет — он читается, сверка Задачи 2 даёт 676 из 676 и 424 из 424;
   - около 10 модулей тестов создают временные каталоги в `.cache/` (`test_nir4_custom`, `test_generator`, `test_budgets`, `test_casing` и др.). При прерванном прогоне они остаются; это не файлы проекта, замер п. 6 их не касается.
 - **Регистрация.** `code_revision` (манифест семестра 4): `nir4/jobs.py`, `nir4/registry.py`, `nir4/settings.py`, `nir4/pipeline.py`, `nir4/review.py`, `nir4/llm_reader.py`, `nir4/report.py`, `nir4/web/results.py`, `nir4/web/runs.py`, `nir4/web/templates/result.html`, `index.html`, `chain.html`, `nir4/web/static/style.css`, `scripts/nir4.py`, `scripts/review2.py`. Записей `documents`, `reference` и `addendum` нет (правило 12).
-- **Проверка.** Полный набор — 1185 тестов, OK (24 мин, на этой машине без пропусков); пять `verify` — intact; `scripts/nir4.py checks` — intact (8 из 8); демонстрация совпадает с эталоном по выходам этапов (`ReferenceTest`); `DEFAULTS` и `settings_sha256` сохранённых файлов настроек прежние (`SavedSettingsTest`, `test_nir4_corpus_files`).
+- **Проверка.** Полный набор — 1185 тестов, OK (24 мин, на этой машине без пропусков); пять `verify` — intact; `scripts/nir4.py checks` — intact (8 из 8); демонстрация совпадает с эталоном по выходам этапов (`ReferenceTest`); `DEFAULTS` и `settings_sha256` сохранённых файлов настроек прежние (`SavedSettingsTest`, `test_nir4_corpus_files`). CI на Linux после отправки (`8553501`) — прогон 38521352204: 1185 тестов, OK, 155 пропусков — все через `tests/needs.py`.
 
 ## Состояние
 
