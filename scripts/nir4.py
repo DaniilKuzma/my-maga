@@ -33,7 +33,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from nir4 import checks, pipeline, registry, report, review, settings  # noqa: E402
+from nir4 import checks, llm, pipeline, registry, report, review, settings  # noqa: E402
 from scripts.audit_sberquad import digest  # noqa: E402
 
 STATUS = {"complete": "завершён", "partial": "не завершён", "skipped": "пропущен", "absent": "не начат"}
@@ -202,7 +202,8 @@ def main(argv=None, root=ROOT):
             marker = review.open_key(run.stage("packet").dir)
             print(f"ключ открыт: меток {marker['labels']}; пересчитайте чтение: python scripts/nir4.py resume "
                   f"{run.relative(run.dir)}")
-    except (pipeline.PipelineError, settings.SettingsError, registry.RegistryError, review.ReviewError) as error:
+    except (pipeline.PipelineError, settings.SettingsError, registry.RegistryError, review.ReviewError,
+            llm.LLMError) as error:  # LLMError: THIRD_REVIEW.md, finding 5 — one line and code 1, not a traceback
         print(str(error), file=sys.stderr)
         return 1
     return 0

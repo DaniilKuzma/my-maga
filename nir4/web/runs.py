@@ -260,6 +260,8 @@ def parse(form):
                                                          custom.get("kind") == "generative")
     if generative and value.get("reader") == settings_module.DEFAULTS["reader"]:
         value["reader"] = "llm"  # the reader of a generative model; another reader chosen on purpose is refused
+    elif not generative and value.get("reader") == "llm":
+        value["reader"] = settings_module.DEFAULTS["reader"]  # back to an extractive model (THIRD_REVIEW.md, finding 5)
     return value
 
 

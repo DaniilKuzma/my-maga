@@ -179,8 +179,10 @@ def render(document):
     sample = corpus["sample"]
     out = [f"# Отчёт прогона `{document['run']['name']}`", ""]
     if document.get("protocol") is False:
-        out += [f"**{document['protocol_note'][0].upper() + document['protocol_note'][1:]}.** Своя модель или свой "
-                "корпус: числа этого прогона не входят в выводы протоколов НИР.", ""]
+        tail = ("Числа этого прогона не входят в выводы проверки на LLM."
+                if document["protocol_note"] == registry.LLM_OUT_OF_PROTOCOL else
+                "Своя модель или свой корпус: числа этого прогона не входят в выводы протоколов НИР.")
+        out += [f"**{document['protocol_note'][0].upper() + document['protocol_note'][1:]}.** {tail}", ""]
     out += [f"- Каталог: `{document['run']['output']}`; создан {document['created_utc']}.",
            f"- Модель: `{model['name']}`" + (" (подставная, без GPU)" if model["stub"] else
                                              f", revision `{model['revision']}`" +

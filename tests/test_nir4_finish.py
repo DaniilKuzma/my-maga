@@ -19,6 +19,7 @@ import unittest
 
 from scripts import nir4_protocol, review2
 from scripts.audit_sberquad import digest
+from tests import needs
 
 ROOT = review2.ROOT
 SCAN = ROOT / "outputs/nir4/finish/case_scan.json"
@@ -222,6 +223,7 @@ class RecommendedSettingsTest(unittest.TestCase):
         self.assertEqual(digest(canonical(settings.DEFAULTS)), DEFAULTS_SHA256)
         self.assertEqual(settings.DEFAULTS["generator"]["guards"], [])
 
+    @needs.udpipe  # the profile P-strict parses with UDPipe (THIRD_REVIEW.md, finding 1)
     def test_the_file_runs(self):
         import tempfile
         from nir4 import pipeline, settings

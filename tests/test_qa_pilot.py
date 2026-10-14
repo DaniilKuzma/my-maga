@@ -5,11 +5,25 @@ and the pinned model has been downloaded (python scripts/qa_pilot.py model).
 """
 import importlib.util
 import json
+from pathlib import Path
+import shutil
+import tempfile
 import unittest
+from unittest import mock
 
 from scripts import qa_pilot as pilot
 from scripts.audit_sberquad import digest
 from tests import needs
+
+
+def in_a_copy(test):
+    """Run `test(copy)` with pilot.OUTPUT and pilot.REVIEW in a temporary copy of outputs/qa_pilot: a summary made again
+    is written there and compared with the stored file, which is never written (THIRD_REVIEW.md, finding 7)."""
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder) / "qa_pilot"
+        shutil.copytree(pilot.OUTPUT, copy)
+        with mock.patch.object(pilot, "OUTPUT", copy), mock.patch.object(pilot, "REVIEW", copy / "review"):
+            return test(copy)
 
 ROOT = pilot.ROOT
 HAS_MODEL = (importlib.util.find_spec("torch") is not None and importlib.util.find_spec("transformers") is not None
@@ -152,10 +166,9 @@ class TestsRunTest(unittest.TestCase):
                 self.assertEqual(line["violation"], line["source_correct"] and not line["test_correct"])
 
     def test_summary_is_reproduced(self):
-        path = pilot.OUTPUT / "summary.json"
-        saved = path.read_bytes()
-        pilot.summarize_tests()
-        self.assertEqual(path.read_bytes(), saved)
+        saved = (pilot.OUTPUT / "summary.json").read_bytes()
+        again = in_a_copy(lambda copy: (pilot.summarize_tests(), (copy / "summary.json").read_bytes())[1])
+        self.assertEqual(again, saved)
 
 
 class ReviewTest(unittest.TestCase):
@@ -184,10 +197,9 @@ class ReviewTest(unittest.TestCase):
         self.assertFalse(reviews["independent"])
         self.assertEqual(len(rows), sum(json.loads(line)["violation"] for c in pilot.CORPORA
                                         for line in (pilot.OUTPUT / f"tests/{c}.jsonl").read_text(encoding="utf8").splitlines()))
-        path = directory / "summary.json"
-        saved = path.read_bytes()
-        pilot.summarize_review()
-        self.assertEqual(path.read_bytes(), saved)
+        saved = (directory / "summary.json").read_bytes()
+        again = in_a_copy(lambda copy: (pilot.summarize_review(), (copy / "review/summary.json").read_bytes())[1])
+        self.assertEqual(again, saved)
 
 
 if __name__ == "__main__":

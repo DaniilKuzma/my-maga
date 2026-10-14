@@ -35,7 +35,7 @@
     <ul class="checks-list">
       {% for label, ok, detail in v.checks %}<li class="{{ 'ok' if ok else 'bad' }}">{{ "✓" if ok else "✗" }} {{ label }}{% if detail and not ok %}: {{ detail }}{% endif %}</li>{% endfor %}
     </ul>
-    <p class="muted">Статус: <code>{{ v.status }}</code>{% if v.layers %}; слои: {{ v.layers | join(", ") }}{% endif %}. ALLOW — не гарантия смысла.</p>
+    <p class="muted wrap">Статус: <code>{{ v.status }}</code>{% if v.layers %}; слои: {{ v.layers | join(", ") }}{% endif %}. ALLOW — не гарантия смысла.</p>
   </div>
   <div class="card">
     <h3>Ответы</h3>

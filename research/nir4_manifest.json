@@ -9709,6 +9709,141 @@
    "tests_discovered": 1146,
    "task": "Доработка комплекса, Задача 3а",
    "recorded_at_utc": "2026-10-13T18:35:25.986946+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:21.773863+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "8e262bb269d2fbd3529f6d02d15f4b7f29cf6d10a76040cb341422e8a90a49cc",
+   "reason": "перенесённый исходник своего корпуса — чтение копии (находка 4); fold() отбрасывает точки и пробелы в конце компонента на Windows (находка 9)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:22.105428+00:00",
+   "path": "scripts/nir4.py",
+   "frozen_sha256": "7303f4a1c06decab283fffe7205afe26bae11a91d378174446fd2d4ea6df4eeb",
+   "revised_sha256": "b5cccbe07fd18f795f08b2d69a55110089a3ec9829caa079f57e112626acdb78",
+   "reason": "перехват nir4.llm.LLMError: одна строка, код 1 (находка 5)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:22.433932+00:00",
+   "path": "nir4/web/static/style.css",
+   "frozen_sha256": "2a02dc2b1bde1618ea7179fa723317f1d3cf1f97a09d447c9f1e33e8fcab29ed",
+   "revised_sha256": "99231b2eca319d2dc9690ad118b48fc344a8ac7d26ec2ad611fdeff875c2bd51",
+   "reason": "правило переноса .wrap (находка 9)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:22.760910+00:00",
+   "path": "nir4/web/results.py",
+   "frozen_sha256": "f17a91772e557bea4ead9db56c872fb820ec3110cb13b7551a14db498081b5f9",
+   "revised_sha256": "68d0ae192f10a5d3fed259453dfa24e1ea108cd7c43675c22f17eefd096b20ff",
+   "reason": "страница прогона без копии своего корпуса — сообщение, не 500 (находка 4); пометка вне протокола LLM (находка 5)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:23.103487+00:00",
+   "path": "scripts/review2.py",
+   "frozen_sha256": null,
+   "revised_sha256": "1bc911fad2a7a400748961d7e17d04cb8513a08adb0bea5c533bc53594f8f758",
+   "reason": "серия мутаций finish-mutations (находка 10); --register не перезаписывает закреплённый файл, case-scan --broad --register считает (находка 9)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:23.434949+00:00",
+   "path": "nir4/web/runs.py",
+   "frozen_sha256": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "revised_sha256": "d23e8a0161dba1eacb27b4933b86945a8444bff2c423c0a1938152be4a4bbd71",
+   "reason": "форма возвращает читатель nir3 при смене генеративной модели на экстрактивную (находка 5)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:23.773394+00:00",
+   "path": "nir4/jobs.py",
+   "frozen_sha256": "fd7f60f2374aaffd35b2e4bcc473d33b91ff9c59b4c96407c219c2d43a734d71",
+   "revised_sha256": "9e9c93a80ade95531785b488838a4d8204d251067be9ebad80113262ba861664",
+   "reason": "порог видеопамяти очереди — больший из порога очереди и памяти записи генеративной модели (THIRD_REVIEW.md, находка 3)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:24.127348+00:00",
+   "path": "nir4/web/templates/result.html",
+   "frozen_sha256": "9b65427ce4a5b74072f2da4522a1eb0a656ee9f544b3c95991cc309bacef9e7d",
+   "revised_sha256": "681d8cef41acbf64494ab48724046390c9ddfb8688d807bd0b347bc0906ef4b8",
+   "reason": "сообщение о нечитаемом корпусе прогона и текст пометки LLM (находки 4, 5)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:24.461758+00:00",
+   "path": "nir4/registry.py",
+   "frozen_sha256": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+   "revised_sha256": "8f46f846c236af5cf911c21a1f58baba9e0e9b33b7e93929463944dd96b44ffa",
+   "reason": "свой корпус: проверка типов и резка JSONL только по переводу строки, отказ для копии оценочного корпуса (находка 4); generative() по суффиксу после коммита, шаблон чата как у transformers, калибровка NF4 по LLM реестра, пометка вне протокола LLM (находка 5); prepare_model — config.json до весов, веса только из корня (находка 9)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:24.798635+00:00",
+   "path": "nir4/report.py",
+   "frozen_sha256": "2b5ec9b5cafc5efbe5295e7673d52f511676cf397896ac555fae22e1dc5e4dd2",
+   "revised_sha256": "5515722333095ac16712417f3aeeb833a4c43b81f7367715c00d0f2d69faedb0",
+   "reason": "текст пометки вне протокола LLM в отчёте (находка 5)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:25.139284+00:00",
+   "path": "nir4/web/templates/chain.html",
+   "frozen_sha256": "fe970a1924df2857cfdf6b56ad2e3c711b76adc47d9b1f7296a7fb4950bff15d",
+   "revised_sha256": "f62bc07f135b85e2e7f86b4ee33a44f440370de9167eda69a111af416d12f22c",
+   "reason": "перенос длинного статуса (находка 9)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:25.482439+00:00",
+   "path": "nir4/review.py",
+   "frozen_sha256": "14965d15c417e79e75035d554ecbde90362f313f53208a7e14dcf1419e43d157",
+   "revised_sha256": "97dca58962e5a484ba8ca2c1a3aeb4f899f8064213959e91f9b514fedf5e6d86",
+   "reason": "пакет и метки режутся только по переводу строки (находка 4); key_opened.json закрепляет все файлы меток (находка 8)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:25.817960+00:00",
+   "path": "nir4/llm_reader.py",
+   "frozen_sha256": null,
+   "revised_sha256": "8f10a04e52b6755d3829fa078886f8a13303d48ffe84bc1c76d391493828bb16",
+   "reason": "ошибка модели называет id вопроса (находка 5)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:26.160387+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "0b23e1f87811c4e921613d3383c8926eecb2fa34a2bbed69d6638249c0a6ed6e",
+   "reason": "записи этапов режутся только по переводу строки (находка 4); строки корпуса для читателя llm — id вопроса в ошибке (находка 5); данные сбрасываются до строки контрольной точки в search и minimize (находка 6); guard_explanation — modules() до поиска в MESSAGES (находка 9)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Доработка комплекса, Задача 4",
+   "recorded_at_utc": "2026-10-14T05:51:26.488077+00:00",
+   "path": "nir4/web/templates/index.html",
+   "frozen_sha256": "b130fd16be79bd0f809ab8832c7474ed7dfcd703c763b928e24f1c7d808776d8",
+   "revised_sha256": "4d1be684e7ec2bcf5e566bc665f0fefa9e52fd020937f79b2d5c51af680abcba",
+   "reason": "«—» вместо None в счётчиках прогресса (находка 9)"
   }
  ]
 }

@@ -118,6 +118,21 @@ def complete(stages, name):
     return bool(stages.get(name)) and stages[name]["status"] in ("complete", "skipped")
 
 
+def evaluation_corpus(corpus):
+    """An evaluation corpus of the registry; a corpus of the user never is one, and its copy is not needed to tell it
+    (THIRD_REVIEW.md, finding 4: a run on a corpus of the user without its copy in .cache/nir4_corpora/)."""
+    return not registry.is_custom_corpus(corpus) and bool(registry.corpus_entry(corpus)["evaluation"])
+
+
+def corpus_problem(corpus):
+    """Why the corpus of a run cannot be read now (a corpus of the user without its copy), else None."""
+    try:
+        registry.corpus_entry(corpus)
+    except registry.RegistryError as error:
+        return str(error)
+    return None
+
+
 def run_summary(key, s, root):
     run = pipeline.Run(s, root)
     stages = stages_of(run)
@@ -127,7 +142,7 @@ def run_summary(key, s, root):
         note = registry.out_of_protocol(s) if "model" in s and "corpus" in s else None
     except (registry.RegistryError, KeyError, TypeError):
         note = None
-    return {"key": key, "protocol_note": note, "name": s.get("name"), "model": s.get("model"), "corpus": s.get("corpus"),
+    return {"key": key, "protocol_note": note, "llm_note": note == registry.LLM_OUT_OF_PROTOCOL, "name": s.get("name"), "model": s.get("model"), "corpus": s.get("corpus"),
             "evaluation": bool(corpus.get("evaluation")), "kind": s.get("kind"), "mode": s.get("chain_mode"),
             "profile": s.get("profile"), "strategies": s.get("strategies", []), "budgets": s.get("budgets", []),
             "done": len(done), "stages": len(pipeline.IMPLEMENTED), "last": done[-1] if done else None,
@@ -600,7 +615,8 @@ def router(queue, templates):
                    "single": single, "reading": reading, "strategy_rows": rows, "charts": charts,
                    "several_strategies": len({r["strategy"] for r in rows}) > 1, "checker": checker,
                    "downloads": downloads, "layers": LAYERS, "divergence": DIVERGENCE, "classes": CLASSES,
-                   "reveals": reveals.summary(run_.dir) if registry.corpus_entry(s["corpus"])["evaluation"] else None,
+                   "reveals": reveals.summary(run_.dir) if evaluation_corpus(s["corpus"]) else None,
+                   "corpus_problem": corpus_problem(s["corpus"]),
                    "series": SERIES,
                    "chains": chains_context(run_, key, request.query_params)}
         return templates.TemplateResponse(request, "result.html", context)
@@ -623,7 +639,7 @@ def router(queue, templates):
         return run_, entry, chosen, shown
 
     def evaluation_of(run_):
-        return registry.corpus_entry(run_.settings["corpus"])["evaluation"]
+        return evaluation_corpus(run_.settings["corpus"])
 
     @routes.get("/results/chain", response_class=HTMLResponse)
     def chain_view(request: Request, run: str, state: str):

@@ -172,10 +172,16 @@ def merged(problems, field, value, default):
     return {**copy.deepcopy(default), **{k: v for k, v in value.items() if k in default}}
 
 
-def fold(path_text):
+def fold(path_text, windows=None):
     """A path for comparison: without case where the file system ignores it (os.path.normcase: Windows), with «/»
-    (second review, finding 12: outputs/nir4/Cache/x is the cache on Windows)."""
-    return os.path.normcase(path_text).replace("\\", "/")
+    (second review, finding 12: outputs/nir4/Cache/x is the cache on Windows). On Windows the dots and spaces at the
+    end of a component are dropped too, as the file system drops them: outputs/nir4/cache./x and cache /x are the cache
+    (THIRD_REVIEW.md, finding 9)."""
+    windows = os.name == "nt" if windows is None else windows
+    text = (path_text.lower() if windows else os.path.normcase(path_text)).replace("\\", "/")
+    if windows:
+        text = "/".join(part if part in (".", "..") else part.rstrip(". ") for part in text.split("/"))
+    return text
 
 
 def inside(path_text, roots):
@@ -238,7 +244,11 @@ def check_corpus(problems, value, result):
                         "проекта, без «..»")
         return False
     try:
-        name, _ = registry.prepare_corpus(path)
+        if registry.is_custom_corpus(corpus) and not (registry.ROOT / path).is_file():
+            # a stored run whose source file was moved: its copy is read (THIRD_REVIEW.md, finding 4)
+            name = registry.custom_corpus(corpus)["name"]
+        else:
+            name, _ = registry.prepare_corpus(path)
     except registry.RegistryError as error:
         problems.append(f"поле `corpus_file`: {error}")
         return False

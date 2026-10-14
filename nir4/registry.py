@@ -123,9 +123,20 @@ def model_names():
     return [*models.MODELS, *models.TRAINED, *COPIES, *NEW, LLM, STUB]
 
 
+CUSTOM_TAIL = re.compile(r"@[0-9a-f]{12}(" + re.escape(GENERATIVE_MARK) + r"(nf4|bf16))?")
+
+
 def generative(name):
-    """A generative model: the LLM of the second review or a generative model of the user."""
-    return name == LLM or (isinstance(name, str) and name.startswith(CUSTOM_PREFIX) and GENERATIVE_MARK in name)
+    """A generative model: the LLM of the second review or a generative model of the user. The kind of a model of the
+    user is that of its `custom_model` (custom_name): the name ends in @<commit>__gen-<quantization> only for
+    "kind": "generative" — read after the commit, not as a substring of the name, so an extractive model whose hf_id
+    holds __gen- stays extractive (THIRD_REVIEW.md, finding 5)."""
+    if name == LLM:
+        return True
+    if not (isinstance(name, str) and name.startswith(CUSTOM_PREFIX) and "@" in name):
+        return False
+    tail = CUSTOM_TAIL.fullmatch(name[name.rindex("@"):])
+    return bool(tail and tail.group(1))
 
 
 def origin(name):
@@ -226,6 +237,10 @@ def llm_facts(name):
 def llm_settings_sha256(name):
     from nir4 import llm
     return llm.settings_sha256(llm_facts(name))
+
+
+LLM_OUT_OF_PROTOCOL = ("вне протокола LLM (research/llm_protocol.md §5): протокол проверки на LLM — только ALLOW-тесты "
+                       "S2, без слоёв DEFER и B и цепочек")
 
 
 def min_free_mib(name):
@@ -571,15 +586,17 @@ def prepare_model(spec, fetch=None, listing=None):
         fetch = lambda hf_id, file, revision, folder: hf_hub_download(hf_id, file, revision=revision,  # noqa: E731
                                                                       local_dir=folder)
     available = list(listing(spec["hf_id"], spec["revision"]))
-    weights = [f for f in available if f.endswith(".safetensors") or f == "model.safetensors.index.json"]
+    root = [f for f in available if "/" not in f]  # the weights of the root of the repository, not its checkpoints
+    weights = [f for f in root if f.endswith(".safetensors") or f == "model.safetensors.index.json"]
     if not weights:
-        weights = [f for f in available if re.fullmatch(r"pytorch_model.*\.bin(\.index\.json)?", f)]
-    files = sorted({f for f in available if CUSTOM_FILES.fullmatch(f)} | set(weights))
+        weights = [f for f in root if re.fullmatch(r"pytorch_model.*\.bin(\.index\.json)?", f)]
+    files = sorted({f for f in root if CUSTOM_FILES.fullmatch(f)} | set(weights))
     if "config.json" not in files or not weights:
         raise RegistryError(f"{spec['hf_id']}@{spec['revision'][:12]}: нет config.json или весов модели")
     directory.mkdir(parents=True, exist_ok=True)
     copied = []
-    for file in files:
+
+    def bring(file):
         source = local_copy(spec, file)
         if source is not None:
             (directory / file).parent.mkdir(parents=True, exist_ok=True)
@@ -587,11 +604,15 @@ def prepare_model(spec, fetch=None, listing=None):
             copied.append(file)
         else:
             fetch(spec["hf_id"], file, spec["revision"], directory)
+    bring("config.json")  # the architecture is checked before any weights are brought (THIRD_REVIEW.md, finding 9)
     config = json.loads((directory / "config.json").read_text(encoding="utf8"))
     architectures = config.get("architectures") or []
     if not any(str(a).endswith("ForQuestionAnswering") for a in architectures):
         raise RegistryError(f"{spec['hf_id']}: поддерживается только AutoModelForQuestionAnswering, а в config.json "
                             f"архитектуры {architectures}")
+    for file in files:
+        if file != "config.json":
+            bring(file)
     from transformers import AutoTokenizer
     if not AutoTokenizer.from_pretrained(directory).is_fast:
         raise RegistryError(f"{spec['hf_id']}: для смещений символов нужен быстрый токенизатор")
@@ -613,19 +634,37 @@ def prepare_model(spec, fetch=None, listing=None):
 GENERATIVE_FILES = re.compile(r"(config\.json|generation_config\.json|tokenizer\.json|tokenizer_config\.json|"
                               r"special_tokens_map\.json|added_tokens\.json|vocab\.json|merges\.txt|"
                               r"chat_template\.jinja|README\.md|LICENSE)")
-NF4_SHARE = 0.3  # the share of the bf16 weights an NF4 model takes on the card (7B: 15 GB of files -> 5.8 GB peak)
 LOAD_OVERHEAD_MIB = 1024
 
 
+def weights_mib(files):
+    return sum(v["bytes"] for f, v in files.items() if f.endswith(".safetensors")) / 2 ** 20
+
+
+def nf4_share():
+    """The share of the bf16 weights an NF4 model needs on the card, calibrated by the LLM of the registry: its record
+    keeps the free memory before a load (7680 MiB for 14 526 MiB of weights, above the measured peaks 5845–5933 MiB),
+    so the estimate of a model of that size is that memory (THIRD_REVIEW.md, finding 5; the former 0.3 gave 5382)."""
+    facts = json.loads(LLM_RECORD.read_text(encoding="utf8"))
+    return (facts["min_free_mib_before_load"] - LOAD_OVERHEAD_MIB) / weights_mib(facts["files"])
+
+
 def chat_template(directory):
-    """The chat template of a model: tokenizer_config.json (chat_template) or chat_template.jinja; None if none."""
+    """The chat template of a model as the Generator reads it (AutoTokenizer.from_pretrained(directory).chat_template,
+    transformers 5.17): chat_template.jinja first, then tokenizer_config.json (chat_template); None if none, or if the
+    model has several named templates (a list, or the directory additional_chat_templates/) — the protocol knows one
+    (THIRD_REVIEW.md, finding 5)."""
+    if (directory / "additional_chat_templates").is_dir():
+        return None
+    jinja = directory / "chat_template.jinja"
+    if jinja.is_file():
+        return jinja.read_text(encoding="utf8")
     config = directory / "tokenizer_config.json"
     if config.is_file():
         template = json.loads(config.read_text(encoding="utf8")).get("chat_template")
         if isinstance(template, str):
             return template
-    jinja = directory / "chat_template.jinja"
-    return jinja.read_text(encoding="utf8") if jinja.is_file() else None
+    return None
 
 
 def prepare_generative(spec, fetch=None, listing=None):
@@ -671,7 +710,8 @@ def prepare_generative(spec, fetch=None, listing=None):
                             f"архитектуры {architectures}")
     template = chat_template(directory)
     if template is None:
-        raise RegistryError(f"{spec['hf_id']}: нет шаблона чата (tokenizer_config.json или chat_template.jinja)")
+        raise RegistryError(f"{spec['hf_id']}: нет единственного шаблона чата (chat_template.jinja или строка "
+                            "chat_template в tokenizer_config.json)")
     generation = directory / "generation_config.json"
     eos = json.loads(generation.read_text(encoding="utf8")).get("eos_token_id") if generation.is_file() else None
     if eos is None:
@@ -680,14 +720,14 @@ def prepare_generative(spec, fetch=None, listing=None):
         raise RegistryError(f"{spec['hf_id']}: нет eos_token_id в generation_config.json и config.json")
     hashes = {f: {"sha256": digest((directory / f).read_bytes()), "bytes": (directory / f).stat().st_size}
               for f in files}
-    weights_mib = sum(v["bytes"] for f, v in hashes.items() if f.endswith(".safetensors")) / 2 ** 20
+    share = nf4_share() if spec["quantization"] == "nf4" else 1.0
     document = {"schema": "nir4_custom_llm", "name": name, "registry": "custom", "kind": "generative",
                 "hf_id": spec["hf_id"], "revision": spec["revision"], "quantization": spec["quantization"],
                 "architectures": architectures, "files": hashes, "chat_template_sha256": digest(template),
                 "eos_token_id": eos if isinstance(eos, list) else [eos],
-                "min_free_mib": round(weights_mib * (NF4_SHARE if spec["quantization"] == "nf4" else 1.0)
-                                      + LOAD_OVERHEAD_MIB),
-                "min_free_mib_rule": f"weights MiB × {NF4_SHARE} (nf4) or × 1 (bf16) + {LOAD_OVERHEAD_MIB}",
+                "min_free_mib": round(weights_mib(hashes) * share + LOAD_OVERHEAD_MIB),
+                "min_free_mib_rule": f"weights MiB × {share:.4f} (nf4: calibrated by the LLM of the registry) or × 1 "
+                                     f"(bf16) + {LOAD_OVERHEAD_MIB}",
                 "license": "не проверялась (своя модель пользователя)", "out_of_protocol": OUT_OF_PROTOCOL,
                 "url": f"https://huggingface.co/{spec['hf_id']}/tree/{spec['revision']}"}
     document["settings"] = llm.settings(document)
@@ -703,37 +743,71 @@ def is_custom_corpus(corpus):
     return isinstance(corpus, str) and corpus.startswith(CUSTOM_PREFIX)
 
 
+def jsonl_lines(text):
+    """(number, line) of a JSONL text split at \\n only, a preceding \\r dropped — as nir1/inputs.py::jsonl_lines:
+    U+2028, U+2029 and U+0085 are legal raw inside JSON strings and do not split a record (THIRD_REVIEW.md, finding
+    4; the patch of NIR-2, Задача 9а)."""
+    for number, line in enumerate(text.split("\n"), 1):
+        yield number, line[:-1] if line.endswith("\r") else line
+
+
+def squad_rows(document):
+    """(rows, dropped) of a SQuAD JSON; RegistryError at the first value of a wrong type (THIRD_REVIEW.md, finding 4)."""
+    rows, dropped = [], 0
+    if not isinstance(document["data"], list):
+        raise RegistryError("поле data: нужен список статей")
+    for a, article in enumerate(document["data"]):
+        if not isinstance(article, dict) or not isinstance(article.get("paragraphs", []), list):
+            raise RegistryError(f"data[{a}]: нужна статья — объект со списком paragraphs")
+        for p, paragraph in enumerate(article.get("paragraphs", [])):
+            where = f"data[{a}].paragraphs[{p}]"
+            if not isinstance(paragraph, dict) or not isinstance(paragraph.get("context"), str)                     or not isinstance(paragraph.get("qas", []), list):
+                raise RegistryError(f"{where}: нужен объект с context — строкой и qas — списком")
+            for q, qa in enumerate(paragraph.get("qas", [])):
+                answers = qa.get("answers", []) if isinstance(qa, dict) else None
+                if not isinstance(qa, dict) or not isinstance(qa.get("question"), str)                         or not isinstance(answers, list) or not all(isinstance(x, dict) for x in answers):
+                    raise RegistryError(f"{where}.qas[{q}]: нужен объект с question — строкой и answers — списком "
+                                        "объектов {text, answer_start}")
+                answers = [x for x in answers if x.get("text")]
+                if not answers:
+                    dropped += 1
+                    continue
+                rows.append({"id": str(qa.get("id", len(rows))), "title": str(article.get("title", "")),
+                             "context": paragraph["context"], "question": qa["question"],
+                             "answers": {"text": [x["text"] for x in answers],
+                                         "answer_start": [x.get("answer_start") for x in answers]}})
+    return rows, dropped
+
+
 def corpus_rows(data):
     """The rows of the project (id, context, question, answers {text, answer_start}) of a corpus file: JSONL of such
     rows (kept as they are), or a SQuAD JSON (data → paragraphs → qas → rows with the title of the article; questions
-    without an answer are left out and counted)."""
-    text = data.decode("utf-8-sig")
-    rows, dropped = [], 0
+    without an answer are left out and counted). A value of a wrong type is a RegistryError, never another exception
+    (THIRD_REVIEW.md, finding 4)."""
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError as error:
+        raise RegistryError(f"файл корпуса не в UTF-8: {error}") from None
     try:
         document = json.loads(text)
     except ValueError:
         document = None  # JSONL of several lines
-    if isinstance(document, dict) and isinstance(document.get("data"), list):
-        for article in document["data"]:
-            for paragraph in article.get("paragraphs", []):
-                for qa in paragraph.get("qas", []):
-                    answers = [a for a in qa.get("answers", []) if a.get("text")]
-                    if not answers:
-                        dropped += 1
-                        continue
-                    rows.append({"id": str(qa.get("id", len(rows))), "title": article.get("title", ""),
-                                 "context": paragraph["context"],
-                                 "question": qa["question"],
-                                 "answers": {"text": [a["text"] for a in answers],
-                                             "answer_start": [a["answer_start"] for a in answers]}})
+    if isinstance(document, dict) and "data" in document:
+        rows, dropped = squad_rows(document)
         return rows, "squad_json", dropped
-    for number, line in enumerate(text.splitlines(), 1):
+    rows = []
+    for number, line in jsonl_lines(text):
         if line.strip():
-            row = json.loads(line)
-            if not all(k in row for k in ("context", "question", "answers")):
-                raise RegistryError(f"строка {number}: нужны поля context, question, answers")
+            try:
+                row = json.loads(line)
+            except ValueError as error:
+                raise RegistryError(f"строка {number}: не JSON — {error}") from None
+            if not isinstance(row, dict) or not all(k in row for k in ("id", "context", "question", "answers")):
+                raise RegistryError(f"строка {number}: нужен объект с полями id, context, question, answers")
+            if not isinstance(row["id"], (str, int)) or isinstance(row["id"], bool):
+                raise RegistryError(f"строка {number}: id — строка или целое")
             rows.append(row)  # rows of the project are kept as they are
-    return rows, "jsonl", dropped
+    return rows, "jsonl", 0
 
 
 def check_rows(rows):
@@ -743,13 +817,20 @@ def check_rows(rows):
         raise RegistryError("в корпусе нет ни одного вопроса с ответом")
     from nir1.generator import input_schema_ok
     misaligned = 0
-    for row in rows:
+    for number, row in enumerate(rows, 1):
         if not input_schema_ok(row):
-            raise RegistryError(f"вопрос {row['id']}: нужны непустые context и question, answers.text — строки, "
-                                "answers.answer_start — целые, поровну и не меньше одного")
+            raise RegistryError(f"вопрос {row.get('id', number) if isinstance(row, dict) else number}: нужны непустые "
+                                "context и question, answers.text — строки, answers.answer_start — целые, поровну и "
+                                "не меньше одного")
         misaligned += sum(row["context"][s:s + len(t)] != t
                           for t, s in zip(row["answers"]["text"], row["answers"]["answer_start"]))
     return misaligned
+
+
+def evaluation_corpus_of(sha):
+    """The evaluation corpus of the registry whose pinned SHA-256 is `sha`, else None."""
+    return next((corpus for corpus, entry in CORPORA.items() if entry["evaluation"] and expected_sha256(corpus) == sha),
+                None)
 
 
 def prepare_corpus(path_text):
@@ -761,6 +842,11 @@ def prepare_corpus(path_text):
     except OSError as error:
         raise RegistryError(f"файл корпуса не читается: {error}") from None
     sha = digest(data)
+    evaluation = evaluation_corpus_of(sha)
+    if evaluation is not None:  # THIRD_REVIEW.md, finding 4: the admission of the models and the reveals log stay
+        raise RegistryError(f"файл совпадает с оценочным корпусом реестра {evaluation} (SHA-256 {sha[:12]}…): "
+                            f"выберите корпус {evaluation} из реестра — для него действуют допуск моделей и журнал "
+                            "раскрытий")
     name = f"{CUSTOM_PREFIX}{sha[:16]}"
     facts_path = CUSTOM_CORPORA / f"{sha[:16]}.json"
     if facts_path.exists():
@@ -769,9 +855,9 @@ def prepare_corpus(path_text):
             return name, facts
     try:
         rows, kind, dropped = corpus_rows(data)
-    except (ValueError, KeyError, TypeError) as error:
+        misaligned = check_rows(rows)
+    except RegistryError as error:
         raise RegistryError(f"файл корпуса не разбирается как строки JSONL проекта или SQuAD JSON: {error}") from None
-    misaligned = check_rows(rows)
     out = CUSTOM_CORPORA / f"{sha[:16]}.jsonl"
     CUSTOM_CORPORA.mkdir(parents=True, exist_ok=True)
     out.write_bytes("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows).encode("utf8"))
@@ -801,9 +887,13 @@ def corpus_entry(corpus):
 
 
 def out_of_protocol(s):
-    """The mark of a run with a model or a corpus of the user, None for the others."""
+    """The mark of a run with a model or a corpus of the user; of a run of the LLM of the registry on an evaluation
+    corpus (its layers DEFER and B and its chains are outside research/llm_protocol.md §5; THIRD_REVIEW.md, finding 5);
+    None for the others."""
     if origin(s["model"]) == "custom" or is_custom_corpus(s["corpus"]):
         return OUT_OF_PROTOCOL
+    if s["model"] == LLM and CORPORA.get(s["corpus"], {}).get("evaluation"):
+        return LLM_OUT_OF_PROTOCOL
     return None
 
 
@@ -839,5 +929,4 @@ def check_corpus(corpus):
 def rows_of(corpus):
     """Rows of the corpus file in order (the file is checked against its pin first)."""
     check_corpus(corpus)
-    lines = corpus_path(corpus).read_text(encoding="utf8").splitlines()
-    return [json.loads(line) for line in lines if line.strip()]
+    return [json.loads(line) for _, line in jsonl_lines(corpus_path(corpus).read_text(encoding="utf8")) if line.strip()]

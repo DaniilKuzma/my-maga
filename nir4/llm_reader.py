@@ -33,6 +33,7 @@ class Reader:
         self.make = generator or (lambda: llm.Generator(facts, device))
         self.generator = None
         self.model_calls = 0
+        self.question_ids = {}  # question -> id of its row: an error of the model names the question (§3)
 
     def entry(self, context, question):
         """The cached raw answer of a pair: the cache of the run first, then the shared ones; None if missing."""
@@ -44,12 +45,12 @@ class Reader:
         return found
 
     def load(self):
-        """The generator, made once, after before_load."""
+        """The generator, made once, after before_load; its errors name the question (Named)."""
         if self.generator is None:
             if self.before_load is not None:
                 self.before_load()
             self.generator = self.make()
-        return self.generator
+        return Named(self.generator, self.question_ids)
 
     def predict(self, pairs):
         missing, seen = [], set()
@@ -76,6 +77,23 @@ class Reader:
         if self.generator is not None and hasattr(self.generator, "close"):
             self.generator.close()
         self.generator = None
+
+
+class Named:
+    """A generator whose error names the id of the question (research/llm_protocol.md §3: a request longer than 8192
+    tokens stops the run with the id of its question; THIRD_REVIEW.md, finding 5)."""
+
+    def __init__(self, generator, question_ids):
+        self.generator, self.question_ids = generator, question_ids
+
+    def generate(self, context, question):
+        try:
+            return self.generator.generate(context, question)
+        except llm.LLMError as error:
+            raise llm.LLMError(f"вопрос {self.question_ids.get(question, 'без id')}: {error}") from None
+
+    def device_info(self):
+        return self.generator.device_info()
 
 
 def outside_text(record):

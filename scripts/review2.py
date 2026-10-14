@@ -58,6 +58,10 @@ recommended-demo [--register] — Доработка комплекса, Зад�
            nir4/data/recommended_settings.json, to the report: tests by layer, the guards on the candidates, the states
            of S(D), the violating and minimal states -> outputs/nir4/finish/recommended_demo.json; --register — the entry
            "correction", key "recommended_settings" (with the recommended settings file).
+finish-mutations — Доработка комплекса, Задача 4 (THIRD_REVIEW.md, finding 10): the seven mutations of the scientific
+           core that survived (O1, M2, O3, M3, M4, M5, N1), each applied to a copy of its module; the tests of
+           tests/test_nir4_finish_mutants.py named for it must fail there and pass on the code
+           -> outputs/nir4/finish/mutations.json (no addenda entry: PLAN_NIR4_FINISH.md, rule 12).
 Only paths, hashes and counts are printed.
 """
 from __future__ import annotations
@@ -2969,12 +2973,12 @@ print(json.dumps({"run": result.testsRun, "failures": len(result.failures), "err
 """
 
 
-def mutation_run(module, tests, old=None, new=None):
+def mutation_run(module, tests, old=None, new=None, tests_module=MUTANTS):
     """{run, failures, errors, skipped} of the tests in a separate process, with the module mutated when old is given."""
     import subprocess
     path = ROOT / (module.replace(".", "/") + ".py")
     spec = {"root": str(ROOT), "module": module, "path": str(path), "old": old, "new": new,
-            "tests": [f"{MUTANTS}.{t}" for t in tests]}
+            "tests": [f"{tests_module}.{t}" for t in tests]}
     done = subprocess.run([sys.executable, "-X", "utf8", "-c", MUTATION_RUNNER, json.dumps(spec)], cwd=ROOT,
                           capture_output=True, text=True, encoding="utf-8")
     lines = [l for l in done.stdout.splitlines() if l.startswith("{")]
@@ -2983,25 +2987,72 @@ def mutation_run(module, tests, old=None, new=None):
     return json.loads(lines[-1])
 
 
-def mutations(output=MUTATIONS_OUT):
-    """mutations.json: every mutation of MUTATIONS killed by its tests (they fail on the mutant, pass on the code)."""
+def mutation_rows(table, tests_module):
+    """The rows of mutations.json: every mutation of `table` with its tests run on the code and on the mutant."""
     rows = []
-    for key, module, old, new, what, tests in MUTATIONS:
+    for key, module, old, new, what, tests in table:
         path = ROOT / (module.replace(".", "/") + ".py")
         source = path.read_text(encoding="utf-8")
         line = source[:source.index(old)].count("\n") + 1 if source.count(old) == 1 else None
-        real = mutation_run(module, tests)
-        mutant = mutation_run(module, tests, old, new)
+        real = mutation_run(module, tests, tests_module=tests_module)
+        mutant = mutation_run(module, tests, old, new, tests_module=tests_module)
         rows.append({"id": key, "module": path.relative_to(ROOT).as_posix(), "line": line, "mutation": what,
-                     "tests": [f"{MUTANTS}.{t}" for t in tests], "module_sha256": digest(path.read_bytes()),
+                     "tests": [f"{tests_module}.{t}" for t in tests], "module_sha256": digest(path.read_bytes()),
                      "on_the_code": real, "on_the_mutant": mutant,
                      "passes_on_the_code": real["run"] > 0 and real["failures"] + real["errors"] + real["skipped"] == 0,
                      "killed": mutant["run"] > 0 and mutant["failures"] + mutant["errors"] > 0 and mutant["skipped"] == 0})
+    return rows
+
+
+def mutations(output=MUTATIONS_OUT):
+    """mutations.json: every mutation of MUTATIONS killed by its tests (they fail on the mutant, pass on the code)."""
+    rows = mutation_rows(MUTATIONS, MUTANTS)
     document = {"schema": "review2_mutations", "task": task_of("Задача 18"), "finding": "SECOND_REVIEW.md §13",
                 "tests": "tests/test_review2_mutants.py",
                 "tests_sha256": digest((ROOT / "tests/test_review2_mutants.py").read_bytes()), "mutations": rows,
                 "killed": sum(r["killed"] for r in rows), "passing_on_the_code": sum(r["passes_on_the_code"] for r in rows),
                 "total": len(rows)}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
+    return document
+
+
+# ---- Доработка комплекса, Задача 4: the mutations of the scientific core that survived (THIRD_REVIEW.md, finding 10)
+
+FINISH_MUTANTS = "tests.test_nir4_finish_mutants"
+FINISH_MUTATIONS = [
+    ("O1", "nir2.oracle", "common = sum((Counter(predicted) & Counter(expected)).values())",
+     "common = len(set(predicted) & set(expected))", "token F1: the intersection of sets instead of multisets",
+     ["OracleMutantsTest.test_o1_f1_counts_repeated_tokens"]),
+    ("M2", "nir2.metrics", "draws[name] = (corpus.weights @ vectors[num]) / (corpus.weights @ vectors[den])",
+     "draws[name] = (corpus.weights @ vectors[num]) / vectors[den].sum()",
+     "the denominator of the bootstrap is not resampled", ["MetricsMutantsTest.test_m2_the_denominator_is_resampled"]),
+    ("O3", "nir2.oracle", "return a_start < b_end and b_start < a_end", "return a_start <= b_end and b_start <= a_end",
+     "overlaps: touching spans overlap (< → <=)", ["OracleMutantsTest.test_o3_touching_spans_do_not_overlap"]),
+    ("M3", "nir2.metrics", 'if a[name].get("low_data") or b[name].get("low_data"):',
+     'if a[name].get("low_data") and b[name].get("low_data"):',
+     "the flag «little data» of a difference needs both sides (or → and)",
+     ["MetricsMutantsTest.test_m3_one_side_with_little_data_marks_the_difference"]),
+    ("M4", "nir2.metrics", '"contexts": len({r["context_cluster"] for r in records}),', '"contexts": len(records),',
+     "contexts = the number of tests", ["MetricsMutantsTest.test_m4_contexts_are_distinct_clusters"]),
+    ("M5", "nir2.metrics", "finite = values[np.isfinite(values)]", "finite = values",
+     "interval keeps NaN and inf", ["MetricsMutantsTest.test_m5_the_interval_leaves_out_nan_and_inf"]),
+    ("N1", "nir3.minimize", "c, n = rest, max(n - 1, 2)", "c, n = rest, 2",
+     "ddmin: the granularity after a violating complement is 2 (max(n − 1, 2) → 2)",
+     ["MinimizeMutantsTest.test_n1_ddmin_keeps_the_granularity_after_a_complement"]),
+]
+FINISH_MUTATIONS_OUT = ROOT / "outputs/nir4/finish/mutations.json"
+
+
+def finish_mutations(output=FINISH_MUTATIONS_OUT):
+    """outputs/nir4/finish/mutations.json: the seven mutations of THIRD_REVIEW.md, finding 10, killed by their tests."""
+    rows = mutation_rows(FINISH_MUTATIONS, FINISH_MUTANTS)
+    path = ROOT / "tests/test_nir4_finish_mutants.py"
+    document = {"schema": "finish_mutations", "task": task_of("Задача 4", FINISH), "finding": "THIRD_REVIEW.md, finding 10",
+                "tests": path.relative_to(ROOT).as_posix(), "tests_sha256": digest(path.read_bytes()),
+                "conditions": "synthetic inputs only: no file of .cache/ and none left out of git (the conditions of CI)",
+                "mutations": rows, "killed": sum(r["killed"] for r in rows),
+                "passing_on_the_code": sum(r["passes_on_the_code"] for r in rows), "total": len(rows)}
     output.parent.mkdir(parents=True, exist_ok=True)
     nir4_protocol.write_atomic(Path(output), nir4_protocol.dump(document))
     return document
@@ -4294,6 +4345,37 @@ def register_result(key, task, output, totals, reason):
                     {"finding": "SECOND_REVIEW.md", "totals": totals})
 
 
+def registered_outputs(command):
+    """The result files a command with --register writes and pins (the files of its addenda entry)."""
+    files = {
+        "measure-nir2": [MEASURE_NIR2], "verdicts-nir2": [VERDICTS_NIR2], "measure-nir3": [MEASURE_NIR3],
+        "c1-spend": [C1_SPEND], "c6-controls": [C6_CONTROLS], "c3-strata": [C3_STRATA], "ht": [HT_INTERVALS],
+        "bootstrap-calibration": [SMALL_NUMBERS], "word-integrity-scan": [WORD_INTEGRITY_SCAN],
+        "word-integrity-equivalence": [WORD_INTEGRITY_EQUIVALENCE], "detectors-unchanged": [DETECTORS_UNCHANGED],
+        "guards-control": [CONTROL], "guards-scan": [GUARDS_SCAN],
+        "guards-reading": [GUARDS_READING] + [GUARDS_REVIEW / n for n in ("packet.jsonl", "key.json", "labels.jsonl")],
+        "detector-a": [DETECTOR_A], "mutations": [MUTATIONS_OUT], "answer-relocation": [ANSWER_RELOCATION],
+        "eda-baseline": [EDA_RESULT] + [EDA_REVIEW / n for n in ("packet.jsonl", "key.json", "reviews.json")],
+        "case-scan": [CASE_SCAN], "llm-equivalence": [LLM_EQUIVALENCE], "recommended-demo": [RECOMMENDED_DEMO]}
+    return [Path(f).relative_to(ROOT).as_posix() for f in files.get(command, [])]
+
+
+def pinned_files(manifest=None):
+    """The paths of files_sha256 of every addenda entry of the manifest of semester 4."""
+    document = json.loads(Path(manifest or nir4_protocol.MANIFEST).read_text(encoding="utf-8"))
+    return {path for entry in document["addenda"] for path in entry.get("files_sha256") or {}}
+
+
+def refuse_pinned(command, manifest=None):
+    """THIRD_REVIEW.md, finding 9: a command with --register does not write over a result file an addenda entry pins —
+    it refuses before anything is computed or written (the entry would refuse later, the file being lost already)."""
+    taken = sorted(set(registered_outputs(command)) & pinned_files(manifest))
+    if taken:
+        raise SystemExit(f"{', '.join(taken)}: файл уже закреплён записью addenda — команда с --register его не "
+                         "перезаписывает; запустите без --register (счёт печатается) или запишите новый результат в "
+                         "новый файл")
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(dest="command", required=True)
@@ -4370,6 +4452,8 @@ def main(argv=None):
     command = commands.add_parser("mutations", help="Задача 18: тесты против 13 выживших мутаций — на мутанте падают, "
                                                     "на коде проходят")
     command.add_argument("--register", action="store_true", help="запись addenda mutations с хешем файла")
+    commands.add_parser("finish-mutations", help="Доработка комплекса, Задача 4: тесты против 7 выживших мутаций "
+                                                  "научного ядра (третье ревью, находка 10)")
     command = commands.add_parser("answer-relocation", help="Задача 19: повторный поиск строки ответа против "
                                                             "свидетельства (только счётчики)")
     command.add_argument("--register", action="store_true", help="запись addenda answer_relocation с хешем файла")
@@ -4393,6 +4477,8 @@ def main(argv=None):
                                                            "рекомендуемым настройкам — что убрали стражи")
     command.add_argument("--register", action="store_true", help="запись addenda recommended_settings с хешами файлов")
     args = cli.parse_args(argv)
+    if getattr(args, "register", False):
+        refuse_pinned(args.command)
     if args.command == "recommended-demo":
         document = recommended_demo()
         summary = {k: {"tests": v["counts"]["layers"], "states": v["counts"]["states"],
@@ -4421,11 +4507,9 @@ def main(argv=None):
                                                                        "totals": summary}, series=FINISH)
         return
     if args.command == "case-scan" and args.broad:
-        document = case_broad() if args.register is False else json.loads(CASE_SCAN.read_text(encoding="utf-8"))
+        document = case_broad()  # counted with --register too, as the other commands (THIRD_REVIEW.md, finding 9)
         summary = case_summary(document)
         if args.register:
-            if "broad_reading" not in document:
-                raise SystemExit("no block broad_reading: run case-scan --broad first")
             addendum("correction", "case_guard-2", "Задача 1", "case_scan.json с блоком broad_reading: описательный счёт "
                      "при широком прочтении «вне словаря» (целое слово или хотя бы одна часть слова через дефис) — "
                      "после замера, на решение не влияет; поля замера, правило и решение §22.4 прежние",
@@ -4470,6 +4554,12 @@ def main(argv=None):
                             "против позиции по свидетельству переноса разметки на всех сохранённых экспортах ALLOW и "
                             "состояниях цепочек (research/second_review_definitions.md (р)); только счётчики")
         print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return
+    if args.command == "finish-mutations":
+        document = finish_mutations()
+        print(json.dumps({**{k: document[k] for k in ("killed", "passing_on_the_code", "total")},
+                          "mutations": {r["id"]: r["killed"] for r in document["mutations"]}}, ensure_ascii=False,
+                         indent=1))
         return
     if args.command == "mutations":
         document = mutations()

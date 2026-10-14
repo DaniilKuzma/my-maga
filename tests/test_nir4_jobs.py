@@ -159,6 +159,24 @@ class SchedulerTest(unittest.TestCase):
         self.assertEqual((started["state"], started["error"], started["attempts"]), ("running", None, 1))
         self.assertEqual(started["device"]["gpu"]["memory_free_mib"], 11282)
 
+    def test_the_threshold_of_the_model(self):
+        """THIRD_REVIEW.md, finding 3: a job with the LLM waits while the card has less than the memory of its record
+        (7680 MiB), an extractive one starts at the threshold of the queue (3072 MiB)."""
+        from nir4 import registry
+        need = registry.min_free_mib(registry.LLM)
+        self.assertGreater(need, 5000)
+        self.card = {**FREE_CARD, "memory_used_mib": 7282, "memory_free_mib": 5000}
+        llm = self.queue.submit({**GPU, "name": "llm-job", "model": registry.LLM, "corpus": "demo"})
+        self.queue.tick()
+        waiting = self.queue.get(llm["id"])
+        self.assertEqual(waiting["state"], "queued")
+        self.assertIn(f"карта занята: свободно 5000 МиБ видеопамяти из 12282, нужно не меньше {need}", waiting["error"])
+        self.assertEqual(self.launcher.calls, [])
+        extractive = self.queue.submit(GPU)
+        self.queue.tick()
+        self.assertEqual(self.queue.get(extractive["id"])["state"], "running")
+        self.assertEqual(self.queue.get(llm["id"])["state"], "queued")
+
     def test_jobs_without_the_gpu_do_not_look_at_the_card(self):
         self.card = None
         job = self.queue.submit(DEMO)

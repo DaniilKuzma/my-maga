@@ -153,3 +153,5 @@ pre.document { white-space: pre-wrap; background: var(--card); border: 1px solid
                padding: .75rem 1rem; font-size: .85rem; line-height: 1.5; }
 .card.patch { margin: .5rem 0; }
 .card.patch table { margin: .25rem 0; }
+/* a long status (AUTOMATIC_ALLOW_NOT_SEMANTICALLY_VERIFIED) wraps inside its card (THIRD_REVIEW.md, finding 9) */
+.wrap, .wrap code { overflow-wrap: anywhere; }

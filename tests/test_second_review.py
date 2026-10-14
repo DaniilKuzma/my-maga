@@ -78,9 +78,23 @@ class LLMProtocolTest(unittest.TestCase):
         stored = ROOT / "outputs/nir4/review2/llm/analysis.json"
         ea = "sberquad_train_free_a" in load(stored)["corpora"]
         with tempfile.TemporaryDirectory() as folder:
-            again = Path(folder) / "analysis.json"
-            with mock.patch.object(llm_eval.llm, "Generator", side_effect=AssertionError("the model is not loaded")):
+            again, predictions = Path(folder) / "analysis.json", Path(folder) / "predictions"
+            original, stored_predictions = llm_eval.relative, llm_eval.PREDICTIONS
+
+            def relative(path):  # the predictions written to the temporary directory keep the path of the stored ones
+                path = Path(path)
+                if path.parent.exists() and path.parent.samefile(predictions):
+                    return (stored_predictions / path.name).relative_to(ROOT).as_posix()
+                return original(path)
+            # the predictions go to a temporary directory and are compared with the stored files, which are never
+            # written (THIRD_REVIEW.md, finding 7)
+            with mock.patch.object(llm_eval.llm, "Generator", side_effect=AssertionError("the model is not loaded")), \
+                    mock.patch.object(llm_eval, "PREDICTIONS", predictions), \
+                    mock.patch.object(llm_eval, "relative", relative):
                 llm_eval.analysis(ea=ea, output=again, write_predictions=True)
+            for written in sorted(predictions.iterdir()):
+                self.assertEqual(written.read_bytes(), (stored_predictions / written.name).read_bytes(), written.name)
+            self.assertTrue(any(predictions.iterdir()))
             # the analysis names the SHA-256 of the definitions file, which later tasks extend by new sections
             # (Задача 19: (р)); the stored one must be a registered version of it, the rest the same bytes
             used = load(stored)["definitions"][review2.DEFINITIONS]

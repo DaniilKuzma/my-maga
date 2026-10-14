@@ -141,7 +141,11 @@ class FlowTest(unittest.TestCase):
         reading = json.loads(self.client.get("/results/download", params={"run": "runs/demo-flow",
                                                                            "file": "reading.json"}).text)
         self.assertEqual(reading["review"]["status"], "complete")
-        # 5. the checks by the button of «Целостность»
+        # 5. every page reachable from the main page, and the static files: no external address
+        self.no_external_address()
+        # 6. the checks by the button of «Целостность»: the check of the protocol of NIR-3 reads a file left out of git
+        # (THIRD_REVIEW.md, finding 1) — on a clone without it this step is skipped with its command
+        needs.require(needs.EXTENSION_SOURCES_A)
         self.assertIn("поставлена", self.client.post("/integrity/run", headers=HX).text)
         [check_job] = [j for j in self.queue.jobs() if j["kind"] == "checks"]
         checked = wait(self.queue, check_job["id"])
@@ -155,8 +159,6 @@ class FlowTest(unittest.TestCase):
         else:
             self.assertEqual(checked["state"], "complete", checked["error"])
             self.assertEqual(self.get("/integrity").count("✓ intact"), len(checks.CHECKS))
-        # 6. every page reachable from the main page, and the static files: no external address
-        self.no_external_address()
 
     def no_external_address(self):
         queue, seen, pages = ["/"], set(), 0

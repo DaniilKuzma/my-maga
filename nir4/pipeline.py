@@ -309,7 +309,7 @@ def process_reader(s, kind, stage, rows=()):
     of the corpus) is loaded for every reader, as before."""
     key = (s["model"], kind, s["device"])
     if registry.generative(s["model"]):
-        return llm_process_reader(s, stage, key)
+        return llm_process_reader(s, stage, key, rows)
 
     def load():
         if not registry.needs_gpu(s["model"]):
@@ -326,7 +326,7 @@ def process_reader(s, kind, stage, rows=()):
     return registry.LazyReader(load)
 
 
-def llm_process_reader(s, stage, key):
+def llm_process_reader(s, stage, key, rows=()):
     """The reader llm of a generative model (PLAN_NIR4_FINISH.md, Задача 2): made at once (it loads nothing), shared by
     the stages of this process like the other readers; its model is loaded on the first answer missing in the caches,
     after the check of the card of the current stage against the larger of --min-free-vram and the memory of the
@@ -339,6 +339,7 @@ def llm_process_reader(s, stage, key):
     if reader.generator is not None:
         stage.note_reused_reader()
     reader.before_load = lambda: stage.check_gpu(registry.min_free_mib(s["model"]))
+    reader.question_ids = {row["question"]: str(row["id"]) for row in rows}  # THIRD_REVIEW.md, finding 5
     return registry.LazyReader(lambda: reader)
 
 
@@ -676,8 +677,14 @@ def model_run(run, stage, kind, input_path, output, reader_factory, offset, over
     return manifest
 
 
+def text_lines(text):
+    """The lines of a JSONL text split at the line feed only (registry.jsonl_lines): a record that holds U+2028, U+2029
+    or U+0085 of a corpus text stays one line (THIRD_REVIEW.md, finding 4)."""
+    return [line for _, line in registry.jsonl_lines(text)]
+
+
 def records_of(path):
-    return [json.loads(line) for line in Path(path).read_text(encoding="utf8").splitlines() if line.strip()]
+    return [json.loads(line) for line in text_lines(Path(path).read_text(encoding="utf8")) if line.strip()]
 
 
 def layer_group(corpus, members):
@@ -760,9 +767,10 @@ def guard_explanation(code):
     StopIteration here)."""
     from nir1.generator import MESSAGES
     from nir4.detectors import modules
+    owners = modules()  # first: importing a detector adds its messages to MESSAGES (THIRD_REVIEW.md, finding 9)
     if code in MESSAGES:
         return MESSAGES[code]
-    owner = next(m.NAME for m in modules() if code in m.CODES)
+    owner = next(m.NAME for m in owners if code in m.CODES)
     return guard_message(owner, code)
 
 
@@ -816,7 +824,7 @@ def guard_generator_run(source_dir, target_dir, names):
         records.append(record)
     target_dir.mkdir(parents=True, exist_ok=True)
     write_atomic(target_dir / "run.jsonl", "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
-    allowed = [line for line in (source_dir / "run.allowed.jsonl").read_text(encoding="utf8").splitlines()
+    allowed = [line for line in text_lines((source_dir / "run.allowed.jsonl").read_text(encoding="utf8"))
                if line.strip() and json.loads(line)["id"] not in demoted]
     write_atomic(target_dir / "run.allowed.jsonl", "".join(line + "\n" for line in allowed))
     manifest = json.loads((source_dir / "run.manifest.json").read_text(encoding="utf8"))
@@ -850,7 +858,8 @@ def test(run):
             tests, summary = suite.build(run.relative(log), s["corpus"], require_config=False)
         suite.write(tests, summary, stage.dir)
     built = json.loads((stage.dir / "suite.json").read_text(encoding="utf8"))
-    rows = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()
+    rows = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) or registry.generative(s["model"]) \
+        else ()  # the stub answers by the rows, the reader llm names the question of an error
     factory = lambda: process_reader(s, s["reader"], stage, rows).get()  # noqa: E731
     source_input = generated.dir / "input.jsonl"
     source_pairs = len(pairs_of(source_input, "sources"))
@@ -978,7 +987,7 @@ def keep_lines(path, keep):
     an unfinished question; the records are the same when it is repeated); a line that does not parse is dropped."""
     if not path.exists():
         return []
-    lines = sorted({l for l in path.read_text(encoding="utf8").splitlines()
+    lines = sorted({l for l in text_lines(path.read_text(encoding="utf8"))
                     if l.strip() and (record := parsed(l)) is not None and keep(record)})
     write_atomic(path, "".join(l + "\n" for l in lines))
     return lines
@@ -1001,7 +1010,8 @@ def search_stage(run):
     for path in (states_path, spaces_path):  # the lines of the complete questions only (second review, Задача 16)
         keep_lines(path, lambda r: r.get("input_index") in done)
     excluded = registry.excluded_contexts(s["model"], s["corpus"])
-    sources = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) else ()  # the stub needs them
+    sources = registry.rows_of(s["corpus"]) if not registry.needs_gpu(s["model"]) or registry.generative(s["model"]) \
+        else ()  # the stub answers by them, the reader llm names the question of an error
     model_oracle = oracle_of(s, run, stage, sources)
     stage.manifest["cache_directory"] = run.relative(model_oracle.directory)  # research/NIR4.md §4.3 (08.10.2026)
     parse, second = engines(s)
@@ -1022,9 +1032,10 @@ def search_stage(run):
                     exports.setdefault(state_id, canonical(export))
             out_states.write("".join(e + "\n" for e in exports.values()))
             out_spaces.write(canonical(space_line(space, index, row, s["depth"])) + "\n")
+            for stream in (out_states, out_spaces):  # the data on the disk before the checkpoint (THIRD_REVIEW.md,
+                stream.flush()                       # finding 6)
             out.write("".join(l + "\n" for l in lines))  # the records of a question close it (the checkpoint)
-            for stream in (out_states, out_spaces, out):
-                stream.flush()
+            out.flush()
             if count % FLUSH_EVERY == 0:
                 model_oracle.flush()
             stage.progress(len(done) + count, len(rows), {"questions": len(done) + count})
@@ -1117,8 +1128,8 @@ def minimize_stage(run):
             skip = digest(rows[index]["context"]) in excluded
             lines, exports = minimize_question(s, space, index, records, model_oracle, skip)
             states_out.write("".join(e + "\n" for e in exports))
+            states_out.flush()  # the data on the disk before the checkpoint (THIRD_REVIEW.md, finding 6)
             lines_out.write("".join(l + "\n" for l in lines))  # the "done" line closes the question (the checkpoint)
-            states_out.flush()
             lines_out.flush()
             if count % FLUSH_EVERY == 0:
                 model_oracle.flush()

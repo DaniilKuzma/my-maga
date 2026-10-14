@@ -114,7 +114,7 @@ class RegistryTest(unittest.TestCase):
 
     def test_every_code_is_explained(self):
         """PLAN_NIR4_FINISH.md, Задача 1: guard_explanation knew only the codes of the three detectors of semester 4 and
-        raised StopIteration on a code of focus or boundaries, so the stage generate with these guards failed."""
+        raised StopIteration on a code of focus or boundaries, so the stage test with these guards failed."""
         for module in detectors.modules():
             for code in module.CODES:
                 with self.subTest(code=code):

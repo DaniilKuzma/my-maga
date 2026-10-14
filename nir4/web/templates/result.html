@@ -3,7 +3,8 @@
 {% block content %}
 <p><a href="/results">← Результаты</a></p>
 <h2>Прогон <code>{{ summary.key }}</code></h2>
-{% if summary.protocol_note %}<p class="bad big">{{ summary.protocol_note | capitalize }}: своя модель или свой корпус, числа не входят в выводы протоколов НИР.</p>{% endif %}
+{% if corpus_problem %}<p class="bad">Корпус прогона сейчас не читается: {{ corpus_problem }}. Записи этапов показаны как есть; текстов корпуса на страницах нет.</p>{% endif %}
+{% if summary.protocol_note %}<p class="bad big">{{ summary.protocol_note[0] | upper }}{{ summary.protocol_note[1:] }}{% if summary.llm_note %}: числа этого прогона не входят в выводы проверки на LLM.{% else %}: своя модель или свой корпус, числа не входят в выводы протоколов НИР.{% endif %}</p>{% endif %}
 <div class="cards">
   <div class="card">
     <h3>Прогон</h3>

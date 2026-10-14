@@ -23,6 +23,7 @@ from unittest import mock
 from nir4 import llm, llm_reader, pipeline, registry, settings
 from scripts import nir4 as cli
 from scripts.audit_sberquad import digest
+from tests import needs
 
 ROOT = registry.ROOT
 DEMO = json.loads((ROOT / "nir4/data/demo_settings.json").read_text(encoding="utf-8"))
@@ -174,6 +175,7 @@ class ReaderTest(Sandbox):
 
 
 class PipelineTest(Sandbox):
+    @needs.udpipe  # the profile P-strict of the demonstration parses with UDPipe (THIRD_REVIEW.md, finding 1)
     def test_test_search_minimize_with_the_reader_llm(self):
         s = settings.normalize(LLM_DEMO)
         with tempfile.TemporaryDirectory() as temp, mock.patch.object(llm, "Generator", FakeGenerator):

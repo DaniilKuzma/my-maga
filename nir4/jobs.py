@@ -491,11 +491,22 @@ class Queue:
             snapshot["gpu"] = state
             if state is None:
                 return "nvidia-smi недоступен: GPU не найден", snapshot
-            if state["memory_free_mib"] < self.min_free_vram_mib:
+            need = self.min_free_vram(s["model"])
+            if state["memory_free_mib"] < need:
                 return (f"карта занята: свободно {state['memory_free_mib']} МиБ видеопамяти из "
-                        f"{state['memory_total_mib']}, нужно не меньше {self.min_free_vram_mib} (загрузка "
+                        f"{state['memory_total_mib']}, нужно не меньше {need} (загрузка "
                         f"{state['utilization_percent']} %)"), snapshot
         return None, snapshot
+
+    def min_free_vram(self, model):
+        """The free video memory a job needs before it starts: the threshold of the queue, or the memory of the record
+        of a generative model when it is larger — as the stage itself checks it (nir4/pipeline.py::process_reader;
+        THIRD_REVIEW.md, finding 3). A model of the user without its record keeps the threshold of the queue."""
+        from nir4 import registry
+        try:
+            return max(self.min_free_vram_mib, registry.min_free_mib(model) or 0)
+        except registry.RegistryError:
+            return self.min_free_vram_mib
 
     def command(self, job):
         if job["kind"] == "checks":

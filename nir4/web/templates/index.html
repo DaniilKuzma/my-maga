@@ -50,7 +50,7 @@
         <td>{{ job.corpus or "—" }}</td>
         <td><span class="state {{ job.state }}">{{ job.state_label }}</span>{% if job.attempts > 1 %} (попытка {{ job.attempts }}){% endif %}</td>
         <td>{{ job.stage or job.checkpoint or "—" }}</td>
-        <td>{% for p in job.progress %}{{ p.stage }} {{ p.done }}/{{ p.total }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
+        <td>{% for p in job.progress %}{{ p.stage }} {{ p.done if p.done is not none else "—" }}/{{ p.total if p.total is not none else "—" }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
         <td>{{ "да" if job.needs_gpu else "нет" }}</td>
         <td>{{ job.created_utc }}</td>
       </tr>

@@ -1,0 +1,181 @@
+{
+ "schema": "finish_mutations",
+ "task": "Доработка комплекса, Задача 4",
+ "finding": "THIRD_REVIEW.md, finding 10",
+ "tests": "tests/test_nir4_finish_mutants.py",
+ "tests_sha256": "a136e6468d81adff7d0f752f369992272e163c259cc96d5cfc548f0d71175c55",
+ "conditions": "synthetic inputs only: no file of .cache/ and none left out of git (the conditions of CI)",
+ "mutations": [
+  {
+   "id": "O1",
+   "module": "nir2/oracle.py",
+   "line": 25,
+   "mutation": "token F1: the intersection of sets instead of multisets",
+   "tests": [
+    "tests.test_nir4_finish_mutants.OracleMutantsTest.test_o1_f1_counts_repeated_tokens"
+   ],
+   "module_sha256": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "M2",
+   "module": "nir2/metrics.py",
+   "line": 96,
+   "mutation": "the denominator of the bootstrap is not resampled",
+   "tests": [
+    "tests.test_nir4_finish_mutants.MetricsMutantsTest.test_m2_the_denominator_is_resampled"
+   ],
+   "module_sha256": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "O3",
+   "module": "nir2/oracle.py",
+   "line": 53,
+   "mutation": "overlaps: touching spans overlap (< → <=)",
+   "tests": [
+    "tests.test_nir4_finish_mutants.OracleMutantsTest.test_o3_touching_spans_do_not_overlap"
+   ],
+   "module_sha256": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "M3",
+   "module": "nir2/metrics.py",
+   "line": 116,
+   "mutation": "the flag «little data» of a difference needs both sides (or → and)",
+   "tests": [
+    "tests.test_nir4_finish_mutants.MetricsMutantsTest.test_m3_one_side_with_little_data_marks_the_difference"
+   ],
+   "module_sha256": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "M4",
+   "module": "nir2/metrics.py",
+   "line": 78,
+   "mutation": "contexts = the number of tests",
+   "tests": [
+    "tests.test_nir4_finish_mutants.MetricsMutantsTest.test_m4_contexts_are_distinct_clusters"
+   ],
+   "module_sha256": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "M5",
+   "module": "nir2/metrics.py",
+   "line": 51,
+   "mutation": "interval keeps NaN and inf",
+   "tests": [
+    "tests.test_nir4_finish_mutants.MetricsMutantsTest.test_m5_the_interval_leaves_out_nan_and_inf"
+   ],
+   "module_sha256": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  },
+  {
+   "id": "N1",
+   "module": "nir3/minimize.py",
+   "line": 177,
+   "mutation": "ddmin: the granularity after a violating complement is 2 (max(n − 1, 2) → 2)",
+   "tests": [
+    "tests.test_nir4_finish_mutants.MinimizeMutantsTest.test_n1_ddmin_keeps_the_granularity_after_a_complement"
+   ],
+   "module_sha256": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+   "on_the_code": {
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "on_the_mutant": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+   },
+   "passes_on_the_code": true,
+   "killed": true
+  }
+ ],
+ "killed": 7,
+ "passing_on_the_code": 7,
+ "total": 7
+}

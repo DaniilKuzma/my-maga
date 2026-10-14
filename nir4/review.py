@@ -255,7 +255,7 @@ def packet_stage(run):
 def packet_facts(directory):
     """(packet SHA-256, {item: number of steps}, the items in the order of the packet)."""
     text = (directory / "packet.jsonl").read_text(encoding="utf8")
-    packet = [json.loads(l) for l in text.splitlines() if l.strip()]
+    packet = [json.loads(l) for l in pipeline.text_lines(text) if l.strip()]  # THIRD_REVIEW.md, finding 4
     return digest(text), {p["item"]: len(p["steps"]) for p in packet}, [p["item"] for p in packet]
 
 
@@ -267,7 +267,7 @@ def read_labels(directory, name=MAIN):
     packet_sha256, steps, _ = packet_facts(directory)
     labels = {}
     path = directory / name
-    lines = path.read_text(encoding="utf8").splitlines() if path.exists() else []
+    lines = pipeline.text_lines(path.read_text(encoding="utf8")) if path.exists() else []
     for number, line in enumerate(lines, 1):
         if not line.strip():
             continue
@@ -297,13 +297,16 @@ def read_labels(directory, name=MAIN):
 
 
 def open_key(directory):
-    """Mark the key opened once every item has a label (key_opened.json with the hash of the labels)."""
+    """Mark the key opened once every item has a label: key_opened.json with the hash of labels.jsonl and of every file
+    of labels of the packet (labels.<name>.jsonl of the other reviewers go to their agreement, nir4/reading.py;
+    THIRD_REVIEW.md, finding 8)."""
     labels, missing = read_labels(directory)
     if missing:
         raise ReviewError(f"ключ открывается после всех меток: нет меток у {len(missing)} элементов")
     marker = {"opened_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "labels_sha256": digest((directory / "labels.jsonl").read_bytes()), "labels": len(labels),
-              "reviewers": dict(sorted(Counter(l["reviewer"] for l in labels.values()).items()))}
+              "reviewers": dict(sorted(Counter(l["reviewer"] for l in labels.values()).items())),
+              "label_files_sha256": {name: digest((directory / name).read_bytes()) for name in label_files(directory)}}
     pipeline.write_atomic(directory / "key_opened.json", pipeline.dump(marker))
     return marker
 
@@ -321,7 +324,19 @@ def labels_problems(directory):
         return [f"packet: ключ открыт, а файла меток {MAIN} нет"]
     if digest(path.read_bytes()) != marker["labels_sha256"]:
         return [f"packet: метки {MAIN} изменены после открытия ключа (хеш не совпадает с key_opened.json)"]
-    return []
+    pinned = marker.get("label_files_sha256")
+    if pinned is None:  # a key opened before Задача 4 of PLAN_NIR4_FINISH.md pins labels.jsonl only
+        return []
+    problems = []
+    for name in sorted(set(pinned) | set(label_files(Path(directory)))):
+        file = Path(directory) / name
+        if name not in pinned:
+            problems.append(f"packet: файл меток {name} появился после открытия ключа")
+        elif not file.exists():
+            problems.append(f"packet: файла меток {name} нет, а ключ его закрепил")
+        elif digest(file.read_bytes()) != pinned[name]:
+            problems.append(f"packet: метки {name} изменены после открытия ключа (хеш не совпадает с key_opened.json)")
+    return problems
 
 
 # ---- labels written by the page «Разбор» (Задача 18) --------------------------------------------------------
@@ -385,7 +400,7 @@ def write_log(directory):
     path = directory / LOG
     if not path.exists():
         return []
-    return [json.loads(l) for l in path.read_text(encoding="utf8").splitlines() if l.strip()]
+    return [json.loads(l) for l in pipeline.text_lines(path.read_text(encoding="utf8")) if l.strip()]
 
 
 def kappa(first, second):
