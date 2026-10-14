@@ -179,7 +179,8 @@ class ErrorsTest(unittest.TestCase):
         from nir4.web import runs
         ready = runs.check(DEMO)["summary"]["environment"]
         self.assertEqual([e["what"] for e in ready], ["Корпус", "UDPipe"])
-        self.assertTrue(all(e["ok"] for e in ready) or not (ROOT / ".cache/udpipe").exists())
+        from nir1.second_parser import DEFAULT_MODEL
+        self.assertEqual(ready[1]["ok"], DEFAULT_MODEL.is_file())  # the model file, not its directory (a clone)
         with tempfile.TemporaryDirectory() as temp, \
                 mock.patch("nir1.second_parser.DEFAULT_MODEL", Path(temp) / "absent.udpipe"):
             summary = runs.check(DEMO)["summary"]

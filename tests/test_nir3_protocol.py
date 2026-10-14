@@ -91,6 +91,7 @@ class FreezeTest(unittest.TestCase):
         self.frozen = self.document["frozen"]
 
     @needs.udpipe
+    @needs.need(needs.EXTENSION_SOURCES_A)  # verify compares the frozen E_A, left out of git (Задача 5: a fresh clone with UDPipe)
     def test_manifest_is_sealed_and_intact(self):
         self.assertEqual(digest(canonical(self.frozen)), self.document["frozen_sha256"])
         self.assertEqual(self.frozen["protocol_sha256"], digest(protocol.PROTOCOL.read_bytes()))
@@ -157,6 +158,7 @@ class FreezeTest(unittest.TestCase):
         self.assertNotIn(f"code changed: {path}", self.with_copy(missing, revised))
 
     @needs.udpipe
+    @needs.need(needs.EXTENSION_SOURCES_A)  # verify compares the frozen E_A, left out of git (Задача 5: a fresh clone with UDPipe)
     def test_sealed_part_and_addenda(self):
         edited = json.loads(json.dumps(self.document))
         edited["frozen"]["settings"]["protocol"]["depth"] = 3
