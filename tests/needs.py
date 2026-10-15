@@ -80,6 +80,10 @@ COMMANDS = {
                                 "outputs/ner/eval/suites/suite.json)",
     "outputs/ner/eval/runs/": "python scripts/ner_eval.py runs --part eval (the records of the runs on eval; hashes in "
                               "run.json; GPU)",
+    "outputs/ner/dev/chains/": "python scripts/ner_eval.py chains --part dev (the records of the chains on dev; hashes "
+                               "in outputs/ner/dev/chains/counts.json)",
+    "outputs/ner/eval/chains/": "python scripts/ner_eval.py chains --part eval (the records of the chains on eval; "
+                                "hashes in outputs/ner/eval/chains/counts.json)",
 }
 
 

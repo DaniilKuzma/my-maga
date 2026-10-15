@@ -60,5 +60,22 @@ class DescriptiveTest(unittest.TestCase):
         self.assertNotIn("b|S2", {k for k, v in result["by_model_strategy"].items() if "length_2" in v})
 
 
+class EvalChainReadingTest(unittest.TestCase):
+    """The reading of the chains of eval (in git) is repeated from the records (outside git) byte for byte."""
+
+    def test_repeat_gives_the_same_bytes(self):
+        import json
+        from scripts import ner_eval
+        from tests import needs
+        needs.require("outputs/ner/eval/chains/searches.jsonl", "outputs/ner/eval/chains/minimizations.jsonl",
+                      "outputs/ner/eval/chains/spaces.jsonl")
+        document = ner_eval.read_chains("eval", write=False)
+        self.assertEqual(json.dumps(document, ensure_ascii=False, indent=1) + "\n",
+                         (needs.ROOT / "outputs/ner/eval/chains/reading.json").read_text(encoding="utf8"))
+        self.assertEqual(document["nc1"]["verdict"], reading.verdict(document["nc1"]["readings"]))
+        long = document["nc2"]["distinct_long_minimal_states"]
+        self.assertEqual(len(document["nc2"]["labels"]), len(long))  # every minimal state of length >= 2 is labelled
+
+
 if __name__ == "__main__":
     unittest.main()

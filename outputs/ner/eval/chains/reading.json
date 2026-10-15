@@ -1,0 +1,680 @@
+{
+ "schema": "ner_chain_reading",
+ "part": "eval",
+ "protocol": "research/ner_protocol.md §7",
+ "code_sha256": {
+  "nir_ner/chain_reading.py": "7bb912b8a285fdf35967635b0b3064af0e1c0ce63f19f71a5e1e84ea7c3c9307",
+  "nir_ner/reading.py": "8663ca4f5d737001f359bc460ee52eb5dba001364a2500845c2675a74a43f405"
+ },
+ "files": {
+  "searches": {
+   "path": "outputs/ner/eval/chains/searches.jsonl",
+   "rows": 34668,
+   "sha256": "c210caa0e8025c32d166a8ddd574578aaea60f11abc5cffe517fff3418650778"
+  },
+  "minimizations": {
+   "path": "outputs/ner/eval/chains/minimizations.jsonl",
+   "rows": 1151,
+   "sha256": "9211076b9c62c7f069f38dcfd32de5b5636b9607c48899892ee4bfaf1283d308"
+  },
+  "spaces": {
+   "path": "outputs/ner/eval/chains/spaces.jsonl",
+   "rows": 963,
+   "sha256": "b86cc58171fd0b18ad1770de7fdb013230661c4e6848deef7f98af997fd0a4d9"
+  }
+ },
+ "nc1": {
+  "models": {
+   "natasha": {
+    "model": "natasha",
+    "budget": 16,
+    "windows": 386,
+    "wins": 0,
+    "losses": 2,
+    "both": 16,
+    "neither": 368,
+    "discordant": 2,
+    "p": 0.5,
+    "reading": "low_data",
+    "share_s0": 0.0466,
+    "share_s1_equal_spend": 0.0415,
+    "share_s1_full": 0.0466
+   },
+   "wikineural_mbert": {
+    "model": "wikineural_mbert",
+    "budget": 16,
+    "windows": 375,
+    "wins": 0,
+    "losses": 0,
+    "both": 29,
+    "neither": 346,
+    "discordant": 0,
+    "p": 1.0,
+    "reading": "low_data",
+    "share_s0": 0.0773,
+    "share_s1_equal_spend": 0.0773,
+    "share_s1_full": 0.0773
+   },
+   "xlmr_large_wikiann": {
+    "model": "xlmr_large_wikiann",
+    "budget": 16,
+    "windows": 375,
+    "wins": 1,
+    "losses": 3,
+    "both": 25,
+    "neither": 346,
+    "discordant": 4,
+    "p": 0.625,
+    "reading": "low_data",
+    "share_s0": 0.0747,
+    "share_s1_equal_spend": 0.0693,
+    "share_s1_full": 0.0773
+   },
+   "rubert_collection3": {
+    "model": "rubert_collection3",
+    "budget": 16,
+    "windows": 382,
+    "wins": 0,
+    "losses": 0,
+    "both": 8,
+    "neither": 374,
+    "discordant": 0,
+    "p": 1.0,
+    "reading": "low_data",
+    "share_s0": 0.0209,
+    "share_s1_equal_spend": 0.0209,
+    "share_s1_full": 0.0209
+   }
+  },
+  "readings": {
+   "natasha": "low_data",
+   "wikineural_mbert": "low_data",
+   "xlmr_large_wikiann": "low_data",
+   "rubert_collection3": "low_data"
+  },
+  "verdict": "insufficient_data",
+  "budgets_descriptive": {
+   "8": {
+    "natasha": {
+     "model": "natasha",
+     "budget": 8,
+     "windows": 386,
+     "wins": 0,
+     "losses": 2,
+     "both": 16,
+     "neither": 368,
+     "discordant": 2,
+     "p": 0.5,
+     "reading": "low_data",
+     "share_s0": 0.0466,
+     "share_s1_equal_spend": 0.0415,
+     "share_s1_full": 0.0466
+    },
+    "wikineural_mbert": {
+     "model": "wikineural_mbert",
+     "budget": 8,
+     "windows": 375,
+     "wins": 0,
+     "losses": 0,
+     "both": 29,
+     "neither": 346,
+     "discordant": 0,
+     "p": 1.0,
+     "reading": "low_data",
+     "share_s0": 0.0773,
+     "share_s1_equal_spend": 0.0773,
+     "share_s1_full": 0.0773
+    },
+    "xlmr_large_wikiann": {
+     "model": "xlmr_large_wikiann",
+     "budget": 8,
+     "windows": 375,
+     "wins": 1,
+     "losses": 3,
+     "both": 25,
+     "neither": 346,
+     "discordant": 4,
+     "p": 0.625,
+     "reading": "low_data",
+     "share_s0": 0.0747,
+     "share_s1_equal_spend": 0.0693,
+     "share_s1_full": 0.0747
+    },
+    "rubert_collection3": {
+     "model": "rubert_collection3",
+     "budget": 8,
+     "windows": 382,
+     "wins": 0,
+     "losses": 0,
+     "both": 8,
+     "neither": 374,
+     "discordant": 0,
+     "p": 1.0,
+     "reading": "low_data",
+     "share_s0": 0.0209,
+     "share_s1_equal_spend": 0.0209,
+     "share_s1_full": 0.0209
+    }
+   },
+   "64": {
+    "natasha": {
+     "model": "natasha",
+     "budget": 64,
+     "windows": 386,
+     "wins": 0,
+     "losses": 2,
+     "both": 16,
+     "neither": 368,
+     "discordant": 2,
+     "p": 0.5,
+     "reading": "low_data",
+     "share_s0": 0.0466,
+     "share_s1_equal_spend": 0.0415,
+     "share_s1_full": 0.0466
+    },
+    "wikineural_mbert": {
+     "model": "wikineural_mbert",
+     "budget": 64,
+     "windows": 375,
+     "wins": 0,
+     "losses": 0,
+     "both": 29,
+     "neither": 346,
+     "discordant": 0,
+     "p": 1.0,
+     "reading": "low_data",
+     "share_s0": 0.0773,
+     "share_s1_equal_spend": 0.0773,
+     "share_s1_full": 0.0773
+    },
+    "xlmr_large_wikiann": {
+     "model": "xlmr_large_wikiann",
+     "budget": 64,
+     "windows": 375,
+     "wins": 1,
+     "losses": 3,
+     "both": 25,
+     "neither": 346,
+     "discordant": 4,
+     "p": 0.625,
+     "reading": "low_data",
+     "share_s0": 0.0747,
+     "share_s1_equal_spend": 0.0693,
+     "share_s1_full": 0.0773
+    },
+    "rubert_collection3": {
+     "model": "rubert_collection3",
+     "budget": 64,
+     "windows": 382,
+     "wins": 0,
+     "losses": 0,
+     "both": 8,
+     "neither": 374,
+     "discordant": 0,
+     "p": 1.0,
+     "reading": "low_data",
+     "share_s0": 0.0209,
+     "share_s1_equal_spend": 0.0209,
+     "share_s1_full": 0.0209
+    }
+   }
+  }
+ },
+ "only_deep": {
+  "natasha": {
+   "windows": 386,
+   "with_violation": 18,
+   "only_depth_2_or_more": 0,
+   "share_of_windows": 0.0,
+   "share_of_windows_with_violation": 0.0,
+   "window_ids": []
+  },
+  "wikineural_mbert": {
+   "windows": 375,
+   "with_violation": 29,
+   "only_depth_2_or_more": 0,
+   "share_of_windows": 0.0,
+   "share_of_windows_with_violation": 0.0,
+   "window_ids": []
+  },
+  "xlmr_large_wikiann": {
+   "windows": 375,
+   "with_violation": 29,
+   "only_depth_2_or_more": 1,
+   "share_of_windows": 0.0027,
+   "share_of_windows_with_violation": 0.0345,
+   "window_ids": [
+    "testset/book_3758#5-6"
+   ]
+  },
+  "rubert_collection3": {
+   "windows": 382,
+   "with_violation": 8,
+   "only_depth_2_or_more": 0,
+   "share_of_windows": 0.0,
+   "share_of_windows_with_violation": 0.0,
+   "window_ids": []
+  }
+ },
+ "costs": {
+  "natasha": {
+   "S0|16": {
+    "windows": 386,
+    "queries": 684,
+    "mean_queries": 1.772,
+    "queries_to_first_violation": {
+     "1": 8,
+     "2": 6,
+     "3": 3,
+     "5": 1
+    }
+   },
+   "S0|64": {
+    "windows": 386,
+    "queries": 684,
+    "mean_queries": 1.772,
+    "queries_to_first_violation": {
+     "1": 8,
+     "2": 6,
+     "3": 3,
+     "5": 1
+    }
+   },
+   "S1|16": {
+    "windows": 386,
+    "queries": 921,
+    "mean_queries": 2.386,
+    "queries_to_first_violation": {
+     "1": 9,
+     "2": 6,
+     "3": 1,
+     "4": 1,
+     "6": 1
+    }
+   },
+   "S1|64": {
+    "windows": 386,
+    "queries": 988,
+    "mean_queries": 2.5596,
+    "queries_to_first_violation": {
+     "1": 9,
+     "2": 6,
+     "3": 1,
+     "4": 1,
+     "6": 1
+    }
+   },
+   "S2|16": {
+    "windows": 386,
+    "queries": 921,
+    "mean_queries": 2.386,
+    "queries_to_first_violation": {
+     "1": 8,
+     "2": 6,
+     "3": 3,
+     "5": 1
+    }
+   },
+   "S2|64": {
+    "windows": 386,
+    "queries": 988,
+    "mean_queries": 2.5596,
+    "queries_to_first_violation": {
+     "1": 8,
+     "2": 6,
+     "3": 3,
+     "5": 1
+    }
+   }
+  },
+  "wikineural_mbert": {
+   "S0|16": {
+    "windows": 375,
+    "queries": 670,
+    "mean_queries": 1.7867,
+    "queries_to_first_violation": {
+     "1": 18,
+     "2": 4,
+     "3": 6,
+     "5": 1
+    }
+   },
+   "S0|64": {
+    "windows": 375,
+    "queries": 670,
+    "mean_queries": 1.7867,
+    "queries_to_first_violation": {
+     "1": 18,
+     "2": 4,
+     "3": 6,
+     "5": 1
+    }
+   },
+   "S1|16": {
+    "windows": 375,
+    "queries": 907,
+    "mean_queries": 2.4187,
+    "queries_to_first_violation": {
+     "1": 20,
+     "2": 4,
+     "3": 4,
+     "5": 1
+    }
+   },
+   "S1|64": {
+    "windows": 375,
+    "queries": 974,
+    "mean_queries": 2.5973,
+    "queries_to_first_violation": {
+     "1": 20,
+     "2": 4,
+     "3": 4,
+     "5": 1
+    }
+   },
+   "S2|16": {
+    "windows": 375,
+    "queries": 907,
+    "mean_queries": 2.4187,
+    "queries_to_first_violation": {
+     "1": 18,
+     "2": 4,
+     "3": 6,
+     "5": 1
+    }
+   },
+   "S2|64": {
+    "windows": 375,
+    "queries": 974,
+    "mean_queries": 2.5973,
+    "queries_to_first_violation": {
+     "1": 18,
+     "2": 4,
+     "3": 6,
+     "5": 1
+    }
+   }
+  },
+  "xlmr_large_wikiann": {
+   "S0|16": {
+    "windows": 375,
+    "queries": 666,
+    "mean_queries": 1.776,
+    "queries_to_first_violation": {
+     "1": 17,
+     "2": 7,
+     "3": 2,
+     "4": 1,
+     "5": 1
+    }
+   },
+   "S0|64": {
+    "windows": 375,
+    "queries": 666,
+    "mean_queries": 1.776,
+    "queries_to_first_violation": {
+     "1": 17,
+     "2": 7,
+     "3": 2,
+     "4": 1,
+     "5": 1
+    }
+   },
+   "S1|16": {
+    "windows": 375,
+    "queries": 892,
+    "mean_queries": 2.3787,
+    "queries_to_first_violation": {
+     "1": 20,
+     "2": 5,
+     "5": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "S1|64": {
+    "windows": 375,
+    "queries": 958,
+    "mean_queries": 2.5547,
+    "queries_to_first_violation": {
+     "1": 20,
+     "2": 5,
+     "5": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "S2|16": {
+    "windows": 375,
+    "queries": 892,
+    "mean_queries": 2.3787,
+    "queries_to_first_violation": {
+     "1": 17,
+     "2": 7,
+     "3": 2,
+     "4": 1,
+     "5": 1,
+     "8": 1
+    }
+   },
+   "S2|64": {
+    "windows": 375,
+    "queries": 958,
+    "mean_queries": 2.5547,
+    "queries_to_first_violation": {
+     "1": 17,
+     "2": 7,
+     "3": 2,
+     "4": 1,
+     "5": 1,
+     "8": 1
+    }
+   }
+  },
+  "rubert_collection3": {
+   "S0|16": {
+    "windows": 382,
+    "queries": 678,
+    "mean_queries": 1.7749,
+    "queries_to_first_violation": {
+     "1": 6,
+     "2": 1,
+     "5": 1
+    }
+   },
+   "S0|64": {
+    "windows": 382,
+    "queries": 678,
+    "mean_queries": 1.7749,
+    "queries_to_first_violation": {
+     "1": 6,
+     "2": 1,
+     "5": 1
+    }
+   },
+   "S1|16": {
+    "windows": 382,
+    "queries": 913,
+    "mean_queries": 2.3901,
+    "queries_to_first_violation": {
+     "1": 6,
+     "2": 1,
+     "4": 1
+    }
+   },
+   "S1|64": {
+    "windows": 382,
+    "queries": 980,
+    "mean_queries": 2.5654,
+    "queries_to_first_violation": {
+     "1": 6,
+     "2": 1,
+     "4": 1
+    }
+   },
+   "S2|16": {
+    "windows": 382,
+    "queries": 913,
+    "mean_queries": 2.3901,
+    "queries_to_first_violation": {
+     "1": 6,
+     "2": 1,
+     "5": 1
+    }
+   },
+   "S2|64": {
+    "windows": 382,
+    "queries": 980,
+    "mean_queries": 2.5654,
+    "queries_to_first_violation": {
+     "1": 6,
+     "2": 1,
+     "5": 1
+    }
+   }
+  }
+ },
+ "nc2": {
+  "by_model_strategy": {
+   "natasha|S0": {
+    "chains": 20,
+    "fully_checked": 0,
+    "length_1": 20,
+    "single_step": 20
+   },
+   "natasha|S1": {
+    "chains": 31,
+    "fully_checked": 0,
+    "length_1": 31,
+    "single_step": 31
+   },
+   "natasha|S2": {
+    "chains": 31,
+    "fully_checked": 0,
+    "length_1": 31,
+    "single_step": 31
+   },
+   "rubert_collection3|S0": {
+    "chains": 9,
+    "fully_checked": 0,
+    "length_1": 9,
+    "single_step": 9
+   },
+   "rubert_collection3|S1": {
+    "chains": 14,
+    "fully_checked": 0,
+    "length_1": 14,
+    "single_step": 14
+   },
+   "rubert_collection3|S2": {
+    "chains": 12,
+    "fully_checked": 0,
+    "length_1": 12,
+    "single_step": 12
+   },
+   "wikineural_mbert|S0": {
+    "chains": 32,
+    "fully_checked": 0,
+    "length_1": 32,
+    "single_step": 32
+   },
+   "wikineural_mbert|S1": {
+    "chains": 49,
+    "fully_checked": 0,
+    "length_1": 49,
+    "single_step": 49
+   },
+   "wikineural_mbert|S2": {
+    "chains": 49,
+    "fully_checked": 0,
+    "length_1": 49,
+    "single_step": 49
+   },
+   "xlmr_large_wikiann|S0": {
+    "chains": 33,
+    "fully_checked": 0,
+    "length_1": 33,
+    "single_step": 33
+   },
+   "xlmr_large_wikiann|S1": {
+    "chains": 45,
+    "fully_checked": 1,
+    "interaction": 1,
+    "length_1": 44,
+    "length_2": 1,
+    "single_step": 44
+   },
+   "xlmr_large_wikiann|S2": {
+    "chains": 48,
+    "fully_checked": 1,
+    "interaction": 1,
+    "length_1": 47,
+    "length_2": 1,
+    "single_step": 47
+   }
+  },
+  "distinct_long_minimal_states": [
+   {
+    "state_id": "63cfb685505fc1ae64ba0336cfab4674bc7c1a67ec8f3b8fb124afbfbff513c7",
+    "window": "testset/book_3758#5-6",
+    "length": 2,
+    "move_ids": [
+     "81da667d63944a977e9e152e831658aa78656e698b5904fa53206ab23d2af64c",
+     "669f2ed11484e6656ff17a59bf93552602195a6793779d30c00f5c27e5a769f8"
+    ],
+    "class": "interaction",
+    "fully_checked": true,
+    "models": [
+     "xlmr_large_wikiann"
+    ],
+    "strategies": [
+     "S1",
+     "S2"
+    ],
+    "budgets": [
+     8,
+     16,
+     64
+    ]
+   }
+  ],
+  "labels": {
+   "C001": {
+    "state_id": "63cfb685505fc1ae64ba0336cfab4674bc7c1a67ec8f3b8fb124afbfbff513c7",
+    "window": "testset/book_3758#5-6",
+    "length": 2,
+    "move_ids": [
+     "81da667d63944a977e9e152e831658aa78656e698b5904fa53206ab23d2af64c",
+     "669f2ed11484e6656ff17a59bf93552602195a6793779d30c00f5c27e5a769f8"
+    ],
+    "class": "interaction",
+    "fully_checked": true,
+    "models": [
+     "xlmr_large_wikiann"
+    ],
+    "strategies": [
+     "S1",
+     "S2"
+    ],
+    "budgets": [
+     8,
+     16,
+     64
+    ],
+    "depth": 2,
+    "families": [
+     "time_group_move",
+     "argument_group_move"
+    ],
+    "label": "defective",
+    "note": "«25 сентября» относилось к «провести переговоры» (дата переговоров); вынесенное в начало («25 сентября ранее Южная Корея предложила…») оно читается как дата предложения — смысл изменён. Вторая перестановка («соглашение … на переговорах … подписали») грамматична"
+   }
+  },
+  "labels_count": {
+   "defective": 1
+  },
+  "reviews_sha256": "8cf0d15c800b69d3e1ea2a219b7e1bef402fb0426e76c6c3e1442ae9770d46c2"
+ }
+}
