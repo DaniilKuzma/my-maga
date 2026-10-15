@@ -3749,6 +3749,6 @@
   - До завершения NER-эксперимента осталось ≈64%.
 - 15.10.2026 — Задача 7: чтение Н1 и Н3 на `eval` по протоколу — вердикт Н1 «данных недостаточно» (показано у Natasha 22 : 1 и `wikineural_mbert` 22 : 0, не показано у `xlmr_large_wikiann` 0 : 7, мало данных у `rubert_collection3` 1 : 4); проверки чувствительности, прежняя форма (Δ ≈ +0,24 у двух моделей), Н3.
   - Файлы: `nir_ner/reading.py` (описательные части), `scripts/ner_eval.py` (`analysis`), `tests/test_ner_reading.py`, `outputs/ner/eval/reading.json`, `research/NER.md` §8; записи: —.
-  - Проверено: `test_ner_reading`, `test_ner_oracle`, `test_ner_eval`, `test_needs` — 17 + 6 OK; verify ×5 — intact, checks — intact; CI CI_LINE; повтор из кэша — те же байты; Δ (ALLOW ∪ DEFER) +0,235 [0,143; 0,329] и +0,246 [0,128; 0,356] у Natasha и `wikineural_mbert`; доля нарушенных тестов ALLOW ∪ DEFER 0,022 / 0,043 / 0,041 / 0,014.
+  - Проверено: `test_ner_reading`, `test_ner_oracle`, `test_ner_eval`, `test_needs` — 17 + 6 OK; verify ×5 — intact, checks — intact; CI — прогон 38781045749 (`a1ab8be`): 1270 тестов, OK, 162 пропуска; повтор из кэша — те же байты; Δ (ALLOW ∪ DEFER) +0,235 [0,143; 0,329] и +0,246 [0,128; 0,356] у Natasha и `wikineural_mbert`; доля нарушенных тестов ALLOW ∪ DEFER 0,022 / 0,043 / 0,041 / 0,014.
   - Не удалось / отложено: доля ложных тревог среди пар «за» — Задача 8.
   - До завершения NER-эксперимента осталось ≈58%.
