@@ -353,7 +353,27 @@ def write_counts(part):
     if part == "dev":
         counts["forecast_eval"] = forecast(counts)
     write_atomic(OUTPUT / part / "counts.json", json.dumps(counts, ensure_ascii=False, indent=1) + "\n")
+    write_runs_summary(part, counts)
     return counts
+
+
+def write_runs_summary(part, counts):
+    """outputs/ner/<part>/runs.json (Задача 6, item 4): per model the tests by layer, the mentions found on the window
+    and the violations (soft and strict), time, device, occupancy of the GPU, windows longer than the model."""
+    suite = json.loads((OUTPUT / part / "suites/suite.json").read_text(encoding="utf8"))
+    summary = {"schema": "ner_runs", "part": part, "suite": suite["suite"],
+               "suite_layers": {layer: v["tests"] for layer, v in suite["layers"].items()}, "models": {}}
+    for name, entry in counts["models"].items():
+        run = json.loads((OUTPUT / part / "runs" / name / "run.json").read_text(encoding="utf8"))
+        summary["models"][name] = {
+            **{k: run.get(k) for k in ("device", "gpu_before_loading", "seconds", "calls", "hits", "texts",
+                                       "windows_longer_than_the_model")},
+            "records_sha256": run["records"]["sha256"],
+            "layers": {layer: {"tests": v["tests"], **{mode: {k: v[mode][k] for k in (
+                "tests_with_found_source", "tests_violated", "found_source", "violations", "reverse")}
+                for mode in ("soft", "strict")}} for layer, v in entry["layers"].items()}}
+    write_atomic(OUTPUT / part / "runs.json", json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
+    return summary
 
 
 def forecast(counts):

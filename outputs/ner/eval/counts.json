@@ -1,0 +1,2211 @@
+{
+ "schema": "ner_counts",
+ "part": "eval",
+ "definitions": "research/NER.md §4",
+ "models": {
+  "natasha": {
+   "records_sha256": "5e128e116f00f32ebc823632fd1e64e4e113d75eae9726eff6baa1fa2dcb0158",
+   "layers": {
+    "ALLOW": {
+     "tests": 699,
+     "documents": 123,
+     "soft": {
+      "tests_with_found_source": 685,
+      "tests_violated": 20,
+      "found_source": 3054,
+      "violations": 20,
+      "reverse": 9
+     },
+     "strict": {
+      "tests_with_found_source": 679,
+      "tests_violated": 24,
+      "found_source": 2699,
+      "violations": 25,
+      "reverse": 8
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 20,
+        "soft": {
+         "found_source": 18,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 16,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 10,
+        "soft": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 10,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1339,
+        "soft": {
+         "found_source": 1147,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 1089,
+         "violations": 2,
+         "reverse": 0
+        }
+       },
+       "internal->initial": {
+        "mentions": 16,
+        "soft": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 0
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 70,
+        "soft": {
+         "found_source": 38,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 23,
+         "violations": 0,
+         "reverse": 1
+        }
+       },
+       "initial->internal": {
+        "mentions": 5,
+        "soft": {
+         "found_source": 4,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 3,
+         "violations": 0,
+         "reverse": 1
+        }
+       },
+       "internal": {
+        "mentions": 1259,
+        "soft": {
+         "found_source": 865,
+         "violations": 1,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 607,
+         "violations": 2,
+         "reverse": 0
+        }
+       },
+       "internal->initial": {
+        "mentions": 28,
+        "soft": {
+         "found_source": 15,
+         "violations": 2,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 9,
+         "violations": 2,
+         "reverse": 1
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 103,
+        "soft": {
+         "found_source": 101,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 101,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 19,
+        "soft": {
+         "found_source": 17,
+         "violations": 1,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 17,
+         "violations": 1,
+         "reverse": 2
+        }
+       },
+       "internal": {
+        "mentions": 802,
+        "soft": {
+         "found_source": 766,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 751,
+         "violations": 1,
+         "reverse": 3
+        }
+       },
+       "internal->initial": {
+        "mentions": 63,
+        "soft": {
+         "found_source": 63,
+         "violations": 15,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 63,
+         "violations": 16,
+         "reverse": 0
+        }
+       }
+      }
+     }
+    },
+    "DEFER": {
+     "tests": 695,
+     "documents": 125,
+     "soft": {
+      "tests_with_found_source": 647,
+      "tests_violated": 9,
+      "found_source": 2820,
+      "violations": 9,
+      "reverse": 5
+     },
+     "strict": {
+      "tests_with_found_source": 644,
+      "tests_violated": 11,
+      "found_source": 2474,
+      "violations": 12,
+      "reverse": 3
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 34,
+        "soft": {
+         "found_source": 29,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 26,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 6,
+        "soft": {
+         "found_source": 3,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 2,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1233,
+        "soft": {
+         "found_source": 1031,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 953,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "internal->initial": {
+        "mentions": 9,
+        "soft": {
+         "found_source": 8,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 8,
+         "violations": 2,
+         "reverse": 0
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 78,
+        "soft": {
+         "found_source": 59,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 36,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 13,
+        "soft": {
+         "found_source": 6,
+         "violations": 2,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 5,
+         "violations": 3,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1129,
+        "soft": {
+         "found_source": 782,
+         "violations": 1,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 563,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "internal->initial": {
+        "mentions": 19,
+        "soft": {
+         "found_source": 13,
+         "violations": 1,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 8,
+         "violations": 1,
+         "reverse": 1
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 90,
+        "soft": {
+         "found_source": 84,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 84,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 6,
+        "soft": {
+         "found_source": 5,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 5,
+         "violations": 0,
+         "reverse": 1
+        }
+       },
+       "internal": {
+        "mentions": 826,
+        "soft": {
+         "found_source": 782,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 766,
+         "violations": 0,
+         "reverse": 1
+        }
+       },
+       "internal->initial": {
+        "mentions": 18,
+        "soft": {
+         "found_source": 18,
+         "violations": 4,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 18,
+         "violations": 4,
+         "reverse": 0
+        }
+       }
+      }
+     }
+    },
+    "B": {
+     "tests": 4709,
+     "documents": 132,
+     "soft": {
+      "tests_with_found_source": 4498,
+      "tests_violated": 103,
+      "found_source": 20092,
+      "violations": 105,
+      "reverse": 41
+     },
+     "strict": {
+      "tests_with_found_source": 4440,
+      "tests_violated": 134,
+      "found_source": 17670,
+      "violations": 149,
+      "reverse": 42
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 148,
+        "soft": {
+         "found_source": 134,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 124,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 53,
+        "soft": {
+         "found_source": 44,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 42,
+         "violations": 2,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 8011,
+        "soft": {
+         "found_source": 6787,
+         "violations": 4,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 6397,
+         "violations": 8,
+         "reverse": 1
+        }
+       },
+       "internal->initial": {
+        "mentions": 105,
+        "soft": {
+         "found_source": 85,
+         "violations": 5,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 84,
+         "violations": 7,
+         "reverse": 1
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 431,
+        "soft": {
+         "found_source": 271,
+         "violations": 0,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 152,
+         "violations": 1,
+         "reverse": 2
+        }
+       },
+       "initial->internal": {
+        "mentions": 160,
+        "soft": {
+         "found_source": 112,
+         "violations": 10,
+         "reverse": 3
+        },
+        "strict": {
+         "found_source": 79,
+         "violations": 15,
+         "reverse": 2
+        }
+       },
+       "internal": {
+        "mentions": 8736,
+        "soft": {
+         "found_source": 6231,
+         "violations": 15,
+         "reverse": 6
+        },
+        "strict": {
+         "found_source": 4543,
+         "violations": 19,
+         "reverse": 6
+        }
+       },
+       "internal->initial": {
+        "mentions": 272,
+        "soft": {
+         "found_source": 198,
+         "violations": 15,
+         "reverse": 9
+        },
+        "strict": {
+         "found_source": 149,
+         "violations": 14,
+         "reverse": 9
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 472,
+        "soft": {
+         "found_source": 447,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 447,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 149,
+        "soft": {
+         "found_source": 132,
+         "violations": 6,
+         "reverse": 12
+        },
+        "strict": {
+         "found_source": 132,
+         "violations": 17,
+         "reverse": 9
+        }
+       },
+       "internal": {
+        "mentions": 5758,
+        "soft": {
+         "found_source": 5468,
+         "violations": 5,
+         "reverse": 5
+        },
+        "strict": {
+         "found_source": 5339,
+         "violations": 14,
+         "reverse": 10
+        }
+       },
+       "internal->initial": {
+        "mentions": 186,
+        "soft": {
+         "found_source": 183,
+         "violations": 45,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 182,
+         "violations": 52,
+         "reverse": 2
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "rubert_collection3": {
+   "records_sha256": "239db1ba2c758b8d38b7b67f92e1f907b55c72288a634a2550e1c60800f4f096",
+   "layers": {
+    "ALLOW": {
+     "tests": 699,
+     "documents": 123,
+     "soft": {
+      "tests_with_found_source": 679,
+      "tests_violated": 9,
+      "found_source": 2971,
+      "violations": 9,
+      "reverse": 6
+     },
+     "strict": {
+      "tests_with_found_source": 673,
+      "tests_violated": 10,
+      "found_source": 2615,
+      "violations": 11,
+      "reverse": 7
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 20,
+        "soft": {
+         "found_source": 18,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 16,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 10,
+        "soft": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1339,
+        "soft": {
+         "found_source": 1107,
+         "violations": 2,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 1053,
+         "violations": 2,
+         "reverse": 1
+        }
+       },
+       "internal->initial": {
+        "mentions": 16,
+        "soft": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 0
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 70,
+        "soft": {
+         "found_source": 39,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 22,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 5,
+        "soft": {
+         "found_source": 5,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 3,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1259,
+        "soft": {
+         "found_source": 828,
+         "violations": 5,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 565,
+         "violations": 4,
+         "reverse": 1
+        }
+       },
+       "internal->initial": {
+        "mentions": 28,
+        "soft": {
+         "found_source": 13,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 8,
+         "violations": 0,
+         "reverse": 0
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 103,
+        "soft": {
+         "found_source": 102,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 102,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 19,
+        "soft": {
+         "found_source": 18,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 18,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 802,
+        "soft": {
+         "found_source": 761,
+         "violations": 1,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 748,
+         "violations": 2,
+         "reverse": 2
+        }
+       },
+       "internal->initial": {
+        "mentions": 63,
+        "soft": {
+         "found_source": 60,
+         "violations": 0,
+         "reverse": 3
+        },
+        "strict": {
+         "found_source": 60,
+         "violations": 2,
+         "reverse": 3
+        }
+       }
+      }
+     }
+    },
+    "DEFER": {
+     "tests": 695,
+     "documents": 125,
+     "soft": {
+      "tests_with_found_source": 646,
+      "tests_violated": 9,
+      "found_source": 2726,
+      "violations": 10,
+      "reverse": 3
+     },
+     "strict": {
+      "tests_with_found_source": 639,
+      "tests_violated": 13,
+      "found_source": 2393,
+      "violations": 16,
+      "reverse": 2
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 34,
+        "soft": {
+         "found_source": 29,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 26,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 6,
+        "soft": {
+         "found_source": 2,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 1,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1233,
+        "soft": {
+         "found_source": 991,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 912,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "internal->initial": {
+        "mentions": 9,
+        "soft": {
+         "found_source": 7,
+         "violations": 3,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 7,
+         "violations": 3,
+         "reverse": 0
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 78,
+        "soft": {
+         "found_source": 57,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 35,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 13,
+        "soft": {
+         "found_source": 6,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 5,
+         "violations": 2,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1129,
+        "soft": {
+         "found_source": 738,
+         "violations": 3,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 525,
+         "violations": 2,
+         "reverse": 0
+        }
+       },
+       "internal->initial": {
+        "mentions": 19,
+        "soft": {
+         "found_source": 9,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 6,
+         "violations": 0,
+         "reverse": 0
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 90,
+        "soft": {
+         "found_source": 86,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 86,
+         "violations": 0,
+         "reverse": 1
+        }
+       },
+       "initial->internal": {
+        "mentions": 6,
+        "soft": {
+         "found_source": 6,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 6,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 826,
+        "soft": {
+         "found_source": 777,
+         "violations": 1,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 766,
+         "violations": 6,
+         "reverse": 1
+        }
+       },
+       "internal->initial": {
+        "mentions": 18,
+        "soft": {
+         "found_source": 18,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 18,
+         "violations": 1,
+         "reverse": 0
+        }
+       }
+      }
+     }
+    },
+    "B": {
+     "tests": 4709,
+     "documents": 132,
+     "soft": {
+      "tests_with_found_source": 4450,
+      "tests_violated": 91,
+      "found_source": 19549,
+      "violations": 93,
+      "reverse": 54
+     },
+     "strict": {
+      "tests_with_found_source": 4367,
+      "tests_violated": 131,
+      "found_source": 17188,
+      "violations": 158,
+      "reverse": 60
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 148,
+        "soft": {
+         "found_source": 134,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 124,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 53,
+        "soft": {
+         "found_source": 43,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 41,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 8011,
+        "soft": {
+         "found_source": 6514,
+         "violations": 13,
+         "reverse": 7
+        },
+        "strict": {
+         "found_source": 6121,
+         "violations": 13,
+         "reverse": 10
+        }
+       },
+       "internal->initial": {
+        "mentions": 105,
+        "soft": {
+         "found_source": 80,
+         "violations": 9,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 79,
+         "violations": 10,
+         "reverse": 0
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 431,
+        "soft": {
+         "found_source": 260,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 139,
+         "violations": 0,
+         "reverse": 1
+        }
+       },
+       "initial->internal": {
+        "mentions": 160,
+        "soft": {
+         "found_source": 111,
+         "violations": 11,
+         "reverse": 3
+        },
+        "strict": {
+         "found_source": 76,
+         "violations": 19,
+         "reverse": 1
+        }
+       },
+       "internal": {
+        "mentions": 8736,
+        "soft": {
+         "found_source": 5971,
+         "violations": 29,
+         "reverse": 24
+        },
+        "strict": {
+         "found_source": 4308,
+         "violations": 39,
+         "reverse": 22
+        }
+       },
+       "internal->initial": {
+        "mentions": 272,
+        "soft": {
+         "found_source": 190,
+         "violations": 3,
+         "reverse": 3
+        },
+        "strict": {
+         "found_source": 142,
+         "violations": 10,
+         "reverse": 2
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 472,
+        "soft": {
+         "found_source": 461,
+         "violations": 0,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 461,
+         "violations": 1,
+         "reverse": 2
+        }
+       },
+       "initial->internal": {
+        "mentions": 149,
+        "soft": {
+         "found_source": 142,
+         "violations": 2,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 142,
+         "violations": 12,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 5758,
+        "soft": {
+         "found_source": 5464,
+         "violations": 17,
+         "reverse": 8
+        },
+        "strict": {
+         "found_source": 5378,
+         "violations": 40,
+         "reverse": 18
+        }
+       },
+       "internal->initial": {
+        "mentions": 186,
+        "soft": {
+         "found_source": 179,
+         "violations": 8,
+         "reverse": 6
+        },
+        "strict": {
+         "found_source": 177,
+         "violations": 13,
+         "reverse": 4
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "wikineural_mbert": {
+   "records_sha256": "3781cdf81dca6d21c3e4c51b79a092a1ed684c7badf8d186a15abb0f69efb85e",
+   "layers": {
+    "ALLOW": {
+     "tests": 699,
+     "documents": 123,
+     "soft": {
+      "tests_with_found_source": 671,
+      "tests_violated": 32,
+      "found_source": 2846,
+      "violations": 33,
+      "reverse": 10
+     },
+     "strict": {
+      "tests_with_found_source": 657,
+      "tests_violated": 37,
+      "found_source": 2515,
+      "violations": 42,
+      "reverse": 12
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 20,
+        "soft": {
+         "found_source": 18,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 16,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 10,
+        "soft": {
+         "found_source": 9,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 9,
+         "violations": 2,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1339,
+        "soft": {
+         "found_source": 1074,
+         "violations": 6,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 1017,
+         "violations": 6,
+         "reverse": 1
+        }
+       },
+       "internal->initial": {
+        "mentions": 16,
+        "soft": {
+         "found_source": 10,
+         "violations": 1,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 10,
+         "violations": 1,
+         "reverse": 0
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 70,
+        "soft": {
+         "found_source": 30,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 15,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 5,
+        "soft": {
+         "found_source": 3,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 2,
+         "violations": 1,
+         "reverse": 1
+        }
+       },
+       "internal": {
+        "mentions": 1259,
+        "soft": {
+         "found_source": 745,
+         "violations": 4,
+         "reverse": 4
+        },
+        "strict": {
+         "found_source": 527,
+         "violations": 4,
+         "reverse": 5
+        }
+       },
+       "internal->initial": {
+        "mentions": 28,
+        "soft": {
+         "found_source": 13,
+         "violations": 3,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 8,
+         "violations": 3,
+         "reverse": 1
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 103,
+        "soft": {
+         "found_source": 92,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 92,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 19,
+        "soft": {
+         "found_source": 18,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 18,
+         "violations": 3,
+         "reverse": 1
+        }
+       },
+       "internal": {
+        "mentions": 802,
+        "soft": {
+         "found_source": 771,
+         "violations": 1,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 738,
+         "violations": 4,
+         "reverse": 3
+        }
+       },
+       "internal->initial": {
+        "mentions": 63,
+        "soft": {
+         "found_source": 63,
+         "violations": 16,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 63,
+         "violations": 17,
+         "reverse": 0
+        }
+       }
+      }
+     }
+    },
+    "DEFER": {
+     "tests": 695,
+     "documents": 125,
+     "soft": {
+      "tests_with_found_source": 643,
+      "tests_violated": 25,
+      "found_source": 2638,
+      "violations": 25,
+      "reverse": 12
+     },
+     "strict": {
+      "tests_with_found_source": 626,
+      "tests_violated": 26,
+      "found_source": 2311,
+      "violations": 28,
+      "reverse": 10
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 34,
+        "soft": {
+         "found_source": 29,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 26,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 6,
+        "soft": {
+         "found_source": 1,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 0,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1233,
+        "soft": {
+         "found_source": 978,
+         "violations": 8,
+         "reverse": 3
+        },
+        "strict": {
+         "found_source": 890,
+         "violations": 9,
+         "reverse": 3
+        }
+       },
+       "internal->initial": {
+        "mentions": 9,
+        "soft": {
+         "found_source": 8,
+         "violations": 4,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 8,
+         "violations": 4,
+         "reverse": 0
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 78,
+        "soft": {
+         "found_source": 37,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 18,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 13,
+        "soft": {
+         "found_source": 3,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 2,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1129,
+        "soft": {
+         "found_source": 669,
+         "violations": 3,
+         "reverse": 6
+        },
+        "strict": {
+         "found_source": 491,
+         "violations": 4,
+         "reverse": 4
+        }
+       },
+       "internal->initial": {
+        "mentions": 19,
+        "soft": {
+         "found_source": 10,
+         "violations": 5,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 6,
+         "violations": 3,
+         "reverse": 0
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 90,
+        "soft": {
+         "found_source": 78,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 78,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 6,
+        "soft": {
+         "found_source": 4,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 4,
+         "violations": 0,
+         "reverse": 1
+        }
+       },
+       "internal": {
+        "mentions": 826,
+        "soft": {
+         "found_source": 803,
+         "violations": 0,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 770,
+         "violations": 4,
+         "reverse": 2
+        }
+       },
+       "internal->initial": {
+        "mentions": 18,
+        "soft": {
+         "found_source": 18,
+         "violations": 4,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 18,
+         "violations": 4,
+         "reverse": 0
+        }
+       }
+      }
+     }
+    },
+    "B": {
+     "tests": 4709,
+     "documents": 132,
+     "soft": {
+      "tests_with_found_source": 4419,
+      "tests_violated": 205,
+      "found_source": 18595,
+      "violations": 217,
+      "reverse": 103
+     },
+     "strict": {
+      "tests_with_found_source": 4281,
+      "tests_violated": 233,
+      "found_source": 16406,
+      "violations": 266,
+      "reverse": 99
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 148,
+        "soft": {
+         "found_source": 134,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 124,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 53,
+        "soft": {
+         "found_source": 41,
+         "violations": 2,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 39,
+         "violations": 3,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 8011,
+        "soft": {
+         "found_source": 6438,
+         "violations": 36,
+         "reverse": 14
+        },
+        "strict": {
+         "found_source": 6021,
+         "violations": 40,
+         "reverse": 15
+        }
+       },
+       "internal->initial": {
+        "mentions": 105,
+        "soft": {
+         "found_source": 83,
+         "violations": 20,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 82,
+         "violations": 21,
+         "reverse": 0
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 431,
+        "soft": {
+         "found_source": 187,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 95,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 160,
+        "soft": {
+         "found_source": 75,
+         "violations": 7,
+         "reverse": 11
+        },
+        "strict": {
+         "found_source": 50,
+         "violations": 13,
+         "reverse": 6
+        }
+       },
+       "internal": {
+        "mentions": 8736,
+        "soft": {
+         "found_source": 5181,
+         "violations": 64,
+         "reverse": 43
+        },
+        "strict": {
+         "found_source": 3816,
+         "violations": 70,
+         "reverse": 41
+        }
+       },
+       "internal->initial": {
+        "mentions": 272,
+        "soft": {
+         "found_source": 152,
+         "violations": 31,
+         "reverse": 4
+        },
+        "strict": {
+         "found_source": 106,
+         "violations": 24,
+         "reverse": 5
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 472,
+        "soft": {
+         "found_source": 411,
+         "violations": 2,
+         "reverse": 3
+        },
+        "strict": {
+         "found_source": 411,
+         "violations": 2,
+         "reverse": 3
+        }
+       },
+       "initial->internal": {
+        "mentions": 149,
+        "soft": {
+         "found_source": 124,
+         "violations": 5,
+         "reverse": 18
+        },
+        "strict": {
+         "found_source": 124,
+         "violations": 20,
+         "reverse": 16
+        }
+       },
+       "internal": {
+        "mentions": 5758,
+        "soft": {
+         "found_source": 5585,
+         "violations": 7,
+         "reverse": 9
+        },
+        "strict": {
+         "found_source": 5356,
+         "violations": 26,
+         "reverse": 12
+        }
+       },
+       "internal->initial": {
+        "mentions": 186,
+        "soft": {
+         "found_source": 184,
+         "violations": 42,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 182,
+         "violations": 47,
+         "reverse": 1
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "xlmr_large_wikiann": {
+   "records_sha256": "703c02d11aac63b57c71525a34cccc98f9c85e57b08ccbcf2df39db8813a19dc",
+   "layers": {
+    "ALLOW": {
+     "tests": 699,
+     "documents": 123,
+     "soft": {
+      "tests_with_found_source": 667,
+      "tests_violated": 33,
+      "found_source": 2248,
+      "violations": 36,
+      "reverse": 31
+     },
+     "strict": {
+      "tests_with_found_source": 651,
+      "tests_violated": 34,
+      "found_source": 1968,
+      "violations": 37,
+      "reverse": 30
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 20,
+        "soft": {
+         "found_source": 20,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 18,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 10,
+        "soft": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1339,
+        "soft": {
+         "found_source": 908,
+         "violations": 16,
+         "reverse": 8
+        },
+        "strict": {
+         "found_source": 853,
+         "violations": 15,
+         "reverse": 8
+        }
+       },
+       "internal->initial": {
+        "mentions": 16,
+        "soft": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 10,
+         "violations": 0,
+         "reverse": 1
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 70,
+        "soft": {
+         "found_source": 18,
+         "violations": 0,
+         "reverse": 1
+        },
+        "strict": {
+         "found_source": 12,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 5,
+        "soft": {
+         "found_source": 5,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 4,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1259,
+        "soft": {
+         "found_source": 628,
+         "violations": 10,
+         "reverse": 14
+        },
+        "strict": {
+         "found_source": 432,
+         "violations": 11,
+         "reverse": 14
+        }
+       },
+       "internal->initial": {
+        "mentions": 28,
+        "soft": {
+         "found_source": 14,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 7,
+         "violations": 1,
+         "reverse": 1
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 103,
+        "soft": {
+         "found_source": 36,
+         "violations": 2,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 36,
+         "violations": 2,
+         "reverse": 2
+        }
+       },
+       "initial->internal": {
+        "mentions": 19,
+        "soft": {
+         "found_source": 12,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 12,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 802,
+        "soft": {
+         "found_source": 548,
+         "violations": 6,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 535,
+         "violations": 7,
+         "reverse": 2
+        }
+       },
+       "internal->initial": {
+        "mentions": 63,
+        "soft": {
+         "found_source": 39,
+         "violations": 0,
+         "reverse": 3
+        },
+        "strict": {
+         "found_source": 39,
+         "violations": 0,
+         "reverse": 2
+        }
+       }
+      }
+     }
+    },
+    "DEFER": {
+     "tests": 695,
+     "documents": 125,
+     "soft": {
+      "tests_with_found_source": 649,
+      "tests_violated": 21,
+      "found_source": 2059,
+      "violations": 23,
+      "reverse": 25
+     },
+     "strict": {
+      "tests_with_found_source": 631,
+      "tests_violated": 18,
+      "found_source": 1815,
+      "violations": 20,
+      "reverse": 20
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 34,
+        "soft": {
+         "found_source": 30,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 27,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 6,
+        "soft": {
+         "found_source": 4,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 3,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1233,
+        "soft": {
+         "found_source": 787,
+         "violations": 6,
+         "reverse": 8
+        },
+        "strict": {
+         "found_source": 721,
+         "violations": 7,
+         "reverse": 7
+        }
+       },
+       "internal->initial": {
+        "mentions": 9,
+        "soft": {
+         "found_source": 8,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 8,
+         "violations": 1,
+         "reverse": 0
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 78,
+        "soft": {
+         "found_source": 19,
+         "violations": 0,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 14,
+         "violations": 0,
+         "reverse": 1
+        }
+       },
+       "initial->internal": {
+        "mentions": 13,
+        "soft": {
+         "found_source": 6,
+         "violations": 2,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 5,
+         "violations": 2,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 1129,
+        "soft": {
+         "found_source": 559,
+         "violations": 7,
+         "reverse": 9
+        },
+        "strict": {
+         "found_source": 413,
+         "violations": 5,
+         "reverse": 6
+        }
+       },
+       "internal->initial": {
+        "mentions": 19,
+        "soft": {
+         "found_source": 15,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 8,
+         "violations": 0,
+         "reverse": 0
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 90,
+        "soft": {
+         "found_source": 42,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 42,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 6,
+        "soft": {
+         "found_source": 4,
+         "violations": 1,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 4,
+         "violations": 1,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 826,
+        "soft": {
+         "found_source": 578,
+         "violations": 5,
+         "reverse": 4
+        },
+        "strict": {
+         "found_source": 563,
+         "violations": 3,
+         "reverse": 4
+        }
+       },
+       "internal->initial": {
+        "mentions": 18,
+        "soft": {
+         "found_source": 7,
+         "violations": 0,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 7,
+         "violations": 0,
+         "reverse": 2
+        }
+       }
+      }
+     }
+    },
+    "B": {
+     "tests": 4709,
+     "documents": 132,
+     "soft": {
+      "tests_with_found_source": 4425,
+      "tests_violated": 323,
+      "found_source": 14221,
+      "violations": 356,
+      "reverse": 332
+     },
+     "strict": {
+      "tests_with_found_source": 4282,
+      "tests_violated": 307,
+      "found_source": 12510,
+      "violations": 339,
+      "reverse": 292
+     },
+     "entities": {
+      "LOC": {
+       "initial": {
+        "mentions": 148,
+        "soft": {
+         "found_source": 130,
+         "violations": 0,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 120,
+         "violations": 0,
+         "reverse": 0
+        }
+       },
+       "initial->internal": {
+        "mentions": 53,
+        "soft": {
+         "found_source": 50,
+         "violations": 5,
+         "reverse": 0
+        },
+        "strict": {
+         "found_source": 48,
+         "violations": 5,
+         "reverse": 0
+        }
+       },
+       "internal": {
+        "mentions": 8011,
+        "soft": {
+         "found_source": 5176,
+         "violations": 101,
+         "reverse": 127
+        },
+        "strict": {
+         "found_source": 4794,
+         "violations": 103,
+         "reverse": 110
+        }
+       },
+       "internal->initial": {
+        "mentions": 105,
+        "soft": {
+         "found_source": 75,
+         "violations": 3,
+         "reverse": 9
+        },
+        "strict": {
+         "found_source": 74,
+         "violations": 3,
+         "reverse": 10
+        }
+       }
+      },
+      "ORG": {
+       "initial": {
+        "mentions": 431,
+        "soft": {
+         "found_source": 116,
+         "violations": 2,
+         "reverse": 5
+        },
+        "strict": {
+         "found_source": 80,
+         "violations": 2,
+         "reverse": 1
+        }
+       },
+       "initial->internal": {
+        "mentions": 160,
+        "soft": {
+         "found_source": 55,
+         "violations": 16,
+         "reverse": 13
+        },
+        "strict": {
+         "found_source": 39,
+         "violations": 20,
+         "reverse": 5
+        }
+       },
+       "internal": {
+        "mentions": 8736,
+        "soft": {
+         "found_source": 4145,
+         "violations": 138,
+         "reverse": 116
+        },
+        "strict": {
+         "found_source": 3026,
+         "violations": 111,
+         "reverse": 103
+        }
+       },
+       "internal->initial": {
+        "mentions": 272,
+        "soft": {
+         "found_source": 155,
+         "violations": 31,
+         "reverse": 9
+        },
+        "strict": {
+         "found_source": 112,
+         "violations": 31,
+         "reverse": 12
+        }
+       }
+      },
+      "PER": {
+       "initial": {
+        "mentions": 472,
+        "soft": {
+         "found_source": 200,
+         "violations": 5,
+         "reverse": 2
+        },
+        "strict": {
+         "found_source": 200,
+         "violations": 5,
+         "reverse": 2
+        }
+       },
+       "initial->internal": {
+        "mentions": 149,
+        "soft": {
+         "found_source": 77,
+         "violations": 13,
+         "reverse": 5
+        },
+        "strict": {
+         "found_source": 77,
+         "violations": 17,
+         "reverse": 1
+        }
+       },
+       "internal": {
+        "mentions": 5758,
+        "soft": {
+         "found_source": 3943,
+         "violations": 40,
+         "reverse": 39
+        },
+        "strict": {
+         "found_source": 3842,
+         "violations": 39,
+         "reverse": 43
+        }
+       },
+       "internal->initial": {
+        "mentions": 186,
+        "soft": {
+         "found_source": 99,
+         "violations": 2,
+         "reverse": 7
+        },
+        "strict": {
+         "found_source": 98,
+         "violations": 3,
+         "reverse": 5
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -128,11 +128,17 @@ class DevOutputsTest(unittest.TestCase):
     """The counts of dev (in git) are the tally of the records of the runs (outside git)."""
 
     def test_counts_are_the_tally_of_the_records(self):
+        for part in ("dev", "eval"):
+            with self.subTest(part=part):
+                self.check_part(part)
+
+    def check_part(self, part):
         import json
         from tests import needs
-        needs.require("outputs/ner/dev/suites/suite.jsonl",
-                      *[f"outputs/ner/dev/runs/{m}/records.jsonl" for m in MODELS])
-        base = needs.ROOT / "outputs/ner/dev"
+        needs.require(f"outputs/ner/{part}/suites/suite.jsonl",
+                      *[f"outputs/ner/{part}/runs/{m}/records.jsonl" for m in MODELS])
+        base = needs.ROOT / f"outputs/ner/{part}"
+        summary = json.loads((base / "runs.json").read_text(encoding="utf8"))
         suite = json.loads((base / "suites/suite.json").read_text(encoding="utf8"))
         self.assertEqual(runner.digest((base / "suites/suite.jsonl").read_bytes()), suite["suite"]["sha256"])
         counts = json.loads((base / "counts.json").read_text(encoding="utf8"))
@@ -148,6 +154,9 @@ class DevOutputsTest(unittest.TestCase):
                 self.assertEqual(oracle.tally(records), counts["models"][model]["layers"])
                 for layer in ("ALLOW", "DEFER", "B"):
                     self.assertEqual(counts["models"][model]["layers"][layer]["tests"], suite["layers"][layer]["tests"])
+                    self.assertEqual(summary["models"][model]["layers"][layer]["soft"]["violations"],
+                                     counts["models"][model]["layers"][layer]["soft"]["violations"])
+                self.assertEqual(summary["models"][model]["records_sha256"], run["records"]["sha256"])
 
     def test_forecast_rule(self):
         import json

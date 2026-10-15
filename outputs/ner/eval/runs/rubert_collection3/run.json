@@ -1,0 +1,47 @@
+{
+ "schema": "ner_run",
+ "model": "rubert_collection3",
+ "identity": {
+  "model": "rubert_collection3",
+  "version": "65ccbf8d2d25229c3858631bb24bb794c0c6907c",
+  "settings_sha256": "99606dd082a66c222d2f51e668137e660a3d22cef8f0c5b8d7563eff57445c04",
+  "files_sha256": "c2ef69d1a6c28ac80732afce99fb397fc586cbf2f172e2b14a81bc0a493ee134"
+ },
+ "part": "eval",
+ "inputs": {
+  "windows": {
+   "path": "outputs/ner/data/eval.jsonl",
+   "sha256": "b1b1b516e7275aaed1a93be12858d4f8966700294c216ff37dc29f4a30cad50d"
+  },
+  "suite": {
+   "path": "outputs/ner/eval/suites/suite.jsonl",
+   "sha256": "4ca011fc675a6e8c3cf5ad1cbd3cb012544e5208ac430543096f4f46b82bf796",
+   "tests": 4709
+  }
+ },
+ "code_sha256": {
+  "nir_ner/definitions.py": "26df210409de581db899b76aa85bba32c002e3ad2f245eba5974eab169d8509b",
+  "nir_ner/models.py": "d182460d30cef581596d9e5eadfdf93d962bbebb01b474f8320b161af8a7929d",
+  "nir_ner/oracle.py": "71b78d477d915bc0c933e643a3249994ee12af5e0f285d2d799325e3d6c63945",
+  "nir_ner/runner.py": "af308c64b153f0f3ea8494e2e39a2d1f4152e43226607d113678bc5fb9de6c2d",
+  "nir_ner/suites.py": "2597c6872f3995b27a52db9811be549c275e1b335cf1929cb974a15a5e62971a",
+  "nir_ner/data.py": "007d6e536aa1dd6a5b88cd5623b446fcf6ece896279d47151d2d98b9b9087453"
+ },
+ "device": "cuda",
+ "gpu_before_loading": {
+  "name": "NVIDIA GeForce RTX 4070",
+  "memory_total_mib": 12282,
+  "memory_used_mib": 945
+ },
+ "calls": 5664,
+ "hits": 0,
+ "texts": 5664,
+ "seconds": 62.7,
+ "cache": "outputs/ner/cache/rubert_collection3/bbf4d76cd898b77d",
+ "records": {
+  "path": "outputs/ner/eval/runs/rubert_collection3/records.jsonl",
+  "sha256": "239db1ba2c758b8d38b7b67f92e1f907b55c72288a634a2550e1c60800f4f096"
+ },
+ "status": "complete",
+ "windows_longer_than_the_model": 0
+}

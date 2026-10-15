@@ -1,0 +1,112 @@
+{
+ "schema": "ner_suite",
+ "part": "eval",
+ "definitions": "research/NER.md §4.5",
+ "generator": "nir3/moves.py, configuration S2 (profile P-base), every sentence of a window",
+ "input": {
+  "path": "outputs/ner/data/eval.jsonl",
+  "sha256": "b1b1b516e7275aaed1a93be12858d4f8966700294c216ff37dc29f4a30cad50d"
+ },
+ "code_sha256": {
+  "nir_ner/suites.py": "2597c6872f3995b27a52db9811be549c275e1b335cf1929cb974a15a5e62971a",
+  "nir_ner/data.py": "007d6e536aa1dd6a5b88cd5623b446fcf6ece896279d47151d2d98b9b9087453",
+  "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+  "scripts/check_word_integrity.py": "fc9c5f2cad861c2ed73a6fbf917258076cd5413a8d5cd9339c97daa3c35d3fab"
+ },
+ "suite": {
+  "path": "outputs/ner/eval/suites/suite.jsonl",
+  "sha256": "4ca011fc675a6e8c3cf5ad1cbd3cb012544e5208ac430543096f4f46b82bf796",
+  "tests": 4709
+ },
+ "windows": 963,
+ "counts": {
+  "ineligible:inside_token": 5,
+  "invariant_case": 199,
+  "invariant_kept": 4510,
+  "moves_ALLOW": 699,
+  "moves_DEFER": 695,
+  "moves_REJECT": 3351,
+  "moves_REJECT_checker_failed": 17,
+  "moves_REJECT_not_mapped": 19,
+  "tests": 4709,
+  "tests_dropped_failed_derivation": 17,
+  "tests_parser_split_differs": 8,
+  "windows_ineligible": 5
+ },
+ "layers": {
+  "ALLOW": {
+   "tests": 699,
+   "windows": 396,
+   "documents": 123,
+   "by_family": {
+    "adverbial_clause_swap": 2,
+    "argument_group_move": 421,
+    "place_group_move": 66,
+    "source_group_move": 4,
+    "time_group_move": 206
+   },
+   "by_position": {
+    "after_predicate_block": 100,
+    "before_head": 38,
+    "before_predicate_block": 68,
+    "clause_start": 221,
+    "clause_swap": 2,
+    "sentence_start": 270
+   },
+   "invariant": {
+    "case": 23,
+    "kept": 676
+   }
+  },
+  "DEFER": {
+   "tests": 695,
+   "windows": 414,
+   "documents": 125,
+   "by_family": {
+    "adverbial_clause_swap": 22,
+    "argument_group_move": 558,
+    "place_group_move": 34,
+    "source_group_move": 9,
+    "time_group_move": 72
+   },
+   "by_position": {
+    "after_predicate_block": 15,
+    "before_head": 5,
+    "before_predicate_block": 22,
+    "clause_start": 364,
+    "clause_swap": 22,
+    "sentence_start": 267
+   },
+   "invariant": {
+    "case": 22,
+    "kept": 673
+   }
+  },
+  "B": {
+   "tests": 4709,
+   "windows": 839,
+   "documents": 132,
+   "by_family": {
+    "adverbial_clause_swap": 29,
+    "argument_group_move": 3989,
+    "place_group_move": 193,
+    "source_group_move": 23,
+    "time_group_move": 475
+   },
+   "by_position": {
+    "after_predicate_block": 149,
+    "before_head": 56,
+    "before_predicate_block": 109,
+    "clause_start": 1077,
+    "clause_swap": 29,
+    "sentence_start": 3289
+   },
+   "invariant": {
+    "case": 199,
+    "kept": 4510
+   }
+  }
+ },
+ "tests_with_merged_derivations": 0
+}

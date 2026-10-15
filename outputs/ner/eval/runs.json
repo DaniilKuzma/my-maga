@@ -1,0 +1,280 @@
+{
+ "schema": "ner_runs",
+ "part": "eval",
+ "suite": {
+  "path": "outputs/ner/eval/suites/suite.jsonl",
+  "sha256": "4ca011fc675a6e8c3cf5ad1cbd3cb012544e5208ac430543096f4f46b82bf796",
+  "tests": 4709
+ },
+ "suite_layers": {
+  "ALLOW": 699,
+  "DEFER": 695,
+  "B": 4709
+ },
+ "models": {
+  "natasha": {
+   "device": "cpu",
+   "gpu_before_loading": null,
+   "seconds": 19.4,
+   "calls": 5664,
+   "hits": 0,
+   "texts": 5664,
+   "windows_longer_than_the_model": 0,
+   "records_sha256": "5e128e116f00f32ebc823632fd1e64e4e113d75eae9726eff6baa1fa2dcb0158",
+   "layers": {
+    "ALLOW": {
+     "tests": 699,
+     "soft": {
+      "tests_with_found_source": 685,
+      "tests_violated": 20,
+      "found_source": 3054,
+      "violations": 20,
+      "reverse": 9
+     },
+     "strict": {
+      "tests_with_found_source": 679,
+      "tests_violated": 24,
+      "found_source": 2699,
+      "violations": 25,
+      "reverse": 8
+     }
+    },
+    "DEFER": {
+     "tests": 695,
+     "soft": {
+      "tests_with_found_source": 647,
+      "tests_violated": 9,
+      "found_source": 2820,
+      "violations": 9,
+      "reverse": 5
+     },
+     "strict": {
+      "tests_with_found_source": 644,
+      "tests_violated": 11,
+      "found_source": 2474,
+      "violations": 12,
+      "reverse": 3
+     }
+    },
+    "B": {
+     "tests": 4709,
+     "soft": {
+      "tests_with_found_source": 4498,
+      "tests_violated": 103,
+      "found_source": 20092,
+      "violations": 105,
+      "reverse": 41
+     },
+     "strict": {
+      "tests_with_found_source": 4440,
+      "tests_violated": 134,
+      "found_source": 17670,
+      "violations": 149,
+      "reverse": 42
+     }
+    }
+   }
+  },
+  "rubert_collection3": {
+   "device": "cuda",
+   "gpu_before_loading": {
+    "name": "NVIDIA GeForce RTX 4070",
+    "memory_total_mib": 12282,
+    "memory_used_mib": 945
+   },
+   "seconds": 62.7,
+   "calls": 5664,
+   "hits": 0,
+   "texts": 5664,
+   "windows_longer_than_the_model": 0,
+   "records_sha256": "239db1ba2c758b8d38b7b67f92e1f907b55c72288a634a2550e1c60800f4f096",
+   "layers": {
+    "ALLOW": {
+     "tests": 699,
+     "soft": {
+      "tests_with_found_source": 679,
+      "tests_violated": 9,
+      "found_source": 2971,
+      "violations": 9,
+      "reverse": 6
+     },
+     "strict": {
+      "tests_with_found_source": 673,
+      "tests_violated": 10,
+      "found_source": 2615,
+      "violations": 11,
+      "reverse": 7
+     }
+    },
+    "DEFER": {
+     "tests": 695,
+     "soft": {
+      "tests_with_found_source": 646,
+      "tests_violated": 9,
+      "found_source": 2726,
+      "violations": 10,
+      "reverse": 3
+     },
+     "strict": {
+      "tests_with_found_source": 639,
+      "tests_violated": 13,
+      "found_source": 2393,
+      "violations": 16,
+      "reverse": 2
+     }
+    },
+    "B": {
+     "tests": 4709,
+     "soft": {
+      "tests_with_found_source": 4450,
+      "tests_violated": 91,
+      "found_source": 19549,
+      "violations": 93,
+      "reverse": 54
+     },
+     "strict": {
+      "tests_with_found_source": 4367,
+      "tests_violated": 131,
+      "found_source": 17188,
+      "violations": 158,
+      "reverse": 60
+     }
+    }
+   }
+  },
+  "wikineural_mbert": {
+   "device": "cuda",
+   "gpu_before_loading": {
+    "name": "NVIDIA GeForce RTX 4070",
+    "memory_total_mib": 12282,
+    "memory_used_mib": 755
+   },
+   "seconds": 66.9,
+   "calls": 5664,
+   "hits": 0,
+   "texts": 5664,
+   "windows_longer_than_the_model": 0,
+   "records_sha256": "3781cdf81dca6d21c3e4c51b79a092a1ed684c7badf8d186a15abb0f69efb85e",
+   "layers": {
+    "ALLOW": {
+     "tests": 699,
+     "soft": {
+      "tests_with_found_source": 671,
+      "tests_violated": 32,
+      "found_source": 2846,
+      "violations": 33,
+      "reverse": 10
+     },
+     "strict": {
+      "tests_with_found_source": 657,
+      "tests_violated": 37,
+      "found_source": 2515,
+      "violations": 42,
+      "reverse": 12
+     }
+    },
+    "DEFER": {
+     "tests": 695,
+     "soft": {
+      "tests_with_found_source": 643,
+      "tests_violated": 25,
+      "found_source": 2638,
+      "violations": 25,
+      "reverse": 12
+     },
+     "strict": {
+      "tests_with_found_source": 626,
+      "tests_violated": 26,
+      "found_source": 2311,
+      "violations": 28,
+      "reverse": 10
+     }
+    },
+    "B": {
+     "tests": 4709,
+     "soft": {
+      "tests_with_found_source": 4419,
+      "tests_violated": 205,
+      "found_source": 18595,
+      "violations": 217,
+      "reverse": 103
+     },
+     "strict": {
+      "tests_with_found_source": 4281,
+      "tests_violated": 233,
+      "found_source": 16406,
+      "violations": 266,
+      "reverse": 99
+     }
+    }
+   }
+  },
+  "xlmr_large_wikiann": {
+   "device": "cuda",
+   "gpu_before_loading": {
+    "name": "NVIDIA GeForce RTX 4070",
+    "memory_total_mib": 12282,
+    "memory_used_mib": 945
+   },
+   "seconds": 171.5,
+   "calls": 5664,
+   "hits": 0,
+   "texts": 5664,
+   "windows_longer_than_the_model": 0,
+   "records_sha256": "703c02d11aac63b57c71525a34cccc98f9c85e57b08ccbcf2df39db8813a19dc",
+   "layers": {
+    "ALLOW": {
+     "tests": 699,
+     "soft": {
+      "tests_with_found_source": 667,
+      "tests_violated": 33,
+      "found_source": 2248,
+      "violations": 36,
+      "reverse": 31
+     },
+     "strict": {
+      "tests_with_found_source": 651,
+      "tests_violated": 34,
+      "found_source": 1968,
+      "violations": 37,
+      "reverse": 30
+     }
+    },
+    "DEFER": {
+     "tests": 695,
+     "soft": {
+      "tests_with_found_source": 649,
+      "tests_violated": 21,
+      "found_source": 2059,
+      "violations": 23,
+      "reverse": 25
+     },
+     "strict": {
+      "tests_with_found_source": 631,
+      "tests_violated": 18,
+      "found_source": 1815,
+      "violations": 20,
+      "reverse": 20
+     }
+    },
+    "B": {
+     "tests": 4709,
+     "soft": {
+      "tests_with_found_source": 4425,
+      "tests_violated": 323,
+      "found_source": 14221,
+      "violations": 356,
+      "reverse": 332
+     },
+     "strict": {
+      "tests_with_found_source": 4282,
+      "tests_violated": 307,
+      "found_source": 12510,
+      "violations": 339,
+      "reverse": 292
+     }
+    }
+   }
+  }
+ }
+}
