@@ -76,5 +76,69 @@ class VerdictTest(unittest.TestCase):
         self.assertEqual(r.verdict({"a": S, "b": S, "c": N}), r.CONFIRMED)
 
 
+def mention(transition, soft, kind="PER"):
+    return entity(transition, soft, kind)
+
+
+def documents_records(groups):
+    """Records of one test per document: groups = [(document, status, entities)]."""
+    result = []
+    for document, status, entities in groups:
+        rec = record(status, entities, window=document)
+        rec.update(document=document, family="time_group_move",
+                   soft={"found_source": sum(e["soft"] in (d.VIOLATION, d.FOUND_BOTH) for e in entities),
+                         "violated": any(e["soft"] == d.VIOLATION for e in entities)})
+        result.append(rec)
+    return result
+
+
+class DescriptiveTest(unittest.TestCase):
+    def setUp(self):
+        self.boot = r.Bootstrap([f"doc{i}" for i in range(30)], count=200)
+
+    def test_former_form_and_its_low_data(self):
+        groups = [(f"doc{i}", "ALLOW", [mention("internal->initial", d.VIOLATION if i < 6 else d.FOUND_BOTH),
+                                        mention("internal", d.FOUND_BOTH)]) for i in range(30)]
+        result = r.former_form(documents_records(groups), self.boot)
+        self.assertEqual((result["internal->initial"]["count"], result["internal->initial"]["of"]), (6, 30))
+        self.assertEqual(result["internal"]["count"], 0)
+        self.assertEqual(result["delta"]["value"], 0.2)
+        self.assertGreater(result["delta"]["ci95"][0], 0)
+        self.assertFalse(result["low_data"])
+        few = r.former_form(documents_records(groups[:19]), self.boot)  # 19 mentions moved to the start
+        self.assertTrue(few["low_data"])
+        quiet = [(f"doc{i}", "ALLOW", [mention("internal->initial", d.VIOLATION if i < 4 else d.FOUND_BOTH)])
+                 for i in range(25)]
+        self.assertTrue(r.former_form(documents_records(quiet), self.boot)["low_data"])  # 4 violations in all
+
+    def test_reverse_share_and_h3(self):
+        groups = [("doc0", "ALLOW", [mention("initial->internal", d.REVERSE), mention("internal", d.VIOLATION)]),
+                  ("doc1", "DEFER", [mention("initial->internal", d.FOUND_BOTH), mention("internal", d.FOUND_BOTH,
+                                                                                          kind="LOC")]),
+                  ("doc2", "REJECT", [mention("internal", d.VIOLATION, kind="ORG")])]
+        records = documents_records(groups)
+        self.assertEqual(r.reverse_share(records), {"reverse": 1, "of": 2, "share": 0.5})
+        result = r.h3(records, self.boot)
+        self.assertEqual((result["ALLOW+DEFER"]["tests"]["count"], result["ALLOW+DEFER"]["tests"]["of"]), (1, 2))
+        self.assertEqual(result["B"]["mentions"]["count"], 2)
+        self.assertEqual(result["B"]["mentions_by_type"]["ORG"]["count"], 1)
+        self.assertTrue(result["ALLOW"]["tests"]["low_data"])
+        self.assertEqual(result["DEFER"]["mentions_by_type"]["LOC"]["of"], 1)
+
+
+class EvalReadingTest(unittest.TestCase):
+    """The reading of eval (in git) is repeated from the records and the cache byte for byte (outside git)."""
+
+    def test_repeat_gives_the_same_bytes(self):
+        from scripts import ner_eval
+        from tests import needs
+        models = ("natasha", "wikineural_mbert", "xlmr_large_wikiann", "rubert_collection3")
+        needs.require(*[f"outputs/ner/eval/runs/{m}/records.jsonl" for m in models], "outputs/ner/cache/natasha")
+        document = ner_eval.analysis("eval", write=False)
+        self.assertEqual(ner_eval.reading_text(document).encode("utf-8"),
+                         (needs.ROOT / "outputs/ner/eval/reading.json").read_bytes())
+        self.assertEqual(document["h1"]["verdict"], r.verdict(document["h1"]["readings"]))
+
+
 if __name__ == "__main__":
     unittest.main()

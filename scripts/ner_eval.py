@@ -398,6 +398,79 @@ def forecast(counts):
     return result
 
 
+def part_records(part):
+    """{model: records} of the complete runs of a part, their files checked against run.json."""
+    from nir_ner import models, runner
+    result = {}
+    for name in models.MODELS:
+        run = json.loads((OUTPUT / part / "runs" / name / "run.json").read_text(encoding="utf8"))
+        path = ROOT / run["records"]["path"]
+        if run["status"] != "complete" or digest(path.read_bytes()) != run["records"]["sha256"]:
+            raise SystemExit(f"{part}/{name}: the run is incomplete or its records changed")
+        result[name] = runner.load_records(path)
+    return result
+
+
+def source_predictions(name, rows):
+    """{window id: predictions} of a model on the windows, from the prediction cache only (no model call)."""
+    from nir_ner import models, runner
+    cache = runner.Cache(name, models.identity(name))
+
+    def missing():
+        raise SystemExit(f"{name}: a window is not in the prediction cache (python scripts/ner_eval.py runs)")
+    predicted = cache.predict([r["context"] for r in rows], missing)
+    return {r["id"]: predicted[r["context"]] for r in rows}
+
+
+def analysis(part="eval", write=True):
+    """Задача 7: Н1 (verdict), the sensitivity checks and the descriptive parts of Н1, Н3 by research/ner_protocol.md
+    -> outputs/ner/<part>/reading.json; from the records and the cache only."""
+    from nir_ner import data, definitions, reading
+    require_protocol(part)
+    records = part_records(part)
+    rows = part_rows(part)
+    boot = reading.Bootstrap(sorted({r["document"] for r in rows}))
+    pilot_documents = {i.split("#")[0] for i in data.pilot_ids(PILOT_INPUT)}
+    document = {"schema": "ner_reading", "part": part, "protocol": PROTOCOL,
+                "protocol_sha256": digest((ROOT / PROTOCOL).read_bytes()),
+                "code_sha256": {p: digest((ROOT / p).read_bytes()) for p in ("nir_ner/reading.py", "nir_ner/oracle.py",
+                                                                                "nir_ner/definitions.py")},
+                "records_sha256": {n: digest("".join(json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(
+                    ",", ":")) + "\n" for r in rs).encode("utf-8")) for n, rs in records.items()},
+                "bootstrap": {"unit": "document", "documents": len(boot.corpus.contexts), "resamples": definitions.RESAMPLES,
+                              "seed": definitions.SEED},
+                "h1": {"main": {}, "verdict": None, "sensitivity": {}}, "h1_descriptive": {}, "h3": {}}
+    for name, recs in records.items():
+        document["h1"]["main"][name] = reading.paired(recs)
+        free = [r for r in recs if r["document"] not in pilot_documents]
+        document["h1"]["sensitivity"][name] = {
+            **{f"{layer}/{mode}": reading.paired(recs, layer, mode)
+               for layer in reading.LAYERS for mode in definitions.MATCHES if (layer, mode) != (reading.MAIN_LAYER, "soft")},
+            "documents_without_pilot": {**reading.paired(free), "records": len(free),
+                                        "documents": len({r["document"] for r in free})}}
+        predicted = source_predictions(name, rows)
+        document["h1_descriptive"][name] = {
+            "former_form": {layer: reading.former_form(recs, boot, layer) for layer in reading.LAYERS},
+            "paired_other_types": {k: reading.paired(recs, kind=k) for k in ("LOC", "ORG")},
+            "reverse_initial_to_internal": reading.reverse_share(recs),
+            "recall_by_position_on_sources": {mode: recall_by_position(rows, predicted, mode)
+                                              for mode in definitions.MATCHES}}
+        document["h3"][name] = {mode: reading.h3(recs, boot, mode) for mode in definitions.MATCHES}
+    readings = {n: v["reading"] for n, v in document["h1"]["main"].items()}
+    document["h1"]["readings"] = readings
+    document["h1"]["verdict"] = reading.verdict(readings)
+    document["h1"]["sensitivity_verdicts"] = {
+        key: reading.verdict({n: document["h1"]["sensitivity"][n][key]["reading"] for n in records})
+        for key in next(iter(document["h1"]["sensitivity"].values()))}
+    if write:
+        write_atomic(OUTPUT / part / "reading.json", reading_text(document))
+    return document
+
+
+def reading_text(document):
+    return json.dumps(document, ensure_ascii=False, indent=1) + "\n"
+
+
 def parser():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(dest="command", required=True, metavar="command")
@@ -409,6 +482,8 @@ def parser():
                                   "records of the models; without it — the check on dev")
             sub.add_argument("--model", action="append", help="only these models (the check on dev)")
             sub.add_argument("--device", help="cuda or cpu instead of the device of the record")
+        if name == "analysis":
+            sub.add_argument("--part", choices=("dev", "eval"), default="eval", help="eval (Задача 7) or dev")
         if name in ("suites", "runs"):
             sub.add_argument("--part", choices=("dev", "eval"), default="dev",
                              help="dev (Задача 4) or eval (Задача 6, only after the protocol is committed)")
@@ -443,6 +518,11 @@ def main(argv=None):
         document = build_suites(arguments.part)
         print(json.dumps({k: document[k] for k in ("suite", "counts")}, ensure_ascii=False, indent=1))
         print({layer: v["tests"] for layer, v in document["layers"].items()})
+        return
+    if arguments.command == "analysis":
+        document = analysis(arguments.part)
+        print(json.dumps({"readings": document["h1"]["readings"], "verdict": document["h1"]["verdict"],
+                          "sensitivity_verdicts": document["h1"]["sensitivity_verdicts"]}, ensure_ascii=False, indent=1))
         return
     if arguments.command == "runs":
         counts = run_models(arguments.part, arguments.model, arguments.device)

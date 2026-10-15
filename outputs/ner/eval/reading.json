@@ -1,0 +1,4856 @@
+{
+ "schema": "ner_reading",
+ "part": "eval",
+ "protocol": "research/ner_protocol.md",
+ "protocol_sha256": "e6c112efcbf3d82317f186234f4d151ac033334bdb244aa4f0357c2592700c0e",
+ "code_sha256": {
+  "nir_ner/reading.py": "8663ca4f5d737001f359bc460ee52eb5dba001364a2500845c2675a74a43f405",
+  "nir_ner/oracle.py": "71b78d477d915bc0c933e643a3249994ee12af5e0f285d2d799325e3d6c63945",
+  "nir_ner/definitions.py": "26df210409de581db899b76aa85bba32c002e3ad2f245eba5974eab169d8509b"
+ },
+ "records_sha256": {
+  "natasha": "5e128e116f00f32ebc823632fd1e64e4e113d75eae9726eff6baa1fa2dcb0158",
+  "wikineural_mbert": "3781cdf81dca6d21c3e4c51b79a092a1ed684c7badf8d186a15abb0f69efb85e",
+  "xlmr_large_wikiann": "703c02d11aac63b57c71525a34cccc98f9c85e57b08ccbcf2df39db8813a19dc",
+  "rubert_collection3": "239db1ba2c758b8d38b7b67f92e1f907b55c72288a634a2550e1c60800f4f096"
+ },
+ "bootstrap": {
+  "unit": "document",
+  "documents": 132,
+  "resamples": 10000,
+  "seed": 20260924
+ },
+ "h1": {
+  "main": {
+   "natasha": {
+    "layer": "ALLOW+DEFER",
+    "match": "soft",
+    "type": "PER",
+    "for": 22,
+    "against": 1,
+    "discordant": 23,
+    "p": 6e-06,
+    "reading": "shown",
+    "by_direction": {
+     "internal->initial": {
+      "for": 19,
+      "against": 0,
+      "concordant": 62
+     },
+     "initial->internal": {
+      "for": 3,
+      "against": 1,
+      "concordant": 21
+     }
+    },
+    "distinct_mentions": {
+     "for": 21,
+     "against": 1
+    }
+   },
+   "wikineural_mbert": {
+    "layer": "ALLOW+DEFER",
+    "match": "soft",
+    "type": "PER",
+    "for": 22,
+    "against": 0,
+    "discordant": 22,
+    "p": 0.0,
+    "reading": "shown",
+    "by_direction": {
+     "internal->initial": {
+      "for": 20,
+      "against": 0,
+      "concordant": 61
+     },
+     "initial->internal": {
+      "for": 2,
+      "against": 0,
+      "concordant": 23
+     }
+    },
+    "distinct_mentions": {
+     "for": 21,
+     "against": 0
+    }
+   },
+   "xlmr_large_wikiann": {
+    "layer": "ALLOW+DEFER",
+    "match": "soft",
+    "type": "PER",
+    "for": 0,
+    "against": 7,
+    "discordant": 7,
+    "p": 0.015625,
+    "reading": "not_shown",
+    "by_direction": {
+     "internal->initial": {
+      "for": 0,
+      "against": 5,
+      "concordant": 76
+     },
+     "initial->internal": {
+      "for": 0,
+      "against": 2,
+      "concordant": 23
+     }
+    },
+    "distinct_mentions": {
+     "for": 0,
+     "against": 6
+    }
+   },
+   "rubert_collection3": {
+    "layer": "ALLOW+DEFER",
+    "match": "soft",
+    "type": "PER",
+    "for": 1,
+    "against": 4,
+    "discordant": 5,
+    "p": 0.375,
+    "reading": "low_data",
+    "by_direction": {
+     "internal->initial": {
+      "for": 1,
+      "against": 3,
+      "concordant": 77
+     },
+     "initial->internal": {
+      "for": 0,
+      "against": 1,
+      "concordant": 24
+     }
+    },
+    "distinct_mentions": {
+     "for": 1,
+     "against": 3
+    }
+   }
+  },
+  "verdict": "insufficient_data",
+  "sensitivity": {
+   "natasha": {
+    "ALLOW+DEFER/strict": {
+     "layer": "ALLOW+DEFER",
+     "match": "strict",
+     "type": "PER",
+     "for": 23,
+     "against": 1,
+     "discordant": 24,
+     "p": 3e-06,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 20,
+       "against": 0,
+       "concordant": 61
+      },
+      "initial->internal": {
+       "for": 3,
+       "against": 1,
+       "concordant": 21
+      }
+     },
+     "distinct_mentions": {
+      "for": 22,
+      "against": 1
+     }
+    },
+    "ALLOW/soft": {
+     "layer": "ALLOW",
+     "match": "soft",
+     "type": "PER",
+     "for": 17,
+     "against": 1,
+     "discordant": 18,
+     "p": 0.000145,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 15,
+       "against": 0,
+       "concordant": 48
+      },
+      "initial->internal": {
+       "for": 2,
+       "against": 1,
+       "concordant": 16
+      }
+     },
+     "distinct_mentions": {
+      "for": 16,
+      "against": 1
+     }
+    },
+    "ALLOW/strict": {
+     "layer": "ALLOW",
+     "match": "strict",
+     "type": "PER",
+     "for": 18,
+     "against": 1,
+     "discordant": 19,
+     "p": 7.6e-05,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 16,
+       "against": 0,
+       "concordant": 47
+      },
+      "initial->internal": {
+       "for": 2,
+       "against": 1,
+       "concordant": 16
+      }
+     },
+     "distinct_mentions": {
+      "for": 17,
+      "against": 1
+     }
+    },
+    "B/soft": {
+     "layer": "B",
+     "match": "soft",
+     "type": "PER",
+     "for": 57,
+     "against": 7,
+     "discordant": 64,
+     "p": 0.0,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 45,
+       "against": 1,
+       "concordant": 140
+      },
+      "initial->internal": {
+       "for": 12,
+       "against": 6,
+       "concordant": 131
+      }
+     },
+     "distinct_mentions": {
+      "for": 50,
+      "against": 5
+     }
+    },
+    "B/strict": {
+     "layer": "B",
+     "match": "strict",
+     "type": "PER",
+     "for": 61,
+     "against": 19,
+     "discordant": 80,
+     "p": 3e-06,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 52,
+       "against": 2,
+       "concordant": 132
+      },
+      "initial->internal": {
+       "for": 9,
+       "against": 17,
+       "concordant": 123
+      }
+     },
+     "distinct_mentions": {
+      "for": 57,
+      "against": 12
+     }
+    },
+    "documents_without_pilot": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "PER",
+     "for": 3,
+     "against": 0,
+     "discordant": 3,
+     "p": 0.25,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 3,
+       "against": 0,
+       "concordant": 10
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 0,
+       "concordant": 7
+      }
+     },
+     "distinct_mentions": {
+      "for": 3,
+      "against": 0
+     },
+     "records": 898,
+     "documents": 40
+    }
+   },
+   "wikineural_mbert": {
+    "ALLOW+DEFER/strict": {
+     "layer": "ALLOW+DEFER",
+     "match": "strict",
+     "type": "PER",
+     "for": 23,
+     "against": 3,
+     "discordant": 26,
+     "p": 8.8e-05,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 21,
+       "against": 0,
+       "concordant": 60
+      },
+      "initial->internal": {
+       "for": 2,
+       "against": 3,
+       "concordant": 20
+      }
+     },
+     "distinct_mentions": {
+      "for": 22,
+      "against": 3
+     }
+    },
+    "ALLOW/soft": {
+     "layer": "ALLOW",
+     "match": "soft",
+     "type": "PER",
+     "for": 17,
+     "against": 0,
+     "discordant": 17,
+     "p": 1.5e-05,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 16,
+       "against": 0,
+       "concordant": 47
+      },
+      "initial->internal": {
+       "for": 1,
+       "against": 0,
+       "concordant": 18
+      }
+     },
+     "distinct_mentions": {
+      "for": 16,
+      "against": 0
+     }
+    },
+    "ALLOW/strict": {
+     "layer": "ALLOW",
+     "match": "strict",
+     "type": "PER",
+     "for": 18,
+     "against": 3,
+     "discordant": 21,
+     "p": 0.00149,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 17,
+       "against": 0,
+       "concordant": 46
+      },
+      "initial->internal": {
+       "for": 1,
+       "against": 3,
+       "concordant": 15
+      }
+     },
+     "distinct_mentions": {
+      "for": 17,
+      "against": 3
+     }
+    },
+    "B/soft": {
+     "layer": "B",
+     "match": "soft",
+     "type": "PER",
+     "for": 60,
+     "against": 5,
+     "discordant": 65,
+     "p": 0.0,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 42,
+       "against": 0,
+       "concordant": 144
+      },
+      "initial->internal": {
+       "for": 18,
+       "against": 5,
+       "concordant": 126
+      }
+     },
+     "distinct_mentions": {
+      "for": 51,
+      "against": 3
+     }
+    },
+    "B/strict": {
+     "layer": "B",
+     "match": "strict",
+     "type": "PER",
+     "for": 63,
+     "against": 21,
+     "discordant": 84,
+     "p": 5e-06,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 47,
+       "against": 1,
+       "concordant": 138
+      },
+      "initial->internal": {
+       "for": 16,
+       "against": 20,
+       "concordant": 113
+      }
+     },
+     "distinct_mentions": {
+      "for": 56,
+      "against": 17
+     }
+    },
+    "documents_without_pilot": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "PER",
+     "for": 4,
+     "against": 0,
+     "discordant": 4,
+     "p": 0.125,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 4,
+       "against": 0,
+       "concordant": 9
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 0,
+       "concordant": 7
+      }
+     },
+     "distinct_mentions": {
+      "for": 4,
+      "against": 0
+     },
+     "records": 898,
+     "documents": 40
+    }
+   },
+   "xlmr_large_wikiann": {
+    "ALLOW+DEFER/strict": {
+     "layer": "ALLOW+DEFER",
+     "match": "strict",
+     "type": "PER",
+     "for": 0,
+     "against": 6,
+     "discordant": 6,
+     "p": 0.03125,
+     "reading": "not_shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 0,
+       "against": 4,
+       "concordant": 77
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 2,
+       "concordant": 23
+      }
+     },
+     "distinct_mentions": {
+      "for": 0,
+      "against": 5
+     }
+    },
+    "ALLOW/soft": {
+     "layer": "ALLOW",
+     "match": "soft",
+     "type": "PER",
+     "for": 0,
+     "against": 4,
+     "discordant": 4,
+     "p": 0.125,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 0,
+       "against": 3,
+       "concordant": 60
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 1,
+       "concordant": 18
+      }
+     },
+     "distinct_mentions": {
+      "for": 0,
+      "against": 4
+     }
+    },
+    "ALLOW/strict": {
+     "layer": "ALLOW",
+     "match": "strict",
+     "type": "PER",
+     "for": 0,
+     "against": 3,
+     "discordant": 3,
+     "p": 0.25,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 0,
+       "against": 2,
+       "concordant": 61
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 1,
+       "concordant": 18
+      }
+     },
+     "distinct_mentions": {
+      "for": 0,
+      "against": 3
+     }
+    },
+    "B/soft": {
+     "layer": "B",
+     "match": "soft",
+     "type": "PER",
+     "for": 7,
+     "against": 20,
+     "discordant": 27,
+     "p": 0.019157,
+     "reading": "not_shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 2,
+       "against": 7,
+       "concordant": 177
+      },
+      "initial->internal": {
+       "for": 5,
+       "against": 13,
+       "concordant": 131
+      }
+     },
+     "distinct_mentions": {
+      "for": 7,
+      "against": 16
+     }
+    },
+    "B/strict": {
+     "layer": "B",
+     "match": "strict",
+     "type": "PER",
+     "for": 4,
+     "against": 22,
+     "discordant": 26,
+     "p": 0.000534,
+     "reading": "not_shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 3,
+       "against": 5,
+       "concordant": 178
+      },
+      "initial->internal": {
+       "for": 1,
+       "against": 17,
+       "concordant": 131
+      }
+     },
+     "distinct_mentions": {
+      "for": 4,
+      "against": 15
+     }
+    },
+    "documents_without_pilot": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "PER",
+     "for": 0,
+     "against": 1,
+     "discordant": 1,
+     "p": 1.0,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 0,
+       "against": 0,
+       "concordant": 13
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 1,
+       "concordant": 6
+      }
+     },
+     "distinct_mentions": {
+      "for": 0,
+      "against": 1
+     },
+     "records": 898,
+     "documents": 40
+    }
+   },
+   "rubert_collection3": {
+    "ALLOW+DEFER/strict": {
+     "layer": "ALLOW+DEFER",
+     "match": "strict",
+     "type": "PER",
+     "for": 3,
+     "against": 5,
+     "discordant": 8,
+     "p": 0.726562,
+     "reading": "not_shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 3,
+       "against": 3,
+       "concordant": 75
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 2,
+       "concordant": 23
+      }
+     },
+     "distinct_mentions": {
+      "for": 3,
+      "against": 4
+     }
+    },
+    "ALLOW/soft": {
+     "layer": "ALLOW",
+     "match": "soft",
+     "type": "PER",
+     "for": 0,
+     "against": 4,
+     "discordant": 4,
+     "p": 0.125,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 0,
+       "against": 3,
+       "concordant": 60
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 1,
+       "concordant": 18
+      }
+     },
+     "distinct_mentions": {
+      "for": 0,
+      "against": 3
+     }
+    },
+    "ALLOW/strict": {
+     "layer": "ALLOW",
+     "match": "strict",
+     "type": "PER",
+     "for": 2,
+     "against": 4,
+     "discordant": 6,
+     "p": 0.6875,
+     "reading": "not_shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 2,
+       "against": 3,
+       "concordant": 58
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 1,
+       "concordant": 18
+      }
+     },
+     "distinct_mentions": {
+      "for": 2,
+      "against": 3
+     }
+    },
+    "B/soft": {
+     "layer": "B",
+     "match": "soft",
+     "type": "PER",
+     "for": 8,
+     "against": 8,
+     "discordant": 16,
+     "p": 1.0,
+     "reading": "not_shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 8,
+       "against": 6,
+       "concordant": 172
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 2,
+       "concordant": 147
+      }
+     },
+     "distinct_mentions": {
+      "for": 8,
+      "against": 7
+     }
+    },
+    "B/strict": {
+     "layer": "B",
+     "match": "strict",
+     "type": "PER",
+     "for": 13,
+     "against": 16,
+     "discordant": 29,
+     "p": 0.711071,
+     "reading": "not_shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 13,
+       "against": 4,
+       "concordant": 169
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 12,
+       "concordant": 137
+      }
+     },
+     "distinct_mentions": {
+      "for": 13,
+      "against": 13
+     }
+    },
+    "documents_without_pilot": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "PER",
+     "for": 0,
+     "against": 1,
+     "discordant": 1,
+     "p": 1.0,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 0,
+       "against": 1,
+       "concordant": 12
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 0,
+       "concordant": 7
+      }
+     },
+     "distinct_mentions": {
+      "for": 0,
+      "against": 1
+     },
+     "records": 898,
+     "documents": 40
+    }
+   }
+  },
+  "readings": {
+   "natasha": "shown",
+   "wikineural_mbert": "shown",
+   "xlmr_large_wikiann": "not_shown",
+   "rubert_collection3": "low_data"
+  },
+  "sensitivity_verdicts": {
+   "ALLOW+DEFER/strict": "not_confirmed",
+   "ALLOW/soft": "insufficient_data",
+   "ALLOW/strict": "insufficient_data",
+   "B/soft": "not_confirmed",
+   "B/strict": "not_confirmed",
+   "documents_without_pilot": "insufficient_data"
+  }
+ },
+ "h1_descriptive": {
+  "natasha": {
+   "former_form": {
+    "ALLOW+DEFER": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "internal->initial": {
+      "count": 19,
+      "of": 81,
+      "value": 0.2346,
+      "ci95": [
+       0.1429,
+       0.3289
+      ]
+     },
+     "internal": {
+      "count": 0,
+      "of": 1548,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "delta": {
+      "value": 0.2346,
+      "ci95": [
+       0.1429,
+       0.3289
+      ]
+     },
+     "low_data": false
+    },
+    "ALLOW": {
+     "layer": "ALLOW",
+     "match": "soft",
+     "internal->initial": {
+      "count": 15,
+      "of": 63,
+      "value": 0.2381,
+      "ci95": [
+       0.1282,
+       0.3529
+      ]
+     },
+     "internal": {
+      "count": 0,
+      "of": 766,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "delta": {
+      "value": 0.2381,
+      "ci95": [
+       0.1282,
+       0.3529
+      ]
+     },
+     "low_data": false
+    },
+    "B": {
+     "layer": "B",
+     "match": "soft",
+     "internal->initial": {
+      "count": 45,
+      "of": 183,
+      "value": 0.2459,
+      "ci95": [
+       0.1841,
+       0.3188
+      ]
+     },
+     "internal": {
+      "count": 5,
+      "of": 5468,
+      "value": 0.0009,
+      "ci95": [
+       0.0,
+       0.0021
+      ]
+     },
+     "delta": {
+      "value": 0.245,
+      "ci95": [
+       0.1835,
+       0.3179
+      ]
+     },
+     "low_data": false
+    }
+   },
+   "paired_other_types": {
+    "LOC": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "LOC",
+     "for": 1,
+     "against": 1,
+     "discordant": 2,
+     "p": 1.0,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 1,
+       "against": 1,
+       "concordant": 23
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 0,
+       "concordant": 16
+      }
+     },
+     "distinct_mentions": {
+      "for": 1,
+      "against": 1
+     }
+    },
+    "ORG": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "ORG",
+     "for": 4,
+     "against": 5,
+     "discordant": 9,
+     "p": 1.0,
+     "reading": "not_shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 3,
+       "against": 3,
+       "concordant": 41
+      },
+      "initial->internal": {
+       "for": 1,
+       "against": 2,
+       "concordant": 15
+      }
+     },
+     "distinct_mentions": {
+      "for": 3,
+      "against": 4
+     }
+    }
+   },
+   "reverse_initial_to_internal": {
+    "reverse": 3,
+    "of": 25,
+    "share": 0.12
+   },
+   "recall_by_position_on_sources": {
+    "soft": {
+     "LOC": {
+      "initial": {
+       "found": 36,
+       "of": 43,
+       "recall": 0.8372
+      },
+      "internal": {
+       "found": 1013,
+       "of": 1225,
+       "recall": 0.8269
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 89,
+       "of": 127,
+       "recall": 0.7008
+      },
+      "internal": {
+       "found": 1062,
+       "of": 1468,
+       "recall": 0.7234
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 91,
+       "of": 107,
+       "recall": 0.8505
+      },
+      "internal": {
+       "found": 909,
+       "of": 981,
+       "recall": 0.9266
+      }
+     }
+    },
+    "strict": {
+     "LOC": {
+      "initial": {
+       "found": 35,
+       "of": 43,
+       "recall": 0.814
+      },
+      "internal": {
+       "found": 950,
+       "of": 1225,
+       "recall": 0.7755
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 60,
+       "of": 127,
+       "recall": 0.4724
+      },
+      "internal": {
+       "found": 748,
+       "of": 1468,
+       "recall": 0.5095
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 90,
+       "of": 107,
+       "recall": 0.8411
+      },
+      "internal": {
+       "found": 880,
+       "of": 981,
+       "recall": 0.897
+      }
+     }
+    }
+   }
+  },
+  "wikineural_mbert": {
+   "former_form": {
+    "ALLOW+DEFER": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "internal->initial": {
+      "count": 20,
+      "of": 81,
+      "value": 0.2469,
+      "ci95": [
+       0.1286,
+       0.3562
+      ]
+     },
+     "internal": {
+      "count": 1,
+      "of": 1574,
+      "value": 0.0006,
+      "ci95": [
+       0.0,
+       0.0023
+      ]
+     },
+     "delta": {
+      "value": 0.2463,
+      "ci95": [
+       0.1282,
+       0.3557
+      ]
+     },
+     "low_data": false
+    },
+    "ALLOW": {
+     "layer": "ALLOW",
+     "match": "soft",
+     "internal->initial": {
+      "count": 16,
+      "of": 63,
+      "value": 0.254,
+      "ci95": [
+       0.1228,
+       0.3788
+      ]
+     },
+     "internal": {
+      "count": 1,
+      "of": 771,
+      "value": 0.0013,
+      "ci95": [
+       0.0,
+       0.0046
+      ]
+     },
+     "delta": {
+      "value": 0.2527,
+      "ci95": [
+       0.1209,
+       0.378
+      ]
+     },
+     "low_data": false
+    },
+    "B": {
+     "layer": "B",
+     "match": "soft",
+     "internal->initial": {
+      "count": 42,
+      "of": 184,
+      "value": 0.2283,
+      "ci95": [
+       0.1489,
+       0.3
+      ]
+     },
+     "internal": {
+      "count": 7,
+      "of": 5585,
+      "value": 0.0013,
+      "ci95": [
+       0.0,
+       0.0028
+      ]
+     },
+     "delta": {
+      "value": 0.227,
+      "ci95": [
+       0.1476,
+       0.2977
+      ]
+     },
+     "low_data": false
+    }
+   },
+   "paired_other_types": {
+    "LOC": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "LOC",
+     "for": 5,
+     "against": 2,
+     "discordant": 7,
+     "p": 0.453125,
+     "reading": "not_shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 5,
+       "against": 1,
+       "concordant": 19
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 1,
+       "concordant": 15
+      }
+     },
+     "distinct_mentions": {
+      "for": 5,
+      "against": 2
+     }
+    },
+    "ORG": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "ORG",
+     "for": 9,
+     "against": 1,
+     "discordant": 10,
+     "p": 0.021484,
+     "reading": "shown",
+     "by_direction": {
+      "internal->initial": {
+       "for": 8,
+       "against": 1,
+       "concordant": 38
+      },
+      "initial->internal": {
+       "for": 1,
+       "against": 0,
+       "concordant": 17
+      }
+     },
+     "distinct_mentions": {
+      "for": 9,
+      "against": 1
+     }
+    }
+   },
+   "reverse_initial_to_internal": {
+    "reverse": 2,
+    "of": 25,
+    "share": 0.08
+   },
+   "recall_by_position_on_sources": {
+    "soft": {
+     "LOC": {
+      "initial": {
+       "found": 32,
+       "of": 43,
+       "recall": 0.7442
+      },
+      "internal": {
+       "found": 956,
+       "of": 1225,
+       "recall": 0.7804
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 55,
+       "of": 127,
+       "recall": 0.4331
+      },
+      "internal": {
+       "found": 883,
+       "of": 1468,
+       "recall": 0.6015
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 83,
+       "of": 107,
+       "recall": 0.7757
+      },
+      "internal": {
+       "found": 933,
+       "of": 981,
+       "recall": 0.9511
+      }
+     }
+    },
+    "strict": {
+     "LOC": {
+      "initial": {
+       "found": 31,
+       "of": 43,
+       "recall": 0.7209
+      },
+      "internal": {
+       "found": 894,
+       "of": 1225,
+       "recall": 0.7298
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 33,
+       "of": 127,
+       "recall": 0.2598
+      },
+      "internal": {
+       "found": 638,
+       "of": 1468,
+       "recall": 0.4346
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 83,
+       "of": 107,
+       "recall": 0.7757
+      },
+      "internal": {
+       "found": 893,
+       "of": 981,
+       "recall": 0.9103
+      }
+     }
+    }
+   }
+  },
+  "xlmr_large_wikiann": {
+   "former_form": {
+    "ALLOW+DEFER": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "internal->initial": {
+      "count": 0,
+      "of": 46,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "count": 11,
+      "of": 1126,
+      "value": 0.0098,
+      "ci95": [
+       0.0037,
+       0.0165
+      ]
+     },
+     "delta": {
+      "value": -0.0098,
+      "ci95": [
+       -0.0165,
+       -0.0037
+      ]
+     },
+     "low_data": false
+    },
+    "ALLOW": {
+     "layer": "ALLOW",
+     "match": "soft",
+     "internal->initial": {
+      "count": 0,
+      "of": 39,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "count": 6,
+      "of": 548,
+      "value": 0.0109,
+      "ci95": [
+       0.0018,
+       0.0232
+      ]
+     },
+     "delta": {
+      "value": -0.0109,
+      "ci95": [
+       -0.0232,
+       -0.0018
+      ]
+     },
+     "low_data": false
+    },
+    "B": {
+     "layer": "B",
+     "match": "soft",
+     "internal->initial": {
+      "count": 2,
+      "of": 99,
+      "value": 0.0202,
+      "ci95": [
+       0.0,
+       0.0488
+      ]
+     },
+     "internal": {
+      "count": 40,
+      "of": 3943,
+      "value": 0.0101,
+      "ci95": [
+       0.0047,
+       0.0161
+      ]
+     },
+     "delta": {
+      "value": 0.0101,
+      "ci95": [
+       -0.0115,
+       0.0383
+      ]
+     },
+     "low_data": false
+    }
+   },
+   "paired_other_types": {
+    "LOC": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "LOC",
+     "for": 1,
+     "against": 2,
+     "discordant": 3,
+     "p": 1.0,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 1,
+       "against": 1,
+       "concordant": 23
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 1,
+       "concordant": 15
+      }
+     },
+     "distinct_mentions": {
+      "for": 1,
+      "against": 2
+     }
+    },
+    "ORG": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "ORG",
+     "for": 1,
+     "against": 2,
+     "discordant": 3,
+     "p": 1.0,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 1,
+       "against": 0,
+       "concordant": 46
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 2,
+       "concordant": 16
+      }
+     },
+     "distinct_mentions": {
+      "for": 1,
+      "against": 2
+     }
+    }
+   },
+   "reverse_initial_to_internal": {
+    "reverse": 0,
+    "of": 25,
+    "share": 0.0
+   },
+   "recall_by_position_on_sources": {
+    "soft": {
+     "LOC": {
+      "initial": {
+       "found": 36,
+       "of": 43,
+       "recall": 0.8372
+      },
+      "internal": {
+       "found": 783,
+       "of": 1225,
+       "recall": 0.6392
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 50,
+       "of": 127,
+       "recall": 0.3937
+      },
+      "internal": {
+       "found": 759,
+       "of": 1468,
+       "recall": 0.517
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 64,
+       "of": 107,
+       "recall": 0.5981
+      },
+      "internal": {
+       "found": 666,
+       "of": 981,
+       "recall": 0.6789
+      }
+     }
+    },
+    "strict": {
+     "LOC": {
+      "initial": {
+       "found": 35,
+       "of": 43,
+       "recall": 0.814
+      },
+      "internal": {
+       "found": 725,
+       "of": 1225,
+       "recall": 0.5918
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 37,
+       "of": 127,
+       "recall": 0.2913
+      },
+      "internal": {
+       "found": 534,
+       "of": 1468,
+       "recall": 0.3638
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 64,
+       "of": 107,
+       "recall": 0.5981
+      },
+      "internal": {
+       "found": 645,
+       "of": 981,
+       "recall": 0.6575
+      }
+     }
+    }
+   }
+  },
+  "rubert_collection3": {
+   "former_form": {
+    "ALLOW+DEFER": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "internal->initial": {
+      "count": 1,
+      "of": 78,
+      "value": 0.0128,
+      "ci95": [
+       0.0,
+       0.0353
+      ]
+     },
+     "internal": {
+      "count": 2,
+      "of": 1538,
+      "value": 0.0013,
+      "ci95": [
+       0.0,
+       0.0034
+      ]
+     },
+     "delta": {
+      "value": 0.0115,
+      "ci95": [
+       -0.0031,
+       0.0345
+      ]
+     },
+     "low_data": true
+    },
+    "ALLOW": {
+     "layer": "ALLOW",
+     "match": "soft",
+     "internal->initial": {
+      "count": 0,
+      "of": 60,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "count": 1,
+      "of": 761,
+      "value": 0.0013,
+      "ci95": [
+       0.0,
+       0.0047
+      ]
+     },
+     "delta": {
+      "value": -0.0013,
+      "ci95": [
+       -0.0047,
+       0.0
+      ]
+     },
+     "low_data": true
+    },
+    "B": {
+     "layer": "B",
+     "match": "soft",
+     "internal->initial": {
+      "count": 8,
+      "of": 179,
+      "value": 0.0447,
+      "ci95": [
+       0.0132,
+       0.0833
+      ]
+     },
+     "internal": {
+      "count": 17,
+      "of": 5464,
+      "value": 0.0031,
+      "ci95": [
+       0.0004,
+       0.0079
+      ]
+     },
+     "delta": {
+      "value": 0.0416,
+      "ci95": [
+       0.0095,
+       0.0806
+      ]
+     },
+     "low_data": false
+    }
+   },
+   "paired_other_types": {
+    "LOC": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "LOC",
+     "for": 3,
+     "against": 0,
+     "discordant": 3,
+     "p": 0.25,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 3,
+       "against": 0,
+       "concordant": 22
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 0,
+       "concordant": 16
+      }
+     },
+     "distinct_mentions": {
+      "for": 3,
+      "against": 0
+     }
+    },
+    "ORG": {
+     "layer": "ALLOW+DEFER",
+     "match": "soft",
+     "type": "ORG",
+     "for": 0,
+     "against": 1,
+     "discordant": 1,
+     "p": 1.0,
+     "reading": "low_data",
+     "by_direction": {
+      "internal->initial": {
+       "for": 0,
+       "against": 0,
+       "concordant": 47
+      },
+      "initial->internal": {
+       "for": 0,
+       "against": 1,
+       "concordant": 17
+      }
+     },
+     "distinct_mentions": {
+      "for": 0,
+      "against": 1
+     }
+    }
+   },
+   "reverse_initial_to_internal": {
+    "reverse": 0,
+    "of": 25,
+    "share": 0.0
+   },
+   "recall_by_position_on_sources": {
+    "soft": {
+     "LOC": {
+      "initial": {
+       "found": 34,
+       "of": 43,
+       "recall": 0.7907
+      },
+      "internal": {
+       "found": 974,
+       "of": 1225,
+       "recall": 0.7951
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 84,
+       "of": 127,
+       "recall": 0.6614
+      },
+      "internal": {
+       "found": 1028,
+       "of": 1468,
+       "recall": 0.7003
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 101,
+       "of": 107,
+       "recall": 0.9439
+      },
+      "internal": {
+       "found": 906,
+       "of": 981,
+       "recall": 0.9235
+      }
+     }
+    },
+    "strict": {
+     "LOC": {
+      "initial": {
+       "found": 33,
+       "of": 43,
+       "recall": 0.7674
+      },
+      "internal": {
+       "found": 914,
+       "of": 1225,
+       "recall": 0.7461
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 56,
+       "of": 127,
+       "recall": 0.4409
+      },
+      "internal": {
+       "found": 722,
+       "of": 1468,
+       "recall": 0.4918
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 101,
+       "of": 107,
+       "recall": 0.9439
+      },
+      "internal": {
+       "found": 881,
+       "of": 981,
+       "recall": 0.8981
+      }
+     }
+    }
+   }
+  }
+ },
+ "h3": {
+  "natasha": {
+   "soft": {
+    "ALLOW": {
+     "tests": {
+      "count": 20,
+      "of": 685,
+      "value": 0.0292,
+      "ci95": [
+       0.0162,
+       0.0437
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 2,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 12,
+       "of": 411,
+       "value": 0.0292,
+       "ci95": [
+        0.0127,
+        0.0486
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 66,
+       "value": 0.0152,
+       "ci95": [
+        0.0,
+        0.052
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 4,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 7,
+       "of": 202,
+       "value": 0.0347,
+       "ci95": [
+        0.0064,
+        0.0656
+       ]
+      }
+     },
+     "mentions": {
+      "count": 20,
+      "of": 3054,
+      "value": 0.0065,
+      "ci95": [
+       0.0036,
+       0.0101
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 16,
+       "of": 947,
+       "value": 0.0169,
+       "ci95": [
+        0.0083,
+        0.0271
+       ]
+      },
+      "ORG": {
+       "count": 3,
+       "of": 922,
+       "value": 0.0033,
+       "ci95": [
+        0.0,
+        0.0089
+       ]
+      },
+      "LOC": {
+       "count": 1,
+       "of": 1185,
+       "value": 0.0008,
+       "ci95": [
+        0.0,
+        0.0025
+       ]
+      }
+     }
+    },
+    "DEFER": {
+     "tests": {
+      "count": 9,
+      "of": 647,
+      "value": 0.0139,
+      "ci95": [
+       0.0053,
+       0.024
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 17,
+       "value": 0.0588,
+       "ci95": [
+        0.0,
+        0.2
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 7,
+       "of": 516,
+       "value": 0.0136,
+       "ci95": [
+        0.0051,
+        0.0234
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 34,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 9,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 1,
+       "of": 71,
+       "value": 0.0141,
+       "ci95": [
+        0.0,
+        0.0484
+       ]
+      }
+     },
+     "mentions": {
+      "count": 9,
+      "of": 2820,
+      "value": 0.0032,
+      "ci95": [
+       0.0012,
+       0.0055
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 4,
+       "of": 889,
+       "value": 0.0045,
+       "ci95": [
+        0.001,
+        0.0092
+       ]
+      },
+      "ORG": {
+       "count": 4,
+       "of": 860,
+       "value": 0.0047,
+       "ci95": [
+        0.0,
+        0.0113
+       ]
+      },
+      "LOC": {
+       "count": 1,
+       "of": 1071,
+       "value": 0.0009,
+       "ci95": [
+        0.0,
+        0.0033
+       ]
+      }
+     }
+    },
+    "ALLOW+DEFER": {
+     "tests": {
+      "count": 29,
+      "of": 1332,
+      "value": 0.0218,
+      "ci95": [
+       0.0138,
+       0.0303
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 19,
+       "value": 0.0526,
+       "ci95": [
+        0.0,
+        0.1818
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 19,
+       "of": 927,
+       "value": 0.0205,
+       "ci95": [
+        0.0121,
+        0.0298
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 100,
+       "value": 0.01,
+       "ci95": [
+        0.0,
+        0.0328
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 13,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 8,
+       "of": 273,
+       "value": 0.0293,
+       "ci95": [
+        0.0072,
+        0.0545
+       ]
+      }
+     },
+     "mentions": {
+      "count": 29,
+      "of": 5874,
+      "value": 0.0049,
+      "ci95": [
+       0.0031,
+       0.007
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 20,
+       "of": 1836,
+       "value": 0.0109,
+       "ci95": [
+        0.006,
+        0.0164
+       ]
+      },
+      "ORG": {
+       "count": 7,
+       "of": 1782,
+       "value": 0.0039,
+       "ci95": [
+        0.0006,
+        0.0085
+       ]
+      },
+      "LOC": {
+       "count": 2,
+       "of": 2256,
+       "value": 0.0009,
+       "ci95": [
+        0.0,
+        0.0022
+       ]
+      }
+     }
+    },
+    "B": {
+     "tests": {
+      "count": 103,
+      "of": 4498,
+      "value": 0.0229,
+      "ci95": [
+       0.0176,
+       0.0282
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 23,
+       "value": 0.0435,
+       "ci95": [
+        0.0,
+        0.15
+       ]
+      },
+      "argument_group_move": {
+       "count": 87,
+       "of": 3797,
+       "value": 0.0229,
+       "ci95": [
+        0.0173,
+        0.0288
+       ]
+      },
+      "place_group_move": {
+       "count": 3,
+       "of": 191,
+       "value": 0.0157,
+       "ci95": [
+        0.0,
+        0.0421
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 22,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "time_group_move": {
+       "count": 12,
+       "of": 465,
+       "value": 0.0258,
+       "ci95": [
+        0.0072,
+        0.0469
+       ]
+      }
+     },
+     "mentions": {
+      "count": 105,
+      "of": 20092,
+      "value": 0.0052,
+      "ci95": [
+       0.0038,
+       0.0067
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 56,
+       "of": 6230,
+       "value": 0.009,
+       "ci95": [
+        0.0065,
+        0.0115
+       ]
+      },
+      "ORG": {
+       "count": 40,
+       "of": 6812,
+       "value": 0.0059,
+       "ci95": [
+        0.0035,
+        0.0088
+       ]
+      },
+      "LOC": {
+       "count": 9,
+       "of": 7050,
+       "value": 0.0013,
+       "ci95": [
+        0.0003,
+        0.0024
+       ]
+      }
+     }
+    }
+   },
+   "strict": {
+    "ALLOW": {
+     "tests": {
+      "count": 24,
+      "of": 679,
+      "value": 0.0353,
+      "ci95": [
+       0.0215,
+       0.0504
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 2,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 16,
+       "of": 407,
+       "value": 0.0393,
+       "ci95": [
+        0.0209,
+        0.0599
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 66,
+       "value": 0.0152,
+       "ci95": [
+        0.0,
+        0.052
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 4,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 7,
+       "of": 200,
+       "value": 0.035,
+       "ci95": [
+        0.0065,
+        0.0663
+       ]
+      }
+     },
+     "mentions": {
+      "count": 25,
+      "of": 2699,
+      "value": 0.0093,
+      "ci95": [
+       0.0056,
+       0.0135
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 18,
+       "of": 932,
+       "value": 0.0193,
+       "ci95": [
+        0.0104,
+        0.0296
+       ]
+      },
+      "ORG": {
+       "count": 4,
+       "of": 642,
+       "value": 0.0062,
+       "ci95": [
+        0.0,
+        0.0147
+       ]
+      },
+      "LOC": {
+       "count": 3,
+       "of": 1125,
+       "value": 0.0027,
+       "ci95": [
+        0.0,
+        0.0057
+       ]
+      }
+     }
+    },
+    "DEFER": {
+     "tests": {
+      "count": 11,
+      "of": 644,
+      "value": 0.0171,
+      "ci95": [
+       0.0076,
+       0.0282
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 17,
+       "value": 0.0588,
+       "ci95": [
+        0.0,
+        0.2
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 9,
+       "of": 513,
+       "value": 0.0175,
+       "ci95": [
+        0.0078,
+        0.0289
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 34,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 9,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 1,
+       "of": 71,
+       "value": 0.0141,
+       "ci95": [
+        0.0,
+        0.0484
+       ]
+      }
+     },
+     "mentions": {
+      "count": 12,
+      "of": 2474,
+      "value": 0.0049,
+      "ci95": [
+       0.0022,
+       0.008
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 4,
+       "of": 873,
+       "value": 0.0046,
+       "ci95": [
+        0.0011,
+        0.0094
+       ]
+      },
+      "ORG": {
+       "count": 5,
+       "of": 612,
+       "value": 0.0082,
+       "ci95": [
+        0.0014,
+        0.0182
+       ]
+      },
+      "LOC": {
+       "count": 3,
+       "of": 989,
+       "value": 0.003,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      }
+     }
+    },
+    "ALLOW+DEFER": {
+     "tests": {
+      "count": 35,
+      "of": 1323,
+      "value": 0.0265,
+      "ci95": [
+       0.0177,
+       0.0357
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 19,
+       "value": 0.0526,
+       "ci95": [
+        0.0,
+        0.1818
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 25,
+       "of": 920,
+       "value": 0.0272,
+       "ci95": [
+        0.0175,
+        0.0382
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 100,
+       "value": 0.01,
+       "ci95": [
+        0.0,
+        0.0328
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 13,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 8,
+       "of": 271,
+       "value": 0.0295,
+       "ci95": [
+        0.0073,
+        0.0548
+       ]
+      }
+     },
+     "mentions": {
+      "count": 37,
+      "of": 5173,
+      "value": 0.0072,
+      "ci95": [
+       0.0048,
+       0.0097
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 22,
+       "of": 1805,
+       "value": 0.0122,
+       "ci95": [
+        0.0072,
+        0.0178
+       ]
+      },
+      "ORG": {
+       "count": 9,
+       "of": 1254,
+       "value": 0.0072,
+       "ci95": [
+        0.0019,
+        0.014
+       ]
+      },
+      "LOC": {
+       "count": 6,
+       "of": 2114,
+       "value": 0.0028,
+       "ci95": [
+        0.0006,
+        0.0054
+       ]
+      }
+     }
+    },
+    "B": {
+     "tests": {
+      "count": 134,
+      "of": 4440,
+      "value": 0.0302,
+      "ci95": [
+       0.0238,
+       0.0368
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 23,
+       "value": 0.0435,
+       "ci95": [
+        0.0,
+        0.15
+       ]
+      },
+      "argument_group_move": {
+       "count": 119,
+       "of": 3748,
+       "value": 0.0318,
+       "ci95": [
+        0.0247,
+        0.039
+       ]
+      },
+      "place_group_move": {
+       "count": 3,
+       "of": 191,
+       "value": 0.0157,
+       "ci95": [
+        0.0,
+        0.0421
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 22,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "time_group_move": {
+       "count": 11,
+       "of": 456,
+       "value": 0.0241,
+       "ci95": [
+        0.0081,
+        0.0429
+       ]
+      }
+     },
+     "mentions": {
+      "count": 149,
+      "of": 17670,
+      "value": 0.0084,
+      "ci95": [
+       0.0065,
+       0.0106
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 83,
+       "of": 6100,
+       "value": 0.0136,
+       "ci95": [
+        0.0101,
+        0.0171
+       ]
+      },
+      "ORG": {
+       "count": 49,
+       "of": 4923,
+       "value": 0.01,
+       "ci95": [
+        0.0063,
+        0.0145
+       ]
+      },
+      "LOC": {
+       "count": 17,
+       "of": 6647,
+       "value": 0.0026,
+       "ci95": [
+        0.0011,
+        0.0042
+       ]
+      }
+     }
+    }
+   }
+  },
+  "wikineural_mbert": {
+   "soft": {
+    "ALLOW": {
+     "tests": {
+      "count": 32,
+      "of": 671,
+      "value": 0.0477,
+      "ci95": [
+       0.0302,
+       0.0664
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 1,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 24,
+       "of": 400,
+       "value": 0.06,
+       "ci95": [
+        0.0372,
+        0.0842
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 65,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 4,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 8,
+       "of": 201,
+       "value": 0.0398,
+       "ci95": [
+        0.0091,
+        0.0769
+       ]
+      }
+     },
+     "mentions": {
+      "count": 33,
+      "of": 2846,
+      "value": 0.0116,
+      "ci95": [
+       0.0072,
+       0.0164
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 18,
+       "of": 944,
+       "value": 0.0191,
+       "ci95": [
+        0.0095,
+        0.0293
+       ]
+      },
+      "ORG": {
+       "count": 7,
+       "of": 791,
+       "value": 0.0088,
+       "ci95": [
+        0.0025,
+        0.0169
+       ]
+      },
+      "LOC": {
+       "count": 8,
+       "of": 1111,
+       "value": 0.0072,
+       "ci95": [
+        0.0025,
+        0.0135
+       ]
+      }
+     }
+    },
+    "DEFER": {
+     "tests": {
+      "count": 25,
+      "of": 643,
+      "value": 0.0389,
+      "ci95": [
+       0.0238,
+       0.0563
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 2,
+       "of": 19,
+       "value": 0.1053,
+       "ci95": [
+        0.0,
+        0.2778
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 19,
+       "of": 511,
+       "value": 0.0372,
+       "ci95": [
+        0.0221,
+        0.0537
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 34,
+       "value": 0.0294,
+       "ci95": [
+        0.0,
+        0.0981
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 9,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 3,
+       "of": 70,
+       "value": 0.0429,
+       "ci95": [
+        0.0,
+        0.115
+       ]
+      }
+     },
+     "mentions": {
+      "count": 25,
+      "of": 2638,
+      "value": 0.0095,
+      "ci95": [
+       0.0058,
+       0.0136
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 4,
+       "of": 903,
+       "value": 0.0044,
+       "ci95": [
+        0.001,
+        0.0091
+       ]
+      },
+      "ORG": {
+       "count": 9,
+       "of": 719,
+       "value": 0.0125,
+       "ci95": [
+        0.0056,
+        0.0205
+       ]
+      },
+      "LOC": {
+       "count": 12,
+       "of": 1016,
+       "value": 0.0118,
+       "ci95": [
+        0.0044,
+        0.0215
+       ]
+      }
+     }
+    },
+    "ALLOW+DEFER": {
+     "tests": {
+      "count": 57,
+      "of": 1314,
+      "value": 0.0434,
+      "ci95": [
+       0.0308,
+       0.0562
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 2,
+       "of": 20,
+       "value": 0.1,
+       "ci95": [
+        0.0,
+        0.2667
+       ]
+      },
+      "argument_group_move": {
+       "count": 43,
+       "of": 911,
+       "value": 0.0472,
+       "ci95": [
+        0.0333,
+        0.0614
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 99,
+       "value": 0.0101,
+       "ci95": [
+        0.0,
+        0.0331
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 13,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 11,
+       "of": 271,
+       "value": 0.0406,
+       "ci95": [
+        0.0109,
+        0.0764
+       ]
+      }
+     },
+     "mentions": {
+      "count": 58,
+      "of": 5484,
+      "value": 0.0106,
+      "ci95": [
+       0.0075,
+       0.0139
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 22,
+       "of": 1847,
+       "value": 0.0119,
+       "ci95": [
+        0.0062,
+        0.0176
+       ]
+      },
+      "ORG": {
+       "count": 16,
+       "of": 1510,
+       "value": 0.0106,
+       "ci95": [
+        0.0058,
+        0.0163
+       ]
+      },
+      "LOC": {
+       "count": 20,
+       "of": 2127,
+       "value": 0.0094,
+       "ci95": [
+        0.0047,
+        0.0153
+       ]
+      }
+     }
+    },
+    "B": {
+     "tests": {
+      "count": 205,
+      "of": 4419,
+      "value": 0.0464,
+      "ci95": [
+       0.0367,
+       0.0571
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 2,
+       "of": 24,
+       "value": 0.0833,
+       "ci95": [
+        0.0,
+        0.2174
+       ]
+      },
+      "argument_group_move": {
+       "count": 179,
+       "of": 3727,
+       "value": 0.048,
+       "ci95": [
+        0.0378,
+        0.0594
+       ]
+      },
+      "place_group_move": {
+       "count": 8,
+       "of": 190,
+       "value": 0.0421,
+       "ci95": [
+        0.0062,
+        0.0938
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 22,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "time_group_move": {
+       "count": 16,
+       "of": 456,
+       "value": 0.0351,
+       "ci95": [
+        0.0118,
+        0.0624
+       ]
+      }
+     },
+     "mentions": {
+      "count": 217,
+      "of": 18595,
+      "value": 0.0117,
+      "ci95": [
+       0.0091,
+       0.0145
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 56,
+       "of": 6304,
+       "value": 0.0089,
+       "ci95": [
+        0.0057,
+        0.0122
+       ]
+      },
+      "ORG": {
+       "count": 103,
+       "of": 5595,
+       "value": 0.0184,
+       "ci95": [
+        0.0135,
+        0.0239
+       ]
+      },
+      "LOC": {
+       "count": 58,
+       "of": 6696,
+       "value": 0.0087,
+       "ci95": [
+        0.0048,
+        0.0137
+       ]
+      }
+     }
+    }
+   },
+   "strict": {
+    "ALLOW": {
+     "tests": {
+      "count": 37,
+      "of": 657,
+      "value": 0.0563,
+      "ci95": [
+       0.0374,
+       0.076
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 1,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 30,
+       "of": 393,
+       "value": 0.0763,
+       "ci95": [
+        0.0513,
+        0.103
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 65,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 4,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 7,
+       "of": 194,
+       "value": 0.0361,
+       "ci95": [
+        0.0065,
+        0.0698
+       ]
+      }
+     },
+     "mentions": {
+      "count": 42,
+      "of": 2515,
+      "value": 0.0167,
+      "ci95": [
+       0.0109,
+       0.0233
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 25,
+       "of": 911,
+       "value": 0.0274,
+       "ci95": [
+        0.0145,
+        0.0418
+       ]
+      },
+      "ORG": {
+       "count": 8,
+       "of": 552,
+       "value": 0.0145,
+       "ci95": [
+        0.0058,
+        0.025
+       ]
+      },
+      "LOC": {
+       "count": 9,
+       "of": 1052,
+       "value": 0.0086,
+       "ci95": [
+        0.0033,
+        0.0155
+       ]
+      }
+     }
+    },
+    "DEFER": {
+     "tests": {
+      "count": 26,
+      "of": 626,
+      "value": 0.0415,
+      "ci95": [
+       0.0254,
+       0.0593
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 17,
+       "value": 0.0588,
+       "ci95": [
+        0.0,
+        0.2
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 19,
+       "of": 497,
+       "value": 0.0382,
+       "ci95": [
+        0.0224,
+        0.0548
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 34,
+       "value": 0.0294,
+       "ci95": [
+        0.0,
+        0.0981
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 8,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 5,
+       "of": 70,
+       "value": 0.0714,
+       "ci95": [
+        0.0132,
+        0.1525
+       ]
+      }
+     },
+     "mentions": {
+      "count": 28,
+      "of": 2311,
+      "value": 0.0121,
+      "ci95": [
+       0.0073,
+       0.0174
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 8,
+       "of": 870,
+       "value": 0.0092,
+       "ci95": [
+        0.0016,
+        0.0173
+       ]
+      },
+      "ORG": {
+       "count": 7,
+       "of": 517,
+       "value": 0.0135,
+       "ci95": [
+        0.005,
+        0.0231
+       ]
+      },
+      "LOC": {
+       "count": 13,
+       "of": 924,
+       "value": 0.0141,
+       "ci95": [
+        0.0057,
+        0.025
+       ]
+      }
+     }
+    },
+    "ALLOW+DEFER": {
+     "tests": {
+      "count": 63,
+      "of": 1283,
+      "value": 0.0491,
+      "ci95": [
+       0.0349,
+       0.0633
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 18,
+       "value": 0.0556,
+       "ci95": [
+        0.0,
+        0.2
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 49,
+       "of": 890,
+       "value": 0.0551,
+       "ci95": [
+        0.0394,
+        0.0707
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 99,
+       "value": 0.0101,
+       "ci95": [
+        0.0,
+        0.0331
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 12,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 12,
+       "of": 264,
+       "value": 0.0455,
+       "ci95": [
+        0.0145,
+        0.0816
+       ]
+      }
+     },
+     "mentions": {
+      "count": 70,
+      "of": 4826,
+      "value": 0.0145,
+      "ci95": [
+       0.0102,
+       0.0191
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 33,
+       "of": 1781,
+       "value": 0.0185,
+       "ci95": [
+        0.0101,
+        0.0272
+       ]
+      },
+      "ORG": {
+       "count": 15,
+       "of": 1069,
+       "value": 0.014,
+       "ci95": [
+        0.0074,
+        0.0216
+       ]
+      },
+      "LOC": {
+       "count": 22,
+       "of": 1976,
+       "value": 0.0111,
+       "ci95": [
+        0.0059,
+        0.0177
+       ]
+      }
+     }
+    },
+    "B": {
+     "tests": {
+      "count": 233,
+      "of": 4281,
+      "value": 0.0544,
+      "ci95": [
+       0.0434,
+       0.067
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 22,
+       "value": 0.0455,
+       "ci95": [
+        0.0,
+        0.1538
+       ]
+      },
+      "argument_group_move": {
+       "count": 208,
+       "of": 3612,
+       "value": 0.0576,
+       "ci95": [
+        0.0456,
+        0.0711
+       ]
+      },
+      "place_group_move": {
+       "count": 7,
+       "of": 187,
+       "value": 0.0374,
+       "ci95": [
+        0.0051,
+        0.0881
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 21,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "time_group_move": {
+       "count": 17,
+       "of": 439,
+       "value": 0.0387,
+       "ci95": [
+        0.0145,
+        0.0665
+       ]
+      }
+     },
+     "mentions": {
+      "count": 266,
+      "of": 16406,
+      "value": 0.0162,
+      "ci95": [
+       0.0127,
+       0.0203
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 95,
+       "of": 6073,
+       "value": 0.0156,
+       "ci95": [
+        0.0111,
+        0.0203
+       ]
+      },
+      "ORG": {
+       "count": 107,
+       "of": 4067,
+       "value": 0.0263,
+       "ci95": [
+        0.0186,
+        0.0349
+       ]
+      },
+      "LOC": {
+       "count": 64,
+       "of": 6266,
+       "value": 0.0102,
+       "ci95": [
+        0.0059,
+        0.016
+       ]
+      }
+     }
+    }
+   }
+  },
+  "xlmr_large_wikiann": {
+   "soft": {
+    "ALLOW": {
+     "tests": {
+      "count": 33,
+      "of": 667,
+      "value": 0.0495,
+      "ci95": [
+       0.0315,
+       0.0692
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 1,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 23,
+       "of": 400,
+       "value": 0.0575,
+       "ci95": [
+        0.0342,
+        0.0836
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 61,
+       "value": 0.0164,
+       "ci95": [
+        0.0,
+        0.0566
+       ]
+      },
+      "source_group_move": {
+       "count": 1,
+       "of": 4,
+       "value": 0.25,
+       "ci95": [
+        0.0,
+        1.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 8,
+       "of": 201,
+       "value": 0.0398,
+       "ci95": [
+        0.0097,
+        0.0778
+       ]
+      }
+     },
+     "mentions": {
+      "count": 36,
+      "of": 2248,
+      "value": 0.016,
+      "ci95": [
+       0.0101,
+       0.023
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 9,
+       "of": 635,
+       "value": 0.0142,
+       "ci95": [
+        0.0041,
+        0.0265
+       ]
+      },
+      "ORG": {
+       "count": 11,
+       "of": 665,
+       "value": 0.0165,
+       "ci95": [
+        0.0051,
+        0.0328
+       ]
+      },
+      "LOC": {
+       "count": 16,
+       "of": 948,
+       "value": 0.0169,
+       "ci95": [
+        0.0082,
+        0.0278
+       ]
+      }
+     }
+    },
+    "DEFER": {
+     "tests": {
+      "count": 21,
+      "of": 649,
+      "value": 0.0324,
+      "ci95": [
+       0.0171,
+       0.0499
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 20,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "argument_group_move": {
+       "count": 17,
+       "of": 520,
+       "value": 0.0327,
+       "ci95": [
+        0.0174,
+        0.0502
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 32,
+       "value": 0.0312,
+       "ci95": [
+        0.0,
+        0.1
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 9,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 3,
+       "of": 68,
+       "value": 0.0441,
+       "ci95": [
+        0.0,
+        0.1184
+       ]
+      }
+     },
+     "mentions": {
+      "count": 23,
+      "of": 2059,
+      "value": 0.0112,
+      "ci95": [
+       0.0058,
+       0.0169
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 6,
+       "of": 631,
+       "value": 0.0095,
+       "ci95": [
+        0.0019,
+        0.0183
+       ]
+      },
+      "ORG": {
+       "count": 9,
+       "of": 599,
+       "value": 0.015,
+       "ci95": [
+        0.0047,
+        0.0291
+       ]
+      },
+      "LOC": {
+       "count": 8,
+       "of": 829,
+       "value": 0.0097,
+       "ci95": [
+        0.0013,
+        0.0187
+       ]
+      }
+     }
+    },
+    "ALLOW+DEFER": {
+     "tests": {
+      "count": 54,
+      "of": 1316,
+      "value": 0.041,
+      "ci95": [
+       0.0287,
+       0.0544
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 21,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "argument_group_move": {
+       "count": 40,
+       "of": 920,
+       "value": 0.0435,
+       "ci95": [
+        0.0295,
+        0.0583
+       ]
+      },
+      "place_group_move": {
+       "count": 2,
+       "of": 93,
+       "value": 0.0215,
+       "ci95": [
+        0.0,
+        0.0513
+       ]
+      },
+      "source_group_move": {
+       "count": 1,
+       "of": 13,
+       "value": 0.0769,
+       "ci95": [
+        0.0,
+        0.2727
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 11,
+       "of": 269,
+       "value": 0.0409,
+       "ci95": [
+        0.014,
+        0.0735
+       ]
+      }
+     },
+     "mentions": {
+      "count": 59,
+      "of": 4307,
+      "value": 0.0137,
+      "ci95": [
+       0.0095,
+       0.0183
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 15,
+       "of": 1266,
+       "value": 0.0118,
+       "ci95": [
+        0.0056,
+        0.0185
+       ]
+      },
+      "ORG": {
+       "count": 20,
+       "of": 1264,
+       "value": 0.0158,
+       "ci95": [
+        0.0067,
+        0.0273
+       ]
+      },
+      "LOC": {
+       "count": 24,
+       "of": 1777,
+       "value": 0.0135,
+       "ci95": [
+        0.0067,
+        0.0211
+       ]
+      }
+     }
+    },
+    "B": {
+     "tests": {
+      "count": 323,
+      "of": 4425,
+      "value": 0.073,
+      "ci95": [
+       0.0585,
+       0.0892
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 26,
+       "value": 0.0385,
+       "ci95": [
+        0.0,
+        0.1364
+       ]
+      },
+      "argument_group_move": {
+       "count": 294,
+       "of": 3728,
+       "value": 0.0789,
+       "ci95": [
+        0.0638,
+        0.0953
+       ]
+      },
+      "place_group_move": {
+       "count": 5,
+       "of": 185,
+       "value": 0.027,
+       "ci95": [
+        0.0063,
+        0.05
+       ]
+      },
+      "source_group_move": {
+       "count": 2,
+       "of": 22,
+       "value": 0.0909,
+       "ci95": [
+        0.0,
+        0.2143
+       ]
+      },
+      "time_group_move": {
+       "count": 21,
+       "of": 464,
+       "value": 0.0453,
+       "ci95": [
+        0.0202,
+        0.0753
+       ]
+      }
+     },
+     "mentions": {
+      "count": 356,
+      "of": 14221,
+      "value": 0.025,
+      "ci95": [
+       0.0208,
+       0.0295
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 60,
+       "of": 4319,
+       "value": 0.0139,
+       "ci95": [
+        0.0077,
+        0.0201
+       ]
+      },
+      "ORG": {
+       "count": 187,
+       "of": 4471,
+       "value": 0.0418,
+       "ci95": [
+        0.0314,
+        0.0531
+       ]
+      },
+      "LOC": {
+       "count": 109,
+       "of": 5431,
+       "value": 0.0201,
+       "ci95": [
+        0.0132,
+        0.027
+       ]
+      }
+     }
+    }
+   },
+   "strict": {
+    "ALLOW": {
+     "tests": {
+      "count": 34,
+      "of": 651,
+      "value": 0.0522,
+      "ci95": [
+       0.0321,
+       0.0749
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 1,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 23,
+       "of": 393,
+       "value": 0.0585,
+       "ci95": [
+        0.0325,
+        0.0878
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 61,
+       "value": 0.0164,
+       "ci95": [
+        0.0,
+        0.0566
+       ]
+      },
+      "source_group_move": {
+       "count": 1,
+       "of": 4,
+       "value": 0.25,
+       "ci95": [
+        0.0,
+        1.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 9,
+       "of": 192,
+       "value": 0.0469,
+       "ci95": [
+        0.0131,
+        0.087
+       ]
+      }
+     },
+     "mentions": {
+      "count": 37,
+      "of": 1968,
+      "value": 0.0188,
+      "ci95": [
+       0.0116,
+       0.0274
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 10,
+       "of": 622,
+       "value": 0.0161,
+       "ci95": [
+        0.0055,
+        0.0295
+       ]
+      },
+      "ORG": {
+       "count": 12,
+       "of": 455,
+       "value": 0.0264,
+       "ci95": [
+        0.0082,
+        0.0504
+       ]
+      },
+      "LOC": {
+       "count": 15,
+       "of": 891,
+       "value": 0.0168,
+       "ci95": [
+        0.0079,
+        0.0285
+       ]
+      }
+     }
+    },
+    "DEFER": {
+     "tests": {
+      "count": 18,
+      "of": 631,
+      "value": 0.0285,
+      "ci95": [
+       0.0134,
+       0.0463
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 19,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 14,
+       "of": 504,
+       "value": 0.0278,
+       "ci95": [
+        0.0125,
+        0.0459
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 32,
+       "value": 0.0312,
+       "ci95": [
+        0.0,
+        0.1
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 9,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 3,
+       "of": 67,
+       "value": 0.0448,
+       "ci95": [
+        0.0,
+        0.1205
+       ]
+      }
+     },
+     "mentions": {
+      "count": 20,
+      "of": 1815,
+      "value": 0.011,
+      "ci95": [
+       0.0052,
+       0.0175
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 4,
+       "of": 616,
+       "value": 0.0065,
+       "ci95": [
+        0.0,
+        0.0149
+       ]
+      },
+      "ORG": {
+       "count": 7,
+       "of": 440,
+       "value": 0.0159,
+       "ci95": [
+        0.0026,
+        0.0339
+       ]
+      },
+      "LOC": {
+       "count": 9,
+       "of": 759,
+       "value": 0.0119,
+       "ci95": [
+        0.0019,
+        0.0217
+       ]
+      }
+     }
+    },
+    "ALLOW+DEFER": {
+     "tests": {
+      "count": 52,
+      "of": 1282,
+      "value": 0.0406,
+      "ci95": [
+       0.0275,
+       0.0547
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 20,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "argument_group_move": {
+       "count": 37,
+       "of": 897,
+       "value": 0.0412,
+       "ci95": [
+        0.0265,
+        0.0573
+       ]
+      },
+      "place_group_move": {
+       "count": 2,
+       "of": 93,
+       "value": 0.0215,
+       "ci95": [
+        0.0,
+        0.0513
+       ]
+      },
+      "source_group_move": {
+       "count": 1,
+       "of": 13,
+       "value": 0.0769,
+       "ci95": [
+        0.0,
+        0.2727
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 12,
+       "of": 259,
+       "value": 0.0463,
+       "ci95": [
+        0.0175,
+        0.0808
+       ]
+      }
+     },
+     "mentions": {
+      "count": 57,
+      "of": 3783,
+      "value": 0.0151,
+      "ci95": [
+       0.0103,
+       0.0202
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 14,
+       "of": 1238,
+       "value": 0.0113,
+       "ci95": [
+        0.0053,
+        0.018
+       ]
+      },
+      "ORG": {
+       "count": 19,
+       "of": 895,
+       "value": 0.0212,
+       "ci95": [
+        0.0086,
+        0.0367
+       ]
+      },
+      "LOC": {
+       "count": 24,
+       "of": 1650,
+       "value": 0.0145,
+       "ci95": [
+        0.0073,
+        0.0226
+       ]
+      }
+     }
+    },
+    "B": {
+     "tests": {
+      "count": 307,
+      "of": 4282,
+      "value": 0.0717,
+      "ci95": [
+       0.0566,
+       0.0886
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 25,
+       "value": 0.04,
+       "ci95": [
+        0.0,
+        0.1429
+       ]
+      },
+      "argument_group_move": {
+       "count": 277,
+       "of": 3610,
+       "value": 0.0767,
+       "ci95": [
+        0.061,
+        0.0942
+       ]
+      },
+      "place_group_move": {
+       "count": 4,
+       "of": 185,
+       "value": 0.0216,
+       "ci95": [
+        0.005,
+        0.0435
+       ]
+      },
+      "source_group_move": {
+       "count": 2,
+       "of": 22,
+       "value": 0.0909,
+       "ci95": [
+        0.0,
+        0.2143
+       ]
+      },
+      "time_group_move": {
+       "count": 23,
+       "of": 440,
+       "value": 0.0523,
+       "ci95": [
+        0.0256,
+        0.0842
+       ]
+      }
+     },
+     "mentions": {
+      "count": 339,
+      "of": 12510,
+      "value": 0.0271,
+      "ci95": [
+       0.0221,
+       0.0322
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 64,
+       "of": 4217,
+       "value": 0.0152,
+       "ci95": [
+        0.0094,
+        0.0211
+       ]
+      },
+      "ORG": {
+       "count": 164,
+       "of": 3257,
+       "value": 0.0504,
+       "ci95": [
+        0.0361,
+        0.0646
+       ]
+      },
+      "LOC": {
+       "count": 111,
+       "of": 5036,
+       "value": 0.022,
+       "ci95": [
+        0.0148,
+        0.0293
+       ]
+      }
+     }
+    }
+   }
+  },
+  "rubert_collection3": {
+   "soft": {
+    "ALLOW": {
+     "tests": {
+      "count": 9,
+      "of": 679,
+      "value": 0.0133,
+      "ci95": [
+       0.005,
+       0.0233
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 2,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 6,
+       "of": 408,
+       "value": 0.0147,
+       "ci95": [
+        0.0048,
+        0.0266
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 66,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 4,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 3,
+       "of": 199,
+       "value": 0.0151,
+       "ci95": [
+        0.0,
+        0.0427
+       ]
+      }
+     },
+     "mentions": {
+      "count": 9,
+      "of": 2971,
+      "value": 0.003,
+      "ci95": [
+       0.0012,
+       0.0053
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 2,
+       "of": 941,
+       "value": 0.0021,
+       "ci95": [
+        0.0,
+        0.0053
+       ]
+      },
+      "ORG": {
+       "count": 5,
+       "of": 885,
+       "value": 0.0056,
+       "ci95": [
+        0.001,
+        0.0126
+       ]
+      },
+      "LOC": {
+       "count": 2,
+       "of": 1145,
+       "value": 0.0017,
+       "ci95": [
+        0.0,
+        0.0048
+       ]
+      }
+     }
+    },
+    "DEFER": {
+     "tests": {
+      "count": 9,
+      "of": 646,
+      "value": 0.0139,
+      "ci95": [
+       0.0054,
+       0.0228
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 17,
+       "value": 0.0588,
+       "ci95": [
+        0.0,
+        0.2
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 8,
+       "of": 515,
+       "value": 0.0155,
+       "ci95": [
+        0.0056,
+        0.0264
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 34,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 9,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 0,
+       "of": 71,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "mentions": {
+      "count": 10,
+      "of": 2726,
+      "value": 0.0037,
+      "ci95": [
+       0.0014,
+       0.0063
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 2,
+       "of": 887,
+       "value": 0.0023,
+       "ci95": [
+        0.0,
+        0.0053
+       ]
+      },
+      "ORG": {
+       "count": 4,
+       "of": 810,
+       "value": 0.0049,
+       "ci95": [
+        0.0,
+        0.0118
+       ]
+      },
+      "LOC": {
+       "count": 4,
+       "of": 1029,
+       "value": 0.0039,
+       "ci95": [
+        0.0009,
+        0.0076
+       ]
+      }
+     }
+    },
+    "ALLOW+DEFER": {
+     "tests": {
+      "count": 18,
+      "of": 1325,
+      "value": 0.0136,
+      "ci95": [
+       0.0076,
+       0.02
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 19,
+       "value": 0.0526,
+       "ci95": [
+        0.0,
+        0.1818
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 14,
+       "of": 923,
+       "value": 0.0152,
+       "ci95": [
+        0.0078,
+        0.023
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 100,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 13,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 3,
+       "of": 270,
+       "value": 0.0111,
+       "ci95": [
+        0.0,
+        0.0314
+       ]
+      }
+     },
+     "mentions": {
+      "count": 19,
+      "of": 5697,
+      "value": 0.0033,
+      "ci95": [
+       0.0019,
+       0.005
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 4,
+       "of": 1828,
+       "value": 0.0022,
+       "ci95": [
+        0.0,
+        0.0048
+       ]
+      },
+      "ORG": {
+       "count": 9,
+       "of": 1695,
+       "value": 0.0053,
+       "ci95": [
+        0.0018,
+        0.01
+       ]
+      },
+      "LOC": {
+       "count": 6,
+       "of": 2174,
+       "value": 0.0028,
+       "ci95": [
+        0.0009,
+        0.0049
+       ]
+      }
+     }
+    },
+    "B": {
+     "tests": {
+      "count": 91,
+      "of": 4450,
+      "value": 0.0204,
+      "ci95": [
+       0.0135,
+       0.0288
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 1,
+       "of": 23,
+       "value": 0.0435,
+       "ci95": [
+        0.0,
+        0.15
+       ]
+      },
+      "argument_group_move": {
+       "count": 85,
+       "of": 3755,
+       "value": 0.0226,
+       "ci95": [
+        0.0149,
+        0.0321
+       ]
+      },
+      "place_group_move": {
+       "count": 1,
+       "of": 191,
+       "value": 0.0052,
+       "ci95": [
+        0.0,
+        0.0179
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 22,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "time_group_move": {
+       "count": 4,
+       "of": 459,
+       "value": 0.0087,
+       "ci95": [
+        0.0,
+        0.0257
+       ]
+      }
+     },
+     "mentions": {
+      "count": 93,
+      "of": 19549,
+      "value": 0.0048,
+      "ci95": [
+       0.0031,
+       0.0069
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 27,
+       "of": 6246,
+       "value": 0.0043,
+       "ci95": [
+        0.0014,
+        0.0088
+       ]
+      },
+      "ORG": {
+       "count": 43,
+       "of": 6532,
+       "value": 0.0066,
+       "ci95": [
+        0.0036,
+        0.0104
+       ]
+      },
+      "LOC": {
+       "count": 23,
+       "of": 6771,
+       "value": 0.0034,
+       "ci95": [
+        0.0019,
+        0.0051
+       ]
+      }
+     }
+    }
+   },
+   "strict": {
+    "ALLOW": {
+     "tests": {
+      "count": 10,
+      "of": 673,
+      "value": 0.0149,
+      "ci95": [
+       0.0064,
+       0.0242
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 0,
+       "of": 2,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 9,
+       "of": 404,
+       "value": 0.0223,
+       "ci95": [
+        0.0089,
+        0.037
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 66,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 4,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 1,
+       "of": 197,
+       "value": 0.0051,
+       "ci95": [
+        0.0,
+        0.0179
+       ]
+      }
+     },
+     "mentions": {
+      "count": 11,
+      "of": 2615,
+      "value": 0.0042,
+      "ci95": [
+       0.0018,
+       0.007
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 5,
+       "of": 928,
+       "value": 0.0054,
+       "ci95": [
+        0.0011,
+        0.0104
+       ]
+      },
+      "ORG": {
+       "count": 4,
+       "of": 598,
+       "value": 0.0067,
+       "ci95": [
+        0.0,
+        0.0158
+       ]
+      },
+      "LOC": {
+       "count": 2,
+       "of": 1089,
+       "value": 0.0018,
+       "ci95": [
+        0.0,
+        0.0051
+       ]
+      }
+     }
+    },
+    "DEFER": {
+     "tests": {
+      "count": 13,
+      "of": 639,
+      "value": 0.0203,
+      "ci95": [
+       0.0088,
+       0.0317
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 2,
+       "of": 17,
+       "value": 0.1176,
+       "ci95": [
+        0.0,
+        0.3077
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 11,
+       "of": 508,
+       "value": 0.0217,
+       "ci95": [
+        0.0088,
+        0.0344
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 34,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 9,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 0,
+       "of": 71,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "mentions": {
+      "count": 16,
+      "of": 2393,
+      "value": 0.0067,
+      "ci95": [
+       0.0027,
+       0.0108
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 8,
+       "of": 876,
+       "value": 0.0091,
+       "ci95": [
+        0.0022,
+        0.0161
+       ]
+      },
+      "ORG": {
+       "count": 4,
+       "of": 571,
+       "value": 0.007,
+       "ci95": [
+        0.0,
+        0.0168
+       ]
+      },
+      "LOC": {
+       "count": 4,
+       "of": 946,
+       "value": 0.0042,
+       "ci95": [
+        0.001,
+        0.0083
+       ]
+      }
+     }
+    },
+    "ALLOW+DEFER": {
+     "tests": {
+      "count": 23,
+      "of": 1312,
+      "value": 0.0175,
+      "ci95": [
+       0.01,
+       0.0254
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 2,
+       "of": 19,
+       "value": 0.1053,
+       "ci95": [
+        0.0,
+        0.2778
+       ],
+       "low_data": true
+      },
+      "argument_group_move": {
+       "count": 20,
+       "of": 912,
+       "value": 0.0219,
+       "ci95": [
+        0.0118,
+        0.0325
+       ]
+      },
+      "place_group_move": {
+       "count": 0,
+       "of": 100,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 13,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "low_data": true
+      },
+      "time_group_move": {
+       "count": 1,
+       "of": 268,
+       "value": 0.0037,
+       "ci95": [
+        0.0,
+        0.013
+       ]
+      }
+     },
+     "mentions": {
+      "count": 27,
+      "of": 5008,
+      "value": 0.0054,
+      "ci95": [
+       0.003,
+       0.0079
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 13,
+       "of": 1804,
+       "value": 0.0072,
+       "ci95": [
+        0.0022,
+        0.012
+       ]
+      },
+      "ORG": {
+       "count": 8,
+       "of": 1169,
+       "value": 0.0068,
+       "ci95": [
+        0.0019,
+        0.0133
+       ]
+      },
+      "LOC": {
+       "count": 6,
+       "of": 2035,
+       "value": 0.0029,
+       "ci95": [
+        0.001,
+        0.0052
+       ]
+      }
+     }
+    },
+    "B": {
+     "tests": {
+      "count": 131,
+      "of": 4367,
+      "value": 0.03,
+      "ci95": [
+       0.0225,
+       0.0386
+      ]
+     },
+     "tests_by_family": {
+      "adverbial_clause_swap": {
+       "count": 2,
+       "of": 23,
+       "value": 0.087,
+       "ci95": [
+        0.0,
+        0.2273
+       ]
+      },
+      "argument_group_move": {
+       "count": 121,
+       "of": 3683,
+       "value": 0.0329,
+       "ci95": [
+        0.0243,
+        0.043
+       ]
+      },
+      "place_group_move": {
+       "count": 6,
+       "of": 189,
+       "value": 0.0317,
+       "ci95": [
+        0.0,
+        0.0843
+       ]
+      },
+      "source_group_move": {
+       "count": 0,
+       "of": 22,
+       "value": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "time_group_move": {
+       "count": 2,
+       "of": 450,
+       "value": 0.0044,
+       "ci95": [
+        0.0,
+        0.0117
+       ]
+      }
+     },
+     "mentions": {
+      "count": 158,
+      "of": 17188,
+      "value": 0.0092,
+      "ci95": [
+       0.0068,
+       0.012
+      ]
+     },
+     "mentions_by_type": {
+      "PER": {
+       "count": 66,
+       "of": 6158,
+       "value": 0.0107,
+       "ci95": [
+        0.0062,
+        0.016
+       ]
+      },
+      "ORG": {
+       "count": 68,
+       "of": 4665,
+       "value": 0.0146,
+       "ci95": [
+        0.0097,
+        0.0207
+       ]
+      },
+      "LOC": {
+       "count": 24,
+       "of": 6365,
+       "value": 0.0038,
+       "ci95": [
+        0.0021,
+        0.0057
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}
