@@ -72,6 +72,10 @@ COMMANDS = {
     ".cache/ner_models/": "python scripts/ner_eval.py models --download (the NER models of research/NER.md §3 at "
                           "their pinned versions, SHA-256 of the files in outputs/ner/models/)",
     "outputs/ner/cache/": "python scripts/ner_eval.py runs (the prediction cache of the NER models)",
+    "outputs/ner/dev/suites/": "python scripts/ner_eval.py suites --part dev (the single-step tests of dev; hash in "
+                               "outputs/ner/dev/suites/suite.json)",
+    "outputs/ner/dev/runs/": "python scripts/ner_eval.py runs --part dev (the records of the runs on dev; hashes in "
+                             "run.json; GPU)",
 }
 
 

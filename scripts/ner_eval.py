@@ -248,6 +248,136 @@ def check_dev(names=None, device=None):
     return result
 
 
+PROTOCOL = "research/ner_protocol.md"
+
+
+def require_protocol(part):
+    """The evaluation part is counted only after the protocol is committed (PLAN_NER.md, rule 3)."""
+    if part != "eval":
+        return
+    import subprocess
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", PROTOCOL], capture_output=True)
+    changed = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", PROTOCOL], capture_output=True,
+                             text=True).stdout.strip()
+    if tracked.returncode or changed:
+        raise SystemExit(f"eval: {PROTOCOL} must be committed before any run on the evaluation part (rule 3)")
+
+
+def part_rows(part):
+    return [json.loads(line) for line in (DATA / f"{part}.jsonl").read_text(encoding="utf8").splitlines()]
+
+
+def build_suites(part, parse=None):
+    """задачи 4 и 6: single-step tests of the windows of a part -> outputs/ner/<part>/suites/ (suite.jsonl outside git,
+    suite.json with its SHA-256 and the counts)."""
+    from nir_ner import suites
+    require_protocol(part)
+    if parse is None:
+        from nir3 import moves
+        parse = moves.parser()
+    rows = part_rows(part)
+    tests, summary = suites.build(rows, parse)
+    directory = OUTPUT / part / "suites"
+    directory.mkdir(parents=True, exist_ok=True)
+    write_atomic(directory / "suite.jsonl", suites.jsonl(tests))
+    document = {"schema": "ner_suite", "part": part, "definitions": "research/NER.md §4.5",
+                "generator": "nir3/moves.py, configuration S2 (profile P-base), every sentence of a window",
+                "input": {"path": f"outputs/ner/data/{part}.jsonl", "sha256": digest((DATA / f"{part}.jsonl").read_bytes())},
+                "code_sha256": {p: digest((ROOT / p).read_bytes()) for p in (
+                    "nir_ner/suites.py", "nir_ner/data.py", "nir3/moves.py", "scripts/check_qa_export.py",
+                    "scripts/check_word_integrity.py")},
+                "suite": {"path": f"outputs/ner/{part}/suites/suite.jsonl",
+                          "sha256": digest((directory / "suite.jsonl").read_bytes()), "tests": len(tests)},
+                **summary}
+    write_atomic(directory / "suite.json", json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+    return document
+
+
+def run_models(part, names=None, device=None, cache_dir=None):
+    """задачи 4 и 6: the models on the windows and the tests of a part -> outputs/ner/<part>/runs/<model>/ (records.jsonl
+    outside git, run.json), then outputs/ner/<part>/counts.json from every complete run."""
+    from nir_ner import models, oracle, runner, suites
+    require_protocol(part)
+    windows = part_rows(part)
+    suite_dir = OUTPUT / part / "suites"
+    recorded = json.loads((suite_dir / "suite.json").read_text(encoding="utf8"))
+    if digest((suite_dir / "suite.jsonl").read_bytes()) != recorded["suite"]["sha256"]:
+        raise SystemExit(f"{part}: suite.jsonl differs from suite.json")
+    tests = suites.load(suite_dir / "suite.jsonl")
+    inputs = {"windows": {"path": f"outputs/ner/data/{part}.jsonl",
+                          "sha256": digest((DATA / f"{part}.jsonl").read_bytes())},
+              "suite": recorded["suite"]}
+    for name in names or list(models.MODELS):
+        loaded = []
+        state = gpu_state() if models.MODELS[name]["kind"] == "transformer" else None
+
+        def model_of(name=name):
+            if not loaded:
+                loaded.append(models.load(name, device))
+            return loaded[0]
+        records, stats = runner.run(name, models.identity(name), windows, tests, model_of,
+                                    **({"cache_dir": cache_dir} if cache_dir else {}))
+        directory = OUTPUT / part / "runs" / name
+        directory.mkdir(parents=True, exist_ok=True)
+        write_atomic(directory / "records.jsonl", runner.jsonl(records))
+        document = runner.manifest(name, models.identity(name), part, inputs, directory / "records.jsonl", stats,
+                                   device or models.MODELS[name]["device"], state)
+        if loaded:
+            document["windows_longer_than_the_model"] = loaded[0].long_texts
+        previous = directory / "run.json"
+        if not loaded and previous.exists():  # a repetition from the cache keeps the record of the run that asked
+            former = json.loads(previous.read_text(encoding="utf8"))
+            if former["records"]["sha256"] != document["records"]["sha256"] or former["inputs"] != inputs:
+                raise SystemExit(f"{name}: the repetition from the cache differs from the recorded run")
+            print(name, "repeated from the cache: the same records", flush=True)
+            continue
+        write_atomic(directory / "run.json", json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+        print(name, stats, flush=True)
+        del loaded[:]
+        release()
+    return write_counts(part)
+
+
+def write_counts(part):
+    """outputs/ner/<part>/counts.json: oracle.tally of every complete run of the part (and, on dev, the forecast for
+    eval)."""
+    from nir_ner import oracle, runner
+    counts = {"schema": "ner_counts", "part": part, "definitions": "research/NER.md §4", "models": {}}
+    for run_json in sorted((OUTPUT / part / "runs").glob("*/run.json")):
+        document = json.loads(run_json.read_text(encoding="utf8"))
+        path = ROOT / document["records"]["path"]
+        if document["status"] != "complete" or digest(path.read_bytes()) != document["records"]["sha256"]:
+            raise SystemExit(f"{run_json}: incomplete or changed")
+        counts["models"][document["model"]] = {"records_sha256": document["records"]["sha256"],
+                                               "layers": oracle.tally(runner.load_records(path))}
+    if part == "dev":
+        counts["forecast_eval"] = forecast(counts)
+    write_atomic(OUTPUT / part / "counts.json", json.dumps(counts, ensure_ascii=False, indent=1) + "\n")
+    return counts
+
+
+def forecast(counts):
+    """The events of Н1 on eval forecast from dev: the counts of PER in ALLOW (soft match) scaled by the ratio of the
+    windows of eval and dev; «low data» when the scaled group internal->initial has fewer than LOW_DATA mentions found
+    on the window or both groups together fewer than 5 violations (the rule planned for the protocol)."""
+    from nir_ner import definitions
+    manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf8"))
+    ratio = manifest["files"]["eval"]["rows"] / manifest["files"]["dev"]["rows"]
+    result = {"scale": round(ratio, 4), "rule": forecast.__doc__.split("; ", 1)[1].replace("\n    ", " "), "models": {}}
+    for name, entry in counts["models"].items():
+        groups = entry["layers"]["ALLOW"]["entities"].get("PER", {})
+        cell = {}
+        for transition in ("internal->initial", "internal"):
+            soft = groups.get(transition, {}).get("soft", {"found_source": 0, "violations": 0})
+            cell[transition] = {"dev_found_source": soft["found_source"], "dev_violations": soft["violations"],
+                                "eval_found_source": round(soft["found_source"] * ratio, 1),
+                                "eval_violations": round(soft["violations"] * ratio, 1)}
+        cell["low_data"] = (cell["internal->initial"]["eval_found_source"] < definitions.LOW_DATA or
+                            cell["internal->initial"]["eval_violations"] + cell["internal"]["eval_violations"] < 5)
+        result["models"][name] = cell
+    return result
+
+
 def parser():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(dest="command", required=True, metavar="command")
@@ -258,6 +388,12 @@ def parser():
                              help="download the transformers at their commits into .cache/ner_models/ and write the "
                                   "records of the models; without it — the check on dev")
             sub.add_argument("--model", action="append", help="only these models (the check on dev)")
+            sub.add_argument("--device", help="cuda or cpu instead of the device of the record")
+        if name in ("suites", "runs"):
+            sub.add_argument("--part", choices=("dev", "eval"), default="dev",
+                             help="dev (Задача 4) or eval (Задача 6, only after the protocol is committed)")
+        if name == "runs":
+            sub.add_argument("--model", action="append", help="only these models")
             sub.add_argument("--device", help="cuda or cpu instead of the device of the record")
     return cli
 
@@ -282,6 +418,15 @@ def main(argv=None):
             print(write_records())
             return
         check_dev(arguments.model, arguments.device)
+        return
+    if arguments.command == "suites":
+        document = build_suites(arguments.part)
+        print(json.dumps({k: document[k] for k in ("suite", "counts")}, ensure_ascii=False, indent=1))
+        print({layer: v["tests"] for layer, v in document["layers"].items()})
+        return
+    if arguments.command == "runs":
+        counts = run_models(arguments.part, arguments.model, arguments.device)
+        print(json.dumps(counts.get("forecast_eval"), ensure_ascii=False, indent=1))
         return
     task, _ = COMMANDS[arguments.command]
     raise SystemExit(f"{arguments.command}: not done yet — PLAN_NER.md, {task}")
