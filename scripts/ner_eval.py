@@ -555,6 +555,67 @@ def chain_minimizations(part):
     return chains.summarize(load("searches"), load("minimizations"), load("spaces"))["minimizations"]
 
 
+def chain_records(part):
+    from nir_ner import chain_reading  # noqa: F401  (the reading of research/ner_protocol.md §7)
+    directory = OUTPUT / part / "chains"
+    counts = json.loads((directory / "counts.json").read_text(encoding="utf8"))
+    for name, entry in counts["files"].items():
+        if digest((directory / f"{name}.jsonl").read_bytes()) != entry["sha256"]:
+            raise SystemExit(f"{name}.jsonl differs from counts.json")
+    load = lambda n: [json.loads(line) for line in (directory / f"{n}.jsonl").read_text(encoding="utf8").splitlines()]
+    return load("searches"), load("minimizations"), counts
+
+
+def build_chain_packet(part="eval"):
+    """Задача 11: the packet of every distinct minimal state of length >= 2 (protocol §7.4) -> chains/review/ (packet,
+    key, packet.json); items by SHA-256(state id), model, strategy and class only in the key. Written once."""
+    from nir3 import moves
+    from nir_ner import chain_reading, chains
+    from scripts.audit_sberquad import canonical
+    require_chain_protocol(part)
+    directory = OUTPUT / part / "chains" / "review"
+    if (directory / "reviews.json").exists():
+        raise SystemExit("the packet of the chains has labels already: it is not built again")
+    searches, minimizations, _ = chain_records(part)
+    long_states = chain_reading.nc2(minimizations)["distinct_long_minimal_states"]
+    items, key = chains.long_chain_packet(part_rows(part), long_states, f"ner_{part}", moves.parser())
+    directory.mkdir(parents=True, exist_ok=True)
+    write_atomic(directory / "packet.jsonl", "".join(canonical(i) + "\n" for i in items))
+    write_atomic(directory / "key.json", json.dumps(key, ensure_ascii=False, indent=1) + "\n")
+    summary = {"schema": "ner_chain_review_packet", "protocol": f"{PROTOCOL} §7.4", "items": len(items),
+               "hidden": ["model", "strategy", "budget", "class", "depth", "families"],
+               "packet_sha256": digest((directory / "packet.jsonl").read_bytes()),
+               "key_sha256": digest((directory / "key.json").read_bytes())}
+    write_atomic(directory / "packet.json", json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
+    return summary
+
+
+def read_chains(part="eval", write=True):
+    """Задача 11: НЦ1 (verdict), the descriptive parts and НЦ2 with the labels of the minimal states of length >= 2
+    -> chains/reading.json."""
+    from nir_ner import chain_reading, models, review
+    require_chain_protocol(part)
+    searches, minimizations, counts = chain_records(part)
+    document = {"schema": "ner_chain_reading", "part": part, "protocol": f"{PROTOCOL} §7",
+                "code_sha256": {p: digest((ROOT / p).read_bytes()) for p in ("nir_ner/chain_reading.py",
+                                                                                "nir_ner/reading.py")},
+                "files": counts["files"], **chain_reading.read(searches, minimizations, list(models.MODELS))}
+    directory = OUTPUT / part / "chains" / "review"
+    if (directory / "packet.json").exists():
+        packet = json.loads((directory / "packet.json").read_text(encoding="utf8"))
+        items = [json.loads(line)["item"] for line in (directory / "packet.jsonl").read_text(encoding="utf8").splitlines()]
+        reviews = json.loads((directory / "reviews.json").read_text(encoding="utf8"))
+        labels = review.read_reviews(reviews, packet["packet_sha256"], items)
+        key = json.loads((directory / "key.json").read_text(encoding="utf8"))
+        document["nc2"]["labels"] = {item: {**key["items"][item], "label": labels[item],
+                                            "note": reviews["reviews"][item]["note"]} for item in items}
+        document["nc2"]["labels_count"] = dict(sorted(Counter(labels.values()).items()))
+        document["nc2"]["reviews_sha256"] = digest((directory / "reviews.json").read_bytes())
+    if write:
+        write_atomic(OUTPUT / part / "chains" / "reading.json", json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+    return document
+
+
 REVIEW = OUTPUT / "eval" / "review"
 
 
@@ -617,6 +678,9 @@ def parser():
         if name in ("chains", "minimize"):
             sub.add_argument("--part", choices=("dev", "eval"), default="dev",
                              help="dev (Задача 9) or eval (Задача 11, after the section «Цепочки» of the protocol)")
+        if name == "minimize":
+            sub.add_argument("--packet", action="store_true", help="the packet of the minimal states of length >= 2")
+            sub.add_argument("--read", action="store_true", help="НЦ1, НЦ2 and the labels -> chains/reading.json")
         if name == "chains":
             sub.add_argument("--model", action="append", help="only these models")
             sub.add_argument("--device", help="cuda or cpu instead of the device of the record")
@@ -664,7 +728,15 @@ def main(argv=None):
             for k, v in counts["searches"].items()}}, ensure_ascii=False, indent=1))
         return
     if arguments.command == "minimize":
-        print(json.dumps(chain_minimizations(arguments.part), ensure_ascii=False, indent=1))
+        if arguments.packet:
+            print(json.dumps(build_chain_packet(arguments.part), ensure_ascii=False, indent=1))
+        elif arguments.read:
+            document = read_chains(arguments.part)
+            print(json.dumps({"nc1": {k: document["nc1"][k] for k in ("readings", "verdict")},
+                              "only_deep": {m: v["only_depth_2_or_more"] for m, v in document["only_deep"].items()},
+                              "nc2_labels": document["nc2"].get("labels_count")}, ensure_ascii=False, indent=1))
+        else:
+            print(json.dumps(chain_minimizations(arguments.part), ensure_ascii=False, indent=1))
         return
     if arguments.command == "packet":
         summary = build_review_packet()

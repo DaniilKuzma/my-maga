@@ -1,0 +1,15 @@
+{
+ "schema": "ner_chain_reviews",
+ "reviewer": "assistant",
+ "independent": false,
+ "labelled_on": "2026-10-15",
+ "rubric": "research/ner_protocol.md §4, §7.4",
+ "read": "packet.jsonl only; key.json not opened before every label",
+ "packet_sha256": "f85fc96fc1c10f4ac026b441b2f02cb19da0aa9c78776c5e642fbdb9f4070bb6",
+ "reviews": {
+  "C001": {
+   "label": "defective",
+   "note": "«25 сентября» относилось к «провести переговоры» (дата переговоров); вынесенное в начало («25 сентября ранее Южная Корея предложила…») оно читается как дата предложения — смысл изменён. Вторая перестановка («соглашение … на переговорах … подписали») грамматична"
+  }
+ }
+}

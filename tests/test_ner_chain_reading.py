@@ -48,13 +48,16 @@ class DescriptiveTest(unittest.TestCase):
     def test_nc2_distinct_long_chains(self):
         def m(model, strategy, length, state, klass, budget=16):
             return {"model": model, "strategy": strategy, "budget": budget, "window": "w", "class": klass,
-                    "fully_checked": length > 1 or None, "minimal": {"length": length, "state_id": state}}
+                    "fully_checked": length > 1 or None, "minimal": {"length": length, "state_id": state, "move_ids": []}}
         result = c.nc2([m("a", "S1", 2, "x", "interaction"), m("a", "S2", 2, "x", "interaction"),
                         m("b", "S2", 1, "y", "single_step"), m("b", "S2", 2, "z", "interaction", budget=64)])
         self.assertEqual(result["by_model_strategy"]["a|S1"], {"chains": 1, "fully_checked": 1, "interaction": 1,
                                                               "length_2": 1})
-        self.assertEqual([e["state_id"] for e in result["distinct_long_minimal_states"]], ["x"])
+        # every budget enters the list of the states to review; the table is that of the main budget
+        self.assertEqual([e["state_id"] for e in result["distinct_long_minimal_states"]], ["x", "z"])
         self.assertEqual(result["distinct_long_minimal_states"][0]["strategies"], ["S1", "S2"])
+        self.assertEqual(result["distinct_long_minimal_states"][1]["budgets"], [64])
+        self.assertNotIn("b|S2", {k for k, v in result["by_model_strategy"].items() if "length_2" in v})
 
 
 if __name__ == "__main__":

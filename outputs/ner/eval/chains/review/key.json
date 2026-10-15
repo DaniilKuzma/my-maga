@@ -1,0 +1,33 @@
+{
+ "schema": "ner_chain_review_key",
+ "items": {
+  "C001": {
+   "state_id": "63cfb685505fc1ae64ba0336cfab4674bc7c1a67ec8f3b8fb124afbfbff513c7",
+   "window": "testset/book_3758#5-6",
+   "length": 2,
+   "move_ids": [
+    "81da667d63944a977e9e152e831658aa78656e698b5904fa53206ab23d2af64c",
+    "669f2ed11484e6656ff17a59bf93552602195a6793779d30c00f5c27e5a769f8"
+   ],
+   "class": "interaction",
+   "fully_checked": true,
+   "models": [
+    "xlmr_large_wikiann"
+   ],
+   "strategies": [
+    "S1",
+    "S2"
+   ],
+   "budgets": [
+    8,
+    16,
+    64
+   ],
+   "depth": 2,
+   "families": [
+    "time_group_move",
+    "argument_group_move"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1347 @@
+{
+ "schema": "ner_chains",
+ "part": "eval",
+ "definitions": "research/NER.md §10",
+ "settings": {
+  "mode": "R1",
+  "profile": "P-base",
+  "strategies": [
+   "S0",
+   "S1",
+   "S2"
+  ],
+  "budgets": [
+   8,
+   16,
+   64
+  ],
+  "depth": "min(4, sentences of the window)",
+  "cap": 1000,
+  "seed": 0,
+  "k_int": 4
+ },
+ "code_sha256": {
+  "nir_ner/chains.py": "38a24942b6d85e291780dfd0577ac0be5e35b069bda96bf71a8bd5b2398495a0",
+  "nir_ner/chain_oracle.py": "7eb4722339db37739b4440dc79f222416baaa7f39b345971635c65e307c95f31",
+  "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+  "nir3/chain.py": "a0ac9ed3a534d6420e05c715760446ffcae0dab0ffdd74930ab66ea7c28bda64",
+  "nir3/minimize.py": "ade12e4256d2338985b39290ca027b2cf1adc7c8104caf5cc8943f3f76223088",
+  "nir3/oracle.py": "6acddfb6c4227846f722e5c4d4ccc9265a1669456844fc8ae30f0a032970078b",
+  "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252"
+ },
+ "files": {
+  "searches": {
+   "path": "outputs/ner/eval/chains/searches.jsonl",
+   "rows": 34668,
+   "sha256": "c210caa0e8025c32d166a8ddd574578aaea60f11abc5cffe517fff3418650778"
+  },
+  "minimizations": {
+   "path": "outputs/ner/eval/chains/minimizations.jsonl",
+   "rows": 1151,
+   "sha256": "9211076b9c62c7f069f38dcfd32de5b5636b9607c48899892ee4bfaf1283d308"
+  },
+  "spaces": {
+   "path": "outputs/ner/eval/chains/spaces.jsonl",
+   "rows": 963,
+   "sha256": "b86cc58171fd0b18ad1770de7fdb013230661c4e6848deef7f98af997fd0a4d9"
+  }
+ },
+ "model_calls": {
+  "natasha": 304,
+  "wikineural_mbert": 304,
+  "xlmr_large_wikiann": 292,
+  "rubert_collection3": 302
+ },
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 4070",
+  "memory_total_mib": 12282,
+  "memory_used_mib": 733
+ },
+ "spaces": {
+  "windows": 963,
+  "with_moves": 396,
+  "with_states_at_depth_2_or_more": 86,
+  "depth_capped": 0,
+  "states_by_depth": {
+   "1": 698,
+   "2": 238,
+   "3": 57,
+   "4": 9
+  },
+  "size_S_D": {
+   "<=0": 568,
+   "<=1": 227,
+   "<=16": 7,
+   "<=2": 58,
+   "<=32": 4,
+   "<=4": 52,
+   "<=64": 1,
+   "<=8": 46
+  }
+ },
+ "searches": {
+  "natasha|S0|8": {
+   "windows": 963,
+   "searched": 386,
+   "skipped": {
+    "no_moves": 516,
+    "source_incorrect": 61
+   },
+   "windows_with_violation": 18,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 18
+   },
+   "queries": 684,
+   "queries_by_depth": {
+    "1": 684
+   },
+   "violating_states_by_depth": {
+    "1": 20
+   },
+   "stopped_by": {
+    "space": 386
+   }
+  },
+  "natasha|S0|16": {
+   "windows": 963,
+   "searched": 386,
+   "skipped": {
+    "no_moves": 516,
+    "source_incorrect": 61
+   },
+   "windows_with_violation": 18,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 18
+   },
+   "queries": 684,
+   "queries_by_depth": {
+    "1": 684
+   },
+   "violating_states_by_depth": {
+    "1": 20
+   },
+   "stopped_by": {
+    "space": 386
+   }
+  },
+  "natasha|S0|64": {
+   "windows": 963,
+   "searched": 386,
+   "skipped": {
+    "no_moves": 516,
+    "source_incorrect": 61
+   },
+   "windows_with_violation": 18,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 18
+   },
+   "queries": 684,
+   "queries_by_depth": {
+    "1": 684
+   },
+   "violating_states_by_depth": {
+    "1": 20
+   },
+   "stopped_by": {
+    "space": 386
+   }
+  },
+  "natasha|S1|8": {
+   "windows": 963,
+   "searched": 386,
+   "skipped": {
+    "no_moves": 516,
+    "source_incorrect": 61
+   },
+   "windows_with_violation": 18,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 14,
+    "2": 4
+   },
+   "queries": 858,
+   "queries_by_depth": {
+    "1": 659,
+    "2": 174,
+    "3": 22,
+    "4": 3
+   },
+   "violating_states_by_depth": {
+    "1": 20,
+    "2": 11
+   },
+   "stopped_by": {
+    "budget": 12,
+    "space": 374
+   }
+  },
+  "natasha|S1|16": {
+   "windows": 963,
+   "searched": 386,
+   "skipped": {
+    "no_moves": 516,
+    "source_incorrect": 61
+   },
+   "windows_with_violation": 18,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 14,
+    "2": 4
+   },
+   "queries": 921,
+   "queries_by_depth": {
+    "1": 677,
+    "2": 207,
+    "3": 33,
+    "4": 4
+   },
+   "violating_states_by_depth": {
+    "1": 20,
+    "2": 11
+   },
+   "stopped_by": {
+    "budget": 5,
+    "space": 381
+   }
+  },
+  "natasha|S1|64": {
+   "windows": 963,
+   "searched": 386,
+   "skipped": {
+    "no_moves": 516,
+    "source_incorrect": 61
+   },
+   "windows_with_violation": 18,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 14,
+    "2": 4
+   },
+   "queries": 988,
+   "queries_by_depth": {
+    "1": 684,
+    "2": 238,
+    "3": 57,
+    "4": 9
+   },
+   "violating_states_by_depth": {
+    "1": 20,
+    "2": 11
+   },
+   "stopped_by": {
+    "space": 386
+   }
+  },
+  "natasha|S2|8": {
+   "windows": 963,
+   "searched": 386,
+   "skipped": {
+    "no_moves": 516,
+    "source_incorrect": 61
+   },
+   "windows_with_violation": 18,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 18
+   },
+   "queries": 858,
+   "queries_by_depth": {
+    "1": 684,
+    "2": 168,
+    "3": 6
+   },
+   "violating_states_by_depth": {
+    "1": 20,
+    "2": 11
+   },
+   "stopped_by": {
+    "budget": 12,
+    "space": 374
+   }
+  },
+  "natasha|S2|16": {
+   "windows": 963,
+   "searched": 386,
+   "skipped": {
+    "no_moves": 516,
+    "source_incorrect": 61
+   },
+   "windows_with_violation": 18,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 18
+   },
+   "queries": 921,
+   "queries_by_depth": {
+    "1": 684,
+    "2": 217,
+    "3": 19,
+    "4": 1
+   },
+   "violating_states_by_depth": {
+    "1": 20,
+    "2": 11
+   },
+   "stopped_by": {
+    "budget": 5,
+    "space": 381
+   }
+  },
+  "natasha|S2|64": {
+   "windows": 963,
+   "searched": 386,
+   "skipped": {
+    "no_moves": 516,
+    "source_incorrect": 61
+   },
+   "windows_with_violation": 18,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 18
+   },
+   "queries": 988,
+   "queries_by_depth": {
+    "1": 684,
+    "2": 238,
+    "3": 57,
+    "4": 9
+   },
+   "violating_states_by_depth": {
+    "1": 20,
+    "2": 11
+   },
+   "stopped_by": {
+    "space": 386
+   }
+  },
+  "rubert_collection3|S0|8": {
+   "windows": 963,
+   "searched": 382,
+   "skipped": {
+    "no_moves": 507,
+    "source_incorrect": 74
+   },
+   "windows_with_violation": 8,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 8
+   },
+   "queries": 678,
+   "queries_by_depth": {
+    "1": 678
+   },
+   "violating_states_by_depth": {
+    "1": 9
+   },
+   "stopped_by": {
+    "space": 382
+   }
+  },
+  "rubert_collection3|S0|16": {
+   "windows": 963,
+   "searched": 382,
+   "skipped": {
+    "no_moves": 507,
+    "source_incorrect": 74
+   },
+   "windows_with_violation": 8,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 8
+   },
+   "queries": 678,
+   "queries_by_depth": {
+    "1": 678
+   },
+   "violating_states_by_depth": {
+    "1": 9
+   },
+   "stopped_by": {
+    "space": 382
+   }
+  },
+  "rubert_collection3|S0|64": {
+   "windows": 963,
+   "searched": 382,
+   "skipped": {
+    "no_moves": 507,
+    "source_incorrect": 74
+   },
+   "windows_with_violation": 8,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 8
+   },
+   "queries": 678,
+   "queries_by_depth": {
+    "1": 678
+   },
+   "violating_states_by_depth": {
+    "1": 9
+   },
+   "stopped_by": {
+    "space": 382
+   }
+  },
+  "rubert_collection3|S1|8": {
+   "windows": 963,
+   "searched": 382,
+   "skipped": {
+    "no_moves": 507,
+    "source_incorrect": 74
+   },
+   "windows_with_violation": 8,
+   "windows_with_violation_only_at_depth_2_or_more": 1,
+   "first_violation_depth": {
+    "1": 7,
+    "4": 1
+   },
+   "queries": 850,
+   "queries_by_depth": {
+    "1": 653,
+    "2": 172,
+    "3": 22,
+    "4": 3
+   },
+   "violating_states_by_depth": {
+    "1": 7,
+    "2": 1,
+    "3": 1,
+    "4": 2
+   },
+   "stopped_by": {
+    "budget": 12,
+    "space": 370
+   }
+  },
+  "rubert_collection3|S1|16": {
+   "windows": 963,
+   "searched": 382,
+   "skipped": {
+    "no_moves": 507,
+    "source_incorrect": 74
+   },
+   "windows_with_violation": 8,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 7,
+    "4": 1
+   },
+   "queries": 913,
+   "queries_by_depth": {
+    "1": 671,
+    "2": 205,
+    "3": 33,
+    "4": 4
+   },
+   "violating_states_by_depth": {
+    "1": 8,
+    "2": 2,
+    "3": 2,
+    "4": 2
+   },
+   "stopped_by": {
+    "budget": 5,
+    "space": 377
+   }
+  },
+  "rubert_collection3|S1|64": {
+   "windows": 963,
+   "searched": 382,
+   "skipped": {
+    "no_moves": 507,
+    "source_incorrect": 74
+   },
+   "windows_with_violation": 8,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 7,
+    "4": 1
+   },
+   "queries": 980,
+   "queries_by_depth": {
+    "1": 678,
+    "2": 236,
+    "3": 57,
+    "4": 9
+   },
+   "violating_states_by_depth": {
+    "1": 9,
+    "2": 9,
+    "3": 10,
+    "4": 4
+   },
+   "stopped_by": {
+    "space": 382
+   }
+  },
+  "rubert_collection3|S2|8": {
+   "windows": 963,
+   "searched": 382,
+   "skipped": {
+    "no_moves": 507,
+    "source_incorrect": 74
+   },
+   "windows_with_violation": 8,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 8
+   },
+   "queries": 850,
+   "queries_by_depth": {
+    "1": 678,
+    "2": 166,
+    "3": 6
+   },
+   "violating_states_by_depth": {
+    "1": 9,
+    "2": 1
+   },
+   "stopped_by": {
+    "budget": 12,
+    "space": 370
+   }
+  },
+  "rubert_collection3|S2|16": {
+   "windows": 963,
+   "searched": 382,
+   "skipped": {
+    "no_moves": 507,
+    "source_incorrect": 74
+   },
+   "windows_with_violation": 8,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 8
+   },
+   "queries": 913,
+   "queries_by_depth": {
+    "1": 678,
+    "2": 215,
+    "3": 19,
+    "4": 1
+   },
+   "violating_states_by_depth": {
+    "1": 9,
+    "2": 3
+   },
+   "stopped_by": {
+    "budget": 5,
+    "space": 377
+   }
+  },
+  "rubert_collection3|S2|64": {
+   "windows": 963,
+   "searched": 382,
+   "skipped": {
+    "no_moves": 507,
+    "source_incorrect": 74
+   },
+   "windows_with_violation": 8,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 8
+   },
+   "queries": 980,
+   "queries_by_depth": {
+    "1": 678,
+    "2": 236,
+    "3": 57,
+    "4": 9
+   },
+   "violating_states_by_depth": {
+    "1": 9,
+    "2": 9,
+    "3": 10,
+    "4": 4
+   },
+   "stopped_by": {
+    "space": 382
+   }
+  },
+  "wikineural_mbert|S0|8": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 501,
+    "source_incorrect": 87
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 29
+   },
+   "queries": 670,
+   "queries_by_depth": {
+    "1": 670
+   },
+   "violating_states_by_depth": {
+    "1": 32
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  },
+  "wikineural_mbert|S0|16": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 501,
+    "source_incorrect": 87
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 29
+   },
+   "queries": 670,
+   "queries_by_depth": {
+    "1": 670
+   },
+   "violating_states_by_depth": {
+    "1": 32
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  },
+  "wikineural_mbert|S0|64": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 501,
+    "source_incorrect": 87
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 29
+   },
+   "queries": 670,
+   "queries_by_depth": {
+    "1": 670
+   },
+   "violating_states_by_depth": {
+    "1": 32
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  },
+  "wikineural_mbert|S1|8": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 501,
+    "source_incorrect": 87
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 26,
+    "2": 3
+   },
+   "queries": 844,
+   "queries_by_depth": {
+    "1": 645,
+    "2": 174,
+    "3": 22,
+    "4": 3
+   },
+   "violating_states_by_depth": {
+    "1": 31,
+    "2": 15
+   },
+   "stopped_by": {
+    "budget": 12,
+    "space": 363
+   }
+  },
+  "wikineural_mbert|S1|16": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 501,
+    "source_incorrect": 87
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 26,
+    "2": 3
+   },
+   "queries": 907,
+   "queries_by_depth": {
+    "1": 663,
+    "2": 207,
+    "3": 33,
+    "4": 4
+   },
+   "violating_states_by_depth": {
+    "1": 32,
+    "2": 17
+   },
+   "stopped_by": {
+    "budget": 5,
+    "space": 370
+   }
+  },
+  "wikineural_mbert|S1|64": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 501,
+    "source_incorrect": 87
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 26,
+    "2": 3
+   },
+   "queries": 974,
+   "queries_by_depth": {
+    "1": 670,
+    "2": 238,
+    "3": 57,
+    "4": 9
+   },
+   "violating_states_by_depth": {
+    "1": 32,
+    "2": 17
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  },
+  "wikineural_mbert|S2|8": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 501,
+    "source_incorrect": 87
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 29
+   },
+   "queries": 844,
+   "queries_by_depth": {
+    "1": 670,
+    "2": 168,
+    "3": 6
+   },
+   "violating_states_by_depth": {
+    "1": 32,
+    "2": 14
+   },
+   "stopped_by": {
+    "budget": 12,
+    "space": 363
+   }
+  },
+  "wikineural_mbert|S2|16": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 501,
+    "source_incorrect": 87
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 29
+   },
+   "queries": 907,
+   "queries_by_depth": {
+    "1": 670,
+    "2": 217,
+    "3": 19,
+    "4": 1
+   },
+   "violating_states_by_depth": {
+    "1": 32,
+    "2": 17
+   },
+   "stopped_by": {
+    "budget": 5,
+    "space": 370
+   }
+  },
+  "wikineural_mbert|S2|64": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 501,
+    "source_incorrect": 87
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 29
+   },
+   "queries": 974,
+   "queries_by_depth": {
+    "1": 670,
+    "2": 238,
+    "3": 57,
+    "4": 9
+   },
+   "violating_states_by_depth": {
+    "1": 32,
+    "2": 17
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  },
+  "xlmr_large_wikiann|S0|8": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 523,
+    "source_incorrect": 65
+   },
+   "windows_with_violation": 28,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 28
+   },
+   "queries": 666,
+   "queries_by_depth": {
+    "1": 666
+   },
+   "violating_states_by_depth": {
+    "1": 33
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  },
+  "xlmr_large_wikiann|S0|16": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 523,
+    "source_incorrect": 65
+   },
+   "windows_with_violation": 28,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 28
+   },
+   "queries": 666,
+   "queries_by_depth": {
+    "1": 666
+   },
+   "violating_states_by_depth": {
+    "1": 33
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  },
+  "xlmr_large_wikiann|S0|64": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 523,
+    "source_incorrect": 65
+   },
+   "windows_with_violation": 28,
+   "windows_with_violation_only_at_depth_2_or_more": 0,
+   "first_violation_depth": {
+    "1": 28
+   },
+   "queries": 666,
+   "queries_by_depth": {
+    "1": 666
+   },
+   "violating_states_by_depth": {
+    "1": 33
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  },
+  "xlmr_large_wikiann|S1|8": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 523,
+    "source_incorrect": 65
+   },
+   "windows_with_violation": 28,
+   "windows_with_violation_only_at_depth_2_or_more": 2,
+   "first_violation_depth": {
+    "1": 22,
+    "2": 6
+   },
+   "queries": 837,
+   "queries_by_depth": {
+    "1": 644,
+    "2": 168,
+    "3": 22,
+    "4": 3
+   },
+   "violating_states_by_depth": {
+    "1": 30,
+    "2": 12
+   },
+   "stopped_by": {
+    "budget": 11,
+    "space": 364
+   }
+  },
+  "xlmr_large_wikiann|S1|16": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 523,
+    "source_incorrect": 65
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 1,
+   "first_violation_depth": {
+    "1": 23,
+    "2": 6
+   },
+   "queries": 892,
+   "queries_by_depth": {
+    "1": 659,
+    "2": 196,
+    "3": 33,
+    "4": 4
+   },
+   "violating_states_by_depth": {
+    "1": 32,
+    "2": 13
+   },
+   "stopped_by": {
+    "budget": 4,
+    "space": 371
+   }
+  },
+  "xlmr_large_wikiann|S1|64": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 523,
+    "source_incorrect": 65
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 1,
+   "first_violation_depth": {
+    "1": 23,
+    "2": 6
+   },
+   "queries": 958,
+   "queries_by_depth": {
+    "1": 666,
+    "2": 226,
+    "3": 57,
+    "4": 9
+   },
+   "violating_states_by_depth": {
+    "1": 33,
+    "2": 17,
+    "3": 2
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  },
+  "xlmr_large_wikiann|S2|8": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 523,
+    "source_incorrect": 65
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 1,
+   "first_violation_depth": {
+    "1": 28,
+    "2": 1
+   },
+   "queries": 837,
+   "queries_by_depth": {
+    "1": 666,
+    "2": 165,
+    "3": 6
+   },
+   "violating_states_by_depth": {
+    "1": 33,
+    "2": 12
+   },
+   "stopped_by": {
+    "budget": 11,
+    "space": 364
+   }
+  },
+  "xlmr_large_wikiann|S2|16": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 523,
+    "source_incorrect": 65
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 1,
+   "first_violation_depth": {
+    "1": 28,
+    "2": 1
+   },
+   "queries": 892,
+   "queries_by_depth": {
+    "1": 666,
+    "2": 206,
+    "3": 19,
+    "4": 1
+   },
+   "violating_states_by_depth": {
+    "1": 33,
+    "2": 15
+   },
+   "stopped_by": {
+    "budget": 4,
+    "space": 371
+   }
+  },
+  "xlmr_large_wikiann|S2|64": {
+   "windows": 963,
+   "searched": 375,
+   "skipped": {
+    "no_moves": 523,
+    "source_incorrect": 65
+   },
+   "windows_with_violation": 29,
+   "windows_with_violation_only_at_depth_2_or_more": 1,
+   "first_violation_depth": {
+    "1": 28,
+    "2": 1
+   },
+   "queries": 958,
+   "queries_by_depth": {
+    "1": 666,
+    "2": 226,
+    "3": 57,
+    "4": 9
+   },
+   "violating_states_by_depth": {
+    "1": 33,
+    "2": 17,
+    "3": 2
+   },
+   "stopped_by": {
+    "space": 375
+   }
+  }
+ },
+ "minimizations": {
+  "natasha|S0|16": {
+   "chains": 20,
+   "fully_checked": 0,
+   "length_1": 20,
+   "queries_min": 0,
+   "recertified": 20,
+   "single_step": 20
+  },
+  "natasha|S0|64": {
+   "chains": 20,
+   "fully_checked": 0,
+   "length_1": 20,
+   "queries_min": 0,
+   "recertified": 20,
+   "single_step": 20
+  },
+  "natasha|S0|8": {
+   "chains": 20,
+   "fully_checked": 0,
+   "length_1": 20,
+   "queries_min": 0,
+   "recertified": 20,
+   "single_step": 20
+  },
+  "natasha|S1|16": {
+   "chains": 31,
+   "fully_checked": 0,
+   "length_1": 31,
+   "queries_min": 0,
+   "recertified": 31,
+   "single_step": 31
+  },
+  "natasha|S1|64": {
+   "chains": 31,
+   "fully_checked": 0,
+   "length_1": 31,
+   "queries_min": 0,
+   "recertified": 31,
+   "single_step": 31
+  },
+  "natasha|S1|8": {
+   "chains": 31,
+   "fully_checked": 0,
+   "length_1": 31,
+   "queries_min": 0,
+   "recertified": 31,
+   "single_step": 31
+  },
+  "natasha|S2|16": {
+   "chains": 31,
+   "fully_checked": 0,
+   "length_1": 31,
+   "queries_min": 0,
+   "recertified": 31,
+   "single_step": 31
+  },
+  "natasha|S2|64": {
+   "chains": 31,
+   "fully_checked": 0,
+   "length_1": 31,
+   "queries_min": 0,
+   "recertified": 31,
+   "single_step": 31
+  },
+  "natasha|S2|8": {
+   "chains": 31,
+   "fully_checked": 0,
+   "length_1": 31,
+   "queries_min": 0,
+   "recertified": 31,
+   "single_step": 31
+  },
+  "rubert_collection3|S0|16": {
+   "chains": 9,
+   "fully_checked": 0,
+   "length_1": 9,
+   "queries_min": 0,
+   "recertified": 9,
+   "single_step": 9
+  },
+  "rubert_collection3|S0|64": {
+   "chains": 9,
+   "fully_checked": 0,
+   "length_1": 9,
+   "queries_min": 0,
+   "recertified": 9,
+   "single_step": 9
+  },
+  "rubert_collection3|S0|8": {
+   "chains": 9,
+   "fully_checked": 0,
+   "length_1": 9,
+   "queries_min": 0,
+   "recertified": 9,
+   "single_step": 9
+  },
+  "rubert_collection3|S1|16": {
+   "chains": 14,
+   "fully_checked": 0,
+   "length_1": 14,
+   "queries_min": 2,
+   "recertified": 14,
+   "single_step": 14
+  },
+  "rubert_collection3|S1|64": {
+   "chains": 32,
+   "fully_checked": 0,
+   "length_1": 32,
+   "queries_min": 0,
+   "recertified": 32,
+   "single_step": 32
+  },
+  "rubert_collection3|S1|8": {
+   "chains": 11,
+   "fully_checked": 0,
+   "length_1": 11,
+   "queries_min": 4,
+   "recertified": 11,
+   "single_step": 11
+  },
+  "rubert_collection3|S2|16": {
+   "chains": 12,
+   "fully_checked": 0,
+   "length_1": 12,
+   "queries_min": 0,
+   "recertified": 12,
+   "single_step": 12
+  },
+  "rubert_collection3|S2|64": {
+   "chains": 32,
+   "fully_checked": 0,
+   "length_1": 32,
+   "queries_min": 0,
+   "recertified": 32,
+   "single_step": 32
+  },
+  "rubert_collection3|S2|8": {
+   "chains": 10,
+   "fully_checked": 0,
+   "length_1": 10,
+   "queries_min": 0,
+   "recertified": 10,
+   "single_step": 10
+  },
+  "wikineural_mbert|S0|16": {
+   "chains": 32,
+   "fully_checked": 0,
+   "length_1": 32,
+   "queries_min": 0,
+   "recertified": 32,
+   "single_step": 32
+  },
+  "wikineural_mbert|S0|64": {
+   "chains": 32,
+   "fully_checked": 0,
+   "length_1": 32,
+   "queries_min": 0,
+   "recertified": 32,
+   "single_step": 32
+  },
+  "wikineural_mbert|S0|8": {
+   "chains": 32,
+   "fully_checked": 0,
+   "length_1": 32,
+   "queries_min": 0,
+   "recertified": 32,
+   "single_step": 32
+  },
+  "wikineural_mbert|S1|16": {
+   "chains": 49,
+   "fully_checked": 0,
+   "length_1": 49,
+   "queries_min": 0,
+   "recertified": 49,
+   "single_step": 49
+  },
+  "wikineural_mbert|S1|64": {
+   "chains": 49,
+   "fully_checked": 0,
+   "length_1": 49,
+   "queries_min": 0,
+   "recertified": 49,
+   "single_step": 49
+  },
+  "wikineural_mbert|S1|8": {
+   "chains": 46,
+   "fully_checked": 0,
+   "length_1": 46,
+   "queries_min": 1,
+   "recertified": 46,
+   "single_step": 46
+  },
+  "wikineural_mbert|S2|16": {
+   "chains": 49,
+   "fully_checked": 0,
+   "length_1": 49,
+   "queries_min": 0,
+   "recertified": 49,
+   "single_step": 49
+  },
+  "wikineural_mbert|S2|64": {
+   "chains": 49,
+   "fully_checked": 0,
+   "length_1": 49,
+   "queries_min": 0,
+   "recertified": 49,
+   "single_step": 49
+  },
+  "wikineural_mbert|S2|8": {
+   "chains": 46,
+   "fully_checked": 0,
+   "length_1": 46,
+   "queries_min": 0,
+   "recertified": 46,
+   "single_step": 46
+  },
+  "xlmr_large_wikiann|S0|16": {
+   "chains": 33,
+   "fully_checked": 0,
+   "length_1": 33,
+   "queries_min": 0,
+   "recertified": 33,
+   "single_step": 33
+  },
+  "xlmr_large_wikiann|S0|64": {
+   "chains": 33,
+   "fully_checked": 0,
+   "length_1": 33,
+   "queries_min": 0,
+   "recertified": 33,
+   "single_step": 33
+  },
+  "xlmr_large_wikiann|S0|8": {
+   "chains": 33,
+   "fully_checked": 0,
+   "length_1": 33,
+   "queries_min": 0,
+   "recertified": 33,
+   "single_step": 33
+  },
+  "xlmr_large_wikiann|S1|16": {
+   "chains": 45,
+   "fully_checked": 1,
+   "interaction": 1,
+   "length_1": 44,
+   "length_2": 1,
+   "queries_min": 0,
+   "recertified": 45,
+   "single_step": 44
+  },
+  "xlmr_large_wikiann|S1|64": {
+   "chains": 52,
+   "fully_checked": 1,
+   "interaction": 1,
+   "length_1": 51,
+   "length_2": 1,
+   "queries_min": 0,
+   "recertified": 52,
+   "single_step": 51
+  },
+  "xlmr_large_wikiann|S1|8": {
+   "chains": 42,
+   "fully_checked": 1,
+   "interaction": 1,
+   "length_1": 41,
+   "length_2": 1,
+   "queries_min": 1,
+   "recertified": 42,
+   "single_step": 41
+  },
+  "xlmr_large_wikiann|S2|16": {
+   "chains": 48,
+   "fully_checked": 1,
+   "interaction": 1,
+   "length_1": 47,
+   "length_2": 1,
+   "queries_min": 0,
+   "recertified": 48,
+   "single_step": 47
+  },
+  "xlmr_large_wikiann|S2|64": {
+   "chains": 52,
+   "fully_checked": 1,
+   "interaction": 1,
+   "length_1": 51,
+   "length_2": 1,
+   "queries_min": 0,
+   "recertified": 52,
+   "single_step": 51
+  },
+  "xlmr_large_wikiann|S2|8": {
+   "chains": 45,
+   "fully_checked": 1,
+   "interaction": 1,
+   "length_1": 44,
+   "length_2": 1,
+   "queries_min": 0,
+   "recertified": 45,
+   "single_step": 44
+  }
+ }
+}

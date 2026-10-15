@@ -162,3 +162,34 @@ def _bucket(size):
         if size <= limit:
             return f"<={limit}"
     return ">1000"
+
+
+def minimal_state(space, minimal):
+    """The minimal state of a minimization record: the representative, or the source with its moves applied."""
+    space.grow(DEPTH)
+    state = space.representative.get(minimal["state_id"])
+    if state is None:
+        state = space.root
+        for move_id in minimal["move_ids"]:
+            state = search.chain.apply(state, next(m for m in space.admitted_source_moves if m["move_id"] == move_id))
+    if state.state_id != minimal["state_id"]:
+        raise ValueError(f"the minimal state {minimal['state_id']} is not rebuilt")
+    return state
+
+
+def long_chain_packet(windows, long_states, corpus, parse):
+    """(items, key) of the review of the distinct minimal states of length >= 2 (research/ner_protocol.md §7.4):
+    items in the order SHA-256(state id) with the text of the window and of the state and the mentions; model,
+    strategy and class only in the key."""
+    from scripts.audit_sberquad import digest
+    index = {w["id"]: (i, w) for i, w in enumerate(windows)}
+    items, key = [], {"schema": "ner_chain_review_key", "items": {}}
+    for number, entry in enumerate(sorted(long_states, key=lambda e: (digest(e["state_id"]), e["state_id"])), 1):
+        position, window = index[entry["window"]]
+        space = build_space(window, position, corpus, parse)
+        state = minimal_state(space, {"state_id": entry["state_id"], "move_ids": entry.get("move_ids", [])})
+        item = f"C{number:03d}"
+        items.append({"item": item, "window_text": window["context"], "state_text": state.context,
+                      "mentions": state.answers()["text"]})
+        key["items"][item] = {**entry, "depth": state.depth, "families": [m["family"] for m in state.moves]}
+    return items, key

@@ -83,21 +83,22 @@ def only_deep(searches, model, budget=FULL_BUDGET):
 
 
 def nc2(minimizations, budget=MAIN_BUDGET):
-    """Minimal chains of the budget by model, strategy, length and class; the distinct minimal states of length >= 2."""
+    """Minimal chains of the budget by model, strategy, length and class; the distinct minimal states of length >= 2
+    of every budget (all of them are reviewed, research/ner_protocol.md §7.4)."""
     table, long = {}, {}
     for m in minimizations:
-        if m["budget"] != budget:
-            continue
-        cell = table.setdefault(f"{m['model']}|{m['strategy']}", Counter())
-        cell["chains"] += 1
-        cell[f"length_{m['minimal']['length']}"] += 1
-        cell[m["class"]] += 1
-        cell["fully_checked"] += m["fully_checked"] is True
+        if m["budget"] == budget:
+            cell = table.setdefault(f"{m['model']}|{m['strategy']}", Counter())
+            cell["chains"] += 1
+            cell[f"length_{m['minimal']['length']}"] += 1
+            cell[m["class"]] += 1
+            cell["fully_checked"] += m["fully_checked"] is True
         if m["minimal"]["length"] >= 2:
             entry = long.setdefault(m["minimal"]["state_id"], {
                 "state_id": m["minimal"]["state_id"], "window": m["window"], "length": m["minimal"]["length"],
-                "class": m["class"], "fully_checked": m["fully_checked"], "models": [], "strategies": []})
-            for field, value in (("models", m["model"]), ("strategies", m["strategy"])):
+                "move_ids": m["minimal"]["move_ids"],
+                "class": m["class"], "fully_checked": m["fully_checked"], "models": [], "strategies": [], "budgets": []})
+            for field, value in (("models", m["model"]), ("strategies", m["strategy"]), ("budgets", m["budget"])):
                 if value not in entry[field]:
                     entry[field].append(value)
     return {"by_model_strategy": {k: dict(sorted(v.items())) for k, v in sorted(table.items())},
