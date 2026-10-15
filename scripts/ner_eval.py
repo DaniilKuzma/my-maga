@@ -471,6 +471,90 @@ def reading_text(document):
     return json.dumps(document, ensure_ascii=False, indent=1) + "\n"
 
 
+def require_chain_protocol(part):
+    """The chains of the evaluation part are searched only after the section «Цепочки» of the protocol is committed
+    (PLAN_NER.md, rule 3; Задача 10)."""
+    require_protocol(part)
+    if part == "eval" and "Раздел дописывается в Задаче 10" in (ROOT / PROTOCOL).read_text(encoding="utf8"):
+        raise SystemExit("eval: the section «Цепочки» of the protocol is not written yet (Задача 10)")
+
+
+def run_chains(part, names=None, device=None):
+    """задачи 9 и 11: R1, P-base, S0–S2 with the budgets of nir_ner/chains.py on the windows of a part, the
+    minimization of every violation -> outputs/ner/<part>/chains/ (searches.jsonl, minimizations.jsonl and
+    spaces.jsonl outside git; counts.json with their SHA-256)."""
+    import time
+    from nir3 import moves
+    from nir_ner import chains, models, runner
+    from nir_ner.chain_oracle import ChainOracle
+    from scripts.audit_sberquad import canonical
+    require_chain_protocol(part)
+    names = names or list(models.MODELS)
+    windows = part_rows(part)
+    parse = moves.parser()
+    gpu = gpu_state()
+    caches = {n: runner.Cache(n, models.identity(n)) for n in names}
+    loaded = {}
+
+    def loader(name):
+        def model_of():
+            if name not in loaded:
+                loaded[name] = models.load(name, device)
+            return loaded[name]
+        return model_of
+    began = time.time()
+    searches, minimizations, spaces = [], [], []
+    try:
+        for index, window in enumerate(windows):
+            oracles = {n: ChainOracle(n, models.identity(n), window, loader(n), caches[n]) for n in names}
+            s, m, c = chains.run_window(window, index, f"ner_{part}", parse, oracles)
+            searches += s
+            minimizations += m
+            spaces.append(c)
+    finally:
+        for cache in caches.values():
+            cache.flush()
+    directory = OUTPUT / part / "chains"
+    directory.mkdir(parents=True, exist_ok=True)
+    files = {}
+    for name, rows in (("searches", searches), ("minimizations", minimizations), ("spaces", spaces)):
+        write_atomic(directory / f"{name}.jsonl", "".join(canonical(r) + "\n" for r in rows))
+        files[name] = {"path": f"outputs/ner/{part}/chains/{name}.jsonl", "rows": len(rows),
+                       "sha256": digest((directory / f"{name}.jsonl").read_bytes())}
+    counts = {"schema": "ner_chains", "part": part, "definitions": "research/NER.md §10",
+              "settings": {"mode": chains.MODE, "profile": chains.PROFILE, "strategies": list(chains.STRATEGIES),
+                           "budgets": list(chains.BUDGETS), "depth": f"min({chains.DEPTH}, sentences of the window)",
+                           "cap": chains.CAP, "seed": chains.SEED, "k_int": 4},
+              "code_sha256": {p: digest((ROOT / p).read_bytes()) for p in (
+                  "nir_ner/chains.py", "nir_ner/chain_oracle.py", "nir3/search.py", "nir3/chain.py", "nir3/minimize.py",
+                  "nir3/oracle.py", "nir3/moves.py")},
+              "files": files, "model_calls": {n: caches[n].calls for n in names}, "gpu_before": gpu,
+              **chains.summarize(searches, minimizations, spaces)}
+    previous = directory / "counts.json"
+    if not any(counts["model_calls"].values()) and previous.exists():  # a repetition from the cache
+        former = json.loads(previous.read_text(encoding="utf8"))
+        if former["files"] != files:
+            raise SystemExit("the repetition from the cache differs from the recorded search")
+        print("repeated from the cache: the same records", flush=True)
+        return former
+    write_atomic(directory / "counts.json", json.dumps(counts, ensure_ascii=False, indent=1) + "\n")
+    print("seconds", round(time.time() - began, 1), counts["model_calls"], flush=True)
+    return counts
+
+
+def chain_minimizations(part):
+    """The summary of the minimization from the stored records of a part (Задача 9: the classes of the minimal
+    chains); the records are checked against counts.json."""
+    from nir_ner import chains
+    directory = OUTPUT / part / "chains"
+    counts = json.loads((directory / "counts.json").read_text(encoding="utf8"))
+    for name, entry in counts["files"].items():
+        if digest((directory / f"{name}.jsonl").read_bytes()) != entry["sha256"]:
+            raise SystemExit(f"{name}.jsonl differs from counts.json")
+    load = lambda n: [json.loads(line) for line in (directory / f"{n}.jsonl").read_text(encoding="utf8").splitlines()]
+    return chains.summarize(load("searches"), load("minimizations"), load("spaces"))["minimizations"]
+
+
 REVIEW = OUTPUT / "eval" / "review"
 
 
@@ -530,6 +614,12 @@ def parser():
                                   "records of the models; without it — the check on dev")
             sub.add_argument("--model", action="append", help="only these models (the check on dev)")
             sub.add_argument("--device", help="cuda or cpu instead of the device of the record")
+        if name in ("chains", "minimize"):
+            sub.add_argument("--part", choices=("dev", "eval"), default="dev",
+                             help="dev (Задача 9) or eval (Задача 11, after the section «Цепочки» of the protocol)")
+        if name == "chains":
+            sub.add_argument("--model", action="append", help="only these models")
+            sub.add_argument("--device", help="cuda or cpu instead of the device of the record")
         if name == "analysis":
             sub.add_argument("--part", choices=("dev", "eval"), default="eval", help="eval (Задача 7) or dev")
         if name in ("suites", "runs"):
@@ -566,6 +656,15 @@ def main(argv=None):
         document = build_suites(arguments.part)
         print(json.dumps({k: document[k] for k in ("suite", "counts")}, ensure_ascii=False, indent=1))
         print({layer: v["tests"] for layer, v in document["layers"].items()})
+        return
+    if arguments.command == "chains":
+        counts = run_chains(arguments.part, arguments.model, arguments.device)
+        print(json.dumps({"spaces": counts["spaces"], "searches": {k: {f: v[f] for f in (
+            "searched", "windows_with_violation", "windows_with_violation_only_at_depth_2_or_more", "queries")}
+            for k, v in counts["searches"].items()}}, ensure_ascii=False, indent=1))
+        return
+    if arguments.command == "minimize":
+        print(json.dumps(chain_minimizations(arguments.part), ensure_ascii=False, indent=1))
         return
     if arguments.command == "packet":
         summary = build_review_packet()

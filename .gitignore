@@ -91,3 +91,5 @@ outputs/ner/cache/
 # NER, задачи 4 и 6: наборы с текстами и записи прогонов (хеши — в suite.json и run.json; scripts/ner_eval.py suites и runs)
 outputs/ner/*/suites/suite.jsonl
 outputs/ner/*/runs/*/records.jsonl
+# NER, задачи 9 и 11: записи поиска цепочек и минимизации (хеши — в outputs/ner/*/chains/counts.json; scripts/ner_eval.py chains)
+outputs/ner/*/chains/*.jsonl
