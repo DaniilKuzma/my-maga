@@ -1,0 +1,330 @@
+{
+ "schema": "ner_review_summary",
+ "protocol": "research/ner_protocol.md",
+ "reviewer": "assistant",
+ "independent": false,
+ "packet_sha256": "ef5d355b300b2dc6a6c58727403f9df7f511832cd49a56d26063b634979ad976",
+ "reviews_sha256": "99682afe9d55f7abc72746e5d3e0ef5b015af3e8312d7705503d5b689cd8649d",
+ "code_sha256": "bb5ccb3778cefbeb4f2e632b6486a560fc5a3978641e4fb11b6fd590d71d9950",
+ "labels": {
+  "ambiguous": 4,
+  "defective": 61,
+  "sound": 74
+ },
+ "labels_by_stratum": {
+  "R1": {
+   "defective": 5,
+   "sound": 24
+  },
+  "R2": {
+   "ambiguous": 2,
+   "defective": 33,
+   "sound": 5
+  },
+  "R3": {
+   "defective": 2,
+   "sound": 23
+  },
+  "R4": {
+   "ambiguous": 2,
+   "defective": 3,
+   "sound": 20
+  },
+  "R5": {
+   "defective": 18,
+   "sound": 2
+  }
+ },
+ "by_tests": {
+  "ALLOW": {
+   "violated_tests": 72,
+   "reviewed": 45,
+   "weight": 72.0,
+   "false_alarm": {
+    "value": 0.1133,
+    "ci95": [
+     0.0298,
+     0.2286
+    ]
+   },
+   "false_alarm_upper": {
+    "value": 0.1133,
+    "ci95": [
+     0.0298,
+     0.2286
+    ]
+   }
+  },
+  "DEFER": {
+   "violated_tests": 50,
+   "reviewed": 31,
+   "weight": 50.0,
+   "false_alarm": {
+    "value": 0.1256,
+    "ci95": [
+     0.0233,
+     0.2601
+    ]
+   },
+   "false_alarm_upper": {
+    "value": 0.196,
+    "ci95": [
+     0.0414,
+     0.3738
+    ]
+   }
+  },
+  "ALLOW+DEFER": {
+   "violated_tests": 122,
+   "reviewed": 76,
+   "weight": 122.0,
+   "false_alarm": {
+    "value": 0.1184,
+    "ci95": [
+     0.0517,
+     0.2024
+    ]
+   },
+   "false_alarm_upper": {
+    "value": 0.1472,
+    "ci95": [
+     0.066,
+     0.2491
+    ]
+   }
+  },
+  "B": {
+   "violated_tests": 609,
+   "reviewed": 126,
+   "weight": 609.9956,
+   "false_alarm": {
+    "value": 0.7384,
+    "ci95": [
+     0.6269,
+     0.8338
+    ]
+   },
+   "false_alarm_upper": {
+    "value": 0.7494,
+    "ci95": [
+     0.6353,
+     0.8458
+    ]
+   }
+  }
+ },
+ "by_pairs": {
+  "ALLOW": {
+   "violated_pairs": 94,
+   "reviewed": 65,
+   "weight": 100.64,
+   "false_alarm": {
+    "value": 0.1208,
+    "ci95": [
+     0.0355,
+     0.2405
+    ]
+   },
+   "false_alarm_upper": {
+    "value": 0.1208,
+    "ci95": [
+     0.0355,
+     0.2405
+    ]
+   }
+  },
+  "DEFER": {
+   "violated_pairs": 64,
+   "reviewed": 38,
+   "weight": 58.52,
+   "false_alarm": {
+    "value": 0.1244,
+    "ci95": [
+     0.0276,
+     0.2598
+    ]
+   },
+   "false_alarm_upper": {
+    "value": 0.2146,
+    "ci95": [
+     0.043,
+     0.4141
+    ]
+   }
+  },
+  "ALLOW+DEFER": {
+   "violated_pairs": 158,
+   "reviewed": 103,
+   "weight": 159.16,
+   "false_alarm": {
+    "value": 0.1221,
+    "ci95": [
+     0.0533,
+     0.2086
+    ]
+   },
+   "false_alarm_upper": {
+    "value": 0.1553,
+    "ci95": [
+     0.0694,
+     0.2643
+    ]
+   }
+  },
+  "B": {
+   "violated_pairs": 722,
+   "reviewed": 167,
+   "weight": 689.9554,
+   "false_alarm": {
+    "value": 0.7221,
+    "ci95": [
+     0.6085,
+     0.8186
+    ]
+   },
+   "false_alarm_upper": {
+    "value": 0.7344,
+    "ci95": [
+     0.619,
+     0.8319
+    ]
+   }
+  }
+ },
+ "per_100_tests": {
+  "ALLOW": {
+   "tests": 699,
+   "lower": 1.17,
+   "upper": 1.17
+  },
+  "DEFER": {
+   "tests": 695,
+   "lower": 0.9,
+   "upper": 1.41
+  },
+  "ALLOW+DEFER": {
+   "tests": 1394,
+   "lower": 1.04,
+   "upper": 1.29
+  },
+  "B": {
+   "tests": 4709,
+   "lower": 9.57,
+   "upper": 9.71
+  }
+ },
+ "differences": {
+  "B - ALLOW": {
+   "false": {
+    "value": 0.6251,
+    "ci95": [
+     0.5018,
+     0.7292
+    ]
+   },
+   "upper": {
+    "value": 0.6361,
+    "ci95": [
+     0.5124,
+     0.7413
+    ]
+   },
+   "reading": "shown"
+  },
+  "DEFER - ALLOW": {
+   "false": {
+    "value": 0.0123,
+    "ci95": [
+     -0.1463,
+     0.1713
+    ]
+   },
+   "upper": {
+    "value": 0.0827,
+    "ci95": [
+     -0.1069,
+     0.2805
+    ]
+   },
+   "reading": "not_shown"
+  },
+  "ALLOW+DEFER - ALLOW": {
+   "false": {
+    "value": 0.005,
+    "ci95": [
+     -0.0627,
+     0.069
+    ]
+   },
+   "upper": {
+    "value": 0.0339,
+    "ci95": [
+     -0.0437,
+     0.1164
+    ]
+   },
+   "reading": "not_shown"
+  }
+ },
+ "h1_refinement": {
+  "R1": {
+   "layer": "ALLOW+DEFER",
+   "stratum": {
+    "size": 29,
+    "cap": 40,
+    "taken": 29,
+    "inclusion_probability": 1.0
+   },
+   "labels": {
+    "defective": 5,
+    "sound": 24
+   },
+   "tests_with_for_by_model": {
+    "natasha": {
+     "defective": 5,
+     "sound": 17
+    },
+    "rubert_collection3": {
+     "sound": 1
+    },
+    "wikineural_mbert": {
+     "defective": 4,
+     "sound": 18
+    }
+   }
+  },
+  "R2": {
+   "layer": "B (REJECT)",
+   "stratum": {
+    "size": 64,
+    "cap": 40,
+    "taken": 40,
+    "inclusion_probability": 0.625
+   },
+   "labels": {
+    "ambiguous": 2,
+    "defective": 33,
+    "sound": 5
+   },
+   "tests_with_for_by_model": {
+    "natasha": {
+     "ambiguous": 1,
+     "defective": 17,
+     "sound": 4
+    },
+    "rubert_collection3": {
+     "defective": 6
+    },
+    "wikineural_mbert": {
+     "ambiguous": 1,
+     "defective": 23,
+     "sound": 1
+    },
+    "xlmr_large_wikiann": {
+     "defective": 5
+    }
+   }
+  }
+ },
+ "h2": "shown"
+}

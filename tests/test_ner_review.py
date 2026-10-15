@@ -103,5 +103,23 @@ class IngestTest(unittest.TestCase):
         self.assertEqual(result["labels"], {"ambiguous": 1, "defective": 2, "sound": 3})
 
 
+class EvalReviewTest(unittest.TestCase):
+    """The summary of the review of eval (in git) is repeated from the labels, the key and the records (outside git)."""
+
+    def test_repeat_gives_the_same_bytes(self):
+        import json
+        from scripts import ner_eval
+        from tests import needs
+        models = ("natasha", "wikineural_mbert", "xlmr_large_wikiann", "rubert_collection3")
+        needs.require(*[f"outputs/ner/eval/runs/{m}/records.jsonl" for m in models])
+        summary = ner_eval.ingest_review(write=False)
+        self.assertEqual(json.dumps(summary, ensure_ascii=False, indent=1) + "\n",
+                         (needs.ROOT / "outputs/ner/eval/review/summary.json").read_text(encoding="utf8"))
+        self.assertIs(summary["independent"], False)
+        self.assertLessEqual(sum(summary["labels"].values()), 150)
+        packet = json.loads((needs.ROOT / "outputs/ner/eval/review/packet.json").read_text(encoding="utf8"))
+        self.assertLessEqual(packet["strata"]["R2"]["taken"], 40)
+
+
 if __name__ == "__main__":
     unittest.main()
