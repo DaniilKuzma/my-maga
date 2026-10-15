@@ -24,6 +24,10 @@ UDPIPE_URL = ("https://raw.githubusercontent.com/jwijffels/udpipe.models.ud.2.5/
               "17d6bbfb7f138f9ba2cf04692f15d892becf0246/inst/udpipe-ud-2.5-191206/russian-syntagrus-ud-2.5-191206.udpipe")
 SBERQUAD = f".cache/sberquad-audit/train-{REVISION}.parquet"
 SBERQUAD_SHA256 = f".cache/sberquad-audit/train-{REVISION}.sha256"
+# FactRuEval-2016 at the commit of the NER pilot (= scripts/nir2_ner.py::CORPUS, REPOSITORY, COMMIT; tests/test_needs.py)
+NER_CORPUS = ".cache/ner/factRuEval-2016"
+NER_REPOSITORY = "https://github.com/dialogue-evaluation/factRuEval-2016"
+NER_COMMIT = "dfe96237fce79fde13b2021d1938587e4ea3042e"
 
 # what brings a file (a path, or a prefix of the paths): the longest matching prefix counts
 COMMANDS = {
@@ -62,6 +66,12 @@ COMMANDS = {
                                  "and their prediction cache, research/eda_baseline_protocol.md)",
     "outputs/nir3/cache/":"python scripts/nir3_regression.py runs and the runs of scripts/nir3_eval.py (GPU; the "
                            "prediction cache of NIR-3)",
+    # NER — the second task (PLAN_NER.md, Задача 1)
+    ".cache/ner/": f"git clone {NER_REPOSITORY} {NER_CORPUS} and git -C {NER_CORPUS} checkout {NER_COMMIT} "
+                      "(FactRuEval-2016, MIT; python scripts/ner_eval.py data checks the commit, research/NER.md §2)",
+    ".cache/ner_models/": "python scripts/ner_eval.py models --download (the NER models of research/NER.md §3 at "
+                          "their pinned versions, SHA-256 of the files in outputs/ner/models/)",
+    "outputs/ner/cache/": "python scripts/ner_eval.py runs (the prediction cache of the NER models)",
 }
 
 

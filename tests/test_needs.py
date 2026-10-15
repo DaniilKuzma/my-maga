@@ -38,6 +38,9 @@ class NeedsTest(unittest.TestCase):
         self.assertEqual(needs.ROOT / needs.UDPIPE, DEFAULT_MODEL)
         self.assertEqual(needs.UDPIPE_URL, MODEL_URL)
         self.assertEqual(needs.REVISION, audit.REVISION)
+        from scripts import nir2_ner  # the corpus of the NER pilot and of the NER experiment (PLAN_NER.md, Задача 1)
+        self.assertEqual(needs.ROOT / needs.NER_CORPUS, nir2_ner.CORPUS)
+        self.assertEqual((needs.NER_REPOSITORY, needs.NER_COMMIT), (nir2_ner.REPOSITORY, nir2_ner.COMMIT))
 
     def test_every_named_path_is_outside_git(self):
         paths = named_paths()

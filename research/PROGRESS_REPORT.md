@@ -3712,3 +3712,13 @@
   - Проверено: полный набор — 1215 OK; verify ×5 — intact, checks — intact; демонстрация совпадает с эталоном; CI — прогон 38561234424 (`cda944f`): 1215 тестов, OK, 155 пропусков; тег `thesis-final` — на коммит закрытия после зелёного CI.
   - Не удалось / отложено: снимок `research/verification.json` и проверка установки не переснимались (правило 12; установку по README проверила Задача 5); п. 3 Задачи 7 (`symmetry`) снят решением пользователя. Дальнейшие находки — ограничения (правило остановки).
   - До завершения доработки комплекса осталось ≈0%.
+
+## NER
+
+План — `PLAN_NER.md` (16 задач, шкала 100 → 0 %); определения, ход и итоги — `research/NER.md`.
+
+- 15.10.2026 — Задача 1: контракт, определения §4 до любого прогона модели, каркас `nir_ner/` и `scripts/ner_eval.py`.
+  - Файлы: `research/NER.md` §1–§4, `nir_ner/__init__.py`, `nir_ner/definitions.py`, `scripts/ner_eval.py` (подкоманды data … conclusions — заглушки, `--help` работает), `tests/test_ner_definitions.py`, `tests/test_ner_eval.py`, `tests/needs.py` (команды для `.cache/ner/`, `.cache/ner_models/`, `outputs/ner/cache/`), `tests/test_needs.py` (константы корпуса = `scripts/nir2_ner.py`), `.gitignore` (`outputs/ner/cache/`), `PLAN_NER.md` (уточнение 15.10.2026: вход модели — окно целиком); записи: —.
+  - Проверено: `test_ner_definitions`, `test_ner_eval`, `test_needs` — 20 OK; verify ×5 — intact, checks — intact; CI CI_LINE; Natasha размечает окно одной последовательностью (деления на предложения внутри нет).
+  - Не удалось / отложено: —.
+  - До завершения NER-эксперимента осталось ≈95%.

@@ -85,3 +85,6 @@ outputs/nir4/review2/eda/
 # Доработка комплекса, Задача 6: прогон эквивалентности кодом с правилом W5 (как outputs/nir4/review2/equivalence_run/);
 # в git — только outputs/nir4/finish/word_integrity_w5_equivalence.json
 outputs/nir4/finish/equivalence_w5_run/
+
+# NER — вторая задача (PLAN_NER.md): кэш предсказаний NER-моделей (воспроизводится scripts/ner_eval.py runs); веса — в .cache/ner_models/
+outputs/ner/cache/
