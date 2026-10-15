@@ -1,0 +1,707 @@
+{
+ "schema": "ner_dev_check",
+ "definitions": "research/NER.md §4",
+ "input": {
+  "path": "outputs/ner/data/dev.jsonl",
+  "sha256": "27488ead1361b839523264f245a9c50cb1c833fd14c741c3acf67f8d9423accf",
+  "windows": 615
+ },
+ "code_sha256": {
+  "nir_ner/models.py": "d182460d30cef581596d9e5eadfdf93d962bbebb01b474f8320b161af8a7929d",
+  "nir_ner/definitions.py": "26df210409de581db899b76aa85bba32c002e3ad2f245eba5974eab169d8509b"
+ },
+ "repeat_windows": 100,
+ "models": {
+  "natasha": {
+   "device": "cpu",
+   "gpu_before_loading": null,
+   "seconds": 2.1,
+   "predictions": 2014,
+   "predictions_sha256": "c11bab90cbecda328763d8f415114631132ea70d996f8eaa3045d8fb1901ad2f",
+   "windows_longer_than_the_model": 0,
+   "repeat": {
+    "first_sha256": "53e0155eddb5b5a5dc7b592a3a36789638299a4210d95f07a64d90aba7f86a34",
+    "second_sha256": "53e0155eddb5b5a5dc7b592a3a36789638299a4210d95f07a64d90aba7f86a34",
+    "equal": true
+   },
+   "quality": {
+    "soft": {
+     "PER": {
+      "gold": 632,
+      "predicted": 599,
+      "gold_found": 603,
+      "predicted_matched": 590,
+      "precision": 0.985,
+      "recall": 0.9541,
+      "f1": 0.9693
+     },
+     "ORG": {
+      "gold": 739,
+      "predicted": 526,
+      "gold_found": 490,
+      "predicted_matched": 469,
+      "precision": 0.8916,
+      "recall": 0.6631,
+      "f1": 0.7605
+     },
+     "LOC": {
+      "gold": 933,
+      "predicted": 889,
+      "gold_found": 840,
+      "predicted_matched": 837,
+      "precision": 0.9415,
+      "recall": 0.9003,
+      "f1": 0.9205
+     },
+     "all": {
+      "gold": 2304,
+      "predicted": 2014,
+      "gold_found": 1933,
+      "predicted_matched": 1896,
+      "precision": 0.9414,
+      "recall": 0.839,
+      "f1": 0.8872
+     }
+    },
+    "strict": {
+     "PER": {
+      "gold": 632,
+      "predicted": 599,
+      "gold_found": 573,
+      "predicted_matched": 573,
+      "precision": 0.9566,
+      "recall": 0.9066,
+      "f1": 0.931
+     },
+     "ORG": {
+      "gold": 739,
+      "predicted": 526,
+      "gold_found": 318,
+      "predicted_matched": 318,
+      "precision": 0.6046,
+      "recall": 0.4303,
+      "f1": 0.5028
+     },
+     "LOC": {
+      "gold": 933,
+      "predicted": 889,
+      "gold_found": 800,
+      "predicted_matched": 800,
+      "precision": 0.8999,
+      "recall": 0.8574,
+      "f1": 0.8782
+     },
+     "all": {
+      "gold": 2304,
+      "predicted": 2014,
+      "gold_found": 1691,
+      "predicted_matched": 1691,
+      "precision": 0.8396,
+      "recall": 0.7339,
+      "f1": 0.7832
+     }
+    }
+   },
+   "recall_by_position": {
+    "soft": {
+     "LOC": {
+      "initial": {
+       "found": 36,
+       "of": 38,
+       "recall": 0.9474
+      },
+      "internal": {
+       "found": 804,
+       "of": 895,
+       "recall": 0.8983
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 56,
+       "of": 81,
+       "recall": 0.6914
+      },
+      "internal": {
+       "found": 434,
+       "of": 658,
+       "recall": 0.6596
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 69,
+       "of": 82,
+       "recall": 0.8415
+      },
+      "internal": {
+       "found": 534,
+       "of": 550,
+       "recall": 0.9709
+      }
+     }
+    },
+    "strict": {
+     "LOC": {
+      "initial": {
+       "found": 36,
+       "of": 38,
+       "recall": 0.9474
+      },
+      "internal": {
+       "found": 764,
+       "of": 895,
+       "recall": 0.8536
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 36,
+       "of": 81,
+       "recall": 0.4444
+      },
+      "internal": {
+       "found": 282,
+       "of": 658,
+       "recall": 0.4286
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 69,
+       "of": 82,
+       "recall": 0.8415
+      },
+      "internal": {
+       "found": 504,
+       "of": 550,
+       "recall": 0.9164
+      }
+     }
+    }
+   }
+  },
+  "wikineural_mbert": {
+   "device": "cuda",
+   "gpu_before_loading": {
+    "name": "NVIDIA GeForce RTX 4070",
+    "memory_total_mib": 12282,
+    "memory_used_mib": 7027
+   },
+   "gpu_peak_allocated_mib": 704,
+   "seconds": 87.4,
+   "predictions": 1875,
+   "predictions_sha256": "c1c12571fbedefa13813e695515f24e1e9d0319acead1bb44f676b0ec0eb3946",
+   "windows_longer_than_the_model": 0,
+   "repeat": {
+    "first_sha256": "8299df625a07e6025c0b770a5b9bd1e038860a6fde74bded0fecf729c13be0a0",
+    "second_sha256": "8299df625a07e6025c0b770a5b9bd1e038860a6fde74bded0fecf729c13be0a0",
+    "equal": true
+   },
+   "quality": {
+    "soft": {
+     "PER": {
+      "gold": 632,
+      "predicted": 625,
+      "gold_found": 606,
+      "predicted_matched": 609,
+      "precision": 0.9744,
+      "recall": 0.9589,
+      "f1": 0.9666
+     },
+     "ORG": {
+      "gold": 739,
+      "predicted": 396,
+      "gold_found": 394,
+      "predicted_matched": 372,
+      "precision": 0.9394,
+      "recall": 0.5332,
+      "f1": 0.6802
+     },
+     "LOC": {
+      "gold": 933,
+      "predicted": 854,
+      "gold_found": 796,
+      "predicted_matched": 792,
+      "precision": 0.9274,
+      "recall": 0.8532,
+      "f1": 0.8887
+     },
+     "all": {
+      "gold": 2304,
+      "predicted": 1875,
+      "gold_found": 1796,
+      "predicted_matched": 1773,
+      "precision": 0.9456,
+      "recall": 0.7795,
+      "f1": 0.8546
+     }
+    },
+    "strict": {
+     "PER": {
+      "gold": 632,
+      "predicted": 625,
+      "gold_found": 595,
+      "predicted_matched": 595,
+      "precision": 0.952,
+      "recall": 0.9415,
+      "f1": 0.9467
+     },
+     "ORG": {
+      "gold": 739,
+      "predicted": 396,
+      "gold_found": 282,
+      "predicted_matched": 282,
+      "precision": 0.7121,
+      "recall": 0.3816,
+      "f1": 0.4969
+     },
+     "LOC": {
+      "gold": 933,
+      "predicted": 854,
+      "gold_found": 750,
+      "predicted_matched": 750,
+      "precision": 0.8782,
+      "recall": 0.8039,
+      "f1": 0.8394
+     },
+     "all": {
+      "gold": 2304,
+      "predicted": 1875,
+      "gold_found": 1627,
+      "predicted_matched": 1627,
+      "precision": 0.8677,
+      "recall": 0.7062,
+      "f1": 0.7787
+     }
+    }
+   },
+   "recall_by_position": {
+    "soft": {
+     "LOC": {
+      "initial": {
+       "found": 36,
+       "of": 38,
+       "recall": 0.9474
+      },
+      "internal": {
+       "found": 760,
+       "of": 895,
+       "recall": 0.8492
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 34,
+       "of": 81,
+       "recall": 0.4198
+      },
+      "internal": {
+       "found": 360,
+       "of": 658,
+       "recall": 0.5471
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 72,
+       "of": 82,
+       "recall": 0.878
+      },
+      "internal": {
+       "found": 534,
+       "of": 550,
+       "recall": 0.9709
+      }
+     }
+    },
+    "strict": {
+     "LOC": {
+      "initial": {
+       "found": 35,
+       "of": 38,
+       "recall": 0.9211
+      },
+      "internal": {
+       "found": 715,
+       "of": 895,
+       "recall": 0.7989
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 15,
+       "of": 81,
+       "recall": 0.1852
+      },
+      "internal": {
+       "found": 267,
+       "of": 658,
+       "recall": 0.4058
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 71,
+       "of": 82,
+       "recall": 0.8659
+      },
+      "internal": {
+       "found": 524,
+       "of": 550,
+       "recall": 0.9527
+      }
+     }
+    }
+   }
+  },
+  "xlmr_large_wikiann": {
+   "device": "cuda",
+   "gpu_before_loading": {
+    "name": "NVIDIA GeForce RTX 4070",
+    "memory_total_mib": 12282,
+    "memory_used_mib": 7849
+   },
+   "gpu_peak_allocated_mib": 2162,
+   "seconds": 231.1,
+   "predictions": 1858,
+   "predictions_sha256": "268f8b53980c015166d336b13da6d4e055c881ec8cf311cb745142e78d7a4e2a",
+   "windows_longer_than_the_model": 0,
+   "repeat": {
+    "first_sha256": "88476c11393966b3731d4268e6644287535753d36967453d0f567295f0296217",
+    "second_sha256": "88476c11393966b3731d4268e6644287535753d36967453d0f567295f0296217",
+    "equal": true
+   },
+   "quality": {
+    "soft": {
+     "PER": {
+      "gold": 632,
+      "predicted": 457,
+      "gold_found": 452,
+      "predicted_matched": 452,
+      "precision": 0.9891,
+      "recall": 0.7152,
+      "f1": 0.8301
+     },
+     "ORG": {
+      "gold": 739,
+      "predicted": 716,
+      "gold_found": 458,
+      "predicted_matched": 433,
+      "precision": 0.6047,
+      "recall": 0.6198,
+      "f1": 0.6122
+     },
+     "LOC": {
+      "gold": 933,
+      "predicted": 685,
+      "gold_found": 623,
+      "predicted_matched": 625,
+      "precision": 0.9124,
+      "recall": 0.6677,
+      "f1": 0.7711
+     },
+     "all": {
+      "gold": 2304,
+      "predicted": 1858,
+      "gold_found": 1533,
+      "predicted_matched": 1510,
+      "precision": 0.8127,
+      "recall": 0.6654,
+      "f1": 0.7317
+     }
+    },
+    "strict": {
+     "PER": {
+      "gold": 632,
+      "predicted": 457,
+      "gold_found": 446,
+      "predicted_matched": 446,
+      "precision": 0.9759,
+      "recall": 0.7057,
+      "f1": 0.8191
+     },
+     "ORG": {
+      "gold": 739,
+      "predicted": 716,
+      "gold_found": 329,
+      "predicted_matched": 329,
+      "precision": 0.4595,
+      "recall": 0.4452,
+      "f1": 0.4522
+     },
+     "LOC": {
+      "gold": 933,
+      "predicted": 685,
+      "gold_found": 583,
+      "predicted_matched": 583,
+      "precision": 0.8511,
+      "recall": 0.6249,
+      "f1": 0.7206
+     },
+     "all": {
+      "gold": 2304,
+      "predicted": 1858,
+      "gold_found": 1358,
+      "predicted_matched": 1358,
+      "precision": 0.7309,
+      "recall": 0.5894,
+      "f1": 0.6526
+     }
+    }
+   },
+   "recall_by_position": {
+    "soft": {
+     "LOC": {
+      "initial": {
+       "found": 31,
+       "of": 38,
+       "recall": 0.8158
+      },
+      "internal": {
+       "found": 592,
+       "of": 895,
+       "recall": 0.6615
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 51,
+       "of": 81,
+       "recall": 0.6296
+      },
+      "internal": {
+       "found": 407,
+       "of": 658,
+       "recall": 0.6185
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 56,
+       "of": 82,
+       "recall": 0.6829
+      },
+      "internal": {
+       "found": 396,
+       "of": 550,
+       "recall": 0.72
+      }
+     }
+    },
+    "strict": {
+     "LOC": {
+      "initial": {
+       "found": 31,
+       "of": 38,
+       "recall": 0.8158
+      },
+      "internal": {
+       "found": 552,
+       "of": 895,
+       "recall": 0.6168
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 41,
+       "of": 81,
+       "recall": 0.5062
+      },
+      "internal": {
+       "found": 288,
+       "of": 658,
+       "recall": 0.4377
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 56,
+       "of": 82,
+       "recall": 0.6829
+      },
+      "internal": {
+       "found": 390,
+       "of": 550,
+       "recall": 0.7091
+      }
+     }
+    }
+   }
+  },
+  "rubert_collection3": {
+   "device": "cuda",
+   "gpu_before_loading": {
+    "name": "NVIDIA GeForce RTX 4070",
+    "memory_total_mib": 12282,
+    "memory_used_mib": 8562
+   },
+   "gpu_peak_allocated_mib": 704,
+   "seconds": 168.6,
+   "predictions": 1998,
+   "predictions_sha256": "890cfbbaafcd1dd063cf346aab7f6a93a6d53b71581238cea255011ef6f0ef06",
+   "windows_longer_than_the_model": 0,
+   "repeat": {
+    "first_sha256": "fe6a6329987498bb9e447377f5c11ec79be4a6598ba3c4487553a95d5421edad",
+    "second_sha256": "fe6a6329987498bb9e447377f5c11ec79be4a6598ba3c4487553a95d5421edad",
+    "equal": true
+   },
+   "quality": {
+    "soft": {
+     "PER": {
+      "gold": 632,
+      "predicted": 641,
+      "gold_found": 612,
+      "predicted_matched": 602,
+      "precision": 0.9392,
+      "recall": 0.9684,
+      "f1": 0.9535
+     },
+     "ORG": {
+      "gold": 739,
+      "predicted": 490,
+      "gold_found": 450,
+      "predicted_matched": 418,
+      "precision": 0.8531,
+      "recall": 0.6089,
+      "f1": 0.7106
+     },
+     "LOC": {
+      "gold": 933,
+      "predicted": 867,
+      "gold_found": 815,
+      "predicted_matched": 809,
+      "precision": 0.9331,
+      "recall": 0.8735,
+      "f1": 0.9023
+     },
+     "all": {
+      "gold": 2304,
+      "predicted": 1998,
+      "gold_found": 1877,
+      "predicted_matched": 1829,
+      "precision": 0.9154,
+      "recall": 0.8147,
+      "f1": 0.8621
+     }
+    },
+    "strict": {
+     "PER": {
+      "gold": 632,
+      "predicted": 641,
+      "gold_found": 578,
+      "predicted_matched": 578,
+      "precision": 0.9017,
+      "recall": 0.9146,
+      "f1": 0.9081
+     },
+     "ORG": {
+      "gold": 739,
+      "predicted": 490,
+      "gold_found": 280,
+      "predicted_matched": 280,
+      "precision": 0.5714,
+      "recall": 0.3789,
+      "f1": 0.4557
+     },
+     "LOC": {
+      "gold": 933,
+      "predicted": 867,
+      "gold_found": 765,
+      "predicted_matched": 765,
+      "precision": 0.8824,
+      "recall": 0.8199,
+      "f1": 0.85
+     },
+     "all": {
+      "gold": 2304,
+      "predicted": 1998,
+      "gold_found": 1623,
+      "predicted_matched": 1623,
+      "precision": 0.8123,
+      "recall": 0.7044,
+      "f1": 0.7545
+     }
+    }
+   },
+   "recall_by_position": {
+    "soft": {
+     "LOC": {
+      "initial": {
+       "found": 35,
+       "of": 38,
+       "recall": 0.9211
+      },
+      "internal": {
+       "found": 780,
+       "of": 895,
+       "recall": 0.8715
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 48,
+       "of": 81,
+       "recall": 0.5926
+      },
+      "internal": {
+       "found": 402,
+       "of": 658,
+       "recall": 0.6109
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 81,
+       "of": 82,
+       "recall": 0.9878
+      },
+      "internal": {
+       "found": 531,
+       "of": 550,
+       "recall": 0.9655
+      }
+     }
+    },
+    "strict": {
+     "LOC": {
+      "initial": {
+       "found": 35,
+       "of": 38,
+       "recall": 0.9211
+      },
+      "internal": {
+       "found": 730,
+       "of": 895,
+       "recall": 0.8156
+      }
+     },
+     "ORG": {
+      "initial": {
+       "found": 28,
+       "of": 81,
+       "recall": 0.3457
+      },
+      "internal": {
+       "found": 252,
+       "of": 658,
+       "recall": 0.383
+      }
+     },
+     "PER": {
+      "initial": {
+       "found": 81,
+       "of": 82,
+       "recall": 0.9878
+      },
+      "internal": {
+       "found": 497,
+       "of": 550,
+       "recall": 0.9036
+      }
+     }
+    }
+   }
+  }
+ }
+}

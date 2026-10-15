@@ -1,0 +1,29 @@
+{
+ "schema": "ner_model",
+ "name": "natasha",
+ "kind": "natasha",
+ "source": "natasha 1.6.0 NewsNERTagger (slovnet 0.6.0, navec 0.10.0)",
+ "license": "MIT",
+ "corpus": "Nerus",
+ "training": "Nerus: Lenta.ru news annotated by the teacher Slovnet BERT NER; the teacher saw FactRuEval-2016 (02_bert_ner of Slovnet), the developers evaluate the model on FactRuEval (research/NIR2.md §27)",
+ "factrueval_testset": "unknown — mark: the teacher was trained with FactRuEval as a second set",
+ "type_map": {
+  "PER": "PER",
+  "LOC": "LOC",
+  "ORG": "ORG"
+ },
+ "device": "cpu",
+ "package_files": [
+  "data/model/slovnet_ner_news_v1.tar",
+  "data/emb/navec_news_v1_1B_250K_300d_100q.tar"
+ ],
+ "files_sha256": {
+  "data/model/slovnet_ner_news_v1.tar": "16c3343a6572ddf0e2b2fc1923113de15a7f5ca5bde90e780dd590418665603e",
+  "data/emb/navec_news_v1_1B_250K_300d_100q.tar": "f07270833d78523edc5781538d67038e95b43975e4a7ae757c693b687f9cbfca"
+ },
+ "versions": {
+  "natasha": "1.6.0",
+  "slovnet": "0.6.0",
+  "navec": "0.10.0"
+ }
+}

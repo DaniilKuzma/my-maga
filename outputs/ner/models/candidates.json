@@ -1,0 +1,598 @@
+{
+ "schema": "ner_model_candidates",
+ "rule": "research/NER.md §3.1 (committed ee9904e before the search)",
+ "query": "https://huggingface.co/api/models?pipeline_tag=token-classification&filter=ru&sort=downloads&direction=-1&limit=50&full=true",
+ "note": "the parameter language=ru of the API did not filter by language (English models came first); filter=ru selects the models with the tag ru",
+ "searched_at": "2026-10-15T09:36:34Z",
+ "natasha": "mandatory (the model of the pilot), corpus Nerus",
+ "spacy_ru_core_news_lg": "not taken: trained on Nerus, the corpus of Natasha (one model per corpus)",
+ "counts": {
+  "admitted": 3,
+  "rejected": 28,
+  "not_considered": 19
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "id": "Babelscape/wikineural-multilingual-ner",
+   "downloads": 625866,
+   "sha": "bed6ee7a45d2827b6c90a4fd7983f0241ae0a5c1",
+   "license_tag": "cc-by-nc-sa-4.0",
+   "datasets_tag": [
+    "Babelscape/wikineural"
+   ],
+   "decision": "admitted",
+   "reason": "PER / ORG / LOC (+MISC, left out); WikiNEuRal with Russian; non-commercial license — marked; fast tokenizer; not FactRuEval",
+   "corpus": "WikiNEuRal"
+  },
+  {
+   "rank": 2,
+   "id": "segment-any-text/sat-3l-sm",
+   "downloads": 485311,
+   "sha": "137da054051ad9f1eac42025f758db4ac9f22535",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: sentence segmentation",
+   "corpus": null
+  },
+  {
+   "rank": 3,
+   "id": "segment-any-text/sat-12l-sm",
+   "downloads": 133581,
+   "sha": "d70c72a9331b2d5a9e82baad00c64964a23a09bb",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: sentence segmentation",
+   "corpus": null
+  },
+  {
+   "rank": 4,
+   "id": "Qwen/Qwen3-ForcedAligner-0.6B-hf",
+   "downloads": 77438,
+   "sha": "c07281df297b9905d24a508279258cccf987a064",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: speech forced alignment",
+   "corpus": null
+  },
+  {
+   "rank": 5,
+   "id": "FacebookAI/xlm-roberta-large-finetuned-conll03-english",
+   "downloads": 76506,
+   "sha": "18f95e9924f3f452df09cc90945073906ef18f1e",
+   "license_tag": null,
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "rule 1: trained on English CoNLL-2003 only, Russian is not in the training data",
+   "corpus": "CoNLL-2003 en"
+  },
+  {
+   "rank": 6,
+   "id": "RUPunct/RUPunct_big",
+   "downloads": 36162,
+   "sha": "d05f73afd84b57a45b83238c35b866bc625fe247",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: punctuation / casing restoration",
+   "corpus": null
+  },
+  {
+   "rank": 7,
+   "id": "kontur-ai/sbert_punc_case_ru",
+   "downloads": 18593,
+   "sha": "f778dc6c63bb0ec235a220488862509810e54583",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: punctuation / casing restoration",
+   "corpus": null
+  },
+  {
+   "rank": 8,
+   "id": "51la5/roberta-large-NER",
+   "downloads": 17450,
+   "sha": "a1e14ce81283022007d6229f98d6325dda413454",
+   "license_tag": null,
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "rule 1: trained on English CoNLL-2003 only, Russian is not in the training data",
+   "corpus": "CoNLL-2003 en"
+  },
+  {
+   "rank": 9,
+   "id": "segment-any-text/sat-1l-sm",
+   "downloads": 13426,
+   "sha": "00a783439c201b20ee91ee1624dc817f1bf0e578",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: sentence segmentation",
+   "corpus": null
+  },
+  {
+   "rank": 10,
+   "id": "segment-any-text/sat-3l",
+   "downloads": 10416,
+   "sha": "a3b7ba6b61881d619989757aea971cde7d3d6a98",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: sentence segmentation",
+   "corpus": null
+  },
+  {
+   "rank": 11,
+   "id": "segment-any-text/sat-12l",
+   "downloads": 8968,
+   "sha": "ec70032f27b87a26e1ce2907a97eb9c9cf53eab1",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: sentence segmentation",
+   "corpus": null
+  },
+  {
+   "rank": 12,
+   "id": "numind/NuNER-multilingual-v0.1",
+   "downloads": 5984,
+   "sha": "58bf81aef1f42ae56039f38acba710d11d3bbe7a",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "rule 1: an encoder without a NER head (BertModel, embeddings for fine-tuning)",
+   "corpus": null
+  },
+  {
+   "rank": 13,
+   "id": "benjamin/wtp-canine-s-12l",
+   "downloads": 4345,
+   "sha": "2ae00cd493ec7867203799acfa49352c689f87de",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: sentence segmentation",
+   "corpus": null
+  },
+  {
+   "rank": 14,
+   "id": "FacebookAI/xlm-roberta-large-finetuned-conll03-german",
+   "downloads": 4156,
+   "sha": "1fbcc7a00a69ce5ab754623154a8e9cc6ba868e2",
+   "license_tag": null,
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "rule 1: trained on German CoNLL-2003 only",
+   "corpus": null
+  },
+  {
+   "rank": 15,
+   "id": "tabularisai/eu-pii-safeguard",
+   "downloads": 4151,
+   "sha": "c928cd51d4f28723289098a4ad59955413afcc05",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "rule 1: PII labels, not PER / LOC / ORG — names split into first / last names, no organizations; rule 2: gated commercial-evaluation license",
+   "corpus": null
+  },
+  {
+   "rank": 16,
+   "id": "benjamin/wtp-bert-mini",
+   "downloads": 4120,
+   "sha": "ac9218133a447014fa557a9997a1422def9bc6e8",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: sentence segmentation",
+   "corpus": null
+  },
+  {
+   "rank": 17,
+   "id": "RUNorm/RUNorm-tagger",
+   "downloads": 3832,
+   "sha": "ce379228483424b9bf7cca3175c7777bd53b2945",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: text normalization tagger",
+   "corpus": null
+  },
+  {
+   "rank": 18,
+   "id": "segment-any-text/sat-6l-sm",
+   "downloads": 2904,
+   "sha": "d85d2b6ddfb19036c4c8e8b3b7ca45da684b0905",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: sentence segmentation",
+   "corpus": null
+  },
+  {
+   "rank": 19,
+   "id": "Wismut/nym-pii-multilingual",
+   "downloads": 2785,
+   "sha": "0ed0242d67a30ca6a83e5f118506ff1e1daf83ca",
+   "license_tag": "mit",
+   "datasets_tag": [
+    "Wismut/nym-pii-multilingual-data"
+   ],
+   "decision": "rejected",
+   "reason": "rule 1: PII labels, not PER / LOC / ORG — names split into first / last names, organizations only as company names",
+   "corpus": null
+  },
+  {
+   "rank": 20,
+   "id": "LiquidAI/LFM2.5-Encoder-350M-PII-Detector",
+   "downloads": 2086,
+   "sha": "b8c9cf3d2d6ae52501b35a27ba46f271449c9ce2",
+   "license_tag": "other",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "rule 1: PII labels, not PER / LOC / ORG — names split into first / last names, no organizations; rule 2: license other",
+   "corpus": null
+  },
+  {
+   "rank": 21,
+   "id": "RUPunct/RUPunct_small",
+   "downloads": 1888,
+   "sha": "97aa9196b313e931424a5401fa42bc69dd15acd9",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: punctuation / casing restoration",
+   "corpus": null
+  },
+  {
+   "rank": 22,
+   "id": "Gherman/bert-base-NER-Russian",
+   "downloads": 1855,
+   "sha": "fc6b2c5a2c5d7c82da7416f7fd9c055159bbb984",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "rule 1: names and address parts (first / last name, city, street), no organizations",
+   "corpus": null
+  },
+  {
+   "rank": 23,
+   "id": "LiquidAI/LFM2.5-Encoder-350M-Policy-Linter",
+   "downloads": 1855,
+   "sha": "2a56cb94a7083a90263ea5270523ccc10e7ce8af",
+   "license_tag": "other",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: policy linting; license other",
+   "corpus": null
+  },
+  {
+   "rank": 24,
+   "id": "redmadrobot-rnd/rubert-base-pii-ner",
+   "downloads": 1678,
+   "sha": "c802e8cd26f85d1cf920973ea6f83965a0618d63",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [
+    "redmadrobot-rnd/pii_train",
+    "redmadrobot-rnd/pii_benchmark"
+   ],
+   "decision": "rejected",
+   "reason": "rule 1: PII labels, not PER / LOC / ORG — names split into first / last names, no organizations",
+   "corpus": null
+  },
+  {
+   "rank": 25,
+   "id": "cstr/pcs-xlmr-base-GGUF",
+   "downloads": 1510,
+   "sha": "27f17edbd7e33949f42a9a4fe4322b5af8172e6b",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: punctuation / casing restoration (GGUF)",
+   "corpus": null
+  },
+  {
+   "rank": 26,
+   "id": "segment-any-text/sat-6l",
+   "downloads": 1393,
+   "sha": "6b7bb74976d3e86dee68e2d0e906eaf270802620",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "not NER: sentence segmentation",
+   "corpus": null
+  },
+  {
+   "rank": 27,
+   "id": "jplu/tf-xlm-r-ner-40-lang",
+   "downloads": 1099,
+   "sha": "4400c6fa835523b5f141ab4eaa543c5b89ddc322",
+   "license_tag": null,
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "rule 4: TensorFlow weights only (tf_model.h5); transformers 5.17 does not load them and tensorflow is not installed",
+   "corpus": "WikiANN"
+  },
+  {
+   "rank": 28,
+   "id": "vladlinv/ru-pii-ner-gliner2.5",
+   "downloads": 1095,
+   "sha": "7ed92ea48f59ca7044ecde89f9c802fe63d360ee",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "rule 1: PII labels, not PER / LOC / ORG — names split into first / last names, no organizations; needs the gliner package",
+   "corpus": null
+  },
+  {
+   "rank": 29,
+   "id": "stanfordnlp/stanza-ru",
+   "downloads": 1023,
+   "sha": "5cb6d5c9240c721af08c9a66edefdc9ea8dc4c0b",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [],
+   "decision": "rejected",
+   "reason": "the rule takes transformers besides Natasha (§3.1); Stanza NER is a BiLSTM-CRF of the stanza package",
+   "corpus": "WikiNER"
+  },
+  {
+   "rank": 30,
+   "id": "julian-schelb/roberta-ner-multilingual",
+   "downloads": 924,
+   "sha": "d0a19147f3bb0065c8091459e3d35405ce9d48da",
+   "license_tag": "mit",
+   "datasets_tag": [
+    "wikiann"
+   ],
+   "decision": "admitted",
+   "reason": "PER / ORG / LOC; WikiANN with Russian; MIT; fast tokenizer; not FactRuEval",
+   "corpus": "WikiANN"
+  },
+  {
+   "rank": 31,
+   "id": "viktor-shcherb/sberbank-rubert-base-collection3",
+   "downloads": 878,
+   "sha": "65ccbf8d2d25229c3858631bb24bb794c0c6907c",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [
+    "RCC-MSU/collection3"
+   ],
+   "decision": "admitted",
+   "reason": "PER / ORG / LOC; Collection3 (Russian news); Apache-2.0; fast tokenizer; not FactRuEval; the composition is complete",
+   "corpus": "Collection3"
+  },
+  {
+   "rank": 32,
+   "id": "Wismut/nym-pii-multilingual-small",
+   "downloads": 857,
+   "sha": "4348999cd3c2e20c49615e9af7c6bbb45b64cd85",
+   "license_tag": "mit",
+   "datasets_tag": [
+    "Wismut/nym-pii-multilingual-data"
+   ],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 33,
+   "id": "ekhodzitsky/rupunct-small-onnx",
+   "downloads": 791,
+   "sha": "c4a35be7e4a413cdfb08427db75b621b571569c9",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 34,
+   "id": "nesemenpolkov/msu-wiki-ner",
+   "downloads": 776,
+   "sha": "d6162ceabb901124cf90d70a0ff4a197e9840dca",
+   "license_tag": null,
+   "datasets_tag": [
+    "RCC-MSU/collection3"
+   ],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 35,
+   "id": "SIRIS-Lab/citation-parser-ENTITY",
+   "downloads": 575,
+   "sha": "cb76531ba056cfc18d8bccdb99b6fdcf1f2e1f7b",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [
+    "SIRIS-Lab/citation-parser-ENTITY"
+   ],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 36,
+   "id": "benjamin/wtp-bert-tiny",
+   "downloads": 567,
+   "sha": "f273481c4ebfac3fd02bdf77974f4372e549890c",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 37,
+   "id": "LLAIMlegal/ru-legal-ner",
+   "downloads": 531,
+   "sha": "924a4b1912ec6e55a4be959cab215ad8ff32a750",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 38,
+   "id": "IlyaGusev/ru-word-stress-transformer",
+   "downloads": 465,
+   "sha": "b44e211f5bf6987df732d80708b27527826150fa",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 39,
+   "id": "Horizon-Labs/pii-redactor-small",
+   "downloads": 458,
+   "sha": "8bfbc15e90a044607264a21c3669385b4c3d748d",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [
+    "ai4privacy/pii-masking-openpii-1.5m",
+    "nvidia/Nemotron-PII",
+    "gretelai/gretel-pii-masking-en-v1"
+   ],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 40,
+   "id": "LiquidAI/LFM2.5-Encoder-350M-Spellchecker",
+   "downloads": 404,
+   "sha": "4e2f724c10985e9ec90f34189c22be5d5f2e41e0",
+   "license_tag": "other",
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 41,
+   "id": "onnx-community/ner-rubert-tiny-news-ONNX",
+   "downloads": 399,
+   "sha": "930eccc0b433dae84126a5837e9a169f0a4639e3",
+   "license_tag": "mit",
+   "datasets_tag": [
+    "RCC-MSU/collection3"
+   ],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 42,
+   "id": "onnx-community/bert-base-NER-Russian-ONNX",
+   "downloads": 394,
+   "sha": "2bd219a78a06657c59fa8c2540ccbad703972e7c",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 43,
+   "id": "surdan/LaBSE_ner_nerel",
+   "downloads": 343,
+   "sha": "162232ae2fa4dc6e44b8ac5a57ac11a528a441a1",
+   "license_tag": null,
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 44,
+   "id": "dmargutierrez/distilbert-base-multilingual-cased-mapa_coarse-ner",
+   "downloads": 337,
+   "sha": "7bf00734f485472ccac0484237cfe981274390e5",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [
+    "lextreme"
+   ],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 45,
+   "id": "iitolstykh/GigaCheck-Detector-Multi",
+   "downloads": 318,
+   "sha": "9fabe1503f99cc8a6f639996f9475c3ec19bc067",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [
+    "iitolstykh/LLMTrace_detection"
+   ],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 46,
+   "id": "RUPunct/RUPunct_medium",
+   "downloads": 315,
+   "sha": "af9d9fb7fbd9077aed7c4aafb78fdb3bb3b4c2b7",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 47,
+   "id": "r1char9/ner-rubert-tiny-news",
+   "downloads": 308,
+   "sha": "b5bfb41d74e1d0faa24457c7f5ebae834661b138",
+   "license_tag": "mit",
+   "datasets_tag": [
+    "RCC-MSU/collection3"
+   ],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 48,
+   "id": "ScienceSoft/scnsoft-pii-encoder",
+   "downloads": 291,
+   "sha": "b1a36210f99ef293a4d42697ef6b2ba548dd9208",
+   "license_tag": "other",
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 49,
+   "id": "segment-any-text/sat-1l",
+   "downloads": 274,
+   "sha": "9a19799b04da9d9aea976d857da9d5ec97cf71a2",
+   "license_tag": "mit",
+   "datasets_tag": [],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  },
+  {
+   "rank": 50,
+   "id": "Horizon-Labs/punctuation-restoration-small",
+   "downloads": 257,
+   "sha": "ee31fdfc5304f876ea3b0dd72d30eda7e940b2b1",
+   "license_tag": "apache-2.0",
+   "datasets_tag": [
+    "HuggingFaceFW/fineweb-2",
+    "HuggingFaceFW/fineweb"
+   ],
+   "decision": "not_considered",
+   "reason": "the composition is complete (three transformers admitted)",
+   "corpus": null
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "schema": "ner_model",
+ "name": "xlmr_large_wikiann",
+ "kind": "transformer",
+ "hf_id": "julian-schelb/roberta-ner-multilingual",
+ "revision": "d0a19147f3bb0065c8091459e3d35405ce9d48da",
+ "license": "MIT",
+ "corpus": "WikiANN",
+ "training": "WikiANN: Wikipedia, 21 languages including Russian (XLM-RoBERTa large fine-tuned)",
+ "factrueval_testset": "no (Wikipedia data)",
+ "type_map": {
+  "PER": "PER",
+  "ORG": "ORG",
+  "LOC": "LOC"
+ },
+ "device": "cuda",
+ "files_sha256": {
+  "config.json": "f76b2747c36992721d82ff61d562ab0ac706371553d8eaf42624ab763a3d9b8f",
+  "model.safetensors": "90d9d2d1b393906c7fe1d0f3c3feb73832d74a634802690ba47644e727a6d441",
+  "tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+  "tokenizer_config.json": "82fff1729ddbf4290758e16271df613780ee7acbe53ab0512f3b14ca801d2f0e",
+  "special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f"
+ },
+ "settings": {
+  "max_length": 512,
+  "stride": 128,
+  "dtype": "float32",
+  "aggregation": "first token of a word, BIO over words",
+  "trim": "whitespace and Unicode P* at the edges of a span"
+ },
+ "labels": [
+  "B-LOC",
+  "B-ORG",
+  "B-PER",
+  "I-LOC",
+  "I-ORG",
+  "I-PER",
+  "O"
+ ],
+ "architecture": [
+  "XLMRobertaForTokenClassification"
+ ],
+ "max_position_embeddings": 514,
+ "search": {
+  "rank": 30,
+  "downloads": 924,
+  "sha": "d0a19147f3bb0065c8091459e3d35405ce9d48da"
+ }
+}

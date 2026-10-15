@@ -1,0 +1,50 @@
+{
+ "schema": "ner_model",
+ "name": "rubert_collection3",
+ "kind": "transformer",
+ "hf_id": "viktor-shcherb/sberbank-rubert-base-collection3",
+ "revision": "65ccbf8d2d25229c3858631bb24bb794c0c6907c",
+ "license": "apache-2.0",
+ "corpus": "Collection3",
+ "training": "Collection3 (RCC-MSU): Russian news with PER, LOC, ORG (sberbank-ai/ruBert-base fine-tuned)",
+ "factrueval_testset": "no (Collection3 is another corpus)",
+ "type_map": {
+  "PER": "PER",
+  "ORG": "ORG",
+  "LOC": "LOC"
+ },
+ "device": "cuda",
+ "files_sha256": {
+  "config.json": "6d6e290ed07f08b3d207cd13f1cd467ad14741d62c87fbfbfa01d4bab12f75a4",
+  "model.safetensors": "e6e1fded7800bdb82c80647ebc7078e3a3d29fa00d8730dbac9ea388479d765e",
+  "vocab.txt": "bbe5063cc3d7a314effd90e9c5099cf493b81f2b9552c155264e16eeab074237",
+  "tokenizer.json": "fe9c4825b72936c65d0eed88ce38badf4e387846728109f499e25d592c6db61c",
+  "tokenizer_config.json": "c475a21c27f3cce995f122e40c94cbde6e851e4c7130c74562decd0f5c91a116",
+  "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+ },
+ "settings": {
+  "max_length": 512,
+  "stride": 128,
+  "dtype": "float32",
+  "aggregation": "first token of a word, BIO over words",
+  "trim": "whitespace and Unicode P* at the edges of a span"
+ },
+ "labels": [
+  "B-LOC",
+  "B-ORG",
+  "B-PER",
+  "I-LOC",
+  "I-ORG",
+  "I-PER",
+  "O"
+ ],
+ "architecture": [
+  "BertForTokenClassification"
+ ],
+ "max_position_embeddings": 512,
+ "search": {
+  "rank": 31,
+  "downloads": 878,
+  "sha": "65ccbf8d2d25229c3858631bb24bb794c0c6907c"
+ }
+}

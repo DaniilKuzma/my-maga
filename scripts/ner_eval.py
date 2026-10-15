@@ -108,11 +108,157 @@ def build_data(parse=None):
     return manifest
 
 
+def gpu_state():
+    """Name, total and used memory of the GPU by nvidia-smi (None without it): the occupancy is recorded (rule 6)."""
+    import subprocess
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,memory.used", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if not out:
+        return None
+    name, total, used = [x.strip() for x in out.splitlines()[0].split(",")]
+    return {"name": name, "memory_total_mib": int(total), "memory_used_mib": int(used)}
+
+
+def write_records():
+    """outputs/ner/models/<name>.json for the chosen models (Задача 3): source, version, license, training data by the
+    card, type map, labels of the model, device, settings of the adapter, SHA-256 of the files."""
+    from importlib.metadata import version
+    from nir_ner import models
+    candidates = {c["id"]: c for c in json.loads((models.RECORDS / "candidates.json").read_text(encoding="utf8"))[
+        "candidates"]}
+    for name, spec in models.MODELS.items():
+        document = {"schema": "ner_model", "name": name, **{k: v for k, v in spec.items() if k != "files"},
+                    "files_sha256": models.files_sha256(name)}
+        if spec["kind"] == "transformer":
+            config = json.loads((models.model_dir(name) / "config.json").read_text(encoding="utf8"))
+            document.update(settings=models.SETTINGS, labels=sorted(set(config["id2label"].values())),
+                            architecture=config["architectures"],
+                            max_position_embeddings=config["max_position_embeddings"],
+                            search={k: candidates[spec["hf_id"]][k] for k in ("rank", "downloads", "sha")})
+        else:
+            document["versions"] = {p: version(p) for p in ("natasha", "slovnet", "navec")}
+        write_atomic(models.record_path(name), json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+    return list(models.MODELS)
+
+
+def quality(rows, predicted, mode):
+    """Precision, recall and F1 of the predictions against the gold of the windows by type and overall (§4.3)."""
+    from nir_ner import definitions
+    cells = {kind: Counter() for kind in (*definitions.TYPES, "all")}
+    for row in rows:
+        gold, preds = definitions.gold(row["entities"]), predicted[row["id"]]
+        for kind in (*definitions.TYPES, "all"):
+            g = [m for m in gold if kind in ("all", m[0])]
+            p = [x for x in preds if kind in ("all", x[0])]
+            cells[kind]["gold"] += len(g)
+            cells[kind]["predicted"] += len(p)
+            cells[kind]["gold_found"] += sum(definitions.found(g, p, mode))
+            cells[kind]["predicted_matched"] += sum(definitions.found(p, g, mode))
+    result = {}
+    for kind, c in cells.items():
+        precision = c["predicted_matched"] / c["predicted"] if c["predicted"] else None
+        recall = c["gold_found"] / c["gold"] if c["gold"] else None
+        f1 = None if precision is None or recall is None else             (2 * precision * recall / (precision + recall) if precision + recall else 0.0)
+        result[kind] = {**dict(c), **{k: None if v is None else round(v, 4)
+                                      for k, v in (("precision", precision), ("recall", recall), ("f1", f1))}}
+    return result
+
+
+def recall_by_position(rows, predicted, mode):
+    """Recall of the gold mentions by type and position on the sources (descriptive, the observation of the pilot)."""
+    from nir_ner import definitions
+    cells = {}
+    for row in rows:
+        gold = definitions.gold(row["entities"])
+        for (kind, start, end), hit in zip(gold, definitions.found(gold, predicted[row["id"]], mode)):
+            where = definitions.position(row["context"], row["sentences"], start, end)
+            cell = cells.setdefault(kind, {}).setdefault(where, [0, 0])
+            cell[0], cell[1] = cell[0] + hit, cell[1] + 1
+    return {kind: {pos: {"found": f, "of": n, "recall": round(f / n, 4)} for pos, (f, n) in sorted(c.items())}
+            for kind, c in sorted(cells.items())}
+
+
+def peak():
+    """Peak memory allocated by torch on the GPU since the last reset, MiB (None without CUDA); reset after reading."""
+    import torch
+    if not torch.cuda.is_available():
+        return None
+    value = round(torch.cuda.max_memory_allocated() / 2 ** 20)
+    torch.cuda.reset_peak_memory_stats()
+    return value
+
+
+def release():
+    """Free the memory of a deleted model on the GPU."""
+    import gc
+    gc.collect()
+    import torch
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+
+REPEAT = 100  # windows of dev for the repeatability check (the first ones in the order of dev.jsonl)
+
+
+def check_dev(names=None, device=None):
+    """Задача 3, item 5: the models on the sources of dev (no generator) -> outputs/ner/models/dev_check.json. The
+    repeatability check loads the model again and compares the canonical predictions of the first REPEAT windows."""
+    import time
+    from nir_ner import definitions, models
+    from scripts.audit_sberquad import canonical
+    rows = [json.loads(line) for line in (DATA / "dev.jsonl").read_text(encoding="utf8").splitlines()]
+    result = {"schema": "ner_dev_check", "definitions": "research/NER.md §4", "input": {
+        "path": "outputs/ner/data/dev.jsonl", "sha256": digest((DATA / "dev.jsonl").read_bytes()), "windows": len(rows)},
+        "code_sha256": {p: digest((ROOT / p).read_bytes()) for p in ("nir_ner/models.py", "nir_ner/definitions.py")},
+        "repeat_windows": REPEAT, "models": {}}
+    for name in names or list(models.MODELS):
+        state = gpu_state() if models.MODELS[name]["kind"] == "transformer" else None
+        release()
+        peak()  # the peak of this model only
+        began = time.time()
+        model = models.load(name, device)
+        predicted = {r["id"]: model.predict(r["context"]) for r in rows}
+        seconds = time.time() - began
+        long_texts = model.long_texts
+        del model  # one copy of the model on the GPU at a time
+        release()
+        again = models.load(name, device)
+        first = canonical([[r["id"], predicted[r["id"]]] for r in rows[:REPEAT]])
+        second = canonical([[r["id"], again.predict(r["context"])] for r in rows[:REPEAT]])
+        result["models"][name] = {
+            "device": device or models.MODELS[name]["device"], "gpu_before_loading": state,
+            "gpu_peak_allocated_mib": peak(), "seconds": round(seconds, 1),
+            "predictions": sum(len(p) for p in predicted.values()),
+            "predictions_sha256": digest(canonical([[r["id"], predicted[r["id"]]] for r in rows])),
+            "windows_longer_than_the_model": long_texts,
+            "repeat": {"first_sha256": digest(first), "second_sha256": digest(second), "equal": first == second},
+            "quality": {mode: quality(rows, predicted, mode) for mode in definitions.MATCHES},
+            "recall_by_position": {mode: recall_by_position(rows, predicted, mode) for mode in definitions.MATCHES}}
+        del again
+        release()
+        print(name, result["models"][name]["quality"]["soft"]["all"], result["models"][name]["repeat"]["equal"],
+              flush=True)
+    path = models.RECORDS / "dev_check.json"
+    if path.exists() and names:
+        result["models"] = {**json.loads(path.read_text(encoding="utf8"))["models"], **result["models"]}
+    write_atomic(path, json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+    return result
+
+
 def parser():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(dest="command", required=True, metavar="command")
     for name, (task, text) in COMMANDS.items():
-        commands.add_parser(name, help=f"{text} ({task})", description=f"{text} (PLAN_NER.md, {task}).")
+        sub = commands.add_parser(name, help=f"{text} ({task})", description=f"{text} (PLAN_NER.md, {task}).")
+        if name == "models":
+            sub.add_argument("--download", action="store_true",
+                             help="download the transformers at their commits into .cache/ner_models/ and write the "
+                                  "records of the models; without it — the check on dev")
+            sub.add_argument("--model", action="append", help="only these models (the check on dev)")
+            sub.add_argument("--device", help="cuda or cpu instead of the device of the record")
     return cli
 
 
@@ -127,6 +273,15 @@ def main(argv=None):
             entry["passes"] = split["passes"]
             entry["variants"] = {v: (c["windows"], c["initial_by_type"].get("PER", 0)) for v, c in split["variants"].items()}
         print(json.dumps({"counts": summary, "overlap": manifest["overlap_dev_eval"]}, ensure_ascii=False, indent=1))
+        return
+    if arguments.command == "models":
+        from nir_ner import models
+        if arguments.download:
+            for name in models.TRANSFORMERS:
+                models.download(name)
+            print(write_records())
+            return
+        check_dev(arguments.model, arguments.device)
         return
     task, _ = COMMANDS[arguments.command]
     raise SystemExit(f"{arguments.command}: not done yet — PLAN_NER.md, {task}")

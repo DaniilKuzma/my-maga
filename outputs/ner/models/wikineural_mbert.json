@@ -1,0 +1,52 @@
+{
+ "schema": "ner_model",
+ "name": "wikineural_mbert",
+ "kind": "transformer",
+ "hf_id": "Babelscape/wikineural-multilingual-ner",
+ "revision": "bed6ee7a45d2827b6c90a4fd7983f0241ae0a5c1",
+ "license": "cc-by-nc-sa-4.0 (non-commercial)",
+ "corpus": "WikiNEuRal",
+ "training": "WikiNEuRal: Wikipedia, silver annotation, 9 languages including Russian (mBERT fine-tuned on all of them)",
+ "factrueval_testset": "no (Wikipedia data)",
+ "type_map": {
+  "PER": "PER",
+  "ORG": "ORG",
+  "LOC": "LOC"
+ },
+ "device": "cuda",
+ "files_sha256": {
+  "config.json": "8bd6d9c4ba8fce84407876a7711090363259313bb94a3e5ae350d5f6d287092f",
+  "model.safetensors": "34b3e27fbcd0b54c45cc08ffc7b4e07a7a301480b65cd6430bbbd34daa00f6a3",
+  "vocab.txt": "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
+  "tokenizer.json": "511a5c79d1bf8fa398ca411a9ca9b57285e5d77ed3950a4f94751f3951f46966",
+  "tokenizer_config.json": "36ce1a5d3254656a75f62114f41eed8d9bf57f5e10714c3a2139787cae84fb74",
+  "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+ },
+ "settings": {
+  "max_length": 512,
+  "stride": 128,
+  "dtype": "float32",
+  "aggregation": "first token of a word, BIO over words",
+  "trim": "whitespace and Unicode P* at the edges of a span"
+ },
+ "labels": [
+  "B-LOC",
+  "B-MISC",
+  "B-ORG",
+  "B-PER",
+  "I-LOC",
+  "I-MISC",
+  "I-ORG",
+  "I-PER",
+  "O"
+ ],
+ "architecture": [
+  "BertForTokenClassification"
+ ],
+ "max_position_embeddings": 512,
+ "search": {
+  "rank": 1,
+  "downloads": 625866,
+  "sha": "bed6ee7a45d2827b6c90a4fd7983f0241ae0a5c1"
+ }
+}
