@@ -1,0 +1,80 @@
+"""Reading rules of the NER experiment (PLAN_NER.md, задачи 5 и 7; nir_ner/reading.py; research/ner_protocol.md)."""
+import unittest
+
+from nir_ner import definitions as d, reading as r
+
+
+def entity(transition, soft, kind="PER", strict=None):
+    return {"type": kind, "transition": transition, "soft": soft, "strict": strict or soft}
+
+
+def record(status, entities, window="w"):
+    layers = {"ALLOW": ["ALLOW", "B"], "DEFER": ["DEFER", "B"], "REJECT": ["B"]}[status]
+    return {"status": status, "layers": layers, "window": window, "entities": entities}
+
+
+class SideTest(unittest.TestCase):
+    def test_for_and_against(self):
+        self.assertEqual(r.side(entity("internal->initial", d.VIOLATION)), r.FOR)
+        self.assertEqual(r.side(entity("initial->internal", d.REVERSE)), r.FOR)
+        self.assertEqual(r.side(entity("internal->initial", d.REVERSE)), r.AGAINST)
+        self.assertEqual(r.side(entity("initial->internal", d.VIOLATION)), r.AGAINST)
+        for event in (d.FOUND_BOTH, d.MISSED_BOTH):
+            self.assertIsNone(r.side(entity("internal->initial", event)))
+        self.assertIsNone(r.side(entity("internal", d.VIOLATION)))  # no change of position: not a pair
+
+
+class SignTestTest(unittest.TestCase):
+    def test_exact_two_sided(self):
+        self.assertEqual(r.sign_test(6, 0), 2 / 64)
+        self.assertEqual(r.sign_test(0, 6), 2 / 64)
+        self.assertAlmostEqual(r.sign_test(7, 2), 2 * (1 + 9 + 36) / 512)
+        self.assertEqual(r.sign_test(3, 3), 1.0)
+        self.assertEqual(r.sign_test(0, 0), 1.0)
+        self.assertLess(r.sign_test(6, 0), r.ALPHA)       # 6 pairs can show the effect
+        self.assertGreater(r.sign_test(5, 0), r.ALPHA)    # 5 cannot: hence LOW_PAIRS = 6
+
+
+class PairedTest(unittest.TestCase):
+    def test_reading_by_layer(self):
+        records = [record("ALLOW", [entity("internal->initial", d.VIOLATION)] * 3 + [entity("internal", d.VIOLATION)]),
+                   record("DEFER", [entity("initial->internal", d.REVERSE)] * 3, window="v"),
+                   record("REJECT", [entity("initial->internal", d.VIOLATION)] * 5),
+                   record("ALLOW", [entity("internal->initial", d.FOUND_BOTH, kind="ORG", strict=d.VIOLATION)])]
+        main = r.paired(records)
+        self.assertEqual((main[r.FOR], main[r.AGAINST], main["discordant"]), (6, 0, 6))
+        self.assertEqual(main["reading"], r.SHOWN)
+        self.assertEqual(main["by_direction"]["internal->initial"], {r.FOR: 3, r.AGAINST: 0, "concordant": 0})
+        self.assertEqual(main["distinct_mentions"], {r.FOR: 6, r.AGAINST: 0})
+        allow = r.paired(records, "ALLOW")
+        self.assertEqual((allow["discordant"], allow["reading"]), (3, r.LOW_DATA))
+        b = r.paired(records, "B")
+        self.assertEqual((b[r.FOR], b[r.AGAINST], b["reading"]), (6, 5, r.NOT_SHOWN))
+        self.assertEqual(r.paired(records, kind="ORG")["discordant"], 0)
+        with self.assertRaises(ValueError):
+            r.in_layer(records[0], "S2")
+
+    def test_more_against_is_not_shown(self):
+        records = [record("ALLOW", [entity("initial->internal", d.VIOLATION)] * 8)]
+        result = r.paired(records)
+        self.assertLess(result["p"], r.ALPHA)
+        self.assertEqual(result["reading"], r.NOT_SHOWN)
+
+    def test_distinct_mentions_across_tests(self):
+        records = [record("ALLOW", [entity("internal->initial", d.VIOLATION)]) for _ in range(4)]
+        self.assertEqual(r.paired(records)["distinct_mentions"][r.FOR], 1)  # one mention of one window in 4 tests
+
+
+class VerdictTest(unittest.TestCase):
+    def test_majority_of_the_admitted_models(self):
+        self.assertEqual((r.majority(4), r.majority(3)), (3, 2))
+        S, N, L = r.SHOWN, r.NOT_SHOWN, r.LOW_DATA
+        self.assertEqual(r.verdict({"a": S, "b": S, "c": S, "d": N}), r.CONFIRMED)
+        self.assertEqual(r.verdict({"a": S, "b": S, "c": L, "d": N}), r.INSUFFICIENT)
+        self.assertEqual(r.verdict({"a": S, "b": L, "c": L, "d": L}), r.INSUFFICIENT)
+        self.assertEqual(r.verdict({"a": S, "b": S, "c": N, "d": N}), r.NOT_CONFIRMED)
+        self.assertEqual(r.verdict({"a": S, "b": S, "c": N}), r.CONFIRMED)
+
+
+if __name__ == "__main__":
+    unittest.main()
