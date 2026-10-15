@@ -3719,6 +3719,6 @@
 
 - 15.10.2026 — Задача 1: контракт, определения §4 до любого прогона модели, каркас `nir_ner/` и `scripts/ner_eval.py`.
   - Файлы: `research/NER.md` §1–§4, `nir_ner/__init__.py`, `nir_ner/definitions.py`, `scripts/ner_eval.py` (подкоманды data … conclusions — заглушки, `--help` работает), `tests/test_ner_definitions.py`, `tests/test_ner_eval.py`, `tests/needs.py` (команды для `.cache/ner/`, `.cache/ner_models/`, `outputs/ner/cache/`), `tests/test_needs.py` (константы корпуса = `scripts/nir2_ner.py`), `.gitignore` (`outputs/ner/cache/`), `PLAN_NER.md` (уточнение 15.10.2026: вход модели — окно целиком); записи: —.
-  - Проверено: `test_ner_definitions`, `test_ner_eval`, `test_needs` — 20 OK; verify ×5 — intact, checks — intact; CI CI_LINE; Natasha размечает окно одной последовательностью (деления на предложения внутри нет).
+  - Проверено: `test_ner_definitions`, `test_ner_eval`, `test_needs` — 20 OK; verify ×5 — intact, checks — intact; CI — прогон 38704402222 (`38f8459`): 1230 тестов, OK, 155 пропусков; Natasha размечает окно одной последовательностью (деления на предложения внутри нет).
   - Не удалось / отложено: —.
   - До завершения NER-эксперимента осталось ≈95%.
