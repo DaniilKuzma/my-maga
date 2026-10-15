@@ -1,0 +1,50 @@
+{
+ "schema": "ner_review_packet",
+ "protocol": "research/ner_protocol.md",
+ "items": 139,
+ "strata": {
+  "R1": {
+   "size": 29,
+   "cap": 40,
+   "taken": 29,
+   "inclusion_probability": 1.0
+  },
+  "R2": {
+   "size": 64,
+   "cap": 40,
+   "taken": 40,
+   "inclusion_probability": 0.625
+  },
+  "R3": {
+   "size": 52,
+   "cap": 25,
+   "taken": 25,
+   "inclusion_probability": 0.480769
+  },
+  "R4": {
+   "size": 44,
+   "cap": 25,
+   "taken": 25,
+   "inclusion_probability": 0.568182
+  },
+  "R5": {
+   "size": 440,
+   "cap": 20,
+   "taken": 20,
+   "inclusion_probability": 0.045455
+  }
+ },
+ "order": "items by SHA-256(test id), mixed across the strata (decision of the user 15.10.2026)",
+ "hidden": [
+  "model",
+  "layer",
+  "status",
+  "family",
+  "event",
+  "side of a pair",
+  "predictions"
+ ],
+ "packet_sha256": "ef5d355b300b2dc6a6c58727403f9df7f511832cd49a56d26063b634979ad976",
+ "key_sha256": "78133e95f56ffbbf92e1f014234e87eec99cfb9c2c471bf0b80557a8a2a85ea3",
+ "code_sha256": "bb5ccb3778cefbeb4f2e632b6486a560fc5a3978641e4fb11b6fd590d71d9950"
+}

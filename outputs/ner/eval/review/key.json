@@ -1,0 +1,2411 @@
+{
+ "schema": "ner_review_key",
+ "seed": "ner-review-2026-10-15",
+ "caps": {
+  "R1": 40,
+  "R2": 40,
+  "R3": 25,
+  "R4": 25,
+  "R5": 20
+ },
+ "strata": {
+  "R1": {
+   "size": 29,
+   "cap": 40,
+   "taken": 29,
+   "inclusion_probability": 1.0
+  },
+  "R2": {
+   "size": 64,
+   "cap": 40,
+   "taken": 40,
+   "inclusion_probability": 0.625
+  },
+  "R3": {
+   "size": 52,
+   "cap": 25,
+   "taken": 25,
+   "inclusion_probability": 0.480769
+  },
+  "R4": {
+   "size": 44,
+   "cap": 25,
+   "taken": 25,
+   "inclusion_probability": 0.568182
+  },
+  "R5": {
+   "size": 440,
+   "cap": 20,
+   "taken": 20,
+   "inclusion_probability": 0.045455
+  }
+ },
+ "items": {
+  "N001": {
+   "test_id": "14cb11c4fc7ff7e455a0d55c39c4131195bc1ab0372c7656746773ba4a2c9d4a",
+   "stratum": "R3",
+   "document": "testset/book_3746",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N002": {
+   "test_id": "04cfaf5460edc6f08e4a120103441c092b955b2aa68002af33415c9c32061ff2",
+   "stratum": "R1",
+   "document": "testset/book_3677",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N003": {
+   "test_id": "4e49f4f2b3c6973999cb58a252a701ddcef71c138e7421663b539dfe6a381cca",
+   "stratum": "R1",
+   "document": "testset/book_3539",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N004": {
+   "test_id": "182ade4f55a204682c67a192046e54beee3367ed7830a926e1720351d5bd5bfa",
+   "stratum": "R2",
+   "document": "testset/book_3708",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N005": {
+   "test_id": "81b8de7cd4b5721113e028cf252ebf0efcca07041f5246ec7f832acde74a3b74",
+   "stratum": "R2",
+   "document": "testset/book_3796",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N006": {
+   "test_id": "e21572368ac666e704bfd828794334c2934e22cdc9ac68544a02a52efe11e7fa",
+   "stratum": "R5",
+   "document": "testset/book_3883",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N007": {
+   "test_id": "27cff5e99555d4d31f478e15cda2c8cb1515faf70239c9906e3c94d328bbe6e7",
+   "stratum": "R2",
+   "document": "testset/book_3581",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N008": {
+   "test_id": "4afe7fe9413016ba75604666f9ce7c1750f56158544eea9ef2ae51117dae746f",
+   "stratum": "R1",
+   "document": "testset/book_3801",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": [
+    "xlmr_large_wikiann"
+   ]
+  },
+  "N009": {
+   "test_id": "3d8c2be5b5a5bf872b23a25437adac953eeb0e6fe833f6894bdc3e52a96e49c4",
+   "stratum": "R2",
+   "document": "testset/book_3962",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N010": {
+   "test_id": "20037fdfe3057032bcf046b84cc3415c4c76f63851b6eacdc25a9e227bf4b05a",
+   "stratum": "R2",
+   "document": "testset/book_3811",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N011": {
+   "test_id": "6a7021d6e5d21ecc398c7dd158fe0843e3e7c13d741fd4464adf7c5ba83af33a",
+   "stratum": "R5",
+   "document": "testset/book_3981",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N012": {
+   "test_id": "bb0940944b2ee965b67598111d73f6d28d49a47380e32262af0d96cc5bfa5938",
+   "stratum": "R3",
+   "document": "testset/book_3769",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "rubert_collection3",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N013": {
+   "test_id": "72316e4e029ee1b5d3768da5ecca9aa21e444b51b4c06330f39462aa95be8add",
+   "stratum": "R3",
+   "document": "testset/book_3762",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N014": {
+   "test_id": "1ad2d976bd08868116d6f2eacd8fa20fd7816aea599427693b28f25e415bd45b",
+   "stratum": "R4",
+   "document": "testset/book_3776",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N015": {
+   "test_id": "f04dd640e8885e625d5554088628ac137854215651031cd88bfe3e1fcfd1fd23",
+   "stratum": "R3",
+   "document": "testset/book_3972",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "natasha",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N016": {
+   "test_id": "5ed7ba6bfd7368a1db118ee6a5e291554fa2fa235cb52240535c34a3b56728c6",
+   "stratum": "R4",
+   "document": "testset/book_3877",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N017": {
+   "test_id": "2c17f84a546aa99b5194954c010f5bae93578a924e0f831fbab06a8537df5238",
+   "stratum": "R3",
+   "document": "testset/book_3828",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N018": {
+   "test_id": "cce582f309d796e2de9c1b01b1395819262ed721846b9d441216dc001cad5e5b",
+   "stratum": "R4",
+   "document": "testset/book_3982",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "adverbial_clause_swap",
+   "violated": [
+    "natasha"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N019": {
+   "test_id": "393e0df279e0b8910a3b15bdfd0081f3ba574121d61fb27e24edb521554ae773",
+   "stratum": "R1",
+   "document": "testset/book_3714",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N020": {
+   "test_id": "cbff5b0075554aa02db364fa41ec0aade460cf76e994148e3bd386387b853781",
+   "stratum": "R4",
+   "document": "testset/book_3767",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N021": {
+   "test_id": "795546454368b864d350b70220d9e4b673a1517dc1596e910a697f9db93a1888",
+   "stratum": "R1",
+   "document": "testset/book_3688",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N022": {
+   "test_id": "95790a4e3de064c50bfecac1004e4d7c95cf93e4481f0d89fc7c9790814b54d3",
+   "stratum": "R5",
+   "document": "testset/book_3882",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N023": {
+   "test_id": "69a7bf5c5285bc2540c4d157300d4f7246b903efdd08db5c6446bb6130fe487e",
+   "stratum": "R2",
+   "document": "testset/book_3790",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N024": {
+   "test_id": "3fb7602ceb83518f165d9cb368b9fd7d37e61e0b0eb5742a3f7bdbb333a74cdb",
+   "stratum": "R2",
+   "document": "testset/book_3757",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": [
+    "xlmr_large_wikiann"
+   ]
+  },
+  "N025": {
+   "test_id": "0df8655d9868745e4086b50af19c7f70567ed1d15b8f7d1a9400b02dfa8aebce",
+   "stratum": "R1",
+   "document": "testset/book_3714",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N026": {
+   "test_id": "26efd9277c76d3b7f9dcf565791dd8ef7a86b8a5b8e12984b40d1d69375d39e8",
+   "stratum": "R3",
+   "document": "testset/book_3771",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": [
+    "xlmr_large_wikiann"
+   ]
+  },
+  "N027": {
+   "test_id": "1e616c1aeaa634c1060135a4b8a8c44db2417d034923f5789145aba9796001f9",
+   "stratum": "R4",
+   "document": "testset/book_3776",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "place_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N028": {
+   "test_id": "c49f81ec1096ea7cfdc669e07d7d1499ead93c8832f25d7099828d1d499313c8",
+   "stratum": "R2",
+   "document": "testset/book_3555",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N029": {
+   "test_id": "83f7acdaff89af2101112d45681fcdefd83c165fac32916112feb90b2f3c0eec",
+   "stratum": "R2",
+   "document": "testset/book_3696",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N030": {
+   "test_id": "f536b1b7d5bbbfcb41744856c81398fee0f388430914df3f5f4a6c783063ff63",
+   "stratum": "R1",
+   "document": "testset/book_3881",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N031": {
+   "test_id": "e3424651ff21270ad0ad808213114993b099d49214184e4049077ef700ecdd17",
+   "stratum": "R2",
+   "document": "testset/book_3677",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N032": {
+   "test_id": "0971651396341e770659f908081350faea2bad0d97ec235bce4c72bd229585fe",
+   "stratum": "R5",
+   "document": "testset/book_3615",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N033": {
+   "test_id": "b1d282e91437f4afe9eeb0057e9d455f26b286496aeb767f6b0cdd22d06148b6",
+   "stratum": "R3",
+   "document": "testset/book_3802",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N034": {
+   "test_id": "e1239655711faf1181ce79eff2c7e8e3c75d2a7a0a59bd46df43f0b0558867d0",
+   "stratum": "R4",
+   "document": "testset/book_3982",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "rubert_collection3"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N035": {
+   "test_id": "f38a91315f3ec90bac742fee7d353b9af933f656211583caea89cd6ad172dbc1",
+   "stratum": "R2",
+   "document": "testset/book_3937",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N036": {
+   "test_id": "87929c4019383adc83933e0a0c64f9ece8ba6fc18c51b5c0c7071bab040333c7",
+   "stratum": "R4",
+   "document": "testset/book_3915",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N037": {
+   "test_id": "ac5e0a671c22e49b81d9d334b2ed6af33f99801f1fe360bf80e00f635165c80a",
+   "stratum": "R1",
+   "document": "testset/book_3878",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N038": {
+   "test_id": "761256ee896d93a459a9d3fbbe97bdeebcbf16d973d849dbf74894bc60786531",
+   "stratum": "R1",
+   "document": "testset/book_3937",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N039": {
+   "test_id": "79fb34cb39620aa72a853583bafafa3a22a20dc941a5d5569eb861e3cadb42af",
+   "stratum": "R5",
+   "document": "testset/book_3734",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N040": {
+   "test_id": "cc8767ac6e711cd71bfb1efc2db47f28768c7c94061ed6388aa1ab113074d1a4",
+   "stratum": "R1",
+   "document": "testset/book_3539",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N041": {
+   "test_id": "345871e20cd179a63289154fae4c1a6b58e79e2fa6b1b54178e4d465de5795c0",
+   "stratum": "R4",
+   "document": "testset/book_3775",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N042": {
+   "test_id": "758860bc3684fa457a3e8df7f652ee635b322bc1d959a6c4a04545e0d1d2e1ea",
+   "stratum": "R2",
+   "document": "testset/book_3865",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N043": {
+   "test_id": "e20c58e6a111cd7138554561765b314adc7de0085f5d5212956dc3da7645cecc",
+   "stratum": "R4",
+   "document": "testset/book_3886",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N044": {
+   "test_id": "db24ba1f3f5e79f31b6e1eca45a9b88919ecd2965e7db2e3e88ecae165ee3a56",
+   "stratum": "R1",
+   "document": "testset/book_3865",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N045": {
+   "test_id": "efdf0381dc209a0035e2cc2ddb74cecbfd1cff890edae942ce2c09135259e5f0",
+   "stratum": "R2",
+   "document": "testset/book_3820",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N046": {
+   "test_id": "6247fca333b2080a0108f5ae0a41ccb2e6eb1a528aea52abbbcbe41c773e3cfa",
+   "stratum": "R5",
+   "document": "testset/book_3840",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N047": {
+   "test_id": "2f43a64bc6a5728f97100bab43b05619caa47984f710b9760cc0c1c526c69155",
+   "stratum": "R1",
+   "document": "testset/book_3961",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N048": {
+   "test_id": "d14a62974c6a8789467fdcff29e36b12e93aac294bbb595ab5ac61e061d53c9d",
+   "stratum": "R1",
+   "document": "testset/book_3752",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": [
+    "rubert_collection3",
+    "xlmr_large_wikiann"
+   ]
+  },
+  "N049": {
+   "test_id": "b4cfa56587a33ec214fdd7259d060848a8711de5ae18e2d4016b2a96031426fc",
+   "stratum": "R2",
+   "document": "testset/book_3820",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N050": {
+   "test_id": "ab66c2b8cc30237855c69a49f29ea5f1e9acdb1d20ffa56f6a9d98c8d4901ad0",
+   "stratum": "R4",
+   "document": "testset/book_3942",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N051": {
+   "test_id": "325ebce265fe2b3f69930e3d68390518e120b6607ec34241012f74d59864c031",
+   "stratum": "R4",
+   "document": "testset/book_3539",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "place_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N052": {
+   "test_id": "bffd73561603c2ee80d8e7e30677b1f3e0ebdaa59bd54b807dbea1443789f3b4",
+   "stratum": "R3",
+   "document": "testset/book_3820",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "place_group_move",
+   "violated": [
+    "natasha",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N053": {
+   "test_id": "10d9dc8ad3648e14f700b5f3bf80e68daaf408fa3c67d300a5d4b4783ad73188",
+   "stratum": "R3",
+   "document": "testset/book_3714",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N054": {
+   "test_id": "fc058c1131081bc01acbb4a5db14a7d5e66d1114ffe07d0d5fcdaeaeaafa38ad",
+   "stratum": "R2",
+   "document": "testset/book_3757",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3"
+   ],
+   "for": [
+    "rubert_collection3"
+   ],
+   "against": []
+  },
+  "N055": {
+   "test_id": "9829c7fb59b5f6a0faf0cc8d86e977db89913e2e9b586dada63b38321c601619",
+   "stratum": "R4",
+   "document": "testset/book_3734",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N056": {
+   "test_id": "a812406f7c673eb8d6602779aba43ccde82f4b77e35513089d68b33913d1038f",
+   "stratum": "R4",
+   "document": "testset/book_3824",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "adverbial_clause_swap",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N057": {
+   "test_id": "0530f545063df866df66d9b84c0b2a9c53e2b36a27a6fe98b7c0833c93cffa50",
+   "stratum": "R5",
+   "document": "testset/book_3882",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N058": {
+   "test_id": "21e36d2f444932bbbd9a9ff62ec667e39395af3f615740ad8aea74a594be7478",
+   "stratum": "R5",
+   "document": "testset/book_3539",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N059": {
+   "test_id": "2aad18e4e9753dc196d348f1cd2edab3ff9b36f8e48909730bfad5f3619f5c47",
+   "stratum": "R2",
+   "document": "testset/book_3734",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N060": {
+   "test_id": "cb693bd729e8b5ddb9c8445d7ee340c027a95e70f484fcfadfc122380b907dad",
+   "stratum": "R2",
+   "document": "testset/book_3790",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N061": {
+   "test_id": "6eba584c03114c01cb814cf3276a7ab6deb988b4ad090732bc231ae0c8fbfb5b",
+   "stratum": "R4",
+   "document": "testset/book_3915",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N062": {
+   "test_id": "bfed2de673c4ac1a27932c5627bb13d5fdad09852a9e0d4ff1f09a7f126bb764",
+   "stratum": "R3",
+   "document": "testset/book_3769",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "rubert_collection3",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N063": {
+   "test_id": "6b09187543d1e1907188eb2a60e43ce3b3007c2bab11c542a41f7ec88e108ab1",
+   "stratum": "R2",
+   "document": "testset/book_3714",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N064": {
+   "test_id": "aff01131e837ea88e1d06db3df11936db1b4f729cb2f38d12ea1bd018a8dcd63",
+   "stratum": "R1",
+   "document": "testset/book_3820",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3",
+    "xlmr_large_wikiann"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N065": {
+   "test_id": "59f9d27b3bf9dd310bcdd74cf6bcdb19a5c2393e331300c016ba643636e8fe7c",
+   "stratum": "R1",
+   "document": "testset/book_3881",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N066": {
+   "test_id": "f619484d4db21bcd502283e6fa7a10aa57961e6b7c6c88c960bd4533bba8ee94",
+   "stratum": "R3",
+   "document": "testset/book_3977",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N067": {
+   "test_id": "c65e5e3b7e49b7434071ad705e35d34deebe585606286d6fd9666859be4bcf1a",
+   "stratum": "R3",
+   "document": "testset/book_3802",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N068": {
+   "test_id": "3d6cb8075ba291a9a9d91d3e87f54f92426977f0d9dd8065e0e19609ee82f17f",
+   "stratum": "R2",
+   "document": "testset/book_3890",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N069": {
+   "test_id": "84b7b6a77f907f6bf6cded227fd23c83b06c39a78e7161026d29903c669db085",
+   "stratum": "R1",
+   "document": "testset/book_3829",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N070": {
+   "test_id": "fd7865cf959613e35b7e20a49b4a320cd71d048908c64b96b85583303e57a917",
+   "stratum": "R1",
+   "document": "testset/book_3574",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N071": {
+   "test_id": "d55d1da7e58fa4435bae753c3039ed032d2a8b8566a52ef2a5e03629cea767b9",
+   "stratum": "R4",
+   "document": "testset/book_3539",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N072": {
+   "test_id": "ace59092c9086f693bfc4cee64c792828e78b57d050372a251cbe17759ee2289",
+   "stratum": "R2",
+   "document": "testset/book_3539",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N073": {
+   "test_id": "5f46ed3854f4da04e0d95e4e1de6fd1e291b12b685fdbb569d9d2e28d1544520",
+   "stratum": "R2",
+   "document": "testset/book_3632",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N074": {
+   "test_id": "5b7d2e79e5d11417341431b116140b642da88dbc6bafbaba3968faba8503ff89",
+   "stratum": "R2",
+   "document": "testset/book_3615",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N075": {
+   "test_id": "5457f4f16b4ec16c55a578841d2d8b21f03c37ba66705108ea016afcdc947ad6",
+   "stratum": "R2",
+   "document": "testset/book_3581",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": [
+    "xlmr_large_wikiann"
+   ]
+  },
+  "N076": {
+   "test_id": "de3e19c98ffb9030dbcc8557cc899692190cd2da657c5dccd7bc58735616cf86",
+   "stratum": "R3",
+   "document": "testset/book_3940",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N077": {
+   "test_id": "7169ba1be8ba1e8120a9605c405fc707e4bbfad2273f6cd754ae7df9b4c3537d",
+   "stratum": "R2",
+   "document": "testset/book_3615",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "xlmr_large_wikiann"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N078": {
+   "test_id": "eaa7da48f550087610fbb7849b6b2af38fdb3b0cf4b6c864263b0c68006242c3",
+   "stratum": "R4",
+   "document": "testset/book_3811",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N079": {
+   "test_id": "f8044c697b9b8a30ba5601d4991dde337b15feb3dd9c8356267f91ea5209f50b",
+   "stratum": "R3",
+   "document": "testset/book_3909",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N080": {
+   "test_id": "ce1cfe664774e4b747120e974da030ec2dad9378a67ebfbd42c56b0063157492",
+   "stratum": "R2",
+   "document": "testset/book_3744",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3",
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "for": [
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N081": {
+   "test_id": "27b014803c4fa3761d2067ac970d33320bad0b8a7bde8eea4f46860412839b40",
+   "stratum": "R4",
+   "document": "testset/book_3687",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N082": {
+   "test_id": "1e3b9789222b3cd05377aa1470a8ef18ef408ff9c35bd21ad93d5c2f4b888145",
+   "stratum": "R1",
+   "document": "testset/book_3539",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N083": {
+   "test_id": "c6263136c88a06c5e054db7b8c64568015bc5c055b2f71300c58f238dbe104d9",
+   "stratum": "R2",
+   "document": "testset/book_3708",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "against": []
+  },
+  "N084": {
+   "test_id": "29251a0447a0342f31c68993bfaa88e98c496154c8173a959f379cc6073499ed",
+   "stratum": "R2",
+   "document": "testset/book_3796",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N085": {
+   "test_id": "2b233ee65a83c19c570502ca91090e1ec8a1ce3719cbfc7a65c29cf485b2daa4",
+   "stratum": "R1",
+   "document": "testset/book_3865",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N086": {
+   "test_id": "31731cc9e73aa6e3f44bddd6f8db20fcdddd9953c32d118ae1fd340ab0f46801",
+   "stratum": "R3",
+   "document": "testset/book_3702",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N087": {
+   "test_id": "7dbacbffe9dfbbc326ade9178aae042abfe6fc6fceed1c8080069b5761ee00ee",
+   "stratum": "R2",
+   "document": "testset/book_3555",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "xlmr_large_wikiann"
+   ],
+   "against": []
+  },
+  "N088": {
+   "test_id": "33f8db68c6cdab7c5e55eab2af79853818306cedc7bf412bb93c094c288e3e65",
+   "stratum": "R5",
+   "document": "testset/book_3776",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N089": {
+   "test_id": "4c186cb487a2e24d904b29bff9292b0180116f0376ad3c1f52e15b4a015bfbad",
+   "stratum": "R4",
+   "document": "testset/book_3632",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N090": {
+   "test_id": "c9a212bc645cef2ea290f672e0ca5716b87cb4ad37de8d5332717b73abf39142",
+   "stratum": "R4",
+   "document": "testset/book_3688",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N091": {
+   "test_id": "df405799fe27573129c931587662cf54214bffe89d6a9c77d7d7bbf1e092c17f",
+   "stratum": "R2",
+   "document": "testset/book_3881",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N092": {
+   "test_id": "697fe9b9c04bc78e106b6963a492333aa38c577ca270fbd3dee35d34d14897ff",
+   "stratum": "R5",
+   "document": "testset/book_3840",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N093": {
+   "test_id": "e3531035bb1f63c5f160d0c849a044d17a03687caa54f1a31a180d2ff93b0d56",
+   "stratum": "R4",
+   "document": "testset/book_3909",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N094": {
+   "test_id": "07c44104583df0dc7b401579b4ed974f21b7b5b8c04793265ccef82eafba9ad7",
+   "stratum": "R1",
+   "document": "testset/book_3744",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N095": {
+   "test_id": "e58fcd7d15e333a45d7d95bd64705689a3d889e281474dfdb83bea8deaba72ba",
+   "stratum": "R4",
+   "document": "testset/book_3979",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N096": {
+   "test_id": "ac12e0dc7036a350bf3ee30159bef4e4b7680a2bf13d5ea1c388ce667f32c3b1",
+   "stratum": "R2",
+   "document": "testset/book_3842",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N097": {
+   "test_id": "8f40e09ad66d727d94e4443de13acbe7b10b0bf7fb9e4fd365bf58db7a6d2d39",
+   "stratum": "R2",
+   "document": "testset/book_3539",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [
+    "xlmr_large_wikiann"
+   ],
+   "against": []
+  },
+  "N098": {
+   "test_id": "a3b248178d5beb8860480f49d5e9227d91e3c8b144a2fe39a81be16628e8b13b",
+   "stratum": "R1",
+   "document": "testset/book_3539",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N099": {
+   "test_id": "8e1bc30d6da65abbb83b31cc666f0ecb36dd1f9cb1b1f785640690a4af398be1",
+   "stratum": "R5",
+   "document": "testset/book_3982",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N100": {
+   "test_id": "84190137988f9d7b6c78d4c3357f650db4365d59b9e97514b461ed076a50ca0e",
+   "stratum": "R3",
+   "document": "testset/book_3811",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N101": {
+   "test_id": "5226c0caec38fc548edbff2a3591dc1cd91c11742a096ecd41677f4aeb20d6aa",
+   "stratum": "R2",
+   "document": "testset/book_3865",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N102": {
+   "test_id": "5f4b7e3aed59f0258ad116a0fcd8be0eea2630aaf0bf0162d6ab16c38e139089",
+   "stratum": "R2",
+   "document": "testset/book_3865",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N103": {
+   "test_id": "099562ce35695655ec7b3b47bcfc42d02f24bb0e02955a34c6a1e79a349aae1c",
+   "stratum": "R1",
+   "document": "testset/book_3539",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N104": {
+   "test_id": "766b7df37bd3b0463e46e0ac54e468598446d61821616d24c1bb981f8d5557a3",
+   "stratum": "R2",
+   "document": "testset/book_3865",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N105": {
+   "test_id": "8689185b5317f08d4f7f4653645b6fc05c2010522b410250f0dacca6ba3f8eb2",
+   "stratum": "R1",
+   "document": "testset/book_3961",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N106": {
+   "test_id": "b0e7861ba8dbac80a37d9b016f99c54230c5088b09891eb2c531eae5b12490cb",
+   "stratum": "R3",
+   "document": "testset/book_3973",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N107": {
+   "test_id": "6d0d70dcd7c58e822ed74ea84fb59ab8f2440a50be6a84b146a50f93d4e689ec",
+   "stratum": "R1",
+   "document": "testset/book_3677",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N108": {
+   "test_id": "86315f7a5df42ccd2af74224a4647fd08d6fa5eb03067d8569b8ab48cba86bed",
+   "stratum": "R2",
+   "document": "testset/book_3644",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N109": {
+   "test_id": "ba9f63335e1fc53f443d93dd92080cc82e37589e54ed4ec8c2643743b976a1bd",
+   "stratum": "R5",
+   "document": "testset/book_3790",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": [
+    "xlmr_large_wikiann"
+   ]
+  },
+  "N110": {
+   "test_id": "593860ea74887f1883a3f65d245ec739e5dd1fe73d54e1d7100aa48b96fd7c50",
+   "stratum": "R3",
+   "document": "testset/book_3734",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N111": {
+   "test_id": "984ad85d3da00b0703424ea853ebc8ef772b37f9976e148bb26d1d30866b36ab",
+   "stratum": "R4",
+   "document": "testset/book_3555",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N112": {
+   "test_id": "68d75f153f86a6f0f23689916e96196543580f9e873c57ab3b215ffd4a9a6611",
+   "stratum": "R4",
+   "document": "testset/book_3937",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N113": {
+   "test_id": "5114e2a754190b6053eebcc4a79b04358268af37756a8bf72f0491cfff3283eb",
+   "stratum": "R3",
+   "document": "testset/book_3811",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N114": {
+   "test_id": "31502a0bbc97151222f14ceb3633133cb31d5430a7141621c74cc4a503d938af",
+   "stratum": "R2",
+   "document": "testset/book_3811",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N115": {
+   "test_id": "47e89da8a1bc06e01acfacdcdc3edd1131cce6393bade4576563399ba2b68521",
+   "stratum": "R2",
+   "document": "testset/book_3757",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N116": {
+   "test_id": "f15df2ee158a64df7c103a1a110115fae2f0a8b818682f52030bb217b0a4b380",
+   "stratum": "R2",
+   "document": "testset/book_3581",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "for": [
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "against": []
+  },
+  "N117": {
+   "test_id": "95fc4fb1fcf209f346fcfdc0fa568d321afc851e1f84ac8223cd73be94f449af",
+   "stratum": "R3",
+   "document": "testset/book_3615",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N118": {
+   "test_id": "88c9b7c01b3226a09ad2fbe916b7c7c283c14e19af214b2cd2622adcd871332e",
+   "stratum": "R3",
+   "document": "testset/book_3910",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N119": {
+   "test_id": "2c7d63dd6c374a177b06446eb1e1162a5ebf2b89d8cf732fbc8e8876a0e60e34",
+   "stratum": "R5",
+   "document": "testset/book_3539",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N120": {
+   "test_id": "a3612d998246ace59ed2a96b9b832d27feda5b34755fc3134ae1f2fa3f66d43d",
+   "stratum": "R5",
+   "document": "testset/book_3915",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N121": {
+   "test_id": "4364ce75b76031c048a9341847c50a0b7e9b77650f8c613f1f2a2d0a623389ad",
+   "stratum": "R5",
+   "document": "testset/book_3779",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "rubert_collection3",
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N122": {
+   "test_id": "043e5b40aad3b9ad19c5b16aded61266a342253071fc32de5bf32d2955b39adb",
+   "stratum": "R5",
+   "document": "testset/book_3573",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N123": {
+   "test_id": "7f2d6213e3d67d788e2f1f1c313ce1909b2fbb7a2ab5fbba6ed01d62da47e1ce",
+   "stratum": "R5",
+   "document": "testset/book_3615",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N124": {
+   "test_id": "e9fcf9dfdeaf1fc96fdce2080162089d123524baf558b1254d0ca722e7951ea3",
+   "stratum": "R1",
+   "document": "testset/book_3865",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N125": {
+   "test_id": "fe9fb368c6ee25cc3a607c61087cc03f63bccb181e03fe39ba585d875911bd51",
+   "stratum": "R2",
+   "document": "testset/book_3539",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "against": []
+  },
+  "N126": {
+   "test_id": "ff3377ac3a02c53c0dce347176bfefc2fe4ab2f7894f592b9a070a8a0cca2e20",
+   "stratum": "R3",
+   "document": "testset/book_3802",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N127": {
+   "test_id": "bbf7c628fc3bd1f739f6e2b8e18e21cd7bfa48322c73e9db856748d9c5fce86f",
+   "stratum": "R1",
+   "document": "testset/book_3757",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N128": {
+   "test_id": "92234b4bad256b187ec85ac56dfc4a62d9b578d799ff75981270a1ac2946aadf",
+   "stratum": "R5",
+   "document": "testset/book_3910",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N129": {
+   "test_id": "a0f80c3c4074dca9adc75962a59c88fcad82d93514ebb4fdd47bb9b92df56d12",
+   "stratum": "R4",
+   "document": "testset/book_3677",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": [
+    "xlmr_large_wikiann"
+   ]
+  },
+  "N130": {
+   "test_id": "20f033e612c44b1279e31472d3dcf741053120aab58d595a6b66b9e4edf048f1",
+   "stratum": "R1",
+   "document": "testset/book_3702",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N131": {
+   "test_id": "e611894dbdfde7996b7609169367bb00fc2c359ce353986baf370e1e6d3c3336",
+   "stratum": "R3",
+   "document": "testset/book_3774",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "rubert_collection3"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N132": {
+   "test_id": "7894d72fc544d9e6c86d687867ef163e2ca171ec34f7a8116874f212caaf0256",
+   "stratum": "R1",
+   "document": "testset/book_3881",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "time_group_move",
+   "violated": [
+    "natasha"
+   ],
+   "for": [
+    "natasha"
+   ],
+   "against": []
+  },
+  "N133": {
+   "test_id": "e615ac36622f562b41aced8632aca21269703bb6c3011d9af1da317f5aa5238c",
+   "stratum": "R2",
+   "document": "testset/book_3581",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N134": {
+   "test_id": "21d6ded198d6480ab0d77c4f5e2bc422d243e62201703c8a96b9ee26f64db794",
+   "stratum": "R1",
+   "document": "testset/book_3696",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "natasha",
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "for": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "against": []
+  },
+  "N135": {
+   "test_id": "1ee8b22f3e6c7eb4dba9d1290cd9d107a2a96efb7b2d3f66d8097412d0d56ff1",
+   "stratum": "R5",
+   "document": "testset/book_3965",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N136": {
+   "test_id": "6310251d4409b500968e26796a80bd3d110d1066bc8c82a5a8fd6ff54463a34e",
+   "stratum": "R4",
+   "document": "testset/book_3688",
+   "status": "DEFER",
+   "layers": [
+    "DEFER",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N137": {
+   "test_id": "71531ae226591cb4637d02c6cfe68b76c4c83124765b785368889a523f4204f7",
+   "stratum": "R5",
+   "document": "testset/book_3937",
+   "status": "REJECT",
+   "layers": [
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N138": {
+   "test_id": "85b3419068d81a4da99e49457809db675c1c9da26087c0440e0883bd0a3b43bc",
+   "stratum": "R3",
+   "document": "testset/book_3910",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "xlmr_large_wikiann"
+   ],
+   "for": [],
+   "against": []
+  },
+  "N139": {
+   "test_id": "bc1a146c61a9f6a6458fc2ac98d324b98f28161081bdcc56e7d184636b0423f7",
+   "stratum": "R3",
+   "document": "testset/book_3876",
+   "status": "ALLOW",
+   "layers": [
+    "ALLOW",
+    "B"
+   ],
+   "family": "argument_group_move",
+   "violated": [
+    "wikineural_mbert"
+   ],
+   "for": [],
+   "against": []
+  }
+ }
+}

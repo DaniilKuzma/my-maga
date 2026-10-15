@@ -471,6 +471,54 @@ def reading_text(document):
     return json.dumps(document, ensure_ascii=False, indent=1) + "\n"
 
 
+REVIEW = OUTPUT / "eval" / "review"
+
+
+def build_review_packet():
+    """Задача 8: the packet of research/ner_protocol.md §4 -> outputs/ner/eval/review/ (packet.jsonl, key.json — read
+    only after every label —, packet.json with the strata, the inclusion probabilities and the hashes). Written once."""
+    from nir_ner import review, suites
+    require_protocol("eval")
+    if (REVIEW / "reviews.json").exists():
+        raise SystemExit("the packet has labels already: it is not built again")
+    tests = suites.load(OUTPUT / "eval/suites/suite.jsonl")
+    items, key = review.build_packet(part_rows("eval"), tests, part_records("eval"))
+    REVIEW.mkdir(parents=True, exist_ok=True)
+    write_atomic(REVIEW / "packet.jsonl", review.jsonl(items))
+    write_atomic(REVIEW / "key.json", json.dumps(key, ensure_ascii=False, indent=1) + "\n")
+    summary = {"schema": "ner_review_packet", "protocol": PROTOCOL, "items": len(items), "strata": key["strata"],
+               "order": "items by SHA-256(test id), mixed across the strata (decision of the user 15.10.2026)",
+               "hidden": ["model", "layer", "status", "family", "event", "side of a pair", "predictions"],
+               "packet_sha256": digest((REVIEW / "packet.jsonl").read_bytes()),
+               "key_sha256": digest((REVIEW / "key.json").read_bytes()),
+               "code_sha256": digest((ROOT / "nir_ner/review.py").read_bytes())}
+    write_atomic(REVIEW / "packet.json", json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
+    return summary
+
+
+def ingest_review(write=True):
+    """Задача 8: the labels (reviews.json) and the key -> Н2 and the refinement of Н1 (review/summary.json)."""
+    from nir_ner import reading, review, suites
+    require_protocol("eval")
+    packet = json.loads((REVIEW / "packet.json").read_text(encoding="utf8"))
+    for name, field in (("packet.jsonl", "packet_sha256"), ("key.json", "key_sha256")):
+        if digest((REVIEW / name).read_bytes()) != packet[field]:
+            raise SystemExit(f"{name} differs from packet.json")
+    items = [json.loads(line)["item"] for line in (REVIEW / "packet.jsonl").read_text(encoding="utf8").splitlines()]
+    reviews = json.loads((REVIEW / "reviews.json").read_text(encoding="utf8"))
+    labels = review.read_reviews(reviews, packet["packet_sha256"], items)
+    key = json.loads((REVIEW / "key.json").read_text(encoding="utf8"))
+    rows = part_rows("eval")
+    boot = reading.Bootstrap(sorted({r["document"] for r in rows}))
+    result = review.ingest(key, labels, part_records("eval"), suites.load(OUTPUT / "eval/suites/suite.jsonl"), boot)
+    summary = {"schema": "ner_review_summary", "protocol": PROTOCOL, "reviewer": "assistant", "independent": False,
+               "packet_sha256": packet["packet_sha256"], "reviews_sha256": digest((REVIEW / "reviews.json").read_bytes()),
+               "code_sha256": digest((ROOT / "nir_ner/review.py").read_bytes()), **result}
+    if write:
+        write_atomic(REVIEW / "summary.json", json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
+    return summary
+
+
 def parser():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(dest="command", required=True, metavar="command")
@@ -518,6 +566,14 @@ def main(argv=None):
         document = build_suites(arguments.part)
         print(json.dumps({k: document[k] for k in ("suite", "counts")}, ensure_ascii=False, indent=1))
         print({layer: v["tests"] for layer, v in document["layers"].items()})
+        return
+    if arguments.command == "packet":
+        summary = build_review_packet()
+        print(json.dumps({k: summary[k] for k in ("items", "strata")}, ensure_ascii=False, indent=1))
+        return
+    if arguments.command == "review":
+        summary = ingest_review()
+        print(json.dumps({k: summary[k] for k in ("labels", "h2", "differences")}, ensure_ascii=False, indent=1))
         return
     if arguments.command == "analysis":
         document = analysis(arguments.part)
