@@ -134,9 +134,19 @@ class EvalReadingTest(unittest.TestCase):
         from tests import needs
         models = ("natasha", "wikineural_mbert", "xlmr_large_wikiann", "rubert_collection3")
         needs.require(*[f"outputs/ner/eval/runs/{m}/records.jsonl" for m in models], "outputs/ner/cache/natasha")
+        import json
+        import subprocess
         document = ner_eval.analysis("eval", write=False)
-        self.assertEqual(ner_eval.reading_text(document).encode("utf-8"),
-                         (needs.ROOT / "outputs/ner/eval/reading.json").read_bytes())
+        recorded = json.loads((needs.ROOT / "outputs/ner/eval/reading.json").read_text(encoding="utf8"))
+        # the reading was made under the protocol of commit d84595c (Задача 5); the section «Цепочки» added later
+        # (Задача 10) changes the hash of the file, not the rules of Н1–Н3
+        at_reading = subprocess.run(["git", "-C", str(needs.ROOT), "show", "d84595c:research/ner_protocol.md"],
+                                    capture_output=True).stdout
+        self.assertEqual(recorded["protocol_sha256"], ner_eval.digest(at_reading))
+        recorded.pop("protocol_sha256")
+        document.pop("protocol_sha256")
+        self.assertEqual(json.dumps(document, ensure_ascii=False, indent=1), json.dumps(recorded, ensure_ascii=False,
+                                                                                        indent=1))
         self.assertEqual(document["h1"]["verdict"], r.verdict(document["h1"]["readings"]))
 
 
