@@ -891,6 +891,8 @@ def out_of_protocol(s):
     """The mark of a run with a model or a corpus of the user; of a run of the LLM of the registry on an evaluation
     corpus (its layers DEFER and B and its chains are outside research/llm_protocol.md §5; THIRD_REVIEW.md, finding 5);
     None for the others."""
+    if s.get("task") == NER_TASK:  # the models and corpora of NER are those of the experiment (PLAN_NER.md)
+        return None
     if origin(s["model"]) == "custom" or is_custom_corpus(s["corpus"]):
         return OUT_OF_PROTOCOL
     if s["model"] == LLM and CORPORA.get(s["corpus"], {}).get("evaluation"):

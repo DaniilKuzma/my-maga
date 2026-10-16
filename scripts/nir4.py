@@ -78,7 +78,7 @@ def execute(run, until, absolute=False):
     with run.locked():  # one process in a run directory (second review, finding 10)
         run.open()
         for name in pipeline.IMPLEMENTED[:pipeline.IMPLEMENTED.index(until) + 1]:
-            print(line(name, pipeline.STAGES[name](run)), flush=True)
+            print(line(name, pipeline.stages_of(run.settings)[name](run)), flush=True)
     if (run.dir / "report.md").exists() and until == "report":
         print(f"отчёт: {shown(run, run.dir / 'report.md', absolute)}")
 
@@ -128,8 +128,12 @@ def verify(run):
             elif digest(file.read_bytes()) != value:
                 problems.append(f"{name}: вход {path} изменился после этапа")
     problems += review.labels_problems(run.stage("packet").dir)
+    render_file = report.render_file
+    if run.settings.get("task") == registry.NER_TASK:  # NER (PLAN_NER.md, Задача 14)
+        from nir4 import ner_stages
+        render_file = ner_stages.render_file
     if (run.dir / "report.json").exists() and (run.dir / "report.md").exists() and \
-            report.render_file(run) != (run.dir / "report.md").read_text(encoding="utf8"):
+            render_file(run) != (run.dir / "report.md").read_text(encoding="utf8"):
         problems.append("report: report.md не совпадает с отрисовкой report.json")
     return problems
 
@@ -194,6 +198,9 @@ def main(argv=None, root=ROOT):
             if args.job:
                 print(f"задача {args.job}: прогон {run.relative(run.dir)}", flush=True)
             execute(run, args.until, absolute=bool(args.root))
+        elif args.command == "model" and run.settings.get("task") == registry.NER_TASK:
+            print("модели NER — модели эксперимента: веса трансформеров приносит python scripts/ner_eval.py models "
+                  "--download, Natasha работает с весами из пакета, stub_ner весов не имеет")
         elif args.command == "model":
             note = registry.out_of_protocol(run.settings)
             if registry.origin(run.settings["model"]) == "custom":
@@ -217,7 +224,7 @@ def main(argv=None, root=ROOT):
                 print(line(name, run.stage(name).manifest))
         elif args.command == "report":
             with run.locked():
-                pipeline.report_stage(run)
+                pipeline.stages_of(run.settings)["report"](run)
             print(f"отчёт: {shown(run, run.dir / 'report.md', bool(args.root))}")
         elif args.command == "verify":
             problems = verify(run)

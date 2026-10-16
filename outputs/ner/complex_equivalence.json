@@ -1,0 +1,64 @@
+{
+ "schema": "ner_complex_equivalence",
+ "task": "PLAN_NER.md, Задача 14, п. 3",
+ "settings": {
+  "schema": "nir4_settings",
+  "name": "ner_dev_equivalence",
+  "task": "ner",
+  "model": "natasha",
+  "corpus": "ner_dev",
+  "device": "cpu",
+  "prediction_cache": "outputs/ner/cache"
+ },
+ "settings_sha256": "1078e96f5b91a087492137037b06b1aed20e1969cf7d60dbcc44057f355f7947",
+ "run": "outputs/nir4/runs/ner_dev_equivalence",
+ "stages": {
+  "generate": "complete",
+  "test": "complete",
+  "search": "skipped",
+  "minimize": "skipped",
+  "packet": "skipped",
+  "read": "complete",
+  "report": "complete"
+ },
+ "generate": {
+  "windows": 615,
+  "tests": 3016,
+  "layers": {
+   "ALLOW": 464,
+   "DEFER": 488,
+   "B": 3016
+  },
+  "checker_failures": 0,
+  "moves_reject_checker_failed": 8
+ },
+ "test": {
+  "windows": 615,
+  "tests": 3016,
+  "model_calls": 0,
+  "cache_hits": 3630,
+  "layers": {
+   "ALLOW": 464,
+   "DEFER": 488,
+   "B": 3016
+  },
+  "violated_tests": {
+   "ALLOW": 7,
+   "DEFER": 10,
+   "B": 92
+  }
+ },
+ "checks": {
+  "tests": {
+   "complex": "42d3249c24e2af322258cf582e9829258533f70ed4a3eff4c9690c70d070ad2d",
+   "experiment": "42d3249c24e2af322258cf582e9829258533f70ed4a3eff4c9690c70d070ad2d"
+  },
+  "records": {
+   "complex": "0553f85117f579a3a7cdbe4cf942e8e0e1149f9bc24ca97f70e6ac09f6293982",
+   "experiment": "0553f85117f579a3a7cdbe4cf942e8e0e1149f9bc24ca97f70e6ac09f6293982"
+  },
+  "counts_equal": true,
+  "model_calls": 0
+ },
+ "problems": []
+}

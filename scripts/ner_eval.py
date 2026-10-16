@@ -45,7 +45,11 @@ COMMANDS = {
     "minimize": ("задачи 9 и 11", "minimization of the violating chains"),
     "conclusions": ("Задача 12", "the verdicts of the protocol"),
     "demo": ("Задача 13", "the demonstration corpus of NER in the complex -> nir4/data/demo_ner.jsonl"),
+    "complex": ("Задача 14", "the complex against the experiment on ner_dev from the cache -> "
+                             "outputs/ner/complex_equivalence.json"),
 }
+EQUIVALENCE_SETTINGS = {"schema": "nir4_settings", "name": "ner_dev_equivalence", "task": "ner", "model": "natasha",
+                        "corpus": "ner_dev", "device": "cpu", "prediction_cache": "outputs/ner/cache"}
 
 
 def build_data(parse=None):
@@ -617,6 +621,39 @@ def read_chains(part="eval", write=True):
     return document
 
 
+def complex_equivalence():
+    """Задача 14, item 3: the stages of the complex (task ner) with Natasha on ner_dev, the prediction cache of the
+    experiment, no model call; the tests, the records and the counts against those of Задача 4 ->
+    outputs/ner/complex_equivalence.json (hashes and counts). A difference stops the step (stop and ask)."""
+    from nir4 import pipeline, settings
+    normalized = settings.normalize(dict(EQUIVALENCE_SETTINGS))
+    done = pipeline.run_stages(normalized)
+    run = pipeline.Run(normalized)
+    suite = json.loads((OUTPUT / "dev/suites/suite.json").read_text(encoding="utf8"))
+    record = json.loads((OUTPUT / "dev/runs/natasha/run.json").read_text(encoding="utf8"))
+    counts = json.loads((OUTPUT / "dev/counts.json").read_text(encoding="utf8"))["models"]["natasha"]["layers"]
+    tally = json.loads((run.stage("test").dir / "metrics.json").read_text(encoding="utf8"))["tally"]
+    checks = {
+        "tests": {"complex": digest((run.stage("generate").dir / "suite.jsonl").read_bytes()),
+                  "experiment": suite["suite"]["sha256"]},
+        "records": {"complex": digest((run.stage("test").dir / "records.jsonl").read_bytes()),
+                    "experiment": record["records"]["sha256"]},
+        "counts_equal": tally == counts,
+        "model_calls": done["test"]["counts"]["model_calls"]}
+    problems = [k for k in ("tests", "records") if checks[k]["complex"] != checks[k]["experiment"]]
+    problems += [] if checks["counts_equal"] else ["counts"]
+    problems += ["model called"] if checks["model_calls"] else []
+    document = {"schema": "ner_complex_equivalence", "task": "PLAN_NER.md, Задача 14, п. 3",
+                "settings": EQUIVALENCE_SETTINGS, "settings_sha256": settings.settings_sha256(normalized),
+                "run": run.relative(run.dir), "stages": {k: v["status"] for k, v in done.items()},
+                "generate": done["generate"]["counts"], "test": done["test"]["counts"], "checks": checks,
+                "problems": problems}
+    write_atomic(OUTPUT / "complex_equivalence.json", json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+    if problems:
+        raise SystemExit(f"the complex differs from the experiment: {problems} — stop and ask")
+    return document
+
+
 def build_demo():
     """Задача 13: the windows of dev chosen by nir_ner/demo.py (Natasha loses a person moved to the start of a
     sentence) -> nir4/data/demo_ner.jsonl, in the order of dev.jsonl."""
@@ -751,6 +788,10 @@ def main(argv=None):
                               "nc2_labels": document["nc2"].get("labels_count")}, ensure_ascii=False, indent=1))
         else:
             print(json.dumps(chain_minimizations(arguments.part), ensure_ascii=False, indent=1))
+        return
+    if arguments.command == "complex":
+        document = complex_equivalence()
+        print(json.dumps({k: document[k] for k in ("checks", "problems")}, ensure_ascii=False, indent=1))
         return
     if arguments.command == "demo":
         print(json.dumps(build_demo(), ensure_ascii=False, indent=1))

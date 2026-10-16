@@ -25,6 +25,8 @@ minimize — every distinct violating state minimized with re-certification (nir
   violation repeated from the cache, Q_min at every budget; the lines of scripts/nir3_eval.py.
 packet, read, report — nir4/review.py, nir4/reading.py, nir4/report.py.
 The kind single_step skips search and minimize (status skipped).
+A run with "task": "ner" (PLAN_NER.md, Задача 14) runs the stages of nir4/ner_stages.py instead: single-step tests of
+NER by the code of nir_ner/, search, minimize and packet skipped; the stages of QA above do not change.
 A generative model (PLAN_NIR4_FINISH.md, Задача 2; nir4/registry.py) is read by the reader llm (nir4/llm_reader.py): its
 raw answers in <prediction_cache>/llm_raw with the key of nir4/llm.py, the raw answers of the check of the second review
 read too; the model is loaded on the first missing answer, after the check of the card against the larger of
@@ -1218,10 +1220,21 @@ def require_udpipe(run, until="report"):
     """Before the first stage: the corpus file against its pin (a clone with CRLF is told by its line endings), then
     the model of UDPipe for the stages that parse with it (THIRD_REVIEW.md, finding 2)."""
     if (run.stage("generate").manifest or {}).get("status") not in ("complete", "skipped"):
-        registry.check_corpus(run.settings["corpus"])
+        if run.settings.get("task") == registry.NER_TASK:  # NER (PLAN_NER.md, Задача 14): the corpora of NER
+            registry.ner_rows(run.settings["corpus"])
+        else:
+            registry.check_corpus(run.settings["corpus"])
     problem = udpipe_problem(run, until)
     if problem:
         raise PipelineError(problem)
+
+
+def stages_of(s):
+    """The stages of a run: those of QA (STAGES), or of NER for "task": "ner" (PLAN_NER.md, Задача 14)."""
+    if s.get("task") == registry.NER_TASK:
+        from nir4 import ner_stages
+        return ner_stages.STAGES
+    return STAGES
 
 
 def run_stages(normalized, until="report", root=None):
@@ -1230,9 +1243,10 @@ def run_stages(normalized, until="report", root=None):
         raise PipelineError(f"этап {until!r} ещё не реализован; есть: {', '.join(IMPLEMENTED)}")
     run = Run(normalized, root)
     require_udpipe(run, until)  # before the first stage (THIRD_REVIEW.md, finding 2)
+    stages = stages_of(normalized)
     done = {}
     with run.locked():
         run.open()
         for name in IMPLEMENTED[:IMPLEMENTED.index(until) + 1]:
-            done[name] = STAGES[name](run)
+            done[name] = stages[name](run)
     return done
