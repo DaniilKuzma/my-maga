@@ -3777,3 +3777,8 @@
   - Проверено: полный набор — 1287 тестов, OK, 4 пропуска; verify ×5 — intact, checks — intact; CI — прогон 38857287788 (`8355c1e`): 1285 тестов, OK, 164 пропуска.
   - Не удалось / отложено: тег `ner-final` — в Задаче 16.
   - До завершения NER-эксперимента осталось ≈24%.
+- 16.10.2026 — Задача 13: NER в комплексе — поле `task` (ner) в настройках без смены хешей прежних файлов, NER-модели, `stub_ner` и корпуса `demo_ner` / `ner_dev` / `ner_eval` в отдельном разделе реестра, демонстрационный корпус (3 окна `dev`, где Natasha теряет перенесённое в начало имя) и настройки демонстрации на Natasha (решение пользователя 16.10.2026).
+  - Файлы: `nir4/settings.py`, `nir4/registry.py`, `nir4/data/demo_ner.jsonl`, `nir4/data/demo_ner_settings.json`, `nir_ner/demo.py`, `scripts/ner_eval.py` (`demo`), `tests/test_ner_complex.py`, `tests/test_ner_eval.py`, `research/NIR4.md` §4.2 (строка `task` контракта настроек), `research/NER.md` §13.1, `PLAN_NER.md` (уточнение 16.10.2026); записи: `revise` (серия «NER», Задача 13) — `nir4/settings.py`, `nir4/registry.py`, `nir4/data/demo_ner.jsonl`, `nir4/data/demo_ner_settings.json`.
+  - Проверено: тесты комплекса `test_nir4_*` — 429 OK, NER `test_ner_*` — 83 OK, снимки и `test_needs` — 9 OK; verify ×5 — intact, checks — intact; путь QA: демонстрация QA = эталон, четыре прогона протокола — `nir4.py verify` intact, `settings_sha256` прежние, сверка LLM повторена в новом каталоге — содержание то же; CI CI_LINE.
+  - Не удалось / отложено: найдено, не исправлялось — прежний каталог сверки LLM `.cache/nir4_finish_llm_equivalence/` записан кодом до доработки комплекса, конвейер отказывается продолжать его; сверка повторена в новом каталоге.
+  - До завершения NER-эксперимента осталось ≈17%.

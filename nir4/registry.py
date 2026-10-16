@@ -937,3 +937,119 @@ def rows_of(corpus):
     """Rows of the corpus file in order (the file is checked against its pin first)."""
     check_corpus(corpus)
     return [json.loads(line) for _, line in jsonl_lines(corpus_path(corpus).read_text(encoding="utf8")) if line.strip()]
+
+
+# ---- NER — the second task (PLAN_NER.md, задачи 13–15) ------------------------------------------------------------
+#
+# A run with "task": "ner" (nir4/settings.py) reads the NER models of the experiment (nir_ner/models.py; their records
+# outputs/ner/models/<name>.json, the weights of the transformers in .cache/ner_models/) and the NER corpora below. They
+# are kept apart from the models and corpora of QA: model_names(), CORPORA and admitted() do not change, an NER model is
+# admitted to the NER corpora only and a QA model to the QA corpora only. The NER corpora are the windows of the
+# experiment (outputs/ner/data/, Задача 2) and the demonstration corpus demo_ner (nir4/data/demo_ner.jsonl, chosen by
+# nir_ner/demo.py: a few windows of dev where Natasha loses a person moved to the start of a sentence — a demonstration,
+# not a measurement; decision of the user 16.10.2026). The demonstration runs on the real Natasha (CPU, weights inside
+# the package); stub_ner is only for the tests of the complex.
+
+NER_TASK = "ner"
+NER_READER = "ner"
+NER_STUB = "stub_ner"
+NER_STUB_SETTINGS = {
+    "rule": "every maximal run of words that begin with a capital letter (separated by single spaces) is a PER, "
+            "except a run that begins a sentence (at the start of the text or after . ! ? and spaces or quotes)",
+    "purpose": "artificial: tests of the complex without weights and GPU; it is not a measurement"}
+NER_STUB_CORPORA = ("demo_ner", "ner_dev")
+NER_CORPORA = {
+    "demo_ner": {"file": "nir4/data/demo_ner.jsonl", "role": "demonstration", "evaluation": False,
+                 "sha256": "0b25be55a49d54bbddc35276681d9eebac976a6197efeb8d11ca01692dcdf2be",
+                 "note": "демонстрация, а не измерение: окна, где Natasha теряет перенесённое в начало имя"},
+    "ner_dev": {"file": "outputs/ner/data/dev.jsonl", "role": "development", "evaluation": False,
+                "sha256": "27488ead1361b839523264f245a9c50cb1c833fd14c741c3acf67f8d9423accf"},
+    "ner_eval": {"file": "outputs/ner/data/eval.jsonl", "role": "evaluation", "evaluation": True,
+                 "sha256": "b1b1b516e7275aaed1a93be12858d4f8966700294c216ff37dc29f4a30cad50d"},
+}
+
+
+def ner_model_names():
+    from nir_ner import models as ner_models
+    return [*ner_models.MODELS, NER_STUB]
+
+
+def is_ner_model(name):
+    return name in ner_model_names()
+
+
+def is_ner_corpus(corpus):
+    return corpus in NER_CORPORA
+
+
+def ner_admitted(name, corpus):
+    """(admitted, reason) of an NER model on an NER corpus."""
+    if corpus not in NER_CORPORA:
+        return False, "NER-модель допущена только к корпусам NER: " + ", ".join(NER_CORPORA)
+    if name == NER_STUB:
+        if corpus in NER_STUB_CORPORA:
+            return True, "подставная модель NER: демонстрационный корпус и dev"
+        return False, "подставная модель NER допущена только к корпусам " + ", ".join(NER_STUB_CORPORA)
+    return True, "модели NER-эксперимента открыты всем корпусам NER (research/NER.md §3)"
+
+
+def ner_devices(name):
+    """The devices an NER model may run on: Natasha and the stub — the CPU only; a transformer — the GPU or the CPU."""
+    if name == NER_STUB:
+        return ("cpu",)
+    from nir_ner import models as ner_models
+    return ("cpu",) if ner_models.MODELS[name]["kind"] == "natasha" else ("cuda", "cpu")
+
+
+def ner_identity(name):
+    """The model part of the key of the NER prediction cache (nir_ner/runner.py::Cache)."""
+    if name == NER_STUB:
+        return {"model": NER_STUB, "version": "0", "settings_sha256": digest(canonical(NER_STUB_SETTINGS)),
+                "files_sha256": "none"}
+    from nir_ner import models as ner_models
+    return ner_models.identity(name)
+
+
+def ner_model(name, device=None):
+    """The NER model with predict(text) -> [(type, start, end)]: the stub, or nir_ner.models.load."""
+    if name == NER_STUB:
+        return StubNer()
+    from nir_ner import models as ner_models
+    return ner_models.load(name, device)
+
+
+def ner_rows(corpus):
+    """The windows of an NER corpus in order, the file checked against its pinned SHA-256."""
+    entry = NER_CORPORA[corpus]
+    path = ROOT / entry["file"]
+    if not path.exists():
+        raise RegistryError(f"нет файла корпуса {corpus}: {entry['file']} (python scripts/ner_eval.py data)")
+    data = path.read_bytes()
+    if digest(data) != entry["sha256"]:
+        raise RegistryError(f"файл корпуса {corpus} изменён: SHA-256 {digest(data)[:12]}… вместо {entry['sha256'][:12]}…")
+    return [json.loads(line) for _, line in jsonl_lines(data.decode("utf8")) if line.strip()]
+
+
+class StubNer:
+    """The rule of NER_STUB_SETTINGS: deterministic, no weights; it loses a capitalized run at the start of a sentence
+    on purpose, so the tests see violations. Not a measurement."""
+
+    WORD = re.compile(r"[A-ZА-ЯЁ][\w-]*")
+
+    def __init__(self):
+        self.long_texts = 0
+
+    @staticmethod
+    def starts_sentence(text, start):
+        before = text[:start].rstrip(" \t«\"'„“—-")
+        return not before or before[-1] in ".!?"
+
+    def predict(self, text):
+        runs, current = [], None
+        for match in self.WORD.finditer(text):
+            if current and text[current[1]:match.start()] == " ":
+                current[1] = match.end()
+            else:
+                current = [match.start(), match.end()]
+                runs.append(current)
+        return [("PER", s, e) for s, e in runs if not self.starts_sentence(text, s)]

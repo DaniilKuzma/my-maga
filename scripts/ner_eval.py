@@ -44,6 +44,7 @@ COMMANDS = {
     "chains": ("задачи 9 и 11", "chains: R1, P-base, strategies S0–S2"),
     "minimize": ("задачи 9 и 11", "minimization of the violating chains"),
     "conclusions": ("Задача 12", "the verdicts of the protocol"),
+    "demo": ("Задача 13", "the demonstration corpus of NER in the complex -> nir4/data/demo_ner.jsonl"),
 }
 
 
@@ -616,6 +617,19 @@ def read_chains(part="eval", write=True):
     return document
 
 
+def build_demo():
+    """Задача 13: the windows of dev chosen by nir_ner/demo.py (Natasha loses a person moved to the start of a
+    sentence) -> nir4/data/demo_ner.jsonl, in the order of dev.jsonl."""
+    from nir_ner import demo, runner
+    records = runner.load_records(OUTPUT / "dev/runs/natasha/records.jsonl")
+    chosen = set(demo.select(records))
+    lines = [line for line in (DATA / "dev.jsonl").read_text(encoding="utf8").splitlines()
+             if json.loads(line)["id"] in chosen]
+    write_atomic(ROOT / demo.FILE, "".join(line + "\n" for line in lines))
+    return {"file": demo.FILE, "windows": [json.loads(line)["id"] for line in lines],
+            "qualifying": len(demo.qualifying(records)), "sha256": digest((ROOT / demo.FILE).read_bytes())}
+
+
 REVIEW = OUTPUT / "eval" / "review"
 
 
@@ -737,6 +751,9 @@ def main(argv=None):
                               "nc2_labels": document["nc2"].get("labels_count")}, ensure_ascii=False, indent=1))
         else:
             print(json.dumps(chain_minimizations(arguments.part), ensure_ascii=False, indent=1))
+        return
+    if arguments.command == "demo":
+        print(json.dumps(build_demo(), ensure_ascii=False, indent=1))
         return
     if arguments.command == "packet":
         summary = build_review_packet()

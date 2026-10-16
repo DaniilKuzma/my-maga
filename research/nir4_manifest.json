@@ -10019,6 +10019,42 @@
    "frozen_sha256": null,
    "revised_sha256": "8f5b860cfdd212eab966e964cfccd33bf2c2e87c7b1ecc9ac08811dcdd0ff43d",
    "reason": "distant-moves: разность и отношение из неокруглённых долей"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 13",
+   "recorded_at_utc": "2026-10-16T06:38:12.374674+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "3b7f4b6d3ae8a2755798f073eb3dac45099e11aee0e96759a6fd17b44c29581d",
+   "reason": "необязательное поле task (qa по умолчанию, ner): входит в нормализованные настройки только как ner, хеши прежних файлов настроек не меняются; для ner — модели и корпуса NER, kind single_step, читатель ner, поля цепочек, генератора и разбора — только по умолчанию, устройство по модели (PLAN_NER.md, Задача 13)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 13",
+   "recorded_at_utc": "2026-10-16T06:38:12.773635+00:00",
+   "path": "nir4/registry.py",
+   "frozen_sha256": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+   "revised_sha256": "96f524af724ee33e96e5eae19159940de7f0b39ce486cd5fab3f19291aa8833b",
+   "reason": "раздел NER: модели NER-эксперимента и stub_ner, корпуса demo_ner / ner_dev / ner_eval с закреплёнными SHA-256, допуск NER-моделей только к корпусам NER; списки и допуск QA не менялись (PLAN_NER.md, Задача 13)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 13",
+   "recorded_at_utc": "2026-10-16T06:39:58.631368+00:00",
+   "path": "nir4/data/demo_ner.jsonl",
+   "frozen_sha256": null,
+   "revised_sha256": "0b25be55a49d54bbddc35276681d9eebac976a6197efeb8d11ca01692dcdf2be",
+   "reason": "новый файл демонстрации NER в комплексе: окна dev, где Natasha теряет перенесённое в начало предложения имя (nir_ner/demo.py, по хешу), и настройки natasha / demo_ner / CPU — демонстрация, а не измерение (решение пользователя 16.10.2026; PLAN_NER.md, Задача 13)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 13",
+   "recorded_at_utc": "2026-10-16T06:39:59.193579+00:00",
+   "path": "nir4/data/demo_ner_settings.json",
+   "frozen_sha256": null,
+   "revised_sha256": "9971b6d7625c7e05191cec9bb99e1eb4736c1b450c73716a5b76957db423a82d",
+   "reason": "новый файл демонстрации NER в комплексе: окна dev, где Natasha теряет перенесённое в начало предложения имя (nir_ner/demo.py, по хешу), и настройки natasha / demo_ner / CPU — демонстрация, а не измерение (решение пользователя 16.10.2026; PLAN_NER.md, Задача 13)"
   }
  ]
 }

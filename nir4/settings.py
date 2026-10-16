@@ -14,6 +14,13 @@ A generative model (PLAN_NIR4_FINISH.md, Задача 2: the LLM of the registry
 hf_id, revision, quantization "nf4" or null) is read by the reader `llm` — given, or filled in when the field is absent
 (another reader is refused, and `llm` for another model); it runs on the GPU only, and the strategies S3 and S4, which
 need the signal of logits (research/method.md §16.8), are refused for it. DEFAULTS do not change.
+NER — the second task (PLAN_NER.md, Задача 13): the optional field `task`, "qa" by default or "ner". It enters the
+normalized settings only as "ner" (as custom_model and corpus_file), so settings_sha256 of every former file stays the
+same. A run "ner" reads an NER model and an NER corpus of the registry (registry.ner_model_names, NER_CORPORA; an NER
+model is not admitted to QA and back) with the reader "ner" (filled in when the field is absent), the kind
+single_step only (filled in when absent); the fields of the chains, the generator and the review given otherwise than
+by default are refused — the NER path of the complex has only single-step tests by the configuration S2. The device
+follows the model: Natasha and the stub — the CPU, a transformer — the GPU or the CPU.
 """
 from __future__ import annotations
 
@@ -97,7 +104,13 @@ FIELDS = {
     "corpus_file": {"type": "file|null", "help": "свой корпус: путь внутри проекта к JSONL строк проекта или SQuAD JSON; "
                                                  "при \"corpus\": \"custom\""},
 }
-OPTIONAL = ("custom_model", "corpus_file")
+FIELDS["task"] = {"type": "string", "choices": ["qa", registry.NER_TASK],
+                  "help": "qa — извлечение ответа (по умолчанию); ner — распознавание именованных сущностей: только "
+                          "одношаговые тесты, модели и корпуса NER"}
+OPTIONAL = ("custom_model", "corpus_file", "task")
+# the fields an NER run may not set otherwise than by default (PLAN_NER.md, Задача 13)
+NER_FIXED = ("chain_mode", "profile", "strategies", "budgets", "depth", "depth_cap", "strategy_params", "k_int",
+             "generator", "review")
 for _field, _default in DEFAULTS.items():
     FIELDS[_field]["default"] = _default
 del _field, _default
@@ -208,6 +221,14 @@ def project_file(path_text):
 def check_model(problems, value, result):
     """`model` (and `custom_model`): a model of the registry, or a model of the user — then `model` becomes its name."""
     model = value["model"]
+    if value.get("task") == registry.NER_TASK:
+        if "custom_model" in value:
+            problems.append("поле `custom_model`: своя модель для задачи ner не поддерживается")
+            return False
+        return choice(problems, "model", model, registry.ner_model_names())
+    if isinstance(model, str) and registry.is_ner_model(model):
+        problems.append(f'поле `model`: {show(model)} — модель NER, она работает только с "task": "ner"')
+        return False
     if "custom_model" not in value and not (isinstance(model, str) and
                                             (model == registry.CUSTOM or model.startswith(registry.CUSTOM_PREFIX))):
         return choice(problems, "model", model, [*registry.model_names(), registry.CUSTOM])
@@ -232,6 +253,14 @@ def check_corpus(problems, value, result):
     """`corpus` (and `corpus_file`): a corpus of the registry, or a corpus file of the user — then `corpus` becomes its
     name (by the SHA-256 of the file: a changed file gives another name and a stored run refuses)."""
     corpus = value["corpus"]
+    if value.get("task") == registry.NER_TASK:
+        if "corpus_file" in value:
+            problems.append("поле `corpus_file`: свой корпус для задачи ner не поддерживается")
+            return False
+        return choice(problems, "corpus", corpus, list(registry.NER_CORPORA))
+    if isinstance(corpus, str) and registry.is_ner_corpus(corpus):
+        problems.append(f'поле `corpus`: {show(corpus)} — корпус NER, он читается только с "task": "ner"')
+        return False
     if "corpus_file" not in value and not (isinstance(corpus, str) and
                                            (corpus == registry.CUSTOM or corpus.startswith(registry.CUSTOM_PREFIX))):
         return choice(problems, "corpus", corpus, [*registry.CORPORA, registry.CUSTOM])
@@ -319,6 +348,11 @@ def normalize(value):
         if facts.get("required") and field not in value:
             problems.append(f"нет обязательного поля `{field}`")
     result = {**copy.deepcopy(DEFAULTS), **{k: copy.deepcopy(v) for k, v in value.items() if k in FIELDS}}
+    ner = "task" in value and choice(problems, "task", value["task"], FIELDS["task"]["choices"]) \
+        and value["task"] == registry.NER_TASK
+    result.pop("task", None)  # "qa" is the default: the normalized settings of a QA run have no `task`
+    if ner:
+        result["task"] = registry.NER_TASK
     if "schema" in value and value["schema"] != SCHEMA:
         problems.append(f"поле `schema`: значение {show(value['schema'])} — нужно {show(SCHEMA)}")
     if "name" in value and not (isinstance(value["name"], str) and NAME.fullmatch(value["name"])):
@@ -329,7 +363,9 @@ def normalize(value):
     for field, base in (("custom_model", "model"), ("corpus_file", "corpus")):
         if field in value and base not in value:
             problems.append(f"поле `{field}`: нужно и поле `{base}` со значением \"custom\"")
-    if model_ok and corpus_ok:
+    if ner:
+        check_ner(problems, value, result, model_ok, corpus_ok)
+    elif model_ok and corpus_ok:
         ok, reason = registry.admitted(result["model"], result["corpus"])
         if not ok:
             problems.append(f"модель `{result['model']}` не допущена к корпусу `{result['corpus']}`: {reason}")
@@ -349,7 +385,9 @@ def normalize(value):
         integer(problems, f"strategy_params.{strategy}.{key}", params[strategy][key], 1)
     result["strategy_params"] = params
     result["generator"] = check_generator(problems, result["generator"])
-    if model_ok and registry.generative(result["model"]):  # PLAN_NIR4_FINISH.md, Задача 2
+    if ner:
+        pass  # the reader and the device of an NER run: check_ner
+    elif model_ok and registry.generative(result["model"]):  # PLAN_NIR4_FINISH.md, Задача 2
         if "reader" not in value:
             result["reader"] = "llm"
         elif result["reader"] != "llm":
@@ -366,7 +404,8 @@ def normalize(value):
     elif model_ok and result["reader"] == "llm":
         problems.append(f"поле `reader`: \"llm\" — только для генеративной модели, а `{result['model']}` извлекает "
                         "ответ; допустимо nir3, nir2")
-    choice(problems, "reader", result["reader"], registry.READERS)
+    if not ner:
+        choice(problems, "reader", result["reader"], registry.READERS)
     sample = result["sample"] = merged(problems, "sample", result["sample"], DEFAULTS["sample"])
     fraction = sample["fraction"]
     if not (finite(fraction) and 0 < fraction <= 1):
@@ -375,7 +414,7 @@ def normalize(value):
         problems.append(f"поле `sample.seed`: значение {show(sample['seed'])} — нужна непустая строка")
     if sample["limit"] is not None:
         integer(problems, "sample.limit", sample["limit"], 1)
-    if choice(problems, "device", result["device"], DEVICES) and model_ok:
+    if choice(problems, "device", result["device"], DEVICES) and model_ok and not ner:
         if result["device"] == "cuda" and not registry.needs_gpu(result["model"]):
             problems.append('поле `device`: модель stub не использует GPU — укажите "device": "cpu"')
     review = result["review"] = merged(problems, "review", result["review"], DEFAULTS["review"])
@@ -412,6 +451,32 @@ def normalize(value):
     if problems:
         raise SettingsError(problems)
     return result
+
+
+def check_ner(problems, value, result, model_ok, corpus_ok):
+    """The rules of an NER run (PLAN_NER.md, Задача 13): admission, kind and reader filled in or checked, the fields of
+    the chains, the generator and the review only by default, the device of the model."""
+    if model_ok and corpus_ok:
+        ok, reason = registry.ner_admitted(result["model"], result["corpus"])
+        if not ok:
+            problems.append(f"модель `{result['model']}` не допущена к корпусу `{result['corpus']}`: {reason}")
+    if "kind" not in value:
+        result["kind"] = "single_step"
+    elif result["kind"] != "single_step":
+        problems.append(f'поле `kind`: значение {show(result["kind"])} — для задачи ner только "single_step": цепочек '
+                        "NER в комплексе нет (поле можно не указывать)")
+    if "reader" not in value:
+        result["reader"] = registry.NER_READER
+    elif result["reader"] != registry.NER_READER:
+        problems.append(f'поле `reader`: значение {show(result["reader"])} — модель NER читает только '
+                        f'"{registry.NER_READER}" (поле можно не указывать)')
+    for field in NER_FIXED:
+        if field in value and value[field] != DEFAULTS[field]:
+            problems.append(f"поле `{field}`: для задачи ner задаётся только по умолчанию — в комплексе у NER только "
+                            "одношаговые тесты в конфигурации генератора S2, без цепочек и пакета разбора")
+    if model_ok and isinstance(result["device"], str) and result["device"] in DEVICES:
+        if result["device"] not in registry.ner_devices(result["model"]):
+            problems.append(f'поле `device`: модель {result["model"]} работает только на CPU — укажите "device": "cpu"')
 
 
 def load(path):

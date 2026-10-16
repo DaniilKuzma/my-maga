@@ -5,7 +5,8 @@ import unittest
 
 from scripts import ner_eval
 
-PLANNED = ("data", "models", "suites", "runs", "analysis", "packet", "review", "chains", "minimize", "conclusions")
+PLANNED = ("data", "models", "suites", "runs", "analysis", "packet", "review", "chains", "minimize", "conclusions",
+           "demo")
 
 
 class CommandLineTest(unittest.TestCase):
