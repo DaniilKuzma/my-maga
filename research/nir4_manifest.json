@@ -10091,6 +10091,123 @@
    "frozen_sha256": "7303f4a1c06decab283fffe7205afe26bae11a91d378174446fd2d4ea6df4eeb",
    "revised_sha256": "aeee970a7e1c0c1ca9b34329c949b4e481063f7e4c1ab8bb4c1c3e4afa8019e2",
    "reason": "run, report — этапы по задаче прогона (pipeline.stages_of), verify — отрисовка report.md NER, model — подсказка для моделей NER; этапы NER в комплексе (PLAN_NER.md, Задача 14)"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:54.656299+00:00",
+   "path": "nir4/data/demo_ner_reference.json",
+   "frozen_sha256": null,
+   "revised_sha256": "e67bb9c64bc65afafc9752128d90cb89405ab02b310b1914ac34767de7635795",
+   "reason": "эталон демонстрации NER: выходы этапов прогона demo_ner на настоящей Natasha (CPU), scripts/ner_eval.py reference; сравнение — tests/test_ner_web.py"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:55.106085+00:00",
+   "path": "nir4/doctor.py",
+   "frozen_sha256": null,
+   "revised_sha256": "4a3ad72c9ac1c46a5b00c741ceb9e840286b97306ebf503346ebf49f57fc136b",
+   "reason": "готовность NER-моделей: пакеты (natasha — requirements-lock.txt, трансформеры — requirements-qa.txt; requirements-ner.txt не понадобился) и веса против записи, проверка кэшируется по размерам и времени файлов; заметка, демонстрацию не блокирует"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:55.521243+00:00",
+   "path": "nir4/web/runs.py",
+   "frozen_sha256": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "revised_sha256": "01ef7ffca8f1b90530c945c3b5adb85e38d14ba12fc14245e316707232a6dcc8",
+   "reason": "форма «Прогоны» с выбором задачи: для ner только NER-модели и корпуса, поля цепочек не показываются и не отправляются, перерисовка формы при смене задачи (POST /runs/task), проверка NER (окна выборки, допуск, пропуск search/minimize/packet, готовность модели), таблицы NER-корпусов и моделей; путь QA прежний"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:55.929887+00:00",
+   "path": "nir4/web/views.py",
+   "frozen_sha256": "92720ab7fc5459fea1d8873bff641bac302a50429a82ed9b16b4efc2cc273a76",
+   "revised_sha256": "168ca88308429cbe4dbb7056c0c9da11a55dd31dd17c2a69c6554b44969e6693",
+   "reason": "единицы прогресса этапов NER (окна, тексты) и задача в описании задания очереди"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:56.351117+00:00",
+   "path": "nir4/web/results.py",
+   "frozen_sha256": "f17a91772e557bea4ead9db56c872fb820ec3110cb13b7551a14db498081b5f9",
+   "revised_sha256": "f569101aa277fc778ef9a25f5c2ab580bd92f83b279e51d576c00cc8b7629d56",
+   "reason": "страница «Результаты» для прогона NER: таблицы слоёв, типов, переходов позиций и интервалов, парная форма описательно; цепочки и записи цепочек для NER — 404; оценочный корпус NER по реестру"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:56.783584+00:00",
+   "path": "nir4/web/templates/result_ner.html",
+   "frozen_sha256": null,
+   "revised_sha256": "3343651fb042abd1ba4856d4d5d8197131deeb0617dfa2d18f71f7c9b538538f",
+   "reason": "новый шаблон страницы результатов прогона NER"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:57.211673+00:00",
+   "path": "nir4/web/templates/runs.html",
+   "frozen_sha256": "1667a524b4ccffff73d089bf846f1d4ce4f871cc3a1d9de4150b282dc5aafc13",
+   "revised_sha256": "4f3f95bb1b563581eb7ef43cb25a7d04978d0e6e5f9069096adc3496c8462f6e",
+   "reason": "раздел «NER — корпуса и модели» на странице «Прогоны»"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:57.614769+00:00",
+   "path": "nir4/web/templates/_widgets.html",
+   "frozen_sha256": "999aa39a0e3cc31f429c0b02ea72157e7395dcd3593c1b7dc8fca17b0d762920",
+   "revised_sha256": "07db9842a26069c80c77a0152ca4a8ccae4a992b98043ccf8ddd26d86f0222a4",
+   "reason": "перерисовка формы при смене поля task"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:58.019970+00:00",
+   "path": "nir4/web/templates/_check.html",
+   "frozen_sha256": "6387920a50dc7353e7c7f45771e9ec058f3b23d858f4e45127c5df1c7e8a22ef",
+   "revised_sha256": "9a65ff0262bcfbd8d311a87b0e6ed16df289a6e29f10d12982aab3bb12ae59c3",
+   "reason": "проверка NER-настроек: окна и документы выборки, причина пропуска этапов"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:58.444050+00:00",
+   "path": "nir4/web/templates/_form.html",
+   "frozen_sha256": "8c14cd5b307108ca7a27f7f876bb1aa26c0b28ff50a6aa2a1290f00593bdd134",
+   "revised_sha256": "7b0fef44bcd048b8b746bd80c3415bb0477cb816c84ec17133c89fce84704c65",
+   "reason": "подсказка поля until: у задачи ner пропускается и packet"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:58.871918+00:00",
+   "path": "nir4/web/templates/_jobs.html",
+   "frozen_sha256": "d9a70e058996324b6a5efa9a94f11418cee1a69da38106cd9d9cbbc0b08e316d",
+   "revised_sha256": "ba2bd426ce8bd5d59fd23a0a35030472e4a310635d845db203974fafff452e34",
+   "reason": "список задач: NER и число окон вместо вопросов"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:59.291866+00:00",
+   "path": "nir4/web/templates/_job_state.html",
+   "frozen_sha256": "75bf2d892abe220e4bc59c372de06d9c352b014e2f674df6c5c71c7eb5879cc3",
+   "revised_sha256": "88c731eae0d48d0d22c36f7de021f8862cadb4a96d5b41e40812efc25835b8d0",
+   "reason": "страница задачи: NER и число окон вместо вопросов"
+  },
+  {
+   "kind": "code_revision",
+   "task": "NER, Задача 15",
+   "recorded_at_utc": "2026-10-16T09:45:59.722813+00:00",
+   "path": "nir4/web/templates/results.html",
+   "frozen_sha256": "6f887d5d4d5ad304a327a0c71c6032325c7e8e8b3bee049eb3825af48e59ba2a",
+   "revised_sha256": "f35cf673716f9b61716acf7e40538c704d605422a2fc45d76430e43276f25d24",
+   "reason": "список прогонов: пометка NER"
   }
  ]
 }

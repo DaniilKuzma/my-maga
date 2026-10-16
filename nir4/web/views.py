@@ -17,6 +17,14 @@ STAGE_STATUS = {"complete": "завершён", "partial": "не завершё�
 UNITS = {"generate": "вопросов", "test": "пар «текст — вопрос»", "search": "вопросов",
          "minimize": "вопросов с нарушениями", "packet": "элементов пакета", "read": "", "report": "",
          "checks": "проверок"}
+# NER (PLAN_NER.md, Задача 15): generate counts the windows of the sample, test — the texts the model reads (the
+# windows and the tests), nir4/ner_stages.py
+NER_UNITS = {**UNITS, "generate": "окон", "test": "текстов (окна и тесты)"}
+
+
+def units_of(s):
+    """The units of the progress of the stages of a run by its task."""
+    return NER_UNITS if isinstance(s, dict) and s.get("task") == "ner" else UNITS
 
 
 def duration(seconds):
@@ -59,13 +67,15 @@ def job_view(job):
     checks = job.get("kind") == "checks"
     progress = job["progress"] or {}
     names = ("checks",) if checks else stages_of(job["until"])
-    rows = [{"stage": name, "done": p.get("done"), "total": p.get("total"), "unit": UNITS[name],
+    units = UNITS if checks else units_of(s)
+    rows = [{"stage": name, "done": p.get("done"), "total": p.get("total"), "unit": units[name],
              "seconds": p.get("seconds"), "eta_seconds": p.get("eta_seconds")}
             for name in names if (p := progress.get(name))]
     current = progress.get(job["stage"]) or {}
     eta = current.get("eta_seconds") if job["state"] == "running" else None
     return {"id": job["id"], "run": job["run"], "job_kind": "checks" if checks else "pipeline",
             "model": None if checks else s["model"], "corpus": None if checks else s["corpus"],
+            "task": None if checks else s.get("task", "qa"),
             "kind": "checks" if checks else s["kind"], "checks": s["checks"] if checks else None,
             "output": job["output"], "results_url": None if checks else results_url(job["output"]),
             "state": job["state"], "state_label": STATE_LABELS.get(job["state"], job["state"]),

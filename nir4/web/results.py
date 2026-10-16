@@ -23,6 +23,12 @@ the POST actions of the pages write the journal (POST /results/reveal — the te
 download of its record; both with the HX-Request of the pages, from_the_pages); a GET writes nothing and shows the
 texts of an evaluation corpus, or gives the record, only for a chain whose opening is already in the journal (REVIEW.md,
 finding 11; PLAN_REVIEW_FIXES.md, Задача 10).
+
+A run of the task NER (PLAN_NER.md, Задача 15) has its own page (result_ner.html): the notes of a demonstration corpus
+or of the stub, the counts of the checkers, the downloads, and the tables of the stages test and read
+(nir4/ner_stages.py: layers, types of entities, transitions of positions, intervals over the documents, the paired
+form of the person at the start of a sentence, descriptive). It has no critical chains, no page of a chain and no
+packet: those routes answer 404 for it.
 """
 from __future__ import annotations
 
@@ -121,11 +127,23 @@ def complete(stages, name):
 def evaluation_corpus(corpus):
     """An evaluation corpus of the registry; a corpus of the user never is one, and its copy is not needed to tell it
     (THIRD_REVIEW.md, finding 4: a run on a corpus of the user without its copy in .cache/nir4_corpora/)."""
+    if registry.is_ner_corpus(corpus):
+        return bool(registry.NER_CORPORA[corpus]["evaluation"])
     return not registry.is_custom_corpus(corpus) and bool(registry.corpus_entry(corpus)["evaluation"])
+
+
+def is_ner(s):
+    return isinstance(s, dict) and s.get("task") == registry.NER_TASK
 
 
 def corpus_problem(corpus):
     """Why the corpus of a run cannot be read now (a corpus of the user without its copy), else None."""
+    if registry.is_ner_corpus(corpus):
+        try:
+            registry.ner_rows(corpus)
+        except registry.RegistryError as error:
+            return str(error)
+        return None
     try:
         registry.corpus_entry(corpus)
     except registry.RegistryError as error:
@@ -137,7 +155,7 @@ def run_summary(key, s, root):
     run = pipeline.Run(s, root)
     stages = stages_of(run)
     done = [n for n in pipeline.IMPLEMENTED if complete(stages, n)]
-    corpus = registry.CORPORA.get(s.get("corpus"), {})
+    corpus = registry.CORPORA.get(s.get("corpus")) or registry.NER_CORPORA.get(s.get("corpus"), {})
     try:  # a model or a corpus of the user (second review, Задача 17)
         note = registry.out_of_protocol(s) if "model" in s and "corpus" in s else None
     except (registry.RegistryError, KeyError, TypeError):
@@ -145,6 +163,7 @@ def run_summary(key, s, root):
     return {"key": key, "protocol_note": note, "llm_note": note == registry.LLM_OUT_OF_PROTOCOL, "name": s.get("name"), "model": s.get("model"), "corpus": s.get("corpus"),
             "evaluation": bool(corpus.get("evaluation")), "kind": s.get("kind"), "mode": s.get("chain_mode"),
             "profile": s.get("profile"), "strategies": s.get("strategies", []), "budgets": s.get("budgets", []),
+            "task": s.get("task", "qa"),
             "done": len(done), "stages": len(pipeline.IMPLEMENTED), "last": done[-1] if done else None,
             "report": (run.dir / "report.md").exists(), "url": run_url(key)}
 
@@ -175,6 +194,57 @@ def single_step_tables(run):
               for name in LAYERS if name in metrics["layers"]]
     return {"layers": layers, "differences": metrics.get("layer_differences", {}), "sources": metrics.get("sources"),
             "dropped": metrics.get("records_dropped_by_exclusion")}
+
+
+def ner_tables(run, stages):
+    """The tables of an NER run (PLAN_NER.md, Задача 15): by the metrics of the stage test and, once read is complete,
+    its reading; the cells as in report.md of the run (nir4/ner_stages.py::share)."""
+    from nir4 import ner_stages
+    from nir_ner import definitions as ner_definitions
+    metrics = read_json(run.stage("test").dir / "metrics.json")
+    rates, tally = metrics["rates"], metrics["tally"]
+    layers = [{"layer": layer, "tests": ner_stages.layer_tests(tally, layer),
+               **{f"{mode}_{kind}": ner_stages.share(rates[mode][layer][key])
+                  for mode in ner_definitions.MATCHES for kind, key in (("tests", "tests"), ("mentions", "mentions"))}}
+              for layer in rates["soft"]]
+    types = [{"layer": layer, **{kind: ner_stages.share(rates["soft"][layer]["mentions_by_type"].get(kind))
+                                 for kind in ner_definitions.TYPES}} for layer in rates["soft"]]
+    transitions = [{"layer": layer, "type": kind, "transition": transition, "mentions": cell["mentions"],
+                    "found": cell["soft"]["found_source"], "violations": cell["soft"]["violations"],
+                    "reverse": cell["soft"]["reverse"]}
+                   for layer in tally for kind, cells in tally[layer]["entities"].items()
+                   for transition, cell in cells.items()]
+    paired, former = [], []
+    if complete(stages, "read"):
+        reading = read_json(run.stage("read").dir / "reading.json")
+        paired = [{"key": key, **{f: entry[f] for f in ("for", "against", "p")}}
+                  for key, entry in reading["paired_per"].items()]
+        for layer, entry in reading["former_form"].items():
+            delta = entry["delta"]
+            interval = f" [{delta['ci95'][0]:.3f}; {delta['ci95'][1]:.3f}]" if delta.get("ci95") and \
+                len(delta["ci95"]) == 2 else ""
+            former.append({"layer": layer, "initial": ner_stages.share(entry["internal->initial"]),
+                           "internal": ner_stages.share(entry["internal"]),
+                           "delta": "—" if delta.get("value") is None else
+                           f"{delta['value']:+.3f}{interval}{' (мало данных)' if entry.get('low_data') else ''}"})
+    return {"layers": layers, "types": types, "types_order": list(ner_definitions.TYPES), "transitions": transitions,
+            "paired": paired, "former": former, "low_data": metrics["bootstrap"]["low_data_below"]}
+
+
+def ner_page(request, templates, key, run, root):
+    """The page of an NER run (result_ner.html)."""
+    from nir4 import ner_stages
+    s, stages = run.settings, stages_of(run)
+    generate = run.stage("generate").manifest["counts"] if complete(stages, "generate") else None
+    downloads = [(name, run_url(key, "/results/download", file=name)) for name, (path, _) in FILES.items()
+                 if (run.dir / path).exists()]
+    context = {"page": "results", "key": key, "s": s, "summary": run_summary(key, s, root),
+               "stages": [{"stage": n, "status": STAGE_STATUS.get((stages[n] or {}).get("status"), "не начат")}
+                          for n in pipeline.IMPLEMENTED],
+               "notes": ner_stages.notes(s), "generate": generate, "downloads": downloads,
+               "corpus_problem": corpus_problem(s["corpus"]),
+               "tables": ner_tables(run, stages) if complete(stages, "test") else None}
+    return templates.TemplateResponse(request, "result_ner.html", context)
 
 
 def strategy_rows(chains):
@@ -595,6 +665,8 @@ def router(queue, templates):
     @routes.get("/results/run", response_class=HTMLResponse)
     def run_page(request: Request, run: str):
         key, run_ = run, run_or_404(run)
+        if is_ner(run_.settings):
+            return ner_page(request, templates, key, run_, queue.root)
         s, stages = run_.settings, stages_of(run_)
         single = single_step_tables(run_) if complete(stages, "test") else None
         reading = read_json(run_.stage("read").dir / "reading.json") if complete(stages, "read") else None
@@ -621,15 +693,21 @@ def router(queue, templates):
                    "chains": chains_context(run_, key, request.query_params)}
         return templates.TemplateResponse(request, "result.html", context)
 
+    def not_ner(run_):
+        """No chains, no page of a chain and no record of one for an NER run."""
+        if is_ner(run_.settings):
+            raise HTTPException(404, "у прогона NER нет цепочек")
+        return run_
+
     @routes.get("/results/chains", response_class=HTMLResponse)
     def chains_fragment(request: Request, run: str):
-        run_ = run_or_404(run)
+        run_ = not_ner(run_or_404(run))
         return templates.TemplateResponse(request, "_chains.html",
                                           {"chains": chains_context(run_, run, request.query_params)})
 
     def chain_entry(request, run, state):
         """(run, its chain `state`, the chains, the filters, the shown chains) or 404."""
-        run_ = run_or_404(run)
+        run_ = not_ner(run_or_404(run))
         if not STATE_ID.fullmatch(state) or not ready_for_chains(run_, stages_of(run_)):
             raise HTTPException(404, "нет такой цепочки")
         chains, _, chosen, shown = chain_list(run_, request.query_params)
@@ -695,7 +773,7 @@ def router(queue, templates):
     def chain_record(run: str, state: str):
         """The record of a chain as a file; of an evaluation corpus only when its opening is in the journal (the GET
         writes nothing)."""
-        run_ = run_or_404(run)
+        run_ = not_ner(run_or_404(run))
         if not STATE_ID.fullmatch(state) or not ready_for_chains(run_, stages_of(run_)):
             raise HTTPException(404, "нет такой цепочки")
         view = chain_page(run_, state)
@@ -717,7 +795,7 @@ def router(queue, templates):
                 raise HTTPException(404, f"файла {file} ещё нет")
             body = (run_.dir / path).read_bytes()
         elif file in ("chains.csv", "chains.json"):
-            if not ready_for_chains(run_, stages_of(run_)):
+            if is_ner(run_.settings) or not ready_for_chains(run_, stages_of(run_)):
                 raise HTTPException(404, "критических цепочек ещё нет")
             _, _, chosen, shown = chain_list(run_, request.query_params)
             if file == "chains.csv":

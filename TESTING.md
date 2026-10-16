@@ -264,9 +264,13 @@ python scripts/ner_eval.py chains --part eval         # только после 
 python scripts/ner_eval.py minimize --part eval --packet   # пакет минимальных цепочек длины ≥ 2
 #   заполнить outputs/ner/eval/chains/review/reviews.json, читая только packet.jsonl
 python scripts/ner_eval.py minimize --part eval --read     # НЦ1, НЦ2 -> outputs/ner/eval/chains/reading.json
+python scripts/ner_eval.py demo                       # демонстрационный корпус NER комплекса -> nir4/data/demo_ner.jsonl
+python scripts/ner_eval.py complex                    # этапы комплекса (task ner) против эксперимента на ner_dev из кэша
+python scripts/ner_eval.py reference                  # эталон демонстрации NER (Natasha, CPU) -> nir4/data/demo_ner_reference.json
+python scripts/nir4.py run nir4/data/demo_ner_settings.json   # демонстрация NER в комплексе (демонстрация, а не измерение)
 ```
 
-Тесты — `tests/test_ner_*.py` (синтетика; настоящий корпус, веса и записи прогонов вне git — через `tests/needs.py`). Ресурсы на RTX 4070 при свободной карте: прогон четырёх моделей на `eval` — около 5 мин GPU, цепочки на `eval` — около 2 мин; пик памяти одной модели — 2,2 ГБ.
+Тесты — `tests/test_ner_*.py`; NER в комплексе — `tests/test_ner_complex.py`, `tests/test_ner_stages.py`, `tests/test_ner_web.py` (форма, страницы, эталон демонстрации и сквозной путь через очередь на настоящей Natasha) (синтетика; настоящий корпус, веса и записи прогонов вне git — через `tests/needs.py`). Ресурсы на RTX 4070 при свободной карте: прогон четырёх моделей на `eval` — около 5 мин GPU, цепочки на `eval` — около 2 мин; пик памяти одной модели — 2,2 ГБ.
 
 ## Проверки
 

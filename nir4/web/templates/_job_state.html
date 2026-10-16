@@ -5,7 +5,7 @@
       <h3>Состояние</h3>
       <p class="big"><span class="state {{ job.state }}">{{ job.state_label }}</span></p>
       {% if job.job_kind == "checks" %}<p>Проверки целостности: {{ job.checks | join(", ") }}; результаты — на странице <a href="/integrity">«Целостность»</a>.</p>
-      {% else %}<p>Модель <code>{{ job.model }}</code>, корпус <code>{{ job.corpus }}</code>, вид {{ job.kind }}, до этапа {{ job.until }}{% if job.needs_gpu %}, с GPU{% endif %}.</p>{% endif %}
+      {% else %}<p>{% if job.task == "ner" %}Задача NER (только одношаговые тесты); м{% else %}М{% endif %}одель <code>{{ job.model }}</code>, корпус <code>{{ job.corpus }}</code>, вид {{ job.kind }}, до этапа {{ job.until }}{% if job.needs_gpu %}, с GPU{% endif %}.</p>{% endif %}
       <p class="muted">Создана {{ job.created_utc }}{% if job.started_utc %}, запущена {{ job.started_utc }}{% endif %}{% if job.finished_utc %}, завершена {{ job.finished_utc }}{% endif %}; попыток {{ job.attempts }}.</p>
       <p class="buttons">
         {% if job.can_stop %}<button hx-post="/runs/{{ job.id }}/stop" hx-target="#notice" hx-swap="innerHTML" hx-confirm="Остановить задачу {{ job.id }}? Её можно будет продолжить с контрольных точек.">Остановить</button>{% endif %}
@@ -15,7 +15,7 @@
     <div class="card">
       <h3>Прогресс</h3>
       <p class="big"><progress max="1" value="{{ job.overall }}"></progress> {{ (job.overall * 100) | round | int }} %</p>
-      <p>Этапов: {{ job.stages }}{% if job.questions %}; вопросов в выборке: {{ job.questions }}{% endif %}.</p>
+      <p>Этапов: {{ job.stages }}{% if job.questions %}; {{ "окон" if job.task == "ner" else "вопросов" }} в выборке: {{ job.questions }}{% endif %}.</p>
       {% set current = stages | selectattr("stage", "equalto", job.stage) | first %}
       <p>Осталось: {{ (current and current.eta) or "—" }}{% if current and current.eta %} (этап {{ job.stage }}, по скорости с его контрольных точек; дальнейшие этапы не входят){% endif %}</p>
     </div>

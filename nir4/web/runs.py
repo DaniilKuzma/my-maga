@@ -17,6 +17,15 @@ The button «Рекомендуемые настройки» (PLAN_NIR4_FINISH.m
 budgets and the guards of nir4/data/recommended_settings.json; the model, the corpus and the other fields stay as they
 are. The defaults of the schema do not change.
 
+NER — the second task (PLAN_NER.md, Задача 15): the field «Задача» (`task`) is among the main fields; a change of it
+draws the form again (POST /runs/task). For "ner" the selects of the model and the corpus offer the NER models and
+corpora of the registry only, and the fields an NER run takes by default (nir4/settings.py::NER_FIXED, the kind, the
+reader, a model or a corpus of the user) are not shown and not sent: the schema fills them in. The check shows the
+windows of the sample, the admission of nir4/registry.py::ner_admitted, the stages search, minimize and packet as
+skipped, and the readiness of the NER model (nir4/doctor.py::ner_model_state: the packages and the weights against the
+record). The tables of the page list the NER corpora and models apart. The button of the recommended settings leaves
+an NER form as it is (its fields are those of the chains).
+
 Requests that change something (check, upload, submit, stop, continue) must come from the pages: HTMX marks them with
 the header HX-Request, and an Origin, when the browser sends one, must be the local address.
 """
@@ -32,7 +41,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from nir4 import jobs as jobs_module, pipeline, registry, settings as settings_module
-from nir4.web.views import STAGE_STATUS, UNITS, duration, job_view, stages_of
+from nir4.web.views import STAGE_STATUS, duration, job_view, stages_of, units_of
 from scripts.audit_sberquad import digest
 
 JOB_ID = re.compile(r"j\d{8}T\d{6}-[0-9a-f]{8}(-\d{1,2})?")
@@ -66,8 +75,9 @@ LABELS = {
     "custom_model.kind": "вид модели: пусто — извлечение ответа, generative — генеративная (LLM)",
     "custom_model.quantization": "квантование генеративной модели: nf4 или bf16 (без квантования)",
     "corpus_file": "Свой корпус (вне протокола): файл JSONL или SQuAD JSON в проекте",
+    "task": "Задача",
 }
-MAIN = ("name", "model", "corpus", "device", "kind", "chain_mode", "profile", "strategies", "budgets", "depth", "sample")
+MAIN = ("name", "task", "model", "corpus", "device", "kind", "chain_mode", "profile", "strategies", "budgets", "depth", "sample")
 NESTED_CHOICES = {"generator.families": settings_module.FAMILIES, "generator.guards": settings_module.DETECTORS,
                   **{f"generator.{k}": v for k, v in settings_module.GENERATOR_CHOICES.items()}}
 WIDGETS = {"list": "checkboxes", "list[int]": "intlist", "int": "int", "number": "number", "path|null": "path",
@@ -79,6 +89,16 @@ CUSTOM_SPECS = (("custom_model.kind", "select", ("", "generative")), ("custom_mo
 BF16 = "bf16"  # the form's name of "quantization": null
 RECOMMENDED = registry.ROOT / "nir4/data/recommended_settings.json"  # PLAN_NIR4_FINISH.md, Задача 3
 RECOMMENDED_FIELDS = ("profile", "strategies", "budgets", "generator.guards")  # what the button fills in
+# the fields an NER form does not show and does not send (PLAN_NER.md, Задача 15): the schema fills them in
+NER_HIDDEN = (*settings_module.NER_FIXED, "kind", "reader", "custom_model", "corpus_file")
+NER_HELP = {"model": "модель NER из реестра: natasha — только CPU; трансформеры — GPU или CPU; stub_ner — подставная "
+                     "(demo_ner и ner_dev)",
+            "corpus": "корпус NER из реестра (окна FactRuEval-2016): demo_ner — демонстрация, а не измерение; ner_dev; "
+                      "ner_eval — оценочный"}
+
+
+def is_ner(value):
+    return isinstance(value, dict) and value.get("task") == registry.NER_TASK
 
 
 # ---- the form from the schema ------------------------------------------------------------------------------
@@ -186,9 +206,15 @@ def layout(raw=None):
     if isinstance(values.get("custom_model"), dict) and values["custom_model"].get("kind") == "generative" \
             and values["custom_model"].get("quantization") is None:
         values["custom_model"] = {**values["custom_model"], "quantization": BF16}
+    ner = is_ner(values)
+    choices = {"model": registry.ner_model_names(), "corpus": list(registry.NER_CORPORA)} if ner else {}
     groups = {"main": [], "more": []}
     for name, group in specs():
-        fields = [{**spec, "value": shown(lookup(values, spec["path"]), spec["widget"])} for spec in group]
+        if ner and name in NER_HIDDEN:
+            continue
+        fields = [{**spec, "value": shown(lookup(values, spec["path"]), spec["widget"]),
+                   **({"choices": choices[name], "help": NER_HELP[name]} if name in choices else {})}
+                  for spec in group]
         facts = settings_module.FIELDS[name]
         groups["main" if name in MAIN else "more"].append(
             {"name": name, "label": LABELS.get(name, name), "help": facts["help"],
@@ -256,6 +282,10 @@ def parse(form):
         else:
             custom.pop("quantization", None)
         value["custom_model"] = custom
+    if is_ner(value):  # the fields an NER run takes by default: not sent, the schema fills them in
+        for name in NER_HIDDEN:
+            value.pop(name, None)
+        return value
     generative = value.get("model") == registry.LLM or (value.get("model") == registry.CUSTOM and
                                                          custom.get("kind") == "generative")
     if generative and value.get("reader") == settings_module.DEFAULTS["reader"]:
@@ -272,10 +302,32 @@ def recommended_values():
 
 
 def recommended(value):
-    """The settings object of the form with the fields of the recommended settings; the rest as it is."""
+    """The settings object of the form with the fields of the recommended settings; the rest as it is. An NER form stays
+    as it is: the recommended fields are those of the chains."""
     result = copy.deepcopy(value)
+    if is_ner(result):
+        return result
     for path, item in recommended_values().items():
         place(result, path, item)
+    return result
+
+
+def switched(value):
+    """The settings object of the form after a change of the task: a model or a corpus of the other task is replaced by
+    the first of this one (an NER model on the CPU when it runs only there), so the check does not refuse what the
+    user did not choose."""
+    result = copy.deepcopy(value)
+    if is_ner(result):
+        if result.get("model") not in registry.ner_model_names():
+            result["model"] = registry.ner_model_names()[0]
+        if result.get("corpus") not in registry.NER_CORPORA:
+            result["corpus"] = next(iter(registry.NER_CORPORA))
+        if result.get("device") not in registry.ner_devices(result["model"]):
+            result["device"] = registry.ner_devices(result["model"])[0]
+    else:
+        for name, names in (("model", registry.ner_model_names()), ("corpus", list(registry.NER_CORPORA))):
+            if result.get(name) in names:
+                result.pop(name)
     return result
 
 
@@ -308,6 +360,42 @@ def corpus_facts(name):
 
 def corpora():
     return [corpus_facts(name) for name in registry.CORPORA]
+
+
+def ner_corpus_facts(name):
+    """An NER corpus of the registry: its file against the pin, windows and documents (no text)."""
+    facts = registry.NER_CORPORA[name]
+    path = registry.ROOT / facts["file"]
+    row = {"name": name, "file": facts["file"], "role": facts["role"], "note": facts.get("note"),
+           "pinned": facts["sha256"], "windows": None, "documents": None, "status": "нет файла"}
+    if path.exists():
+        stat = path.stat()
+        sha, row["windows"], row["documents"] = ner_file_facts(facts["file"], stat.st_size, stat.st_mtime_ns)
+        row["status"] = "совпадает" if sha == facts["sha256"] else "изменён"
+    return row
+
+
+@lru_cache(maxsize=8)
+def ner_file_facts(path, size, mtime_ns):
+    """SHA-256, windows and documents of an NER corpus file (cached by its size and time; no text is kept)."""
+    data = (registry.ROOT / path).read_bytes()
+    rows = [json.loads(line) for line in data.splitlines() if line.strip()]
+    return digest(data), len(rows), len({r["document"] for r in rows})
+
+
+def ner_corpora():
+    return [ner_corpus_facts(name) for name in registry.NER_CORPORA]
+
+
+def ner_models():
+    """The NER models: devices, admission to the NER corpora, readiness (packages and weights)."""
+    from nir4 import doctor
+    rows = []
+    for name in registry.ner_model_names():
+        ready, message, _ = doctor.ner_model_state(name)
+        rows.append({"name": name, "devices": registry.ner_devices(name), "ready": ready, "message": message,
+                     "admission": {c: registry.ner_admitted(name, c) for c in registry.NER_CORPORA}})
+    return rows
 
 
 def models():
@@ -348,8 +436,42 @@ def deviation_rows(normalized):
             for k, v in settings_module.deviations(normalized).items()]
 
 
+def ner_summary(normalized):
+    """What the check shows of valid settings of an NER run."""
+    from nir4 import ner_stages
+    size = None
+    try:
+        windows = ner_stages.sample_windows(normalized)
+        size = (len(windows), len({w["document"] for _, w in windows}))
+    except (registry.RegistryError, pipeline.PipelineError):
+        pass
+    return {"settings_sha256": settings_module.settings_sha256(normalized), "output": normalized["output"],
+            "needs_gpu": normalized["device"] == "cuda", "deviations": deviation_rows(normalized),
+            "admission": registry.ner_admitted(normalized["model"], normalized["corpus"])[1], "sample": size,
+            "ner": True, "protocol_note": None, "skipped": ("search", "minimize", "packet"),
+            "environment": ner_environment(normalized),
+            "settings": json.dumps(normalized, ensure_ascii=False, indent=1, sort_keys=True)}
+
+
+def ner_environment(normalized):
+    """The readiness of an NER run: the corpus file against its pin, the NER model (packages and weights)."""
+    from nir4 import doctor
+    found = []
+    try:
+        registry.ner_rows(normalized["corpus"])
+        found.append({"what": "Корпус", "ok": True, "message": "файл совпадает с закреплённым (SHA-256)"})
+    except registry.RegistryError as error:
+        found.append({"what": "Корпус", "ok": False, "message": str(error)})
+    ready, message, fix = doctor.ner_model_state(normalized["model"])
+    found.append({"what": "Модель NER", "ok": ready,
+                  "message": message if ready or not fix else f"{message} — {fix['posix']}"})
+    return found
+
+
 def summary(normalized):
     """What the check shows of valid settings."""
+    if is_ner(normalized):
+        return ner_summary(normalized)
     sample = normalized["sample"]
     path = registry.corpus_path(normalized["corpus"])
     size = None
@@ -424,16 +546,17 @@ def stage_rows(queue, job):
     if job["kind"] == "checks":
         return check_rows(queue, job)
     run = pipeline.Run(job["settings"], queue.root)
+    units = units_of(job["settings"])
     rows = []
     for name in stages_of(job["until"]):
         stage = run.stage(name)
         manifest = stage.manifest
         if not manifest:
-            rows.append({"stage": name, "status": None, "status_label": "не начат", "unit": UNITS[name]})
+            rows.append({"stage": name, "status": None, "status_label": "не начат", "unit": units[name]})
             continue
         progress = jobs_module.stage_progress(stage) if manifest.get("progress") else {}
         rows.append({"stage": name, "status": manifest["status"],
-                     "status_label": STAGE_STATUS.get(manifest["status"], manifest["status"]), "unit": UNITS[name],
+                     "status_label": STAGE_STATUS.get(manifest["status"], manifest["status"]), "unit": units[name],
                      "done": progress.get("done") if progress.get("total") is not None else None,
                      "total": progress.get("total"),
                      "seconds": duration(progress.get("seconds")) if progress.get("seconds") else None,
@@ -477,6 +600,8 @@ def router(queue, templates):
         return page(request, "runs.html", {"page": "runs", "form": layout(), "stages": pipeline.IMPLEMENTED,
                                            "until": pipeline.IMPLEMENTED[-1], "check": None, "corpora": corpora(),
                                            "models": models(), "corpus_names": list(registry.CORPORA),
+                                           "ner_corpora": ner_corpora(), "ner_models": ner_models(),
+                                           "ner_corpus_names": list(registry.NER_CORPORA),
                                            "recommended": recommended_values(), **jobs_context()})
 
     @routes.post("/runs/recommended", response_class=HTMLResponse, dependencies=[Depends(from_the_pages)])
@@ -484,6 +609,16 @@ def router(queue, templates):
         async with request.form() as form:
             value, until = parse(form), (form.get("until") or "").strip() or pipeline.IMPLEMENTED[-1]
         value = recommended(value)
+        context = {"form": layout(value), "check": check(value), "stages": pipeline.IMPLEMENTED, "until": until,
+                   "oob": True}
+        return page(request, "_form.html", context)
+
+    @routes.post("/runs/task", response_class=HTMLResponse, dependencies=[Depends(from_the_pages)])
+    async def task_form(request: Request):
+        """The form drawn again after a change of the task (PLAN_NER.md, Задача 15)."""
+        async with request.form() as form:
+            value, until = parse(form), (form.get("until") or "").strip() or pipeline.IMPLEMENTED[-1]
+        value = switched(value)
         context = {"form": layout(value), "check": check(value), "stages": pipeline.IMPLEMENTED, "until": until,
                    "oob": True}
         return page(request, "_form.html", context)

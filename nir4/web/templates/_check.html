@@ -14,10 +14,10 @@
   <dt>settings_sha256</dt><dd><code title="{{ s.settings_sha256 }}">{{ s.settings_sha256[:16] }}…</code></dd>
   <dt>Каталог прогона</dt><dd><code>{{ s.output }}</code></dd>
   <dt>GPU</dt><dd>{{ "да — очередь проверит карту и диск перед запуском" if s.needs_gpu else "нет" }}</dd>
-  <dt>Выборка</dt><dd>{% if s.sample %}{{ s.sample[0] }} вопросов, {{ s.sample[1] }} контекстов{% if s.sample[0] == 0 %} <span class="bad">— пустая: этап generate откажет, увеличьте sample.fraction</span>{% endif %}{% else %}файла корпуса нет{% endif %}</dd>
+  <dt>Выборка</dt><dd>{% if s.sample and s.ner %}{{ s.sample[0] }} окон, {{ s.sample[1] }} документов{% elif s.sample %}{{ s.sample[0] }} вопросов, {{ s.sample[1] }} контекстов{% if s.sample[0] == 0 %} <span class="bad">— пустая: этап generate откажет, увеличьте sample.fraction</span>{% endif %}{% else %}файла корпуса нет{% endif %}</dd>
   <dt>Допуск модели</dt><dd>{{ s.admission }}</dd>
   {% if s.protocol_note %}<dt>Протокол</dt><dd class="bad">{{ s.protocol_note }}</dd>{% endif %}
-  {% if s.skipped %}<dt>Пропускаются</dt><dd>{{ s.skipped | join(", ") }} (single_step)</dd>{% endif %}
+  {% if s.skipped %}<dt>Пропускаются</dt><dd>{{ s.skipped | join(", ") }} ({{ "NER — только одношаговые тесты" if s.ner else "single_step" }})</dd>{% endif %}
 </dl>
 <h4>Готовность окружения</h4>
 <dl class="facts">{% for e in s.environment %}

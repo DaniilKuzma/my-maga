@@ -14,7 +14,7 @@
         <td><a href="{{ r.url }}">{{ r.key }}</a></td>
         <td><code>{{ r.model }}</code></td>
         <td><code>{{ r.corpus }}</code>{% if r.evaluation %} <small class="muted">(оценочный)</small>{% endif %}{% if r.protocol_note %} <small class="bad">({{ r.protocol_note }})</small>{% endif %}</td>
-        <td>{{ r.kind }}</td>
+        <td>{% if r.task == "ner" %}NER, {% endif %}{{ r.kind }}</td>
         <td>{% if r.kind == "chains" %}{{ r.mode }} / {{ r.profile }}{% else %}—{% endif %}</td>
         <td>{% if r.kind == "chains" %}{{ r.strategies | join(", ") }}; {{ r.budgets | join(", ") }}{% else %}—{% endif %}</td>
         <td>{{ r.done }} из {{ r.stages }}{% if r.last %} <small class="muted">(до {{ r.last }})</small>{% endif %}</td>

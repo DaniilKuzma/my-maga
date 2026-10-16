@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ summary.key }} — результаты NER{% endblock %}
+{% block content %}
+<p><a href="/results">← Результаты</a></p>
+<h2>Прогон <code>{{ summary.key }}</code> — NER</h2>
+{% if corpus_problem %}<p class="bad">Корпус прогона сейчас не читается: {{ corpus_problem }}. Записи этапов показаны как есть; текстов корпуса на страницах нет.</p>{% endif %}
+{% for note in notes %}<p class="bad big">{{ note[0] | upper }}{{ note[1:] }}.</p>{% endfor %}
+<div class="cards">
+  <div class="card">
+    <h3>Прогон</h3>
+    <p>Задача NER: модель <code>{{ s.model }}</code>, корпус <code>{{ s.corpus }}</code>{% if summary.evaluation %} (оценочный){% endif %}, устройство {{ s.device }}; только одношаговые тесты в конфигурации генератора S2, без цепочек, разбора и вердиктов (определения — research/NER.md §4).</p>
+    <p class="muted">Этапы: {% for st in stages %}<code>{{ st.stage }}</code> — {{ st.status }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+  </div>
+  <div class="card">
+    <h3>Проверщики</h3>
+    {% if generate %}
+      <p>Окон {{ generate.windows }}, тестов {{ generate.tests }}; сбоев проверщиков экспорта и целостности слов — <span class="{{ 'ok' if not generate.checker_failures else 'bad' }}">{{ generate.checker_failures }}</span>.</p>
+      <p class="muted">Смысловой проверки нет: ALLOW — не гарантия смысла.</p>
+    {% else %}<p class="muted">Этап generate не завершён.</p>{% endif %}
+  </div>
+  <div class="card">
+    <h3>Выгрузка</h3>
+    {% if downloads %}
+    <p>{% for name, url in downloads %}<a href="{{ url }}">{{ name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    {% else %}<p class="muted">Отчёта пока нет: он появляется после этапа report.</p>{% endif %}
+    <p class="muted">Страниц цепочек и «Разбора» у NER нет.</p>
+  </div>
+</div>
+
+{% if tables %}
+<section>
+  <h2>Слои</h2>
+  <p class="muted">Доля нарушенных тестов и упоминаний: число / из = доля [95 % ДИ кластерного бутстрепа по документам]; «мало данных» — меньше {{ tables.low_data }} в знаменателе.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Слой</th><th>Тестов</th><th>Нарушенных тестов (мягкое)</th><th>Нарушений упоминаний (мягкое)</th><th>Нарушенных тестов (строгое)</th><th>Нарушений упоминаний (строгое)</th></tr></thead>
+    <tbody>{% for r in tables.layers %}
+      <tr><td>{{ r.layer }}</td><td>{{ r.tests }}</td><td>{{ r.soft_tests }}</td><td>{{ r.soft_mentions }}</td><td>{{ r.strict_tests }}</td><td>{{ r.strict_mentions }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Типы сущностей</h2>
+  <p class="muted">Мягкое совпадение, доля нарушенных упоминаний.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Слой</th>{% for t in tables.types_order %}<th>{{ t }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in tables.types %}
+      <tr><td>{{ r.layer }}</td>{% for t in tables.types_order %}<td>{{ r[t] }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Переходы позиций</h2>
+  <p class="muted">Мягкое совпадение: упоминаний, найдено на исходном окне, нарушено, обратных переходов (не найдено на окне, найдено после хода).</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Слой</th><th>Тип</th><th>Переход</th><th>Упоминаний</th><th>Найдено</th><th>Нарушено</th><th>Обратных</th></tr></thead>
+    <tbody>{% for r in tables.transitions %}
+      <tr><td>{{ r.layer }}</td><td>{{ r.type }}</td><td>{{ r.transition }}</td><td>{{ r.mentions }}</td><td>{{ r.found }}</td><td>{{ r.violations }}</td><td>{{ r.reverse }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+{% if tables.paired %}
+<section>
+  <h2>Персона в начале предложения (описательно)</h2>
+  <p class="muted">«За» — имя найдено внутри предложения и пропущено в начале; «против» — наоборот (research/ner_protocol.md §3.1); p — точный двусторонний знаковый тест, как число. Вердиктов в комплексе нет.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Слой и совпадение</th><th>«за»</th><th>«против»</th><th>p</th></tr></thead>
+    <tbody>{% for r in tables.paired %}
+      <tr><td>{{ r.key }}</td><td>{{ r["for"] }}</td><td>{{ r.against }}</td><td>{{ r.p if r.p is not none else "—" }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if tables.former %}
+  <p class="muted">Прежняя форма (PER, мягкое совпадение): Δ — доля нарушений при переносе в начало минус доля внутри.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Слой</th><th>внутри → в начало</th><th>внутри</th><th>Δ [95 % ДИ]</th></tr></thead>
+    <tbody>{% for r in tables.former %}
+      <tr><td>{{ r.layer }}</td><td>{{ r.initial }}</td><td>{{ r.internal }}</td><td>{{ r.delta }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+{% else %}
+<p class="muted">Таблиц пока нет: они появляются после этапа test.</p>
+{% endif %}
+{% endblock %}

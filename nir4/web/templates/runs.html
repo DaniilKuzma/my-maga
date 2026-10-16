@@ -72,4 +72,42 @@
   </table>
   </div>
 </section>
+
+<section>
+  <h2>NER — корпуса и модели</h2>
+  <p class="muted">Вторая задача комплекса (поле «Задача» = <code>ner</code>): только одношаговые тесты, без цепочек и разбора. Окна FactRuEval-2016; SHA-256 файла сверяется с закреплённым в реестре перед этапом generate. Демонстрационный корпус <code>demo_ner</code> — демонстрация, а не измерение. Тексты корпусов здесь не показываются.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Корпус</th><th>Роль</th><th>Файл</th><th>Окон</th><th>Документов</th><th>SHA-256 (закреплённый)</th><th>Файл на диске</th></tr></thead>
+    <tbody>
+    {% for c in ner_corpora %}
+      <tr>
+        <td><code>{{ c.name }}</code>{% if c.note %} <small class="muted">({{ c.note }})</small>{% endif %}</td>
+        <td>{{ {"demonstration": "демонстрационный", "development": "разработка", "evaluation": "оценочный"}[c.role] }}</td>
+        <td><code>{{ c.file }}</code></td>
+        <td>{{ c.windows if c.windows is not none else "—" }}</td>
+        <td>{{ c.documents if c.documents is not none else "—" }}</td>
+        <td><code title="{{ c.pinned }}">{{ c.pinned[:16] }}…</code></td>
+        <td class="{{ 'ok' if c.status == 'совпадает' else 'bad' }}">{{ c.status }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Модель NER</th><th>Устройство</th><th>Готовность</th>{% for name in ner_corpus_names %}<th><code>{{ name }}</code></th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for m in ner_models %}
+      <tr>
+        <td><code>{{ m.name }}</code></td>
+        <td>{{ m.devices | join(", ") }}</td>
+        <td class="{{ 'ok' if m.ready else 'bad' }}" title="{{ m.message }}">{{ "готова" if m.ready else "не готова" }}</td>
+        {% for name in ner_corpus_names %}{% set a = m.admission[name] %}<td class="{{ 'ok' if a[0] else 'muted' }}" title="{{ a[1] }}">{{ "допущена" if a[0] else "нет" }}</td>{% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
 {% endblock %}

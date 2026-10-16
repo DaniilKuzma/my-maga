@@ -14,6 +14,10 @@ review      — Задача 8: the labels of the assistant (independent: false)
 chains      — задачи 9 и 11: R1, profile P-base, strategies S0–S2 through the search of NIR-3.
 minimize    — задачи 9 и 11: minimization of the violating chains (nir3/minimize.py).
 conclusions — Задача 12: the verdicts of research/ner_protocol.md -> research/NER.md §12.
+demo        — Задача 13: the demonstration corpus of NER in the complex -> nir4/data/demo_ner.jsonl.
+complex     — Задача 14: the stages of the complex against the experiment on ner_dev from the cache.
+reference   — Задача 15: the reference of the demonstration of NER (the real Natasha on demo_ner, every stage, by
+              scripts/nir4.py run in a temporary root) -> nir4/data/demo_ner_reference.json.
 """
 from __future__ import annotations
 
@@ -47,7 +51,12 @@ COMMANDS = {
     "demo": ("Задача 13", "the demonstration corpus of NER in the complex -> nir4/data/demo_ner.jsonl"),
     "complex": ("Задача 14", "the complex against the experiment on ner_dev from the cache -> "
                              "outputs/ner/complex_equivalence.json"),
+    "reference": ("Задача 15", "the reference of the demonstration of NER in the complex -> "
+                               "nir4/data/demo_ner_reference.json"),
 }
+DEMO_SETTINGS = Path("nir4/data/demo_ner_settings.json")
+DEMO_REFERENCE = Path("nir4/data/demo_ner_reference.json")
+DEMO_TAIL = 4000  # characters of the log shown when the demonstration fails
 EQUIVALENCE_SETTINGS = {"schema": "nir4_settings", "name": "ner_dev_equivalence", "task": "ner", "model": "natasha",
                         "corpus": "ner_dev", "device": "cpu", "prediction_cache": "outputs/ner/cache"}
 
@@ -654,6 +663,75 @@ def complex_equivalence():
     return document
 
 
+def demo_stage_records(run_dir):
+    """{stage: {"status", "code", "outputs", "counts"}} of a run of the demonstration of NER: every stage of the
+    pipeline, the skipped ones included (no time is kept: report.json and report.md of NER hold none)."""
+    from nir4 import pipeline
+    found = {}
+    for name in pipeline.IMPLEMENTED:
+        path = Path(run_dir) / name / "stage.json"
+        if path.exists():
+            manifest = json.loads(path.read_text(encoding="utf8"))
+            found[name] = {"status": manifest["status"], "code": manifest.get("code", {}),
+                           "outputs": manifest.get("outputs", {}), "counts": manifest.get("counts", {})}
+    return found
+
+
+def compare_demo_reference(observed, reference):
+    """Every stage of the reference with its status and the same outputs, as nir4_install_check.compare_demo does for
+    QA (the code of a stage is not compared: demo_code_changed tells it)."""
+    problems = []
+    for name, theirs in reference["stages"].items():
+        mine = observed.get(name)
+        if mine is None or mine["status"] != theirs["status"]:
+            problems.append(f"{name}: состояние {mine and mine['status']} вместо {theirs['status']}")
+            continue
+        differ = sorted(k for k in set(mine["outputs"]) | set(theirs["outputs"])
+                        if mine["outputs"].get(k) != theirs["outputs"].get(k))
+        if differ:
+            problems.append(f"{name}: отличаются {', '.join(differ)}")
+    return problems
+
+
+def demo_code_changed(observed, reference):
+    """The stages whose code in the run differs from that of the reference: a fact, not a problem."""
+    return [name for name, theirs in reference["stages"].items()
+            if name in observed and observed[name]["code"] != theirs["code"]]
+
+
+def demo_run(python, root, log):
+    """The demonstration of NER by the command line in a root: (exit code, log, stage records)."""
+    import subprocess
+    import os
+    from nir4 import settings
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "CUDA_VISIBLE_DEVICES": "-1"}
+    with open(log, "w", encoding="utf8") as stream:
+        done = subprocess.run([str(python), str(ROOT / "scripts/nir4.py"), "run", str(ROOT / DEMO_SETTINGS), "--root",
+                               str(root)], cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                              stdin=subprocess.DEVNULL)
+    output = Path(log).read_text(encoding="utf8", errors="replace")
+    normalized = settings.load(ROOT / DEMO_SETTINGS)
+    return done.returncode, output, demo_stage_records(Path(root) / normalized["output"])
+
+
+def make_demo_reference():
+    """Задача 15, item 3: the demonstration of NER (Natasha on CPU, demo_ner, every stage) in a temporary root ->
+    nir4/data/demo_ner_reference.json (the settings, their hash, the records of the stages)."""
+    import tempfile
+    from nir4 import ner_stages, pipeline, settings
+    with tempfile.TemporaryDirectory(prefix="ner-reference-") as temp:
+        code, output, records = demo_run(sys.executable, temp, Path(temp) / "demo.log")
+        if code:
+            raise SystemExit(f"демонстрация NER не прошла:\n{output[-DEMO_TAIL:]}")
+    normalized = settings.load(ROOT / DEMO_SETTINGS)
+    document = {"schema": "nir4_demo_ner_reference", "settings_file": DEMO_SETTINGS.as_posix(),
+                "settings": normalized, "settings_sha256": settings.settings_sha256(normalized),
+                "note": ner_stages.DEMO_NOTE, "python": sys.version.split()[0], "stages": records}
+    pipeline.write_atomic(ROOT / DEMO_REFERENCE, pipeline.dump(document))
+    return {"reference": DEMO_REFERENCE.as_posix(), "stages": {k: v["status"] for k, v in records.items()},
+            "test": records["test"]["counts"]}
+
+
 def build_demo():
     """Задача 13: the windows of dev chosen by nir_ner/demo.py (Natasha loses a person moved to the start of a
     sentence) -> nir4/data/demo_ner.jsonl, in the order of dev.jsonl."""
@@ -717,7 +795,7 @@ def ingest_review(write=True):
 
 def parser():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    commands = cli.add_subparsers(dest="command", required=True, metavar="command")
+    commands = cli.add_subparsers(dest="command", required=True)
     for name, (task, text) in COMMANDS.items():
         sub = commands.add_parser(name, help=f"{text} ({task})", description=f"{text} (PLAN_NER.md, {task}).")
         if name == "models":
@@ -792,6 +870,9 @@ def main(argv=None):
     if arguments.command == "complex":
         document = complex_equivalence()
         print(json.dumps({k: document[k] for k in ("checks", "problems")}, ensure_ascii=False, indent=1))
+        return
+    if arguments.command == "reference":
+        print(json.dumps(make_demo_reference(), ensure_ascii=False, indent=1))
         return
     if arguments.command == "demo":
         print(json.dumps(build_demo(), ensure_ascii=False, indent=1))

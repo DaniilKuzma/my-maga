@@ -6,7 +6,7 @@
     <select name="until" id="f-until">
       {%- for s in stages %}<option value="{{ s }}"{% if s == until %} selected{% endif %}>{{ s }}</option>{% endfor %}
     </select>
-    <small class="help">задача идёт по этапам generate → test → search → minimize → packet → read → report и останавливается после выбранного; при single_step этапы search и minimize пропускаются</small>
+    <small class="help">задача идёт по этапам generate → test → search → minimize → packet → read → report и останавливается после выбранного; при single_step этапы search и minimize пропускаются, у задачи ner — ещё и packet</small>
   </div>
 </div>
 <details class="more">

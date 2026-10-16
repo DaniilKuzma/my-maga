@@ -13,7 +13,11 @@ without changing anything in the project:
 - the packages: of the demonstration (requirements-demo.txt: the lock, the web layer, Jinja2), of the GPU runs (torch
   with CUDA, transformers — requirements-qa.txt);
 - the free disk space against min_free_disk_gb of the settings (20 GB by default, checked before every stage);
-- the card and its free video memory (the demonstration needs none).
+- the card and its free video memory (the demonstration needs none);
+- the NER models (PLAN_NER.md, Задача 15): Natasha — its package (requirements-lock.txt) and its packaged weights against
+  the record; a transformer — torch and transformers (requirements-qa.txt: the NER experiment needed no new package, so
+  requirements-ner.txt was not made, research/NER.md §3.2) and its weights in .cache/ner_models/ against the record. A
+  note, not a problem: the demonstrations do not need the transformers.
 For every problem — a ready command for PowerShell and for POSIX. The exit code is 0 when the demonstration (the
 command line and the web interface) will run: problems of the GPU part are notes. --download-udpipe downloads the model
 by nir1/second_parser.py::MODEL_URL with the standard library (no curl), creates its directory, checks the SHA-256 and
@@ -21,6 +25,7 @@ only then puts the file in place.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from importlib import metadata
 import importlib.util
 from pathlib import Path
@@ -252,6 +257,72 @@ def check_card(state=None, probe=None):
                   f"{state['memory_total_mib']} (порог очереди {pipeline.MIN_FREE_VRAM_MIB}, у LLM — по её записи)")
 
 
+# ---- NER models ---------------------------------------------------------------------------------------------
+
+def ner_model_state(name, version_of=metadata.version):
+    """(ready, message, commands) of an NER model of the registry (nir4/registry.py::ner_model_names): the packages it
+    imports and its weights against its record (nir_ner/models.py::check_files); the stub needs nothing."""
+    from nir4 import registry
+    if name == registry.NER_STUB:
+        return True, "подставная модель: пакеты и веса не нужны", None
+    from nir_ner import models as ner_models
+    spec = ner_models.MODELS[name]
+    if spec["kind"] == "natasha":
+        packages, fix = ("natasha",), commands(".venv/bin/python -X utf8 -m pip install -r requirements-lock.txt")
+    else:
+        packages = GPU_PACKAGES
+        fix = commands(".venv/bin/python -X utf8 -m pip install -c requirements-lock.txt -r requirements-qa.txt")
+    missing = [n for n in packages if installed(n, version_of) is None]
+    if missing:
+        return False, f"не установлены {', '.join(missing)}", fix
+    problem = weights_problem(name, weights_signature(name))
+    if problem:
+        download = commands(f".venv/bin/python -X utf8 scripts/ner_eval.py models --download --model {name}")
+        return False, f"веса не совпадают с записью модели или их нет: {problem}", download
+    where = "веса пакета natasha" if spec["kind"] == "natasha" else f"веса в .cache/ner_models/{name}/"
+    return True, f"{where} совпадают с записью outputs/ner/models/{name}.json", None
+
+
+def weights_signature(name):
+    """(file, size, mtime) of the weights of an NER model: what the cached check depends on."""
+    from nir_ner import models as ner_models
+    spec = ner_models.MODELS[name]
+    files = ner_models.natasha_files().values() if spec["kind"] == "natasha" else         [ner_models.model_dir(name) / f for f in spec["files"]]
+    found = []
+    for path in files:
+        try:
+            stat = Path(path).stat()
+            found.append((str(path), stat.st_size, stat.st_mtime_ns))
+        except OSError:
+            found.append((str(path), None, None))
+    return tuple(found)
+
+
+@lru_cache(maxsize=16)
+def weights_problem(name, signature):
+    """Why the weights of an NER model differ from its record, or None; cached by their sizes and times (a
+    transformer has gigabytes to hash)."""
+    from nir_ner import models as ner_models
+    try:
+        ner_models.check_files(name)
+    except (OSError, ValueError, KeyError) as error:
+        return f"{type(error).__name__}: {error}"
+    return None
+
+
+def check_ner_models(version_of=metadata.version):
+    from nir4 import registry
+    states = {name: ner_model_state(name, version_of) for name in registry.ner_model_names()
+              if name != registry.NER_STUB}
+    missing = {name: state for name, state in states.items() if not state[0]}
+    if not missing:
+        return result("ner_models", OK, f"модели NER готовы: {', '.join(states)}")
+    first = next(iter(missing.values()))[2]
+    text = "; ".join(f"{name} — {state[1]}" for name, state in missing.items())
+    return result("ner_models", NOTE, f"модели NER не готовы (демонстрациям не нужны, кроме natasha для demo_ner): "
+                  f"{text}", first, blocks_demo=False)
+
+
 # ---- all ------------------------------------------------------------------------------------------------------
 
 def relative(path):
@@ -263,7 +334,7 @@ def relative(path):
 
 def diagnose(root=ROOT):
     return [check_python(), check_line_endings(root), check_udpipe(), check_demo_packages(root),
-            check_gpu_packages(root), check_disk(root), check_card()]
+            check_gpu_packages(root), check_disk(root), check_card(), check_ner_models()]
 
 
 def render(results, windows=None):

@@ -1,0 +1,235 @@
+{
+ "note": "демонстрация, а не измерение: окна выбраны там, где Natasha теряет перенесённое в начало предложения имя",
+ "python": "3.12.1",
+ "schema": "nir4_demo_ner_reference",
+ "settings": {
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 20260924
+  },
+  "budgets": [
+   16
+  ],
+  "chain_mode": "R1",
+  "corpus": "demo_ner",
+  "depth": 4,
+  "depth_cap": 1000,
+  "device": "cpu",
+  "generator": {
+   "attachment_guards": "none",
+   "candidates": "all",
+   "casing": "strict",
+   "families": [
+    "time_group_move",
+    "argument_group_move",
+    "source_group_move",
+    "place_group_move",
+    "adverbial_clause_swap"
+   ],
+   "guards": [],
+   "locality": "none",
+   "parser_check": "none",
+   "positions": "clause"
+  },
+  "k_int": 4,
+  "kind": "single_step",
+  "min_free_disk_gb": 20,
+  "model": "natasha",
+  "name": "demo_ner",
+  "output": "outputs/nir4/runs/demo_ner",
+  "prediction_cache": "outputs/nir4/cache/ner",
+  "profile": "P-strict",
+  "reader": "ner",
+  "review": {
+   "cap_per_group": 100,
+   "new_labels_limit": 600,
+   "order_seed": "nir4-review"
+  },
+  "sample": {
+   "fraction": 1.0,
+   "limit": null,
+   "seed": "nir4-sample"
+  },
+  "schema": "nir4_settings",
+  "seed": 0,
+  "strategies": [
+   "S1"
+  ],
+  "strategy_params": {
+   "S1": {
+    "tries": 32
+   },
+   "S4": {
+    "beam": 4
+   }
+  },
+  "task": "ner"
+ },
+ "settings_file": "nir4/data/demo_ner_settings.json",
+ "settings_sha256": "5960d27fc6894506358618e38d97b854381a8ad23d379df5a1f3c0759e1009c7",
+ "stages": {
+  "generate": {
+   "code": {
+    "nir1/__init__.py": "9440252e894386621c4e4e34f50c6689718cba239427f48ee9cde2177915039b",
+    "nir1/candidates.py": "e685b86ba7c4792d79ce75dfbcb887899dccb84b40b15227e9b5f75daecd7543",
+    "nir1/casing.py": "df0589d90294a61a40d3b55a66ab4aa1f0485f6bdeedcac0a3567de5b50db333",
+    "nir1/ext/__init__.py": "4fd5ba089548a235699a4211452fae616f01d114c85de99ed56a850e941706e0",
+    "nir1/ext/attachment.py": "6a0523b5aa2fa190bf87e096246ce452a58d053857fab9b95d0449e7891e3a0f",
+    "nir1/ext/locality.py": "15b41ab4ab574afad9b4cea7931bb8b8cb291bf48e0d75db2305329bda4c5e66",
+    "nir1/families.py": "44ead71dc864ec27986daec54094572df4f574242c81c47fd3aaa484b4e154b4",
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir1/inputs.py": "32a86e8d67dc833e5ca357683fb1bf9cbecd87f79b2538f712c5b328170f821e",
+    "nir1/parse_cache.py": "8d7dbd405cdbf4a04bcf630462bfe177beb9f3dab1c89c9901c0481833ddaaa1",
+    "nir1/placement.py": "e89d821780256091343217bbe9673937a718a2e79fcdfd752b2be7b05d973d55",
+    "nir1/quality.py": "7b3ee9ae088423bedca2c1d22e03c7b773c9e305b43a08415b11a5df5eb7c7ee",
+    "nir1/resources.py": "fa7bf007c5d2940bd13d6c3911adf45740f4105b3fa9eb06aef40d7f62662890",
+    "nir1/second_parser.py": "0147fd6242746e02e7c607e5b5db19f6d80c45e40272de74bdf6219c82201907",
+    "nir1/udpipe_adapter.py": "2354fdda1210e0c3f3557dbc4ed18b9a8686880f2ec59b54e1e50baa68495b11",
+    "nir2/ner.py": "d9738aa4c07fd422b5b15fdc5423d0c422d0faa7f06af7f992f4432100fba13d",
+    "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/parse_cache.py": "49614560d607110d292cc30b0ad32a93f34bd2e8a68706715950512bf0ba4dba",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/ner_stages.py": "37081a614649f0f3ce784f2f6ed0f8893f1fb7fc30e6bddb6348ab2d793a471a",
+    "nir4/pipeline.py": "aab8bc150e8b0442742cb98446d9c431b706149ddc7b4313569d9c8f416d2247",
+    "nir4/registry.py": "d2b033f135e16ea08ad78eec4e1f337f23ea8945eba66d7f10299b4d1f1cb285",
+    "nir4/settings.py": "3b7f4b6d3ae8a2755798f073eb3dac45099e11aee0e96759a6fd17b44c29581d",
+    "nir_ner/__init__.py": "bf8755760d98a56815607d92a5b8c217b7ca48fda63e0b6b63a4d7532fb67542",
+    "nir_ner/data.py": "007d6e536aa1dd6a5b88cd5623b446fcf6ece896279d47151d2d98b9b9087453",
+    "nir_ner/definitions.py": "26df210409de581db899b76aa85bba32c002e3ad2f245eba5974eab169d8509b",
+    "nir_ner/suites.py": "2597c6872f3995b27a52db9811be549c275e1b335cf1929cb974a15a5e62971a",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083",
+    "scripts/check_word_integrity.py": "fc9c5f2cad861c2ed73a6fbf917258076cd5413a8d5cd9339c97daa3c35d3fab"
+   },
+   "counts": {
+    "checker_failures": 0,
+    "layers": {
+     "ALLOW": 4,
+     "B": 11,
+     "DEFER": 1
+    },
+    "moves_reject_checker_failed": 0,
+    "tests": 11,
+    "windows": 3
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo_ner/generate/input.jsonl": "0b25be55a49d54bbddc35276681d9eebac976a6197efeb8d11ca01692dcdf2be",
+    "outputs/nir4/runs/demo_ner/generate/suite.json": "8923be2f34ae7e045080c6cc575d201b27c95bf0064e5b1667618a300a4f0a18",
+    "outputs/nir4/runs/demo_ner/generate/suite.jsonl": "6b17dafb20d259b5590f517fd7bed142b9c2b88c73002df239d3c561d6ff017a"
+   },
+   "status": "complete"
+  },
+  "minimize": {
+   "code": {},
+   "counts": {},
+   "outputs": {},
+   "status": "skipped"
+  },
+  "packet": {
+   "code": {},
+   "counts": {},
+   "outputs": {},
+   "status": "skipped"
+  },
+  "read": {
+   "code": {
+    "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+    "nir2/ner.py": "d9738aa4c07fd422b5b15fdc5423d0c422d0faa7f06af7f992f4432100fba13d",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/ner_stages.py": "37081a614649f0f3ce784f2f6ed0f8893f1fb7fc30e6bddb6348ab2d793a471a",
+    "nir4/pipeline.py": "aab8bc150e8b0442742cb98446d9c431b706149ddc7b4313569d9c8f416d2247",
+    "nir4/registry.py": "d2b033f135e16ea08ad78eec4e1f337f23ea8945eba66d7f10299b4d1f1cb285",
+    "nir4/settings.py": "3b7f4b6d3ae8a2755798f073eb3dac45099e11aee0e96759a6fd17b44c29581d",
+    "nir_ner/__init__.py": "bf8755760d98a56815607d92a5b8c217b7ca48fda63e0b6b63a4d7532fb67542",
+    "nir_ner/definitions.py": "26df210409de581db899b76aa85bba32c002e3ad2f245eba5974eab169d8509b",
+    "nir_ner/reading.py": "8663ca4f5d737001f359bc460ee52eb5dba001364a2500845c2675a74a43f405",
+    "nir_ner/runner.py": "af308c64b153f0f3ea8494e2e39a2d1f4152e43226607d113678bc5fb9de6c2d",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a"
+   },
+   "counts": {
+    "pairs_against": 0,
+    "pairs_for": 3
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo_ner/read/reading.json": "4e270c69ffb18399a83d102222f0f59b77018c05cbcfba0adf3b6a92ab7d35c1"
+   },
+   "status": "complete"
+  },
+  "report": {
+   "code": {
+    "nir1/generator.py": "6dc6fed03aae4df2b87cfdd668d833faed4ebf1ec54f7c97e725c8469e0d8b89",
+    "nir2/ner.py": "d9738aa4c07fd422b5b15fdc5423d0c422d0faa7f06af7f992f4432100fba13d",
+    "nir3/moves.py": "761b1f94ed3d95125891adf2724f4d4e20eb0065434605a154e6a9ed283a7252",
+    "nir3/search.py": "ecefced47835e35d4411cab28082b969ca7185f8b4da93b674b2d1304033b833",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/ner_stages.py": "37081a614649f0f3ce784f2f6ed0f8893f1fb7fc30e6bddb6348ab2d793a471a",
+    "nir4/pipeline.py": "aab8bc150e8b0442742cb98446d9c431b706149ddc7b4313569d9c8f416d2247",
+    "nir4/registry.py": "d2b033f135e16ea08ad78eec4e1f337f23ea8945eba66d7f10299b4d1f1cb285",
+    "nir4/settings.py": "3b7f4b6d3ae8a2755798f073eb3dac45099e11aee0e96759a6fd17b44c29581d",
+    "nir_ner/__init__.py": "bf8755760d98a56815607d92a5b8c217b7ca48fda63e0b6b63a4d7532fb67542",
+    "nir_ner/definitions.py": "26df210409de581db899b76aa85bba32c002e3ad2f245eba5974eab169d8509b",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1"
+   },
+   "counts": {
+    "notes": 1
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo_ner/report.json": "d56f8d21c1660cc69dbdb14b6625fe204499b2606c7945de79738d41dec66401",
+    "outputs/nir4/runs/demo_ner/report.md": "62f35a551f22afbb49d5983633bc310a30273eef362956ed2b4acef3bb4ac4f3"
+   },
+   "status": "complete"
+  },
+  "search": {
+   "code": {},
+   "counts": {},
+   "outputs": {},
+   "status": "skipped"
+  },
+  "test": {
+   "code": {
+    "nir2/metrics.py": "964ee81d064bd111a1b77ba858375e5af30318f017922aa55e0d7f6f801ea457",
+    "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+    "nir2/ner.py": "d9738aa4c07fd422b5b15fdc5423d0c422d0faa7f06af7f992f4432100fba13d",
+    "nir2/runner.py": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+    "nir3/adapter.py": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f",
+    "nir4/__init__.py": "3d4a31b40e25dc6f565e20942bd1bee5b6284b8bd3f04427a6e109912882f198",
+    "nir4/ner_stages.py": "37081a614649f0f3ce784f2f6ed0f8893f1fb7fc30e6bddb6348ab2d793a471a",
+    "nir4/pipeline.py": "aab8bc150e8b0442742cb98446d9c431b706149ddc7b4313569d9c8f416d2247",
+    "nir4/registry.py": "d2b033f135e16ea08ad78eec4e1f337f23ea8945eba66d7f10299b4d1f1cb285",
+    "nir4/settings.py": "3b7f4b6d3ae8a2755798f073eb3dac45099e11aee0e96759a6fd17b44c29581d",
+    "nir_ner/__init__.py": "bf8755760d98a56815607d92a5b8c217b7ca48fda63e0b6b63a4d7532fb67542",
+    "nir_ner/definitions.py": "26df210409de581db899b76aa85bba32c002e3ad2f245eba5974eab169d8509b",
+    "nir_ner/models.py": "d182460d30cef581596d9e5eadfdf93d962bbebb01b474f8320b161af8a7929d",
+    "nir_ner/oracle.py": "71b78d477d915bc0c933e643a3249994ee12af5e0f285d2d799325e3d6c63945",
+    "nir_ner/reading.py": "8663ca4f5d737001f359bc460ee52eb5dba001364a2500845c2675a74a43f405",
+    "nir_ner/runner.py": "af308c64b153f0f3ea8494e2e39a2d1f4152e43226607d113678bc5fb9de6c2d",
+    "nir_ner/suites.py": "2597c6872f3995b27a52db9811be549c275e1b335cf1929cb974a15a5e62971a",
+    "scripts/audit_sberquad.py": "f9735adc2946af62606f1e6ed6ef77c1fbcadcad5d2f0576e5f1ba168b41d4c1",
+    "scripts/main_experiment.py": "d29b4460a218b0fa14f5fda9f6f5f46e88b8bcadac4a303236123f963c10d46a"
+   },
+   "counts": {
+    "cache_hits": 0,
+    "layers": {
+     "ALLOW": 4,
+     "B": 11,
+     "DEFER": 1
+    },
+    "model_calls": 14,
+    "tests": 11,
+    "violated_tests": {
+     "ALLOW": 3,
+     "B": 3,
+     "DEFER": 0
+    },
+    "windows": 3
+   },
+   "outputs": {
+    "outputs/nir4/runs/demo_ner/test/metrics.json": "3baf5f6524352df6ccbf658da42862ed73349fcd76407a6dde9b9760a6b0ec05",
+    "outputs/nir4/runs/demo_ner/test/records.jsonl": "b29890df1317e8beae729b31608c008c49518a595c45c542f29f0bab7eae96bc"
+   },
+   "status": "complete"
+  }
+ }
+}

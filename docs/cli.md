@@ -95,7 +95,8 @@ python scripts/nir4.py doctor --download-udpipe
 - модель UDPipe — есть ли, совпадает ли SHA-256;
 - пакеты демонстрации (`requirements-demo.txt`) и прогонов на GPU (torch с CUDA, transformers);
 - свободное место против `min_free_disk_gb` (20 ГБ);
-- карту и свободную видеопамять.
+- карту и свободную видеопамять;
+- модели NER (план NER, Задача 15): у `natasha` — пакет и веса пакета против записи `outputs/ner/models/natasha.json`, у трансформеров — torch и transformers (`requirements-qa.txt`; отдельный файл зависимостей NER не понадобился) и веса в `.cache/ner_models/` против записи. Это замечание: демонстрациям трансформеры не нужны.
 
 На каждую проблему печатает готовую команду для PowerShell и для POSIX. Код выхода 0, если демонстрация (командная строка и интерфейс) запустится; GPU, torch и transformers ей не нужны, их отсутствие — замечание. `--download-udpipe` сначала скачивает модель UDPipe по `nir1/second_parser.py::MODEL_URL` средствами Python (без curl) в `.cache/udpipe/`: каталоги создаются, SHA-256 сверяется до того, как файл встаёт на место; файл с верным хешем не перекачивается.
 
@@ -113,6 +114,27 @@ python -m nir4.web --port 8765 --root $env:TEMP\nir4-web
 ```
 
 Слушает только `127.0.0.1` (по умолчанию порт 8000). `--root` — корень реестра задач и прогонов (по умолчанию — проект). На одном корне работает один сервер: он держит блокировку `<root>/outputs/nir4/jobs.lock`, и второй `python -m nir4.web` на том же корне — даже с другим `--port` — завершается с кодом 1 и сообщением о работающем сервере и его pid. Второй сервер рядом запускают только с другим `--root` (исправления по ревью, Задача 9).
+
+## `scripts/ner_eval.py` — NER, вторая задача
+
+```powershell
+python scripts/ner_eval.py models --download --model wikineural_mbert
+python scripts/ner_eval.py demo
+python scripts/ner_eval.py complex
+python scripts/ner_eval.py reference
+```
+
+План NER (`PLAN_NER.md`, `research/NER.md`). Подкоманды — по задачам плана; их список печатает справка скрипта (ключ `--help`). Для комплекса:
+- `models --download` — веса трансформеров на закреплённых коммитах в `.cache/ner_models/` и записи моделей;
+- `demo` — демонстрационный корпус NER `nir4/data/demo_ner.jsonl` (Задача 13);
+- `complex` — этапы комплекса с Natasha на `ner_dev` из кэша эксперимента против записей эксперимента → `outputs/ner/complex_equivalence.json` (Задача 14);
+- `reference` — эталон демонстрации NER `nir4/data/demo_ner_reference.json`: прогон `nir4/data/demo_ner_settings.json` командой `scripts/nir4.py run` во временном корне (Задача 15).
+
+Прогон NER в комплексе — та же команда `run` с полем `"task": "ner"` в настройках:
+
+```powershell
+python scripts/nir4.py run nir4/data/demo_ner_settings.json
+```
 
 ## `scripts/nir4_install_check.py` — новое окружение Python при сохранённых кэшах
 
