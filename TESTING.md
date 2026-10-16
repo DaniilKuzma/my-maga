@@ -241,6 +241,33 @@ git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea30
 
 **Ресурсы на dev** (Задача 15, RTX 4070): модель отвечает за 8–21 мс на запрос (в поиске пакеты около 3 пар); шесть пространств вопроса до D = 4 строятся в среднем за 2,35 с, у самого тяжёлого вопроса — 727 с; `spaces` идёт 32 мин, `search` — 47 мин; пик видеопамяти — 2,9 ГБ. Прогноз главного эксперимента и выбранные параметры — `research/NIR3.md` §24.
 
+## NER — вторая задача (PLAN_NER.md)
+
+Определения, ход и итоги — `research/NER.md` (§12 — итоги), протокол — `research/ner_protocol.md`, код — `nir_ner/`. Нужны те же пакеты и GPU, что для НИР-2 (новых пакетов нет); корпус FactRuEval-2016 клонируется на закреплённом коммите (команда — в `tests/needs.py`). Шаги продолжаются после остановки; повтор из кэша даёт те же байты.
+
+```powershell
+git clone https://github.com/dialogue-evaluation/factRuEval-2016 .cache/ner/factRuEval-2016
+git -C .cache/ner/factRuEval-2016 checkout dfe96237fce79fde13b2021d1938587e4ea3042e
+python scripts/ner_eval.py data                       # окна dev и eval -> outputs/ner/data/ (разбор генератора, без моделей)
+python scripts/ner_eval.py models --download          # три трансформера на закреплённых коммитах -> .cache/ner_models/, записи моделей
+python scripts/ner_eval.py models                     # проверка моделей на исходниках dev (GPU; Natasha — CPU)
+python scripts/ner_eval.py suites --part dev          # одношаговые тесты окон, оба проверщика, слои ALLOW / DEFER / B
+python scripts/ner_eval.py runs --part dev            # модели на окнах и тестах, кэш outputs/ner/cache/, счётчики и прогноз
+python scripts/ner_eval.py suites --part eval         # то же на eval — только после коммита research/ner_protocol.md
+python scripts/ner_eval.py runs --part eval
+python scripts/ner_eval.py analysis                   # Н1 (вердикт), проверки чувствительности, Н3 -> outputs/ner/eval/reading.json
+python scripts/ner_eval.py packet                     # пакет разбора R1–R5 (элементы вперемешку по хешу id теста)
+#   заполнить outputs/ner/eval/review/reviews.json, читая только packet.jsonl (key.json — после всех меток)
+python scripts/ner_eval.py review                     # Н2 и уточнение к Н1 -> review/summary.json
+python scripts/ner_eval.py chains --part dev          # цепочки НИР-3: R1, P-base, S0–S2, бюджеты 8 / 16 / 64, минимизация
+python scripts/ner_eval.py chains --part eval         # только после раздела «Цепочки» протокола
+python scripts/ner_eval.py minimize --part eval --packet   # пакет минимальных цепочек длины ≥ 2
+#   заполнить outputs/ner/eval/chains/review/reviews.json, читая только packet.jsonl
+python scripts/ner_eval.py minimize --part eval --read     # НЦ1, НЦ2 -> outputs/ner/eval/chains/reading.json
+```
+
+Тесты — `tests/test_ner_*.py` (синтетика; настоящий корпус, веса и записи прогонов вне git — через `tests/needs.py`). Ресурсы на RTX 4070 при свободной карте: прогон четырёх моделей на `eval` — около 5 мин GPU, цепочки на `eval` — около 2 мин; пик памяти одной модели — 2,2 ГБ.
+
 ## Проверки
 
 ```powershell
