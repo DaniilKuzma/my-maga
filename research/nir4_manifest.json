@@ -10208,6 +10208,42 @@
    "frozen_sha256": "6f887d5d4d5ad304a327a0c71c6032325c7e8e8b3bee049eb3825af48e59ba2a",
    "revised_sha256": "f35cf673716f9b61716acf7e40538c704d605422a2fc45d76430e43276f25d24",
    "reason": "список прогонов: пометка NER"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Четвёртое ревью, Исправления",
+   "recorded_at_utc": "2026-10-16T20:11:41.343635+00:00",
+   "path": "nir4/web/results.py",
+   "frozen_sha256": "f17a91772e557bea4ead9db56c872fb820ec3110cb13b7551a14db498081b5f9",
+   "revised_sha256": "2ffcc291cd16aecae5d7457675123a7c23608bd8c493ef69178d1251e6a5e58f",
+   "reason": "FOURTH_REVIEW.md О1: delta прежней формы NER бывает None — страница результатов отвечала HTTP 500"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Четвёртое ревью, Исправления",
+   "recorded_at_utc": "2026-10-16T20:11:41.725934+00:00",
+   "path": "nir4/registry.py",
+   "frozen_sha256": "100db0201fc11eea24395e5226f96e6e0113b5bed43cb117bcc774f45995ad2d",
+   "revised_sha256": "7c18d1edb7038ce993d0944fa3d80fc1c75d76ee1489777859683e29cf915173",
+   "reason": "FOURTH_REVIEW.md О2: факт line_separator (разделитель строк U+2028/U+2029/U+0085 в тексте ответа) у своего корпуса — записи поиска НИР-3 несут текст ответа и читаются построчно, этап search не завершался"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Четвёртое ревью, Исправления",
+   "recorded_at_utc": "2026-10-16T20:11:42.098699+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "65236e969b533b5b5a9ef4f10bab8e52d3929639e9e285fcbe588a2e1d517d43",
+   "reason": "FOURTH_REVIEW.md О3: список различий в отказе Run.open сравнивает канонический JSON и не бывает пустым"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Четвёртое ревью, Исправления",
+   "recorded_at_utc": "2026-10-16T20:11:42.474626+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "14131749977556e37f30190f26068dafb21f5edb7a80c3d0b694c04be23137f0",
+   "reason": "FOURTH_REVIEW.md О2: отказ kind chains со своим корпусом, где ответ содержит разделитель строк; О3: normalize приводит целое sample.fraction к float и целочисленный min_free_disk_gb к int — 1 и 1.0 давали разные settings_sha256; хеши сохранённых файлов не меняются"
   }
  ]
 }

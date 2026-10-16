@@ -146,7 +146,7 @@ class FormTest(unittest.TestCase):
             self.assertEqual(settings.settings_sha256(settings.normalize(back)),
                              settings.settings_sha256(settings.normalize(raw)))
         self.assertIsInstance(runs.parse(FormData(form_pairs({**DEMO, "sample": {"fraction": 1}})))["sample"]
-                              ["fraction"], int)  # 1 and 1.0 hash differently: the form keeps what was written
+                              ["fraction"], int)  # the form keeps what was written; the schema makes it 1.0 (О3)
 
     def test_wrong_values_reach_the_messages_of_the_schema(self):
         pairs = [(k, v) for k, v in form_pairs(DEMO) if k not in ("name", "depth", "budgets", "sample.fraction")]
@@ -218,6 +218,24 @@ class PageTest(unittest.TestCase):
         decimal = form_data(DEMO)
         decimal["min_free_disk_gb"] = ["12,5"]
         self.assertIn("Настройки прошли проверку", self.post("/runs/check", decimal).text)
+
+    def test_a_number_typed_without_a_fraction_keeps_the_hash(self):
+        """FOURTH_REVIEW.md, О3: settings_sha256 hashes the canonical JSON, where 1 != 1.0; «1» typed into a float field
+        (sample.fraction, default 1.0) or «20.0» into an int field (min_free_disk_gb, default 20) gave another hash than
+        the settings file with the same values, and Run.open refused the directory with an empty list of differences."""
+        expected = settings.settings_sha256(settings.normalize(DEMO))
+        data = form_data(DEMO)
+        data["sample.fraction"], data["min_free_disk_gb"] = ["1"], ["20.0"]
+        normalized = settings.normalize(runs.parse(FormData([(k, v) for k, vs in data.items() for v in vs])))
+        self.assertIsInstance(normalized["sample"]["fraction"], float)  # the schema brings the type in line
+        self.assertIsInstance(normalized["min_free_disk_gb"], int)
+        self.assertEqual(settings.settings_sha256(normalized), expected)
+        text = self.post("/runs/check", data).text
+        self.assertIn("Настройки прошли проверку", text)
+        self.assertIn(expected[:16], text)
+        data["sample.fraction"], data["min_free_disk_gb"] = ["0,5"], ["12,5"]  # real fractions stay floats
+        normalized = settings.normalize(runs.parse(FormData([(k, v) for k, vs in data.items() for v in vs])))
+        self.assertEqual((normalized["sample"]["fraction"], normalized["min_free_disk_gb"]), (0.5, 12.5))
 
     def test_check_shows_the_messages_of_the_schema(self):
         bad = form_data({**DEMO, "name": "", "device": "cuda"})

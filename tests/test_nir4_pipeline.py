@@ -172,6 +172,13 @@ class PipelineTest(unittest.TestCase):
         invocations = json.loads((run.stage("test").dir / "sources/run.json").read_text(encoding="utf8"))["invocations"]
         self.assertEqual([i["model_calls"] for i in invocations], [8, 3])  # 11 sources: 8 cached before the stop
 
+    def test_the_refusal_names_a_field_that_differs_in_the_type_of_a_number(self):
+        """FOURTH_REVIEW.md, О3: 1 and 1.0 compare equal but hash differently; the list of differing fields was empty."""
+        root = self.root / "n"
+        pipeline.Run({**DEMO, "sample": {**DEMO["sample"], "fraction": 1}}, root).open()
+        with self.assertRaisesRegex(pipeline.PipelineError, r"другими настройками \(различаются: sample\)"):
+            pipeline.Run({**DEMO, "sample": {**DEMO["sample"], "fraction": 1.0}}, root).open()
+
     def test_changes_are_refused(self):
         copied = self.root / "d" / DEMO["output"]
         shutil.copytree(self.run_dir, copied)

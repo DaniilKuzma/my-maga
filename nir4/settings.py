@@ -289,6 +289,20 @@ def check_corpus(problems, value, result):
     return True
 
 
+def check_line_separator(problems, result):
+    """A corpus of the user one of whose answers holds U+2028, U+2029 or U+0085 runs single-step only: the records of
+    the search of NIR-3 carry the text of the answer and are read line by line, and such a text cuts one
+    (FOURTH_REVIEW.md, О2)."""
+    if result["kind"] != "chains" or not registry.is_custom_corpus(result["corpus"]):
+        return
+    separator = registry.custom_line_separator(result["corpus"])
+    if separator is not None:
+        problems.append(f'поле `kind`: "chains" со своим корпусом, где ответ вопроса {separator[0]} содержит '
+                        f"разделитель строк {separator[1]} (U+2028, U+2029 или U+0085), невозможен: записи поиска "
+                        'цепочек несут текст ответа и читаются построчно, такой текст разорвал бы запись; укажите '
+                        '"kind": "single_step" или уберите символ из ответа')
+
+
 def check_strategies(problems, value):
     if not isinstance(value, list) or not value:
         problems.append(f"поле `strategies`: значение {show(value)} — нужен непустой список из "
@@ -369,7 +383,8 @@ def normalize(value):
         ok, reason = registry.admitted(result["model"], result["corpus"])
         if not ok:
             problems.append(f"модель `{result['model']}` не допущена к корпусу `{result['corpus']}`: {reason}")
-    choice(problems, "kind", result["kind"], KINDS)
+    if choice(problems, "kind", result["kind"], KINDS) and corpus_ok and not ner:
+        check_line_separator(problems, result)
     choice(problems, "chain_mode", result["chain_mode"], chain.MODES)
     choice(problems, "profile", result["profile"], PROFILES, LATER_PROFILES)
     result["strategies"] = check_strategies(problems, result["strategies"])
@@ -407,6 +422,10 @@ def normalize(value):
     if not ner:
         choice(problems, "reader", result["reader"], registry.READERS)
     sample = result["sample"] = merged(problems, "sample", result["sample"], DEFAULTS["sample"])
+    if isinstance(sample["fraction"], int) and not isinstance(sample["fraction"], bool):
+        # settings_sha256 hashes the canonical JSON, where 1 != 1.0: a whole number in this float field (typed into
+        # the form, or written in a file) is the same share as its float (FOURTH_REVIEW.md, О3)
+        sample["fraction"] = float(sample["fraction"])
     fraction = sample["fraction"]
     if not (finite(fraction) and 0 < fraction <= 1):
         problems.append(f"поле `sample.fraction`: значение {show(fraction)} — нужно число больше 0 и не больше 1")
@@ -426,6 +445,8 @@ def normalize(value):
     integer(problems, "bootstrap.resamples", boot["resamples"], 1)
     integer(problems, "bootstrap.seed", boot["seed"], 0)
     free = result["min_free_disk_gb"]
+    if isinstance(free, float) and free.is_integer():  # 20.0 is 20 — the type of the default (FOURTH_REVIEW.md, О3)
+        free = result["min_free_disk_gb"] = int(free)
     if not (finite(free) and free >= 0):
         problems.append(f"поле `min_free_disk_gb`: значение {show(free)} — нужно конечное число ≥ 0")
     if result["prediction_cache"] is None:

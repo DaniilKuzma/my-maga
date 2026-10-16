@@ -179,10 +179,13 @@ class ModelTest(unittest.TestCase):
         self.assertIn("1799", new[0]["text"])
 
     def test_all_models_cpu(self):
-        for name in adapter.NAMES:
-            if ready(name):
-                with self.subTest(model=name):
-                    self.check(name, "cpu")
+        names = [name for name in adapter.NAMES if ready(name)]
+        if not names:  # no weights in .cache/: a skip with the command, not a green test without an assertion
+            self.skipTest(needs.reason(*(p for name in adapter.NAMES for p in needs.weights(name)))
+                          or "torch / transformers not installed")  # FOURTH_REVIEW.md, Т2
+        for name in names:
+            with self.subTest(model=name):
+                self.check(name, "cpu")
 
     @needs.cuda
     def test_all_models_gpu(self):

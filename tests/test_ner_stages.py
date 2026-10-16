@@ -50,9 +50,10 @@ class StagesTest(unittest.TestCase):
         self.assertEqual(done["test"]["counts"]["tests"], done["generate"]["counts"]["tests"])
         from scripts import nir4 as cli
         self.assertEqual(cli.verify(run), [])
-        # a second invocation does nothing new
+        # a second invocation does nothing new: the outputs are those before it (FOURTH_REVIEW.md, Т1)
+        before = outputs(run)
         again = pipeline.run_stages(normalized, root=self.root)
-        self.assertEqual(outputs(run), {k: v for k, v in outputs(run).items()})
+        self.assertEqual(outputs(run), before)
         self.assertEqual(again["test"]["counts"], done["test"]["counts"])
 
     def test_the_continuation_gives_the_same_outputs(self):

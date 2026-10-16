@@ -115,6 +115,19 @@ class PagesTest(unittest.TestCase):
         report = self.client.get("/results/download", params={"run": "runs/ner_stub", "file": "report.md"})
         self.assertIn("— NER", report.text)
 
+    def test_a_small_sample_without_a_delta(self):
+        """FOURTH_REVIEW.md, О1: with one window a layer has no PER mention of one of the two groups of the former
+        form, reading.json holds delta None, and the page of the run answered HTTP 500."""
+        small = settings.normalize({**STUB, "name": "ner_small", "sample": {"limit": 1}})
+        pipeline.run_stages(small, root=self.root)
+        reading = json.loads((pipeline.Run(small, self.root).stage("read").dir / "reading.json")
+                             .read_text(encoding="utf8"))
+        self.assertIn(None, [entry["delta"] for entry in reading["former_form"].values()])
+        page = self.client.get("/results/run", params={"run": "runs/ner_small"})
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("Персона в начале предложения", page.text)
+        self.assertIn("NER, single_step", self.client.get("/results").text)
+
     def test_the_form_drawn_again_for_the_task(self):
         data = {"name": ["x"], "task": ["ner"], "model": ["stub"], "corpus": ["demo"], "device": ["cuda"],
                 "strategies": ["S1"], "kind": ["chains"], "schema": ["nir4_settings"]}

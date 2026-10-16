@@ -392,8 +392,10 @@ class Run:
         if path.exists():
             stored = json.loads(path.read_text(encoding="utf8"))
             if settings_module.settings_sha256(stored) != self.sha256:
-                changed = sorted(k for k in set(stored) | set(self.settings)
-                                 if k not in ("name", "output") and stored.get(k) != self.settings.get(k))
+                # compared as the hash compares them — canonical JSON, where 1 != 1.0 — so the list is never empty
+                # when the hashes differ (FOURTH_REVIEW.md, О3)
+                changed = sorted(k for k in set(stored) | set(self.settings) if k not in ("name", "output")
+                                 and canonical(stored.get(k)) != canonical(self.settings.get(k)))
                 raise PipelineError(f"каталог {self.relative(self.dir)} занят прогоном с другими настройками "
                                     f"(различаются: {', '.join(changed)}); укажите другой `output` или `name`")
         else:

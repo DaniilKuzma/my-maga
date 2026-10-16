@@ -156,7 +156,14 @@ class SettingsTest(Sandbox):
     def test_custom_corpus_problems(self):
         bad = registry.rows_of("demo")[:2]
         bad[0] = {**bad[0], "answers": {"text": ["ответ"], "answer_start": ["0"]}}
+        separated = registry.rows_of("demo")[:2]  # FOURTH_REVIEW.md, О2: a separator in an answer cuts a search record
+        row, start = separated[1], separated[1]["answers"]["answer_start"][0]
+        answer = row["answers"]["text"][0] + " "
+        separated[1] = {**row, "context": row["context"][:start] + answer + row["context"][start + len(answer) - 1:],
+                        "answers": {"text": [answer], "answer_start": [start]}}
         cases = [({"corpus": "custom"}, "поле `corpus`"),
+                 ({"corpus": "custom", "corpus_file": self.corpus_file("separated.jsonl", separated)},
+                  r"поле `kind`: \"chains\" со своим корпусом, где ответ вопроса .* содержит разделитель строк U\+2028"),
                  ({"corpus": "custom", "corpus_file": "../x.jsonl"}, "без «..»"),
                  ({"corpus": "custom", "corpus_file": "C:/x.jsonl"}, "без «..»"),
                  ({"corpus": "custom", "corpus_file": self.relative(self.dir / "absent.jsonl")}, "не читается"),
@@ -166,6 +173,10 @@ class SettingsTest(Sandbox):
             with self.subTest(change=change):
                 with self.assertRaisesRegex(settings.SettingsError, message):
                     settings.normalize({**DEMO, **change})
+        single = settings.normalize({**DEMO, "kind": "single_step", "corpus": "custom",
+                                     "corpus_file": self.corpus_file("separated.jsonl", separated)})
+        self.assertEqual(registry.custom_corpus(single["corpus"])["line_separator"],
+                         [separated[1]["id"], "U+2028"])  # single-step reads such a text whole (third review, 4)
         path = self.corpus_file("changing.jsonl")
         stored = settings.normalize({**DEMO, "corpus": "custom", "corpus_file": path})
         rows = registry.rows_of("demo")[:5]

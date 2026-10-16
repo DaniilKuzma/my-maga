@@ -134,10 +134,13 @@ class SyntheticAdapterTest(unittest.TestCase):
             self.assertFalse(any(a["empty"] for a in answers))
 
     def test_all_models_cpu(self):
-        for name in models.MODELS:
-            if ready(name):
-                with self.subTest(model=name):
-                    self.check(name, "cpu")
+        names = [name for name in models.MODELS if ready(name)]
+        if not names:  # no weights in .cache/: a skip with the command, not a green test without an assertion
+            self.skipTest(needs.reason(*(p for name in models.MODELS for p in needs.weights(name)))
+                          or "torch / transformers not installed")  # FOURTH_REVIEW.md, Т2
+        for name in names:
+            with self.subTest(model=name):
+                self.check(name, "cpu")
 
     @needs.cuda
     def test_all_models_gpu(self):

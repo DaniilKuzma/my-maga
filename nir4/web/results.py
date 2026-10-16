@@ -220,7 +220,9 @@ def ner_tables(run, stages):
         paired = [{"key": key, **{f: entry[f] for f in ("for", "against", "p")}}
                   for key, entry in reading["paired_per"].items()]
         for layer, entry in reading["former_form"].items():
-            delta = entry["delta"]
+            # None when a layer has no PER mention of one of the two groups (nir_ner/reading.py::former_form):
+            # a small sample gave HTTP 500 here (FOURTH_REVIEW.md, О1)
+            delta = entry["delta"] or {}
             interval = f" [{delta['ci95'][0]:.3f}; {delta['ci95'][1]:.3f}]" if delta.get("ci95") and \
                 len(delta["ci95"]) == 2 else ""
             former.append({"layer": layer, "initial": ner_stages.share(entry["internal->initial"]),

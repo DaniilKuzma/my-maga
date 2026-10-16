@@ -828,6 +828,34 @@ def check_rows(rows):
     return misaligned
 
 
+LINE_SEPARATORS = (" ", " ", "\x85")
+
+
+def line_separator_in(rows):
+    """[id of the question, «U+XXXX»] of the first row one of whose answers holds a Unicode line separator, else None.
+    The records of the search of NIR-3 carry the text of the answer (the prediction on the source, the minimal state)
+    and are read line by line (scripts/nir3_eval.py::complete_questions, summary_of, done_minimized): such a text cuts
+    a record in two, and the stage `search` never completes, so the schema refuses "kind": "chains" with such a corpus
+    (nir4/settings.py::check_line_separator; FOURTH_REVIEW.md, О2). A separator elsewhere in the context is read whole
+    by every stage (THIRD_REVIEW.md, finding 4; tests/test_nir4_corpus_files.py) — unless a model's prediction spans
+    it, which stays a recorded risk (research/NIR4.md §34.2). The corpora of the registry hold none."""
+    for row in rows:
+        for text in row["answers"]["text"]:
+            for separator in LINE_SEPARATORS:
+                if separator in text:
+                    return [row["id"], f"U+{ord(separator):04X}"]
+    return None
+
+
+def custom_line_separator(corpus):
+    """The line separator of a corpus of the user ([id, «U+XXXX»] or None); facts written before this field are read
+    from the rows."""
+    facts = custom_corpus(corpus)
+    if "line_separator" in facts:
+        return facts["line_separator"]
+    return line_separator_in(rows_of(corpus))
+
+
 def evaluation_corpus_of(sha):
     """The evaluation corpus of the registry whose pinned SHA-256 is `sha`, else None."""
     return next((corpus for corpus, entry in CORPORA.items() if entry["evaluation"] and expected_sha256(corpus) == sha),
@@ -865,7 +893,7 @@ def prepare_corpus(path_text):
     facts = {"schema": "nir4_custom_corpus", "name": name, "source": path_text, "source_sha256": sha, "format": kind,
              "file": out.relative_to(ROOT).as_posix(), "sha256": digest(out.read_bytes()), "questions": len(rows),
              "contexts": len({r["context"] for r in rows}), "dropped_without_answer": dropped,
-             "answers_misaligned": misaligned, "role": "custom",
+             "answers_misaligned": misaligned, "role": "custom", "line_separator": line_separator_in(rows),
              "evaluation": False, "out_of_protocol": OUT_OF_PROTOCOL}
     facts_path.write_bytes((json.dumps(facts, ensure_ascii=False, indent=1) + "\n").encode("utf8"))
     return name, facts
