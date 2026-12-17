@@ -283,6 +283,198 @@ def build_packet(output=OUTPUT, batch_size=BATCH_SIZE):
     return counts
 
 
+# ---- §24.4: verdicts of units and labels of items ------------------------------------------------------------------
+
+FIELD_VALUES = {"meaning": ("SAME", "UNSURE", "CHANGED"), "grammar": ("OK", "UNSURE", "MARKED", "BROKEN"),
+                "answer": ("CORRECT", "UNSURE", "WRONG"), "coherence": ("OK", "UNSURE", "BROKEN"),
+                "source": ("OK", "QUESTIONABLE", "DEFECT")}
+NEGATIVE = {"CHANGED", "WRONG", "MARKED", "BROKEN", "DEFECT"}
+POSITIVE = {"SAME", "CORRECT", "OK"}
+GOOD, UNSURE, BAD = "good", "unsure", "bad"
+RANK = {f: {v: n for n, v in enumerate(values)} for f, values in FIELD_VALUES.items()}
+
+
+def fields_of(unit):
+    if unit["type"] == "source":
+        return ("source",)
+    out = ["meaning", "grammar"]
+    if "question" in unit:
+        out.append("answer")
+    if unit["type"] == "swap":
+        out.append("coherence")
+    return tuple(out)
+
+
+def verdict(values):
+    """good / unsure / bad of the values of one unit (§24.4)."""
+    values = list(values)
+    if any(v in NEGATIVE for v in values):
+        return BAD
+    if all(v in POSITIVE for v in values):
+        return GOOD
+    return UNSURE
+
+
+def read_annotator(directory, units):
+    """{unit id: {field: value, note}} of the files of an annotator; repeats (id r…) apart. Problems listed."""
+    labels, repeats, problems = {}, {}, []
+    for path in sorted(Path(directory).glob("*.jsonl")):
+        for line in path.read_text(encoding="utf8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            uid = row.get("id", "")
+            base = uid[1:] if uid.startswith("r") else uid
+            unit = units.get(base)
+            if unit is None:
+                problems.append(f"{path.name}: unknown id {uid}")
+                continue
+            entry = {}
+            for field in fields_of(unit):
+                value = row.get(field)
+                if field == "answer" and value is None:
+                    value = "CORRECT"
+                if value not in FIELD_VALUES[field]:
+                    problems.append(f"{path.name}: {uid} {field}={value!r}")
+                    value = None
+                entry[field] = value
+            entry["note"] = row.get("note", "")
+            (repeats if uid.startswith("r") else labels)[base] = entry
+    missing = sorted(set(units) - set(labels))
+    return labels, repeats, problems, missing
+
+
+def unit_verdict(unit, entry):
+    if entry is None or any(entry.get(f) is None for f in fields_of(unit)):
+        return None
+    return verdict(entry[f] for f in fields_of(unit))
+
+
+def worst(entries, field, default):
+    values = [e[field] for e in entries if e.get(field)]
+    return max(values, key=lambda v: RANK[field][v]) if values else default
+
+
+def item_label(item, schema, units, labels, verdicts=None):
+    """The new label of an archive item in the terms of its old file (§24.4); `verdicts` — {unit id: good/unsure/bad}
+    overriding the fields (the consensus labels): then the fields are not written, only the status / label."""
+    steps = [labels.get(s) for s in item["steps"]]
+    source = labels.get(item["source"]) if item["source"] else None
+    if verdicts is not None:
+        step_v = [verdicts.get(s) for s in item["steps"]]
+        source_v = verdicts.get(item["source"]) if item["source"] else GOOD
+        return label_from_verdicts(schema, step_v, source_v)
+    if any(s is None for s in steps) or (item["source"] and source is None):
+        return None
+    step_v = [verdict(e[f] for f in fields_of(units[sid])) for sid, e in zip(item["steps"], steps)]
+    source_v = verdict([source["source"]]) if source else GOOD
+    out = label_from_verdicts(schema, step_v, source_v)
+    if schema in ("nir1", "blind", "confirmation", "swap"):
+        grammar = worst(steps, "grammar", "OK")
+        fields = {"source": source["source"] if source else "OK", "meaning": worst(steps, "meaning", "SAME"),
+                  "answer": worst(steps, "answer", "CORRECT"),
+                  "grammar": "BROKEN" if grammar == "MARKED" else grammar, "grammar_r2": grammar}
+        if schema == "swap":
+            fields["coherence"] = worst(steps, "coherence", "OK")
+        out["fields"] = fields
+    return out
+
+
+def label_from_verdicts(schema, step_v, source_v):
+    if None in step_v or source_v is None:
+        return None
+    worst_step = BAD if BAD in step_v else UNSURE if UNSURE in step_v else GOOD
+    if schema in ("nir1", "blind", "confirmation", "swap"):
+        transformation = {GOOD: "PLAUSIBLE", UNSURE: "REVIEW", BAD: "REJECT"}[worst_step]
+        overall = ("REJECT" if source_v == BAD else "REVIEW" if source_v == UNSURE and transformation == "PLAUSIBLE"
+                   else transformation)
+        return {"transformation_status": transformation, "overall_status": overall,
+                "suitable": overall == "PLAUSIBLE", "verdict": {"PLAUSIBLE": GOOD, "REVIEW": UNSURE, "REJECT": BAD}[overall]}
+    if schema == "triage":
+        label = ("source_defect" if source_v == BAD else "transformation_defect" if worst_step == BAD
+                 else "model_error" if worst_step == GOOD else "ambiguous")
+        return {"label": label, "suitable": label == "model_error",
+                "verdict": {"model_error": GOOD, "ambiguous": UNSURE}.get(label, BAD)}
+    if schema == "chain":
+        if BAD in step_v:
+            return {"label": "defective_move", "move": step_v.index(BAD) + 1, "suitable": False, "verdict": BAD}
+        if source_v == BAD:
+            return {"label": "source_defect", "move": None, "suitable": False, "verdict": BAD}
+        label = "ambiguous" if UNSURE in step_v else "sound"
+        return {"label": label, "move": None, "suitable": label == "sound", "verdict": GOOD if label == "sound" else UNSURE}
+    if schema == "ner":
+        label = {GOOD: "sound", UNSURE: "ambiguous", BAD: "defective"}[worst_step]
+        return {"label": label, "suitable": label == "sound", "verdict": worst_step}
+    raise ValueError(schema)
+
+
+def old_labels():
+    """{item uid: {"verdict": good/unsure/bad, "label": the old label or status, "note": …}} of the published files."""
+    from scripts import nir3_swap_quality
+    out = {}
+    for name, (packet, labels_path, schema) in ARCHIVES.items():
+        path = ROOT / labels_path
+        if schema in ("nir1",):
+            reviews = json.loads(path.read_text(encoding="utf8"))["reviews"]
+            for item, r in reviews.items():
+                out[f"{name}/{item}"] = status_entry(r["overall_status"], r.get("note", ""), r.get("grammar"))
+        elif schema == "confirmation":
+            reviews = json.loads(path.read_text(encoding="utf8"))["reviews"]
+            for r in reviews.values():
+                out[f"{name}/{r['case_id']}"] = status_entry(r["status"], r.get("note", ""), None)
+        elif schema == "blind":
+            key = json.loads(path.read_text(encoding="utf8"))["items"]
+            for item, k in key.items():
+                r = k["assistant_review"]
+                out[f"{name}/{item}"] = status_entry(r["overall_status"], "", r.get("grammar"))
+        elif schema in ("triage", "ner"):
+            reviews = json.loads(path.read_text(encoding="utf8"))["reviews"]
+            for item, r in reviews.items():
+                label = r["label"]
+                v = {"model_error": GOOD, "sound": GOOD, "ambiguous": UNSURE}.get(label, BAD)
+                out[f"{name}/{item}"] = {"verdict": v, "label": label, "note": r.get("note", "")}
+        elif schema == "chain":
+            for r in read_jsonl(labels_path):
+                label = r["label"]
+                v = {"sound": GOOD, "ambiguous": UNSURE}.get(label, BAD)
+                out[f"{name}/{r['item']}"] = {"verdict": v, "label": label, "move": r.get("move"), "note": r.get("note", "")}
+        elif schema == "swap":
+            for r in read_jsonl(labels_path):
+                overall = nir3_swap_quality.statuses(r)[1]
+                out[f"{name}/{r['item']}"] = status_entry(overall, r.get("note", ""), r.get("grammar"))
+    return out
+
+
+def status_entry(status, note, grammar):
+    return {"verdict": {"PLAUSIBLE": GOOD, "REVIEW": UNSURE, "REJECT": BAD}[status], "label": status, "note": note,
+            "grammar": grammar}
+
+
+MARKED_WORDS = ("marked", "маркир", "непривыч", "необычн", "глагол в конце")
+
+
+def merge(annotator="a1", output=OUTPUT):
+    """labels_<strict|annotator>.jsonl: the labels of every item by the annotator (A1 — the strict labelling)."""
+    units = {u["id"]: u for u in read_jsonl(output / "units.jsonl")}
+    items = read_jsonl(output / "items.jsonl")
+    labels, repeats, problems, missing = read_annotator(output / annotator, units)
+    rows = []
+    for item in items:
+        schema = ARCHIVES[item["archive"]][2]
+        label = item_label(item, schema, units, labels)
+        rows.append({"item": item["item"], "archive": item["archive"], "schema": schema, "independent": False,
+                     "annotator": annotator, **(label or {"missing": True})})
+    name = "labels_strict.jsonl" if annotator == "a1" else f"labels_{annotator}.jsonl"
+    write_jsonl(output / name, rows)
+    unit_rows = [{"id": uid, "type": units[uid]["type"], **e, "verdict": unit_verdict(units[uid], e)}
+                 for uid, e in sorted(labels.items())]
+    write_jsonl(output / f"{annotator}_units.jsonl", unit_rows)
+    same = [unit_verdict(units[u], labels[u]) == unit_verdict(units[u], r) for u, r in repeats.items() if u in labels]
+    return {"units_labelled": len(labels), "units_missing": len(missing), "problems": problems[:20],
+            "problem_count": len(problems), "items": len(rows), "items_missing": sum("missing" in r for r in rows),
+            "repeats": len(repeats), "repeat_verdict_agreement": round(sum(same) / len(same), 4) if same else None}
+
+
 def write_jsonl(path, rows):
     with open(path, "w", encoding="utf-8", newline="\n") as stream:
         for row in rows:
@@ -293,9 +485,13 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = cli.add_subparsers(dest="command", required=True)
     sub.add_parser("packet", help="units, items and batches of the relabelling")
+    command = sub.add_parser("merge", help="labels of the items by an annotator (a1 — the strict labelling)")
+    command.add_argument("--annotator", default="a1")
     args = cli.parse_args()
     if args.command == "packet":
         print(json.dumps(build_packet(), ensure_ascii=False, indent=1))
+    elif args.command == "merge":
+        print(json.dumps(merge(args.annotator), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
