@@ -1,0 +1,222 @@
+{
+ "items_in_form": 50,
+ "items_complete": 50,
+ "items_missing_answers": 0,
+ "independent": false,
+ "reviewer": "ChatGPT (OpenAI; model version not known), answers copied into the workbook by the author",
+ "agreement": {
+  "source": {
+   "n": 50,
+   "percent_agreement": 78.0,
+   "cohen_kappa": 0.212,
+   "confusion_human_by_assistant": {
+    "OK / OK": 37,
+    "QUESTIONABLE / OK": 11,
+    "QUESTIONABLE / QUESTIONABLE": 2
+   }
+  },
+  "meaning": {
+   "n": 50,
+   "percent_agreement": 74.0,
+   "cohen_kappa": 0.438,
+   "confusion_human_by_assistant": {
+    "CHANGED / CHANGED": 2,
+    "SAME / CHANGED": 2,
+    "SAME / SAME": 34,
+    "SAME / UNSURE": 1,
+    "UNSURE / CHANGED": 9,
+    "UNSURE / SAME": 1,
+    "UNSURE / UNSURE": 1
+   }
+  },
+  "answer": {
+   "n": 50,
+   "percent_agreement": 86.0,
+   "cohen_kappa": 0.335,
+   "confusion_human_by_assistant": {
+    "CORRECT / CORRECT": 41,
+    "UNSURE / CORRECT": 6,
+    "WRONG / CORRECT": 1,
+    "WRONG / WRONG": 2
+   }
+  },
+  "grammar": {
+   "n": 50,
+   "percent_agreement": 80.0,
+   "cohen_kappa": 0.545,
+   "confusion_human_by_assistant": {
+    "BROKEN / BROKEN": 8,
+    "BROKEN / OK": 6,
+    "OK / BROKEN": 1,
+    "OK / OK": 31,
+    "OK / UNSURE": 1,
+    "UNSURE / BROKEN": 1,
+    "UNSURE / OK": 1,
+    "UNSURE / UNSURE": 1
+   }
+  },
+  "overall_status": {
+   "n": 50,
+   "percent_agreement": 72.0,
+   "cohen_kappa": 0.514,
+   "confusion_human_by_assistant": {
+    "PLAUSIBLE / PLAUSIBLE": 23,
+    "PLAUSIBLE / REJECT": 1,
+    "PLAUSIBLE / REVIEW": 1,
+    "REJECT / PLAUSIBLE": 4,
+    "REJECT / REJECT": 11,
+    "REJECT / REVIEW": 1,
+    "REVIEW / PLAUSIBLE": 5,
+    "REVIEW / REJECT": 2,
+    "REVIEW / REVIEW": 2
+   }
+  },
+  "transformation_status": {
+   "n": 50,
+   "percent_agreement": 72.0,
+   "cohen_kappa": 0.508,
+   "confusion_human_by_assistant": {
+    "PLAUSIBLE / PLAUSIBLE": 23,
+    "PLAUSIBLE / REJECT": 1,
+    "PLAUSIBLE / REVIEW": 1,
+    "REJECT / PLAUSIBLE": 5,
+    "REJECT / REJECT": 11,
+    "REVIEW / PLAUSIBLE": 5,
+    "REVIEW / REJECT": 2,
+    "REVIEW / REVIEW": 2
+   }
+  },
+  "plausible_vs_not": {
+   "n": 50,
+   "percent_agreement": 78.0,
+   "cohen_kappa": 0.56,
+   "confusion_human_by_assistant": {
+    "NOT / NOT": 16,
+    "NOT / PLAUSIBLE": 9,
+    "PLAUSIBLE / NOT": 2,
+    "PLAUSIBLE / PLAUSIBLE": 23
+   }
+  }
+ },
+ "by_stratum": {
+  "allow argument_group_move": {
+   "n": 10,
+   "human_plausible_share": 0.4,
+   "assistant_plausible_share": 0.8,
+   "overall_status_agreement_percent": 40.0
+  },
+  "allow other": {
+   "n": 10,
+   "human_plausible_share": 0.7,
+   "assistant_plausible_share": 0.8,
+   "overall_status_agreement_percent": 90.0
+  },
+  "allow time_group_move": {
+   "n": 10,
+   "human_plausible_share": 0.7,
+   "assistant_plausible_share": 0.7,
+   "overall_status_agreement_percent": 80.0
+  },
+  "controls DEFER": {
+   "n": 10,
+   "human_plausible_share": 0.6,
+   "assistant_plausible_share": 0.7,
+   "overall_status_agreement_percent": 60.0
+  },
+  "controls REJECT": {
+   "n": 10,
+   "human_plausible_share": 0.1,
+   "assistant_plausible_share": 0.2,
+   "overall_status_agreement_percent": 90.0
+  }
+ },
+ "disagreements": [
+  {
+   "item": "B05",
+   "human": "REJECT",
+   "assistant": "PLAUSIBLE",
+   "comment": ""
+  },
+  {
+   "item": "B08",
+   "human": "REJECT",
+   "assistant": "PLAUSIBLE",
+   "comment": ""
+  },
+  {
+   "item": "B14",
+   "human": "REVIEW",
+   "assistant": "PLAUSIBLE",
+   "comment": ""
+  },
+  {
+   "item": "B16",
+   "human": "REJECT",
+   "assistant": "REVIEW",
+   "comment": ""
+  },
+  {
+   "item": "B17",
+   "human": "PLAUSIBLE",
+   "assistant": "REVIEW",
+   "comment": ""
+  },
+  {
+   "item": "B19",
+   "human": "REVIEW",
+   "assistant": "REJECT",
+   "comment": ""
+  },
+  {
+   "item": "B23",
+   "human": "REVIEW",
+   "assistant": "PLAUSIBLE",
+   "comment": ""
+  },
+  {
+   "item": "B24",
+   "human": "PLAUSIBLE",
+   "assistant": "REJECT",
+   "comment": ""
+  },
+  {
+   "item": "B26",
+   "human": "REVIEW",
+   "assistant": "PLAUSIBLE",
+   "comment": ""
+  },
+  {
+   "item": "B32",
+   "human": "REJECT",
+   "assistant": "PLAUSIBLE",
+   "comment": ""
+  },
+  {
+   "item": "B35",
+   "human": "REVIEW",
+   "assistant": "REJECT",
+   "comment": ""
+  },
+  {
+   "item": "B37",
+   "human": "REVIEW",
+   "assistant": "PLAUSIBLE",
+   "comment": ""
+  },
+  {
+   "item": "B41",
+   "human": "REVIEW",
+   "assistant": "PLAUSIBLE",
+   "comment": ""
+  },
+  {
+   "item": "B44",
+   "human": "REJECT",
+   "assistant": "PLAUSIBLE",
+   "comment": ""
+  }
+ ],
+ "reviewer_kind": "language_model",
+ "human_fields_note": "the keys human_* and the confusion 'human by assistant' hold the answers of the form",
+ "form": "form.xlsx"
+}

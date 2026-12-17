@@ -9,6 +9,11 @@ item with drop-down lists for the four answers. Nothing of key.json reaches the 
 workbook (also after it was saved by Excel, LibreOffice or Google Sheets: inline or shared strings), turns the answers
 into the same form as packet.md and computes the agreement with scripts/ingest_blind_review.py (the same words, the
 same statuses, the same Cohen's kappa). Standard library only: the frozen environment gets no new package.
+
+The form of 17.12.2026 was filled by ChatGPT (OpenAI; the model version is not known), its answers copied into the
+workbook by the author: a second language-model annotator of another family, not a person and not independent
+(research/method.md §23.6, research/NIR4.md §35). `collect` writes the annotator with --reviewer; the agreement keys
+named human_* (scripts/ingest_blind_review.py, frozen) hold the answers of the form, whoever filled it.
 """
 from __future__ import annotations
 
@@ -30,6 +35,9 @@ from scripts import prepare_blind_review as blind
 PACKET = blind.OUTPUT / "packet.md"
 KEY = blind.OUTPUT / "key.json"
 OUTPUT = ROOT / "outputs/blind_review_form"
+# who filled the form of 17.12.2026 (research/method.md §23.6): a language model, so the record is not independent
+REVIEWER = "ChatGPT (OpenAI; model version not known), answers copied into the workbook by the author"
+REVIEWER_SHORT = "ChatGPT"
 FIELDS = tuple(blind.FORM)
 TEXTS = ("Вопрос", "Ответ", "Было", "Стало", "Предложение с ответом (не менялось)")
 # the column of the answer text is not called «Ответ»: that is the label of the answer field
@@ -222,11 +230,13 @@ def to_packet_text(rows):
     return "\n".join(lines)
 
 
-def summary_md(result):
+def summary_md(result, short=REVIEWER_SHORT):
     names = {"source": "Источник", "meaning": "Смысл", "answer": "Ответ", "grammar": "Грамматика",
              "overall_status": "Общий статус", "transformation_status": "Статус перестановки",
              "plausible_vs_not": "Пригоден / нет"}
-    lines = ["# Слепая проверка: согласие с оценками ассистента", "",
+    lines = [f"# Слепая проверка: согласие оценок {short} с оценками ассистента (Claude)", "",
+             f"Форму заполнил: {result.get('reviewer', short)}. Независимой или человеческой проверки здесь нет: "
+             "это согласие двух языковых моделей, а не точность (`research/method.md` §23.6).", "",
              f"Заполнено полностью: {result['items_complete']} из {result['items_in_form']} примеров.", ""]
     if "agreement" not in result:
         return "\n".join(lines + [result.get("note", ""), ""])
@@ -234,28 +244,32 @@ def summary_md(result):
     for key, a in result["agreement"].items():
         kappa = "—" if a["cohen_kappa"] is None else str(a["cohen_kappa"]).replace(".", ",")
         lines.append(f"| {names.get(key, key)} | {a['n']} | {str(a['percent_agreement']).replace('.', ',')} | {kappa} |")
-    lines += ["", "| Слой | n | Пригодных (человек) | Пригодных (ассистент) | Совпадение статуса, % |", "|---|---|---|---|---|"]
+    lines += ["", f"| Слой | n | Пригодных ({short}) | Пригодных (ассистент) | Совпадение статуса, % |", "|---|---|---|---|---|"]
     for stratum, s in result["by_stratum"].items():
         lines.append(f"| {stratum} | {s['n']} | {str(s['human_plausible_share']).replace('.', ',')} | "
                      f"{str(s['assistant_plausible_share']).replace('.', ',')} | {str(s['overall_status_agreement_percent']).replace('.', ',')} |")
     lines += ["", f"Расхождений общего статуса: {len(result['disagreements'])}.", ""]
     for d in result["disagreements"]:
         comment = f" — {d['comment']}" if d["comment"] else ""
-        lines.append(f"- {d['item']}: человек {d['human']}, ассистент {d['assistant']}{comment}")
+        lines.append(f"- {d['item']}: {short} {d['human']}, ассистент {d['assistant']}{comment}")
     return "\n".join(lines) + "\n"
 
 
-def collect(form_path, key_path=KEY, output=OUTPUT):
+def collect(form_path, key_path=KEY, output=OUTPUT, reviewer=REVIEWER, short=REVIEWER_SHORT, kind="language_model"):
     form = ingest.parse_form(to_packet_text(read_rows(form_path)))
     key = json.loads(key_path.read_text(encoding="utf8"))["items"]
     if set(form) != set(key):
         raise ValueError("The items of the workbook differ from key.json: do not change the numbers of the items")
     result = ingest.compare(form, key)
-    result["reviewer"] = "the author of the thesis, blind to key.json (not the author of the rules)"
+    result["reviewer"] = reviewer
+    result["reviewer_kind"] = kind
+    if kind != "person":
+        result["independent"] = False  # a language model filled the form (§23.6); ingest.compare writes True
+    result["human_fields_note"] = "the keys human_* and the confusion 'human by assistant' hold the answers of the form"
     result["form"] = form_path.name
     output.mkdir(parents=True, exist_ok=True)
     (output / "agreement.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    (output / "agreement.md").write_text(summary_md(result), encoding="utf-8", newline="\n")
+    (output / "agreement.md").write_text(summary_md(result, short), encoding="utf-8", newline="\n")
     return result
 
 
@@ -267,6 +281,10 @@ def main():
     make.add_argument("--force", action="store_true", help="overwrite an existing workbook (its answers are lost)")
     take = sub.add_parser("collect", help="agreement of the filled workbook with the assistant")
     take.add_argument("form", type=Path, nargs="?", default=OUTPUT / "form.xlsx")
+    take.add_argument("--reviewer", default=REVIEWER, help="who filled the form (written into agreement.json)")
+    take.add_argument("--short", default=REVIEWER_SHORT, help="the short name of the annotator in agreement.md")
+    take.add_argument("--kind", default="language_model", choices=("language_model", "person"),
+                      help="a person who filled the form makes the record independent; a language model does not")
     args = cli.parse_args()
     if args.command == "form":
         if args.output.exists() and not args.force:
@@ -276,7 +294,7 @@ def main():
         print(f"{args.output}: {len(items)} примеров")
         return
     try:
-        result = collect(args.form)
+        result = collect(args.form, reviewer=args.reviewer, short=args.short, kind=args.kind)
     except (ValueError, OSError, KeyError, zipfile.BadZipFile) as error:
         cli.error(str(error))
     if result["items_complete"] == 0:

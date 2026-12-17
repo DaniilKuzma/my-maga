@@ -90,6 +90,23 @@ class FormTest(unittest.TestCase):
         self.assertEqual(result["disagreements"], [])
         self.assertTrue((out / "agreement.md").read_text(encoding="utf8").startswith("# Слепая проверка"))
 
+    def test_a_language_model_annotator_is_not_independent(self):
+        """research/method.md §23.6: the form of 17.12.2026 was filled by ChatGPT, not by a person."""
+        answers = {bid: {f: WORD[f][item["assistant_review"][f]] for f in form.FIELDS} for bid, item in self.key.items()}
+        filled = Path(self.dir.name) / "model.xlsx"
+        saved_by_a_spreadsheet(self.workbook, filled, answers)
+        out = Path(self.dir.name) / "model"
+        result = form.collect(filled, output=out)
+        self.assertIs(result["independent"], False)
+        self.assertEqual(result["reviewer_kind"], "language_model")
+        self.assertIn("ChatGPT", result["reviewer"])
+        stored = json.loads((out / "agreement.json").read_text(encoding="utf8"))
+        self.assertIs(stored["independent"], False)
+        text = (out / "agreement.md").read_text(encoding="utf8")
+        self.assertIn("ChatGPT", text)
+        self.assertNotIn("человек", text)
+        self.assertNotIn("author of the thesis", json.dumps(stored))
+
     def test_a_partly_filled_form_counts_only_complete_items(self):
         answers = {bid: {f: WORD[f][item["assistant_review"][f]] for f in form.FIELDS}
                    for bid, item in sorted(self.key.items())[:10]}

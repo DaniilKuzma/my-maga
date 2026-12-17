@@ -171,7 +171,7 @@ python scripts/main_experiment.py summary              # outputs/main_experiment
 python scripts/main_experiment.py reviewed             # outputs/main_experiment/review_summary.json
 ```
 
-Отбор для смысловой оценки — `scripts/review_selection.py` (заморожен). Пакет независимой проверки — `scripts/prepare_blind_review.py` → `outputs/blind_review/packet.md`; подсчёт согласия по заполненной форме — `scripts/ingest_blind_review.py`. Форма не заполнена.
+Отбор для смысловой оценки — `scripts/review_selection.py` (заморожен). Пакет независимой проверки — `scripts/prepare_blind_review.py` → `outputs/blind_review/packet.md`; подсчёт согласия по заполненной форме — `scripts/ingest_blind_review.py`. Та же форма в Excel для одного оценщика (выпадающие списки, без новых пакетов) — `scripts/blind_review_xlsx.py form` → `outputs/blind_review_form/form.xlsx`; после заполнения `scripts/blind_review_xlsx.py collect` → `outputs/blind_review_form/agreement.md`. 17.12.2026 форму заполнил **ChatGPT**, а не человек: это второй разметчик-модель, не независимая проверка (`research/method.md` §23.6). Человеческой проверки смысловых оценок нет.
 
 Главные результаты (подробно — CONTEXT.md):
 
