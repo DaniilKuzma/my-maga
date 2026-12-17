@@ -10244,6 +10244,17 @@
    "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
    "revised_sha256": "14131749977556e37f30190f26068dafb21f5edb7a80c3d0b694c04be23137f0",
    "reason": "FOURTH_REVIEW.md О2: отказ kind chains со своим корпусом, где ответ содержит разделитель строк; О3: normalize приводит целое sample.fraction к float и целочисленный min_free_disk_gb к int — 1 и 1.0 давали разные settings_sha256; хеши сохранённых файлов не меняются"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-11",
+   "definitions_sha256": {
+    "research/method.md": "8737d6ae669b420df8d78ecd5d303bcf38bc08da2ccf2652e4e25f587ea13ab4",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 1: research/method.md §23: страж verb_final — определения и правило приёмки до кода и до замера",
+   "task": "Слепая проверка, Задача 1",
+   "recorded_at_utc": "2026-12-17T10:19:31.135727+00:00"
   }
  ]
 }
