@@ -754,8 +754,8 @@ def test_metrics(s, suite_records, source_records):
 
 
 GUARD_EXPLANATION = "Детектор риска {name} (research/method.md §18): {code}; ход отложен опцией generator.guards"
-# the guards of the second review (method.md §21) and the guard case (§22); the detectors of semester 4 keep the text above
-GUARD_SECTIONS = {"focus": "§21", "boundaries": "§21", "case": "§22"}
+# the guards of the second review (method.md §21), the guard case (§22) and verb_final (§23); the detectors of semester 4 keep the text above
+GUARD_SECTIONS = {"focus": "§21", "boundaries": "§21", "case": "§22", "verb_final": "§23"}
 GUARD_OF_REVIEW = "Страж {name} (research/method.md {section}): {code}; ход отложен опцией generator.guards"
 
 

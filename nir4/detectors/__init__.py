@@ -143,18 +143,19 @@ def shared_segmentation(parsed, secondary):
 def detectors():
     """name -> check(context) -> list of codes. The detectors of задачи 10–12 (method.md §18.3–18.5), the guards
     focus and boundaries of the second review (PLAN_SECOND_REVIEW.md, Задача 11; method.md §21) and the guard case
-    (PLAN_NIR4_FINISH.md, Задача 1; method.md §22). The checks are named one by one: the analysis of the code of the
-    stages (tests/test_nir4_stage_code.py) follows module attributes."""
-    from nir4.detectors import boundaries, case, coordination, focus, group_integrity, predicate_attachment
+    (PLAN_NIR4_FINISH.md, Задача 1; method.md §22) and the guard verb_final (the blind review, 17.12.2026;
+    method.md §23). The checks are named one by one: the analysis of the code of the stages
+    (tests/test_nir4_stage_code.py) follows module attributes."""
+    from nir4.detectors import boundaries, case, coordination, focus, group_integrity, predicate_attachment, verb_final
     return {predicate_attachment.NAME: predicate_attachment.check, group_integrity.NAME: group_integrity.check,
             coordination.NAME: coordination.check, focus.NAME: focus.check, boundaries.NAME: boundaries.check,
-            case.NAME: case.check}
+            case.NAME: case.check, verb_final.NAME: verb_final.check}
 
 
 def modules():
     """The modules of the detectors and guards in the order of detectors(); each has NAME, CODES and check."""
-    from nir4.detectors import boundaries, case, coordination, focus, group_integrity, predicate_attachment
-    return (predicate_attachment, group_integrity, coordination, focus, boundaries, case)
+    from nir4.detectors import boundaries, case, coordination, focus, group_integrity, predicate_attachment, verb_final
+    return (predicate_attachment, group_integrity, coordination, focus, boundaries, case, verb_final)
 
 
 def check_move(parsed, secondary, move, names):

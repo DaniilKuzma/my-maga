@@ -10255,6 +10255,52 @@
    "reason": "Задача 1: research/method.md §23: страж verb_final — определения и правило приёмки до кода и до замера",
    "task": "Слепая проверка, Задача 1",
    "recorded_at_utc": "2026-12-17T10:19:31.135727+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Слепая проверка, Задача 1",
+   "recorded_at_utc": "2026-12-17T10:23:22.555809+00:00",
+   "path": "nir4/detectors/verb_final.py",
+   "frozen_sha256": null,
+   "revised_sha256": "3c686a755a19b54dd342b91233024425a17646e1c480cbdf108f63b79602cf07",
+   "reason": "страж verb_final (research/method.md §23): новый модуль, реестр стражей, выбор generator.guards, пояснение кода"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Слепая проверка, Задача 1",
+   "recorded_at_utc": "2026-12-17T10:23:23.127921+00:00",
+   "path": "nir4/detectors/__init__.py",
+   "frozen_sha256": "a8892b5ff77a8e8cbfb02339ad16bb96a7ce68e6363d6f9ab888a486fd17d353",
+   "revised_sha256": "3bed07709dfc2f12700141bb29551cd567571d2accaa965d6ed80d2eb73ac640",
+   "reason": "страж verb_final (research/method.md §23): новый модуль, реестр стражей, выбор generator.guards, пояснение кода"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Слепая проверка, Задача 1",
+   "recorded_at_utc": "2026-12-17T10:23:23.709656+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "cbdf3253f99a9ce38acc5fcd56c2ddf12a629a051652c7473479fabbff6c1b45",
+   "reason": "страж verb_final (research/method.md §23): новый модуль, реестр стражей, выбор generator.guards, пояснение кода"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Слепая проверка, Задача 1",
+   "recorded_at_utc": "2026-12-17T10:23:24.314671+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "65b30d483a0765c88e04f36829670e6393cf0e2ab0d4dac275d2d9f2dd46b3bd",
+   "reason": "страж verb_final (research/method.md §23): новый модуль, реестр стражей, выбор generator.guards, пояснение кода"
+  },
+  {
+   "kind": "correction",
+   "key": "verb_final_scan",
+   "reason": "Слепая проверка, Задача 1: research/method.md §23.4: замер стража verb_final по правилу, записанному до замера — 67 помеченных допущенных, непригодны по строгой мерке 61 (0,91 ≥ 0,6), страж принят; только счётчики и номера элементов → outputs/nir4/verb_final/scan.json",
+   "files_sha256": {
+    "outputs/nir4/verb_final/scan.json": "2bb2ac62fabcb3731f91f875df0fe774afc2eeee541e85dd882d4e18c91ac12e"
+   },
+   "task": "Слепая проверка, Задача 1",
+   "recorded_at_utc": "2026-12-17T10:58:55.494413+00:00"
   }
  ]
 }

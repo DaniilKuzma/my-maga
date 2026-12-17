@@ -19,12 +19,12 @@ from pathlib import Path
 import unittest
 
 from nir4 import detectors, pipeline, settings
-from nir4.detectors import Context, boundaries, case, focus
+from nir4.detectors import Context, boundaries, case, focus, verb_final
 
 ROOT = Path(__file__).resolve().parents[1]
 HAS_NATASHA = importlib.util.find_spec("natasha") is not None
 GUARDS = ("focus", "boundaries")
-OF_REVIEWS = ("focus", "boundaries", "case")  # the guards of the second review and of PLAN_NIR4_FINISH.md
+OF_REVIEWS = ("focus", "boundaries", "case", "verb_final")  # the guards of the reviews, PLAN_NIR4_FINISH.md, §23
 
 # (sentence, answer, family, position, the text after the move, guard, code) — SECOND_REVIEW.md §6, §7, §9
 FIRING = [
@@ -107,10 +107,10 @@ def row_of(text, answer):
 
 class RegistryTest(unittest.TestCase):
     def test_the_guards_are_detectors(self):
-        self.assertEqual(list(detectors.detectors())[-3:], list(OF_REVIEWS))
+        self.assertEqual(list(detectors.detectors())[-4:], list(OF_REVIEWS))
         self.assertEqual(settings.DETECTORS, tuple(detectors.detectors()))
         self.assertEqual(tuple(m.NAME for m in detectors.modules()), settings.DETECTORS)
-        self.assertEqual((focus.NAME, boundaries.NAME, case.NAME), OF_REVIEWS)
+        self.assertEqual((focus.NAME, boundaries.NAME, case.NAME, verb_final.NAME), OF_REVIEWS)
 
     def test_every_code_is_explained(self):
         """PLAN_NIR4_FINISH.md, Задача 1: guard_explanation knew only the codes of the three detectors of semester 4 and
@@ -292,6 +292,69 @@ class CaseGuardTest(unittest.TestCase):
         value = json.loads((ROOT / "nir4/data/demo_settings.json").read_text(encoding="utf-8"))
         value["generator"] = {**value.get("generator", {}), "guards": ["case", "focus"]}
         self.assertEqual(settings.normalize(value)["generator"]["guards"], ["focus", "case"])
+        self.assertEqual(settings.DEFAULTS["generator"]["guards"], [])
+
+
+def argument_move(spec, group, destination):
+    """cased() for argument_group_move: the subject or the object `group` moved before the token `destination`."""
+    parsed, move = cased(spec, group, destination)
+    move.update(family="argument_group_move", position="clause_start")
+    return parsed, move
+
+
+class VerbFinalGuardTest(unittest.TestCase):
+    """The guard verb_final (research/method.md §23) on hand-made parses: the argument moved left over its verb, the
+    verb last in its part."""
+
+    def codes(self, parsed, move):
+        return verb_final.check(Context(parsed, parsed, move))
+
+    def test_fires_when_the_verb_ends_its_part(self):
+        # «Удобрение сжигает листья.» -> «Удобрение листья сжигает.»
+        parsed, move = argument_move([("Удобрение", "NOUN", "nsubj", 2), ("сжигает", "VERB", "root", 0),
+                                      ("листья", "NOUN", "obj", 2), (".", "PUNCT", "punct", 2)], [3], 2)
+        self.assertEqual(move["context"], "Удобрение листья сжигает.")
+        self.assertEqual(self.codes(parsed, move), ["verb_final_argument"])
+        # inside a relative clause, before a comma: «…, которая листья сжигает, …»
+        parsed, move = argument_move([("Это", "PRON", "nsubj", 2), ("моча", "NOUN", "root", 0), (",", "PUNCT", "punct", 5),
+                                      ("которая", "PRON", "nsubj", 5), ("сжигает", "VERB", "acl:relcl", 2),
+                                      ("листья", "NOUN", "obj", 5), (",", "PUNCT", "punct", 5),
+                                      ("увы", "INTJ", "discourse", 2), (".", "PUNCT", "punct", 2)], [6], 5)
+        self.assertIn("которая листья сжигает ,", move["context"])  # the hand-made text keeps a space before commas
+        self.assertEqual(self.codes(parsed, move), ["verb_final_argument"])
+
+    def test_silent(self):
+        # the verb is not last: «Удобрение листья сжигает летом.»
+        parsed, move = argument_move([("Удобрение", "NOUN", "nsubj", 2), ("сжигает", "VERB", "root", 0),
+                                      ("листья", "NOUN", "obj", 2), ("летом", "NOUN", "obl", 2),
+                                      (".", "PUNCT", "punct", 2)], [3], 2)
+        self.assertEqual(move["context"], "Удобрение листья сжигает летом.")
+        self.assertEqual(self.codes(parsed, move), [])
+        # the group stood before its verb already: «Листья удобрение сжигает.» -> «Удобрение листья сжигает.»
+        parsed, move = argument_move([("Листья", "NOUN", "obj", 3), ("удобрение", "NOUN", "nsubj", 3),
+                                      ("сжигает", "VERB", "root", 0), (".", "PUNCT", "punct", 3)], [2], 1)
+        self.assertEqual(move["context"], "Удобрение листья сжигает.")
+        self.assertEqual(self.codes(parsed, move), [])
+        # another family with the same layout
+        parsed, move = argument_move([("Удобрение", "NOUN", "nsubj", 2), ("сжигает", "VERB", "root", 0),
+                                      ("листья", "NOUN", "obj", 2), (".", "PUNCT", "punct", 2)], [3], 2)
+        move["family"] = "time_group_move"
+        self.assertEqual(self.codes(parsed, move), [])
+
+    def test_apply_allow_to_defer(self):
+        parsed, move = argument_move([("Удобрение", "NOUN", "nsubj", 2), ("сжигает", "VERB", "root", 0),
+                                      ("листья", "NOUN", "obj", 2), (".", "PUNCT", "punct", 2)], [3], 2)
+        row = {"context": parsed["sentences"][0]["text"]}
+        detectors.apply([move], row, FakeParse(parsed), FakeParse(parsed), ["verb_final"])
+        self.assertEqual((move["guard_status_before"], move["profile_status"]), ("ALLOW", "DEFER"))
+        self.assertEqual(move["guard_checks"], {"verb_final": ["verb_final_argument"]})
+        self.assertEqual(move["decision"]["status"], "ALLOW")
+        self.assertIn("§23", pipeline.guard_explanation("verb_final_argument"))
+
+    def test_settings(self):
+        value = json.loads((ROOT / "nir4/data/demo_settings.json").read_text(encoding="utf-8"))
+        value["generator"] = {**value.get("generator", {}), "guards": ["verb_final", "focus"]}
+        self.assertEqual(settings.normalize(value)["generator"]["guards"], ["focus", "verb_final"])
         self.assertEqual(settings.DEFAULTS["generator"]["guards"], [])
 
 
