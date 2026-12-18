@@ -215,7 +215,9 @@ class RecommendedSettingsTest(unittest.TestCase):
         self.assertEqual(settings.normalize(s), s)
         self.assertEqual((s["chain_mode"], s["profile"], s["strategies"], s["budgets"]), ("R1", "P-strict", ["S1"], [16]))
         accepted = load(SCAN)["decision"]["accepted"]  # the guard case enters only if the rule of §22.4 accepted it
-        self.assertEqual(s["generator"]["guards"], ["focus", "boundaries"] + (["case"] if accepted else []))
+        # verb_final and object_fronting: accepted on the fresh sample by the rule of method.md §24.9 (§24.19)
+        guards = load(ROOT / "outputs/relabel/guards/acceptance.json")["accepted"]
+        self.assertEqual(s["generator"]["guards"], ["focus", "boundaries"] + (["case"] if accepted else []) + guards)
 
     def test_the_defaults_do_not_change(self):
         from nir4 import settings
@@ -246,7 +248,7 @@ class RecommendedSettingsTest(unittest.TestCase):
                  for v in (f["value"] if f["widget"] == "checkboxes" else [f["value"]])]
         filled = settings.normalize(runs.recommended(runs.parse(FormData(pairs))))
         self.assertEqual((filled["profile"], filled["strategies"], filled["budgets"], filled["generator"]["guards"]),
-                         ("P-strict", ["S1"], [16], ["focus", "boundaries"]))
+                         ("P-strict", ["S1"], [16], ["focus", "boundaries", "verb_final", "object_fronting"]))
         self.assertEqual((filled["model"], filled["corpus"], filled["chain_mode"], filled["name"]),
                          ("mbert_squad1", "sberquad_val_dev", "R2", "mine"))  # the user's fields stay
         with tempfile.TemporaryDirectory() as temp:
@@ -270,7 +272,7 @@ class RecommendedSettingsTest(unittest.TestCase):
         path = ROOT / "outputs/nir4/finish/recommended_demo.json"
         document = load(path)
         runs_, taken = document["runs"], document["taken_away"]
-        self.assertEqual(runs_["recommended"]["guards"], ["focus", "boundaries"])
+        self.assertEqual(runs_["recommended"]["guards"], ["focus", "boundaries", "verb_final", "object_fronting"])
         self.assertEqual(taken["states"], runs_["default"]["counts"]["states"] - runs_["recommended"]["counts"]["states"])
         self.assertGreaterEqual(min(taken.values()), 0)
         entry = review2.last_entry("recommended_settings", load(nir4_protocol.MANIFEST))

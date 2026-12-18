@@ -444,9 +444,10 @@ class ApplyTest(unittest.TestCase):
 
     def test_registry(self):
         # the detectors of semester 4, the guards of the second review (PLAN_SECOND_REVIEW.md, Задача 11) and the guard
-        # case (PLAN_NIR4_FINISH.md, Задача 1) and the guard verb_final (research/method.md §23)
+        # case (PLAN_NIR4_FINISH.md, Задача 1), the guard verb_final (research/method.md §23) and the guard
+        # object_fronting (§24.18)
         self.assertEqual(list(detectors.detectors()), ["predicate_attachment", "group_integrity", "coordination",
-                                                       "focus", "boundaries", "case", "verb_final"])
+                                                       "focus", "boundaries", "case", "verb_final", "object_fronting"])
 
     def test_several_detectors(self):
         text, parsed, secondary = sentence(NAMES)

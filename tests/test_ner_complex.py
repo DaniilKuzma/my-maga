@@ -73,7 +73,12 @@ class SettingsTest(unittest.TestCase):
                  "nir4/data/custom_demo_settings.json"]
         for name in files:
             with self.subTest(file=name):
-                value = json.loads((ROOT / name).read_text(encoding="utf8"))
+                # the file as thesis-final had it: the stored runs carry its hash; recommended_settings.json changed
+                # later (the guards verb_final and object_fronting, research/method.md §24.19), and the code of
+                # thesis-final does not know them
+                stored = subprocess.run(["git", "-C", str(ROOT), "show", f"thesis-final:{name}"],
+                                        capture_output=True, text=True, encoding="utf-8")
+                value = json.loads(stored.stdout if stored.returncode == 0 else (ROOT / name).read_text(encoding="utf8"))
                 if "corpus_file" in value or "custom_model" in value:
                     continue  # they need prepared files of the user; SavedSettingsTest covers them
                 old = subprocess.run(["git", "-C", str(ROOT), "show", "thesis-final:nir4/settings.py"],

@@ -1,0 +1,202 @@
+{
+ "schema": "relabel_guards_acceptance",
+ "definitions": "research/method.md §24.9, §24.18, §24.19",
+ "independent": false,
+ "rule": "p1 >= 0.5 and the lower bound of the interval of p1 - p0 above 0",
+ "labellings": {
+  "a1": {
+   "verb_final": {
+    "p1": 0.8833,
+    "p0": 0.2833,
+    "difference": 0.6,
+    "interval": [
+     0.4587,
+     0.7345
+    ],
+    "accepted": true,
+    "flagged": {
+     "states": 60,
+     "defective": 53,
+     "share": 0.8833,
+     "labels": {
+      "defective_move": 53,
+      "sound": 7
+     }
+    },
+    "unflagged": {
+     "states": 60,
+     "defective": 17,
+     "share": 0.2833,
+     "labels": {
+      "defective_move": 17,
+      "sound": 43
+     }
+    }
+   },
+   "object_fronting": {
+    "p1": 0.9667,
+    "p0": 0.3167,
+    "difference": 0.65,
+    "interval": [
+     0.5203,
+     0.7736
+    ],
+    "accepted": true,
+    "flagged": {
+     "states": 60,
+     "defective": 58,
+     "share": 0.9667,
+     "labels": {
+      "defective_move": 58,
+      "sound": 2
+     }
+    },
+    "unflagged": {
+     "states": 60,
+     "defective": 19,
+     "share": 0.3167,
+     "labels": {
+      "defective_move": 19,
+      "sound": 41
+     }
+    }
+   }
+  },
+  "yandex": {
+   "verb_final": {
+    "p1": 0.75,
+    "p0": 0.4,
+    "difference": 0.35,
+    "interval": [
+     0.1807,
+     0.5163
+    ],
+    "accepted": true,
+    "flagged": {
+     "states": 60,
+     "defective": 45,
+     "share": 0.75,
+     "labels": {
+      "defective_move": 45,
+      "sound": 15
+     }
+    },
+    "unflagged": {
+     "states": 60,
+     "defective": 24,
+     "share": 0.4,
+     "labels": {
+      "defective_move": 24,
+      "sound": 36
+     }
+    }
+   },
+   "object_fronting": {
+    "p1": 0.9,
+    "p0": 0.3833,
+    "difference": 0.5167,
+    "interval": [
+     0.359,
+     0.6673
+    ],
+    "accepted": true,
+    "flagged": {
+     "states": 60,
+     "defective": 54,
+     "share": 0.9,
+     "labels": {
+      "defective_move": 54,
+      "sound": 6
+     }
+    },
+    "unflagged": {
+     "states": 60,
+     "defective": 23,
+     "share": 0.3833,
+     "labels": {
+      "defective_move": 23,
+      "sound": 37
+     }
+    }
+   }
+  },
+  "consensus": {
+   "verb_final": {
+    "p1": 0.9167,
+    "p0": 0.45,
+    "difference": 0.4667,
+    "interval": [
+     0.3214,
+     0.6119
+    ],
+    "accepted": true,
+    "flagged": {
+     "states": 60,
+     "defective": 55,
+     "share": 0.9167,
+     "labels": {
+      "defective_move": 55,
+      "sound": 5
+     }
+    },
+    "unflagged": {
+     "states": 60,
+     "defective": 27,
+     "share": 0.45,
+     "labels": {
+      "defective_move": 27,
+      "sound": 33
+     }
+    }
+   },
+   "object_fronting": {
+    "p1": 0.9833,
+    "p0": 0.4833,
+    "difference": 0.5,
+    "interval": [
+     0.3672,
+     0.6274
+    ],
+    "accepted": true,
+    "flagged": {
+     "states": 60,
+     "defective": 59,
+     "share": 0.9833,
+     "labels": {
+      "defective_move": 59,
+      "sound": 1
+     }
+    },
+    "unflagged": {
+     "states": 60,
+     "defective": 29,
+     "share": 0.4833,
+     "labels": {
+      "defective_move": 29,
+      "sound": 31
+     }
+    }
+   }
+  }
+ },
+ "cost": {
+  "verb_final": {
+   "deferred_states": 451,
+   "share_of_layer1": 0.1684,
+   "fit_among_deferred": 0.1167
+  },
+  "object_fronting": {
+   "deferred_states": 329,
+   "share_of_layer1": 0.1229,
+   "fit_among_deferred": 0.0333
+  },
+  "both": {
+   "deferred_states": 590,
+   "share_of_layer1": 0.2203
+  }
+ },
+ "accepted": [
+  "verb_final",
+  "object_fronting"
+ ]
+}

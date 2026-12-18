@@ -47,7 +47,8 @@ LATER_PROFILES = {"P-guard": "профиль P-guard не образован: п
                              "по умолчанию — P-strict; детекторы можно включить опцией `generator.guards`"}
 # = nir4.detectors.detectors() (tested): the detectors of semester 4, the guards of the second review (Задача 11) and the
 # guard case (PLAN_NIR4_FINISH.md, Задача 1)
-DETECTORS = ("predicate_attachment", "group_integrity", "coordination", "focus", "boundaries", "case", "verb_final")
+DETECTORS = ("predicate_attachment", "group_integrity", "coordination", "focus", "boundaries", "case", "verb_final",
+             "object_fronting")
 DEVICES = ("cuda", "cpu")
 GENERATIVE_REFUSED = ("S3", "S4")  # the strategies a generative model cannot run: no signal of logits (method.md §16.8)
 GENERATOR_CHOICES = {"candidates": ("first", "all"), "positions": ("start", "clause"), "casing": ("strict", "lexicon"),

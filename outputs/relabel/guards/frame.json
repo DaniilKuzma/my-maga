@@ -1,0 +1,22 @@
+{
+ "schema": "relabel_guards_frame",
+ "definitions": "research/method.md §24.19",
+ "corpus": "sberquad_val_eval",
+ "guards": [
+  "verb_final",
+  "object_fronting"
+ ],
+ "questions": 3139,
+ "states": 2678,
+ "same_states_as_registered": true,
+ "seconds": 54.1,
+ "records": {
+  "path": "outputs/relabel/guards/layer1.jsonl",
+  "sha256": "d3646d2bd6eac9b37b240445535256fdd5ca109ee8db4e9457e59909056d8e64"
+ },
+ "flagged": {
+  "verb_final": 451,
+  "object_fronting": 329
+ },
+ "flagged_any": 590
+}

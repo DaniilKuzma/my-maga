@@ -10422,6 +10422,117 @@
    "reason": "Задача 13: §24.18: решения по 43 крупным классам (40 — остаток не выше фона после вычета verb_final и нового стража; остатки «подлежащее влево» 23 из 36 и place_group_move длины 4+ 15 из 21 разнородны — ничего) и страж object_fronting до кода и замера — условия (argument_group_move, obj, h и p в σ, G после p, t не больше начала p), основание М2 и М1 R2 (256 из 260 непригодны), правило приёмки §24.9 на свежей выборке вместе с verb_final, ожидания; известное до записи раскрыто",
    "task": "Достоверность разметки, Задача 13",
    "recorded_at_utc": "2026-12-18T14:25:39.618412+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Достоверность разметки, Задача 14",
+   "recorded_at_utc": "2026-12-18T14:35:57.572541+00:00",
+   "path": "nir4/detectors/object_fronting.py",
+   "frozen_sha256": null,
+   "revised_sha256": "44923b94066b24254ac0af6d7decf4d2037afc0f289ef482ee7869603ec998c5",
+   "reason": "страж object_fronting (research/method.md §24.18): новый модуль, реестр стражей, выбор generator.guards, пояснение кода"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Достоверность разметки, Задача 14",
+   "recorded_at_utc": "2026-12-18T14:35:58.072598+00:00",
+   "path": "nir4/detectors/__init__.py",
+   "frozen_sha256": "a8892b5ff77a8e8cbfb02339ad16bb96a7ce68e6363d6f9ab888a486fd17d353",
+   "revised_sha256": "5d5ab8fb9f4fb90bb5220daf1c63add886cac6bd7b01f14359e9802b34278999",
+   "reason": "страж object_fronting (research/method.md §24.18): новый модуль, реестр стражей, выбор generator.guards, пояснение кода"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Достоверность разметки, Задача 14",
+   "recorded_at_utc": "2026-12-18T14:35:58.607325+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "660f6b46b4d8d879c04ca747291d58449ac0d3968b657213a9cc6534148f25cb",
+   "reason": "страж object_fronting (research/method.md §24.18): новый модуль, реестр стражей, выбор generator.guards, пояснение кода"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Достоверность разметки, Задача 14",
+   "recorded_at_utc": "2026-12-18T14:35:59.122666+00:00",
+   "path": "nir4/pipeline.py",
+   "frozen_sha256": "45e118210e0bb4c2bf05e8b6a74b4250161e7b96db770cc5bdba31cbaaa1bb15",
+   "revised_sha256": "5b7b55980aecbb1c4d115a6938d89b2c5726c2ff0349cf27c8c070af0c58a630",
+   "reason": "страж object_fronting (research/method.md §24.18): новый модуль, реестр стражей, выбор generator.guards, пояснение кода"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-23",
+   "definitions_sha256": {
+    "research/method.md": "dc276f884de6f577daea353f2ab8e6586ebf1a026b8a3fba42f64739a058d6a9",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 14: §24.19: приёмка object_fronting и verb_final до замера — совокупность слоя 1 R1 / P-strict sberquad_val_eval заново с двумя стражами (сверка состояний с зарегистрированной), свежие контексты вне всех пакетов архива, половины как select_halves с семенем 20261218-guards, единицы и пакеты вслепую, метки A1 вручную с самопроверкой, непригодность, правило §24.9 и второй способ, цена охвата; известное до записи раскрыто",
+   "task": "Достоверность разметки, Задача 14",
+   "recorded_at_utc": "2026-12-18T14:37:35.980373+00:00"
+  },
+  {
+   "kind": "definitions",
+   "key": "method_md-24",
+   "definitions_sha256": {
+    "research/method.md": "2f80ea1575afa342eba2799cab43acefd8d5d29f19262889c3b5e9004ce46fe0",
+    "research/NIR2.md": "f3f26baec0898c36bd22b53ce0b6f0ef8741cad87edfc1f9243f8ceb8dc46440"
+   },
+   "reason": "Задача 14: §24.19, уточнение до выборки и меток: непригодно — ход не «хорошо» или исходная пара «плохо» (неуверенная исходная пара при хорошем ходе пригодна, как метка цепочки sound; прежние слова о вердикте элемента НИР-1 — неточность); чтение — acceptance_reading на ключе в его виде",
+   "task": "Достоверность разметки, Задача 14",
+   "recorded_at_utc": "2026-12-18T14:38:55.792141+00:00"
+  },
+  {
+   "kind": "correction",
+   "key": "recommended_settings-2",
+   "reason": "Достоверность разметки, Задача 14: рекомендуемые настройки дополнены стражами verb_final и object_fronting, принятыми на свежей выборке по правилу research/method.md §24.9 (§24.19, outputs/relabel/guards/acceptance.json): R1, P-strict, S1, бюджет 16, стражи focus, boundaries, verb_final, object_fronting; прогон демонстрации по ним против настроек демонстрации; значения по умолчанию не меняются",
+   "finding": "PLAN_RELABEL.md",
+   "totals": {
+    "default": {
+     "tests": {
+      "ALLOW": 7,
+      "DEFER": 6,
+      "B": 24
+     },
+     "states": 34,
+     "guards": null
+    },
+    "recommended": {
+     "tests": {
+      "ALLOW": 6,
+      "DEFER": 7,
+      "B": 24
+     },
+     "states": 23,
+     "guards": {
+      "allow_to_defer": 1,
+      "candidates": 24,
+      "flagged_ALLOW": 1,
+      "flagged_DEFER": 2,
+      "flagged_REJECT": 3
+     }
+    },
+    "taken_away": {
+     "allow_tests": 1,
+     "states": 11,
+     "admitted_source_moves": 4,
+     "violating_states": 2
+    }
+   },
+   "files_sha256": {
+    "outputs/nir4/finish/recommended_demo.json": "5381d38b5418484f1d3047538ce9ce9a7d5770298e4314592ff1cbf0b326b8e9",
+    "nir4/data/recommended_settings.json": "4602a89f0a9e372320712bbf0fff53cc1aacef550d190e41728c2fd5e380c681"
+   },
+   "task": "Достоверность разметки, Задача 14",
+   "recorded_at_utc": "2026-12-18T15:00:04.309049+00:00"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Достоверность разметки, Задача 14",
+   "recorded_at_utc": "2026-12-18T15:03:15.678435+00:00",
+   "path": "nir4/data/recommended_settings.json",
+   "frozen_sha256": null,
+   "revised_sha256": "4602a89f0a9e372320712bbf0fff53cc1aacef550d190e41728c2fd5e380c681",
+   "reason": "рекомендуемые настройки дополнены стражами verb_final и object_fronting, принятыми на свежей выборке по правилу research/method.md §24.9 (§24.19)"
   }
  ]
 }

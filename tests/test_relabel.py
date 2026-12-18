@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from scripts import relabel, relabel_classes, relabel_external, relabel_llm, relabel_sensitivity
+from scripts import relabel, relabel_classes, relabel_external, relabel_guards, relabel_llm, relabel_sensitivity
 
 
 class ChangedSentencesTest(unittest.TestCase):
@@ -510,6 +510,41 @@ class ClassesTest(unittest.TestCase):
         entry = relabel_classes.coverage(document)[0]
         self.assertEqual(entry["covered_unfit"], {"verb_final": 5, "object_fronting": 20})
         self.assertEqual((entry["rest"]["moves"], entry["rest"]["unfit"], entry["rest_above_background"]), (5, 0, False))
+
+
+class GuardsTest(unittest.TestCase):
+    """scripts/relabel_guards.py (§24.19): the acceptance of object_fronting and verb_final on a fresh sample."""
+
+    def test_unfit(self):
+        item = {"step": "s", "source": "q"}
+        self.assertFalse(relabel_guards.unfit(item, {"s": "good", "q": "good"}))
+        self.assertFalse(relabel_guards.unfit(item, {"s": "good", "q": "unsure"}))  # as the chain label sound
+        self.assertTrue(relabel_guards.unfit(item, {"s": "good", "q": "bad"}))
+        self.assertTrue(relabel_guards.unfit(item, {"s": "unsure", "q": "good"}))
+        self.assertTrue(relabel_guards.unfit(item, {"s": "bad", "q": "good"}))
+
+    def test_the_key_of_the_reading(self):
+        key = {"items": {"A": {"context_cluster": "c1", "codes": {"verb_final": ["x"], "object_fronting": []},
+                               "step": "s1", "source": "q1"},
+                         "B": {"context_cluster": "c2", "codes": {"verb_final": [], "object_fronting": []},
+                               "step": "s2", "source": "q2"}},
+               "halves": {"verb_final": {"flagged": ["A"], "unflagged": ["B"]},
+                          "object_fronting": {"flagged": [], "unflagged": ["A", "B"]}},
+               "frame": {"flagged_in_fresh": {"verb_final": 30, "object_fronting": 5}, "fresh_states": 100}}
+        reading, labels = relabel_guards.reading_key(key, {"s1": "bad", "q1": "good", "s2": "good", "q2": "good"})
+        self.assertEqual(labels, {"A": {"label": "defective_move"}, "B": {"label": "sound"}})
+        self.assertEqual(reading["too_few"], {"verb_final": False, "object_fronting": True})  # fewer than 20 flagged
+        self.assertEqual(reading["frame"]["unflagged_in_frame"], {"verb_final": 70, "object_fronting": 95})
+
+    def test_the_units_of_a_view_are_those_of_the_archive(self):
+        packet = relabel.ROOT / "outputs/nir4/detectors/acceptance/packet.jsonl"
+        if not (packet.exists() and (relabel.OUTPUT / "items.jsonl").exists()):
+            self.skipTest("no packet here")
+        items = {i["item"]: i for i in relabel.read_jsonl(relabel.OUTPUT / "items.jsonl")}
+        for row in relabel.read_jsonl(packet):
+            source, steps = relabel_guards.units_of_view(row)
+            item = items[f"nir4_acceptance/{row['item']}"]
+            self.assertEqual((source["id"], [s["id"] for s in steps]), (item["source"], item["steps"]))
 
 
 if __name__ == "__main__":

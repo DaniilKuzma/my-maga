@@ -19,12 +19,12 @@ from pathlib import Path
 import unittest
 
 from nir4 import detectors, pipeline, settings
-from nir4.detectors import Context, boundaries, case, focus, verb_final
+from nir4.detectors import Context, boundaries, case, focus, object_fronting, verb_final
 
 ROOT = Path(__file__).resolve().parents[1]
 HAS_NATASHA = importlib.util.find_spec("natasha") is not None
 GUARDS = ("focus", "boundaries")
-OF_REVIEWS = ("focus", "boundaries", "case", "verb_final")  # the guards of the reviews, PLAN_NIR4_FINISH.md, §23
+OF_REVIEWS = ("focus", "boundaries", "case", "verb_final", "object_fronting")  # the guards of the reviews, §23, §24.18
 
 # (sentence, answer, family, position, the text after the move, guard, code) — SECOND_REVIEW.md §6, §7, §9
 FIRING = [
@@ -107,10 +107,10 @@ def row_of(text, answer):
 
 class RegistryTest(unittest.TestCase):
     def test_the_guards_are_detectors(self):
-        self.assertEqual(list(detectors.detectors())[-4:], list(OF_REVIEWS))
+        self.assertEqual(list(detectors.detectors())[-5:], list(OF_REVIEWS))
         self.assertEqual(settings.DETECTORS, tuple(detectors.detectors()))
         self.assertEqual(tuple(m.NAME for m in detectors.modules()), settings.DETECTORS)
-        self.assertEqual((focus.NAME, boundaries.NAME, case.NAME, verb_final.NAME), OF_REVIEWS)
+        self.assertEqual((focus.NAME, boundaries.NAME, case.NAME, verb_final.NAME, object_fronting.NAME), OF_REVIEWS)
 
     def test_every_code_is_explained(self):
         """PLAN_NIR4_FINISH.md, Задача 1: guard_explanation knew only the codes of the three detectors of semester 4 and
@@ -356,6 +356,70 @@ class VerbFinalGuardTest(unittest.TestCase):
         value["generator"] = {**value.get("generator", {}), "guards": ["verb_final", "focus"]}
         self.assertEqual(settings.normalize(value)["generator"]["guards"], ["focus", "verb_final"])
         self.assertEqual(settings.DEFAULTS["generator"]["guards"], [])
+
+
+class ObjectFrontingGuardTest(unittest.TestCase):
+    """The guard object_fronting (research/method.md §24.18) on hand-made parses: the direct object moved left over its
+    verb, wherever the verb ends."""
+
+    def codes(self, parsed, move):
+        return object_fronting.check(Context(parsed, parsed, move))
+
+    def test_fires_on_the_object_moved_over_its_verb(self):
+        # «Удобрение сжигает листья.» -> «Удобрение листья сжигает.»: the verb last — verb_final fires too
+        parsed, move = argument_move([("Удобрение", "NOUN", "nsubj", 2), ("сжигает", "VERB", "root", 0),
+                                      ("листья", "NOUN", "obj", 2), (".", "PUNCT", "punct", 2)], [3], 2)
+        self.assertEqual(self.codes(parsed, move), ["object_before_verb"])
+        self.assertEqual(verb_final.check(Context(parsed, parsed, move)), ["verb_final_argument"])
+        # the verb is not last: «Удобрение листья сжигает летом.» — verb_final is silent, object_fronting fires
+        parsed, move = argument_move([("Удобрение", "NOUN", "nsubj", 2), ("сжигает", "VERB", "root", 0),
+                                      ("листья", "NOUN", "obj", 2), ("летом", "NOUN", "obl", 2),
+                                      (".", "PUNCT", "punct", 2)], [3], 2)
+        self.assertEqual(move["context"], "Удобрение листья сжигает летом.")
+        self.assertEqual(self.codes(parsed, move), ["object_before_verb"])
+        self.assertEqual(verb_final.check(Context(parsed, parsed, move)), [])
+        # to the start of the sentence: «Листья удобрение сжигает летом.»
+        parsed, move = argument_move([("Удобрение", "NOUN", "nsubj", 2), ("сжигает", "VERB", "root", 0),
+                                      ("листья", "NOUN", "obj", 2), ("летом", "NOUN", "obl", 2),
+                                      (".", "PUNCT", "punct", 2)], [3], 1)
+        self.assertEqual(self.codes(parsed, move), ["object_before_verb"])
+
+    def test_negative_controls(self):
+        # the subject moved left over its verb: «Летом сжигает удобрение листья.» -> not an object
+        parsed, move = argument_move([("Летом", "NOUN", "obl", 2), ("сжигает", "VERB", "root", 0),
+                                      ("удобрение", "NOUN", "nsubj", 2), ("листья", "NOUN", "obj", 2),
+                                      (".", "PUNCT", "punct", 2)], [3], 2)
+        self.assertEqual(self.codes(parsed, move), [])
+        # the object stood before its verb already: «Листья удобрение сжигает.» -> «Удобрение листья сжигает.»
+        parsed, move = argument_move([("Листья", "NOUN", "obj", 3), ("удобрение", "NOUN", "nsubj", 3),
+                                      ("сжигает", "VERB", "root", 0), (".", "PUNCT", "punct", 3)], [2], 1)
+        self.assertEqual(self.codes(parsed, move), [])
+        # the object moved to the right, after its verb: no fronting
+        parsed, move = argument_move([("Листья", "NOUN", "obj", 3), ("удобрение", "NOUN", "nsubj", 3),
+                                      ("сжигает", "VERB", "root", 0), ("летом", "NOUN", "obl", 3),
+                                      (".", "PUNCT", "punct", 3)], [1], 4)
+        self.assertEqual(self.codes(parsed, move), [])
+        # another family with the same layout
+        parsed, move = argument_move([("Удобрение", "NOUN", "nsubj", 2), ("сжигает", "VERB", "root", 0),
+                                      ("листья", "NOUN", "obj", 2), (".", "PUNCT", "punct", 2)], [3], 2)
+        move["family"] = "time_group_move"
+        self.assertEqual(self.codes(parsed, move), [])
+
+    def test_apply_allow_to_defer(self):
+        parsed, move = argument_move([("Удобрение", "NOUN", "nsubj", 2), ("сжигает", "VERB", "root", 0),
+                                      ("листья", "NOUN", "obj", 2), ("летом", "NOUN", "obl", 2),
+                                      (".", "PUNCT", "punct", 2)], [3], 2)
+        row = {"context": parsed["sentences"][0]["text"]}
+        detectors.apply([move], row, FakeParse(parsed), FakeParse(parsed), ["object_fronting"])
+        self.assertEqual((move["guard_status_before"], move["profile_status"]), ("ALLOW", "DEFER"))
+        self.assertEqual(move["guard_checks"], {"object_fronting": ["object_before_verb"]})
+        self.assertEqual(move["decision"]["status"], "ALLOW")
+        self.assertIn("§24.18", pipeline.guard_explanation("object_before_verb"))
+
+    def test_settings(self):
+        value = json.loads((ROOT / "nir4/data/demo_settings.json").read_text(encoding="utf-8"))
+        value["generator"] = {**value.get("generator", {}), "guards": ["object_fronting", "verb_final"]}
+        self.assertEqual(settings.normalize(value)["generator"]["guards"], ["verb_final", "object_fronting"])
 
 
 class SavedSettingsTest(unittest.TestCase):
