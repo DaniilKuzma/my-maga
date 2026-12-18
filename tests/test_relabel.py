@@ -1,12 +1,13 @@
 """scripts/relabel.py — units of the relabelling (research/method.md §24.2); scripts/relabel_llm.py — the local
-annotators A2, A3 (§24.5), without a server."""
+annotators A2, A3 (§24.5), without a server; scripts/relabel_external.py — ruGPT-3 files and the AUC of S1 (§24.13),
+without the model."""
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest import mock
 
-from scripts import relabel, relabel_llm
+from scripts import relabel, relabel_external, relabel_llm
 
 
 class ChangedSentencesTest(unittest.TestCase):
@@ -229,6 +230,56 @@ class LlmRunTest(unittest.TestCase):
         _, rows, asked = self.run_with(None, jobs, answers, only={"u2", "u4", "u5"}, limit=2)
         self.assertEqual(asked, ["p2", "p4"])
         self.assertEqual([r["id"] for r in rows], ["u2", "u4"])
+
+
+class FakeLM:
+    """Stands for ruGPT-3: log p = −(characters), tokens = words."""
+
+    def score(self, texts, batch=16):
+        return [(-float(len(t)), len(t.split())) for t in texts]
+
+
+class ExternalLmTest(unittest.TestCase):
+    def test_pairs_and_sentences_are_written_apart_from_the_judges(self):
+        pairs = [{"id": f"p{k}:{n}", "paradigm": f"p{k}", "good": "а б", "bad": "а б в г"} for k in (1, 2) for n in (1, 2)]
+        train = [{"id": f"in_domain_train:{n}", "sentence": "x" * n, "acceptable": n % 2, "error_type": "0"} for n in range(1, 7)]
+        dev = [{"id": f"in_domain_dev:{n}", "sentence": "y" * n, "acceptable": n % 2, "error_type": "0"} for n in range(1, 4)]
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(relabel_external, "OUTPUT", Path(tmp)), \
+                mock.patch.object(relabel_external, "LM", FakeLM), \
+                mock.patch.object(relabel_external, "rublimp", lambda n: pairs), \
+                mock.patch.object(relabel_external, "rucola", lambda split="in_domain_dev": train if split == "in_domain_train" else dev):
+            document = relabel_external.lm_external(limit_train=6)
+            got = read_jsonl(Path(tmp) / "lm_rublimp_pairs.jsonl")
+            sentences = read_jsonl(Path(tmp) / "lm_rucola_sentences.jsonl")
+            self.assertEqual([r["id"] for r in got], [p["id"] for p in pairs])
+            self.assertEqual((got[0]["good_lp"], got[0]["good_tokens"], got[0]["bad_lp"], got[0]["bad_tokens"]), (-3.0, 2, -7.0, 4))
+            self.assertEqual(document["rublimp"]["accuracy"], 1.0)
+            self.assertEqual(len(sentences), 9)
+            self.assertEqual(sorted(r["id"] for r in sentences), sorted(r["id"] for r in train + dev))
+            # score() reads the judges by *_rublimp.jsonl / *_rucola.jsonl: the ruGPT-3 files must not match
+            self.assertEqual(list(Path(tmp).glob("*_rublimp.jsonl")) + list(Path(tmp).glob("*_rucola.jsonl")), [])
+
+    def test_auc_of_the_signal(self):
+        units = [{"id": "s1", "type": "step", "grammar": "OK"}, {"id": "s2", "type": "step", "grammar": "OK"},
+                 {"id": "s3", "type": "step", "grammar": "BROKEN"}, {"id": "s4", "type": "step", "grammar": "MARKED"},
+                 {"id": "s5", "type": "step", "grammar": "UNSURE"}, {"id": "w1", "type": "swap", "grammar": "OK"},
+                 {"id": "q1", "type": "source", "source": "OK"}]
+        delta = {"s1": 0.1, "s2": 0.0, "s3": -0.5, "s4": 0.05, "s5": -9.0, "w1": 0.0}
+        with tempfile.TemporaryDirectory() as tmp:
+            write_jsonl(Path(tmp) / "a1_units.jsonl", units)
+            write_jsonl(Path(tmp) / "lm_delta.jsonl", [{"id": k, "delta_lp": v} for k, v in delta.items()])
+            result = relabel_external.s1_auc(("a1",), relabel=Path(tmp), output=Path(tmp) / "auc.json")
+            self.assertEqual(json.loads((Path(tmp) / "auc.json").read_text(encoding="utf8")), result)
+        a1 = result["annotators"]["a1"]
+        # positives −ΔLP 0.5, −0.05 against negatives −0.1, 0.0 and 0.0 of the swap: 4 of 6 pairs ordered
+        self.assertEqual((a1["all"]["n"], a1["all"]["positive"], a1["all"]["unsure_left_out"]), (5, 2, 1))
+        self.assertEqual(a1["all"]["auc"], round(4 / 6, 4))
+        self.assertEqual(a1["step"]["auc"], 0.75)
+        self.assertEqual(a1["step"]["auc_broken_vs_ok"], 1.0)
+        self.assertEqual(a1["step"]["auc_marked_vs_ok"], 0.5)
+        self.assertIsNone(a1["swap"]["auc"])  # one class
+        self.assertEqual(a1["ner"]["n"], 0)
 
 
 if __name__ == "__main__":

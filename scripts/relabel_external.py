@@ -1,9 +1,11 @@
 """Проверка компонентов переразметки на корпусах с человеческой разметкой (research/method.md §24.6).
 
   python scripts/relabel_external.py prepare          -> .cache/external/judge/ (предложения без меток для судей)
-  python scripts/relabel_external.py lm [--limit N]   -> outputs/relabel/external/lm_*.json (ruGPT-3: RuBLiMP, RuCoLA)
+  python scripts/relabel_external.py lm               -> outputs/relabel/external/lm.json, lm_rublimp_pairs.jsonl, lm_rucola_sentences.jsonl
+                                                         (ruGPT-3: RuBLiMP, RuCoLA; по парам и предложениям — только id и числа)
   python scripts/relabel_external.py delta            -> outputs/relabel/lm_delta.jsonl (ΔLP ходов, §24.5 S1)
   python scripts/relabel_external.py score            -> outputs/relabel/external/scores.json (MCC, точность судей)
+  python scripts/relabel_external.py auc              -> outputs/relabel/external/s1_auc.json (ROC AUC −ΔLP, §24.13)
 
 Корпуса лежат в .cache/external/ (вне git): RuCoLA (RussianNLP/RuCoLA, data/*.csv), RuBLiMP (RussianNLP/rublimp,
 <парадигма>.parquet). В outputs идут только id, ответы и счётчики, не тексты корпусов.
@@ -135,10 +137,14 @@ def lm_external(limit_train=2000):
         by.setdefault(p["paradigm"], []).append(g[0] > b[0])
     rublimp_result = {"pairs": len(pairs), "accuracy": round(sum(sum(v) for v in by.values()) / len(pairs), 4),
                       "by_paradigm": {k: round(sum(v) / len(v), 3) for k, v in sorted(by.items())}}
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    write_jsonl(OUTPUT / "lm_rublimp_pairs.jsonl", [{"id": p["id"], "paradigm": p["paradigm"], "good_lp": g[0], "good_tokens": g[1],
+                                               "bad_lp": b[0], "bad_tokens": b[1]} for p, g, b in zip(pairs, good, bad)])
     train = sorted(rucola("in_domain_train"), key=lambda r: digest(f"{SEED}:{r['id']}"))[:limit_train]
     dev = rucola()
     mean = lambda rows: [s / max(n, 1) for s, n in lm.score([r["sentence"] for r in rows])]
     tv, dv = mean(train), mean(dev)
+    write_jsonl(OUTPUT / "lm_rucola_sentences.jsonl", [{"id": r["id"], "mean_lp": v} for r, v in zip(train + dev, tv + dv)])
     best = max(sorted(set(round(v, 3) for v in tv)),
                key=lambda t: mcc([(r["acceptable"], v >= t) for r, v in zip(train, tv)]) or -1)
     rucola_result = {"train_sentences": len(train), "threshold": best,
@@ -146,7 +152,6 @@ def lm_external(limit_train=2000):
                      "dev_mcc": mcc([(r["acceptable"], v >= best) for r, v in zip(dev, dv)]),
                      "dev_accuracy": round(sum((v >= best) == bool(r["acceptable"]) for r, v in zip(dev, dv)) / len(dev), 4)}
     document = {"model": "ai-forever/rugpt3large_based_on_gpt2", "rublimp": rublimp_result, "rucola": rucola_result}
-    OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / "lm.json").write_text(json.dumps(document, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return document
 
@@ -161,6 +166,42 @@ def lm_delta():
     rows = [{"id": u["id"], "delta_lp": round((a[0] - b[0]) / max(b[1], 1), 4)} for u, b, a in zip(units, before, after)]
     write_jsonl(ROOT / "outputs/relabel/lm_delta.jsonl", rows)
     return {"units": len(rows)}
+
+
+GRAMMAR_CLASS = {"MARKED": 1, "BROKEN": 1, "OK": 0}  # UNSURE is left out (§24.13)
+
+
+def roc_auc(truth, scores):
+    """Area under the ROC curve (sklearn); None when one class is absent."""
+    if len(set(truth)) < 2:
+        return None
+    from sklearn.metrics import roc_auc_score
+    return round(float(roc_auc_score(truth, scores)), 4)
+
+
+def s1_auc(annotators=("a1", "yandex"), relabel=ROOT / "outputs/relabel", output=OUTPUT / "s1_auc.json"):
+    """§24.5 S1, §24.13: AUC of −ΔLP against «grammar negative» (MARKED or BROKEN against OK) of every annotator, over
+    the moves, overall and by type; also MARKED against OK and BROKEN against OK. Descriptive only."""
+    delta = {r["id"]: r["delta_lp"] for r in read_jsonl(relabel / "lm_delta.jsonl")}
+    result = {"score": "-delta_lp", "positive": "grammar MARKED or BROKEN", "negative": "grammar OK",
+              "left_out": "grammar UNSURE", "annotators": {}}
+    for name in annotators:
+        units = [u for u in read_jsonl(relabel / f"{name}_units.jsonl") if u["type"] != "source"]
+        groups = {}
+        for kind in ("all", "step", "swap", "ner"):
+            rows = [u for u in units if kind == "all" or u["type"] == kind]
+            kept = [u for u in rows if u.get("grammar") in GRAMMAR_CLASS]
+            entry = {"n": len(kept), "positive": sum(GRAMMAR_CLASS[u["grammar"]] for u in kept),
+                     "unsure_left_out": len(rows) - len(kept),
+                     "auc": roc_auc([GRAMMAR_CLASS[u["grammar"]] for u in kept], [-delta[u["id"]] for u in kept])}
+            for value in ("MARKED", "BROKEN"):
+                pair = [u for u in kept if u["grammar"] in (value, "OK")]
+                entry[f"auc_{value.lower()}_vs_ok"] = roc_auc([u["grammar"] == value for u in pair],
+                                                              [-delta[u["id"]] for u in pair])
+            groups[kind] = entry
+        result["annotators"][name] = groups
+    Path(output).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return result
 
 
 def score():
@@ -190,10 +231,10 @@ def score():
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = cli.add_subparsers(dest="command", required=True)
-    for name in ("prepare", "lm", "delta", "score"):
+    for name in ("prepare", "lm", "delta", "score", "auc"):
         sub.add_parser(name)
     args = cli.parse_args()
-    action = {"prepare": prepare, "lm": lm_external, "delta": lm_delta, "score": score}[args.command]
+    action = {"prepare": prepare, "lm": lm_external, "delta": lm_delta, "score": score, "auc": s1_auc}[args.command]
     print(json.dumps(action(), ensure_ascii=False, indent=1))
 
 
