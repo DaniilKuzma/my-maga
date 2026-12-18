@@ -11,9 +11,43 @@
    "acceptable": 0.954
   }
  },
+ "qwen_rucola": {
+  "n": 983,
+  "missing": 0,
+  "mcc": 0.2593,
+  "accuracy": 0.7213,
+  "recall_by_type": {
+   "Morphology": 0.688,
+   "Semantics": 0.38,
+   "Syntax": 0.455,
+   "acceptable": 0.817
+  }
+ },
+ "yandex_rucola": {
+  "n": 983,
+  "missing": 0,
+  "mcc": 0.5103,
+  "accuracy": 0.8199,
+  "recall_by_type": {
+   "Morphology": 0.812,
+   "Semantics": 0.37,
+   "Syntax": 0.739,
+   "acceptable": 0.896
+  }
+ },
  "a1_rublimp": {
   "n": 450,
   "missing": 0,
   "accuracy": 0.9956
+ },
+ "qwen_rublimp": {
+  "n": 450,
+  "missing": 0,
+  "accuracy": 0.88
+ },
+ "yandex_rublimp": {
+  "n": 450,
+  "missing": 0,
+  "accuracy": 0.9356
  }
 }
