@@ -1,0 +1,468 @@
+{
+ "k1": {
+  "groups_same_units": 97,
+  "items_in_them": 206,
+  "units_in_two_or_more_items": 793,
+  "groups": 1,
+  "items": 2,
+  "groups_good_against_bad": 1,
+  "archives": {
+   "nir2_extension": 1,
+   "nir4_guards": 1
+  },
+  "a1_item_verdicts": {
+   "bad": 2
+  },
+  "consensus_item_verdicts": {
+   "bad": 2
+  },
+  "groups_a1_items_differ": 0,
+  "groups_consensus_items_differ": 0,
+  "list": [
+   {
+    "items": [
+     "nir2_extension/R0311",
+     "nir4_guards/G0114"
+    ],
+    "old": [
+     "good",
+     "bad"
+    ],
+    "a1": [
+     "bad",
+     "bad"
+    ],
+    "consensus": [
+     "bad",
+     "bad"
+    ]
+   }
+  ]
+ },
+ "k2": {
+  "words": [
+   "marked",
+   "маркир",
+   "непривыч",
+   "необычн",
+   "глагол в конце"
+  ],
+  "items": 240,
+  "a1_verdicts": {
+   "bad": 220,
+   "good": 20
+  },
+  "consensus_verdicts": {
+   "bad": 173,
+   "unsure": 61,
+   "good": 6
+  },
+  "by_archive": {
+   "ner_eval": {
+    "items": 11,
+    "a1_verdicts": {
+     "bad": 11
+    },
+    "consensus_verdicts": {
+     "bad": 10,
+     "unsure": 1
+    }
+   },
+   "nir1_confirmation": {
+    "items": 2,
+    "a1_verdicts": {
+     "bad": 2
+    },
+    "consensus_verdicts": {
+     "bad": 2
+    }
+   },
+   "nir1_locality": {
+    "items": 19,
+    "a1_verdicts": {
+     "bad": 15,
+     "good": 4
+    },
+    "consensus_verdicts": {
+     "unsure": 5,
+     "bad": 12,
+     "good": 2
+    }
+   },
+   "nir1_main_sberquad": {
+    "items": 57,
+    "a1_verdicts": {
+     "bad": 50,
+     "good": 7
+    },
+    "consensus_verdicts": {
+     "bad": 39,
+     "unsure": 18
+    }
+   },
+   "nir1_main_xquad": {
+    "items": 70,
+    "a1_verdicts": {
+     "bad": 66,
+     "good": 4
+    },
+    "consensus_verdicts": {
+     "bad": 43,
+     "unsure": 25,
+     "good": 2
+    }
+   },
+   "nir1_qa_pilot": {
+    "items": 10,
+    "a1_verdicts": {
+     "bad": 10
+    },
+    "consensus_verdicts": {
+     "bad": 9,
+     "unsure": 1
+    }
+   },
+   "nir2_eval": {
+    "items": 13,
+    "a1_verdicts": {
+     "bad": 13
+    },
+    "consensus_verdicts": {
+     "bad": 12,
+     "unsure": 1
+    }
+   },
+   "nir2_extension": {
+    "items": 18,
+    "a1_verdicts": {
+     "bad": 18
+    },
+    "consensus_verdicts": {
+     "bad": 17,
+     "unsure": 1
+    }
+   },
+   "nir3_eval": {
+    "items": 13,
+    "a1_verdicts": {
+     "bad": 13
+    },
+    "consensus_verdicts": {
+     "bad": 11,
+     "unsure": 2
+    }
+   },
+   "nir3_swaps_odd": {
+    "items": 1,
+    "a1_verdicts": {
+     "good": 1
+    },
+    "consensus_verdicts": {
+     "good": 1
+    }
+   },
+   "nir4_acceptance": {
+    "items": 15,
+    "a1_verdicts": {
+     "good": 1,
+     "bad": 14
+    },
+    "consensus_verdicts": {
+     "unsure": 3,
+     "bad": 12
+    }
+   },
+   "nir4_eda": {
+    "items": 2,
+    "a1_verdicts": {
+     "bad": 2
+    },
+    "consensus_verdicts": {
+     "bad": 2
+    }
+   },
+   "nir4_eval_sberquad_pbase": {
+    "items": 1,
+    "a1_verdicts": {
+     "good": 1
+    },
+    "consensus_verdicts": {
+     "unsure": 1
+    }
+   },
+   "nir4_eval_sberquad_pstrict": {
+    "items": 1,
+    "a1_verdicts": {
+     "good": 1
+    },
+    "consensus_verdicts": {
+     "unsure": 1
+    }
+   },
+   "nir4_eval_xquad_pbase": {
+    "items": 5,
+    "a1_verdicts": {
+     "bad": 4,
+     "good": 1
+    },
+    "consensus_verdicts": {
+     "bad": 3,
+     "unsure": 1,
+     "good": 1
+    }
+   },
+   "nir4_eval_xquad_pstrict": {
+    "items": 2,
+    "a1_verdicts": {
+     "bad": 2
+    },
+    "consensus_verdicts": {
+     "unsure": 1,
+     "bad": 1
+    }
+   }
+  },
+  "list": [
+   "ner_eval/N001",
+   "ner_eval/N017",
+   "ner_eval/N022",
+   "ner_eval/N050",
+   "ner_eval/N053",
+   "ner_eval/N076",
+   "ner_eval/N081",
+   "ner_eval/N086",
+   "ner_eval/N100",
+   "ner_eval/N118",
+   "ner_eval/N119",
+   "nir1_confirmation/R004",
+   "nir1_confirmation/R029",
+   "nir1_locality/L004",
+   "nir1_locality/L006",
+   "nir1_locality/L007",
+   "nir1_locality/L020",
+   "nir1_locality/L022",
+   "nir1_locality/L028",
+   "nir1_locality/L032",
+   "nir1_locality/L042",
+   "nir1_locality/L054",
+   "nir1_locality/L057",
+   "nir1_locality/L058",
+   "nir1_locality/L078",
+   "nir1_locality/L080",
+   "nir1_locality/L085",
+   "nir1_locality/L086",
+   "nir1_locality/L094",
+   "nir1_locality/L098",
+   "nir1_locality/L102",
+   "nir1_locality/L105",
+   "nir1_main_sberquad/R006",
+   "nir1_main_sberquad/R009",
+   "nir1_main_sberquad/R010",
+   "nir1_main_sberquad/R021",
+   "nir1_main_sberquad/R025",
+   "nir1_main_sberquad/R032",
+   "nir1_main_sberquad/R035",
+   "nir1_main_sberquad/R061",
+   "nir1_main_sberquad/R067",
+   "nir1_main_sberquad/R068",
+   "nir1_main_sberquad/R071",
+   "nir1_main_sberquad/R076",
+   "nir1_main_sberquad/R087",
+   "nir1_main_sberquad/R092",
+   "nir1_main_sberquad/R094",
+   "nir1_main_sberquad/R096",
+   "nir1_main_sberquad/R097",
+   "nir1_main_sberquad/R101",
+   "nir1_main_sberquad/R103",
+   "nir1_main_sberquad/R107",
+   "nir1_main_sberquad/R108",
+   "nir1_main_sberquad/R113",
+   "nir1_main_sberquad/R115",
+   "nir1_main_sberquad/R119",
+   "nir1_main_sberquad/R126",
+   "nir1_main_sberquad/R137",
+   "nir1_main_sberquad/R144",
+   "nir1_main_sberquad/R147",
+   "nir1_main_sberquad/R150",
+   "nir1_main_sberquad/R156",
+   "nir1_main_sberquad/R157",
+   "nir1_main_sberquad/R163",
+   "nir1_main_sberquad/R167",
+   "nir1_main_sberquad/R173",
+   "nir1_main_sberquad/R178",
+   "nir1_main_sberquad/R185",
+   "nir1_main_sberquad/R187",
+   "nir1_main_sberquad/R190",
+   "nir1_main_sberquad/R191",
+   "nir1_main_sberquad/R203",
+   "nir1_main_sberquad/R209",
+   "nir1_main_sberquad/R212",
+   "nir1_main_sberquad/R216",
+   "nir1_main_sberquad/R219",
+   "nir1_main_sberquad/R220",
+   "nir1_main_sberquad/R221",
+   "nir1_main_sberquad/R227",
+   "nir1_main_sberquad/R228",
+   "nir1_main_sberquad/R233",
+   "nir1_main_sberquad/R234",
+   "nir1_main_sberquad/R242",
+   "nir1_main_sberquad/R243",
+   "nir1_main_sberquad/R247",
+   "nir1_main_sberquad/R249",
+   "nir1_main_sberquad/R251",
+   "nir1_main_sberquad/R254",
+   "nir1_main_sberquad/R255",
+   "nir1_main_xquad/R001",
+   "nir1_main_xquad/R002",
+   "nir1_main_xquad/R003",
+   "nir1_main_xquad/R014",
+   "nir1_main_xquad/R017",
+   "nir1_main_xquad/R019",
+   "nir1_main_xquad/R026",
+   "nir1_main_xquad/R031",
+   "nir1_main_xquad/R038",
+   "nir1_main_xquad/R040",
+   "nir1_main_xquad/R041",
+   "nir1_main_xquad/R043",
+   "nir1_main_xquad/R046",
+   "nir1_main_xquad/R048",
+   "nir1_main_xquad/R049",
+   "nir1_main_xquad/R051",
+   "nir1_main_xquad/R053",
+   "nir1_main_xquad/R054",
+   "nir1_main_xquad/R055",
+   "nir1_main_xquad/R057",
+   "nir1_main_xquad/R060",
+   "nir1_main_xquad/R064",
+   "nir1_main_xquad/R071",
+   "nir1_main_xquad/R072",
+   "nir1_main_xquad/R084",
+   "nir1_main_xquad/R085",
+   "nir1_main_xquad/R086",
+   "nir1_main_xquad/R087",
+   "nir1_main_xquad/R094",
+   "nir1_main_xquad/R096",
+   "nir1_main_xquad/R097",
+   "nir1_main_xquad/R098",
+   "nir1_main_xquad/R099",
+   "nir1_main_xquad/R100",
+   "nir1_main_xquad/R105",
+   "nir1_main_xquad/R106",
+   "nir1_main_xquad/R118",
+   "nir1_main_xquad/R120",
+   "nir1_main_xquad/R122",
+   "nir1_main_xquad/R123",
+   "nir1_main_xquad/R132",
+   "nir1_main_xquad/R143",
+   "nir1_main_xquad/R151",
+   "nir1_main_xquad/R160",
+   "nir1_main_xquad/R162",
+   "nir1_main_xquad/R163",
+   "nir1_main_xquad/R167",
+   "nir1_main_xquad/R172",
+   "nir1_main_xquad/R175",
+   "nir1_main_xquad/R177",
+   "nir1_main_xquad/R179",
+   "nir1_main_xquad/R185",
+   "nir1_main_xquad/R186",
+   "nir1_main_xquad/R189",
+   "nir1_main_xquad/R196",
+   "nir1_main_xquad/R198",
+   "nir1_main_xquad/R199",
+   "nir1_main_xquad/R200",
+   "nir1_main_xquad/R204",
+   "nir1_main_xquad/R206",
+   "nir1_main_xquad/R207",
+   "nir1_main_xquad/R208",
+   "nir1_main_xquad/R214",
+   "nir1_main_xquad/R218",
+   "nir1_main_xquad/R221",
+   "nir1_main_xquad/R225",
+   "nir1_main_xquad/R229",
+   "nir1_main_xquad/R236",
+   "nir1_main_xquad/R241",
+   "nir1_main_xquad/R243",
+   "nir1_qa_pilot/V001",
+   "nir1_qa_pilot/V012",
+   "nir1_qa_pilot/V038",
+   "nir1_qa_pilot/V040",
+   "nir1_qa_pilot/V051",
+   "nir1_qa_pilot/V064",
+   "nir1_qa_pilot/V072",
+   "nir1_qa_pilot/V078",
+   "nir1_qa_pilot/V089",
+   "nir1_qa_pilot/V090",
+   "nir2_eval/R0003",
+   "nir2_eval/R0031",
+   "nir2_eval/R0037",
+   "nir2_eval/R0038",
+   "nir2_eval/R0068",
+   "nir2_eval/R0081",
+   "nir2_eval/R0091",
+   "nir2_eval/R0162",
+   "nir2_eval/R0192",
+   "nir2_eval/R0218",
+   "nir2_eval/R0244",
+   "nir2_eval/R0373",
+   "nir2_eval/R0473",
+   "nir2_extension/R0004",
+   "nir2_extension/R0024",
+   "nir2_extension/R0044",
+   "nir2_extension/R0066",
+   "nir2_extension/R0143",
+   "nir2_extension/R0194",
+   "nir2_extension/R0256",
+   "nir2_extension/R0311",
+   "nir2_extension/R0341",
+   "nir2_extension/R0344",
+   "nir2_extension/R0372",
+   "nir2_extension/R0381",
+   "nir2_extension/R0397",
+   "nir2_extension/R0450",
+   "nir2_extension/R0527",
+   "nir2_extension/R0544",
+   "nir2_extension/R0583",
+   "nir2_extension/R0585",
+   "nir3_eval/N0184",
+   "nir3_eval/N0190",
+   "nir3_eval/N0192",
+   "nir3_eval/N0199",
+   "nir3_eval/N0204",
+   "nir3_eval/N0223",
+   "nir3_eval/N0248",
+   "nir3_eval/N0299",
+   "nir3_eval/N0323",
+   "nir3_eval/N0389",
+   "nir3_eval/N0516",
+   "nir3_eval/N0565",
+   "nir3_eval/N0583",
+   "nir3_swaps_odd/56",
+   "nir4_acceptance/D0001",
+   "nir4_acceptance/D0003",
+   "nir4_acceptance/D0031",
+   "nir4_acceptance/D0057",
+   "nir4_acceptance/D0058",
+   "nir4_acceptance/D0074",
+   "nir4_acceptance/D0081",
+   "nir4_acceptance/D0092",
+   "nir4_acceptance/D0114",
+   "nir4_acceptance/D0125",
+   "nir4_acceptance/D0127",
+   "nir4_acceptance/D0140",
+   "nir4_acceptance/D0158",
+   "nir4_acceptance/D0178",
+   "nir4_acceptance/D0182",
+   "nir4_eda/E053",
+   "nir4_eda/E054",
+   "nir4_eval_sberquad_pbase/N0007",
+   "nir4_eval_sberquad_pstrict/N0004",
+   "nir4_eval_xquad_pbase/N0001",
+   "nir4_eval_xquad_pbase/N0003",
+   "nir4_eval_xquad_pbase/N0004",
+   "nir4_eval_xquad_pbase/N0006",
+   "nir4_eval_xquad_pbase/N0009",
+   "nir4_eval_xquad_pstrict/N0003",
+   "nir4_eval_xquad_pstrict/N0004"
+  ]
+ }
+}

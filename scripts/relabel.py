@@ -1,7 +1,10 @@
 """Переразметка архива смысловых оценок по явной рубрике R2 (research/method.md §24).
 
   python scripts/relabel.py packet        -> outputs/relabel/units.jsonl, items.jsonl, batches/*.jsonl
-  python scripts/relabel.py old           -> outputs/relabel/old_labels.jsonl (прежние метки, приведённые к общему виду)
+  python scripts/relabel.py merge [--annotator a1|yandex] -> labels_strict.jsonl | labels_<разметчик>.jsonl, <разметчик>_units.jsonl
+  python scripts/relabel.py consensus     -> labels_consensus.jsonl, consensus_units.jsonl (A1 и A3, §24.7, §24.12)
+  python scripts/relabel.py agreement     -> agreement.json (согласие, §24.7, §24.14)
+  python scripts/relabel.py contradictions -> contradictions.json (К1, К2, §24.7, §24.14)
 
 Метка ставится не на элемент архива, а на единицу разметки:
 - «ход» (step) — предложение «было → стало»; если в «было» стоит ответ, к ходу добавляются вопрос и ответ до и после
@@ -475,6 +478,194 @@ def merge(annotator="a1", output=OUTPUT):
             "repeats": len(repeats), "repeat_verdict_agreement": round(sum(same) / len(same), 4) if same else None}
 
 
+# ---- §24.7, §24.12, §24.14: consensus, agreement, contradictions --------------------------------------------------
+
+CONSENSUS = ("a1", "yandex")  # the admitted annotators (§24.12): A1 and A3
+
+
+def consensus_verdict(given):
+    """The verdict given by at least two of the admitted annotators, otherwise unsure (§24.7); None — no label."""
+    counts = Counter(v for v in given if v is not None)
+    top = [v for v, n in counts.items() if n >= 2]
+    return top[0] if len(top) == 1 else UNSURE
+
+
+def consensus(output=OUTPUT, annotators=CONSENSUS, subset=None):
+    """labels_consensus.jsonl and consensus_units.jsonl (§24.7, §24.12, §24.14). `subset` — the items labelled by the
+    local model when it labels a part only (§24.12): the other items are written `missing`."""
+    units = {u["id"]: u for u in read_jsonl(output / "units.jsonl")}
+    items = read_jsonl(output / "items.jsonl")
+    given = {name: {r["id"]: r["verdict"] for r in read_jsonl(output / f"{name}_units.jsonl")} for name in annotators}
+    verdicts, unit_rows = {}, []
+    for uid in sorted(units):
+        values = [given[name].get(uid) for name in annotators]
+        verdicts[uid] = consensus_verdict(values)
+        unit_rows.append({"id": uid, "type": units[uid]["type"], **dict(zip(annotators, values)), "verdict": verdicts[uid]})
+    rows = []
+    for item in items:
+        schema = ARCHIVES[item["archive"]][2]
+        label = None if subset is not None and item["item"] not in subset else item_label(item, schema, units, {}, verdicts)
+        rows.append({"item": item["item"], "archive": item["archive"], "schema": schema, "independent": False,
+                     "annotator": "consensus", **(label or {"missing": True})})
+    write_jsonl(output / "labels_consensus.jsonl", rows)
+    write_jsonl(output / "consensus_units.jsonl", unit_rows)
+    return {"units": len(unit_rows), "units_without_a_label": sum(None in [r[n] for n in annotators] for r in unit_rows),
+            "unit_verdicts": dict(Counter(r["verdict"] for r in unit_rows)), "items": len(rows),
+            "items_missing": sum("missing" in r for r in rows),
+            "item_verdicts": dict(Counter(r.get("verdict") for r in rows if "missing" not in r))}
+
+
+def agreement_of(pairs):
+    """n, share of equal pairs, Cohen's kappa (the formula of scripts/ingest_blind_review.py) and the confusion."""
+    from scripts.ingest_blind_review import cohen_kappa
+    pairs = list(pairs)
+    if not pairs:
+        return {"n": 0, "agreement": None, "cohen_kappa": None, "confusion": {}}
+    a, b = [p[0] for p in pairs], [p[1] for p in pairs]
+    kappa = cohen_kappa(a, b)
+    return {"n": len(pairs), "agreement": round(sum(x == y for x, y in pairs) / len(pairs), 4),
+            "cohen_kappa": None if kappa is None else round(kappa, 4),
+            "confusion": dict(sorted(Counter(f"{x} / {y}" for x, y in pairs).items()))}
+
+
+SUITABLE = lambda v: "suitable" if v == GOOD else "not"
+ITEM_FIELDS = ("source", "meaning", "answer", "grammar", "coherence")
+FIELD_SCHEMAS = ("nir1", "blind", "swap")  # old fields in the scale of R2 (§24.14); the confirmation has statuses
+
+
+def old_fields():
+    """{item uid: {field: value}} of the old labels whose fields are in the scale of R2 (§24.14)."""
+    out = {}
+    for name, (packet, labels_path, schema) in ARCHIVES.items():
+        if schema not in FIELD_SCHEMAS:
+            continue
+        path = ROOT / labels_path
+        if schema == "nir1":
+            records = json.loads(path.read_text(encoding="utf8"))["reviews"].items()
+        elif schema == "blind":
+            records = ((k, v["assistant_review"]) for k, v in json.loads(path.read_text(encoding="utf8"))["items"].items())
+        else:
+            records = ((r["item"], r) for r in read_jsonl(path))
+        for item, r in records:
+            out[f"{name}/{item}"] = {f: r[f] for f in ITEM_FIELDS if r.get(f) is not None}
+    return out
+
+
+def item_agreement(first, second):
+    """«Suitable or not» of two {item uid: verdict} over the common items."""
+    return agreement_of((SUITABLE(first[k]), SUITABLE(second[k])) for k in sorted(set(first) & set(second)))
+
+
+def field_agreement(first, second):
+    """Every field over the items (units) where both have it: first, second — {uid: {field: value}}."""
+    out = {}
+    for field in ITEM_FIELDS:
+        pairs = [(first[k][field], second[k][field]) for k in sorted(set(first) & set(second))
+                 if first[k].get(field) is not None and second[k].get(field) is not None]
+        if pairs:
+            out[field] = agreement_of(pairs)
+    return out
+
+
+def blind_agreement(strict_rows, form_path=None):
+    """ChatGPT on the 50 items of the blind check (§24.14): before — with the old labels of the assistant (must
+    reproduce outputs/blind_review_form/agreement.json), after — with the labels of A1."""
+    from scripts import blind_review_xlsx as form_tools
+    from scripts import ingest_blind_review as ingest
+    form = ingest.parse_form(form_tools.to_packet_text(form_tools.read_rows(form_path or form_tools.OUTPUT / "form.xlsx")))
+    key = json.loads(form_tools.KEY.read_text(encoding="utf8"))["items"]
+    before = ingest.compare(form, key)
+    published = json.loads((form_tools.OUTPUT / "agreement.json").read_text(encoding="utf8"))["agreement"]
+    a1 = {r["item"].split("/", 1)[1]: r for r in strict_rows if r["archive"] == "nir1_blind"}
+    key_a1 = {}
+    for bid, k in key.items():
+        r = a1[bid]
+        review = {f: r["fields"][f] for f in ("source", "meaning", "answer", "grammar")}
+        review.update(overall_status=r["overall_status"], transformation_status=r["transformation_status"])
+        key_a1[bid] = dict(k, assistant_review=review)
+    after = ingest.compare(form, key_a1)
+    return {"n": before["items_complete"], "before_reproduces_published": before["agreement"] == published,
+            "before": before["agreement"], "after": after["agreement"],
+            "grammar_r2_a1_by_chatgpt": dict(sorted(Counter(f"{form[b]['grammar']} / {a1[b]['fields']['grammar_r2']}"
+                                                            for b in key).items())),
+            "note": "the keys of the confusions are «ChatGPT / assistant»; R2 was written with the disagreements on these "
+                    "50 in view (§24.1); the form counts an unusual but possible word order as OK, R2 as MARKED (§24.14)"}
+
+
+def agreement(output=OUTPUT):
+    """agreement.json (§24.7, §24.14): A1 — A3 over the units and the items, the old labels — A3 and — A1 over the
+    items, A1 and the old labels with ChatGPT on the 50 items of the blind check. Agreement is not accuracy."""
+    a1_units = {r["id"]: r for r in read_jsonl(output / "a1_units.jsonl")}
+    a3_units = {r["id"]: r for r in read_jsonl(output / "yandex_units.jsonl")}
+    result = {"note": "agreement of language models, not accuracy; independent: false", "a1_a3_units": {}}
+    for kind in ("all", "source", "step", "swap", "ner"):
+        ids = sorted(u for u in set(a1_units) & set(a3_units) if kind == "all" or a1_units[u]["type"] == kind)
+        one, two = {u: a1_units[u] for u in ids}, {u: a3_units[u] for u in ids}
+        result["a1_a3_units"][kind] = {
+            "verdict": agreement_of((one[u]["verdict"], two[u]["verdict"]) for u in ids),
+            "suitable": agreement_of((SUITABLE(one[u]["verdict"]), SUITABLE(two[u]["verdict"])) for u in ids),
+            "fields": field_agreement(one, two)}
+    strict = read_jsonl(output / "labels_strict.jsonl")
+    a3 = read_jsonl(output / "labels_yandex.jsonl")
+    verdicts = lambda rows: {r["item"]: r["verdict"] for r in rows if "missing" not in r}
+    fields = lambda rows: {r["item"]: r["fields"] for r in rows if "fields" in r}
+    old = {k: v["verdict"] for k, v in old_labels().items()}
+    old_f = old_fields()
+    result["a1_a3_items"] = {"suitable": item_agreement(verdicts(strict), verdicts(a3))}
+    result["old_a3_items"] = {"suitable": item_agreement(old, verdicts(a3)), "field_items": len(set(old_f) & set(fields(a3))),
+                              "fields": field_agreement(old_f, fields(a3))}
+    result["old_a1_items"] = {"suitable": item_agreement(old, verdicts(strict)),
+                              "field_items": len(set(old_f) & set(fields(strict))), "fields": field_agreement(old_f, fields(strict))}
+    result["chatgpt_50"] = blind_agreement(strict)
+    write_json(output / "agreement.json", result)
+    return result
+
+
+def contradictions(output=OUTPUT):
+    """contradictions.json (§24.7, §24.14): К1 — groups of items with the same units and different old «suitable or
+    not»; К2 — old notes about a marked order with the old verdict «suitable»."""
+    items = read_jsonl(output / "items.jsonl")
+    old = old_labels()
+    strict = {r["item"]: r.get("verdict") for r in read_jsonl(output / "labels_strict.jsonl")}
+    cons = {r["item"]: r.get("verdict") for r in read_jsonl(output / "labels_consensus.jsonl")}
+    groups = defaultdict(list)
+    for item in items:
+        groups[(item["source"], tuple(item["steps"]))].append(item["item"])
+    shared = [g for g in groups.values() if len(g) > 1]
+    k1 = [g for g in shared if len({SUITABLE(old[i]["verdict"]) for i in g}) > 1]
+    per_unit = Counter(u for item in items for u in {item["source"], *item["steps"]} if u)
+    k1_rows = [{"items": g, "old": [old[i]["verdict"] for i in g], "a1": [strict[i] for i in g],
+                "consensus": [cons[i] for i in g]} for g in k1]
+    marked = [k for k, v in old.items() if v["verdict"] == GOOD and any(w in (v.get("note") or "").lower() for w in MARKED_WORDS)]
+    by_archive = defaultdict(list)
+    for k in marked:
+        by_archive[k.split("/", 1)[0]].append(k)
+    result = {
+        "k1": {"groups_same_units": len(shared), "items_in_them": sum(map(len, shared)),
+               "units_in_two_or_more_items": sum(n > 1 for n in per_unit.values()),
+               "groups": len(k1), "items": sum(map(len, k1)),
+               "groups_good_against_bad": sum({"good", "bad"} <= set(r["old"]) for r in k1_rows),
+               "archives": dict(sorted(Counter(i.split("/", 1)[0] for g in k1 for i in g).items())),
+               "a1_item_verdicts": dict(Counter(v for r in k1_rows for v in r["a1"])),
+               "consensus_item_verdicts": dict(Counter(v for r in k1_rows for v in r["consensus"])),
+               "groups_a1_items_differ": sum(len(set(r["a1"])) > 1 for r in k1_rows),
+               "groups_consensus_items_differ": sum(len(set(r["consensus"])) > 1 for r in k1_rows),
+               "list": k1_rows},
+        "k2": {"words": list(MARKED_WORDS), "items": len(marked),
+               "a1_verdicts": dict(Counter(strict[k] for k in marked)),
+               "consensus_verdicts": dict(Counter(cons[k] for k in marked)),
+               "by_archive": {a: {"items": len(ks), "a1_verdicts": dict(Counter(strict[k] for k in ks)),
+                                  "consensus_verdicts": dict(Counter(cons[k] for k in ks))}
+                              for a, ks in sorted(by_archive.items())},
+               "list": sorted(marked)}}
+    write_json(output / "contradictions.json", result)
+    return result
+
+
+def write_json(path, data):
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
 def write_jsonl(path, rows):
     with open(path, "w", encoding="utf-8", newline="\n") as stream:
         for row in rows:
@@ -487,11 +678,22 @@ def main():
     sub.add_parser("packet", help="units, items and batches of the relabelling")
     command = sub.add_parser("merge", help="labels of the items by an annotator (a1 — the strict labelling)")
     command.add_argument("--annotator", default="a1")
+    sub.add_parser("consensus", help="labels of the items by the consensus of A1 and A3 (§24.7, §24.12)")
+    sub.add_parser("agreement", help="agreement of the annotators (§24.7, §24.14)")
+    sub.add_parser("contradictions", help="К1 and К2 of the archive (§24.7, §24.14)")
     args = cli.parse_args()
     if args.command == "packet":
         print(json.dumps(build_packet(), ensure_ascii=False, indent=1))
     elif args.command == "merge":
         print(json.dumps(merge(args.annotator), ensure_ascii=False, indent=1))
+    elif args.command == "consensus":
+        print(json.dumps(consensus(), ensure_ascii=False, indent=1))
+    elif args.command == "agreement":
+        result = agreement()
+        print(json.dumps({k: v for k, v in result.items() if k != "note"}, ensure_ascii=False)[:3000])
+    elif args.command == "contradictions":
+        result = contradictions()
+        print(json.dumps({k: {x: y for x, y in v.items() if x != "list"} for k, v in result.items()}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

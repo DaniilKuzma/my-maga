@@ -282,5 +282,109 @@ class ExternalLmTest(unittest.TestCase):
         self.assertEqual(a1["ner"]["n"], 0)
 
 
+class ConsensusTest(unittest.TestCase):
+    """§24.7, §24.12, §24.14: the consensus of the admitted annotators, agreement, К1 and К2."""
+
+    def test_the_verdict_given_by_two(self):
+        v = relabel.consensus_verdict
+        self.assertEqual(v(["good", "good"]), "good")
+        self.assertEqual(v(["bad", "bad"]), "bad")
+        self.assertEqual(v(["unsure", "unsure"]), "unsure")
+        self.assertEqual(v(["good", "bad"]), "unsure")  # two annotators disagree
+        self.assertEqual(v(["bad", None]), "unsure")  # no label of A3: no verdict given by two (§24.12)
+        self.assertEqual(v(["good", "bad", "bad"]), "bad")
+        self.assertEqual(v(["good", "bad", "unsure"]), "unsure")
+
+    def packet(self, tmp):
+        units = [{"id": "q1", "type": "source"}, {"id": "s1", "type": "step"}, {"id": "s2", "type": "step"},
+                 {"id": "s3", "type": "step"}]
+        items = [{"item": "nir2_eval/A", "archive": "nir2_eval", "source": "q1", "steps": ["s1"]},
+                 {"item": "nir2_eval/B", "archive": "nir2_eval", "source": "q1", "steps": ["s2"]},
+                 {"item": "nir3_eval/C", "archive": "nir3_eval", "source": "q1", "steps": ["s1", "s3"]},
+                 {"item": "nir2_eval/D", "archive": "nir2_eval", "source": "q1", "steps": ["s1"]}]
+        a1 = {"q1": "good", "s1": "bad", "s2": "good", "s3": "good"}
+        a3 = {"q1": "good", "s1": "bad", "s2": "bad"}  # s3 without a label of A3
+        write_jsonl(tmp / "units.jsonl", units)
+        write_jsonl(tmp / "items.jsonl", items)
+        for name, given in (("a1", a1), ("yandex", a3)):
+            write_jsonl(tmp / f"{name}_units.jsonl", [{"id": k, "type": "x", "verdict": v} for k, v in given.items()])
+
+    def test_consensus_labels_of_the_items(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self.packet(tmp)
+            result = relabel.consensus(output=tmp)
+            rows = {r["item"]: r for r in relabel.read_jsonl(tmp / "labels_consensus.jsonl")}
+            units = {r["id"]: r for r in relabel.read_jsonl(tmp / "consensus_units.jsonl")}
+            part = relabel.consensus(output=tmp, subset={"nir2_eval/A"})
+            outside = {r["item"]: r for r in relabel.read_jsonl(tmp / "labels_consensus.jsonl")}
+        self.assertEqual(units["s1"], {"id": "s1", "type": "step", "a1": "bad", "yandex": "bad", "verdict": "bad"})
+        self.assertEqual(units["s2"]["verdict"], "unsure")  # good against bad
+        self.assertEqual((units["s3"]["yandex"], units["s3"]["verdict"]), (None, "unsure"))
+        self.assertEqual(rows["nir2_eval/A"]["label"], "transformation_defect")  # both bad
+        self.assertEqual(rows["nir2_eval/B"]["label"], "ambiguous")
+        self.assertEqual((rows["nir3_eval/C"]["label"], rows["nir3_eval/C"]["move"]), ("defective_move", 1))
+        self.assertTrue(all(r["annotator"] == "consensus" and r["independent"] is False for r in rows.values()))
+        self.assertNotIn("fields", rows["nir2_eval/A"])
+        self.assertEqual((result["units_without_a_label"], result["items_missing"]), (1, 0))
+        # a part labelled by the local model (§24.12): the items outside it are missing
+        self.assertEqual((part["items_missing"], outside["nir2_eval/B"].get("missing")), (3, True))
+        self.assertNotIn("missing", outside["nir2_eval/A"])
+
+    def test_agreement_of_pairs(self):
+        result = relabel.agreement_of([("a", "a"), ("a", "b"), ("b", "b"), ("b", "b")])
+        # observed 3/4; by chance 1/2 · 1/4 + 1/2 · 3/4 = 1/2; kappa (3/4 − 1/2) / (1 − 1/2) = 1/2
+        self.assertEqual((result["n"], result["agreement"], result["cohen_kappa"]), (4, 0.75, 0.5))
+        self.assertEqual(result["confusion"], {"a / a": 1, "a / b": 1, "b / b": 2})
+        self.assertIsNone(relabel.agreement_of([("a", "a")])["cohen_kappa"])  # chance agreement 1
+        self.assertEqual(relabel.agreement_of([])["n"], 0)
+        fields = relabel.field_agreement({"x": {"grammar": "OK"}, "y": {"grammar": "BROKEN", "meaning": "SAME"}},
+                                         {"x": {"grammar": "OK"}, "y": {"grammar": "BROKEN"}, "z": {"grammar": "OK"}})
+        self.assertEqual(set(fields), {"grammar"})  # meaning only on one side; z only on one side
+        self.assertEqual((fields["grammar"]["n"], fields["grammar"]["agreement"]), (2, 1.0))
+
+    def test_contradictions(self):
+        old = {"nir2_eval/A": {"verdict": "good", "note": ""}, "nir2_eval/D": {"verdict": "bad", "note": ""},
+               "nir2_eval/B": {"verdict": "good", "note": "Непривычный порядок, но понятно"},
+               "nir3_eval/C": {"verdict": "unsure", "note": "глагол в конце"}}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(relabel, "old_labels", return_value=old):
+            tmp = Path(tmp)
+            self.packet(tmp)
+            relabel.consensus(output=tmp)
+            write_jsonl(tmp / "labels_strict.jsonl", [{"item": k, "verdict": v} for k, v in
+                                                       (("nir2_eval/A", "bad"), ("nir2_eval/B", "good"),
+                                                        ("nir3_eval/C", "bad"), ("nir2_eval/D", "bad"))])
+            result = relabel.contradictions(output=tmp)
+        k1, k2 = result["k1"], result["k2"]
+        # A and D: the same units, the old verdicts good and bad
+        self.assertEqual((k1["groups_same_units"], k1["groups"], k1["items"], k1["groups_good_against_bad"]), (1, 1, 2, 1))
+        self.assertEqual(k1["list"][0]["items"], ["nir2_eval/A", "nir2_eval/D"])
+        self.assertEqual(k1["a1_item_verdicts"], {"bad": 2})
+        self.assertEqual(k1["units_in_two_or_more_items"], 2)  # q1 in four items, s1 in three
+        # К2: only B (C has the words, but its old verdict is not «suitable»)
+        self.assertEqual((k2["items"], k2["list"], k2["a1_verdicts"]), (1, ["nir2_eval/B"], {"good": 1}))
+        self.assertEqual(k2["consensus_verdicts"], {"unsure": 1})
+
+    def test_the_blind_check_before_reproduces_the_published_agreement(self):
+        strict = relabel.OUTPUT / "labels_strict.jsonl"
+        form = Path(relabel.ROOT / "outputs/blind_review_form/form.xlsx")
+        if not (strict.exists() and form.exists()):
+            self.skipTest("no labels of A1 or no form here")
+        result = relabel.blind_agreement(relabel.read_jsonl(strict))
+        self.assertTrue(result["before_reproduces_published"])
+        self.assertEqual((result["n"], result["before"]["plausible_vs_not"]["cohen_kappa"]), (50, 0.56))
+        self.assertEqual(set(result["after"]), set(result["before"]))
+        self.assertEqual(sum(result["grammar_r2_a1_by_chatgpt"].values()), 50)
+
+    def test_old_fields_are_in_the_scale_of_the_rubric(self):
+        fields = relabel.old_fields()
+        if not fields:
+            self.skipTest("no archive here")
+        self.assertEqual(len(fields), 878)  # НИР-1 main and locality 606, blind 50, sentence swaps 222 (§24.14)
+        for values in fields.values():
+            for field, value in values.items():
+                self.assertIn(value, relabel.FIELD_VALUES[field], field)
+
+
 if __name__ == "__main__":
     unittest.main()
