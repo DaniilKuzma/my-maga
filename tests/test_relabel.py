@@ -437,6 +437,37 @@ class SensitivityTest(unittest.TestCase):
         mapped = relabel_sensitivity.test_labels(main_inputs[0], main_inputs[1], "nir2_eval", of)
         self.assertEqual({t: v["label"] for t, v in mapped.items()}, {t: v["label"] for t, v in main_inputs[1].items()})
 
+    def test_items_of_one_archive(self):
+        rows = {"nir4_guards/G1": {"label": "sound"}, "nir4_guards_x/G2": {"label": "x"}, "ner_eval/E1": {"label": "y"}}
+        self.assertEqual(relabel_sensitivity.items_of(rows, "nir4_guards"), {"G1": {"label": "sound"}})
+
+    def test_the_rule_of_verb_final_on_a_labelling(self):
+        scan = relabel.ROOT / "outputs/nir4/verb_final/scan.json"
+        if not scan.exists():
+            self.skipTest("no scan here")
+        items = json.loads(scan.read_text(encoding="utf8"))["items"]
+        flagged = [i for i in items if i["allowed"] and i["flagged"]]
+        rows = {f"nir1_main_{i['corpus']}/{i['item']}": {"suitable": True} for i in items}
+        self.assertEqual(relabel_sensitivity.verb_final("strict", rows)["unfit_among_flagged_allowed"], 0)
+        for i in flagged[:40]:  # 40 of 67 unfit: 0.597 < 0.6 — the threshold is not reached
+            rows[f"nir1_main_{i['corpus']}/{i['item']}"]["suitable"] = False
+        result = relabel_sensitivity.verb_final("strict", rows)
+        self.assertEqual((result["flagged_allowed"], result["unfit_among_flagged_allowed"], result["accepted"]),
+                         (len(flagged), 40, 40 / len(flagged) >= 0.6))
+
+    def test_the_old_labels_reproduce_the_records_of_the_rest(self):
+        if not (relabel.OUTPUT / "labels_consensus.jsonl").exists():
+            self.skipTest("no labels here")
+        from scripts import review2
+        main_inputs, ext_inputs = review2.main_review_inputs(), relabel_sensitivity.extension_inputs()
+        s = relabel_sensitivity
+        docs = {"nir3": s.nir3_documents(s.nir3_labels("old", None), s.nir2_test_labels("old", main_inputs, ext_inputs)),
+                "acceptance": s.acceptance("old", None), "guards": s.guards("old", None),
+                "eval": {run: s.eval_packet(run, "old", None) for run in s.EVAL_RUNS},
+                "verb_final": s.verb_final("old", None), "ner": s.ner("old", None)}
+        found = s.rest_reproduction(docs)
+        self.assertEqual(set(found.values()), {True}, found)
+
 
 if __name__ == "__main__":
     unittest.main()

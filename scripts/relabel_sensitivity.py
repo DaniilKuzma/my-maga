@@ -1,6 +1,8 @@
 """Чувствительность выводов этапов к разметке (research/method.md §24.8, §24.15).
 
   python scripts/relabel_sensitivity.py nir1nir2  -> outputs/relabel/sensitivity.json (НИР-1, НИР-2; задача 11)
+  python scripts/relabel_sensitivity.py rest      -> outputs/relabel/sensitivity.json (НИР-3, семестр 4, NER и сводная
+                                                     таблица; задача 12, §24.16)
 
 Читающий код этапов не меняется: метки прежней, строгой (A1) и консенсусной разметки подставляются в записи в памяти.
 - НИР-1: обёртка scripts/main_experiment.py::reviewed_items заменяет статусы элементов главного эксперимента, затем
@@ -16,7 +18,9 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -300,15 +304,256 @@ def nir1_nir2(output=OUTPUT):
     return document
 
 
+# ---- НИР-3, семестр 4, NER (§24.16) ---------------------------------------------------------------------------------
+
+EVAL_RUNS = ("eval-sberquad-pbase", "eval-sberquad-pstrict", "eval-xquad-pbase", "eval-xquad-pstrict")
+
+
+def items_of(rows, archive):
+    """{item: label row} of one archive of a labelling."""
+    return {uid.split("/", 1)[1]: row for uid, row in rows.items() if uid.startswith(f"{archive}/")}
+
+
+def nir2_test_labels(name, main_inputs, ext_inputs):
+    """{test_id: triage label} of the reviews of NIR-2 under a labelling, the main review first (nir3_eval.prior_labels)."""
+    main_old, ext_old = main_inputs[1], ext_inputs[1]
+    if name == "old":
+        main_labels, ext_labels = main_old, ext_old
+    else:
+        of = labeller(name)
+        main_labels = test_labels(main_inputs[0], main_old, "nir2_eval", of)
+        ext_labels = test_labels(ext_inputs[0], ext_old, "nir2_extension", of, resolved_eval=main_labels)
+    out = {}
+    for labels in (main_labels, ext_labels):
+        for test_id, entry in labels.items():
+            out.setdefault(test_id, entry["label"])
+    return out
+
+
+def nir3_documents(chain_labels, nir2_labels):
+    """review and confirmed_numbers of NIR-3 on a copy of the review with the labels put in (§24.16): `chain_labels` —
+    {review item: (label, move)}; `nir2_labels` — {test_id: triage label} for the states with a prior label."""
+    from scripts import nir3_eval as ne
+    key = json.loads((ne.REVIEW / "key.json").read_text(encoding="utf8"))
+    priors_changed = 0
+    for item in key["items"]:
+        if item["selected"] and not item["review_item"] and item["prior"]:
+            label, move = ne.PRIOR_LABELS[nir2_labels[item["state_id"]]]
+            priors_changed += [label, move] != item["prior"][:2]
+            item["prior"] = [label, move, item["prior"][2]]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / "key.json").write_text(json.dumps(key, ensure_ascii=False), encoding="utf8")
+        (tmp / "labels.jsonl").write_text("".join(json.dumps({"item": k, "label": v[0], "move": v[1]}) + "\n"
+                                                  for k, v in sorted(chain_labels.items())), encoding="utf8")
+        with mock.patch.object(ne, "read_labels", lambda directory, key_: chain_labels), \
+                mock.patch.object(ne.protocol, "add_addenda", lambda *a, **k: None):
+            ne.review(tmp, tmp / "confirmed.json")
+            confirmed = loads(ne.confirmed_numbers(tmp))
+        read = lambda name: json.loads((tmp / name).read_text(encoding="utf8"))
+        return read("summary.json"), read("reading.json"), read("confirmed.json"), confirmed, priors_changed
+
+
+def nir3_labels(name, rows):
+    from scripts import nir3_eval as ne
+    if name == "old":
+        key = json.loads((ne.REVIEW / "key.json").read_text(encoding="utf8"))
+        return ne.read_labels(ne.REVIEW, key)
+    return {k: (r["label"], r.get("move")) for k, r in items_of(rows, "nir3_eval").items()}
+
+
+def acceptance(name, rows):
+    from nir4 import review
+    from scripts import nir4_detectors as nd
+    key = json.loads((nd.ACCEPTANCE / "key.json").read_text(encoding="utf-8"))
+    if name == "old":
+        labels = review.read_labels(nd.ACCEPTANCE)[0]
+    else:
+        labels = {k: {"label": r["label"], "move": r.get("move")} for k, r in items_of(rows, "nir4_acceptance").items()}
+    return loads(nd.acceptance_reading(key, labels))
+
+
+def guards(name, rows):
+    from scripts import review2
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        if name == "old":
+            return loads(review2.guards_reading(review2.GUARDS_REVIEW, tmp / "guards_review.json"))
+        for file in ("key.json", "packet.jsonl"):
+            shutil.copyfile(review2.GUARDS_REVIEW / file, tmp / file)
+        new = items_of(rows, "nir4_guards")
+        lines = []
+        for line in (review2.GUARDS_REVIEW / "labels.jsonl").read_text(encoding="utf-8").splitlines():
+            label = json.loads(line)
+            label.update(label=new[label["item"]]["label"], move=new[label["item"]].get("move"))
+            lines.append(json.dumps(label, ensure_ascii=False) + "\n")
+        (tmp / "labels.jsonl").write_text("".join(lines), encoding="utf-8")
+        return loads(review2.guards_reading(tmp, tmp / "guards_review.json"))
+
+
+def eval_packet(run, name, rows):
+    """The core of nir4/reading.py::review_numbers repeated on a run of eval (§24.16)."""
+    from nir2 import metrics
+    from nir4 import reading as nr, review
+    directory = ROOT / "outputs/nir4/eval/runs" / run
+    key = json.loads((directory / "packet/key.json").read_text(encoding="utf8"))
+    boot = json.loads((directory / "settings.json").read_text(encoding="utf8"))["bootstrap"]
+    if name == "old":
+        labels = {k: v["label"] for k, v in review.read_labels(directory / "packet")[0].items()}
+    else:
+        labels = {k: r["label"] for k, r in items_of(rows, "nir4_" + run.replace("-", "_")).items()}
+    probability = {g: v["inclusion_probability"] for g, v in key["groups"].items()}
+    observations = []
+    for item in key["items"]:
+        if not item["selected"]:
+            continue
+        label, weight = labels[item["review_item"]], 1.0 / probability[item["group"]]
+        observations.append({"context_cluster": item["context_cluster"], "length": item["length"], "weight": weight,
+                             "lower": weight * (label in review.FALSE_ALARM),
+                             "upper": weight * (label in review.FALSE_ALARM + ("ambiguous",)), "label": label})
+    corpus = metrics.Corpus({o["context_cluster"] for o in observations}, boot["seed"], boot["resamples"])
+
+    def shares(part):
+        return {"observations": len(part), "lower": nr.ratio(corpus, part, "lower", "weight"),
+                "upper": nr.ratio(corpus, part, "upper", "weight"),
+                "labels": dict(sorted(Counter(o["label"] for o in part).items()))}
+    return loads({"all": shares(observations),
+                  "by_length": {"1": shares([o for o in observations if o["length"] == 1]),
+                                "2+": shares([o for o in observations if o["length"] >= 2])}})
+
+
+VERB_FINAL_THRESHOLD = 0.6  # method.md §23.4, unchanged
+
+
+def verb_final(name, rows):
+    """The rule of §23.4 repeated on the items of scan.json: unfit — the recorded strict measure (old) or «not
+    suitable» of the labelling (§24.16)."""
+    scan = json.loads((ROOT / "outputs/nir4/verb_final/scan.json").read_text(encoding="utf8"))
+    unfit = (lambda i: i["strict_unfit"]) if name == "old" else \
+        (lambda i: not rows[f"nir1_main_{i['corpus']}/{i['item']}"]["suitable"])
+    flagged = [i for i in scan["items"] if i["allowed"] and i["flagged"]]
+    k = sum(unfit(i) for i in flagged)
+    share = round(k / len(flagged), 3) if flagged else None
+    return {"flagged_allowed": len(flagged), "unfit_among_flagged_allowed": k, "share": share,
+            "accepted": share is not None and share >= VERB_FINAL_THRESHOLD}
+
+
+def ner(name, rows):
+    from nir_ner import review
+    from scripts import ner_eval
+    if name == "old":
+        return loads(ner_eval.ingest_review(write=False))
+    labels = {k: r["label"] for k, r in items_of(rows, "ner_eval").items()}
+    with mock.patch.object(review, "read_reviews", lambda *a, **k: labels):
+        return loads(ner_eval.ingest_review(write=False))
+
+
+def rest_reproduction(docs):
+    """The old labels against the records (§24.16)."""
+    from scripts import nir3_eval as ne, nir4_detectors as nd, review2
+    read = lambda path: json.loads(Path(path).read_text(encoding="utf8"))
+    summary, reading_, chains, confirmed, priors_changed = docs["nir3"]
+    found = {"nir3_priors_rebuilt": priors_changed == 0,
+             "nir3_summary": summary == read(ne.REVIEW / "summary.json"),
+             "nir3_reading": reading_ == read(ne.REVIEW / "reading.json"),
+             "nir3_confirmed_chains": chains == read(ROOT / "outputs/nir3/critical_chains_confirmed.json"),
+             "nir3_confirmed_numbers": confirmed == read(ROOT / "outputs/nir3/conclusions.json")["confirmed"],
+             "acceptance": docs["acceptance"] == read(nd.ACCEPTANCE / "acceptance.json")["detectors"],
+             "guards": docs["guards"] == read(review2.GUARDS_READING),
+             "verb_final": (docs["verb_final"]["flagged_allowed"], docs["verb_final"]["unfit_among_flagged_allowed"],
+                            docs["verb_final"]["share"], docs["verb_final"]["accepted"]) ==
+                           tuple(read(ROOT / "outputs/nir4/verb_final/scan.json")["rule"][k] for k in
+                                 ("flagged_allowed", "strict_unfit_among_flagged_allowed", "share", "accepted")),
+             "ner": docs["ner"] == read(ROOT / "outputs/ner/eval/review/summary.json")}
+    for run in EVAL_RUNS:
+        recorded = read(ROOT / "outputs/nir4/eval/runs" / run / "read/reading.json")["review"]
+        found[f"eval {run}"] = docs["eval"][run] == {k: recorded[k] for k in ("all", "by_length")}
+    return found
+
+
+def rest_view(docs):
+    summary, reading_, chains, confirmed, _ = docs["nir3"]
+    return {"nir3": {"labels": summary["counts"]["labels"], "sound": summary["counts"]["labels"].get("sound", 0),
+                     "estimated_sound": confirmed["all"]["estimated_sound"],
+                     "false_alarm_share": [confirmed["all"]["false_alarm_share_lower"],
+                                           confirmed["all"]["false_alarm_share_upper"]],
+                     "false_alarms_per_100_questions": summary["false_alarms_per_100_questions"]["all"],
+                     "c3": {k: {"a": v["lower"]["a"]["value"], "b": v["lower"]["b"]["value"],
+                                "difference": v["lower"]["difference"], "verdict": v["verdict"]}
+                            for k, v in reading_["c3"]["comparisons"].items()},
+                     "c3_main": reading_["c3"]["main"], "c4": reading_["c4"]},
+            "acceptance": {"detectors": {n: {"p1": d["main"]["flagged"]["share"], "p0": d["main"]["unflagged"]["share"],
+                                             "difference": d["main"]["difference"], "interval": d["main"]["interval"],
+                                             "accepted": d["accepted"]} for n, d in docs["acceptance"].items()},
+                           "default_profile": "P-guard" if any(d["accepted"] for d in docs["acceptance"].values())
+                           else "P-strict"},
+            "guards": {"all": {k: docs["guards"]["all"][k] for k in ("items", "defective", "share", "wilson95")},
+                       "by_guard": {g: {k: v[k] for k in ("items", "defective", "share")}
+                                    for g, v in docs["guards"]["by_guard"].items()}},
+            "eval_packets": {run: {b: docs["eval"][run]["all"][b] for b in ("observations", "lower", "upper")}
+                             for run in EVAL_RUNS},
+            "verb_final": docs["verb_final"],
+            "ner": {"h2": docs["ner"]["h2"], "B - ALLOW": docs["ner"]["differences"]["B - ALLOW"],
+                    "false_alarm_by_tests": {layer: docs["ner"]["by_tests"][layer].get("false_alarm")
+                                             for layer in ("ALLOW", "B")},
+                    "labels": docs["ner"]["labels"]}}
+
+
+def rest_rows(views):
+    rows = []
+
+    def add(name, get):
+        values = [get(views[n]) for n in LABELLINGS]
+        rows.append({"conclusion": name, **dict(zip(LABELLINGS, values)), "holds": holds(*values)})
+    comparisons = list(views["old"]["nir3"]["c3"])
+    for k in comparisons:
+        tag = " (главное)" if k == "length >= 2 - length 1" else ""
+        add(f"НИР-3 Ц3 {k}{tag}", lambda v, k=k: v["nir3"]["c3"][k]["verdict"])
+    add("НИР-3 Ц4", lambda v: v["nir3"]["c4"]["verdict"])
+    for detector in views["old"]["acceptance"]["detectors"]:
+        add(f"Семестр 4: приёмка детектора {detector}", lambda v, d=detector: v["acceptance"]["detectors"][d]["accepted"])
+    add("Семестр 4: профиль по умолчанию", lambda v: v["acceptance"]["default_profile"])
+    add("Семестр 4: правило §23.4 verb_final", lambda v: v["verb_final"]["accepted"])
+    add("NER Н2", lambda v: v["ner"]["h2"])
+    return rows
+
+
+def rest(output=OUTPUT):
+    from scripts import review2
+    main_inputs, ext_inputs = review2.main_review_inputs(), extension_inputs()
+    views, reproduction = {}, None
+    for name in LABELLINGS:
+        rows = None if name == "old" else labelling(name)[0]
+        docs = {"nir3": nir3_documents(nir3_labels(name, rows), nir2_test_labels(name, main_inputs, ext_inputs)),
+                "acceptance": acceptance(name, rows), "guards": guards(name, rows),
+                "eval": {run: eval_packet(run, name, rows) for run in EVAL_RUNS},
+                "verb_final": verb_final(name, rows), "ner": ner(name, rows)}
+        if name == "old":
+            reproduction = rest_reproduction(docs)
+            if not all(reproduction.values()):
+                raise NotReproduced(f"the old labels do not give the records: {reproduction}")
+        views[name] = rest_view(docs)
+    document = {"definitions": "research/method.md §24.16", "independent": False, "reproduction": reproduction,
+                "views": views, "table": rest_rows(views)}
+    previous = json.loads(output.read_text(encoding="utf8")) if output.exists() else {}
+    previous["rest"] = document
+    previous["table_all"] = previous["nir1_nir2"]["table"] + document["table"]
+    relabel.write_json(output, previous)
+    return document
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = cli.add_subparsers(dest="command", required=True)
     sub.add_parser("nir1nir2", help="НИР-1 и НИР-2 при прежней, строгой и консенсусной разметке (§24.15)")
+    sub.add_parser("rest", help="НИР-3, семестр 4, NER и сводная таблица (§24.16)")
     args = cli.parse_args()
     if args.command == "nir1nir2":
         document = nir1_nir2()
-        for row in document["table"]:
-            print(f"{row['conclusion']}: {row['old']} | {row['strict']} | {row['consensus']} | {row['holds']}")
+    elif args.command == "rest":
+        document = rest()
+    for row in document["table"]:
+        print(f"{row['conclusion']}: {row['old']} | {row['strict']} | {row['consensus']} | {row['holds']}")
 
 
 if __name__ == "__main__":
