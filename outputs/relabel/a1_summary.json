@@ -1,0 +1,449 @@
+{
+ "source": "outputs/relabel/a1/*.jsonl, a1_units.jsonl (scripts/relabel.py merge), repeats.jsonl, a1_selfcheck.log; research/method.md §24.5, §24.10, §24.11",
+ "independent": false,
+ "annotator": "A1 — Claude Opus 5.5 by rubric R2 (§24.3); subagents: q001–q042 and 25 move packets; main session: 38 move packets (§24.11)",
+ "files": 105,
+ "rows": 6226,
+ "units": 5975,
+ "repeat_rows": 251,
+ "packets": {
+  "subagents": {
+   "count": 67,
+   "rows": 3986,
+   "list": [
+    "q001",
+    "q002",
+    "q003",
+    "q004",
+    "q005",
+    "q006",
+    "q007",
+    "q008",
+    "q009",
+    "q010",
+    "q011",
+    "q012",
+    "q013",
+    "q014",
+    "q015",
+    "q016",
+    "q017",
+    "q018",
+    "q019",
+    "q020",
+    "q021",
+    "q022",
+    "q023",
+    "q024",
+    "q025",
+    "q026",
+    "q027",
+    "q028",
+    "q029",
+    "q030",
+    "q031",
+    "q032",
+    "q033",
+    "q034",
+    "q035",
+    "q036",
+    "q037",
+    "q038",
+    "q039",
+    "q040",
+    "q041",
+    "q042",
+    "s001",
+    "s002",
+    "s006",
+    "s007",
+    "s011",
+    "s012",
+    "s016",
+    "s021",
+    "s022",
+    "s026",
+    "s027",
+    "s031",
+    "s032",
+    "s036",
+    "s037",
+    "s041",
+    "s042",
+    "s046",
+    "s047",
+    "s051",
+    "s052",
+    "s056",
+    "s057",
+    "s061",
+    "s062"
+   ]
+  },
+  "main_session": {
+   "count": 38,
+   "rows": 2240,
+   "list": [
+    "s003",
+    "s004",
+    "s005",
+    "s008",
+    "s009",
+    "s010",
+    "s013",
+    "s014",
+    "s015",
+    "s017",
+    "s018",
+    "s019",
+    "s020",
+    "s023",
+    "s024",
+    "s025",
+    "s028",
+    "s029",
+    "s030",
+    "s033",
+    "s034",
+    "s035",
+    "s038",
+    "s039",
+    "s040",
+    "s043",
+    "s044",
+    "s045",
+    "s048",
+    "s049",
+    "s050",
+    "s053",
+    "s054",
+    "s055",
+    "s058",
+    "s059",
+    "s060",
+    "s063"
+   ]
+  }
+ },
+ "verdicts": {
+  "subagents": {
+   "all": {
+    "n": 3829,
+    "good": [
+     2693,
+     0.7033
+    ],
+    "unsure": [
+     101,
+     0.0264
+    ],
+    "bad": [
+     1035,
+     0.2703
+    ]
+   },
+   "move": {
+    "n": 1436,
+    "good": [
+     422,
+     0.2939
+    ],
+    "unsure": [
+     14,
+     0.0097
+    ],
+    "bad": [
+     1000,
+     0.6964
+    ]
+   },
+   "ner": {
+    "n": 47,
+    "good": [
+     11,
+     0.234
+    ],
+    "unsure": [
+     0,
+     0.0
+    ],
+    "bad": [
+     36,
+     0.766
+    ]
+   },
+   "source": {
+    "n": 2393,
+    "good": [
+     2271,
+     0.949
+    ],
+    "unsure": [
+     87,
+     0.0364
+    ],
+    "bad": [
+     35,
+     0.0146
+    ]
+   },
+   "step": {
+    "n": 1305,
+    "good": [
+     376,
+     0.2881
+    ],
+    "unsure": [
+     8,
+     0.0061
+    ],
+    "bad": [
+     921,
+     0.7057
+    ]
+   },
+   "swap": {
+    "n": 84,
+    "good": [
+     35,
+     0.4167
+    ],
+    "unsure": [
+     6,
+     0.0714
+    ],
+    "bad": [
+     43,
+     0.5119
+    ]
+   }
+  },
+  "main_session": {
+   "all": {
+    "n": 2146,
+    "good": [
+     735,
+     0.3425
+    ],
+    "unsure": [
+     41,
+     0.0191
+    ],
+    "bad": [
+     1370,
+     0.6384
+    ]
+   },
+   "move": {
+    "n": 2146,
+    "good": [
+     735,
+     0.3425
+    ],
+    "unsure": [
+     41,
+     0.0191
+    ],
+    "bad": [
+     1370,
+     0.6384
+    ]
+   },
+   "ner": {
+    "n": 92,
+    "good": [
+     28,
+     0.3043
+    ],
+    "unsure": [
+     1,
+     0.0109
+    ],
+    "bad": [
+     63,
+     0.6848
+    ]
+   },
+   "step": {
+    "n": 1916,
+    "good": [
+     648,
+     0.3382
+    ],
+    "unsure": [
+     37,
+     0.0193
+    ],
+    "bad": [
+     1231,
+     0.6425
+    ]
+   },
+   "swap": {
+    "n": 138,
+    "good": [
+     59,
+     0.4275
+    ],
+    "unsure": [
+     3,
+     0.0217
+    ],
+    "bad": [
+     76,
+     0.5507
+    ]
+   }
+  }
+ },
+ "repeats": {
+  "both_sub": {
+   "n": 122,
+   "types": {
+    "source": 93,
+    "step": 26,
+    "ner": 1,
+    "swap": 2
+   },
+   "verdict_agreement": [
+    118,
+    0.9672
+   ],
+   "fields": {
+    "answer": [
+     19,
+     19,
+     1.0
+    ],
+    "coherence": [
+     2,
+     2,
+     1.0
+    ],
+    "grammar": [
+     27,
+     29,
+     0.931
+    ],
+    "meaning": [
+     27,
+     29,
+     0.931
+    ],
+    "source": [
+     90,
+     93,
+     0.9677
+    ]
+   }
+  },
+  "sub_main": {
+   "n": 66,
+   "types": {
+    "step": 61,
+    "ner": 1,
+    "swap": 4
+   },
+   "verdict_agreement": [
+    60,
+    0.9091
+   ],
+   "fields": {
+    "answer": [
+     47,
+     51,
+     0.9216
+    ],
+    "coherence": [
+     3,
+     4,
+     0.75
+    ],
+    "grammar": [
+     57,
+     66,
+     0.8636
+    ],
+    "meaning": [
+     58,
+     66,
+     0.8788
+    ]
+   }
+  },
+  "both_main": {
+   "n": 63,
+   "types": {
+    "step": 56,
+    "ner": 4,
+    "swap": 3
+   },
+   "verdict_agreement": [
+    62,
+    0.9841
+   ],
+   "fields": {
+    "answer": [
+     43,
+     46,
+     0.9348
+    ],
+    "coherence": [
+     3,
+     3,
+     1.0
+    ],
+    "grammar": [
+     60,
+     63,
+     0.9524
+    ],
+    "meaning": [
+     61,
+     63,
+     0.9683
+    ]
+   }
+  },
+  "all": {
+   "n": 251,
+   "verdict_agreement": [
+    240,
+    0.9562
+   ]
+  },
+  "note": "agreement of the verdicts and of each field between a repeat and its unit; only both_sub and sub_main are comparable with self-consistency (§24.11): in both_main one session labelled both, possibly remembering the first; both_sub is mostly source pairs (93 of 122), moves only — 28 of 29"
+ },
+ "selfcheck_corrections": {
+  "count": 23,
+  "list": [
+   "s003 sad5b4138e6dcc2de OK->BROKEN",
+   "s009 s29eb27da817fcaf7 OK->BROKEN",
+   "s017 scf340603226a4cfd grammar MARKED->OK",
+   "s024 sbf8100b8468cc008 answer WRONG->UNSURE",
+   "s024 s4168300102b64f74 meaning SAME->CHANGED",
+   "s024 rsb6f78877f0de5a60 grammar BROKEN->UNSURE",
+   "s023 s27c131c72cc95f85 grammar MARKED->OK",
+   "s020 sa8dba4fe3ca9e332 meaning SAME->UNSURE",
+   "s039 s068a23a291fbd0be meaning SAME->CHANGED",
+   "s040 s91c4810c37f81ba8 meaning SAME->CHANGED",
+   "s045 rs693f6aa1dda90bed grammar MARKED->OK",
+   "s048 s579c6820e772e8b7 grammar MARKED->OK",
+   "s053 s86514cc3e8d0baa3 grammar BROKEN->MARKED",
+   "s053 s0914271b029160b8 grammar BROKEN->MARKED",
+   "s054 sd986492c937c1eea grammar BROKEN->MARKED",
+   "s054 rse2a473bf7994385d grammar MARKED->UNSURE",
+   "s050 sab2a15bb01019e30 meaning SAME->CHANGED",
+   "s054 se64c2323f43366ad meaning SAME->CHANGED, answer CORRECT->WRONG",
+   "s054 s5d674740c85fb428 meaning SAME->CHANGED",
+   "s054 s56af2047ec159861 meaning SAME->CHANGED",
+   "s055 s97c485aa73aaf769 meaning SAME->CHANGED",
+   "s055 sd7ac265d89065a51 meaning SAME->CHANGED",
+   "s058 s0fd689c1e9afd5e1 meaning SAME->CHANGED"
+  ],
+  "note": "counted in a1_selfcheck.log: 2 between selfchecks 1 and 2, 1 in selfcheck 2, 3 in s024 before selfcheck 3 and 2 in it, 2 in selfcheck 5, 2 in selfcheck 6, 11 in selfcheck 7 (with its addendum), 0 in selfchecks 1, 4, 8"
+ },
+ "filled_by_main_session": "s052 s37bf1321088038d5: answer was missing on a move with a question, filled CORRECT; verdict unchanged (grammar MARKED) — §24.11, commit b88a133",
+ "commit_message_error": "commit b88a133 says «26 пакетов» of moves; the list there is right and has 25 (§24.11)",
+ "not_corrected": "main-session s014 sd1d4d551, s017 see0aec31, s019 s340caca9 carry meaning SAME for a dependent torn from its head by the verb (labelled before selfcheck 5, which applies CHANGED); left as labelled (Task 7)"
+}
