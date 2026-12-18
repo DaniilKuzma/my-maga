@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from scripts import relabel, relabel_external, relabel_llm
+from scripts import relabel, relabel_external, relabel_llm, relabel_sensitivity
 
 
 class ChangedSentencesTest(unittest.TestCase):
@@ -384,6 +384,58 @@ class ConsensusTest(unittest.TestCase):
         for values in fields.values():
             for field, value in values.items():
                 self.assertIn(value, relabel.FIELD_VALUES[field], field)
+
+
+class SensitivityTest(unittest.TestCase):
+    """scripts/relabel_sensitivity.py (§24.8, §24.15): labels put into the records in memory."""
+
+    def test_holds(self):
+        h = relabel_sensitivity.holds
+        self.assertEqual(h("a", "a", "a"), "да")
+        self.assertEqual(h("a", "a", "b"), "только строгая")
+        self.assertEqual(h("a", "b", "a"), "только консенсусная")
+        self.assertEqual(h("a", "b", "b"), "нет")
+
+    def test_prior_label_on_a_labelling(self):
+        p = relabel_sensitivity.prior_label
+        self.assertEqual(p("bad", "PLAUSIBLE"), "source_defect")  # the source unit decides first
+        self.assertEqual(p("good", "REJECT"), "transformation_defect")
+        self.assertEqual(p("unsure", "REVIEW"), "ambiguous")
+        self.assertEqual(p("good", "PLAUSIBLE"), "model_error")
+
+    def test_labels_of_the_tests_by_their_origin(self):
+        key = {"tests": {"t1": {"prior": None, "review_item": "R1"},
+                         "t2": {"prior": {"from": "outputs/qa_pilot/review#V7"}},
+                         "t3": {"prior": {"from": "outputs/main_experiment/xquad#R5"}},
+                         "t4": {"prior": {"from": "outputs/nir2/eval/review#e9"}}}}
+        old = {t: {"label": "model_error", "types": {"A": "x"}} for t in ("t1", "t2", "t3", "t4")}
+        seen = []
+
+        def of(uid, kind):
+            seen.append((uid, kind))
+            return {"nir2_eval/R1": "model_error", "nir1_qa_pilot/V7": "ambiguous",
+                    "nir1_main_xquad/R5": "source_defect"}[uid]
+        out = relabel_sensitivity.test_labels(key, old, "nir2_eval", of, resolved_eval={"e9": {"label": "ambiguous"}})
+        self.assertEqual({t: v["label"] for t, v in out.items()},
+                         {"t1": "model_error", "t2": "ambiguous", "t3": "source_defect", "t4": "ambiguous"})
+        self.assertEqual(seen, [("nir2_eval/R1", "triage"), ("nir1_qa_pilot/V7", "triage"), ("nir1_main_xquad/R5", "nir1")])
+        self.assertEqual((out["t1"]["types"], out["t2"]["types"]), ({"A": "x"}, {}))  # types only with model_error
+        self.assertEqual((out["t1"]["origin"], out["t4"]["origin"]), ("new", "prior"))
+        with self.assertRaises(ValueError):
+            relabel_sensitivity.test_labels({"tests": {"t": {"prior": {"from": "outputs/other#X"}}}}, old, "a", of)
+
+    def test_the_old_labels_reproduce_the_records(self):
+        if not (relabel.OUTPUT / "labels_consensus.jsonl").exists():
+            self.skipTest("no labels here")
+        from scripts import review2
+        recorded = json.loads((relabel.ROOT / "outputs/main_experiment/review_summary.json").read_text(encoding="utf8"))
+        self.assertEqual(relabel_sensitivity.nir1_summary(), recorded)
+        main_inputs, ext_inputs = review2.main_review_inputs(), relabel_sensitivity.extension_inputs()
+        documents = relabel_sensitivity.nir2_documents(main_inputs[1], ext_inputs[1], main_inputs, ext_inputs)
+        self.assertEqual(set(relabel_sensitivity.reproduce_old(*documents).values()), {True})
+        of = relabel_sensitivity.labeller("old")
+        mapped = relabel_sensitivity.test_labels(main_inputs[0], main_inputs[1], "nir2_eval", of)
+        self.assertEqual({t: v["label"] for t, v in mapped.items()}, {t: v["label"] for t, v in main_inputs[1].items()})
 
 
 if __name__ == "__main__":
