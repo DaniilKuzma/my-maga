@@ -1,0 +1,25 @@
+selfcheck1 s003,s004,s005,s008,s009: neg 192/300; corrections 0
+between: s003 sad5b4138e6dcc2de OK->BROKEN, s009 s29eb27da817fcaf7 OK->BROKEN (inherited defect in after counts)
+selfcheck2 s010,s013,s014,s015,s017: neg 194/300 before fix; all negatives reread (s010 with texts), 10 random OK reread (seed 2) — all OK; corrections 1: s017 scf340603226a4cfd grammar MARKED->OK (M5 needs a hanging predicate; «ещё реже наблюдаются» has the rheme «ещё реже»). Main session overall 387/600 (0.645) negative vs subagents 1043/1500 (0.695); grammar OK 0.41 / MARKED 0.27 / BROKEN 0.33 vs 0.35 / 0.32 / 0.33 — cause: accepted readings (V-Adv-heavy O, anaphoric OVS, content intransitive at end -> OK).
+selfcheck3 (s018,s019,s020,s023,s024): neg before fix 194/300 (0.647); after 193/300.
+  s024 rows 31-60 written after context compaction: reread all 30 against texts, 3 corrected before the check:
+    s024 sbf8100b8468cc008 answer WRONG->UNSURE (span intact, no longer attached to «Восток»);
+    s024 s4168300102b64f74 meaning SAME->CHANGED (adjective torn from noun across the clause);
+    s024 rsb6f78877f0de5a60 grammar BROKEN->UNSURE (two time adverbials adjacent; «в 1970 году» at the verb already in the source).
+  all 194 negatives reread by notes; 5 doubtful reread with texts (s8cc3058, s2d240314, s27c131c7, s16433655, s294cc4d8); 10 random OK (seed 3) reread with texts.
+  corrections 2:
+    s023 s27c131c72cc95f85 grammar MARKED->OK («предоставляя время фармацевтам специализироваться» — neutral order);
+    s020 sa8dba4fe3ca9e332 meaning SAME->UNSURE (scope of «впервые» after «В Варшаве» fronted; not counted as negative).
+  main session 900 rows: grammar OK 0.41 / MARKED 0.27 / BROKEN 0.32; subagents 1500: 0.35 / 0.32 / 0.33. Same gap as selfcheck2.
+selfcheck4 (s025,s028,s029,s030,s033): neg 179/300 (0.597).
+  all 179 negatives reread by notes; every MARKED carries an М-reason or a stated equivalent; 10 random OK (seed 4) reread with texts, all OK.
+  corrections 0.
+  s028: while labeling, s7b89a91c0a950bec answer set to UNSURE to match s79a9d57c91492342 (same edit of the same sentence).
+  main session 1200 rows: grammar OK 0.43 / MARKED 0.27 / BROKEN 0.31; subagents 1500: 0.35 / 0.32 / 0.33. Gap in OK grew by 0.02; s028-s033 have more V-Adv-O and date-only moves (OK by accepted readings).
+selfcheck5 (s034,s035,s038,s039,s040): neg 184/300 (0.613).
+  all 184 negatives reread by notes; every MARKED carries an М-reason or a stated equivalent; 10 random OK (seed 5) reread with texts, all OK.
+  corrections 2 (both already negative by grammar BROKEN, negative count unchanged):
+    s039 s068a23a291fbd0be meaning SAME->CHANGED (participle «разработанные Теслой» torn from «Системы освещения» across the verb — accepted rule);
+    s040 s91c4810c37f81ba8 meaning SAME->CHANGED («как говорящего …» torn from «Сократа» across the verb — accepted rule).
+  kept: s035 s4e37eb37 meaning SAME (split NP «Кровеносную систему … имеют наиболее совершенную» keeps the reading).
+  main session 1500 rows: grammar OK 0.43 / MARKED 0.26 / BROKEN 0.31; subagents 1500: 0.35 / 0.32 / 0.33. Same gap.
