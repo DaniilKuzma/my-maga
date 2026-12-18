@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from scripts import relabel, relabel_external, relabel_llm, relabel_sensitivity
+from scripts import relabel, relabel_classes, relabel_external, relabel_llm, relabel_sensitivity
 
 
 class ChangedSentencesTest(unittest.TestCase):
@@ -467,6 +467,49 @@ class SensitivityTest(unittest.TestCase):
                 "verb_final": s.verb_final("old", None), "ner": s.ner("old", None)}
         found = s.rest_reproduction(docs)
         self.assertEqual(set(found.values()), {True}, found)
+
+
+class ClassesTest(unittest.TestCase):
+    """scripts/relabel_classes.py (§24.9, §24.17): classes of unfit admitted moves."""
+
+    @staticmethod
+    def row(unfit, **features):
+        base = {"family": "argument_group_move", "position": "sentence_start", "side": "после→до", "relation": "obj",
+                "verb_last": "нет", "length": "1"}
+        return {"unfit": unfit, "a1": "bad" if unfit else "good", "consensus": "bad" if unfit else "good",
+                "features": dict(base, **features)}
+
+    def test_wilson(self):
+        low, high = relabel_classes.wilson(15, 20)
+        self.assertTrue(0.5 < low < 0.75 < high < 0.92)
+        self.assertEqual(relabel_classes.wilson(0, 0), [None, None])
+
+    def test_a_candidate_needs_15_unfit_and_half(self):
+        rows = [self.row(True) for _ in range(15)] + [self.row(False) for _ in range(15)]  # 15 of 30: exactly 0.5
+        rows += [self.row(True, relation="obl") for _ in range(14)]  # 14 unfit: too few
+        table = {tuple(sorted(c["class"].items())): c for c in relabel_classes.classes(rows, base=0.3)}
+        obj = table[(("relation", "obj"),)]
+        self.assertEqual((obj["moves"], obj["unfit"], obj["share"], obj["candidate"], obj["large"]), (30, 15, 0.5, True, True))
+        self.assertFalse(table[(("relation", "obl"),)]["candidate"])
+        # a pair is large only when its lower Wilson bound is above the background
+        pair = table[(("relation", "obj"), ("verb_last", "нет"))]
+        self.assertTrue(pair["candidate"])
+        high = {tuple(sorted(c["class"].items())): c for c in relabel_classes.classes(rows, base=0.6)}
+        self.assertTrue(high[(("relation", "obj"),)]["large"])  # single values: every candidate
+        self.assertFalse(high[(("relation", "obj"), ("verb_last", "нет"))]["large"])
+
+    def test_coverage_of_the_guards(self):
+        moves = ([{"id": f"a{i}", "a1": "bad", "family": "argument_group_move", "relation": "obj", "side": "после→до",
+                   "verb_last": "нет", "position": "p", "length": "1"} for i in range(20)] +
+                 [{"id": f"b{i}", "a1": "bad", "family": "argument_group_move", "relation": "nsubj", "side": "после→до",
+                   "verb_last": "да", "position": "p", "length": "1"} for i in range(5)] +
+                 [{"id": f"c{i}", "a1": "good", "family": "argument_group_move", "relation": "nsubj", "side": "до→до",
+                   "verb_last": "нет", "position": "p", "length": "1"} for i in range(5)])
+        document = {"base_unfit_share": 0.5, "moves": moves,
+                    "classes": [{"class": {"family": "argument_group_move"}, "moves": 30, "unfit": 25, "large": True}]}
+        entry = relabel_classes.coverage(document)[0]
+        self.assertEqual(entry["covered_unfit"], {"verb_final": 5, "object_fronting": 20})
+        self.assertEqual((entry["rest"]["moves"], entry["rest"]["unfit"], entry["rest_above_background"]), (5, 0, False))
 
 
 if __name__ == "__main__":
