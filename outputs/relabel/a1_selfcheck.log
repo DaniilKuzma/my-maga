@@ -23,3 +23,11 @@ selfcheck5 (s034,s035,s038,s039,s040): neg 184/300 (0.613).
     s040 s91c4810c37f81ba8 meaning SAME->CHANGED («как говорящего …» torn from «Сократа» across the verb — accepted rule).
   kept: s035 s4e37eb37 meaning SAME (split NP «Кровеносную систему … имеют наиболее совершенную» keeps the reading).
   main session 1500 rows: grammar OK 0.43 / MARKED 0.26 / BROKEN 0.31; subagents 1500: 0.35 / 0.32 / 0.33. Same gap.
+selfcheck6 (s043,s044,s045,s048,s049): neg before fix 201/300 (0.670); after 199/300 (0.663).
+  s045, s048, s049 labelled 18.12.2026 (Task 5): 180 rows, neg 117 before fix, 115 after.
+  all 201 negatives reread by notes; every MARKED carries an М-reason or a stated equivalent; 3 doubtful reread with texts (rs693f6aa, s579c6820, w6f8c4e08); 10 random OK (seed 6) reread with texts, all OK.
+  corrections 2:
+    s045 rs693f6aa1dda90bed grammar MARKED->OK (set phrase «применение находят» in scientific style, verb not final);
+    s048 s579c6820e772e8b7 grammar MARKED->OK («чем она больше имеет» repeats the author's own «чем организация больше растёт» in the same sentence).
+  kept: s048 w6f8c4e08 coherence BROKEN («В таких случаях» re-attached to another antecedent; as w1de414e0).
+  main session 1800 rows: grammar OK 0.42 / MARKED 0.26 / BROKEN 0.32; subagents 1500: 0.35 / 0.32 / 0.33. Same gap as selfcheck5.
