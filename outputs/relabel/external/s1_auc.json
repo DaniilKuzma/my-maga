@@ -1,0 +1,76 @@
+{
+ "score": "-delta_lp",
+ "positive": "grammar MARKED or BROKEN",
+ "negative": "grammar OK",
+ "left_out": "grammar UNSURE",
+ "annotators": {
+  "a1": {
+   "all": {
+    "n": 3579,
+    "positive": 2190,
+    "unsure_left_out": 3,
+    "auc": 0.8273,
+    "auc_marked_vs_ok": 0.8027,
+    "auc_broken_vs_ok": 0.8483
+   },
+   "step": {
+    "n": 3218,
+    "positive": 2089,
+    "unsure_left_out": 3,
+    "auc": 0.8093,
+    "auc_marked_vs_ok": 0.7829,
+    "auc_broken_vs_ok": 0.8322
+   },
+   "swap": {
+    "n": 222,
+    "positive": 3,
+    "unsure_left_out": 0,
+    "auc": 0.5282,
+    "auc_marked_vs_ok": null,
+    "auc_broken_vs_ok": 0.5282
+   },
+   "ner": {
+    "n": 139,
+    "positive": 98,
+    "unsure_left_out": 0,
+    "auc": 0.8681,
+    "auc_marked_vs_ok": 0.8424,
+    "auc_broken_vs_ok": 0.8843
+   }
+  },
+  "yandex": {
+   "all": {
+    "n": 3582,
+    "positive": 2178,
+    "unsure_left_out": 0,
+    "auc": 0.8158,
+    "auc_marked_vs_ok": 0.8153,
+    "auc_broken_vs_ok": 0.997
+   },
+   "step": {
+    "n": 3221,
+    "positive": 2016,
+    "unsure_left_out": 0,
+    "auc": 0.8166,
+    "auc_marked_vs_ok": 0.8161,
+    "auc_broken_vs_ok": 0.9979
+   },
+   "swap": {
+    "n": 222,
+    "positive": 68,
+    "unsure_left_out": 0,
+    "auc": 0.5704,
+    "auc_marked_vs_ok": 0.5704,
+    "auc_broken_vs_ok": null
+   },
+   "ner": {
+    "n": 139,
+    "positive": 94,
+    "unsure_left_out": 0,
+    "auc": 0.827,
+    "auc_marked_vs_ok": 0.827,
+    "auc_broken_vs_ok": null
+   }
+  }
+ }
+}
