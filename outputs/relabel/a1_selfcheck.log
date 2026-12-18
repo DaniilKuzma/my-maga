@@ -31,3 +31,30 @@ selfcheck6 (s043,s044,s045,s048,s049): neg before fix 201/300 (0.670); after 199
     s048 s579c6820e772e8b7 grammar MARKED->OK («чем она больше имеет» repeats the author's own «чем организация больше растёт» in the same sentence).
   kept: s048 w6f8c4e08 coherence BROKEN («В таких случаях» re-attached to another antecedent; as w1de414e0).
   main session 1800 rows: grammar OK 0.42 / MARKED 0.26 / BROKEN 0.32; subagents 1500: 0.35 / 0.32 / 0.33. Same gap as selfcheck5.
+selfcheck7 (s050,s053,s054,s055,s058): neg 192/300 (0.640) before and after fix.
+  s050, s053, s054, s055 labelled 18.12.2026 (Task 6): 240 rows, neg 152; s058 labelled 18.12.2026 (Task 7): 60 rows, neg 40.
+  all 192 negatives reread by notes; 7 doubtful reread with texts (sbf37cb23, s09958a99, s86514cc3, s0914271b, se64c2323, sd986492c, rse2a473b); 10 random OK (seed 7) reread with texts, all OK.
+  corrections 4 (all stay negative, negative count unchanged):
+    s053 s86514cc3e8d0baa3 grammar BROKEN->MARKED (group «Англия» before the relative «которого» is М4, as in earlier main-session labels);
+    s053 s0914271b029160b8 grammar BROKEN->MARKED («Определение» before «поскольку» is М4; missing comma is part of the М4 pattern);
+    s054 sd986492c937c1eea grammar BROKEN->MARKED («он» before «после чего» is М4, as «в Казани» before «после чего» earlier);
+    s054 rse2a473bf7994385d grammar MARKED->UNSURE (no М-reason; two time adverbials at the verb, as rsb6f788 and s869759d; meaning CHANGED keeps it negative).
+  kept: s050 sbf37cb23 grammar BROKEN (coordinated objects split by the verb); s050 s09958a99 BROKEN (inherited «в по крайней мере одном»); s054 se64c2323 meaning SAME (infinitive torn from «права» by the verb, reading kept).
+  main session 2100 rows: grammar OK 0.42 / MARKED 0.25 / BROKEN 0.32; subagents 1500: 0.35 / 0.32 / 0.33. Same gap as selfcheck6.
+  selfcheck7 addendum (found while labelling s059): accepted reading «зависимое оторвано от вершины через клаузу или глагол → BROKEN + CHANGED» (as selfcheck5) had not been applied in s050-s058; 7 more corrections (all already BROKEN, negative count unchanged, 192/300):
+    s050 sab2a15bb01019e30 meaning SAME->CHANGED (relative «который» torn from «отросток» by the verb);
+    s054 se64c2323f43366ad meaning SAME->CHANGED, answer CORRECT->WRONG (answer infinitive torn from «права» by the verb);
+    s054 s5d674740c85fb428 meaning SAME->CHANGED («управление» torn from «операциями» by the verb);
+    s054 s56af2047ec159861 meaning SAME->CHANGED («а в частности — …» torn from the subject by the verb);
+    s055 s97c485aa73aaf769 meaning SAME->CHANGED («Камменос» torn from «сообщил» across the reported clause; reads as part of a name);
+    s055 sd7ac265d89065a51 meaning SAME->CHANGED (apposition «тогдашний проповедник» torn from the subject by the verb);
+    s058 s0fd689c1e9afd5e1 meaning SAME->CHANGED (bracketed participle and «на которого» torn from the subject by the verb).
+  kept SAME: split coordination (s050 sbf37cb23), swap inside a group (s054 sd7742f9d), group split by an adverb (s054 sc968af1c).
+  not changed (earlier packets, outside this selfcheck): main-session s014 sd1d4d551, s017 see0aec31, s019 s340caca9 carry SAME for the same pattern (before selfcheck5); left as labelled, named in the Task 7 report.
+selfcheck8 (s059,s060,s063 — incomplete five, 140 rows; s063 has 20 rows): neg 93/140 (0.664).
+  s059, s060, s063 labelled 18.12.2026 (Task 7); s059 labelled with the torn-dependent rule of the selfcheck7 addendum.
+  all 93 negatives reread by notes; every MARKED carries an М-reason or a stated equivalent; 3 doubtful reread with texts (sb043e6c4, rs9a4e342, s0c07a757); 10 random OK (seed 8) reread with texts, all OK.
+  corrections 0.
+  kept: s060 sb043e6c4 grammar MARKED + meaning CHANGED and rs9a4e342 grammar OK + meaning CHANGED (the moved group re-attaches grammatically to the verb: «отнесено к другому событию», not a dangling dependent, so not BROKEN); s063 s0c07a757 meaning UNSURE («Оборотные кольца … имеют» readable both ways).
+  main session 2240 rows (38 packets): grammar OK 0.42 / MARKED 0.25 / BROKEN 0.33; subagents 1500: 0.35 / 0.32 / 0.33. Same gap as selfcheck7.
+  A1 labelling complete: 105 packet files = 105 batches, 6226 rows (5975 units + 251 repeats; checked again in Task 8).
