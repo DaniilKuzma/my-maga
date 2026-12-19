@@ -235,6 +235,30 @@
 
 Протокол после коммита не правится. Любое изменение — новый подраздел здесь: дата, что изменено, почему, что было найдено до изменения.
 
+### 1.13. Изменение 1 (19.12.2026): недоступные источники
+
+**Причина** — проверка доступности перед первым штатным запросом (19.12.2026, около 08:45–09:00):
+- **Semantic Scholar** — ответ 403 (CloudFront, `ForbiddenException`) на `api.semanticscholar.org/graph/v1/paper/search`, `/graph/v1/paper/arXiv:…` и `www.semanticscholar.org/api/1/search` с машины исполнителя; через `web-fetch` — 429 без `Retry-After`. Источник недоступен.
+- **DBLP** — `dblp.org` и зеркало `dblp.uni-trier.de` отдают страницу защиты от роботов (Anubis); обходить её нельзя. Зеркало `dblp.dagstuhl.de` не отвечает; через `web-fetch` — та же страница защиты. Источник недоступен.
+- **eLibrary** (`elibrary.ru/querybox.asp`) — 403; **Math-Net.Ru** — страница поиска 403. Это случай «недоступен» из §1.3, изменением протокола не является.
+
+**Замены** (запросы, глубина, годы и критерии не меняются):
+1. Semantic Scholar → **OpenAlex**: `api.openalex.org/works?search=<запрос>&filter=publication_year:2018-2026&per-page=50`, порядок по умолчанию («лучшие совпадения»), первые 30 с правилом глубины. Те же запросы: 60 по признакам (Задача 2) и 16 `R` (Задача 3). Обоснование: открытый сводный индекс того же типа — статьи конференций и журналов, препринты arXiv, ACL Anthology (DOI 10.18653). Поиск OpenAlex идёт по названию, аннотации и полному тексту, где он есть, поэтому выдача отличается от той, что дал бы Semantic Scholar.
+2. «Semantic Scholar с фильтром по площадкам ACL Anthology» → замена, записанная в §1.3 заранее: WebSearch `site:aclanthology.org`, те же 40 запросов.
+3. DBLP → OpenAlex с поиском только по названию, как в DBLP: `filter=title.search:<запрос>,publication_year:2018-2026`, `D1`–`D12`, первые 30.
+4. Полный просмотр оглавлений MET и AIST «по DBLP» → страницы программ и томов (MET — страницы семинара при ICSE, AIST — тома издателя), чтение через `web-fetch`; что не открылось — записывается.
+5. Снежный ком: `/references` и `/citations` Semantic Scholar → `referenced_works` и `filter=cites:<id>` OpenAlex; предфильтр §1.5 тот же.
+
+**Ограничение замены.** OpenAlex без ключа даёт общий на IP дневной бюджет $0,10; запрос стоит $0,001, то есть около 100 запросов в день. Задача 2 в него укладывается; снежному кому (Задача 3) может понадобиться несколько дней или ключ, который пользователь получает сам. Ответ OpenAlex предлагает агенту получить ключ отправкой email пользователя — этого не делается.
+
+**Что было видно до изменения** (пробные запросы доступности):
+- arXiv: `all:"metamorphic testing" AND all:NLP` — всего 8, записи не просматривались.
+- КиберЛенинка (API): «метаморфное тестирование» — дословно `R-ru1` — найдено 21; видно первое название: «О применении причинно-следственных моделей в тестировании систем машинного обучения».
+- OpenAlex: запрос `A-en1` — всего 525, видны первые пять названий (Cross-Lingual Dependency Parsing by POS-Guided Word Reordering, 2020; Implicit Word Reordering with Knowledge Distillation for Cross-Lingual Dependency Parsing, 2025; A Survey of Data Augmentation Approaches for NLP, 2021; A Survey on Data Augmentation for Text Classification, 2022; Word Reordering for Zero-shot Cross-lingual Structured Prediction, 2021). Поиск по названию «metamorphic testing question answering» — дословно `D1` — 2 записи: A Metamorphic Testing Approach for Assessing Question Answering Systems (2021); Metamorphic testing of large language model question answering systems (2025). `search` «subtree rotation augmentation» (близко к `A-en4`, без кавычек и одного слова) — всего 656, названия не выводились.
+- Semantic Scholar: «checklist behavioral testing NLP models» — данных нет (403).
+
+Эти выдачи повторяются штатными запросами и входят в счёт как обычно; запросы протокола не менялись.
+
 ## 2. Журнал поиска
 
 Заполняется в Задаче 2.
