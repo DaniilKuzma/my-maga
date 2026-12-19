@@ -1,0 +1,3182 @@
+{
+ "schema": "relabel_sensitivity_marked_ok",
+ "definitions": "research/method.md §24.20",
+ "independent": false,
+ "labellings": {
+  "strict_marked_ok": "labels_marked_ok.jsonl (A1, MARKED read as OK)",
+  "consensus_marked_ok": "labels_consensus_marked_ok.jsonl (A1 and A3, MARKED read as OK)",
+  "strict, consensus, old": "outputs/relabel/sensitivity.json"
+ },
+ "variant": {
+  "nir1_nir2": {
+   "schema": "relabel_sensitivity",
+   "definitions": "research/method.md §24.8, §24.15",
+   "independent": false,
+   "reproduction": {
+    "nir1_review_summary": true,
+    "nir2_mapping_of_old_labels": {
+     "main": 651,
+     "main_tests": 651,
+     "extension": 647,
+     "extension_tests": 647
+    },
+    "nir2_recorded_files": true
+   },
+   "labellings": {
+    "old": "the recorded files of the stages",
+    "strict": "labels_strict.jsonl (A1)",
+    "consensus": "labels_consensus.jsonl (A1 and A3)"
+   },
+   "views": {
+    "old": {
+     "nir1": {
+      "p_m": {
+       "sberquad": {
+        "M0": {
+         "n": 51,
+         "plausible": 0.8039,
+         "ci95": [
+          0.678,
+          0.9149
+         ],
+         "bounds": [
+          0.8039,
+          0.8235
+         ]
+        },
+        "M1": {
+         "n": 110,
+         "plausible": 0.8455,
+         "ci95": [
+          0.7686,
+          0.9121
+         ],
+         "bounds": [
+          0.8455,
+          0.8727
+         ]
+        },
+        "M2": {
+         "n": 134,
+         "plausible": 0.8358,
+         "ci95": [
+          0.7674,
+          0.9023
+         ],
+         "bounds": [
+          0.8358,
+          0.8731
+         ]
+        },
+        "M2+S": {
+         "n": 119,
+         "plausible": 0.8908,
+         "ci95": [
+          0.8269,
+          0.9483
+         ],
+         "bounds": [
+          0.8908,
+          0.9328
+         ]
+        },
+        "M2+L": {
+         "n": 150,
+         "plausible": 0.8067,
+         "ci95": [
+          0.7376,
+          0.8726
+         ],
+         "bounds": [
+          0.8067,
+          0.8667
+         ]
+        }
+       },
+       "xquad": {
+        "M0": {
+         "n": 61,
+         "plausible": 0.8852,
+         "ci95": [
+          0.807,
+          0.9565
+         ],
+         "bounds": [
+          0.8852,
+          0.918
+         ]
+        },
+        "M1": {
+         "n": 122,
+         "plausible": 0.8443,
+         "ci95": [
+          0.7655,
+          0.912
+         ],
+         "bounds": [
+          0.8443,
+          0.8934
+         ]
+        },
+        "M2": {
+         "n": 131,
+         "plausible": 0.8244,
+         "ci95": [
+          0.7424,
+          0.8986
+         ],
+         "bounds": [
+          0.8244,
+          0.8931
+         ]
+        },
+        "M2+S": {
+         "n": 123,
+         "plausible": 0.8374,
+         "ci95": [
+          0.75,
+          0.9138
+         ],
+         "bounds": [
+          0.8374,
+          0.9106
+         ]
+        },
+        "M2+L": {
+         "n": 150,
+         "plausible": 0.8333,
+         "ci95": [
+          0.7546,
+          0.906
+         ],
+         "bounds": [
+          0.8333,
+          0.9067
+         ]
+        }
+       }
+      },
+      "criteria": {
+       "К2 M0->M1": {
+        "sberquad": "confirmed",
+        "xquad": "insufficient data"
+       },
+       "К2 M1->M2": {
+        "sberquad": "insufficient data",
+        "xquad": "insufficient data"
+       },
+       "К4": {
+        "sberquad": "confirmed",
+        "xquad": "not shown"
+       },
+       "К5": {
+        "sberquad": "insufficient data",
+        "xquad": "insufficient data"
+       },
+       "К6": {
+        "M0": "confirmed",
+        "M2": "insufficient data"
+       }
+      },
+      "unchanged_by_labels": {
+       "К1": "confirmed",
+       "К3": {
+        "sberquad": "confirmed",
+        "xquad": "confirmed"
+       }
+      },
+      "differences": {
+       "sberquad": {
+        "gained M0->M1 - M0": {
+         "value": 0.0775,
+         "ci95": [
+          -0.0636,
+          0.2253
+         ]
+        },
+        "gained M1->M2 - M1": {
+         "value": -0.0538,
+         "ci95": [
+          -0.2772,
+          0.1667
+         ]
+        },
+        "M1 - M0": {
+         "value": 0.0416,
+         "ci95": [
+          -0.0336,
+          0.1212
+         ]
+        },
+        "M2 - M1": {
+         "value": -0.0097,
+         "ci95": [
+          -0.0539,
+          0.0279
+         ]
+        },
+        "M2 - M0": {
+         "value": 0.0319,
+         "ci95": [
+          -0.0564,
+          0.1239
+         ]
+        },
+        "stratum subtree - M2+S": {
+         "value": -0.3391,
+         "ci95": [
+          -0.5618,
+          -0.0952
+         ]
+        },
+        "stratum lexicon - M2": {
+         "value": -0.1313,
+         "ci95": [
+          -0.2972,
+          0.0287
+         ]
+        },
+        "M2+L - M2": {
+         "value": -0.0291,
+         "ci95": [
+          -0.0646,
+          -0.0017
+         ]
+        },
+        "M2 - controls DEFER": {
+         "value": 0.2358,
+         "ci95": [
+          0.0351,
+          0.4486
+         ]
+        },
+        "M2 - controls REJECT": {
+         "value": 0.7558,
+         "ci95": [
+          0.6093,
+          0.875
+         ]
+        }
+       },
+       "xquad": {
+        "gained M0->M1 - M0": {
+         "value": -0.0819,
+         "ci95": [
+          -0.2411,
+          0.0621
+         ]
+        },
+        "gained M1->M2 - M1": {
+         "value": -0.2887,
+         "ci95": [
+          -0.7134,
+          0.1417
+         ]
+        },
+        "M1 - M0": {
+         "value": -0.0409,
+         "ci95": [
+          -0.1241,
+          0.0309
+         ]
+        },
+        "M2 - M1": {
+         "value": -0.0199,
+         "ci95": [
+          -0.0538,
+          0.0059
+         ]
+        },
+        "M2 - M0": {
+         "value": -0.0608,
+         "ci95": [
+          -0.1494,
+          0.0167
+         ]
+        },
+        "stratum subtree - M2+S": {
+         "value": -0.1374,
+         "ci95": [
+          -0.4135,
+          0.1012
+         ]
+        },
+        "stratum lexicon - M2": {
+         "value": 0.0256,
+         "ci95": [
+          -0.1114,
+          0.1491
+         ]
+        },
+        "M2+L - M2": {
+         "value": 0.0089,
+         "ci95": [
+          -0.0102,
+          0.0296
+         ]
+        },
+        "M2 - controls DEFER": {
+         "value": 0.1844,
+         "ci95": [
+          -0.0139,
+          0.3924
+         ]
+        },
+        "M2 - controls REJECT": {
+         "value": 0.6244,
+         "ci95": [
+          0.4299,
+          0.793
+         ]
+        }
+       }
+      },
+      "transfer": {
+       "M0": {
+        "value": 0.0813,
+        "ci95": [
+         -0.0547,
+         0.2277
+        ]
+       },
+       "M1": {
+        "value": -0.0012,
+        "ci95": [
+         -0.1051,
+         0.1027
+        ]
+       },
+       "M2": {
+        "value": -0.0114,
+        "ci95": [
+         -0.118,
+         0.0912
+        ]
+       },
+       "M2+S": {
+        "value": -0.0534,
+        "ci95": [
+         -0.1588,
+         0.0473
+        ]
+       },
+       "M2+L": {
+        "value": 0.0266,
+        "ci95": [
+         -0.0775,
+         0.1282
+        ]
+       }
+      }
+     },
+     "nir2": {
+      "main": {
+       "false_alarm": {
+        "sberquad_val_eval": {
+         "S2": {
+          "false_alarm": 0.0625,
+          "false_alarm_upper": 0.1,
+          "reviewed": 80
+         },
+         "S3": {
+          "false_alarm": 0.0649,
+          "false_alarm_upper": 0.1039,
+          "reviewed": 77
+         },
+         "D": {
+          "false_alarm": 0.3625,
+          "false_alarm_upper": 0.375,
+          "reviewed": 80
+         },
+         "B": {
+          "false_alarm": 0.8314,
+          "false_alarm_upper": 0.8375,
+          "reviewed": 300
+         }
+        },
+        "xquad_ru": {
+         "S2": {
+          "false_alarm": 0.1591,
+          "false_alarm_upper": 0.2045,
+          "reviewed": 44
+         },
+         "S3": {
+          "false_alarm": 0.1628,
+          "false_alarm_upper": 0.2093,
+          "reviewed": 43
+         },
+         "D": {
+          "false_alarm": 0.2745,
+          "false_alarm_upper": 0.3922,
+          "reviewed": 51
+         },
+         "B": {
+          "false_alarm": 0.8374,
+          "false_alarm_upper": 0.8759,
+          "reviewed": 300
+         }
+        }
+       },
+       "B3": {
+        "sberquad_val_eval": {
+         "B - S2": {
+          "value": 0.7689,
+          "ci95": [
+           0.6753,
+           0.847
+          ]
+         },
+         "S2 - S3": {
+          "value": -0.0024,
+          "ci95": [
+           -0.0085,
+           0.0
+          ]
+         },
+         "allow_vs_B": "подтверждено",
+         "guards": "не подтверждено",
+         "S3_recommended": false
+        },
+        "xquad_ru": {
+         "B - S2": {
+          "value": 0.6783,
+          "ci95": [
+           0.5143,
+           0.8271
+          ]
+         },
+         "S2 - S3": {
+          "value": -0.0037,
+          "ci95": [
+           -0.0165,
+           0.0
+          ]
+         },
+         "allow_vs_B": "подтверждено",
+         "guards": "не подтверждено",
+         "S3_recommended": false
+        },
+        "verdict": {
+         "allow_vs_B": "подтверждено",
+         "guards": "не подтверждено"
+        }
+       },
+       "B5": {
+        "sberquad_val_eval": {
+         "D - S2": {
+          "value": 0.3,
+          "ci95": [
+           0.1328,
+           0.4566
+          ]
+         },
+         "verdict": "подтверждено"
+        },
+        "xquad_ru": {
+         "D - S2": {
+          "value": 0.1154,
+          "ci95": [
+           -0.1057,
+           0.3322
+          ]
+         },
+         "verdict": "данных недостаточно"
+        },
+        "verdict": "подтверждено"
+       }
+      },
+      "extension": {
+       "false_alarm": {
+        "sberquad_train_free": {
+         "S2": {
+          "false_alarm": 0.0864,
+          "false_alarm_upper": 0.0971,
+          "reviewed": 160
+         },
+         "D": {
+          "false_alarm": 0.2038,
+          "false_alarm_upper": 0.2897,
+          "reviewed": 160
+         },
+         "B": {
+          "false_alarm": 0.8264,
+          "false_alarm_upper": 0.8388,
+          "reviewed": 160
+         }
+        }
+       },
+       "B3": {
+        "B - S2": {
+         "value": 0.74,
+         "ci95": [
+          0.6663,
+          0.8102
+         ]
+        },
+        "verdict": "подтверждено"
+       },
+       "B5": {
+        "D - S2": {
+         "value": 0.1174,
+         "ci95": [
+          0.0365,
+          0.2021
+         ]
+        },
+        "verdict": "подтверждено"
+       }
+      }
+     },
+     "nir2_labels": {
+      "main": {
+       "ambiguous": 14,
+       "model_error": 185,
+       "source_defect": 2,
+       "transformation_defect": 450
+      },
+      "extension": {
+       "ambiguous": 25,
+       "model_error": 325,
+       "source_defect": 2,
+       "transformation_defect": 295
+      }
+     }
+    },
+    "strict": {
+     "nir1": {
+      "p_m": {
+       "sberquad": {
+        "M0": {
+         "n": 51,
+         "plausible": 0.8039,
+         "ci95": [
+          0.6774,
+          0.9167
+         ],
+         "bounds": [
+          0.8039,
+          0.8039
+         ]
+        },
+        "M1": {
+         "n": 110,
+         "plausible": 0.8182,
+         "ci95": [
+          0.7368,
+          0.89
+         ],
+         "bounds": [
+          0.8182,
+          0.8455
+         ]
+        },
+        "M2": {
+         "n": 134,
+         "plausible": 0.8134,
+         "ci95": [
+          0.7415,
+          0.885
+         ],
+         "bounds": [
+          0.8134,
+          0.8507
+         ]
+        },
+        "M2+S": {
+         "n": 119,
+         "plausible": 0.8655,
+         "ci95": [
+          0.7982,
+          0.9279
+         ],
+         "bounds": [
+          0.8655,
+          0.9076
+         ]
+        },
+        "M2+L": {
+         "n": 150,
+         "plausible": 0.8133,
+         "ci95": [
+          0.7451,
+          0.8805
+         ],
+         "bounds": [
+          0.8133,
+          0.8467
+         ]
+        }
+       },
+       "xquad": {
+        "M0": {
+         "n": 61,
+         "plausible": 0.8197,
+         "ci95": [
+          0.7183,
+          0.9155
+         ],
+         "bounds": [
+          0.8197,
+          0.8689
+         ]
+        },
+        "M1": {
+         "n": 122,
+         "plausible": 0.7869,
+         "ci95": [
+          0.7083,
+          0.8632
+         ],
+         "bounds": [
+          0.7869,
+          0.8361
+         ]
+        },
+        "M2": {
+         "n": 131,
+         "plausible": 0.771,
+         "ci95": [
+          0.6906,
+          0.8496
+         ],
+         "bounds": [
+          0.771,
+          0.8321
+         ]
+        },
+        "M2+S": {
+         "n": 123,
+         "plausible": 0.7805,
+         "ci95": [
+          0.6963,
+          0.8605
+         ],
+         "bounds": [
+          0.7805,
+          0.8374
+         ]
+        },
+        "M2+L": {
+         "n": 150,
+         "plausible": 0.7867,
+         "ci95": [
+          0.7152,
+          0.8581
+         ],
+         "bounds": [
+          0.7867,
+          0.8467
+         ]
+        }
+       }
+      },
+      "criteria": {
+       "К2 M0->M1": {
+        "sberquad": "insufficient data",
+        "xquad": "insufficient data"
+       },
+       "К2 M1->M2": {
+        "sberquad": "insufficient data",
+        "xquad": "insufficient data"
+       },
+       "К4": {
+        "sberquad": "confirmed",
+        "xquad": "not shown"
+       },
+       "К5": {
+        "sberquad": "insufficient data",
+        "xquad": "confirmed"
+       },
+       "К6": {
+        "M0": "insufficient data",
+        "M2": "insufficient data"
+       }
+      },
+      "unchanged_by_labels": {
+       "К1": "confirmed",
+       "К3": {
+        "sberquad": "confirmed",
+        "xquad": "confirmed"
+       }
+      },
+      "differences": {
+       "sberquad": {
+        "gained M0->M1 - M0": {
+         "value": 0.0266,
+         "ci95": [
+          -0.1154,
+          0.1753
+         ]
+        },
+        "gained M1->M2 - M1": {
+         "value": -0.0265,
+         "ci95": [
+          -0.2397,
+          0.1883
+         ]
+        },
+        "M1 - M0": {
+         "value": 0.0143,
+         "ci95": [
+          -0.0629,
+          0.0917
+         ]
+        },
+        "M2 - M1": {
+         "value": -0.0048,
+         "ci95": [
+          -0.0467,
+          0.0316
+         ]
+        },
+        "M2 - M0": {
+         "value": 0.0095,
+         "ci95": [
+          -0.0795,
+          0.101
+         ]
+        },
+        "stratum subtree - M2+S": {
+         "value": -0.3483,
+         "ci95": [
+          -0.5751,
+          -0.1043
+         ]
+        },
+        "stratum lexicon - M2": {
+         "value": 0.0048,
+         "ci95": [
+          -0.1698,
+          0.1648
+         ]
+        },
+        "M2+L - M2": {
+         "value": -0.0001,
+         "ci95": [
+          -0.0241,
+          0.0194
+         ]
+        },
+        "M2 - controls DEFER": {
+         "value": 0.0934,
+         "ci95": [
+          -0.0881,
+          0.2962
+         ]
+        },
+        "M2 - controls REJECT": {
+         "value": 0.6934,
+         "ci95": [
+          0.5359,
+          0.8288
+         ]
+        }
+       },
+       "xquad": {
+        "gained M0->M1 - M0": {
+         "value": -0.0656,
+         "ci95": [
+          -0.2299,
+          0.09
+         ]
+        },
+        "gained M1->M2 - M1": {
+         "value": -0.2313,
+         "ci95": [
+          -0.6536,
+          0.2035
+         ]
+        },
+        "M1 - M0": {
+         "value": -0.0328,
+         "ci95": [
+          -0.1169,
+          0.0442
+         ]
+        },
+        "M2 - M1": {
+         "value": -0.0159,
+         "ci95": [
+          -0.0492,
+          0.0092
+         ]
+        },
+        "M2 - M0": {
+         "value": -0.0487,
+         "ci95": [
+          -0.1389,
+          0.0354
+         ]
+        },
+        "stratum subtree - M2+S": {
+         "value": -0.1805,
+         "ci95": [
+          -0.4232,
+          0.0341
+         ]
+        },
+        "stratum lexicon - M2": {
+         "value": 0.104,
+         "ci95": [
+          -0.0182,
+          0.2219
+         ]
+        },
+        "M2+L - M2": {
+         "value": 0.0157,
+         "ci95": [
+          -0.0081,
+          0.04
+         ]
+        },
+        "M2 - controls DEFER": {
+         "value": 0.011,
+         "ci95": [
+          -0.1676,
+          0.2125
+         ]
+        },
+        "M2 - controls REJECT": {
+         "value": 0.691,
+         "ci95": [
+          0.5464,
+          0.8141
+         ]
+        }
+       }
+      },
+      "transfer": {
+       "M0": {
+        "value": 0.0158,
+        "ci95": [
+         -0.1373,
+         0.1774
+        ]
+       },
+       "M1": {
+        "value": -0.0313,
+        "ci95": [
+         -0.1394,
+         0.0801
+        ]
+       },
+       "M2": {
+        "value": -0.0424,
+        "ci95": [
+         -0.1502,
+         0.0646
+        ]
+       },
+       "M2+S": {
+        "value": -0.085,
+        "ci95": [
+         -0.1893,
+         0.0191
+        ]
+       },
+       "M2+L": {
+        "value": -0.0266,
+        "ci95": [
+         -0.1246,
+         0.0706
+        ]
+       }
+      }
+     },
+     "nir2": {
+      "main": {
+       "false_alarm": {
+        "sberquad_val_eval": {
+         "S2": {
+          "false_alarm": 0.1,
+          "false_alarm_upper": 0.1,
+          "reviewed": 80
+         },
+         "S3": {
+          "false_alarm": 0.1039,
+          "false_alarm_upper": 0.1039,
+          "reviewed": 77
+         },
+         "D": {
+          "false_alarm": 0.35,
+          "false_alarm_upper": 0.375,
+          "reviewed": 80
+         },
+         "B": {
+          "false_alarm": 0.8132,
+          "false_alarm_upper": 0.8158,
+          "reviewed": 300
+         }
+        },
+        "xquad_ru": {
+         "S2": {
+          "false_alarm": 0.2273,
+          "false_alarm_upper": 0.2727,
+          "reviewed": 44
+         },
+         "S3": {
+          "false_alarm": 0.2326,
+          "false_alarm_upper": 0.2558,
+          "reviewed": 43
+         },
+         "D": {
+          "false_alarm": 0.3137,
+          "false_alarm_upper": 0.4118,
+          "reviewed": 51
+         },
+         "B": {
+          "false_alarm": 0.8646,
+          "false_alarm_upper": 0.8774,
+          "reviewed": 300
+         }
+        }
+       },
+       "B3": {
+        "sberquad_val_eval": {
+         "B - S2": {
+          "value": 0.7132,
+          "ci95": [
+           0.6007,
+           0.8127
+          ]
+         },
+         "S2 - S3": {
+          "value": -0.0039,
+          "ci95": [
+           -0.0124,
+           0.0
+          ]
+         },
+         "allow_vs_B": "подтверждено",
+         "guards": "не подтверждено",
+         "S3_recommended": false
+        },
+        "xquad_ru": {
+         "B - S2": {
+          "value": 0.6373,
+          "ci95": [
+           0.4282,
+           0.8227
+          ]
+         },
+         "S2 - S3": {
+          "value": -0.0053,
+          "ci95": [
+           -0.0218,
+           0.0
+          ]
+         },
+         "allow_vs_B": "подтверждено",
+         "guards": "не подтверждено",
+         "S3_recommended": false
+        },
+        "verdict": {
+         "allow_vs_B": "подтверждено",
+         "guards": "не подтверждено"
+        }
+       },
+       "B5": {
+        "sberquad_val_eval": {
+         "D - S2": {
+          "value": 0.25,
+          "ci95": [
+           0.0689,
+           0.4189
+          ]
+         },
+         "verdict": "подтверждено"
+        },
+        "xquad_ru": {
+         "D - S2": {
+          "value": 0.0864,
+          "ci95": [
+           -0.18,
+           0.3371
+          ]
+         },
+         "verdict": "данных недостаточно"
+        },
+        "verdict": "подтверждено"
+       }
+      },
+      "extension": {
+       "false_alarm": {
+        "sberquad_train_free": {
+         "S2": {
+          "false_alarm": 0.1147,
+          "false_alarm_upper": 0.1352,
+          "reviewed": 160
+         },
+         "D": {
+          "false_alarm": 0.261,
+          "false_alarm_upper": 0.283,
+          "reviewed": 160
+         },
+         "B": {
+          "false_alarm": 0.8186,
+          "false_alarm_upper": 0.8256,
+          "reviewed": 160
+         }
+        }
+       },
+       "B3": {
+        "B - S2": {
+         "value": 0.7039,
+         "ci95": [
+          0.6275,
+          0.7776
+         ]
+        },
+        "verdict": "подтверждено"
+       },
+       "B5": {
+        "D - S2": {
+         "value": 0.1463,
+         "ci95": [
+          0.0579,
+          0.2362
+         ]
+        },
+        "verdict": "подтверждено"
+       }
+      }
+     },
+     "nir2_labels": {
+      "main": {
+       "ambiguous": 8,
+       "model_error": 188,
+       "source_defect": 16,
+       "transformation_defect": 439
+      },
+      "extension": {
+       "ambiguous": 13,
+       "model_error": 319,
+       "source_defect": 11,
+       "transformation_defect": 304
+      }
+     }
+    },
+    "consensus": {
+     "nir1": {
+      "p_m": {
+       "sberquad": {
+        "M0": {
+         "n": 51,
+         "plausible": 0.7843,
+         "ci95": [
+          0.6538,
+          0.9
+         ],
+         "bounds": [
+          0.7843,
+          0.9608
+         ]
+        },
+        "M1": {
+         "n": 110,
+         "plausible": 0.7818,
+         "ci95": [
+          0.6937,
+          0.8614
+         ],
+         "bounds": [
+          0.7818,
+          0.9727
+         ]
+        },
+        "M2": {
+         "n": 134,
+         "plausible": 0.7836,
+         "ci95": [
+          0.7068,
+          0.8582
+         ],
+         "bounds": [
+          0.7836,
+          0.9776
+         ]
+        },
+        "M2+S": {
+         "n": 119,
+         "plausible": 0.8319,
+         "ci95": [
+          0.7563,
+          0.9018
+         ],
+         "bounds": [
+          0.8319,
+          0.9916
+         ]
+        },
+        "M2+L": {
+         "n": 150,
+         "plausible": 0.7667,
+         "ci95": [
+          0.6928,
+          0.8397
+         ],
+         "bounds": [
+          0.7667,
+          0.98
+         ]
+        }
+       },
+       "xquad": {
+        "M0": {
+         "n": 61,
+         "plausible": 0.7869,
+         "ci95": [
+          0.6786,
+          0.8889
+         ],
+         "bounds": [
+          0.7869,
+          0.9836
+         ]
+        },
+        "M1": {
+         "n": 122,
+         "plausible": 0.7705,
+         "ci95": [
+          0.6875,
+          0.8495
+         ],
+         "bounds": [
+          0.7705,
+          0.9754
+         ]
+        },
+        "M2": {
+         "n": 131,
+         "plausible": 0.7557,
+         "ci95": [
+          0.6715,
+          0.8376
+         ],
+         "bounds": [
+          0.7557,
+          0.9771
+         ]
+        },
+        "M2+S": {
+         "n": 123,
+         "plausible": 0.7642,
+         "ci95": [
+          0.6748,
+          0.8473
+         ],
+         "bounds": [
+          0.7642,
+          0.9756
+         ]
+        },
+        "M2+L": {
+         "n": 150,
+         "plausible": 0.7733,
+         "ci95": [
+          0.6993,
+          0.8462
+         ],
+         "bounds": [
+          0.7733,
+          0.98
+         ]
+        }
+       }
+      },
+      "criteria": {
+       "К2 M0->M1": {
+        "sberquad": "insufficient data",
+        "xquad": "insufficient data"
+       },
+       "К2 M1->M2": {
+        "sberquad": "insufficient data",
+        "xquad": "insufficient data"
+       },
+       "К4": {
+        "sberquad": "confirmed",
+        "xquad": "not shown"
+       },
+       "К5": {
+        "sberquad": "insufficient data",
+        "xquad": "confirmed"
+       },
+       "К6": {
+        "M0": "insufficient data",
+        "M2": "insufficient data"
+       }
+      },
+      "unchanged_by_labels": {
+       "К1": "confirmed",
+       "К3": {
+        "sberquad": "confirmed",
+        "xquad": "confirmed"
+       }
+      },
+      "differences": {
+       "sberquad": {
+        "gained M0->M1 - M0": {
+         "value": -0.0046,
+         "ci95": [
+          -0.161,
+          0.1535
+         ]
+        },
+        "gained M1->M2 - M1": {
+         "value": 0.0099,
+         "ci95": [
+          -0.2092,
+          0.2328
+         ]
+        },
+        "M1 - M0": {
+         "value": -0.0025,
+         "ci95": [
+          -0.0893,
+          0.0797
+         ]
+        },
+        "M2 - M1": {
+         "value": 0.0018,
+         "ci95": [
+          -0.0404,
+          0.0392
+         ]
+        },
+        "M2 - M0": {
+         "value": -0.0007,
+         "ci95": [
+          -0.0945,
+          0.093
+         ]
+        },
+        "stratum subtree - M2+S": {
+         "value": -0.3147,
+         "ci95": [
+          -0.5421,
+          -0.0672
+         ]
+        },
+        "stratum lexicon - M2": {
+         "value": -0.0791,
+         "ci95": [
+          -0.2676,
+          0.0972
+         ]
+        },
+        "M2+L - M2": {
+         "value": -0.0169,
+         "ci95": [
+          -0.0483,
+          0.0089
+         ]
+        },
+        "M2 - controls DEFER": {
+         "value": 0.1836,
+         "ci95": [
+          -0.0172,
+          0.3936
+         ]
+        },
+        "M2 - controls REJECT": {
+         "value": 0.7036,
+         "ci95": [
+          0.5639,
+          0.8217
+         ]
+        }
+       },
+       "xquad": {
+        "gained M0->M1 - M0": {
+         "value": -0.0328,
+         "ci95": [
+          -0.1923,
+          0.1223
+         ]
+        },
+        "gained M1->M2 - M1": {
+         "value": -0.2149,
+         "ci95": [
+          -0.639,
+          0.2224
+         ]
+        },
+        "M1 - M0": {
+         "value": -0.0164,
+         "ci95": [
+          -0.098,
+          0.0601
+         ]
+        },
+        "M2 - M1": {
+         "value": -0.0148,
+         "ci95": [
+          -0.048,
+          0.0103
+         ]
+        },
+        "M2 - M0": {
+         "value": -0.0312,
+         "ci95": [
+          -0.1185,
+          0.0523
+         ]
+        },
+        "stratum subtree - M2+S": {
+         "value": -0.1642,
+         "ci95": [
+          -0.4095,
+          0.0519
+         ]
+        },
+        "stratum lexicon - M2": {
+         "value": 0.0693,
+         "ci95": [
+          -0.0734,
+          0.2007
+         ]
+        },
+        "M2+L - M2": {
+         "value": 0.0176,
+         "ci95": [
+          -0.0068,
+          0.0433
+         ]
+        },
+        "M2 - controls DEFER": {
+         "value": 0.1957,
+         "ci95": [
+          -0.0123,
+          0.4068
+         ]
+        },
+        "M2 - controls REJECT": {
+         "value": 0.7157,
+         "ci95": [
+          0.592,
+          0.8189
+         ]
+        }
+       }
+      },
+      "transfer": {
+       "M0": {
+        "value": 0.0026,
+        "ci95": [
+         -0.1603,
+         0.1696
+        ]
+       },
+       "M1": {
+        "value": -0.0113,
+        "ci95": [
+         -0.1286,
+         0.1077
+        ]
+       },
+       "M2": {
+        "value": -0.0279,
+        "ci95": [
+         -0.142,
+         0.0832
+        ]
+       },
+       "M2+S": {
+        "value": -0.0677,
+        "ci95": [
+         -0.1814,
+         0.0448
+        ]
+       },
+       "M2+L": {
+        "value": 0.0066,
+        "ci95": [
+         -0.0985,
+         0.1107
+        ]
+       }
+      }
+     },
+     "nir2": {
+      "main": {
+       "false_alarm": {
+        "sberquad_val_eval": {
+         "S2": {
+          "false_alarm": 0.05,
+          "false_alarm_upper": 0.1375,
+          "reviewed": 80
+         },
+         "S3": {
+          "false_alarm": 0.0519,
+          "false_alarm_upper": 0.1429,
+          "reviewed": 77
+         },
+         "D": {
+          "false_alarm": 0.1125,
+          "false_alarm_upper": 0.475,
+          "reviewed": 80
+         },
+         "B": {
+          "false_alarm": 0.498,
+          "false_alarm_upper": 0.8407,
+          "reviewed": 300
+         }
+        },
+        "xquad_ru": {
+         "S2": {
+          "false_alarm": 0.0,
+          "false_alarm_upper": 0.2727,
+          "reviewed": 44
+         },
+         "S3": {
+          "false_alarm": 0.0,
+          "false_alarm_upper": 0.2558,
+          "reviewed": 43
+         },
+         "D": {
+          "false_alarm": 0.0588,
+          "false_alarm_upper": 0.4314,
+          "reviewed": 51
+         },
+         "B": {
+          "false_alarm": 0.4969,
+          "false_alarm_upper": 0.8881,
+          "reviewed": 300
+         }
+        }
+       },
+       "B3": {
+        "sberquad_val_eval": {
+         "B - S2": {
+          "value": 0.448,
+          "ci95": [
+           0.3488,
+           0.5368
+          ]
+         },
+         "S2 - S3": {
+          "value": -0.0019,
+          "ci95": [
+           -0.0074,
+           0.0
+          ]
+         },
+         "allow_vs_B": "подтверждено",
+         "guards": "не подтверждено",
+         "S3_recommended": false
+        },
+        "xquad_ru": {
+         "B - S2": {
+          "value": 0.4969,
+          "ci95": [
+           0.4191,
+           0.5728
+          ]
+         },
+         "S2 - S3": {
+          "value": 0.0,
+          "ci95": [
+           0.0,
+           0.0
+          ]
+         },
+         "allow_vs_B": "подтверждено",
+         "guards": "не подтверждено",
+         "S3_recommended": false
+        },
+        "verdict": {
+         "allow_vs_B": "подтверждено",
+         "guards": "не подтверждено"
+        }
+       },
+       "B5": {
+        "sberquad_val_eval": {
+         "D - S2": {
+          "value": 0.0625,
+          "ci95": [
+           -0.0605,
+           0.1912
+          ]
+         },
+         "verdict": "данных недостаточно"
+        },
+        "xquad_ru": {
+         "D - S2": {
+          "value": 0.0588,
+          "ci95": [
+           0.0,
+           0.1346
+          ]
+         },
+         "verdict": "данных недостаточно"
+        },
+        "verdict": "данных недостаточно"
+       }
+      },
+      "extension": {
+       "false_alarm": {
+        "sberquad_train_free": {
+         "S2": {
+          "false_alarm": 0.0205,
+          "false_alarm_upper": 0.168,
+          "reviewed": 160
+         },
+         "D": {
+          "false_alarm": 0.089,
+          "false_alarm_upper": 0.3821,
+          "reviewed": 160
+         },
+         "B": {
+          "false_alarm": 0.5023,
+          "false_alarm_upper": 0.8502,
+          "reviewed": 160
+         }
+        }
+       },
+       "B3": {
+        "B - S2": {
+         "value": 0.4818,
+         "ci95": [
+          0.3976,
+          0.5627
+         ]
+        },
+        "verdict": "подтверждено"
+       },
+       "B5": {
+        "D - S2": {
+         "value": 0.0685,
+         "ci95": [
+          0.0145,
+          0.1298
+         ]
+        },
+        "verdict": "подтверждено"
+       }
+      }
+     },
+     "nir2_labels": {
+      "main": {
+       "ambiguous": 219,
+       "model_error": 175,
+       "source_defect": 2,
+       "transformation_defect": 255
+      },
+      "extension": {
+       "ambiguous": 193,
+       "model_error": 286,
+       "source_defect": 6,
+       "transformation_defect": 162
+      }
+     }
+    }
+   },
+   "table": [
+    {
+     "conclusion": "НИР-1 К2 M0->M1 (sberquad)",
+     "old": "confirmed",
+     "strict": "insufficient data",
+     "consensus": "insufficient data",
+     "holds": "нет"
+    },
+    {
+     "conclusion": "НИР-1 К2 M0->M1 (xquad)",
+     "old": "insufficient data",
+     "strict": "insufficient data",
+     "consensus": "insufficient data",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-1 К2 M1->M2 (sberquad)",
+     "old": "insufficient data",
+     "strict": "insufficient data",
+     "consensus": "insufficient data",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-1 К2 M1->M2 (xquad)",
+     "old": "insufficient data",
+     "strict": "insufficient data",
+     "consensus": "insufficient data",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-1 К4 (sberquad)",
+     "old": "confirmed",
+     "strict": "confirmed",
+     "consensus": "confirmed",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-1 К4 (xquad)",
+     "old": "not shown",
+     "strict": "not shown",
+     "consensus": "not shown",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-1 К5 (sberquad)",
+     "old": "insufficient data",
+     "strict": "insufficient data",
+     "consensus": "insufficient data",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-1 К5 (xquad)",
+     "old": "insufficient data",
+     "strict": "confirmed",
+     "consensus": "confirmed",
+     "holds": "нет"
+    },
+    {
+     "conclusion": "НИР-1 К6 (M0)",
+     "old": "confirmed",
+     "strict": "insufficient data",
+     "consensus": "insufficient data",
+     "holds": "нет"
+    },
+    {
+     "conclusion": "НИР-1 К6 (M2)",
+     "old": "insufficient data",
+     "strict": "insufficient data",
+     "consensus": "insufficient data",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-2 В3 ALLOW против B (sberquad_val_eval)",
+     "old": "подтверждено",
+     "strict": "подтверждено",
+     "consensus": "подтверждено",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-2 В3 стражи привязки (sberquad_val_eval)",
+     "old": "не подтверждено",
+     "strict": "не подтверждено",
+     "consensus": "не подтверждено",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-2 рекомендация S3 (sberquad_val_eval)",
+     "old": false,
+     "strict": false,
+     "consensus": false,
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-2 В5 (sberquad_val_eval)",
+     "old": "подтверждено",
+     "strict": "подтверждено",
+     "consensus": "данных недостаточно",
+     "holds": "только строгая"
+    },
+    {
+     "conclusion": "НИР-2 В3 ALLOW против B (xquad_ru)",
+     "old": "подтверждено",
+     "strict": "подтверждено",
+     "consensus": "подтверждено",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-2 В3 стражи привязки (xquad_ru)",
+     "old": "не подтверждено",
+     "strict": "не подтверждено",
+     "consensus": "не подтверждено",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-2 рекомендация S3 (xquad_ru)",
+     "old": false,
+     "strict": false,
+     "consensus": false,
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-2 В5 (xquad_ru)",
+     "old": "данных недостаточно",
+     "strict": "данных недостаточно",
+     "consensus": "данных недостаточно",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-2 дополнение В3 (E)",
+     "old": "подтверждено",
+     "strict": "подтверждено",
+     "consensus": "подтверждено",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-2 дополнение В5 (E)",
+     "old": "подтверждено",
+     "strict": "подтверждено",
+     "consensus": "подтверждено",
+     "holds": "да"
+    }
+   ]
+  },
+  "rest": {
+   "definitions": "research/method.md §24.16",
+   "independent": false,
+   "reproduction": {
+    "nir3_priors_rebuilt": true,
+    "nir3_summary": true,
+    "nir3_reading": true,
+    "nir3_confirmed_chains": true,
+    "nir3_confirmed_numbers": true,
+    "acceptance": true,
+    "guards": true,
+    "verb_final": true,
+    "ner": true,
+    "eval eval-sberquad-pbase": true,
+    "eval eval-sberquad-pstrict": true,
+    "eval eval-xquad-pbase": true,
+    "eval eval-xquad-pstrict": true
+   },
+   "views": {
+    "old": {
+     "nir3": {
+      "labels": {
+       "sound": 517,
+       "defective_move": 222,
+       "ambiguous": 9
+      },
+      "sound": 517,
+      "estimated_sound": 1497.7,
+      "false_alarm_share": [
+       0.2508,
+       0.2626
+      ],
+      "false_alarms_per_100_questions": {
+       "lower": 3.452,
+       "upper": 3.614,
+       "states": 748
+      },
+      "c3": {
+       "length >= 2 - length 1": {
+        "a": 0.1185,
+        "b": 0.318,
+        "difference": {
+         "value": 0.1995,
+         "ci95": [
+          0.1174,
+          0.2887
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "P-strict - P-base": {
+        "a": 0.1156,
+        "b": 0.072,
+        "difference": {
+         "value": -0.0436,
+         "ci95": [
+          -0.0788,
+          -0.0144
+         ]
+        },
+        "verdict": "below_0"
+       },
+       "P-wide - P-base": {
+        "a": 0.1156,
+        "b": 0.227,
+        "difference": {
+         "value": 0.1114,
+         "ci95": [
+          0.0636,
+          0.1604
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "DEFER step - no DEFER step (P-wide)": {
+        "a": 0.1165,
+        "b": 0.2927,
+        "difference": {
+         "value": 0.1761,
+         "ci95": [
+          0.0988,
+          0.254
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "R2 - R1": {
+        "a": 0.1357,
+        "b": 0.2028,
+        "difference": {
+         "value": 0.0671,
+         "ci95": [
+          0.0435,
+          0.0945
+         ]
+        },
+        "verdict": "above_0"
+       }
+      },
+      "c3_main": "above_0",
+      "c4": {
+       "interaction_chains_reviewed": 442,
+       "interaction_fully_checked_sound": 170,
+       "verdict": "confirmed"
+      }
+     },
+     "acceptance": {
+      "detectors": {
+       "predicate_attachment": {
+        "p1": 0.2333,
+        "p0": 0.0333,
+        "difference": 0.2,
+        "interval": [
+         0.0869,
+         0.3172
+        ],
+        "accepted": false
+       },
+       "group_integrity": {
+        "p1": 0.3846,
+        "p0": 0.0167,
+        "difference": 0.3679,
+        "interval": [
+         0.1774,
+         0.5625
+        ],
+        "accepted": false
+       },
+       "coordination": {
+        "p1": 0.15,
+        "p0": 0.05,
+        "difference": 0.1,
+        "interval": [
+         -0.0057,
+         0.2121
+        ],
+        "accepted": false
+       }
+      },
+      "default_profile": "P-strict"
+     },
+     "guards": {
+      "all": {
+       "items": 120,
+       "defective": 51,
+       "share": 0.425,
+       "wilson95": [
+        0.3402,
+        0.5144
+       ]
+      },
+      "by_guard": {
+       "focus": {
+        "items": 80,
+        "defective": 38,
+        "share": 0.475
+       },
+       "boundaries": {
+        "items": 40,
+        "defective": 13,
+        "share": 0.325
+       }
+      }
+     },
+     "eval_packets": {
+      "eval-sberquad-pbase": {
+       "observations": 22,
+       "lower": {
+        "value": 0.2273,
+        "ci95": [
+         0.08,
+         0.4286
+        ]
+       },
+       "upper": {
+        "value": 0.2273,
+        "ci95": [
+         0.08,
+         0.4286
+        ]
+       }
+      },
+      "eval-sberquad-pstrict": {
+       "observations": 16,
+       "lower": {
+        "value": 0.125,
+        "ci95": [
+         0.0,
+         0.3125
+        ],
+        "low_data": true
+       },
+       "upper": {
+        "value": 0.125,
+        "ci95": [
+         0.0,
+         0.3125
+        ],
+        "low_data": true
+       }
+      },
+      "eval-xquad-pbase": {
+       "observations": 22,
+       "lower": {
+        "value": 0.2273,
+        "ci95": [
+         0.0,
+         0.4783
+        ]
+       },
+       "upper": {
+        "value": 0.2273,
+        "ci95": [
+         0.0,
+         0.4783
+        ]
+       }
+      },
+      "eval-xquad-pstrict": {
+       "observations": 17,
+       "lower": {
+        "value": 0.1765,
+        "ci95": [
+         0.0,
+         0.4211
+        ],
+        "low_data": true
+       },
+       "upper": {
+        "value": 0.1765,
+        "ci95": [
+         0.0,
+         0.4211
+        ],
+        "low_data": true
+       }
+      }
+     },
+     "verb_final": {
+      "flagged_allowed": 67,
+      "unfit_among_flagged_allowed": 61,
+      "share": 0.91,
+      "accepted": true
+     },
+     "ner": {
+      "h2": "shown",
+      "B - ALLOW": {
+       "false": {
+        "value": 0.6251,
+        "ci95": [
+         0.5018,
+         0.7292
+        ]
+       },
+       "upper": {
+        "value": 0.6361,
+        "ci95": [
+         0.5124,
+         0.7413
+        ]
+       },
+       "reading": "shown"
+      },
+      "false_alarm_by_tests": {
+       "ALLOW": {
+        "value": 0.1133,
+        "ci95": [
+         0.0298,
+         0.2286
+        ]
+       },
+       "B": {
+        "value": 0.7384,
+        "ci95": [
+         0.6269,
+         0.8338
+        ]
+       }
+      },
+      "labels": {
+       "ambiguous": 4,
+       "defective": 61,
+       "sound": 74
+      }
+     }
+    },
+    "strict": {
+     "nir3": {
+      "labels": {
+       "sound": 479,
+       "ambiguous": 39,
+       "defective_move": 222,
+       "source_defect": 8
+      },
+      "sound": 479,
+      "estimated_sound": 1391.2,
+      "false_alarm_share": [
+       0.2602,
+       0.315
+      ],
+      "false_alarms_per_100_questions": {
+       "lower": 3.582,
+       "upper": 4.336,
+       "states": 748
+      },
+      "c3": {
+       "length >= 2 - length 1": {
+        "a": 0.1582,
+        "b": 0.3008,
+        "difference": {
+         "value": 0.1426,
+         "ci95": [
+          0.0578,
+          0.231
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "P-strict - P-base": {
+        "a": 0.1443,
+        "b": 0.1097,
+        "difference": {
+         "value": -0.0346,
+         "ci95": [
+          -0.0694,
+          -0.006
+         ]
+        },
+        "verdict": "below_0"
+       },
+       "P-wide - P-base": {
+        "a": 0.1443,
+        "b": 0.2451,
+        "difference": {
+         "value": 0.1009,
+         "ci95": [
+          0.0499,
+          0.153
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "DEFER step - no DEFER step (P-wide)": {
+        "a": 0.1439,
+        "b": 0.3053,
+        "difference": {
+         "value": 0.1615,
+         "ci95": [
+          0.0775,
+          0.2444
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "R2 - R1": {
+        "a": 0.1694,
+        "b": 0.2193,
+        "difference": {
+         "value": 0.0498,
+         "ci95": [
+          0.0274,
+          0.0758
+         ]
+        },
+        "verdict": "above_0"
+       }
+      },
+      "c3_main": "above_0",
+      "c4": {
+       "interaction_chains_reviewed": 442,
+       "interaction_fully_checked_sound": 152,
+       "verdict": "confirmed"
+      }
+     },
+     "acceptance": {
+      "detectors": {
+       "predicate_attachment": {
+        "p1": 0.1,
+        "p0": 0.0667,
+        "difference": 0.0333,
+        "interval": [
+         -0.0648,
+         0.1333
+        ],
+        "accepted": false
+       },
+       "group_integrity": {
+        "p1": 0.3846,
+        "p0": 0.05,
+        "difference": 0.3346,
+        "interval": [
+         0.14,
+         0.5335
+        ],
+        "accepted": false
+       },
+       "coordination": {
+        "p1": 0.1167,
+        "p0": 0.0833,
+        "difference": 0.0334,
+        "interval": [
+         -0.074,
+         0.1447
+        ],
+        "accepted": false
+       }
+      },
+      "default_profile": "P-strict"
+     },
+     "guards": {
+      "all": {
+       "items": 120,
+       "defective": 40,
+       "share": 0.3333,
+       "wilson95": [
+        0.2553,
+        0.4217
+       ]
+      },
+      "by_guard": {
+       "focus": {
+        "items": 80,
+        "defective": 29,
+        "share": 0.3625
+       },
+       "boundaries": {
+        "items": 40,
+        "defective": 11,
+        "share": 0.275
+       }
+      }
+     },
+     "eval_packets": {
+      "eval-sberquad-pbase": {
+       "observations": 22,
+       "lower": {
+        "value": 0.2273,
+        "ci95": [
+         0.08,
+         0.4286
+        ]
+       },
+       "upper": {
+        "value": 0.2273,
+        "ci95": [
+         0.08,
+         0.4286
+        ]
+       }
+      },
+      "eval-sberquad-pstrict": {
+       "observations": 16,
+       "lower": {
+        "value": 0.125,
+        "ci95": [
+         0.0,
+         0.3125
+        ],
+        "low_data": true
+       },
+       "upper": {
+        "value": 0.125,
+        "ci95": [
+         0.0,
+         0.3125
+        ],
+        "low_data": true
+       }
+      },
+      "eval-xquad-pbase": {
+       "observations": 22,
+       "lower": {
+        "value": 0.1818,
+        "ci95": [
+         0.0,
+         0.4002
+        ]
+       },
+       "upper": {
+        "value": 0.3182,
+        "ci95": [
+         0.0909,
+         0.5714
+        ]
+       }
+      },
+      "eval-xquad-pstrict": {
+       "observations": 17,
+       "lower": {
+        "value": 0.2353,
+        "ci95": [
+         0.0,
+         0.5
+        ],
+        "low_data": true
+       },
+       "upper": {
+        "value": 0.2941,
+        "ci95": [
+         0.0625,
+         0.5333
+        ],
+        "low_data": true
+       }
+      }
+     },
+     "verb_final": {
+      "flagged_allowed": 67,
+      "unfit_among_flagged_allowed": 15,
+      "share": 0.224,
+      "accepted": false
+     },
+     "ner": {
+      "h2": "shown",
+      "B - ALLOW": {
+       "false": {
+        "value": 0.6124,
+        "ci95": [
+         0.4877,
+         0.7234
+        ]
+       },
+       "upper": {
+        "value": 0.5614,
+        "ci95": [
+         0.4312,
+         0.6855
+        ]
+       },
+       "reading": "shown"
+      },
+      "false_alarm_by_tests": {
+       "ALLOW": {
+        "value": 0.1283,
+        "ci95": [
+         0.0379,
+         0.2485
+        ]
+       },
+       "B": {
+        "value": 0.7407,
+        "ci95": [
+         0.6215,
+         0.8395
+        ]
+       }
+      },
+      "labels": {
+       "ambiguous": 2,
+       "defective": 61,
+       "sound": 76
+      }
+     }
+    },
+    "consensus": {
+     "nir3": {
+      "labels": {
+       "sound": 436,
+       "ambiguous": 246,
+       "defective_move": 66
+      },
+      "sound": 436,
+      "estimated_sound": 1265.9,
+      "false_alarm_share": [
+       0.0645,
+       0.3767
+      ],
+      "false_alarms_per_100_questions": {
+       "lower": 0.887,
+       "upper": 5.185,
+       "states": 748
+      },
+      "c3": {
+       "length >= 2 - length 1": {
+        "a": 0.0181,
+        "b": 0.1018,
+        "difference": {
+         "value": 0.0837,
+         "ci95": [
+          0.0393,
+          0.1334
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "P-strict - P-base": {
+        "a": 0.0259,
+        "b": 0.0124,
+        "difference": {
+         "value": -0.0135,
+         "ci95": [
+          -0.0372,
+          0.0012
+         ]
+        },
+        "verdict": "contains_0"
+       },
+       "P-wide - P-base": {
+        "a": 0.0259,
+        "b": 0.0558,
+        "difference": {
+         "value": 0.0299,
+         "ci95": [
+          0.0061,
+          0.0549
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "DEFER step - no DEFER step (P-wide)": {
+        "a": 0.0223,
+        "b": 0.0756,
+        "difference": {
+         "value": 0.0533,
+         "ci95": [
+          0.0161,
+          0.0918
+         ]
+        },
+        "verdict": "above_0"
+       },
+       "R2 - R1": {
+        "a": 0.0257,
+        "b": 0.0531,
+        "difference": {
+         "value": 0.0274,
+         "ci95": [
+          0.0122,
+          0.0471
+         ]
+        },
+        "verdict": "above_0"
+       }
+      },
+      "c3_main": "above_0",
+      "c4": {
+       "interaction_chains_reviewed": 442,
+       "interaction_fully_checked_sound": 135,
+       "verdict": "confirmed"
+      }
+     },
+     "acceptance": {
+      "detectors": {
+       "predicate_attachment": {
+        "p1": 0.0,
+        "p0": 0.0,
+        "difference": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "accepted": false
+       },
+       "group_integrity": {
+        "p1": 0.0,
+        "p0": 0.0,
+        "difference": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "accepted": false
+       },
+       "coordination": {
+        "p1": 0.0333,
+        "p0": 0.0,
+        "difference": 0.0333,
+        "interval": [
+         0.0,
+         0.0862
+        ],
+        "accepted": false
+       }
+      },
+      "default_profile": "P-strict"
+     },
+     "guards": {
+      "all": {
+       "items": 120,
+       "defective": 17,
+       "share": 0.1417,
+       "wilson95": [
+        0.0904,
+        0.2152
+       ]
+      },
+      "by_guard": {
+       "focus": {
+        "items": 80,
+        "defective": 17,
+        "share": 0.2125
+       },
+       "boundaries": {
+        "items": 40,
+        "defective": 0,
+        "share": 0.0
+       }
+      }
+     },
+     "eval_packets": {
+      "eval-sberquad-pbase": {
+       "observations": 22,
+       "lower": {
+        "value": 0.0909,
+        "ci95": [
+         0.0,
+         0.2105
+        ]
+       },
+       "upper": {
+        "value": 0.2273,
+        "ci95": [
+         0.08,
+         0.4286
+        ]
+       }
+      },
+      "eval-sberquad-pstrict": {
+       "observations": 16,
+       "lower": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "low_data": true
+       },
+       "upper": {
+        "value": 0.125,
+        "ci95": [
+         0.0,
+         0.3125
+        ],
+        "low_data": true
+       }
+      },
+      "eval-xquad-pbase": {
+       "observations": 22,
+       "lower": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "upper": {
+        "value": 0.3636,
+        "ci95": [
+         0.1304,
+         0.625
+        ]
+       }
+      },
+      "eval-xquad-pstrict": {
+       "observations": 17,
+       "lower": {
+        "value": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "low_data": true
+       },
+       "upper": {
+        "value": 0.3529,
+        "ci95": [
+         0.1176,
+         0.6111
+        ],
+        "low_data": true
+       }
+      }
+     },
+     "verb_final": {
+      "flagged_allowed": 67,
+      "unfit_among_flagged_allowed": 23,
+      "share": 0.343,
+      "accepted": false
+     },
+     "ner": {
+      "h2": "shown",
+      "B - ALLOW": {
+       "false": {
+        "value": 0.3201,
+        "ci95": [
+         0.1492,
+         0.4807
+        ]
+       },
+       "upper": {
+        "value": 0.5669,
+        "ci95": [
+         0.4383,
+         0.6891
+        ]
+       },
+       "reading": "shown"
+      },
+      "false_alarm_by_tests": {
+       "ALLOW": {
+        "value": 0.0289,
+        "ci95": [
+         0.0,
+         0.101
+        ]
+       },
+       "B": {
+        "value": 0.349,
+        "ci95": [
+         0.1588,
+         0.5298
+        ]
+       }
+      },
+      "labels": {
+       "ambiguous": 44,
+       "defective": 21,
+       "sound": 74
+      }
+     }
+    }
+   },
+   "table": [
+    {
+     "conclusion": "НИР-3 Ц3 length >= 2 - length 1 (главное)",
+     "old": "above_0",
+     "strict": "above_0",
+     "consensus": "above_0",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-3 Ц3 P-strict - P-base",
+     "old": "below_0",
+     "strict": "below_0",
+     "consensus": "contains_0",
+     "holds": "только строгая"
+    },
+    {
+     "conclusion": "НИР-3 Ц3 P-wide - P-base",
+     "old": "above_0",
+     "strict": "above_0",
+     "consensus": "above_0",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-3 Ц3 DEFER step - no DEFER step (P-wide)",
+     "old": "above_0",
+     "strict": "above_0",
+     "consensus": "above_0",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-3 Ц3 R2 - R1",
+     "old": "above_0",
+     "strict": "above_0",
+     "consensus": "above_0",
+     "holds": "да"
+    },
+    {
+     "conclusion": "НИР-3 Ц4",
+     "old": "confirmed",
+     "strict": "confirmed",
+     "consensus": "confirmed",
+     "holds": "да"
+    },
+    {
+     "conclusion": "Семестр 4: приёмка детектора predicate_attachment",
+     "old": false,
+     "strict": false,
+     "consensus": false,
+     "holds": "да"
+    },
+    {
+     "conclusion": "Семестр 4: приёмка детектора group_integrity",
+     "old": false,
+     "strict": false,
+     "consensus": false,
+     "holds": "да"
+    },
+    {
+     "conclusion": "Семестр 4: приёмка детектора coordination",
+     "old": false,
+     "strict": false,
+     "consensus": false,
+     "holds": "да"
+    },
+    {
+     "conclusion": "Семестр 4: профиль по умолчанию",
+     "old": "P-strict",
+     "strict": "P-strict",
+     "consensus": "P-strict",
+     "holds": "да"
+    },
+    {
+     "conclusion": "Семестр 4: правило §23.4 verb_final",
+     "old": true,
+     "strict": false,
+     "consensus": false,
+     "holds": "нет"
+    },
+    {
+     "conclusion": "NER Н2",
+     "old": "shown",
+     "strict": "shown",
+     "consensus": "shown",
+     "holds": "да"
+    }
+   ]
+  },
+  "table_all": [
+   {
+    "conclusion": "НИР-1 К2 M0->M1 (sberquad)",
+    "old": "confirmed",
+    "strict": "insufficient data",
+    "consensus": "insufficient data",
+    "holds": "нет"
+   },
+   {
+    "conclusion": "НИР-1 К2 M0->M1 (xquad)",
+    "old": "insufficient data",
+    "strict": "insufficient data",
+    "consensus": "insufficient data",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-1 К2 M1->M2 (sberquad)",
+    "old": "insufficient data",
+    "strict": "insufficient data",
+    "consensus": "insufficient data",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-1 К2 M1->M2 (xquad)",
+    "old": "insufficient data",
+    "strict": "insufficient data",
+    "consensus": "insufficient data",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-1 К4 (sberquad)",
+    "old": "confirmed",
+    "strict": "confirmed",
+    "consensus": "confirmed",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-1 К4 (xquad)",
+    "old": "not shown",
+    "strict": "not shown",
+    "consensus": "not shown",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-1 К5 (sberquad)",
+    "old": "insufficient data",
+    "strict": "insufficient data",
+    "consensus": "insufficient data",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-1 К5 (xquad)",
+    "old": "insufficient data",
+    "strict": "confirmed",
+    "consensus": "confirmed",
+    "holds": "нет"
+   },
+   {
+    "conclusion": "НИР-1 К6 (M0)",
+    "old": "confirmed",
+    "strict": "insufficient data",
+    "consensus": "insufficient data",
+    "holds": "нет"
+   },
+   {
+    "conclusion": "НИР-1 К6 (M2)",
+    "old": "insufficient data",
+    "strict": "insufficient data",
+    "consensus": "insufficient data",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-2 В3 ALLOW против B (sberquad_val_eval)",
+    "old": "подтверждено",
+    "strict": "подтверждено",
+    "consensus": "подтверждено",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-2 В3 стражи привязки (sberquad_val_eval)",
+    "old": "не подтверждено",
+    "strict": "не подтверждено",
+    "consensus": "не подтверждено",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-2 рекомендация S3 (sberquad_val_eval)",
+    "old": false,
+    "strict": false,
+    "consensus": false,
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-2 В5 (sberquad_val_eval)",
+    "old": "подтверждено",
+    "strict": "подтверждено",
+    "consensus": "данных недостаточно",
+    "holds": "только строгая"
+   },
+   {
+    "conclusion": "НИР-2 В3 ALLOW против B (xquad_ru)",
+    "old": "подтверждено",
+    "strict": "подтверждено",
+    "consensus": "подтверждено",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-2 В3 стражи привязки (xquad_ru)",
+    "old": "не подтверждено",
+    "strict": "не подтверждено",
+    "consensus": "не подтверждено",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-2 рекомендация S3 (xquad_ru)",
+    "old": false,
+    "strict": false,
+    "consensus": false,
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-2 В5 (xquad_ru)",
+    "old": "данных недостаточно",
+    "strict": "данных недостаточно",
+    "consensus": "данных недостаточно",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-2 дополнение В3 (E)",
+    "old": "подтверждено",
+    "strict": "подтверждено",
+    "consensus": "подтверждено",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-2 дополнение В5 (E)",
+    "old": "подтверждено",
+    "strict": "подтверждено",
+    "consensus": "подтверждено",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-3 Ц3 length >= 2 - length 1 (главное)",
+    "old": "above_0",
+    "strict": "above_0",
+    "consensus": "above_0",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-3 Ц3 P-strict - P-base",
+    "old": "below_0",
+    "strict": "below_0",
+    "consensus": "contains_0",
+    "holds": "только строгая"
+   },
+   {
+    "conclusion": "НИР-3 Ц3 P-wide - P-base",
+    "old": "above_0",
+    "strict": "above_0",
+    "consensus": "above_0",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-3 Ц3 DEFER step - no DEFER step (P-wide)",
+    "old": "above_0",
+    "strict": "above_0",
+    "consensus": "above_0",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-3 Ц3 R2 - R1",
+    "old": "above_0",
+    "strict": "above_0",
+    "consensus": "above_0",
+    "holds": "да"
+   },
+   {
+    "conclusion": "НИР-3 Ц4",
+    "old": "confirmed",
+    "strict": "confirmed",
+    "consensus": "confirmed",
+    "holds": "да"
+   },
+   {
+    "conclusion": "Семестр 4: приёмка детектора predicate_attachment",
+    "old": false,
+    "strict": false,
+    "consensus": false,
+    "holds": "да"
+   },
+   {
+    "conclusion": "Семестр 4: приёмка детектора group_integrity",
+    "old": false,
+    "strict": false,
+    "consensus": false,
+    "holds": "да"
+   },
+   {
+    "conclusion": "Семестр 4: приёмка детектора coordination",
+    "old": false,
+    "strict": false,
+    "consensus": false,
+    "holds": "да"
+   },
+   {
+    "conclusion": "Семестр 4: профиль по умолчанию",
+    "old": "P-strict",
+    "strict": "P-strict",
+    "consensus": "P-strict",
+    "holds": "да"
+   },
+   {
+    "conclusion": "Семестр 4: правило §23.4 verb_final",
+    "old": true,
+    "strict": false,
+    "consensus": false,
+    "holds": "нет"
+   },
+   {
+    "conclusion": "NER Н2",
+    "old": "shown",
+    "strict": "shown",
+    "consensus": "shown",
+    "holds": "да"
+   }
+  ]
+ },
+ "table": [
+  {
+   "conclusion": "НИР-1 К2 M0->M1 (sberquad)",
+   "old": "confirmed",
+   "strict": "insufficient data",
+   "strict_marked_ok": "insufficient data",
+   "consensus": "insufficient data",
+   "consensus_marked_ok": "insufficient data",
+   "holds_marked_ok": "нет",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-1 К2 M0->M1 (xquad)",
+   "old": "insufficient data",
+   "strict": "refuted",
+   "strict_marked_ok": "insufficient data",
+   "consensus": "insufficient data",
+   "consensus_marked_ok": "insufficient data",
+   "holds_marked_ok": "да",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-1 К2 M1->M2 (sberquad)",
+   "old": "insufficient data",
+   "strict": "insufficient data",
+   "strict_marked_ok": "insufficient data",
+   "consensus": "insufficient data",
+   "consensus_marked_ok": "insufficient data",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-1 К2 M1->M2 (xquad)",
+   "old": "insufficient data",
+   "strict": "insufficient data",
+   "strict_marked_ok": "insufficient data",
+   "consensus": "insufficient data",
+   "consensus_marked_ok": "insufficient data",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-1 К4 (sberquad)",
+   "old": "confirmed",
+   "strict": "confirmed",
+   "strict_marked_ok": "confirmed",
+   "consensus": "confirmed",
+   "consensus_marked_ok": "confirmed",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-1 К4 (xquad)",
+   "old": "not shown",
+   "strict": "confirmed",
+   "strict_marked_ok": "not shown",
+   "consensus": "confirmed",
+   "consensus_marked_ok": "not shown",
+   "holds_marked_ok": "да",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-1 К5 (sberquad)",
+   "old": "insufficient data",
+   "strict": "insufficient data",
+   "strict_marked_ok": "insufficient data",
+   "consensus": "refuted",
+   "consensus_marked_ok": "insufficient data",
+   "holds_marked_ok": "да",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-1 К5 (xquad)",
+   "old": "insufficient data",
+   "strict": "insufficient data",
+   "strict_marked_ok": "confirmed",
+   "consensus": "insufficient data",
+   "consensus_marked_ok": "confirmed",
+   "holds_marked_ok": "нет",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-1 К6 (M0)",
+   "old": "confirmed",
+   "strict": "confirmed",
+   "strict_marked_ok": "insufficient data",
+   "consensus": "insufficient data",
+   "consensus_marked_ok": "insufficient data",
+   "holds_marked_ok": "нет",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-1 К6 (M2)",
+   "old": "insufficient data",
+   "strict": "confirmed",
+   "strict_marked_ok": "insufficient data",
+   "consensus": "confirmed",
+   "consensus_marked_ok": "insufficient data",
+   "holds_marked_ok": "да",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-2 В3 ALLOW против B (sberquad_val_eval)",
+   "old": "подтверждено",
+   "strict": "подтверждено",
+   "strict_marked_ok": "подтверждено",
+   "consensus": "подтверждено",
+   "consensus_marked_ok": "подтверждено",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-2 В3 стражи привязки (sberquad_val_eval)",
+   "old": "не подтверждено",
+   "strict": "не подтверждено",
+   "strict_marked_ok": "не подтверждено",
+   "consensus": "не подтверждено",
+   "consensus_marked_ok": "не подтверждено",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-2 рекомендация S3 (sberquad_val_eval)",
+   "old": false,
+   "strict": false,
+   "strict_marked_ok": false,
+   "consensus": false,
+   "consensus_marked_ok": false,
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-2 В5 (sberquad_val_eval)",
+   "old": "подтверждено",
+   "strict": "подтверждено",
+   "strict_marked_ok": "подтверждено",
+   "consensus": "подтверждено",
+   "consensus_marked_ok": "данных недостаточно",
+   "holds_marked_ok": "только строгая",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-2 В3 ALLOW против B (xquad_ru)",
+   "old": "подтверждено",
+   "strict": "подтверждено",
+   "strict_marked_ok": "подтверждено",
+   "consensus": "подтверждено",
+   "consensus_marked_ok": "подтверждено",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-2 В3 стражи привязки (xquad_ru)",
+   "old": "не подтверждено",
+   "strict": "не подтверждено",
+   "strict_marked_ok": "не подтверждено",
+   "consensus": "не подтверждено",
+   "consensus_marked_ok": "не подтверждено",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-2 рекомендация S3 (xquad_ru)",
+   "old": false,
+   "strict": false,
+   "strict_marked_ok": false,
+   "consensus": false,
+   "consensus_marked_ok": false,
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-2 В5 (xquad_ru)",
+   "old": "данных недостаточно",
+   "strict": "данных недостаточно",
+   "strict_marked_ok": "данных недостаточно",
+   "consensus": "подтверждено",
+   "consensus_marked_ok": "данных недостаточно",
+   "holds_marked_ok": "да",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-2 дополнение В3 (E)",
+   "old": "подтверждено",
+   "strict": "подтверждено",
+   "strict_marked_ok": "подтверждено",
+   "consensus": "подтверждено",
+   "consensus_marked_ok": "подтверждено",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-2 дополнение В5 (E)",
+   "old": "подтверждено",
+   "strict": "подтверждено",
+   "strict_marked_ok": "подтверждено",
+   "consensus": "подтверждено",
+   "consensus_marked_ok": "подтверждено",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-3 Ц3 length >= 2 - length 1 (главное)",
+   "old": "above_0",
+   "strict": "above_0",
+   "strict_marked_ok": "above_0",
+   "consensus": "above_0",
+   "consensus_marked_ok": "above_0",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-3 Ц3 P-strict - P-base",
+   "old": "below_0",
+   "strict": "below_0",
+   "strict_marked_ok": "below_0",
+   "consensus": "below_0",
+   "consensus_marked_ok": "contains_0",
+   "holds_marked_ok": "только строгая",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "НИР-3 Ц3 P-wide - P-base",
+   "old": "above_0",
+   "strict": "above_0",
+   "strict_marked_ok": "above_0",
+   "consensus": "above_0",
+   "consensus_marked_ok": "above_0",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-3 Ц3 DEFER step - no DEFER step (P-wide)",
+   "old": "above_0",
+   "strict": "above_0",
+   "strict_marked_ok": "above_0",
+   "consensus": "above_0",
+   "consensus_marked_ok": "above_0",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-3 Ц3 R2 - R1",
+   "old": "above_0",
+   "strict": "above_0",
+   "strict_marked_ok": "above_0",
+   "consensus": "above_0",
+   "consensus_marked_ok": "above_0",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "НИР-3 Ц4",
+   "old": "confirmed",
+   "strict": "confirmed",
+   "strict_marked_ok": "confirmed",
+   "consensus": "confirmed",
+   "consensus_marked_ok": "confirmed",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "Семестр 4: приёмка детектора predicate_attachment",
+   "old": false,
+   "strict": false,
+   "strict_marked_ok": false,
+   "consensus": false,
+   "consensus_marked_ok": false,
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "Семестр 4: приёмка детектора group_integrity",
+   "old": false,
+   "strict": false,
+   "strict_marked_ok": false,
+   "consensus": false,
+   "consensus_marked_ok": false,
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "Семестр 4: приёмка детектора coordination",
+   "old": false,
+   "strict": false,
+   "strict_marked_ok": false,
+   "consensus": false,
+   "consensus_marked_ok": false,
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "Семестр 4: профиль по умолчанию",
+   "old": "P-strict",
+   "strict": "P-strict",
+   "strict_marked_ok": "P-strict",
+   "consensus": "P-strict",
+   "consensus_marked_ok": "P-strict",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  },
+  {
+   "conclusion": "Семестр 4: правило §23.4 verb_final",
+   "old": true,
+   "strict": true,
+   "strict_marked_ok": false,
+   "consensus": true,
+   "consensus_marked_ok": false,
+   "holds_marked_ok": "нет",
+   "holds_all_four": false
+  },
+  {
+   "conclusion": "NER Н2",
+   "old": "shown",
+   "strict": "shown",
+   "strict_marked_ok": "shown",
+   "consensus": "shown",
+   "consensus_marked_ok": "shown",
+   "holds_marked_ok": "да",
+   "holds_all_four": true
+  }
+ ],
+ "holds": {
+  "нет": 4,
+  "да": 26,
+  "только строгая": 2
+ },
+ "holds_all_four": 21,
+ "conclusions": 32
+}
