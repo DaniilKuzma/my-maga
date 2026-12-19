@@ -268,6 +268,19 @@
 - полный просмотр оглавлений MET, «Диалога» и AIST выполняется в Задаче 3 вместе со снежным комом: это не запросы, а просмотр оглавлений, и протокол не привязывал его к задаче;
 - вспомогательные метки названий: записям WebSearch без названия (вместо него домен) название взято из arXiv API (по идентификатору) и из OpenAlex (по DOI `10.18653/v1/…` для ACL Anthology); шесть названий без DOI — со страниц ACL Anthology; остальные записи без названия решались по адресу и пересказу выдачи WebSearch.
 
+### 1.15. Изменение 3 (19.12.2026): техника снежного кома и просмотра оглавлений
+
+**Причина** — ограничения источников, выяснившиеся при выполнении Задачи 3. Запросы, глубина, годы, критерии и предфильтр §1.5 не менялись.
+
+1. **OpenAlex без ключа не отдаёт постраничный проход по `cursor`** (ответ 401). Первый прогон прямого кома с `cursor` прерван, его записи не использовались. Цитирующие работы и тома источников взяты обычной нумерацией страниц (`page=`, `per-page=200`) с тем же фильтром; выдача та же, все страницы получены (число записей равно `meta.count`). Запросы-фильтры OpenAlex стоят $0,0001, поиск — $0,001.
+2. **Списки литературы OpenAlex неполны** у части ключевых аналогов (TextFlint: 25 записей `referenced_works` против примерно 70 в списке литературы arXiv-версии). По §1.5 («если список неполон — список литературы из полного текста») для 12 из 14 аналогов — тех, у которых есть arXiv-версия, — список литературы извлечён из PDF (`pdftotext`) и механически сопоставлен со списком OpenAlex той же работы: запись полного текста считается совпавшей, если в ней содержатся первые 50 знаков нормализованного названия одной из её ссылок OpenAlex. Несовпавшие фрагменты просмотрены вручную. Разбиение PDF на записи несовершенно: часть фрагментов — несколько склеенных записей, они просмотрены целиком. У QAQA и QAAskeR arXiv-версии нет — только OpenAlex.
+3. **Полный просмотр оглавлений** (§1.3; §1.13, п. 4):
+   - MET — тома семинара как источник OpenAlex `S7407105350` (годы 2018, 2019, 2021–2023; для 2018 число записей сверено с оглавлением издателя — 9 = 9) и программа MET 2024 со страницы researchr через `web-fetch`. MET 2020 не получен: страницы researchr отдают 404, DBLP недоступен (§1.13). Выпусков MET 2025 и 2026 не найдено: на странице серии researchr последний — 2024, поиск WebSearch их не нашёл;
+   - «Диалог» — страницы сборников `dialogue-conf.org/digest/digest2018/` и `digest2019/` (сайт `dialog-21.ru` перенаправляет на `dialogue-conf.org`), для 2020–2023, 2025 и 2026 — тома как источник OpenAlex `S4363606022`. Сборника 2024 года нет ни в указателе `dialogue-conf.org/digest/`, ни по адресу `digest2024/` (404) — не просмотрен;
+   - AIST — страницы томов Springer отдают страницу защиты от роботов (её не обходили); вместо них — метаданные издателя в Crossref (`api.crossref.org/works?query.container-title=Analysis of Images, Social Networks and Texts`, главы книг 2018–2026). Найдено 12 томов (310 глав); вторая страница выдачи Crossref томов AIST не содержит.
+4. **«Труды ИСП РАН»** — WebSearch с ограничением доменом `ispras.ru` (параметр `allowed_domains`, как в §1.14).
+5. Для поиска страниц оглавлений MET и «Диалога» сделаны два навигационных запроса WebSearch; это не запросы протокола, их выдачи в счёт не входят.
+
 ## 2. Журнал поиска (Задача 2, 19.12.2026)
 
 Все запросы выполнены 19.12.2026 после коммитов протокола (`2db02e8`, 08:43) и изменения 1 (`13b7edf`, 08:49): OpenAlex — 08:50–08:53, КиберЛенинка — 08:53–08:54, arXiv — 08:54–08:59, WebSearch — 08:50–09:00 (по времени записи `websearch.tsv`). Выдачи — `outputs/novelty/search/` (`openalex/`, `openalex_title/`, `arxiv/`, `arxiv_recent/`, `cyberleninka/` — JSON на запрос; `websearch.tsv` — все ссылки WebSearch; `depth.json` — выдачи, расширенные правилом глубины). Решения отбора по названию — `title_screening.tsv` (ключ работы: DOI, arXiv, ACL или адрес; код К или Е1–Е6). Список кандидатов — `candidates.json`.
@@ -529,9 +542,298 @@
 - Записи WebSearch без названия (адрес вместо названия) решались по адресу и пересказу выдачи; у 6 кандидатов название не установлено (4 — неизвестные работы, 2 — копии статей Zeller с курса Columbia) — это проверяется в Задаче 3.
 - Ранжирование OpenAlex, КиберЛенинки и WebSearch непрозрачно; выдачи сохранены с датой и временем.
 
-## 3. Снежный ком, отечественные работы, отбор
+## 3. Снежный ком, отечественные работы, отбор (Задача 3, 19.12.2026)
 
-Заполняется в Задаче 3.
+Выполнено 19.12.2026 после коммита Задачи 2 (`12a0457`). Выдачи и решения — `outputs/novelty/search/`:
+- запросы `R-*` — `openalex/R-*.json`, `arxiv/`, `arxiv_recent/`, `cyberleninka/`, ссылки WebSearch — `websearch.tsv` (источники `web` и `web_ispras`);
+- снежный ком — `snowball/backward_openalex.json`, `snowball/backward_fulltext_unmatched.json`, `snowball/forward_openalex.json`, `snowball/forward_prefilter_passed.json`;
+- оглавления — `toc/` (MET, «Диалог», AIST);
+- решения отбора по названию — `task3_title_screening.tsv` (источник, ключ, код, пояснение, название); по аннотации — `abstract_screening.tsv` (все 223 кандидата); список кандидатов — `candidates.json` (номер `no` — как в §2.5 и §3.6).
+
+Изменения техники — §1.15. Аннотации не сохраняются (§1.3).
+
+### 3.1. Отечественный проход: запросы `R-*`
+
+В ячейке, как в §2.2: «всего найдено / просмотрено / отобрано по названию» (отобрано — записи, чья работа получила код К или уже стоит в списке кандидатов). eLibrary и Math-Net.Ru недоступны (§2.1). arXiv — то же строгое механическое правило §1.3, что в Задаче 2; пустая выдача у 7 из 8 запросов. Правило глубины сработало для OpenAlex `R-en1` и `R-en3` (просмотрено 50, `depth.json`).
+
+| Код | OpenAlex | arXiv | arXiv 2025–2026 | WebSearch | WebSearch, ispras.ru | КиберЛенинка |
+|---|---|---|---|---|---|---|
+| R-ru1 | 1 / 1 / 0 | — | — | 9 / 9 / 3 | 10 / 10 / 0 | 21 / 21 / 2 |
+| R-ru2 | 3068 / 30 / 0 | — | — | 9 / 9 / 1 | 10 / 10 / 1 | 1000 / 30 / 0 |
+| R-ru3 | 4 / 4 / 0 | — | — | 9 / 9 / 0 | 10 / 10 / 0 | 84 / 30 / 0 |
+| R-ru4 | 283 / 30 / 0 | — | — | 9 / 9 / 0 | 10 / 10 / 0 | 1000 / 30 / 0 |
+| R-ru5 | 9 / 9 / 0 | — | — | 9 / 9 / 3 | 10 / 10 / 2 | 891 / 30 / 0 |
+| R-ru6 | 24 / 24 / 0 | — | — | 9 / 9 / 1 | 10 / 10 / 2 | 129 / 30 / 2 |
+| R-ru7 | 31 / 30 / 0 | — | — | 9 / 9 / 0 | 10 / 10 / 1 | 149 / 30 / 0 |
+| R-ru8 | 21 / 21 / 0 | — | — | 9 / 9 / 2 | 10 / 10 / 0 | 5 / 5 / 0 |
+| R-en1 | 1298 / 50 / 1 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 5 | — | — |
+| R-en2 | 96 / 30 / 5 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 5 | — | — |
+| R-en3 | 997 / 50 / 10 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 4 | — | — |
+| R-en4 | 10365 / 30 / 1 | 6 / 6 / 2 | 2 / 2 / 1 | 10 / 10 / 0 | — | — |
+| R-en5 | 2606 / 30 / 1 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 3 | — | — |
+| R-en6 | 56 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 11 / 11 / 0 | — | — |
+| R-en7 | 1 / 1 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 18 / 18 / 5 | — | — |
+| R-en8 | 5414 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 5 | — | — |
+
+Итого: OpenAlex — 16 запросов, 400 записей; arXiv — 8 и 8 запросов, 6 и 2 записи; КиберЛенинка — 8 запросов, 206 записей; WebSearch — 16 запросов, 161 ссылка; WebSearch по `ispras.ru` — 8 запросов, 80 ссылок. Всего 855 записей.
+
+По 30 записям WebSearch (26 адресов) решить по адресу и пересказу выдачи было нельзя; их названия установлены по самим файлам (PDF — `pdftotext`, страницы — `citation_title` и `<title>`), для трёх работ Springer, отдающего страницу защиты от роботов, — по DOI через OpenAlex. Одна запись (КМУ ИТМО, файл 14958) ведёт на главную страницу конгресса — название не установлено, работа оставлена кандидатом (№ 135).
+
+### 3.2. Снежный ком
+
+Один уровень, 14 ключевых аналогов §1.5, источник — OpenAlex (§1.13, п. 5), дата — 19.12.2026.
+
+| Ключевой аналог | OpenAlex | Обратные: OpenAlex, записей / К | Обратные: фрагментов полного текста | Прямые: всего / после предфильтра / К |
+|---|---|---:|---:|---|
+| TextFlint (ACL 2021 demo; полный текст — arXiv 2103.11441) | W3174150157 | 25 (25 с названием) / 6 | 49 | 143 / 6 / 2 |
+| CheckList (ACL 2020) | W3023533951 | 26 (26 с названием) / 4 | 3 | 2195 / 75 / 28 |
+| QAQA (ASE 2022) | W4313563818 | 42 (42 с названием) / 9 | — (нет arXiv-версии) | 50 / 12 / 7 |
+| QAAskeR (ASE 2021) | W4210497109 | 47 (47 с названием) / 10 | — (нет arXiv-версии) | 59 / 21 / 6 |
+| Cho et al. (ICSME 2025; arXiv 2511.02108) | W4415746319 | 94 (94 с названием) / 37 | 7 | 52 / 17 / 6 |
+| LLMORPH (ASE 2025; arXiv 2603.23611) | W7125899555 | 8 (8 с названием) / 2 | 0 | 12 / 6 / 2 |
+| Chen et al. (ESEM 2026) | W7220382319 | 47 (47 с названием) / 8 | 8 | 2 / 1 / 1 |
+| Taktasheva et al. 2021 | W3202381408 | 76 (76 с названием) / 3 | 14 | 18 / 1 / 1 |
+| TAPE (Findings EMNLP 2022) | W4385574262 | 59 (59 с названием) / 4 | 18 | 26 / 0 / 0 |
+| A3T (ICML 2020) | W3007194217 | 31 (31 с названием) / 1 | 7 | 15 / 2 / 1 |
+| ARC (EMNLP 2021) | W3132454892 | 26 (26 с названием) / 1 | 13 | 25 / 1 / 0 |
+| P2IM (ESEC/FSE 2021) | W3106995303 | 66 (66 с названием) / 4 | 15 | 39 / 0 / 0 |
+| TextAttack (EMNLP 2020 demo) | W3105604018 | 36 (35 с названием) / 2 | 10 | 1127 / 42 / 10 |
+| NL-Augmenter (NEJLT 2023) | W4200635941 | 118 (116 с названием) / 13 | 31 | 105 / 0 / 0 |
+
+- **Обратные ссылки.** 572 различных идентификатора OpenAlex (701 ссылка с повторами между аналогами); у трёх название не получено, просмотрено 569. Сверх них — 175 фрагментов списков литературы полных текстов (§1.15, п. 2). Отбор по названию — все записи.
+- **Прямые ссылки.** 3868 записей цитирования с 2018 года, 3543 различных работы (325 цитируют несколько аналогов). Механический предфильтр §1.5 прошли 144 работы, они отобраны вручную; 3399 исключены предфильтром. Больше всего цитирований у CheckList (2195) и TextAttack (1127); у них же больше всего прошедших предфильтр (75 и 42).
+- В таблице «К» — записи, получившие код К или уже бывшие кандидатами; одна работа считается у каждого аналога, который её цитирует или на которую он ссылается.
+
+### 3.3. Полный просмотр оглавлений
+
+| Площадка | Годы и источник | Просмотрено | К | Не просмотрено |
+|---|---|---:|---:|---|
+| MET (при ICSE, ISSTA) | 2018 — 9, 2019 — 15, 2021 — 12, 2022 — 8, 2023 — 6 (OpenAlex); 2024 — 5 статей (researchr) | 55 | 5 (из них 1 — кандидат 68, 3 найдены и обратным комом) | 2020 — страница недоступна; 2025, 2026 — выпусков не найдено |
+| «Диалог» | 2018 — 89 ссылок, 2019 — 65 (сайт сборника; по 1 и 2 — не статьи: «Полная версия сборника», «Дополнительный том»); 2020 — 80, 2021 — 99, 2022 — 71, 2023 — 71, 2025 — 48, 2026 — 63 (OpenAlex) | 586 | 3 | 2024 — сборника нет на сайте |
+| AIST | 12 томов 2018–2025 (Crossref; 310 глав) | 310 | 1 | — |
+
+Названия «Диалога» 2018 и 2019 годов — темы корпусной и теоретической лингвистики, тематического моделирования, морфологии; ни одно не содержит частей операций §1.1. Отобраны: «Pretraining and Augmentation in Named Entity Recognition Task for Cybersecurity Domain in Russian» (2020), «Causal Models and Adversarial Training…» (2025), «Morphology and Emotion Recognition: How Verb Form Affects Language Model Predictions» (2026); в AIST — «Investigating the Robustness of Reading Difficulty Models for Russian Educational Texts».
+
+### 3.4. Кандидаты Задачи 2 без названия и исправление пометки
+
+- № 8 — «Silent Structured-Content Corruption in Document Parsing: A Span-Typed Diagnostic and a Released Cross-Parser Resource» (`<title>` страницы ACL Anthology 2026.docinsights-1.19).
+- № 70 — не установлено: ORBilu с машины не отвечает (тайм-аут), через `web-fetch` — ошибка сертификата. Остаётся кандидатом «по названию не установлено».
+- № 87 — Zhou, Poon, Chen, Qiu. «Evaluating the effectiveness of neuron coverage metrics: a metamorphic-testing approach», SQJ 2025 (OpenAlex по DOI).
+- № 113 — копия Zeller 1999 («Yesterday, my program worked…»), то есть повтор № 116 (первая страница PDF).
+- № 114 — Hildebrandt, Zeller. «Simplifying Failure-Inducing Input» (ISSTA 2000) — ранняя версия № 115 (первая страница PDF).
+- № 118 — Younès. «Metamorphosis» (глава Springer 2019, анализ форм; OpenAlex по DOI).
+- **Исправление.** № 22 (ARC, «Certified Robustness to Programmable Transformations in LSTMs») — ключевой аналог §1.5 и строка `related_work_chains.md` (К2), но в §2.5 не помечен «уже разобрано». Пометка исправлена в `candidates.json`; §2.5 и число «уже разобраны — 32» в §2.4 не правились, верное число для кандидатов Задачи 2 — 33.
+
+### 3.5. Этапы счёта
+
+| Этап | Задача 2 | Задача 3 | Как получено |
+|---|---:|---:|---|
+| Найдено (просмотрено записей) | 3355 | 6418 | Задача 3: 855 (`R-*`) + 569 (обратный ком, OpenAlex) + 175 (обратный ком, фрагменты полных текстов) + 3868 (прямой ком) + 951 (оглавления: 55 + 586 + 310) |
+| Повторы внутри цитирований | — | 325 | 3868 записей прямого кома − 3543 различных |
+| Исключено механическим предфильтром §1.5 | — | 3399 | 3543 − 144 |
+| Дубли с записями Задачи 2 | — | 152 | совпадение ключа с `title_screening.tsv` (88) или `candidates.json` (64) |
+| Дубли внутри Задачи 3, способ 1 (DOI → arXiv → ACL → название; адрес, если названия нет) | — | 102 | 2367 → 2265 уникальных |
+| То же, способ 2 (только нормализованное название или адрес) | — | 90 | 2367 → 2277; расхождение 12 разобрано: все 12 — записи WebSearch без названия (только адрес arXiv или ACL), совпадающие с записями с названием (TAPE — 4, RuBLiMP, SberQuAD, газеттиры NER, arXiv 2603.00840, SIGDIAL 2026.32 — 2, 2107.02246 — 2); 2265 + 12 = 2277 |
+| Дубли фрагментов полных текстов | — | 6 | 5 — записи OpenAlex (DialTest, OpenAttack, HDD, Kaushik et al., Namysl et al.), 1 — повтор nlpaug |
+| Дубли, найденные вручную среди отобранных | 13 | 7 | разные адреса одной работы: Малоян 2026 (диссертация, автореферат, страница защиты), ru-attacker (три страницы PyPI), TAPE (GitHub и ACL/arXiv), глава Springer 2020 (DOI и rd.springer.com), статья Cambridge (две страницы) |
+| Без дублей | 2801 | 2427 | Задача 3: 2265 + 169 фрагментов − 7; среди исключённых дубли вручную не искались |
+| Исключено по названию | 2676 | 2329 | Задача 3: Е4 — 1830 + 166 фрагментов, Е3 — 146, Е5 — 97, Е6 — 68, Е2 — 22 |
+| **Отобрано по названию (новые кандидаты)** | **125** | **98** | 2427 − 2329; номера 126–223 (§3.6) |
+| Исключено по аннотации | | 43 | Е4 — 37, Е5 — 3, Е2 — 1, Е3 — 1, Е6 — 1 (§3.7) |
+| **На полное чтение** | | **180** | 223 − 43 |
+
+Сходится: 9773 найдено − 1146 дублей (554 в Задаче 2; 325 + 152 + 102 + 6 + 7 = 592 в Задаче 3) − 3399 (предфильтр) − 5005 исключено по названию (2676 + 2329) − 43 по аннотации = 180.
+
+Код Е1 отдельно не ставился, как в Задаче 2 (работы без преобразований входа и без проверки разметки вошли в Е4). Е6 ставился только работам вне 2018–2026 годов, найденным запросами; работы старше 2018 года из списков литературы ключевых аналогов цитируются ими и по §1.4 Е6 не получают.
+
+### 3.6. Новые кандидаты (Задача 3)
+
+Названия — по первоисточнику; «уже разобрано» — работа есть в `related_work_admissibility.md` или `related_work_chains.md` (в том числе как ключевой аналог §1.5).
+
+| № | Работа | Год | Идентификаторы | Найдена | Отметка |
+|---:|---|---|---|---|---|
+| 126 | Малоян Н. Г. Разработка методов оценки и повышения устойчивости больших языковых моделей к вариациям входных последовательностей (диссертация и автореферат, ИСП РАН, 2026) | 2026 | https://www.ispras.ru/dcouncil/docs/diss/2026/malojan/authoref-malojan-publ.pdf | R (WebSearch) |  |
+| 127 | Using BERT and Augmentation in Named Entity Recognition for Cybersecurity Domain | 2020 | DOI 10.1007/978-3-030-51310-8_2 | R (OpenAlex), R (WebSearch) |  |
+| 128 | TAPE: Assessing Few-shot Russian Language Understanding | 2022 | ACL 2022.findings-emnlp.183; arXiv 2210.12813 | R (WebSearch) | уже разобрано |
+| 129 | RuTransform (RussianNLP): фреймворк возмущений и аугментации для русского языка, код |  | https://github.com/RussianNLP/rutransform | R (WebSearch) | уже разобрано |
+| 130 | ru-attacker: A python package for attacking Russian NLP models (PyPI) |  | https://pypi.org/project/ru-attacker | R (WebSearch) |  |
+| 131 | Learning Nested Named Entity Recognition from Flat Annotations (NEREL) | 2026 | ACL 2026.eacl-srw.50; arXiv 2603.00840 | R (OpenAlex), R (WebSearch) |  |
+| 132 | Аугментация данных для NER в малоресурсных условиях: замена упоминаний и контекстных слов (Natural Language Processing, Cambridge, 2026; название — по пересказу выдачи) | 2026 | https://www.cambridge.org/core/product/C1179F90A821FCC82B471EF9D73B62BD/core-reader | R (WebSearch) |  |
+| 133 | Аветисян К. И. Метод обнаружения межъязыковых заимствований … (автореферат, ИСП РАН, 2023): атаки чёрного ящика на классификаторы с учётом морфологии русского языка | 2023 | https://www.ispras.ru/dcouncil/docs/diss/2023/karen/authoref-karen-publ.pdf | R (WebSearch) |  |
+| 134 | Петров И. А. Автоматизация проверки устойчивости моделей к изменению входных данных (КузГТУ, 2025) | 2025 | https://science.kuzstu.ru/wp-content/Events/Conference/Other/2025/AI_2025/pages/Articles/3.1.pdf | R (WebSearch) |  |
+| 135 | КМУ ИТМО, файл 14958 (название не установлено: адрес ведёт на главную страницу конгресса) |  | https://kmu.itmo.ru/file/download/application/14958 | R (WebSearch) |  |
+| 136 | Uncovering Discriminatory Behavior in LLM-Based CV Screening Systems with Composite Statistical Metamorphic Relations | 2026 | DOI 10.24963/ijcai.2026/855 | R (OpenAlex) |  |
+| 137 | Improving machine translation systems via isotopic replacement | 2022 | DOI 10.1145/3510003.3510206 | R (OpenAlex), обратный | уже разобрано |
+| 138 | Automated Testing and Improvement of Named Entity Recognition Systems | 2023 | arXiv 2308.07937; DOI 10.1145/3611643.3616295 | R (OpenAlex), обратный |  |
+| 139 | SemMT: A Semantic-Based Testing Approach for Machine Translation Systems | 2022 | arXiv 2012.01815; DOI 10.1145/3490488 | R (OpenAlex) |  |
+| 140 | PRETRAINING AND AUGMENTATION IN NAMED ENTITY RECOGNITION TASK FOR CYBERSECURITY DOMAIN IN RUSSIAN | 2020 | DOI 10.28995/2075-7182-2020-19-724-735 | R (OpenAlex), «Диалог» |  |
+| 141 | Low-Resource NER by Data Augmentation With Prompting | 2022 | DOI 10.24963/ijcai.2022/590 | R (OpenAlex) |  |
+| 142 | Evaluating Data Augmentation for Medication Identification in Clinical Notes | 2023 | DOI 10.26615/978-954-452-092-2_063 | R (OpenAlex) |  |
+| 143 | An improved data augmentation approach and its application in medical named entity recognition | 2024 | DOI 10.1186/s12911-024-02624-x | R (OpenAlex) |  |
+| 144 | Semantic-Enhanced Training Data Augmentation Methods for Long-Tail Entity Recognition Models | 2020 | DOI 10.4233/uuid:dbbfe1fc-bf63-45f0-8cf2-28ed7dab90eb | R (OpenAlex) |  |
+| 145 | Exogenous and Endogenous Data Augmentation for Low-Resource Complex Named Entity Recognition | 2024 | DOI 10.1145/3626772.3657754 | R (OpenAlex) |  |
+| 146 | Dual-perspective Data Augmentation and Curriculum Learning Framework for Low-resource Complex Named Entity Recognition | 2025 | DOI 10.1145/3726302.3730180 | R (OpenAlex) |  |
+| 147 | Toward Deconfounding the Effect of Entity Demographics for Question Answering Accuracy | 2021 | ACL 2021.emnlp-main.444; arXiv 2104.07571 | R (OpenAlex) |  |
+| 148 | HDD: hierarchical delta debugging | 2006 | DOI 10.1145/1134285.1134307 | обратный | уже разобрано |
+| 149 | Semantically Equivalent Adversarial Rules for Debugging NLP models | 2018 | ACL p18-1079 | обратный |  |
+| 150 | Errudite: Scalable, Reproducible, and Testable Error Analysis | 2019 | ACL p19-1073 | обратный | уже разобрано |
+| 151 | Adversarial Examples for Evaluating Reading Comprehension Systems | 2017 | ACL d17-1215; arXiv 1707.07328 | обратный | уже разобрано |
+| 152 | DeepTest: automated testing of deep-neural-network-driven autonomous cars | 2018 | arXiv 1708.08559; DOI 10.1145/3180155.3180220 | обратный | уже разобрано |
+| 153 | Pathologies of Neural Models Make Interpretations Difficult | 2018 | ACL d18-1407; arXiv 1804.07781 | обратный | уже разобрано |
+| 154 | Learning the Difference that Makes a Difference with Counterfactually-Augmented Data | 2019 | arXiv 1909.12434; DOI 10.48550/arxiv.1909.12434 | обратный | уже разобрано |
+| 155 | Are Red Roses Red? Evaluating Consistency of Question-Answering Models | 2019 | ACL p19-1621 | обратный |  |
+| 156 | Testing Chatbots Using Metamorphic Relations | 2019 | DOI 10.1007/978-3-030-31280-0_3 | обратный |  |
+| 157 | Quality assurance of bioinformatics software: a case study of testing a biomedical text processing tool using metamorphic testing | 2018 | DOI 10.1145/3193977.3193981 | обратный |  |
+| 158 | The Impact of a Dot: Case Studies of a Noise Metamorphic Relation Pattern | 2019 | DOI 10.1109/met.2019.00011 | обратный |  |
+| 159 | Metamorphic Relations for Data Validation: A Case Study of Translated Text Messages | 2019 | DOI 10.1109/met.2019.00018 | обратный |  |
+| 160 | TextAttack: A Framework for Adversarial Attacks, Data Augmentation, and Adversarial Training in NLP | 2020 | ACL 2020.emnlp-demos.16; arXiv 2005.05909 | обратный | уже разобрано |
+| 161 | Robustness Gym: Unifying the NLP Evaluation Landscape | 2021 | ACL 2021.naacl-demos.6; arXiv 2101.04840 | обратный | уже разобрано |
+| 162 | OpenAttack: An Open-source Textual Adversarial Attack Toolkit | 2021 | ACL 2021.acl-demo.43; arXiv 2009.09191 | обратный | уже разобрано |
+| 163 | Assessing the Benchmarking Capacity of Machine Reading Comprehension Datasets | 2020 | arXiv 1911.09241; DOI 10.1609/aaai.v34i05.6422 | обратный | уже разобрано |
+| 164 | Tasty Burgers, Soggy Fries: Probing Aspect Robustness in Aspect-Based Sentiment Analysis | 2020 | ACL 2020.emnlp-main.292; arXiv 2009.07964 | обратный |  |
+| 165 | Machine translation testing via pathological invariance | 2020 | DOI 10.1145/3368089.3409756 | обратный |  |
+| 166 | On the Importance of Word Order Information in Cross-lingual Sequence Labeling | 2021 | arXiv 2001.11164; DOI 10.1609/aaai.v35i15.17588 | обратный |  |
+| 167 | Metamorphic Robustness Testing of Google Translate | 2020 | DOI 10.1145/3387940.3391484 | обратный |  |
+| 168 | Robustness to Programmable String Transformations via Augmented Abstract Training | 2020 | arXiv 2002.09579; DOI 10.48550/arxiv.2002.09579 | обратный | уже разобрано |
+| 169 | Entity-Based Knowledge Conflicts in Question Answering | 2021 | ACL 2021.emnlp-main.565; arXiv 2109.05052 | обратный |  |
+| 170 | Polyjuice: Generating Counterfactuals for Explaining, Evaluating, and Improving Models | 2021 | ACL 2021.acl-long.523; arXiv 2101.00288 | обратный | уже разобрано |
+| 171 | TextFlint: Unified Multilingual Robustness Evaluation Toolkit for Natural Language Processing | 2021 | ACL 2021.acl-demo.41 | обратный | уже разобрано |
+| 172 | Testing Machine Translation via Referential Transparency | 2021 | arXiv 2004.10361; DOI 10.1109/icse43902.2021.00047 | обратный | уже разобрано |
+| 173 | Testing Your Question Answering Software via Asking Recursively | 2021 | DOI 10.1109/ase51524.2021.9678670 | обратный | уже разобрано |
+| 174 | DialTest: automated testing for recurrent-neural-network-driven dialogue systems | 2021 | DOI 10.1145/3460319.3464829 | обратный |  |
+| 175 | Validation on machine reading comprehension software without annotated labels: a property-based method | 2021 | DOI 10.1145/3468264.3468569 | обратный |  |
+| 176 | QATest: A Uniform Fuzzing Framework for Question Answering Systems | 2022 | DOI 10.1145/3551349.3556929 | обратный | уже разобрано |
+| 177 | Ontology-based metamorphic testing for chatbots | 2021 | DOI 10.1007/s11219-020-09544-9 | обратный |  |
+| 178 | On the effectiveness of testing sentiment analysis systems with metamorphic testing | 2022 | DOI 10.1016/j.infsof.2022.106966 | обратный |  |
+| 179 | Data Augmentation for Low-Resource Named Entity Recognition Using Backtranslation | 2021 | arXiv 2108.11703; DOI 10.48550/arxiv.2108.11703 | обратный |  |
+| 180 | Automated Testing for Machine Translation via Constituency Invariance | 2021 | DOI 10.1109/ase51524.2021.9678715 | обратный |  |
+| 181 | Metamorphic testing of named entity recognition systems: A case study | 2022 | DOI 10.1049/sfw2.12058 | обратный |  |
+| 182 | Metamorphic Testing of Fake News Detection Software | 2021 | DOI 10.1109/compsac51774.2021.00224 | обратный |  |
+| 183 | Empirical Error Modeling Improves Robustness of Noisy Neural Sequence Labeling | 2021 | ACL 2021.findings-acl.27; arXiv 2105.11872 | обратный |  |
+| 184 | Property-based Test for Part-of-Speech Tagging Tool | 2021 | DOI 10.1109/ase51524.2021.9678807 | обратный |  |
+| 185 | An Empirical Survey of Data Augmentation for Limited Data Learning in NLP | 2023 | arXiv 2106.07499; DOI 10.1162/tacl_a_00542 | обратный |  |
+| 186 | Generating Valid and Natural Adversarial Examples with Large Language Models | 2024 | arXiv 2311.11861; DOI 10.1109/cscwd61410.2024.10580402 | обратный |  |
+| 187 | Metamorphic Robustness Testing for DeepL Translation | 2023 | DOI 10.1088/1742-6596/2456/1/012018 | обратный |  |
+| 188 | Exploring Metamorphic Testing for Fake-News Detection Software: A Case Study | 2023 | DOI 10.1109/compsac57700.2023.00122 | обратный |  |
+| 189 | Metamorphic Testing of Relation Extraction Models | 2023 | DOI 10.3390/a16020102 | обратный |  |
+| 190 | Validating Plagiarism Detection Systems with Metamorphic Testing | 2023 | DOI 10.1109/iset58841.2023.00034 | обратный |  |
+| 191 | Automated Metamorphic Testing using Transitive Relations for Specializing Stance Detection Models | 2023 | DOI 10.1109/icse-seip58684.2023.00047 | обратный |  |
+| 192 | Uncertainty-Based Metamorphic Testing for Validating Plagiarism Detection Systems | 2023 | DOI 10.1007/978-981-99-8255-4_26 | обратный |  |
+| 193 | nlpaug: Data augmentation for NLP (E. Ma, 2019), библиотека |  | https://github.com/makcedward/nlpaug | обратный (полный текст) | уже разобрано |
+| 194 | On Evaluation of Adversarial Perturbations for Sequence-to-Sequence Models | 2019 | ACL n19-1314 | обратный (полный текст) |  |
+| 195 | Sibyl (F. Harel-Canada, 2021), инструмент преобразований с сохранением и изменением метки |  | https://github.com/fabriceyhc/Sibyl | обратный (полный текст) |  |
+| 196 | Metamorphic testing for textual and visual entailment: A unified framework for model evaluation and explanation | 2025 | DOI 10.1016/j.infsof.2025.107855 | прямой |  |
+| 197 | MTSA: Multi-Granularity Metamorphic Testing for Sentiment Analysis Systems | 2024 | DOI 10.1109/compsac61105.2024.00176 | прямой |  |
+| 198 | BiasFinder: Metamorphic Test Generation to Uncover Bias for Sentiment Analysis Systems | 2021 | arXiv 2102.01859; DOI 10.1109/tse.2021.3136169 | прямой |  |
+| 199 | Bias Testing and Mitigation in Black Box LLMs using Metamorphic Relations | 2026 | arXiv 2512.00556; DOI 10.1145/3841176 | прямой |  |
+| 200 | METAMORPHIC TESTING OF SOFTWARE FOR DETECTING FALSIFIED DIGITAL INFORMATION | 2026 | DOI 10.36074/grail-of-science.16.10.2026.036 | прямой |  |
+| 201 | A Rewrite That Keeps the Label Has Already Read It: Why an LLM Paraphrase Can Raise a Sentiment Classifier's Accuracy Without the Classifier Getting Better, Four Accounts of the Gain, and the Re-Annotation and Neutral-Rate Controls That Would Separate Them | 2026 | DOI 10.5281/zenodo.23406461 | прямой |  |
+| 202 | Adversarial Robustness for Large Language NER models using Disentanglement and Word Attributions | 2023 | ACL 2023.findings-emnlp.830 | прямой |  |
+| 203 | Are Machine Reading Comprehension Systems Robust to Context Paraphrasing? | 2023 | ACL 2023.ijcnlp-short.21 | прямой |  |
+| 204 | MT-Teql: Evaluating and Augmenting Consistency of Text-to-SQL Models with Metamorphic Testing | 2020 | arXiv 2012.11163; DOI 10.48550/arxiv.2012.11163 | прямой |  |
+| 205 | The Collapse Index (CI) CrackTest: Morphology-Aligned Perturbation Testing Reveals Systematic Collapse Inheritance in Frontier Language Models | 2025 | DOI 10.5281/zenodo.17850892 | прямой |  |
+| 206 | AdaT$^2$: Adaptive Test Transformations for Black-Box Boundary Testing of Conversational Agents | 2026 | arXiv 2610.10141; DOI 10.48550/arxiv.2610.10141 | прямой |  |
+| 207 | SANE: Automated Scorer-Specific Metamorphic Testing for LLM Judges | 2026 | arXiv 2610.28886; DOI 10.48550/arxiv.2610.28886 | прямой |  |
+| 208 | Prompt Rewrites Are Semantic Actions: Testing Whether Language Models Obey Typed Operator Laws | 2026 | DOI 10.18653/2026.findings-aacl.136 | прямой |  |
+| 209 | AESOP-RU: Syntactically-Controlled Paraphrase Generation for Behavioral Auditing of Russian-Language Transformer Classifiers | 2026 | DOI 10.1007/978-3-032-43720-4_19 | прямой |  |
+| 210 | M$^3$-Test: Coverage Gaps in Joint-Perturbation Testing of Visual Question Answering | 2026 | arXiv 2611.22329; DOI 10.48550/arxiv.2611.22329 | прямой |  |
+| 211 | Position and Language as Diagnostic Variables: A Controlled Invariance Test of Sentiment Classifiers on Indonesian-English Code-Switched Reviews | 2026 | DOI 10.24252/instek.v11i2.71617 | прямой |  |
+| 212 | On Robustness of LLMs in Healthcare: A Combinatorial Testing Approach to Prompt Perturbations | 2026 | DOI 10.70314/is.2026.aihc.145 | прямой |  |
+| 213 | Tolerance-Band Metamorphic Testing of LLM Affective Scoring Behavior | 2026 | DOI 10.3390/math14234448 | прямой |  |
+| 214 | Extensive mutation for testing of word sense disambiguation models | 2025 | DOI 10.1016/j.infsof.2025.107734 | прямой |  |
+| 215 | Hybrid mutation driven testing for natural language inference | 2024 | DOI 10.1002/smr.2694 | прямой |  |
+| 216 | Temporal Metamorphic Testing for RAG-Based LLMs under Evolving Knowledge | 2026 | DOI 10.1109/compsac69091.2026.00368 | прямой |  |
+| 217 | SeqAttack: On Adversarial Attacks for Named Entity Recognition | 2021 | ACL 2021.emnlp-demo.35 | прямой |  |
+| 218 | RobustQA: A Framework for Adversarial Text Generation Analysis on Question Answering Systems | 2023 | ACL 2023.emnlp-demo.24 | прямой |  |
+| 219 | Textual Adversarial Attacks on Named Entity Recognition in a Hard Label Black Box Setting | 2022 | DOI 10.1109/icacte55855.2022.9943674 | прямой |  |
+| 220 | A monte carlo method for metamorphic testing of machine translation services | 2018 | DOI 10.1145/3193977.3193980 | MET |  |
+| 221 | Causal Models and Adversarial Training: Selecting the right properties for robust non-topical text classification | 2025 | DOI 10.28995/2075-7182-2025-23-224-233 | «Диалог» |  |
+| 222 | Morphology and Emotion Recognition: How Verb Form Affects Language Model Predictions | 2026 | DOI 10.29003/2075-7182-2026-24-134-143 | «Диалог» |  |
+| 223 | Investigating the Robustness of Reading Difficulty Models for Russian Educational Texts | 2021 | DOI 10.1007/978-3-030-71214-3_6 | AIST |  |
+
+### 3.7. Отбор по аннотации
+
+Аннотации — OpenAlex (`abstract_inverted_index`, по DOI и идентификатору OpenAlex) и arXiv API; читались ассистентом, в проект не сохранялись. Из 170 кандидатов, не разобранных раньше, аннотация получена у 136; у двух из них (№ 17, 203) вместо аннотации в OpenAlex — только выходные данные статьи. У 34 аннотации нет (№ 8, 70, 78, 81, 87, 91, 92, 95, 113, 114, 117–127, 130, 132–135, 156, 178, 192, 195, 196, 209, 214, 223): эти 36 решены по названию и сведениям выдачи, с пометкой в причине. Правило: на полное чтение идёт работа, по аннотации которой видна хотя бы одна часть операций §1.1 — преобразование размеченного примера с переносом или назначением разметки (A), проверка сохранности разметки или проекция с проверкой (B), решение о допустимости или анализ ложных срабатываний (C), составные отношения и цепочки (К1), сокращение и взаимодействие преобразований (К3), — а также обязательные работы Задачи 4, отечественные и работы без установленного названия. Работы из прежних таблиц идут на полное чтение без чтения аннотации: они уже читались по полному тексту или коду.
+
+Исключённые (43):
+
+| № | Работа | Код | Причина |
+|---:|---|---|---|
+| 19 | Bidirectional Empowerment of Metamorphic Testing and Large Language Models: A Systematic Survey | E4 | обзор без собственной операции |
+| 31 | Data Augmentation for Neural NLP | E4 | обзор аугментации без собственной операции |
+| 34 | Data Augmentation with Automatic Label Preserving Transformation | E2 | генеративная аугментация с управлением атрибутами; сохранность метки не проверяется отдельно |
+| 45 | From Untestable to Testable: Metamorphic Testing in the Age of Large Language Models | E4 | позиционная статья без операции |
+| 52 | Knowledge-based Consistency Testing of Large Language Models | E4 | KONTEST: тесты из графа знаний, оракул согласованности; нет преобразования размеченного примера и решения о допустимости |
+| 55 | LLMs are Brittle to Simple Code Transformations: Introducing CETBench – A Benchmark for Code-Equivalence Check | E4 | эквивалентность кода, не NLP-разметка |
+| 69 | On the Transferability of Minimal Prediction Preserving Inputs in Question Answering | E4 | анализ минимальных входов, сохраняющих предсказание; часть К3 уже разобрана (Feng et al.) |
+| 77 | ReCoPII: A Relation-Grounded Framework for Building Contextual PII Masking Datasets | E4 | разметка упоминаний PII, не перенос разметки при преобразовании |
+| 82 | SALTED: A Framework for SAlient Long-tail Translation Error Detection | E4 | детекторы ошибок выхода перевода; нет преобразования входа и решения о допустимости |
+| 87 | Zhou, Poon, Chen, Qiu. Evaluating the effectiveness of neuron coverage metrics: a metamorphic-testing approach | E4 | Zhou et al. 2025: метрики покрытия нейронов (название установлено, Задача 3) |
+| 91 | Sukkerd et al. Understanding regression failures through test-passing and test-failing code changes (ICSE 2013 | E6 | 2013, не цитируется включёнными работами |
+| 110 | XOXO: Stealthy Cross-Origin Context Poisoning Attacks against AI Coding Assistants | E4 | атака на ассистентов кода; не NLP-разметка |
+| 113 | Zeller (копия, курс Columbia, delta-debug-1.pdf) | E5 | копия Zeller 1999 (повтор кандидата 116) |
+| 114 | Zeller (копия, курс Columbia, delta-debug-2.pdf) | E5 | Hildebrandt & Zeller, ISSTA 2000 — ранняя версия кандидата 115 |
+| 118 | Younès. Metamorphosis (глава книги Springer, 2019) | E3 | Younès 2019, «Metamorphosis»: анализ форм (название установлено, Задача 3) |
+| 131 | Learning Nested Named Entity Recognition from Flat Annotations (NEREL) | E4 | построение вложенной разметки для обучения; не перенос разметки при преобразовании |
+| 139 | SemMT: A Semantic-Based Testing Approach for Machine Translation Systems | E4 | выходное отношение перевода; нет операций над размеченным входом |
+| 155 | Are Red Roses Red? Evaluating Consistency of Question-Answering Models | E4 | импликации вопросов; нет переноса разметки и решения о допустимости |
+| 156 | Testing Chatbots Using Metamorphic Relations | E4 | метаморфное тестирование чат-ботов без операций над разметкой (по названию; аннотации нет) |
+| 158 | The Impact of a Dot: Case Studies of a Noise Metamorphic Relation Pattern | E4 | шаблон метаморфного отношения; нет частей операций |
+| 167 | Metamorphic Robustness Testing of Google Translate | E4 | сравнение выходов перевода при опечатках |
+| 177 | Ontology-based metamorphic testing for chatbots | E4 | метаморфное тестирование чат-ботов по онтологии |
+| 178 | On the effectiveness of testing sentiment analysis systems with metamorphic testing | E4 | по названию; аннотации нет |
+| 182 | Metamorphic Testing of Fake News Detection Software | E4 | метаморфное тестирование классификатора без операций над разметкой |
+| 185 | An Empirical Survey of Data Augmentation for Limited Data Learning in NLP | E4 | обзор аугментации |
+| 187 | Metamorphic Robustness Testing for DeepL Translation | E4 | сравнение выходов перевода |
+| 188 | Exploring Metamorphic Testing for Fake-News Detection Software: A Case Study | E4 | метаморфное тестирование классификатора |
+| 190 | Validating Plagiarism Detection Systems with Metamorphic Testing | E4 | метаморфное тестирование классификатора |
+| 192 | Uncertainty-Based Metamorphic Testing for Validating Plagiarism Detection Systems | E4 | по названию; аннотации нет |
+| 196 | Metamorphic testing for textual and visual entailment: A unified framework for model evaluation and explanatio | E4 | по названию; аннотации нет |
+| 197 | MTSA: Multi-Granularity Metamorphic Testing for Sentiment Analysis Systems | E4 | метаморфное тестирование классификатора |
+| 198 | BiasFinder: Metamorphic Test Generation to Uncover Bias for Sentiment Analysis Systems | E4 | мутации демографических слов, без разметки |
+| 199 | Bias Testing and Mitigation in Black Box LLMs using Metamorphic Relations | E4 | отношения смещения LLM |
+| 200 | METAMORPHIC TESTING OF SOFTWARE FOR DETECTING FALSIFIED DIGITAL INFORMATION | E4 | метаморфные отношения для каскада классификаторов |
+| 201 | A Rewrite That Keeps the Label Has Already Read It: Why an LLM Paraphrase Can Raise a Sentiment Classifier's A | E5 | эссе без метода |
+| 202 | Adversarial Robustness for Large Language NER models using Disentanglement and Word Attributions | E4 | защита NER-модели |
+| 205 | The Collapse Index (CI) CrackTest: Morphology-Aligned Perturbation Testing Reveals Systematic Collapse Inherit | E4 | возмущения для классификации без частей операций |
+| 206 | AdaT$^2$: Adaptive Test Transformations for Black-Box Boundary Testing of Conversational Agents | E4 | границы политик агентов |
+| 207 | SANE: Automated Scorer-Specific Metamorphic Testing for LLM Judges | E4 | LLM-судьи |
+| 213 | Tolerance-Band Metamorphic Testing of LLM Affective Scoring Behavior | E4 | допуски в метаморфном тестировании оценок |
+| 216 | Temporal Metamorphic Testing for RAG-Based LLMs under Evolving Knowledge | E4 | временная согласованность RAG |
+| 220 | A monte carlo method for metamorphic testing of machine translation services | E4 | метод Монте-Карло для перевода |
+| 221 | Causal Models and Adversarial Training: Selecting the right properties for robust non-topical text classificat | E4 | обучение |
+
+### 3.8. Список на полное чтение (180)
+
+- **Обязательные — Задача 4** (9 из списка): № 6 (arXiv 2603.00432), 44 (Chen et al. ESEM 2026), 54 (LLMORPH), 62 (Cho et al. 2025), 89 (arXiv 2610.19497), 165 (PatInv), 173 (QAAskeR), 176 (QATest), 180 (CIT). MT4MRC в выдачах не найден ни одним запросом и снежным комом; он читается в Задаче 4 как известный до протокола (§1.10).
+- **Уже разобраны в прежних таблицах** (53, в том числе 62, 173, 176): № 9, 10, 11, 16, 18, 22, 26, 32, 33, 37, 38, 43, 46, 47, 51, 53, 57, 58, 60, 62, 66, 67, 75, 84, 85, 88, 90, 94, 96, 100, 104, 115, 116, 128, 129, 137, 148, 150, 151, 152, 153, 154, 160, 161, 162, 163, 168, 170, 171, 172, 173, 176, 193. Для них строки §4 ссылаются на прежние таблицы; перечитываются места, от которых зависит вердикт по признакам, не разобранным раньше для этой работы.
+- **Остальные — 121**, по признаку, к которому относятся по аннотации (порядок чтения в Задаче 5 — по близости к отличительной операции):
+  - B — 21: № 1, 2, 8, 17, 23, 25, 27, 29, 41, 65, 71, 73, 74, 86, 92, 97, 98, 103, 106, 112, 179;
+  - C — 26: № 4, 7, 14, 15, 20, 21, 35, 39, 40, 42, 49, 59, 61, 64, 76, 79, 80, 83, 95, 102, 108, 149, 159, 175, 186, 194;
+  - К1 — 11: № 3, 12, 48, 63, 68, 78, 111, 125, 136, 191, 208;
+  - К3 — 6: № 13, 24, 36, 105, 210, 212;
+  - A (в том числе перенос span- и токенной разметки при аугментации и тестировании) — 42: № 5, 28, 30, 50, 56, 72, 81, 93, 99, 101, 107, 109, 117, 127, 132, 138, 141, 142, 143, 144, 145, 146, 147, 157, 164, 166, 169, 174, 181, 183, 184, 189, 195, 203, 204, 209, 211, 214, 215, 217, 218, 219;
+  - отечественные без аннотации или без явной части операций — 13: № 119, 120, 121, 122, 123, 124, 126, 130, 133, 134, 140, 222, 223;
+  - без установленного названия — 2: № 70, 135.
+
+Остальных больше 25, поэтому по плану (Задача 5) их чтение придётся разделить на части.
+
+### 3.9. Отечественные работы
+
+Найдены отечественным проходом, снежным комом и просмотром оглавлений (кроме уже разобранных Taktasheva et al. 2021 — № 85, TAPE — № 128, RuTransform — № 129):
+- метаморфное тестирование — Якушева и Хританков: обзор методов составления метаморфных отношений (№ 125) и составные отношения для интеграционного тестирования (№ 111); Карпов и др. 2018 (№ 121); «О применении причинно-следственных моделей в тестировании систем машинного обучения» (№ 123);
+- устойчивость моделей русского текста и состязательные примеры — НТВ ИТМО 2023 (№ 119), «Метод тестирования лингвистических моделей машинного обучения текстовыми состязательными примерами» (№ 122), «Состязательное тестирование больших языковых моделей» (№ 124), диссертация Малояна, ИСП РАН 2026 (№ 126), автореферат Аветисяна, ИСП РАН 2023 (№ 133), пакет ru-attacker (№ 130), Петров, КузГТУ 2025 (№ 134), AIST: устойчивость моделей сложности текста (№ 223), «Диалог» 2026: форма глагола и распознавание эмоций (№ 222), AESOP-RU — синтаксически управляемое перефразирование для проверки русскоязычных моделей (№ 209; авторы по названию не установлены);
+- аугментация с переносом разметки и порядок слов — аугментация NER для информационной безопасности на русском (№ 127 — Springer 2020, № 140 — «Диалог» 2020), методы текстовой аугментации ИТМО (№ 120), «Влияние порядка слов на качество межъязыкового переноса моделей для распознавания эмоций на русском языке» (№ 117).
+
+Найденное, но исключённое по названию: шумоустойчивость систем обработки текста (диссертация Малых, 2019 — опечатки, без частей операций §1.1), атаки jailbreak с перефразированием (Труды ИСП РАН, 2025), RuBLiMP, RuPAWS, SberQuAD (описание набора данных).
+
+### 3.10. Ограничения этапа
+
+- Отбор по названию и аннотации сделал один оценщик (ассистент), `independent: false`.
+- Снежный ком — только через OpenAlex и полные тексты arXiv: полнота цитирований OpenAlex не проверялась; у QAQA и QAAskeR список литературы — только OpenAlex. Предфильтр прямого кома механический и мог отсеять работы с нетипичными названиями.
+- Не просмотрены: MET 2020, «Диалог» 2024; MET 2025–2026 не найдены. eLibrary и Math-Net.Ru недоступны (§2.1), поэтому отечественный проход опирается на КиберЛенинку, OpenAlex, WebSearch и оглавления.
+- Фрагменты полнотекстовых списков литературы разбиты автоматически; склеенные фрагменты просмотрены целиком, но границы записей в них не проверялись. Исключённым фрагментам поставлен общий код Е4, без разделения на Е3, Е5 и Е6.
+- У 36 кандидатов нет аннотации (у 34 её нет совсем, у двух в OpenAlex только выходные данные): они оставлены на полное чтение или исключены по названию с пометкой.
 
 ## 4. Аналог — операции — отличие
 
