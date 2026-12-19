@@ -1,0 +1,37 @@
+{
+ "code": "D5",
+ "source": "openalex_title",
+ "query_sent": "https://api.openalex.org/works?filter=title.search%3Arobustness%20testing%20NLP%2Cpublication_year%3A2018-2026&per-page=50&select=id,doi,display_name,publication_year,primary_location,locations",
+ "datetime": "2026-12-19T08:53:09+01:00",
+ "total": 3,
+ "records": [
+  {
+   "pos": 1,
+   "id": "W4415084621",
+   "doi": "10.1016/j.infsof.2026.108306",
+   "arxiv": "2503.01319",
+   "title": "ABFS: Natural robustness testing for LLM-based NLP software",
+   "year": 2026,
+   "venue": "Information and Software Technology"
+  },
+  {
+   "pos": 2,
+   "id": "W3155154008",
+   "doi": "10.48550/arxiv.2104.09978",
+   "arxiv": "2104.09978",
+   "title": "Robustness Tests of NLP Machine Learning Models: Search and Semantically Replace",
+   "year": 2021,
+   "venue": "arXiv"
+  },
+  {
+   "pos": 3,
+   "id": "W7204486604",
+   "doi": "10.1145/3843770",
+   "arxiv": "2509.17335",
+   "title": "BASFuzz: Toward Robustness Evaluation of LLM-based NLP Software via Automated Fuzz Testing",
+   "year": 2026,
+   "venue": "ACM Transactions on Software Engineering and Methodology"
+  }
+ ],
+ "cost_usd": 0.001
+}

@@ -259,9 +259,275 @@
 
 Эти выдачи повторяются штатными запросами и входят в счёт как обычно; запросы протокола не менялись.
 
-## 2. Журнал поиска
+### 1.14. Изменение 2 (19.12.2026): применение Е4 при отборе по названию
 
-Заполняется в Задаче 2.
+**Причина.** Критерий И1 широк: под него формально подпадает любая работа, где NLP-модель проверяют возмущениями входа (алгоритмы атак, защиты, обучение устойчивости). Включённой по §1.7 (п. 5) считается только работа, содержащая отличительную операцию признака §1.1 целиком или её часть. Поэтому уже на этапе названия работа, подпадающая под И1, но по названию явно не содержащая ни одной части операций §1.1, исключалась с кодом Е4 («вне темы» относительно операций §1.1). Уточнение принято во время отбора, до записи первых решений, а не до поиска.
+
+**Что ещё уточнено при выполнении** (запросы, источники и критерии от этого не меняются):
+- ограничение WebSearch доменом `aclanthology.org` выполнено параметром инструмента `allowed_domains` — это то же самое, что `site:aclanthology.org`;
+- полный просмотр оглавлений MET, «Диалога» и AIST выполняется в Задаче 3 вместе со снежным комом: это не запросы, а просмотр оглавлений, и протокол не привязывал его к задаче;
+- вспомогательные метки названий: записям WebSearch без названия (вместо него домен) название взято из arXiv API (по идентификатору) и из OpenAlex (по DOI `10.18653/v1/…` для ACL Anthology); шесть названий без DOI — со страниц ACL Anthology; остальные записи без названия решались по адресу и пересказу выдачи WebSearch.
+
+## 2. Журнал поиска (Задача 2, 19.12.2026)
+
+Все запросы выполнены 19.12.2026 после коммитов протокола (`2db02e8`, 08:43) и изменения 1 (`13b7edf`, 08:49): OpenAlex — 08:50–08:53, КиберЛенинка — 08:53–08:54, arXiv — 08:54–08:59, WebSearch — 08:50–09:00 (по времени записи `websearch.tsv`). Выдачи — `outputs/novelty/search/` (`openalex/`, `openalex_title/`, `arxiv/`, `arxiv_recent/`, `cyberleninka/` — JSON на запрос; `websearch.tsv` — все ссылки WebSearch; `depth.json` — выдачи, расширенные правилом глубины). Решения отбора по названию — `title_screening.tsv` (ключ работы: DOI, arXiv, ACL или адрес; код К или Е1–Е6). Список кандидатов — `candidates.json`.
+
+### 2.1. Источники, которые не дали выдачи
+
+- **Semantic Scholar, DBLP** — недоступны, заменены (§1.13).
+- **eLibrary** — 403 на странице поиска; **Math-Net.Ru** — 403 на странице поиска. Запросы `*-ru*` в них не выполнены; учётные записи не создавались (§1.3).
+- **arXiv**: механическое правило §1.3 (каждое слово через `AND`) оказалось очень строгим: пустая выдача у 28 из 40 запросов (за 2025–2026 — у 31). Проверка на известной работе: `all:"Universal Dependencies" AND all:permutation` находит 2 записи, а полный запрос `A-en7` — 0, хотя arXiv 2603.00432 существует. Правило не менялось (подгонка запроса после выдачи запрещена правилом 3 плана и §1.12); arXiv дополнительно покрыт OpenAlex (индексирует arXiv) и WebSearch (в выдаче WebSearch 697 из 985 ссылок (70,8 %) ведут на arXiv или ACL Anthology).
+- **КиберЛенинка** — запросы без фильтра по годам: записи вне 2018–2026 исключались кодом Е6 при отборе.
+
+### 2.2. Журнал по запросам
+
+В ячейке: «всего найдено / просмотрено / отобрано по названию». «Всего» для WebSearch — число выданных ссылок (общего числа выдача не сообщает). Просмотрено — первые 30, или 50 по правилу глубины (выдачи из `depth.json`: OpenAlex — `A-en1`, `A-en2`, `B-en3`, `B-en4`, `B-en8`, `C-en1`, `C-en4`, `K1-en2`, `K1-en4`; arXiv — `K1-en8`). «Отобрано» — записи выдачи, чья работа получила код К (одна работа в разных выдачах считается в каждой).
+
+| Код | OpenAlex | arXiv | arXiv 2025–2026 | WebSearch | WebSearch, aclanthology.org | КиберЛенинка |
+|---|---|---|---|---|---|---|
+| A-en1 | 525 / 50 / 6 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 4 | 10 / 10 / 4 | — |
+| A-en2 | 22 / 22 / 3 | 1 / 1 / 0 | 1 / 1 / 0 | 10 / 10 / 5 | 10 / 10 / 3 | — |
+| A-en3 | 5659 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 0 | 10 / 10 / 0 | — |
+| A-en4 | 22 / 22 / 4 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 7 | 10 / 10 / 6 | — |
+| A-en5 | 76 / 30 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 10 / 10 / 1 | 10 / 10 / 2 | — |
+| A-en6 | 367 / 30 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 8 | 10 / 10 / 5 | — |
+| A-en7 | 416 / 30 / 3 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 8 | 10 / 10 / 4 | — |
+| A-en8 | 13 / 13 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 0 | 10 / 10 / 0 | — |
+| A-ru1 | 80 / 30 / 0 | — | — | 9 / 9 / 0 | — | 210 / 30 / 0 |
+| A-ru2 | 26 / 26 / 0 | — | — | 9 / 9 / 1 | — | 892 / 30 / 0 |
+| A-ru3 | 13 / 13 / 0 | — | — | 9 / 9 / 0 | — | 932 / 30 / 1 |
+| A-ru4 | 19 / 19 / 0 | — | — | 9 / 9 / 0 | — | 217 / 30 / 0 |
+| B-en1 | 218 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 1 | 10 / 10 / 2 | — |
+| B-en2 | 561 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 0 | 10 / 10 / 0 | — |
+| B-en3 | 3766 / 50 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 3 | 10 / 10 / 1 | — |
+| B-en4 | 240 / 50 / 11 | 1 / 1 / 0 | 1 / 1 / 0 | 10 / 10 / 3 | 10 / 10 / 5 | — |
+| B-en5 | 1068 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 0 | 10 / 10 / 0 | — |
+| B-en6 | 1187 / 30 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 3 | 10 / 10 / 0 | — |
+| B-en7 | 4 / 4 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 7 | 10 / 10 / 2 | — |
+| B-en8 | 130 / 50 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 2 | 10 / 10 / 0 | — |
+| B-ru1 | 11 / 11 / 0 | — | — | 9 / 9 / 0 | — | 33 / 30 / 0 |
+| B-ru2 | 54 / 30 / 0 | — | — | 9 / 9 / 0 | — | 193 / 30 / 0 |
+| B-ru3 | 0 / 0 / 0 | — | — | 9 / 9 / 1 | — | 97 / 30 / 0 |
+| B-ru4 | 1 / 1 / 0 | — | — | 9 / 9 / 0 | — | 42 / 30 / 0 |
+| C-en1 | 242 / 50 / 15 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 8 | 10 / 10 / 2 | — |
+| C-en2 | 100744 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 6 | 10 / 10 / 1 | — |
+| C-en3 | 571 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 3 | 10 / 10 / 0 | — |
+| C-en4 | 759 / 50 / 4 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 2 | 10 / 10 / 0 | — |
+| C-en5 | 3 / 3 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 1 | 10 / 10 / 1 | — |
+| C-en6 | 22 / 22 / 3 | 1 / 1 / 1 | 1 / 1 / 1 | 10 / 10 / 7 | 10 / 10 / 3 | — |
+| C-en7 | 9181 / 30 / 4 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 8 | 10 / 10 / 2 | — |
+| C-en8 | 50 / 30 / 5 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 6 | 10 / 10 / 0 | — |
+| C-ru1 | 0 / 0 / 0 | — | — | 9 / 9 / 1 | — | 2 / 2 / 0 |
+| C-ru2 | 526 / 30 / 0 | — | — | 9 / 9 / 1 | — | 1000 / 30 / 0 |
+| C-ru3 | 9 / 9 / 0 | — | — | 10 / 10 / 0 | — | 523 / 30 / 2 |
+| C-ru4 | 1 / 1 / 0 | — | — | 9 / 9 / 7 | — | 4 / 4 / 2 |
+| K1-en1 | 2998 / 30 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 0 | 10 / 10 / 0 | — |
+| K1-en2 | 25152 / 50 / 3 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 0 | 10 / 10 / 3 | — |
+| K1-en3 | 9114 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 0 | 10 / 10 / 0 | — |
+| K1-en4 | 140 / 50 / 5 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 4 | 7 / 7 / 0 | — |
+| K1-en5 | 17 / 17 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 23 / 23 / 1 | 10 / 10 / 2 | — |
+| K1-en6 | 42851 / 30 / 0 | 4 / 4 / 0 | 4 / 4 / 0 | 10 / 10 / 2 | 10 / 10 / 1 | — |
+| K1-en7 | 1142 / 30 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 0 | 10 / 10 / 0 | — |
+| K1-en8 | 234355 / 30 / 1 | 71 / 50 / 2 | 53 / 30 / 1 | 10 / 10 / 0 | 10 / 10 / 1 | — |
+| K1-ru1 | 5 / 5 / 0 | — | — | 9 / 9 / 0 | — | 54 / 30 / 0 |
+| K1-ru2 | 1118 / 30 / 0 | — | — | 9 / 9 / 0 | — | 1000 / 30 / 0 |
+| K1-ru3 | 0 / 0 / 0 | — | — | 9 / 9 / 3 | — | 11 / 11 / 1 |
+| K1-ru4 | 84 / 30 / 0 | — | — | 9 / 9 / 1 | — | 192 / 30 / 0 |
+| K3-en1 | 310 / 30 / 3 | 2 / 2 / 1 | 1 / 1 / 0 | 10 / 10 / 4 | 10 / 10 / 0 | — |
+| K3-en2 | 113518 / 30 / 0 | 1 / 1 / 0 | 0 / 0 / 0 | 10 / 10 / 5 | 10 / 10 / 1 | — |
+| K3-en3 | 719 / 30 / 3 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 1 | 4 / 4 / 0 | — |
+| K3-en4 | 17626 / 30 / 0 | 1 / 1 / 0 | 0 / 0 / 0 | 10 / 10 / 4 | 10 / 10 / 2 | — |
+| K3-en5 | 335141 / 30 / 0 | 26 / 26 / 1 | 26 / 26 / 1 | 10 / 10 / 0 | 10 / 10 / 1 | — |
+| K3-en6 | 13339 / 30 / 0 | 3 / 3 / 0 | 3 / 3 / 0 | 10 / 10 / 0 | 10 / 10 / 0 | — |
+| K3-en7 | 24 / 24 / 1 | 0 / 0 / 0 | 0 / 0 / 0 | 10 / 10 / 6 | 10 / 10 / 0 | — |
+| K3-en8 | 9350 / 30 / 1 | 3 / 3 / 0 | 0 / 0 / 0 | 10 / 10 / 2 | 10 / 10 / 0 | — |
+| K3-ru1 | 25 / 25 / 0 | — | — | 9 / 9 / 0 | — | 1000 / 30 / 0 |
+| K3-ru2 | 48 / 30 / 0 | — | — | 9 / 9 / 0 | — | 156 / 30 / 0 |
+| K3-ru3 | 1025 / 30 / 0 | — | — | 9 / 9 / 0 | — | 1000 / 30 / 0 |
+| K3-ru4 | 2 / 2 / 0 | — | — | 9 / 9 / 5 | — | 453 / 30 / 0 |
+
+Запросы DBLP (§1.13, п. 3):
+
+| Код | OpenAlex, поиск по названию |
+|---|---|
+| D1 | 2 / 2 / 2 |
+| D2 | 4 / 4 / 1 |
+| D3 | 24 / 24 / 7 |
+| D4 | 10 / 10 / 1 |
+| D5 | 3 / 3 / 1 |
+| D6 | 25 / 25 / 2 |
+| D7 | 0 / 0 / 0 |
+| D8 | 1 / 1 / 1 |
+| D9 | 9 / 9 / 0 |
+| D10 | 85 / 30 / 3 |
+| D11 | 2 / 2 / 0 |
+| D12 | 2 / 2 / 2 |
+
+Запросы `R-*` (отечественный проход), снежный ком и просмотр оглавлений — Задача 3.
+
+### 2.3. Сводка по источникам
+
+| Источник | Запросов | Просмотрено записей | Отобрано по названию (записей) |
+|---|---:|---:|---:|
+| OpenAlex (поиск) | 60 | 1569 | 88 |
+| OpenAlex (по названию, вместо DBLP) | 12 | 112 | 20 |
+| arXiv | 40 | 94 | 6 |
+| arXiv 2025–2026 | 40 | 68 | 4 |
+| WebSearch | 60 | 594 | 142 |
+| WebSearch, aclanthology.org | 40 | 391 | 54 |
+| КиберЛенинка | 20 | 527 | 6 |
+| **Всего** | | **3355** | **320** |
+
+### 2.4. Этапы счёта
+
+| Этап | Число | Как получено |
+|---|---:|---|
+| Найдено (просмотрено записей) | 3355 | сумма по журналу; второй способ — число записей при объединении выдач: 3355 |
+| Без дублей, способ 1: DOI → arXiv → ACL → нормализованное название | 2814 | автоматическое объединение |
+| Без дублей, способ 2: только нормализованное название (или адрес, если названия нет) | 2893 | расхождение разобрано: 82 случая — одна работа в разных источниках под разными или неполными названиями (например, «Vocabulary Shapes Cross-Lingual Variation of» и полное название; запись ACL без названия и та же работа на arXiv), 3 — одинаковое название в разных группах; 2814 + 82 − 3 = 2893 |
+| Дубли, найденные вручную среди отобранных | 13 | одна работа по разным адресам: Tu et al. 2021 (MDPI и DOAJ), DDMT (arXiv и docshare), qaAskeR+ (DOI и адрес Springer), TAMPERS (ACL и две страницы par.nsf.gov), SAINT (две страницы IJCAI), «To Augment or Not to Augment?» (ACL и arXiv/CL), TreeSwap (RANLP и arXiv), обзор Якушевой и Хританкова (журнал и КиберЛенинка), Lexcheck (артефакт работы Chen et al. ESEM 2026), две копии Zeller & Hildebrandt 2002, две копии Zeller 1999 |
+| Без дублей, итог | 2801 | 2814 − 13; среди неотобранных записей дубли вручную не искались |
+| Исключено по названию | 2676 | Е4 — 2213, Е5 — 200, Е3 — 176, Е2 — 60, Е6 — 27; Е1 отдельно не ставился (работы без преобразований входа и без проверки разметки вошли в Е4) |
+| **Отобрано по названию (кандидаты)** | **125** | 2801 − 2676; из них уже разобраны в прежних таблицах — 32, известны до протокола — 5 (§1.10; одна работа, arXiv 2511.02108, — в обоих числах) |
+
+### 2.5. Кандидаты после отбора по названию
+
+Названия — по первоисточнику выдачи; где его нет — описание и адрес. Отбор по аннотации и причины исключения — Задача 3. «Уже разобрано» — работа есть в `related_work_admissibility.md` или `related_work_chains.md` (arXiv 2511.02108 там названа LLMorph, §1.10).
+
+| № | Работа | Год | Идентификаторы | Найдена запросами | Отметка |
+|---:|---|---|---|---|---|
+| 1 | A Bilingual Legal NER Dataset and Semantics-Aware Cross-Lingual Label Transfer Method for Low-Resource Languages | 2025 | DOI 10.1145/3748325 | A-en6 |  |
+| 2 | A Framework for the Verification of Certifying Computations |  | arXiv 1301.7462 | B-en8 |  |
+| 3 | A Genetic Algorithm-Based Approach for Composite Metamorphic Relations Construction | 2019 | DOI 10.3390/info10120392 | K1-en4 |  |
+| 4 | A Metamorphic Testing Approach for Assessing Question Answering Systems | 2021 | DOI 10.3390/math9070726; https://doaj.org/article/513c9e8cd2a54023afe35034d9046ba2 | C-en8, D1 |  |
+| 5 | A Method for Automatically Generating Contrast Sets |  | ACL 2020.blackboxnlp-1.12 | K1-en8 |  |
+| 6 | A Typologically Grounded Evaluation Framework for Word Order and Morphology Sensitivity in Multilingual Masked LMs | 2026 | ACL 2026.lrec-1.169; arXiv 2603.00432; DOI 10.63317/34sp5kjstcea | A-en5, A-en7 | известно до протокола |
+| 7 | Abstain and Validate: A Dual-LLM Policy for Reducing Noise in Agentic Program Repair |  | arXiv 2510.03217 | C-en3 |  |
+| 8 | ACL 2026 DocInsights: сохранность спанов при разборе документов (2026.docinsights-1.19; название не установлено) |  | ACL 2026.docinsights-1.19 | B-en3 |  |
+| 9 | Adversarial GLUE: A Multi-Task Benchmark for Robustness Evaluation of Language Models | 2021 | arXiv 2111.02840 | C-en7, K1-en8 | уже разобрано |
+| 10 | AEON: a method for automatic evaluation of NLP test cases | 2022 | arXiv 2205.06439; DOI 10.1145/3533767.3534394 | C-en8 | уже разобрано |
+| 11 | An Analysis of Simple Data Augmentation for Named Entity Recognition |  | ACL 2020.coling-main.343 | A-en6, K1-en6 | уже разобрано |
+| 12 | An iterative metamorphic testing technique for web services and case studies | 2020 | DOI 10.1504/ijwgs.2020.110945 | K1-en5 |  |
+| 13 | AutoDiDact: Input Reduction over Inferred Structure |  | arXiv 2611.20969 | K3-en1 |  |
+| 14 | Automated Test Validators for Flaky Cyber-Physical System Simulators: Approach and Evaluation | 2026 | arXiv 2508.20902; DOI 10.1109/tse.2026.3685556 | C-en4 |  |
+| 15 | Automated Testing Linguistic Capabilities of NLP Models | 2024 | DOI 10.1145/3672455 | K1-en1 |  |
+| 16 | Automatic testing and improvement of machine translation | 2020 | arXiv 1910.02688; DOI 10.1145/3377811.3380420 | A-en2, C-en1 | уже разобрано |
+| 17 | Automatic Translation of Span-Prediction Datasets | 2023 | ACL 2023.ijcnlp-main.11 | B-en4 |  |
+| 18 | Beyond Accuracy: Behavioral Testing of NLP models with CheckList |  | ACL 2020.acl-main.442; arXiv 2005.04118 | A-en2, C-en5 | уже разобрано |
+| 19 | Bidirectional Empowerment of Metamorphic Testing and Large Language Models: A Systematic Survey | 2026 | arXiv 2605.13898 | C-en1, C-en4, C-en8, D3, K1-en4 |  |
+| 20 | Bug or not Bug? Analysing the Reasons Behind Metamorphic Relation Violations |  | arXiv 2305.09640 | K3-en7 |  |
+| 21 | Can the Verdict Be Wrong? Verdict Validity in Protocol-Level Security Testing of AI Agents | 2026 | DOI 10.5281/zenodo.24947805 | C-en4 |  |
+| 22 | Certified Robustness to Programmable Transformations in LSTMs | 2021 | ACL 2021.emnlp-main.82 | K3-en5 |  |
+| 23 | Composable Certificate Systems with a Machine-Checked Generic Checker: Resolution, Inductive Invariants and k-Induction | 2026 | DOI 10.5281/zenodo.24938221 | B-en8 |  |
+| 24 | Compositional Jailbreaking: An Empirical Analysis of Mutator Chain Interactions in Aligned LLMs | 2026 | arXiv 2605.15598 | K1-en8, K3-en5 |  |
+| 25 | Contextual Label Projection for Cross-Lingual Structured Prediction | 2024 | ACL 2024.naacl-long.321; arXiv 2309.08943 | A-en6 |  |
+| 26 | Contextualized Perturbation for Textual Adversarial Attack | 2021 | ACL 2021.naacl-main.400; arXiv 2009.07502 | K1-en2, K3-en4 | уже разобрано |
+| 27 | Cross-Lingual Clinical Annotation Projection as Constrained Text Generation: A Six-Language Study | 2026 | arXiv 2609.11450 | B-en4 |  |
+| 28 | Cross-Lingual Dependency Parsing by POS-Guided Word Reordering | 2020 | ACL 2020.findings-emnlp.265 | A-en1 |  |
+| 29 | Cross-Lingual Transfer of Named Entity Markup with Large Language Models | 2026 | DOI 10.3390/informatics13050070 | B-en4 |  |
+| 30 | Data Augmentation for Machine Translation via Dependency Subtree Swapping | 2023 | ACL 2023.ranlp-1.82; arXiv 2307.07025 | A-en4 |  |
+| 31 | Data Augmentation for Neural NLP | 2023 | arXiv 2302.11412 | B-en6, K1-en1, K1-en6 |  |
+| 32 | Data Augmentation via Dependency Tree Morphing for Low-Resource Languages | 2018 | ACL d18-1545; arXiv 1903.09460 | A-en1, A-en4, A-en7 | уже разобрано |
+| 33 | Data Augmentation via Subtree Swapping for Dependency Parsing of Low-Resource Languages | 2020 | ACL 2020.coling-main.339 | A-en4 | уже разобрано |
+| 34 | Data Augmentation with Automatic Label Preserving Transformation | 2020 | DOI 10.3929/ethz-b-000417757 | B-en6 |  |
+| 35 | DeepRoad: GAN-based metamorphic testing and input validation framework for autonomous driving systems | 2018 | arXiv 1802.02295; DOI 10.1145/3238147.3238187 | K3-en3 |  |
+| 36 | DelBugV: Delta-Debugging Neural Network Verifiers | 2023 | arXiv 2305.18558; DOI 10.34727/2023/isbn.978-3-85448-060-0_11 | D8, K3-en1 |  |
+| 37 | Delta Debugging in the Absence of Test Oracles Through Metamorphic Testing | 2026 | arXiv 2607.00929 | K3-en3, K3-en7 | уже разобрано |
+| 38 | Domain-Validity-Gated Metamorphic Testing of Scientific ML Surrogates | 2026 | arXiv 2606.17529 | C-en4, K1-en4 | уже разобрано |
+| 39 | Efficient generation of valid test inputs for deep neural networks via gradient search | 2023 | DOI 10.1002/smr.2550 | D6 |  |
+| 40 | Enhancing Valid Test Input Generation with Distribution Awareness for Deep Neural Networks | 2024 | DOI 10.1109/compsac61105.2024.00148 | D6 |  |
+| 41 | Entity Projection via Machine Translation for Cross-Lingual NER | 2019 | ACL d19-1100; arXiv 1909.05356 | B-en4 |  |
+| 42 | Evaluating the Validity of Word-level Adversarial Attacks with Large Language Models | 2024 | ACL 2024.findings-acl.292 | C-en7 |  |
+| 43 | Explaining NLP Models via Minimal Contrastive Editing (MiCE) | 2021 | ACL 2021.findings-acl.336; arXiv 2012.13985 | K3-en8 | уже разобрано |
+| 44 | Explanation-Guided Metamorphic Testing of Specialized Language Models: An Empirical Study | 2026 | arXiv 2608.07076; DOI 10.4230/artifacts.27688; DOI 10.4230/lipics.esem.2026.5 | C-en1, C-en6, D3 | известно до протокола |
+| 45 | From Untestable to Testable: Metamorphic Testing in the Age of Large Language Models | 2026 | arXiv 2603.24774; DOI 10.1109/mc.2026.3671990 | B-en7, C-en1, C-en8, D3 |  |
+| 46 | Frustratingly Easy Label Projection for Cross-lingual Transfer | 2023 | ACL 2023.findings-acl.357; arXiv 2211.15613 | B-en4 | уже разобрано |
+| 47 | Generating Textual Adversaries with Minimal Perturbation | 2022 | ACL 2022.findings-emnlp.337; arXiv 2211.06571; https://par.nsf.gov/biblio/10400390 | K1-en2, K3-en4 | уже разобрано |
+| 48 | HOMRS: High Order Metamorphic Relations Selector for Deep Neural Networks | 2021 | arXiv 2107.04863 | K1-en5 |  |
+| 49 | How do humans perceive adversarial text? A reality check on the validity and naturalness of word-based adversarial attacks | 2023 | ACL 2023.acl-long.491; arXiv 2305.15587 | C-en7 |  |
+| 50 | Improving Cross-lingual Transfer through Subtree-aware Word Reordering | 2023 | ACL 2023.findings-emnlp.52; arXiv 2310.13583 | A-en1, A-en7 |  |
+| 51 | Intergenerational Test Generation for Natural Language Processing Applications | 2023 | arXiv 2302.10499 | A-en2, B-en7, C-en1 | уже разобрано |
+| 52 | Knowledge-based Consistency Testing of Large Language Models |  | ACL 2024.findings-emnlp.596 | A-en2, B-en7, C-en1, C-en6, K1-en5 |  |
+| 53 | Liu, Liu, Chen. A new method for constructing metamorphic relations (QSIC 2012) |  |  | K1-ru3 | уже разобрано |
+| 54 | LLMorph: Automated Metamorphic Testing of Large Language Models | 2025 | arXiv 2603.23611; DOI 10.1109/ase63991.2025.00385 | B-en7, C-en1, C-en6, C-ru4, D3 | известно до протокола |
+| 55 | LLMs are Brittle to Simple Code Transformations: Introducing CETBench – A Benchmark for Code-Equivalence Checking | 2026 | ACL 2026.findings-acl.2070 | K1-en2 |  |
+| 56 | Lost in Reordering: Structural Sensitivity of Multilingual LLMs under Semantics-Preserving Perturbations | 2026 | ACL 2026.findings-emnlp.2317; arXiv 2609.03511; DOI 10.18653/2026.findings-emnlp.2317 | A-en5, B-en3, K1-en8 |  |
+| 57 | Machine Translation Testing via Syntactic Tree Pruning | 2024 | arXiv 2401.00751; DOI 10.1145/3640329 | A-en2, C-en1 | уже разобрано |
+| 58 | McConnell et al. Certifying algorithms (2011) |  | https://people.mpi-inf.mpg.de/~mehlhorn/ftp/certifyingalgorithms2.pdf | B-en8 | уже разобрано |
+| 59 | METAL: Metamorphic Testing Framework for Analyzing Large-Language Model Qualities | 2024 | arXiv 2312.06056; DOI 10.1109/icst60714.2024.00019 | D3 |  |
+| 60 | Metamorphic Relation Generation: State of the Art and Research Directions | 2025 | arXiv 2406.05397; DOI 10.1145/3708521 | C-en1, K1-en4 | уже разобрано |
+| 61 | Metamorphic testing of large language model question answering systems | 2025 | DOI 10.1117/12.3093102 | D1, D3 |  |
+| 62 | Metamorphic Testing of Large Language Models for Natural Language Processing | 2025 | arXiv 2511.02108; DOI 10.1109/icsme64153.2025.00025 | A-en2, B-en7, C-en1, C-en6, C-en8, C-ru4 … | уже разобрано, известно до протокола |
+| 63 | MORTAR: Multi-turn Metamorphic Testing for LLM-based Dialogue Systems |  | arXiv 2412.15557 | C-en8 |  |
+| 64 | MTTM: Metamorphic Testing for Textual Content Moderation Software | 2023 | arXiv 2302.05706; DOI 10.1109/icse48619.2023.00200 | C-en1, C-en8 |  |
+| 65 | MultiTACRED: A Multilingual Version of the TAC Relation Extraction Dataset | 2023 | ACL 2023.acl-long.210; arXiv 2305.04582 | B-en4 |  |
+| 66 | Natural Test Generation for Precise Testing of Question Answering Software | 2022 | DOI 10.1145/3551349.3556953 | C-en1, C-en8 | уже разобрано |
+| 67 | NL-Augmenter 🦎 → 🐍 A Framework for Task-Sensitive Natural Language Augmentation | 2023 | arXiv 2112.02721; DOI 10.3384/nejlt.2000-1533.2023.4725 | A-en1 | уже разобрано |
+| 68 | On the cost-effectiveness of composite metamorphic relations for testing deep learning systems | 2022 | DOI 10.1145/3524846.3527335 | K3-en3 |  |
+| 69 | On the Transferability of Minimal Prediction Preserving Inputs in Question Answering |  | arXiv 2009.08070 | K3-en8 |  |
+| 70 | orbilu.uni.lu 10993/61576, постпринт (название не установлено) |  | https://orbilu.uni.lu/bitstream/10993/61576/1/postprint.pdf | C-en6 |  |
+| 71 | PAXQA: Generating Cross-lingual Question Answering Examples at Training Scale | 2023 | ACL 2023.findings-emnlp.32; arXiv 2304.12206 | B-en4 |  |
+| 72 | Perturbations and Subpopulations for Testing Robustness in Token-Based Argument Unit Recognition | 2022 | arXiv 2209.14780 | B-en3 |  |
+| 73 | perturber: A Stateless Service for Semantics-Preserving Text Perturbations |  | arXiv 2610.12667 | B-en3 |  |
+| 74 | Phrase-level Textual Adversarial Attack with Label Preservation | 2022 | ACL 2022.findings-naacl.83; arXiv 2205.10710 | B-en3, K1-en2 |  |
+| 75 | Probing Model Signal-Awareness via Prediction-Preserving Input Minimization |  | arXiv 2011.14934 | K3-en2 | уже разобрано |
+| 76 | qaAskeR+: a novel testing method for question answering software via asking recursive questions | 2023 | DOI 10.1007/s10515-023-00380-2 | C-en1, C-en8 |  |
+| 77 | ReCoPII: A Relation-Grounded Framework for Building Contextual PII Masking Datasets |  | arXiv 2610.35925 | B-en3 |  |
+| 78 | Revisiting the cost-effectiveness of metamorphic relation composition | 2026 | DOI 10.1007/s11219-026-09743-w | D12 |  |
+| 79 | Risk-Aware Validation of LLM-Based Software Testing: Selective Test Acceptance, Metamorphic Relation Validation, and Intelligent Failure Reporting | 2026 | DOI 10.5281/zenodo.24756355 | C-en6 |  |
+| 80 | Robustness Tests of NLP Machine Learning Models: Search and Semantically Replace | 2021 | arXiv 2104.09978 | D5 |  |
+| 81 | SAINT: syntactic-aware insertion transformer for NER augmentation (IJCAI 2023) |  | https://ijcai.org/proceedings/2023/567.md; https://www.ijcai.org/proceedings/2023/0567.pdf | A-en6 |  |
+| 82 | SALTED: A Framework for SAlient Long-tail Translation Error Detection | 2022 | ACL 2022.findings-emnlp.379; arXiv 2205.09988 | A-en2, B-en7, C-en1, C-en6, K1-en5 |  |
+| 83 | Second-Order NLP Adversarial Examples | 2020 | ACL 2020.blackboxnlp-1.22; arXiv 2010.01770 | C-en7 |  |
+| 84 | Segura et al. A Survey on Metamorphic Testing (TSE 2016) |  | https://eprints.whiterose.ac.uk/110335/1/segura16-tse.pdf | K1-en4, K1-en5 | уже разобрано |
+| 85 | Shaking Syntactic Trees on the Sesame Street: Multilingual Probing with Controllable Perturbations | 2021 | ACL 2021.mrl-1.17; arXiv 2109.14017 | A-en1, A-en4, A-en5 | уже разобрано |
+| 86 | SpanAlign: Efficient Sequence Tagging Annotation Projection into Translated Data applied to Cross-Lingual Opinion Mining | 2021 | ACL 2021.wnut-1.27 | B-en4 |  |
+| 87 | SQJ 2025, DOI 10.1007/s11219-025-09716-5 (название не установлено) |  | https://api.crossref.org/works/10.1007%2fs11219-025-09716-5 | K3-en3 |  |
+| 88 | Structure-invariant testing for machine translation | 2020 | arXiv 1907.08710; DOI 10.1145/3377811.3380339 | C-en1 | уже разобрано |
+| 89 | Structure-Preserving Document-Level Data Augmentation via Discourse Parsing | 2026 | arXiv 2610.19497 | A-en1, B-en6, K1-en6 | известно до протокола |
+| 90 | Substructure Substitution: Structured Data Augmentation for NLP | 2021 | ACL 2021.findings-acl.307; arXiv 2101.00411 | A-en1, A-en4 | уже разобрано |
+| 91 | Sukkerd et al. Understanding regression failures through test-passing and test-failing code changes (ICSE 2013 NIER) |  | https://www.cs.ubc.ca/~bestchai/papers/icse13_nier.pdf | K3-ru4 |  |
+| 92 | SynDARin: Synthesising Datasets for Automated Reasoning in Low-Resource Languages |  | ACL 2025.coling-main.430 | B-en1 |  |
+| 93 | Syntax-driven Data Augmentation for Named Entity Recognition |  | ACL 2022.pandl-1.7; arXiv 2208.06957; https://par.nsf.gov//servlets/purl/10436177 | A-en1, A-en6 |  |
+| 94 | T-Projection: High Quality Annotation Projection for Sequence Labeling Tasks | 2023 | ACL 2023.findings-emnlp.1015; arXiv 2212.10548 | B-en4, B-ru3, D10 | уже разобрано |
+| 95 | TestAug (COLING 2022) |  | ACL 2022.coling-1.307 | C-en2 |  |
+| 96 | Testing Question Answering Software with Context-Driven Question Generation | 2025 | arXiv 2511.07924 | A-en2 | уже разобрано |
+| 97 | The Devil Is in the Word Alignment Details: On Translation-Based Cross-Lingual Transfer for Token Classification Tasks | 2025 | ACL 2025.findings-acl.931; arXiv 2505.10507 | B-en4 |  |
+| 98 | The Effect of Alignment Correction on Cross-Lingual Annotation Projection | 2023 | ACL 2023.law-1.24 | B-en4, D10 |  |
+| 99 | The Galactic Dependencies Treebanks: |  | ACL q16-1035; arXiv 1710.03838 | A-en7 |  |
+| 100 | Theoretical and Empirical Analyses of the Effectiveness of Metamorphic Relation Composition | 2020 | DOI 10.1109/tse.2020.3009698 | D12 | уже разобрано |
+| 101 | To Augment or Not to Augment? A Comparative Study on Text Augmentation Techniques for Low-Resource NLP | 2022 | ACL 2022.cl-1.2; arXiv 2111.09618; DOI 10.1162/coli_a_00425 | A-en1, A-en4 |  |
+| 102 | Toward Automated Validation of Language Model Synthesized Test Cases using Semantic Entropy |  | arXiv 2411.08254 | C-en2 |  |
+| 103 | Towards Fast and Accurate Modeling for Cross-Lingual Label Projection | 2026 | ACL 2026.acl-long.1817 | B-en4 |  |
+| 104 | Understanding neural code intelligence through program simplification | 2021 | arXiv 2106.03353; DOI 10.1145/3468264.3468539 | K3-en1 | уже разобрано |
+| 105 | Validity-Preserving Delta Debugging via Generator Trace Reduction | 2025 | arXiv 2402.04623; DOI 10.1145/3705305 | K3-en1 |  |
+| 106 | Verification Witnesses | 2022 | DOI 10.1145/3477579 | B-en8 |  |
+| 107 | When and how to paraphrase for named entity recognition? |  | ACL 2023.acl-long.390 | A-en6 |  |
+| 108 | Word Closure-Based Metamorphic Testing for Machine Translation | 2024 | arXiv 2312.12056; DOI 10.1145/3675396 | B-en1, C-en1, C-en8, D4 |  |
+| 109 | Word Reordering for Zero-shot Cross-lingual Structured Prediction | 2021 | ACL 2021.emnlp-main.338 | A-en1 |  |
+| 110 | XOXO: Stealthy Cross-Origin Context Poisoning Attacks against AI Coding Assistants | 2026 | ACL 2026.acl-long.521 | K3-en2 |  |
+| 111 | Yakusheva, Khritankov. Composite metamorphic relations for integration testing (arXiv 2305.00888) | 2023 | arXiv 2305.00888 | K1-ru3 |  |
+| 112 | ZAP: An Open-Source Multilingual Annotation Projection Framework | 2018 | DOI 10.63317/2f5psdsq3zn2 | D10 |  |
+| 113 | Zeller (копия, курс Columbia; какая статья — проверить) |  | https://www.cs.columbia.edu/~junfeng/08fa-e6998/sched/readings/delta-debug-1.pdf | K3-en2, K3-ru4 |  |
+| 114 | Zeller (копия, курс Columbia; какая статья — проверить) |  | https://www.cs.columbia.edu/~junfeng/08fa-e6998/sched/readings/delta-debug-2.pdf | K3-en2, K3-en7 |  |
+| 115 | Zeller, Hildebrandt. Simplifying and Isolating Failure-Inducing Input (TSE 2002) |  | https://homes.cs.washington.edu/~mernst/teaching/6.893/readings/zeller-tse.pdf; https://www.cs.columbia.edu/~junfeng/08fa-e6998/sched/readings/delta-debug-input.pdf | K3-en2, K3-en7, K3-ru4 | уже разобрано |
+| 116 | Zeller. Yesterday, my program worked. Today, it does not. Why? (ESEC/FSE 1999) |  | https://www.cs.purdue.edu/homes/xyzhang/fall07/papers/p253-zeller.pdf; https://www.st.cs.uni-saarland.de/publications/files/zeller-esec-1999.pdf | K3-en2, K3-ru4 | уже разобрано |
+| 117 | Влияние порядка слов на качество межъязыкового переноса моделей для распознавания эмоций на русском языке | 2025 |  | A-ru3 |  |
+| 118 | глава Springer, DOI 10.1007/978-3-662-58496-5_12 (название не установлено) |  | https://doi.org/10.1007/978-3-662-58496-5_12 | K1-ru3 |  |
+| 119 | ИТМО, НТВ 2023: проверка языковых моделей текстовыми атаками (ntv.ifmo.ru 22367) |  | https://ntv.ifmo.ru/file/article/22367.pdf | C-ru2 |  |
+| 120 | ИТМО: методы текстовой аугментации (LAMBADA, Paraphrases Syntax Tree, …), kmu.itmo.ru/26644 |  | https://kmu.itmo.ru/file/download/application/26644 | A-ru2 |  |
+| 121 | Карпов и др. Adaptation of General Concepts of Software Testing to Neural Networks (Программирование, 2018) |  |  | K1-ru4 |  |
+| 122 | Метод тестирования лингвистических моделей машинного обучения текстовыми состязательными примерами | 2023 |  | C-ru3 |  |
+| 123 | О применении причинно-следственных моделей в тестировании систем машинного обучения | 2024 |  | C-ru4 |  |
+| 124 | Состязательное тестирование больших языковых моделей | 2025 |  | C-ru3 |  |
+| 125 | Якушева, Хританков. Систематический обзор методов составления тестовых инвариантов (ПСТП, 2024) | 2024 |  | C-ru1, C-ru4, K1-ru3 |  |
+
+### 2.6. Ограничения этапа
+
+- Отбор по названию сделал один оценщик (ассистент), `independent: false`; названия в списках для отбора обрезались до 80–105 знаков.
+- Граница Е3 / Е4 грубая (Е3 — явно не текстовые области: изображения, звук, роботы и т. п.; прочее нерелевантное — Е4); на число кандидатов она не влияет.
+- Записи WebSearch без названия (адрес вместо названия) решались по адресу и пересказу выдачи; у 6 кандидатов название не установлено (4 — неизвестные работы, 2 — копии статей Zeller с курса Columbia) — это проверяется в Задаче 3.
+- Ранжирование OpenAlex, КиберЛенинки и WebSearch непрозрачно; выдачи сохранены с датой и временем.
 
 ## 3. Снежный ком, отечественные работы, отбор
 

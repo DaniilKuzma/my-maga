@@ -1,0 +1,28 @@
+{
+ "code": "D11",
+ "source": "openalex_title",
+ "query_sent": "https://api.openalex.org/works?filter=title.search%3Aword%20order%20robustness%2Cpublication_year%3A2018-2026&per-page=50&select=id,doi,display_name,publication_year,primary_location,locations",
+ "datetime": "2026-12-19T08:53:11+01:00",
+ "total": 2,
+ "records": [
+  {
+   "pos": 1,
+   "id": "W4323073024",
+   "doi": "10.48550/arxiv.2303.01191",
+   "arxiv": "2303.01191",
+   "title": "Denoising-based UNMT is more robust to word-order divergence than MASS-based UNMT",
+   "year": 2023,
+   "venue": "arXiv"
+  },
+  {
+   "pos": 2,
+   "id": "W7166053152",
+   "doi": "10.5281/zenodo.20893836",
+   "arxiv": null,
+   "title": "Intermediate-Task Training on English Syntactic Parsing Enhances Zero-Shot Robustness to Word Order Perturbations in XCOPA",
+   "year": 2026,
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+  }
+ ],
+ "cost_usd": 0.001
+}
