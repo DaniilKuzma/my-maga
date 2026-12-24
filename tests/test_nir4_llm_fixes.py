@@ -14,6 +14,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest import mock
+import warnings
 
 from nir4 import llm, registry, settings
 from tests.test_nir4_custom import call
@@ -37,7 +38,8 @@ class CommandLineTest(Sandbox):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "llm.json"
             path.write_text(json.dumps({**LLM_DEMO, "kind": "single_step"}), encoding="utf-8")
-            with mock.patch.object(llm, "Generator", generator):
+            with mock.patch.object(llm, "Generator", generator), warnings.catch_warnings():
+                warnings.simplefilter("ignore")  # a CUDA build of torch warns on a computer without NVIDIA
                 return call(["run", str(path), "--until", "test", "--root", temp], Path(temp))
 
     def test_an_error_of_the_model_is_one_line(self):

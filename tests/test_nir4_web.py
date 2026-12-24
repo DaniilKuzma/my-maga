@@ -182,6 +182,15 @@ class ServerLockTest(unittest.TestCase):
         finally:
             server.kill()
             server.wait()
+            # the launcher of .venv is gone, the interpreter it started dies a moment later: until then Windows keeps
+            # jobs.lock open and tearDown cannot remove the directory
+            deadline = time.time() + 30
+            while time.time() < deadline:
+                try:
+                    (self.root / web_app.LOCK).unlink(missing_ok=True)
+                    break
+                except PermissionError:
+                    time.sleep(0.05)
 
 
 class RequirementsTest(unittest.TestCase):
