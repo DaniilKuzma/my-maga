@@ -93,3 +93,9 @@ outputs/ner/*/suites/suite.jsonl
 outputs/ner/*/runs/*/records.jsonl
 # NER, задачи 9 и 11: записи поиска цепочек и минимизации (хеши — в outputs/ner/*/chains/counts.json; scripts/ner_eval.py chains)
 outputs/ner/*/chains/*.jsonl
+# Пригодность, Задача 4: журнал генератора, экспорт и набор на TyDi QA ru, кэш предсказаний (хеши — в outputs/validity/tydi/counts.json
+# и suite/suite.json; воспроизводятся scripts/validity_tydi.py suite)
+outputs/validity/tydi/gen/*.jsonl
+outputs/validity/tydi/gen/run.checkpoints/
+outputs/validity/tydi/suite/suite.jsonl
+outputs/validity/cache/

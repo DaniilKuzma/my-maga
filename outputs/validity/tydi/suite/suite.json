@@ -1,0 +1,266 @@
+{
+ "schema": "nir2_suite",
+ "suite": "S2",
+ "corpus": "tydiqa_ru",
+ "configuration": {
+  "candidates": "all",
+  "positions": "clause",
+  "families": [
+   "adverbial_clause_swap",
+   "argument_group_move",
+   "place_group_move",
+   "source_group_move",
+   "time_group_move"
+  ],
+  "parser_check": "none",
+  "casing": "strict",
+  "locality": "none"
+ },
+ "generator_manifest_sha256": "93dff4692b93b91234bb7044488808a2f218eed49286daa007ff6689aed4a4e8",
+ "generator_run_sha256": [
+  "93dff4692b93b91234bb7044488808a2f218eed49286daa007ff6689aed4a4e8"
+ ],
+ "input_sha256": "5e49838924ad55de548adcc37b5bbb189cd4caa7b993ae071f800ae2271fd7b9",
+ "log": {
+  "path": "outputs/validity/tydi/gen/run.jsonl",
+  "sha256": "6fa8b929e57569a0b456347584641c170f8a01db54d737789402bec7d1e29993"
+ },
+ "export": {
+  "path": "outputs/validity/tydi/gen/run.allowed.jsonl",
+  "sha256": "7a5f3d40bb283a01e031f2b1185598ab84d6d73d558feb74c44e2aa81cc2cdd8",
+  "checker": {
+   "records": 2150,
+   "annotations": 2165,
+   "formal_checks_passed": true,
+   "independent_semantic_validation": false
+  }
+ },
+ "code_sha256": {
+  "nir2/suite.py": "fd8488433a30f36096adee2ded0cb3d85dc8e1b3aae5de50b2e36983fd9577ca",
+  "scripts/check_qa_export.py": "b22efcaa8f80e1bfd50c0357f6af44de1dd6e6533f966076b008dee15bbcd083"
+ },
+ "records": 6999,
+ "candidates": 12289,
+ "candidates_without_mapped_answers": 1200,
+ "joined_export_log": 2150,
+ "tests": 11081,
+ "derivations": 11081,
+ "tests_with_merged_derivations": 0,
+ "build_errors": [
+  {
+   "test_key": "5df33ef47e95745298fb9c37a6464fc2e4d2775eaf1c70ec0c20a978ddeee1c2:86bd72970c8bb50c5d933eeaae826b5d1bb376b3c1dcf8d333d5250f8920110a:27",
+   "candidate_ids": [
+    "363:argument_group_move:86bd72970c8bb50c5d933eeaae826b5d1bb376b3c1dcf8d333d5250f8920110a"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "6d5f947b029f3a120cddb0bbe3a554e145a56d8a7a6ac8db52fbfa0134e71647:e47d3e2875ab177a6f8fbfc73a1f30d24dbc368d63b8a52b9c833987c8eead5e:144",
+   "candidate_ids": [
+    "1824:time_group_move:e47d3e2875ab177a6f8fbfc73a1f30d24dbc368d63b8a52b9c833987c8eead5e"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "42663e4a435aaf909f16dc225e21c4763dd7928d3bafc72f6839df289404d547:d5fdbaa76bdc3fa09e068279087983ef8e35274d686838dac6fe7dfb0ceae2ab:40",
+   "candidate_ids": [
+    "2893:argument_group_move:d5fdbaa76bdc3fa09e068279087983ef8e35274d686838dac6fe7dfb0ceae2ab"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "4deeb20bb51922b3f2bb1b4ee446f24a7efd29f9d49432f8f741223ed553fcb3:dc0965ad6e0a412204357885677e72d30b702535dbf4d6d744d3a424c5c2a529:63",
+   "candidate_ids": [
+    "5501:time_group_move:dc0965ad6e0a412204357885677e72d30b702535dbf4d6d744d3a424c5c2a529"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "4deeb20bb51922b3f2bb1b4ee446f24a7efd29f9d49432f8f741223ed553fcb3:d246acf9eea1a32785e78c3555cca02db4afa6faf5af5b688403570d3471196e:63",
+   "candidate_ids": [
+    "5501:time_group_move:d246acf9eea1a32785e78c3555cca02db4afa6faf5af5b688403570d3471196e"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "4deeb20bb51922b3f2bb1b4ee446f24a7efd29f9d49432f8f741223ed553fcb3:e173e632282e23b0e52bd1414fdf0c54cc317a4084219976b53f5b97c41c07fd:63",
+   "candidate_ids": [
+    "5501:time_group_move:e173e632282e23b0e52bd1414fdf0c54cc317a4084219976b53f5b97c41c07fd"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "d9ec6d61dcacc2f7020e72f48e690ef72a2f31482083399e7efb6f52804432af:2356087d6f01fe782ec627782d381c2eace1f92813cd55c3fa834840b0923b9b:133",
+   "candidate_ids": [
+    "5816:argument_group_move:2356087d6f01fe782ec627782d381c2eace1f92813cd55c3fa834840b0923b9b"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  },
+  {
+   "test_key": "552bb869fc93435c24b654d56b880e428d9deb46cf6a1fcd1bc04f6993589c53:3ba88bd312c02f61720a6ff12f8cda1f608dcc69c7d902655a77e71ce8d4e1f0:210",
+   "candidate_ids": [
+    "5871:argument_group_move:3ba88bd312c02f61720a6ff12f8cda1f608dcc69c7d902655a77e71ce8d4e1f0"
+   ],
+   "errors": [
+    "failed: answer glued to adjacent word"
+   ]
+  }
+ ],
+ "layers": {
+  "ALLOW": {
+   "tests": 2150,
+   "contexts": 1182,
+   "source_questions": 1268,
+   "by_status": {
+    "ALLOW": 2150
+   },
+   "by_family": {
+    "adverbial_clause_swap": 2,
+    "argument_group_move": 431,
+    "place_group_move": 316,
+    "source_group_move": 2,
+    "time_group_move": 1399
+   },
+   "by_position": {
+    "after_predicate_block": 577,
+    "before_head": 291,
+    "before_predicate_block": 508,
+    "clause_start": 247,
+    "clause_swap": 2,
+    "sentence_start": 525
+   },
+   "by_reason_code": {},
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 2,
+    "argument_group_move": 431,
+    "place_group_move": 316,
+    "source_group_move": 2,
+    "time_group_move": 1399
+   }
+  },
+  "DEFER": {
+   "tests": 1750,
+   "contexts": 1205,
+   "source_questions": 1316,
+   "by_status": {
+    "DEFER": 1750
+   },
+   "by_family": {
+    "adverbial_clause_swap": 13,
+    "argument_group_move": 630,
+    "place_group_move": 323,
+    "source_group_move": 2,
+    "time_group_move": 782
+   },
+   "by_position": {
+    "after_predicate_block": 80,
+    "before_head": 51,
+    "before_predicate_block": 268,
+    "clause_start": 460,
+    "clause_swap": 13,
+    "sentence_start": 878
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 18,
+    "capitalization_conflict": 9,
+    "clause_attachment": 2,
+    "clause_internal_punctuation": 8,
+    "clause_pronoun": 8,
+    "discourse_marker": 23,
+    "motion_verb_argument": 27,
+    "multiple_direct_subjects": 209,
+    "nonfinite_clause": 161,
+    "numeral_adjacency": 5,
+    "parser_disagreement": 803,
+    "place_apposition_left_behind": 17,
+    "reference_group": 126,
+    "relative_clause_left_behind": 14,
+    "uncertain_capital": 49,
+    "uncertain_lowercase": 704,
+    "unusual_spacing": 26
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 13,
+    "argument_group_move": 630,
+    "place_group_move": 323,
+    "source_group_move": 2,
+    "time_group_move": 782
+   }
+  },
+  "B": {
+   "tests": 11081,
+   "contexts": 3542,
+   "source_questions": 3902,
+   "by_status": {
+    "REJECT": 7181,
+    "ALLOW": 2150,
+    "DEFER": 1750
+   },
+   "by_family": {
+    "adverbial_clause_swap": 16,
+    "argument_group_move": 5687,
+    "place_group_move": 1277,
+    "source_group_move": 23,
+    "time_group_move": 4078
+   },
+   "by_position": {
+    "after_predicate_block": 1058,
+    "before_head": 492,
+    "before_predicate_block": 1087,
+    "clause_start": 1397,
+    "clause_swap": 16,
+    "sentence_start": 7031
+   },
+   "by_reason_code": {
+    "adjacent_modifier_left_behind": 97,
+    "capitalization_conflict": 50,
+    "clause_attachment": 2,
+    "clause_internal_punctuation": 9,
+    "clause_membership": 848,
+    "clause_pronoun": 9,
+    "correlative_word": 1,
+    "crossed_boundary": 5496,
+    "different_clause": 3915,
+    "discourse_marker": 175,
+    "focus_scope": 438,
+    "group_punctuation": 1509,
+    "morphology": 1182,
+    "motion_verb_argument": 49,
+    "multiple_direct_subjects": 1110,
+    "nonfinite_clause": 276,
+    "numeral_adjacency": 10,
+    "output_annotation": 4,
+    "parser_disagreement": 840,
+    "place_apposition_left_behind": 31,
+    "reference_group": 1250,
+    "relative_clause_left_behind": 27,
+    "uncertain_capital": 282,
+    "uncertain_lowercase": 3288,
+    "unsupported_time_from": 3,
+    "unusual_spacing": 175
+   },
+   "by_family_any_derivation_overlapping": {
+    "adverbial_clause_swap": 16,
+    "argument_group_move": 5687,
+    "place_group_move": 1277,
+    "source_group_move": 23,
+    "time_group_move": 4078
+   }
+  }
+ },
+ "suite_sha256": "20dcc5ac3cc068e44680081f77c17fa4b6efe33294d5bcdad6ab478cc960b79a"
+}

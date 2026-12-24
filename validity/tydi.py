@@ -7,6 +7,7 @@ questions of the probe too. The unit of independence is the article; articles th
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from itertools import combinations
 import json
 import re
 import unicodedata
@@ -124,8 +125,7 @@ def units(rows):
             index[x].append(c)
     hits = Counter()
     for cs in index.values():
-        for c in cs[1:]:
-            hits[cs[0], c] += 1  # enough for a union: every copy meets the first holder of the shingle
+        hits.update(combinations(sorted(set(cs)), 2))
     joined = 0
     for (a, b), n in hits.items():
         if n / min(size[a], size[b]) >= SHARED and root(contexts[a]) != root(contexts[b]):

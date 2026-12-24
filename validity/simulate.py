@@ -109,7 +109,7 @@ def solve(f, low, high):
 class Population:
     """Pairs sorted by (cell, context), cell = 3·(no violation) + layer; p — the chance to be valid of the test of a pair."""
 
-    def __init__(self, rng, corpus="E", size="tydi", model=None, copies=1, shares=PLAN, broken=None, odds=None, rho=0, labeller=None, n=None):
+    def __init__(self, rng, corpus="E", size="tydi", model=None, copies=1, shares=PLAN, broken=None, odds=None, rho=0, labeller=None, n=None, fifth=None):
         rows, self.contexts, tests, models = load_questions() if size == "questions" else load(corpus)
         if model or copies > 1:
             rows = rows[rows[:, 4] == models.index(model or "mbert_squad1")]
@@ -123,7 +123,7 @@ class Population:
             layer = np.zeros(tests, int)
             layer[rows[:, 1]] = rows[:, 2]
             rows = rows[(rng.random(tests) < np.minimum(1, TESTS / np.bincount(layer, minlength=3))[layer])[rows[:, 1]]]
-            rows = np.concatenate([rows, rows[rows[:, 4] == rng.integers(len(models))]])  # the fifth repeats one of the four
+            rows = np.concatenate([rows, rows[rows[:, 4] == (rng.integers(len(models)) if fifth is None else models.index(fifth))]])  # the fifth repeats one of the four
             units, rows[:, 0] = np.unique(rows[:, 0], return_inverse=True)
             self.contexts = max(QUESTIONS, len(units))  # questions without tests are units too
         c, t, g, v = rows[:, :4].T

@@ -1,0 +1,47 @@
+{
+ "mbert_squad1": {
+  "hf_id": "salti/bert-base-multilingual-cased-finetuned-squad",
+  "revision": "67e1c66b2a369772eb14916a958f7094c8c00d06",
+  "card": true,
+  "card_matches_the_record": true,
+  "card_names_tydi": false,
+  "finetuning_data": "SQuAD v1.1 train (card: 'Multilingual BERT fine-tuned on SQuADv1.1'; ARCD and XQuAD are listed in the card metadata but reported as zero-shot evaluation)",
+  "may_have_seen": "Wikipedia of many languages in mBERT pretraining (no QA labels); SQuAD v1.1 train. XQuAD is a translation of SQuAD v1.1 dev, not train. Model of the NIR-1 pilot"
+ },
+ "mdeberta_squad2": {
+  "hf_id": "timpal0l/mdeberta-v3-base-squad2",
+  "revision": "08d6e89c7a6557f967db2e1021f7f640483400ed",
+  "card": true,
+  "card_matches_the_record": true,
+  "card_names_tydi": false,
+  "finetuning_data": "SQuAD 2.0 (card metadata: squad_v2; base microsoft/mdeberta-v3-base)",
+  "may_have_seen": "CC-100 in mDeBERTa pretraining (no QA labels); SQuAD 2.0 train"
+ },
+ "xlmr_large_squad2": {
+  "hf_id": "deepset/xlm-roberta-large-squad2",
+  "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+  "card": true,
+  "card_matches_the_record": true,
+  "card_names_tydi": false,
+  "finetuning_data": "SQuAD 2.0 train (card: 'Training data: SQuAD 2.0'; eval: SQuAD dev, German MLQA, German XQuAD)",
+  "may_have_seen": "CommonCrawl CC-100 in XLM-R pretraining (may contain the Wikipedia texts of SberQuAD and XQuAD, no QA labels); SQuAD 2.0 train. German XQuAD used for evaluation only"
+ },
+ "xlmr_base_squad2": {
+  "hf_id": "deepset/xlm-roberta-base-squad2",
+  "revision": "a5fab9908c8d856e8c583fd41ba6d92444e46477",
+  "card": true,
+  "card_matches_the_record": true,
+  "card_names_tydi": false,
+  "finetuning_data": "SQuAD 2.0 train (card: 'Training data: SQuAD 2.0'; eval data: SQuAD 2.0 dev set, German MLQA, German XQuAD)",
+  "may_have_seen": "CommonCrawl CC-100 in XLM-R pretraining (may contain the Wikipedia texts of SberQuAD and XQuAD, no QA labels); SQuAD 2.0 train. German XQuAD used by the publisher for evaluation only; XQuAD is a translation of SQuAD v1.1 dev, not train"
+ },
+ "mdeberta_ctrl": {
+  "hf_id": null,
+  "revision": "sha256:bcc1cc52d0e37ad2e02ec27ad79b4b8aecd5e80385a19ba30a32bf3fb2c8dc3c",
+  "card": false,
+  "card_matches_the_record": false,
+  "card_names_tydi": false,
+  "finetuning_data": "data/ctrl_train.jsonl: SberQuAD train questions of the contexts of ranks 1–2000, of the dev part of validation and of E_B (research/nir2_extension_protocol.md §3)",
+  "may_have_seen": "CC-100 in mDeBERTa pretraining (no QA labels); SberQuAD train questions (not validation questions) of 4377 contexts: ranks 1–2000, the dev part of validation and E_B (data/ctrl_train.jsonl, 22355 questions; questions without the answer in the context are left out by the alignment rule). Not seen: the contexts of sberquad_val_eval, E_A, XQuAD ru and data/ctrl_sanity.jsonl, exactly and after normalisation (tests/test_nir2_extension.py)"
+ }
+}
