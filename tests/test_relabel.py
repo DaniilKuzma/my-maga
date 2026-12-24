@@ -8,6 +8,7 @@ import unittest
 from unittest import mock
 
 from scripts import relabel, relabel_classes, relabel_external, relabel_guards, relabel_llm, relabel_sensitivity
+from tests import needs
 
 
 class ChangedSentencesTest(unittest.TestCase):
@@ -386,6 +387,11 @@ class ConsensusTest(unittest.TestCase):
                 self.assertIn(value, relabel.FIELD_VALUES[field], field)
 
 
+# the suites of NIR-2 read by scripts/review2.py::main_review_inputs; not in git (tests/needs.py)
+SENSITIVITY_SUITES = tuple(f"outputs/nir2/eval/suites/{corpus}/{suite}/suite.jsonl"
+                           for corpus in ("sberquad_val_eval", "xquad_ru") for suite in ("S2", "S3"))
+
+
 class SensitivityTest(unittest.TestCase):
     """scripts/relabel_sensitivity.py (§24.8, §24.15): labels put into the records in memory."""
 
@@ -427,6 +433,7 @@ class SensitivityTest(unittest.TestCase):
     def test_the_old_labels_reproduce_the_records(self):
         if not (relabel.OUTPUT / "labels_consensus.jsonl").exists():
             self.skipTest("no labels here")
+        needs.require(*SENSITIVITY_SUITES)
         from scripts import review2
         recorded = json.loads((relabel.ROOT / "outputs/main_experiment/review_summary.json").read_text(encoding="utf8"))
         self.assertEqual(relabel_sensitivity.nir1_summary(), recorded)
@@ -458,6 +465,7 @@ class SensitivityTest(unittest.TestCase):
     def test_the_old_labels_reproduce_the_records_of_the_rest(self):
         if not (relabel.OUTPUT / "labels_consensus.jsonl").exists():
             self.skipTest("no labels here")
+        needs.require(*SENSITIVITY_SUITES)
         from scripts import review2
         main_inputs, ext_inputs = review2.main_review_inputs(), relabel_sensitivity.extension_inputs()
         s = relabel_sensitivity

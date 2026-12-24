@@ -172,11 +172,18 @@ GRAMMAR_CLASS = {"MARKED": 1, "BROKEN": 1, "OK": 0}  # UNSURE is left out (§24.
 
 
 def roc_auc(truth, scores):
-    """Area under the ROC curve (sklearn); None when one class is absent."""
-    if len(set(truth)) < 2:
+    """Area under the ROC curve; None when one class is absent. The share of pairs (positive, negative) ordered by the
+    score, a tie counts half: by the mean ranks (Mann-Whitney), the same number as sklearn.metrics.roc_auc_score —
+    scikit-learn is in no requirements file, and without it the test of the signal failed on CI."""
+    import numpy as np
+    truth, scores = np.asarray(truth, dtype=bool), np.asarray(scores, dtype=float)
+    positive, negative = int(truth.sum()), int((~truth).sum())
+    if not positive or not negative:
         return None
-    from sklearn.metrics import roc_auc_score
-    return round(float(roc_auc_score(truth, scores)), 4)
+    _, group, size = np.unique(scores, return_inverse=True, return_counts=True)
+    last = np.cumsum(size)  # the greatest rank of each group of equal scores
+    ranks = (last - (size - 1) / 2)[group.ravel()]
+    return round(float((ranks[truth].sum() - positive * (positive + 1) / 2) / (positive * negative)), 4)
 
 
 def s1_auc(annotators=("a1", "yandex"), relabel=ROOT / "outputs/relabel", output=OUTPUT / "s1_auc.json"):
