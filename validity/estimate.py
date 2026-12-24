@@ -66,15 +66,15 @@ def quantities(t, second="clean", design="layers"):
 
 
 def resample(block, resamples, rng, chunk=10):
-    """Totals of `resamples` bootstrap samples of the contexts of a block (contexts, 3, 2, 3). The chunk does not change the
+    """Totals of `resamples` bootstrap samples of the contexts of a block (contexts, ..., 3, 2, 3). The chunk does not change the
     numbers; a small one stays in the cache of a core, which is several times faster with many processes."""
     n = len(block)
-    flat, out = np.asarray(block, float).reshape(n, 18), []
+    flat, out = np.asarray(block, float).reshape(n, -1), []
     for start in range(0, resamples, chunk):
         size = min(chunk, resamples - start)
         draw = rng.integers(0, n, (size, n)) + np.arange(size)[:, None] * n
         out.append(np.bincount(draw.ravel(), minlength=size * n).reshape(size, n).astype(float) @ flat)
-    return np.concatenate(out).reshape(resamples, 3, 2, 3)
+    return np.concatenate(out).reshape(resamples, *np.shape(block)[1:])
 
 
 def interval(point, draws, method, log):

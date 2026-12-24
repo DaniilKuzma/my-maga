@@ -69,6 +69,31 @@ def load(corpus):
     return np.array(rows, dtype=np.int64), len(contexts), len(tests), tuple(models)
 
 
+TESTS = np.array([53, 42, 121]) / 146 * 7053  # §10.7: tests by layers with the starts of the answers restored (the probe)
+QUESTIONS = 7053
+
+
+@lru_cache(maxsize=1)
+def load_questions():
+    """`load("E")` with the question in place of the context (from the suite of E, which is not in git)."""
+    rows, _, tests, models = load("E")
+    contexts = {}
+    number = {}
+    with open(validity.ROOT / "outputs/nir2/extension/suites/sberquad_train_free/S2/suite.jsonl", encoding="utf-8") as f:
+        question = {r["test_id"]: r["input_index"] for r in map(json.loads, f)}
+    for path in sorted((validity.ROOT / CORPORA["E"][1]).glob("*/S2/predictions.jsonl")):
+        from nir4 import registry
+        with open(path, encoding="utf-8") as f:  # the numbering of the tests of `load`
+            for _, t in sorted(e.read_pairs(map(json.loads, f), registry.excluded_contexts(path.parts[-3], CORPORA["E"][0]))):
+                number.setdefault(t, len(number))
+    unit = np.zeros(tests, int)
+    for t, i in number.items():
+        unit[i] = contexts.setdefault(question[t], len(contexts))
+    rows = rows.copy()
+    rows[:, 0] = unit[rows[:, 1]]
+    return rows, len(contexts), tests, models
+
+
 def expit(x):
     return 1 / (1 + exp(-x))
 
@@ -85,7 +110,7 @@ class Population:
     """Pairs sorted by (cell, context), cell = 3·(no violation) + layer; p — the chance to be valid of the test of a pair."""
 
     def __init__(self, rng, corpus="E", size="tydi", model=None, copies=1, shares=PLAN, broken=None, odds=None, rho=0, labeller=None, n=None):
-        rows, self.contexts, tests, models = load(corpus)
+        rows, self.contexts, tests, models = load_questions() if size == "questions" else load(corpus)
         if model or copies > 1:
             rows = rows[rows[:, 4] == models.index(model or "mbert_squad1")]
         rows = np.tile(rows, (copies, 1))
@@ -94,6 +119,13 @@ class Population:
             layer = np.zeros(tests, int)
             layer[rows[:, 1]] = rows[:, 2]
             rows = rows[(rng.random(tests) < np.minimum(1, target / np.bincount(rows[:, 2], minlength=3))[layer])[rows[:, 1]]]
+        elif size == "questions":  # §10.7: every question is a context, five models, the size of the probe restored
+            layer = np.zeros(tests, int)
+            layer[rows[:, 1]] = rows[:, 2]
+            rows = rows[(rng.random(tests) < np.minimum(1, TESTS / np.bincount(layer, minlength=3))[layer])[rows[:, 1]]]
+            rows = np.concatenate([rows, rows[rows[:, 4] == rng.integers(len(models))]])  # the fifth repeats one of the four
+            units, rows[:, 0] = np.unique(rows[:, 0], return_inverse=True)
+            self.contexts = max(QUESTIONS, len(units))  # questions without tests are units too
         c, t, g, v = rows[:, :4].T
         cell = 3 * (v == 0) + g
         order = np.lexsort((c, cell))
@@ -177,6 +209,26 @@ class Population:
             np.add.at(out, (copy, e.LABELLED, cell), 1)
             np.add.at(out, (copy, e.VALID, cell), valid(pair))
         return out.reshape(-1, 3, 2, 3)
+
+
+    def nested(self, rng, pick, mass, valid, budgets):
+        """Counts (contexts, budgets, 3, 2, 3) of one corpus labelled by growing budgets (a larger one adds pairs to a smaller
+        one, as the order of §3 does) and the number of distinct tests to label; None — label everything."""
+        out, seen = np.zeros((len(pick), len(budgets), 3, 6)), [[] for _ in budgets]
+        out[:, :, e.MASS] = mass[:, None]
+        for cell in range(6):
+            many = mass[:, cell]
+            end = np.cumsum(many)
+            where = rng.permutation(end[-1])
+            copy = np.searchsorted(end, where, side="right")
+            pair = self.start[pick[copy], cell] + where - (end[copy] - many[copy])
+            good = valid(pair)
+            for b, budget in enumerate(budgets):
+                n = None if budget is None else budget[cell % 3]
+                np.add.at(out, (copy[:n], b, e.LABELLED, cell), 1)
+                np.add.at(out, (copy[:n], b, e.VALID, cell), good[:n])
+                seen[b].append(copy[:n] * self.tests + self.test[pair[:n]])
+        return out.reshape(len(pick), len(budgets), 3, 2, 3), [len(np.unique(np.concatenate(x))) for x in seen]
 
 
 def rho_uniform(rng, rho, context, contexts):
@@ -279,6 +331,38 @@ def power(task):
     return number, first, out, redraws
 
 
+# --- the budget of labels at the corrected size (§10.7) -----------------------------------------------------------------------
+
+LABELS = (2000, 3000, 4000, None)
+SPLIT = {2000: (150, 150, 700), 3000: (225, 225, 1050), 4000: (300, 300, 1400), None: None}
+
+
+def budget(task):
+    """A chunk of repetitions on its own thinning of E -> for every budget: У1, У1б (normal intervals), the width of the
+    interval of theta_all (percentiles), the distinct tests; shape (repetition, budget, 4). redraw — the contexts are drawn
+    with replacement in every repetition; without it the pairs stay as they are and only the validity is random."""
+    who, first, last, resamples, size, redraw = task
+    number = list(LABELLERS).index(who)
+    p = Population(np.random.default_rng([validity.SEEDS["simulation"], 5, number, first, POPULATION]), size=size)
+    out = np.empty((last - first, len(LABELS), 4))
+    for r in range(first, last):
+        rng = np.random.default_rng([validity.SEEDS["simulation"], 5, number, r])
+        if LABELLERS[who] is None:
+            a, _, clean, _ = posterior_shares(p, rng)
+        else:
+            a = np.array(LABELLERS[who][0])
+            clean = p.rest(a, np.array(LABELLERS[who][1]))
+        u, chance = rng.random(p.tests), p.chance(a, clean)
+        corpus = p.draw(rng, p.contexts) if redraw else (np.arange(p.contexts), p.mass)
+        table, tests = p.nested(rng, *corpus, lambda i: u[p.test[i]] < chance[i], [SPLIT[n] for n in LABELS])
+        point, draws = e.quantities(table.sum(0)), e.quantities(e.resample(table, resamples, rng))
+        for b in range(len(LABELS)):
+            low = lambda k: e.interval(float(point[k][b]), draws[k][:, b], "normal", False)[0] > 0
+            out[r - first, b] = (low("h1_minus") and low("h1_plus"), low("h1b_minus") and low("h1b_plus"),
+                                 np.diff(e.interval(float(point["theta_all"][b]), draws["theta_all"][:, b], "percentile", True))[0], tests[b])
+    return who, first, out
+
+
 # --- precision (§9.6) --------------------------------------------------------------------------------------------------------
 
 GRID = {"REJECT 4%": reject(.04), "REJECT 8%": reject(.08), "REJECT 12%": PLAN, "REJECT 20%": reject(.20),
@@ -299,22 +383,23 @@ def allocation(p, labels=2000):
 
 
 @lru_cache(maxsize=2)
-def precision_population(number):
-    return Population(generator("precision", 0, POPULATION), shares=list(GRID.values())[number])
+def precision_population(number, size="tydi", labels=2000):
+    return Population(generator("precision", 0, POPULATION), shares=list(GRID.values())[number], size=size, n=SPLIT[labels])
 
 
 def precision(task):
     """-> estimates (repetition, way) of theta_all; with resamples > 0 — the widths of the intervals of ways 1–3 instead."""
-    number, first, last, resamples = task
-    p = precision_population(number)
-    n2, chance = allocation(p), p.chance()
+    number, first, last, resamples, *other = task  # other — the size of the corpus and the number of labels (§10.7)
+    p = precision_population(number, *other)
+    labels = 2 * int(p.budget.sum())
+    n2, chance = allocation(p, labels), p.chance()
     out = np.empty((last - first, len(WAYS), 2 if resamples else 1))
     for r in range(first, last):
         rng = generator("precision", number + 1, r)
         u = rng.random(p.tests)
         valid = lambda i: u[p.test[i]] < chance[i]
         pick, mass = p.draw(rng, p.contexts)
-        for w, plan in enumerate(([(range(6), 2000)], [(range(3), n2[0]), (range(3, 6), n2[1])],
+        for w, plan in enumerate(([(range(6), labels)], [(range(3), n2[0]), (range(3, 6), n2[1])],
                                   [([k], p.budget[k % 3]) for k in range(6)], None)):
             table = np.zeros((len(pick), 3, 6))
             table[:, e.MASS] = mass

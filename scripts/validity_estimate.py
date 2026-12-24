@@ -4,6 +4,8 @@
   python scripts/validity_estimate.py check          -> check.json      У2: the chosen interval on new seeds
   python scripts/validity_estimate.py power          -> power.json      У1, У1б, the expected chance (§9.5)
   python scripts/validity_estimate.py precision      -> precision.json  Т1–Т3 (§9.6)
+  python scripts/validity_estimate.py budget         -> budget.json     2000–4000 labels at the corrected size (§10.7)
+  python scripts/validity_estimate.py precision_size -> precision_size.json  Т1–Т3 at that size, 2000 and 3000 labels
   python scripts/validity_estimate.py retrospective  -> retrospective.json  E, SberQuAD eval, XQuAD (§9.7)
 
 No model is run, no label is made. The simulations take 20–30 minutes on 16 processes; a result is written once per command.
@@ -168,6 +170,46 @@ def precision(args):
                              "t3": control["interval"][0] <= 1 <= control["interval"][1] <= 1.05, "grid": rows})
 
 
+def budget(args):
+    """§10.7: 2000, 3000, 4000 labels and everything labelled at the corrected size of TyDi QA; Т1–Т3 for 2000 and 3000."""
+    rows, parts = [], collections.defaultdict(list)
+    tasks = [(who, a, b, 1000, "questions", redraw) for redraw in (True, False) for who in ("expected chance", "plan")
+             for a, b in chunks(args.repetitions if who != "plan" else args.repetitions // 2, 20)]
+    for task, (_, _, out) in zip(tasks, run(s.budget, tasks)):
+        parts[task[0], task[5]].append(out)
+    for (who, redraw), out in parts.items():
+        out = np.concatenate(out)
+        for b, labels in enumerate(s.LABELS):
+            h1, h1b = out[:, b, 0] > 0, out[:, b, 1] > 0
+            rows.append({"labeller": who, "contexts_redrawn": redraw, "labels": labels or "all", "repetitions": len(out), "h1": h1.mean(),
+                         "h1b": h1b.mean(), "both": (h1 & h1b).mean(), "width_theta_all": out[:, b, 2].mean(), "distinct_tests": out[:, b, 3].mean()})
+            print(rows[-1], flush=True)
+    write("budget.json", {"tests": s.TESTS.tolist(), "questions": s.QUESTIONS, "cells": rows})
+
+
+def precision_size(args):
+    """§10.7: the ratios of Т1–Т3 at the corrected size, 2000 and 3000 labels."""
+    rng, rows, got, own = np.random.default_rng(validity.SEEDS["simulation"]), [], collections.defaultdict(list), collections.defaultdict(list)
+    grid = [(i, n) for n in (2000, 3000) for i in range(len(s.GRID))]
+    tasks = [(i, a, b, 0, "questions", n) for i, n in grid for a, b in chunks(args.repetitions, 250)]
+    for t, (_, _, out) in zip(tasks, run(s.precision, tasks)):
+        got[t[0], t[5]].append(out[:, :, 0])
+    tasks = [(i, a, b, 1000, "questions", n) for i, n in grid for a, b in chunks(args.repetitions // 25, 10)]
+    for t, (_, _, out) in zip(tasks, run(s.precision, tasks)):
+        own[t[0], t[5]].append(out)
+    width = lambda a: np.diff(np.percentile(a, [2.5, 97.5], axis=0), axis=0)[0]
+    for i, n in grid:
+        x = np.concatenate(got[i, n])
+        w, o = width(x), np.concatenate(own[i, n]).mean(0)[:, 0]
+        b = np.array([width(x[rng.integers(0, len(x), len(x))]) for _ in range(1000)])
+        ci = lambda j: np.percentile(b[:, j] / b[:, 2], [2.5, 97.5]).tolist()
+        rows.append({"shares": list(s.GRID)[i], "labels": n, "width": w[:3].tolist(), "t1": {"ratio": w[0] / w[2], "interval": ci(0)},
+                     "t2": {"ratio": w[1] / w[2], "interval": ci(1)}, "mean_width_of_the_intervals": o[:3].tolist(),
+                     "ratios_of_the_mean_widths": [o[0] / o[2], o[1] / o[2]]})
+        print(json.dumps(rows[-1], default=float), flush=True)
+    write("precision_size.json", {"repetitions": args.repetitions, "grid": rows})
+
+
 def retrospect(args):
     chosen = read(OUTPUT / "choice.json")
     table = retrospective.table(validity.RESAMPLES, chosen["shares"]["method"], chosen["gaps"]["method"])
@@ -181,7 +223,7 @@ def retrospect(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(required=True)
-    for f, repetitions in ((choice, 2000), (check, 2000), (power, 1000), (precision, 5000)):
+    for f, repetitions in ((choice, 2000), (check, 2000), (power, 1000), (precision, 5000), (budget, 2000), (precision_size, 5000)):
         c = commands.add_parser(f.__name__)
         c.add_argument("--repetitions", type=int, default=repetitions)
         c.set_defaults(run=f)
