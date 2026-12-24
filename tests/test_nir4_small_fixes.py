@@ -22,6 +22,21 @@ ROOT = pipeline.ROOT
 DEMO = json.loads((ROOT / "nir4/data/demo_settings.json").read_text(encoding="utf-8"))
 
 
+class FreeSpaceTest(unittest.TestCase):
+    """The threshold min_free_disk_gb of the settings reaches the parse cache (it used to keep the 20 GB of NIR-3)."""
+
+    def test_the_threshold_of_the_settings(self):
+        from nir3 import parse_cache
+        s = settings.normalize({**DEMO, "min_free_disk_gb": 1, "profile": "P-base"})
+        with mock.patch.object(parse_cache, "free_gb", return_value=5.0):
+            parser, _ = pipeline.engines(s)
+            self.assertEqual(parser.disk.min_free_gb, 1)
+            with self.assertRaises(parse_cache.DiskSpaceError):
+                pipeline.engines({**s, "min_free_disk_gb": 6})
+            with self.assertRaises(parse_cache.DiskSpaceError):
+                pipeline.cached_parser()  # without settings: the 20 GB of NIR-3
+
+
 class FoldTest(unittest.TestCase):
     def test_windows_drops_dots_and_spaces_at_the_end_of_a_component(self):
         for path in ("outputs/nir4/cache./x", "outputs/nir4/cache /x", "outputs/nir4/Cache. ./x"):

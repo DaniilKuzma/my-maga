@@ -80,7 +80,6 @@ def suite_summary(windows, tests, counts):
 
 @pipeline.flushed
 def generate(run, max_windows=None):
-    from nir3 import moves
     from nir_ner import data, suites
     s = run.settings
     stage = run.stage("generate")
@@ -97,7 +96,7 @@ def generate(run, max_windows=None):
     done = read_lines(partial)
     with partial.open("w", encoding="utf8", newline="\n") as stream:  # rewritten without a cut last line
         stream.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in done)
-    parse = moves.parser(disk=True)
+    parse = pipeline.cached_parser(s["min_free_disk_gb"])
     new = 0
     with partial.open("a", encoding="utf8", newline="\n") as stream:
         for position in range(len(done), len(windows)):

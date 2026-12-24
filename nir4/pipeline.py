@@ -793,15 +793,15 @@ def record_decision(candidates):
     return {"status": status, "reason_codes": reasons, "explanations": [guard_explanation(r) for r in reasons]}
 
 
-def guard_generator_run(source_dir, target_dir, names):
+def guard_generator_run(source_dir, target_dir, names, min_free_gb=None):
     """Copies of the generator run (run.jsonl, run.allowed.jsonl, run.manifest.json) in target_dir with the detectors
     `names` applied to every candidate as to the moves of S(D) (research/NIR4.md §4.2, Задача 14): the parses of the
     source, the sentence of the first annotation; an ALLOW candidate on which a detector fires becomes DEFER (the
     codes are added to its reason codes, the decision before them is kept as pre_guard_decision), its export line
     is dropped; the decision of a record is recomputed as the generator does. Returns the counters."""
-    from nir3 import moves as mv, profiles
+    from nir3 import profiles
     from nir4 import detectors
-    parse, second = mv.parser(), profiles.SecondParser()
+    parse, second = cached_parser(min_free_gb), profiles.SecondParser()
     records, demoted, counts = [], set(), Counter()
     for record in records_of(source_dir / "run.jsonl"):
         candidates = record.get("candidates") or []
@@ -857,7 +857,8 @@ def test(run):
     if not (stage.dir / "suite.json").exists():
         log = generated.dir / "run.jsonl"
         if guards:  # the detectors of generator.guards on the tests of the generator (research/NIR4.md §4.2)
-            guarded = guard_generator_run(generated.dir, stage.dir / "guarded", guards)
+            guarded = guard_generator_run(generated.dir, stage.dir / "guarded", guards,
+                                          s["min_free_disk_gb"])
             write_atomic(stage.dir / "guarded" / "guards.json", dump({"guards": list(guards), "counts": guarded}))
             log = stage.dir / "guarded" / "run.jsonl"
         with chdir(run.root):  # the suite keeps the path of the generator log: relative, not machine-dependent
@@ -938,11 +939,21 @@ def chain_inputs(s):
     return inputs
 
 
+def cached_parser(min_free_gb=None):
+    """nir3/moves.py::parser with the persistent parse cache, but with the free-space threshold of the settings
+    (min_free_disk_gb) instead of the 20 GB of NIR-3, which stopped a run whose settings asked for less. None — the
+    threshold of NIR-3. The parses are the same."""
+    from nir1.generator import CachedParser
+    from nir3 import moves as mv, parse_cache
+    parse_cache.require_free(mv.PARSE_CACHE, min_free_gb)
+    return CachedParser(disk=parse_cache.CompressedParseCache(mv.PARSE_CACHE, parse_cache.fingerprint(), min_free_gb))
+
+
 def engines(s):
     """The parser of the moves and, for P-strict or the detectors of generator.guards, the second parser (UDPipe)."""
-    from nir3 import moves as mv, profiles
+    from nir3 import profiles
     second = s["profile"] == "P-strict" or bool(s["generator"]["guards"])
-    return mv.parser(), profiles.SecondParser() if second else None
+    return cached_parser(s["min_free_disk_gb"]), profiles.SecondParser() if second else None
 
 
 def guarded_moves(profile, second, names):
