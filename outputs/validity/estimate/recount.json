@@ -1,0 +1,221 @@
+{
+ "coverage": [
+  {
+   "scenario": "01 plan",
+   "formula": {
+    "all": 0.9485,
+    "ALLOW": 0.9515
+   },
+   "project": {
+    "percentile": {
+     "all": 0.9525,
+     "ALLOW": 0.952
+    },
+    "normal": {
+     "all": 0.953,
+     "ALLOW": 0.9535
+    }
+   }
+  },
+  {
+   "scenario": "10 broken 0.3, odds 1",
+   "formula": {
+    "all": 0.949,
+    "ALLOW": 0.94
+   },
+   "project": {
+    "percentile": {
+     "all": 0.9445,
+     "ALLOW": 0.935
+    },
+    "normal": {
+     "all": 0.948,
+     "ALLOW": 0.9415
+    }
+   }
+  }
+ ],
+ "power": [
+  {
+   "size": "E",
+   "labeller": "plan",
+   "labels_of_every_copy_drawn_anew": false,
+   "formula": {
+    "h1": 0.977,
+    "h1b": 0.948,
+    "both": 0.948
+   },
+   "project": {
+    "h1": 0.966,
+    "h1b": 0.93,
+    "both": 0.929
+   }
+  },
+  {
+   "size": "E",
+   "labeller": "plan",
+   "labels_of_every_copy_drawn_anew": true,
+   "formula": {
+    "h1": 0.99,
+    "h1b": 0.963,
+    "both": 0.963
+   },
+   "project": {
+    "h1": 0.966,
+    "h1b": 0.93,
+    "both": 0.929
+   }
+  },
+  {
+   "size": "E",
+   "labeller": "expected chance",
+   "labels_of_every_copy_drawn_anew": false,
+   "formula": {
+    "h1": 0.843,
+    "h1b": 0.768,
+    "both": 0.726
+   },
+   "project": {
+    "h1": 0.821,
+    "h1b": 0.751,
+    "both": 0.698
+   }
+  },
+  {
+   "size": "E",
+   "labeller": "expected chance",
+   "labels_of_every_copy_drawn_anew": true,
+   "formula": {
+    "h1": 0.81,
+    "h1b": 0.744,
+    "both": 0.701
+   },
+   "project": {
+    "h1": 0.821,
+    "h1b": 0.751,
+    "both": 0.698
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labeller": "plan",
+   "labels_of_every_copy_drawn_anew": false,
+   "formula": {
+    "h1": 0.982,
+    "h1b": 0.938,
+    "both": 0.938
+   },
+   "project": {
+    "h1": 0.968,
+    "h1b": 0.923,
+    "both": 0.923
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labeller": "plan",
+   "labels_of_every_copy_drawn_anew": true,
+   "formula": {
+    "h1": 0.981,
+    "h1b": 0.946,
+    "both": 0.944
+   },
+   "project": {
+    "h1": 0.968,
+    "h1b": 0.923,
+    "both": 0.923
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labeller": "expected chance",
+   "labels_of_every_copy_drawn_anew": false,
+   "formula": {
+    "h1": 0.775,
+    "h1b": 0.7,
+    "both": 0.649
+   },
+   "project": {
+    "h1": 0.756,
+    "h1b": 0.694,
+    "both": 0.644
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labeller": "expected chance",
+   "labels_of_every_copy_drawn_anew": true,
+   "formula": {
+    "h1": 0.77,
+    "h1b": 0.704,
+    "both": 0.655
+   },
+   "project": {
+    "h1": 0.756,
+    "h1b": 0.694,
+    "both": 0.644
+   }
+  },
+  {
+   "size": "TyDi",
+   "labeller": "plan",
+   "labels_of_every_copy_drawn_anew": false,
+   "formula": {
+    "h1": 0.995,
+    "h1b": 0.88,
+    "both": 0.88
+   },
+   "project": {
+    "h1": 0.99,
+    "h1b": 0.87,
+    "both": 0.87
+   }
+  },
+  {
+   "size": "TyDi",
+   "labeller": "plan",
+   "labels_of_every_copy_drawn_anew": true,
+   "formula": {
+    "h1": 0.999,
+    "h1b": 0.87,
+    "both": 0.87
+   },
+   "project": {
+    "h1": 0.99,
+    "h1b": 0.87,
+    "both": 0.87
+   }
+  },
+  {
+   "size": "TyDi",
+   "labeller": "expected chance",
+   "labels_of_every_copy_drawn_anew": false,
+   "formula": {
+    "h1": 0.876,
+    "h1b": 0.73,
+    "both": 0.721
+   },
+   "project": {
+    "h1": 0.859,
+    "h1b": 0.685,
+    "both": 0.664
+   }
+  },
+  {
+   "size": "TyDi",
+   "labeller": "expected chance",
+   "labels_of_every_copy_drawn_anew": true,
+   "formula": {
+    "h1": 0.882,
+    "h1b": 0.6,
+    "both": 0.59
+   },
+   "project": {
+    "h1": 0.859,
+    "h1b": 0.685,
+    "both": 0.664
+   }
+  }
+ ],
+ "method": "percentile"
+}

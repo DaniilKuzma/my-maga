@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 import validity
-from validity import estimate as e, simulate as s
+from validity import estimate as e, retrospective, simulate as s
 
 OUTPUT = ROOT / "outputs/validity/estimate"
 WORKERS = min(16, max(1, (os.cpu_count() or 2) - 4))
@@ -168,6 +168,16 @@ def precision(args):
                              "t3": control["interval"][0] <= 1 <= control["interval"][1] <= 1.05, "grid": rows})
 
 
+def retrospect(args):
+    chosen = read(OUTPUT / "choice.json")
+    table = retrospective.table(validity.RESAMPLES, chosen["shares"]["method"], chosen["gaps"]["method"])
+    portability = retrospective.portability()
+    write("retrospective.json", {"resamples": validity.RESAMPLES, "table": table, "valid_share_given_a_correct_source": portability})
+    for r in table:
+        p, i = r["point"], r["interval"][r["chosen"]["gaps"]]["gap_corrected"]
+        print(f"{r['corpus']:20s} {r['reading']:10s}", *(f"{k} {100 * p[k]:.2f}" for k in s.QUANTITIES[:4]), "gap %+.2f [%+.2f; %+.2f]" % tuple(100 * x for x in (p["gap_corrected"], *i)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(required=True)
@@ -175,6 +185,7 @@ def main():
         c = commands.add_parser(f.__name__)
         c.add_argument("--repetitions", type=int, default=repetitions)
         c.set_defaults(run=f)
+    commands.add_parser("retrospective").set_defaults(run=retrospect)
     args = parser.parse_args()
     args.run(args)
 

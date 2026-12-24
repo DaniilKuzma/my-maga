@@ -1,0 +1,1004 @@
+{
+ "repetitions": 1000,
+ "resamples": 1000,
+ "method": "normal",
+ "posterior": {
+  "a": [
+   [
+    121.965,
+    141
+   ],
+   [
+    112.56899999999999,
+    157
+   ],
+   [
+    6.885,
+    135
+   ]
+  ],
+  "b": [
+   [
+    109,
+    134
+   ],
+   [
+    18,
+    25
+   ],
+   [
+    3,
+    25
+   ]
+  ]
+ },
+ "fork_1": {
+  "threshold": 0.8,
+  "E": 0.966,
+  "60 % of E": 0.968,
+  "TyDi": 0.99,
+  "passed": true
+ },
+ "cells": [
+  {
+   "size": "E",
+   "labels": 2000,
+   "labeller": "plan",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.963,
+    "h1b": 0.931,
+    "both": 0.93,
+    "outcomes": {
+     "both hold": 0.93,
+     "h1 holds, h1b not shown": 0.033,
+     "h1 fails": 0.037,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.053,
+    "h1 holds, h1b not shown, blind passes h1": 0.006
+   },
+   "normal": {
+    "h1": 0.966,
+    "h1b": 0.93,
+    "both": 0.929,
+    "outcomes": {
+     "both hold": 0.929,
+     "h1 holds, h1b not shown": 0.037,
+     "h1 fails": 0.034,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.049,
+    "h1 holds, h1b not shown, blind passes h1": 0.007
+   }
+  },
+  {
+   "size": "E",
+   "labels": 2000,
+   "labeller": "informative, REJECT 8%",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.992,
+    "h1b": 0.925,
+    "both": 0.925,
+    "outcomes": {
+     "both hold": 0.925,
+     "h1 holds, h1b not shown": 0.067,
+     "h1 fails": 0.008,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.881,
+    "h1 holds, h1b not shown, blind passes h1": 0.066
+   },
+   "normal": {
+    "h1": 0.994,
+    "h1b": 0.925,
+    "both": 0.925,
+    "outcomes": {
+     "both hold": 0.925,
+     "h1 holds, h1b not shown": 0.069,
+     "h1 fails": 0.006,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.875,
+    "h1 holds, h1b not shown, blind passes h1": 0.068
+   }
+  },
+  {
+   "size": "E",
+   "labels": 2000,
+   "labeller": "blind",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.044,
+    "h1b": 0.035,
+    "both": 0.028,
+    "outcomes": {
+     "both hold": 0.028,
+     "h1 holds, h1b not shown": 0.016,
+     "h1 fails": 0.956,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.062,
+    "h1 holds, h1b not shown, blind passes h1": 0.001
+   },
+   "normal": {
+    "h1": 0.043,
+    "h1b": 0.036,
+    "both": 0.03,
+    "outcomes": {
+     "both hold": 0.03,
+     "h1 holds, h1b not shown": 0.013,
+     "h1 fails": 0.957,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.06,
+    "h1 holds, h1b not shown, blind passes h1": 0.001
+   }
+  },
+  {
+   "size": "E",
+   "labels": 2000,
+   "labeller": "echo of the generator",
+   "redraws": 0,
+   "percentile": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   },
+   "normal": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   }
+  },
+  {
+   "size": "E",
+   "labels": 2000,
+   "labeller": "expected chance",
+   "redraws": 4,
+   "percentile": {
+    "h1": 0.817,
+    "h1b": 0.746,
+    "both": 0.695,
+    "outcomes": {
+     "both hold": 0.695,
+     "h1 holds, h1b not shown": 0.122,
+     "h1 fails": 0.183,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.316,
+    "h1 holds, h1b not shown, blind passes h1": 0.109
+   },
+   "normal": {
+    "h1": 0.821,
+    "h1b": 0.751,
+    "both": 0.698,
+    "outcomes": {
+     "both hold": 0.698,
+     "h1 holds, h1b not shown": 0.123,
+     "h1 fails": 0.179,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.317,
+    "h1 holds, h1b not shown, blind passes h1": 0.11
+   }
+  },
+  {
+   "size": "E",
+   "labels": 1600,
+   "labeller": "plan",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.941,
+    "h1b": 0.886,
+    "both": 0.884,
+    "outcomes": {
+     "both hold": 0.884,
+     "h1 holds, h1b not shown": 0.057,
+     "h1 fails": 0.059,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.055,
+    "h1 holds, h1b not shown, blind passes h1": 0.012
+   },
+   "normal": {
+    "h1": 0.945,
+    "h1b": 0.895,
+    "both": 0.894,
+    "outcomes": {
+     "both hold": 0.894,
+     "h1 holds, h1b not shown": 0.051,
+     "h1 fails": 0.055,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.044,
+    "h1 holds, h1b not shown, blind passes h1": 0.009
+   }
+  },
+  {
+   "size": "E",
+   "labels": 1600,
+   "labeller": "informative, REJECT 8%",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.99,
+    "h1b": 0.861,
+    "both": 0.861,
+    "outcomes": {
+     "both hold": 0.861,
+     "h1 holds, h1b not shown": 0.129,
+     "h1 fails": 0.01,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.806,
+    "h1 holds, h1b not shown, blind passes h1": 0.121
+   },
+   "normal": {
+    "h1": 0.993,
+    "h1b": 0.874,
+    "both": 0.874,
+    "outcomes": {
+     "both hold": 0.874,
+     "h1 holds, h1b not shown": 0.119,
+     "h1 fails": 0.007,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.79,
+    "h1 holds, h1b not shown, blind passes h1": 0.112
+   }
+  },
+  {
+   "size": "E",
+   "labels": 1600,
+   "labeller": "blind",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.042,
+    "h1b": 0.032,
+    "both": 0.027,
+    "outcomes": {
+     "both hold": 0.027,
+     "h1 holds, h1b not shown": 0.015,
+     "h1 fails": 0.958,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.062,
+    "h1 holds, h1b not shown, blind passes h1": 0.0
+   },
+   "normal": {
+    "h1": 0.045,
+    "h1b": 0.036,
+    "both": 0.031,
+    "outcomes": {
+     "both hold": 0.031,
+     "h1 holds, h1b not shown": 0.014,
+     "h1 fails": 0.955,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.059,
+    "h1 holds, h1b not shown, blind passes h1": 0.001
+   }
+  },
+  {
+   "size": "E",
+   "labels": 1600,
+   "labeller": "echo of the generator",
+   "redraws": 0,
+   "percentile": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   },
+   "normal": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   }
+  },
+  {
+   "size": "E",
+   "labels": 1600,
+   "labeller": "expected chance",
+   "redraws": 1,
+   "percentile": {
+    "h1": 0.79,
+    "h1b": 0.717,
+    "both": 0.668,
+    "outcomes": {
+     "both hold": 0.668,
+     "h1 holds, h1b not shown": 0.122,
+     "h1 fails": 0.21,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.324,
+    "h1 holds, h1b not shown, blind passes h1": 0.105
+   },
+   "normal": {
+    "h1": 0.789,
+    "h1b": 0.722,
+    "both": 0.674,
+    "outcomes": {
+     "both hold": 0.674,
+     "h1 holds, h1b not shown": 0.115,
+     "h1 fails": 0.211,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.316,
+    "h1 holds, h1b not shown, blind passes h1": 0.101
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 2000,
+   "labeller": "plan",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.966,
+    "h1b": 0.923,
+    "both": 0.923,
+    "outcomes": {
+     "both hold": 0.923,
+     "h1 holds, h1b not shown": 0.043,
+     "h1 fails": 0.034,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.06,
+    "h1 holds, h1b not shown, blind passes h1": 0.012
+   },
+   "normal": {
+    "h1": 0.968,
+    "h1b": 0.923,
+    "both": 0.923,
+    "outcomes": {
+     "both hold": 0.923,
+     "h1 holds, h1b not shown": 0.045,
+     "h1 fails": 0.032,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.055,
+    "h1 holds, h1b not shown, blind passes h1": 0.013
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 2000,
+   "labeller": "informative, REJECT 8%",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.995,
+    "h1b": 0.866,
+    "both": 0.866,
+    "outcomes": {
+     "both hold": 0.866,
+     "h1 holds, h1b not shown": 0.129,
+     "h1 fails": 0.005,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.773,
+    "h1 holds, h1b not shown, blind passes h1": 0.118
+   },
+   "normal": {
+    "h1": 0.995,
+    "h1b": 0.876,
+    "both": 0.876,
+    "outcomes": {
+     "both hold": 0.876,
+     "h1 holds, h1b not shown": 0.119,
+     "h1 fails": 0.005,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.76,
+    "h1 holds, h1b not shown, blind passes h1": 0.11
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 2000,
+   "labeller": "blind",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.058,
+    "h1b": 0.038,
+    "both": 0.032,
+    "outcomes": {
+     "both hold": 0.032,
+     "h1 holds, h1b not shown": 0.026,
+     "h1 fails": 0.942,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.037,
+    "h1 holds, h1b not shown, blind passes h1": 0.0
+   },
+   "normal": {
+    "h1": 0.058,
+    "h1b": 0.042,
+    "both": 0.036,
+    "outcomes": {
+     "both hold": 0.036,
+     "h1 holds, h1b not shown": 0.022,
+     "h1 fails": 0.942,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.038,
+    "h1 holds, h1b not shown, blind passes h1": 0.0
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 2000,
+   "labeller": "echo of the generator",
+   "redraws": 0,
+   "percentile": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   },
+   "normal": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 2000,
+   "labeller": "expected chance",
+   "redraws": 1,
+   "percentile": {
+    "h1": 0.753,
+    "h1b": 0.686,
+    "both": 0.639,
+    "outcomes": {
+     "both hold": 0.639,
+     "h1 holds, h1b not shown": 0.114,
+     "h1 fails": 0.247,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.305,
+    "h1 holds, h1b not shown, blind passes h1": 0.087
+   },
+   "normal": {
+    "h1": 0.756,
+    "h1b": 0.694,
+    "both": 0.644,
+    "outcomes": {
+     "both hold": 0.644,
+     "h1 holds, h1b not shown": 0.112,
+     "h1 fails": 0.244,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.302,
+    "h1 holds, h1b not shown, blind passes h1": 0.084
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 1600,
+   "labeller": "plan",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.944,
+    "h1b": 0.873,
+    "both": 0.873,
+    "outcomes": {
+     "both hold": 0.873,
+     "h1 holds, h1b not shown": 0.071,
+     "h1 fails": 0.056,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.066,
+    "h1 holds, h1b not shown, blind passes h1": 0.024
+   },
+   "normal": {
+    "h1": 0.946,
+    "h1b": 0.885,
+    "both": 0.885,
+    "outcomes": {
+     "both hold": 0.885,
+     "h1 holds, h1b not shown": 0.061,
+     "h1 fails": 0.054,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.059,
+    "h1 holds, h1b not shown, blind passes h1": 0.021
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 1600,
+   "labeller": "informative, REJECT 8%",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.981,
+    "h1b": 0.762,
+    "both": 0.762,
+    "outcomes": {
+     "both hold": 0.762,
+     "h1 holds, h1b not shown": 0.219,
+     "h1 fails": 0.019,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.698,
+    "h1 holds, h1b not shown, blind passes h1": 0.195
+   },
+   "normal": {
+    "h1": 0.984,
+    "h1b": 0.776,
+    "both": 0.776,
+    "outcomes": {
+     "both hold": 0.776,
+     "h1 holds, h1b not shown": 0.208,
+     "h1 fails": 0.016,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.679,
+    "h1 holds, h1b not shown, blind passes h1": 0.187
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 1600,
+   "labeller": "blind",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.045,
+    "h1b": 0.029,
+    "both": 0.024,
+    "outcomes": {
+     "both hold": 0.024,
+     "h1 holds, h1b not shown": 0.021,
+     "h1 fails": 0.955,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.051,
+    "h1 holds, h1b not shown, blind passes h1": 0.002
+   },
+   "normal": {
+    "h1": 0.045,
+    "h1b": 0.031,
+    "both": 0.026,
+    "outcomes": {
+     "both hold": 0.026,
+     "h1 holds, h1b not shown": 0.019,
+     "h1 fails": 0.955,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.049,
+    "h1 holds, h1b not shown, blind passes h1": 0.002
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 1600,
+   "labeller": "echo of the generator",
+   "redraws": 0,
+   "percentile": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   },
+   "normal": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   }
+  },
+  {
+   "size": "60 % of E",
+   "labels": 1600,
+   "labeller": "expected chance",
+   "redraws": 2,
+   "percentile": {
+    "h1": 0.729,
+    "h1b": 0.657,
+    "both": 0.591,
+    "outcomes": {
+     "both hold": 0.591,
+     "h1 holds, h1b not shown": 0.138,
+     "h1 fails": 0.271,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.289,
+    "h1 holds, h1b not shown, blind passes h1": 0.106
+   },
+   "normal": {
+    "h1": 0.736,
+    "h1b": 0.665,
+    "both": 0.605,
+    "outcomes": {
+     "both hold": 0.605,
+     "h1 holds, h1b not shown": 0.131,
+     "h1 fails": 0.264,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.28,
+    "h1 holds, h1b not shown, blind passes h1": 0.102
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 2000,
+   "labeller": "plan",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.988,
+    "h1b": 0.871,
+    "both": 0.871,
+    "outcomes": {
+     "both hold": 0.871,
+     "h1 holds, h1b not shown": 0.117,
+     "h1 fails": 0.012,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.592,
+    "h1 holds, h1b not shown, blind passes h1": 0.105
+   },
+   "normal": {
+    "h1": 0.99,
+    "h1b": 0.87,
+    "both": 0.87,
+    "outcomes": {
+     "both hold": 0.87,
+     "h1 holds, h1b not shown": 0.12,
+     "h1 fails": 0.01,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.591,
+    "h1 holds, h1b not shown, blind passes h1": 0.102
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 2000,
+   "labeller": "informative, REJECT 8%",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.992,
+    "h1b": 0.807,
+    "both": 0.807,
+    "outcomes": {
+     "both hold": 0.807,
+     "h1 holds, h1b not shown": 0.185,
+     "h1 fails": 0.008,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.976,
+    "h1 holds, h1b not shown, blind passes h1": 0.185
+   },
+   "normal": {
+    "h1": 0.993,
+    "h1b": 0.81,
+    "both": 0.81,
+    "outcomes": {
+     "both hold": 0.81,
+     "h1 holds, h1b not shown": 0.183,
+     "h1 fails": 0.007,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.975,
+    "h1 holds, h1b not shown, blind passes h1": 0.183
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 2000,
+   "labeller": "blind",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.228,
+    "h1b": 0.051,
+    "both": 0.051,
+    "outcomes": {
+     "both hold": 0.051,
+     "h1 holds, h1b not shown": 0.177,
+     "h1 fails": 0.772,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.609,
+    "h1 holds, h1b not shown, blind passes h1": 0.127
+   },
+   "normal": {
+    "h1": 0.223,
+    "h1b": 0.05,
+    "both": 0.05,
+    "outcomes": {
+     "both hold": 0.05,
+     "h1 holds, h1b not shown": 0.173,
+     "h1 fails": 0.777,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.612,
+    "h1 holds, h1b not shown, blind passes h1": 0.128
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 2000,
+   "labeller": "echo of the generator",
+   "redraws": 0,
+   "percentile": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   },
+   "normal": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 2000,
+   "labeller": "expected chance",
+   "redraws": 1,
+   "percentile": {
+    "h1": 0.856,
+    "h1b": 0.682,
+    "both": 0.66,
+    "outcomes": {
+     "both hold": 0.66,
+     "h1 holds, h1b not shown": 0.196,
+     "h1 fails": 0.144,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.48,
+    "h1 holds, h1b not shown, blind passes h1": 0.176
+   },
+   "normal": {
+    "h1": 0.859,
+    "h1b": 0.685,
+    "both": 0.664,
+    "outcomes": {
+     "both hold": 0.664,
+     "h1 holds, h1b not shown": 0.195,
+     "h1 fails": 0.141,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.477,
+    "h1 holds, h1b not shown, blind passes h1": 0.174
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 1600,
+   "labeller": "plan",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.974,
+    "h1b": 0.816,
+    "both": 0.816,
+    "outcomes": {
+     "both hold": 0.816,
+     "h1 holds, h1b not shown": 0.158,
+     "h1 fails": 0.026,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.563,
+    "h1 holds, h1b not shown, blind passes h1": 0.126
+   },
+   "normal": {
+    "h1": 0.976,
+    "h1b": 0.822,
+    "both": 0.822,
+    "outcomes": {
+     "both hold": 0.822,
+     "h1 holds, h1b not shown": 0.154,
+     "h1 fails": 0.024,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.554,
+    "h1 holds, h1b not shown, blind passes h1": 0.121
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 1600,
+   "labeller": "informative, REJECT 8%",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.996,
+    "h1b": 0.752,
+    "both": 0.752,
+    "outcomes": {
+     "both hold": 0.752,
+     "h1 holds, h1b not shown": 0.244,
+     "h1 fails": 0.004,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.971,
+    "h1 holds, h1b not shown, blind passes h1": 0.243
+   },
+   "normal": {
+    "h1": 0.996,
+    "h1b": 0.755,
+    "both": 0.755,
+    "outcomes": {
+     "both hold": 0.755,
+     "h1 holds, h1b not shown": 0.241,
+     "h1 fails": 0.004,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.973,
+    "h1 holds, h1b not shown, blind passes h1": 0.24
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 1600,
+   "labeller": "blind",
+   "redraws": 0,
+   "percentile": {
+    "h1": 0.191,
+    "h1b": 0.038,
+    "both": 0.038,
+    "outcomes": {
+     "both hold": 0.038,
+     "h1 holds, h1b not shown": 0.153,
+     "h1 fails": 0.809,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.597,
+    "h1 holds, h1b not shown, blind passes h1": 0.109
+   },
+   "normal": {
+    "h1": 0.193,
+    "h1b": 0.036,
+    "both": 0.036,
+    "outcomes": {
+     "both hold": 0.036,
+     "h1 holds, h1b not shown": 0.157,
+     "h1 fails": 0.807,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.602,
+    "h1 holds, h1b not shown, blind passes h1": 0.109
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 1600,
+   "labeller": "echo of the generator",
+   "redraws": 0,
+   "percentile": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   },
+   "normal": {
+    "h1": 1.0,
+    "h1b": 0.0,
+    "both": 0.0,
+    "outcomes": {
+     "both hold": 0.0,
+     "h1 holds, h1b not shown": 1.0,
+     "h1 fails": 0.0,
+     "untestable": 0.0
+    },
+    "blind passes h1": 1.0,
+    "h1 holds, h1b not shown, blind passes h1": 1.0
+   }
+  },
+  {
+   "size": "TyDi",
+   "labels": 1600,
+   "labeller": "expected chance",
+   "redraws": 2,
+   "percentile": {
+    "h1": 0.856,
+    "h1b": 0.696,
+    "both": 0.675,
+    "outcomes": {
+     "both hold": 0.675,
+     "h1 holds, h1b not shown": 0.181,
+     "h1 fails": 0.144,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.504,
+    "h1 holds, h1b not shown, blind passes h1": 0.166
+   },
+   "normal": {
+    "h1": 0.859,
+    "h1b": 0.699,
+    "both": 0.678,
+    "outcomes": {
+     "both hold": 0.678,
+     "h1 holds, h1b not shown": 0.181,
+     "h1 fails": 0.141,
+     "untestable": 0.0
+    },
+    "blind passes h1": 0.5,
+    "h1 holds, h1b not shown, blind passes h1": 0.167
+   }
+  }
+ ]
+}

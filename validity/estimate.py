@@ -65,8 +65,9 @@ def quantities(t, second="clean", design="layers"):
     return q
 
 
-def resample(block, resamples, rng, chunk=500):
-    """Totals of `resamples` bootstrap samples of the contexts of a block (contexts, 3, 2, 3)."""
+def resample(block, resamples, rng, chunk=10):
+    """Totals of `resamples` bootstrap samples of the contexts of a block (contexts, 3, 2, 3). The chunk does not change the
+    numbers; a small one stays in the cache of a core, which is several times faster with many processes."""
     n = len(block)
     flat, out = np.asarray(block, float).reshape(n, 18), []
     for start in range(0, resamples, chunk):
@@ -122,10 +123,11 @@ class Counts:
     second: str = "clean"
 
 
-def count(pairs, broken, other, labels, second="clean", other_contexts=None):
+def count(pairs, broken, other, labels, second="clean", other_contexts=None, apart=True):
     """pairs — {(model, test): (context, layer, violation)} with a correct source; broken, other — {(model, test): weight} of
-    the two samples; labels — {test: valid}. other_contexts — {test: (context, layer)} when the second sample comes from
-    other contexts than the pairs (then the keys of `other` need not be pairs, and its contexts are a separate block)."""
+    the two samples; labels — {test: valid}. other_contexts — {test: (context, layer)} when the second sample was not drawn from
+    the pairs (then the keys of `other` need not be pairs); its contexts are a separate block, or with apart=False the same
+    contexts as those of the pairs."""
     index, seen = [{}, {}], defaultdict(set)
     rows, result = [[], []], Counts([], second=second)
 
@@ -140,8 +142,9 @@ def count(pairs, broken, other, labels, second="clean", other_contexts=None):
             add(0, context, MASS, OTHER, g, 1)
     for sample, chosen in ((BROKEN, broken), (OTHER, other)):
         for (model, test), weight in chosen.items():
-            block = int(sample == OTHER and other_contexts is not None)
-            if block:
+            foreign = sample == OTHER and other_contexts is not None
+            block = int(foreign and apart)
+            if foreign:
                 context, layer = other_contexts[test]
             else:
                 context, layer, violation = pairs[model, test]
