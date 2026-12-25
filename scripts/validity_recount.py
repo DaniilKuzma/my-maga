@@ -6,6 +6,7 @@
   python scripts/validity_recount.py thinnings   the power at the size of TyDi QA over 200 random thinnings of E
   python scripts/validity_recount.py precision   §11.5: Т1–Т3 on the real pairs of TyDi QA, own seeds and 20 000 repetitions
   python scripts/validity_recount.py tydi        §11.5: the naive gap and the chance of У1 and У1б on the real pairs of TyDi QA
+  python scripts/validity_recount.py precision_labels  §12.9: Т1–Т3 with the shares measured by the labels
   python scripts/validity_recount.py labels      §12.9: θ, У1 and У1б from the labels and the key, the variance linearised over the articles
 They compare with outputs/validity/estimate/*.json (tydi — with outputs/validity/tydi/*.json) and write recount*.json there.
 """
@@ -250,7 +251,7 @@ def linearised(units, V, N, dV, dN, cells, parts, good, unit):
     return rates[1], [(x[0] - y[0], x[1] - y[1]) for x, y in rates]
 
 
-def precision(repetitions=20000):
+def widths_of(number, a, q, repetitions, part=0):
     """The widths of theta_all of the three ways for 2000 pairs: articles with replacement, copies carry one label."""
     import numpy as np
     rows, m, tests = tydi_pairs()
@@ -264,41 +265,62 @@ def precision(repetitions=20000):
     failed = failed[test]
     count = lambda mask: np.bincount(layer[mask], minlength=3).astype(float)
     N, V, F = count(broken | ~broken), count(broken), count(failed)
+    a, q = np.array(a), np.array(q)
+    chance = np.where(failed, a[layer], ((q * N - a * F) / (N - F))[layer])
+    good_broken, good_rest = (a * V).sum(), (q * N - a * V).sum()
+    x, y = good_broken / V.sum(), good_rest / (N - V).sum()
+    theta = good_broken / (good_broken + good_rest)
+    x, y = V.sum() * (1 - theta) * (x * (1 - x)) ** .5, (N - V).sum() * theta * (y * (1 - y)) ** .5
+    many = round(2000 * x / (x + y))
+    rng, est = np.random.default_rng([80, number, *([part] if part else [])]), np.empty((repetitions, 3))
+    for k in range(repetitions):
+        pick = rng.integers(0, m, m)
+        n = size[pick]
+        pairs = np.repeat(first[pick] - np.cumsum(n) + n, n) + np.arange(n.sum())
+        pairs = pairs[rng.permutation(len(pairs))]  # then the first ones of any group are its random sample
+        good = rng.random(tests)[test[pairs]] < chance[pairs]
+        v, g = broken[pairs], layer[pairs]
+        est[k, 0] = (good & v)[:2000].sum() / good[:2000].sum()
+        e, r = v.sum() * good[v][:many].mean(), (~v).sum() * good[~v][:2000 - many].mean()
+        est[k, 1] = e / (e + r)
+        e = r = 0
+        for j, labels in enumerate((150, 150, 700)):
+            e += (v & (g == j)).sum() * good[v & (g == j)][:labels].mean()
+            r += (~v & (g == j)).sum() * good[~v & (g == j)][:labels].mean()
+        est[k, 2] = e / (e + r)
+    return rng, est
+
+
+def ratios(rng, est):
+    import numpy as np
+    width = lambda e: np.diff(np.percentile(e, [2.5, 97.5], axis=0), axis=0)[0]
+    w, draws = width(est), np.array([width(est[rng.integers(0, len(est), len(est))]) for _ in range(500)])
+    return {"width": w.tolist(), **{t: {"ratio": w[j] / w[2], "interval": np.percentile(draws[:, j] / draws[:, 2], [2.5, 97.5]).tolist()} for t, j in (("t1", 0), ("t2", 1))}}
+
+
+def precision(repetitions=20000):
+    import numpy as np
     done, out = load("outputs/validity/tydi/precision.json")["grid"], []
     grid = {f"REJECT {round(100 * q)}%": ((.89, .72, .07 / .12 * q), (.81, .72, q)) for q in (.04, .08, .12, .20)}
     for number, (name, (a, q)) in enumerate({**grid, "control": ((.40,) * 3, (.45,) * 3)}.items()):
-        a, q = np.array(a), np.array(q)
-        chance = np.where(failed, a[layer], ((q * N - a * F) / (N - F))[layer])
-        good_broken, good_rest = (a * V).sum(), (q * N - a * V).sum()
-        x, y = good_broken / V.sum(), good_rest / (N - V).sum()
-        theta = good_broken / (good_broken + good_rest)
-        x, y = V.sum() * (1 - theta) * (x * (1 - x)) ** .5, (N - V).sum() * theta * (y * (1 - y)) ** .5
-        many = round(2000 * x / (x + y))
-        rng, est = np.random.default_rng([80, number]), np.empty((repetitions, 3))
-        for k in range(repetitions):
-            pick = rng.integers(0, m, m)
-            n = size[pick]
-            pairs = np.repeat(first[pick] - np.cumsum(n) + n, n) + np.arange(n.sum())
-            pairs = pairs[rng.permutation(len(pairs))]  # then the first ones of any group are its random sample
-            good = rng.random(tests)[test[pairs]] < chance[pairs]
-            v, g = broken[pairs], layer[pairs]
-            est[k, 0] = (good & v)[:2000].sum() / good[:2000].sum()
-            e, r = v.sum() * good[v][:many].mean(), (~v).sum() * good[~v][:2000 - many].mean()
-            est[k, 1] = e / (e + r)
-            e = r = 0
-            for j, labels in enumerate((150, 150, 700)):
-                e += (v & (g == j)).sum() * good[v & (g == j)][:labels].mean()
-                r += (~v & (g == j)).sum() * good[~v & (g == j)][:labels].mean()
-            est[k, 2] = e / (e + r)
-        width = lambda e: np.diff(np.percentile(e, [2.5, 97.5], axis=0), axis=0)[0]
-        w, draws = width(est), np.array([width(est[rng.integers(0, repetitions, repetitions)]) for _ in range(500)])
-        line = {"shares": name, "width": w.tolist()}
-        for t, j in (("t1", 0), ("t2", 1)):
-            line[t] = {"ratio": w[j] / w[2], "interval": np.percentile(draws[:, j] / draws[:, 2], [2.5, 97.5]).tolist()}
+        line = {"shares": name, **ratios(*widths_of(number, a, q, repetitions))}
         line["project"] = next({t: r[t] for t in ("t1", "t2")} for r in done if r["shares"] == name and r["labels"] == 2000)
         out.append(line)
-        print(name, np.round(100 * w, 2), *(f"{t} {line[t]['ratio']:.3f} {np.round(line[t]['interval'], 3)} project {line['project'][t]['ratio']:.3f}" for t in ("t1", "t2")), flush=True)
+        print(name, np.round(100 * np.array(line["width"]), 2), *(f"{t} {line[t]['ratio']:.3f} {np.round(line[t]['interval'], 3)} project {line['project'][t]['ratio']:.3f}" for t in ("t1", "t2")), flush=True)
     (ROOT / "outputs/validity/tydi/recount_precision.json").write_text(json.dumps({"repetitions": repetitions, "grid": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def precision_labels(repetitions=20000, workers=10):
+    """Т1–Т3 with the shares measured by the labels (§12.9), in parallel parts."""
+    from multiprocessing import Pool
+    import numpy as np
+    project, out = load("outputs/validity/tydi/result_precision.json"), {}
+    with Pool(workers) as pool:
+        for number, name in enumerate(("measured", "control"), 10):
+            parts = pool.starmap(widths_of, [(number, *project[name]["shares"], repetitions // 20, k) for k in range(1, 21)])
+            out[name] = {**ratios(np.random.default_rng([81, number]), np.concatenate([x for _, x in parts])), "project": {t: project[name][t] for t in ("t1", "t2")}}
+            print(name, json.dumps(out[name]), flush=True)
+    (ROOT / "outputs/validity/tydi/recount_result_precision.json").write_text(json.dumps({"repetitions": repetitions, **out}, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def tydi(repetitions=2000):
@@ -410,4 +432,4 @@ def labels():
 
 
 if __name__ == "__main__":
-    {"table": table, "labels": labels, "tydi": tydi, "precision": precision, "simulation": simulation, "thinnings": lambda: simulation(200)}[sys.argv[1]]()
+    {"table": table, "labels": labels, "tydi": tydi, "precision": precision, "precision_labels": precision_labels, "simulation": simulation, "thinnings": lambda: simulation(200)}[sys.argv[1]]()
