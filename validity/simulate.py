@@ -401,13 +401,13 @@ def allocation(p, labels=2000):
 
 
 @lru_cache(maxsize=2)
-def precision_population(number, size="tydi", labels=2000):
-    return Population(generator("precision", 0, POPULATION), shares=list(GRID.values())[number], size=size, n=SPLIT[labels])
+def precision_population(number, size="tydi", labels=2000, shares=None):
+    return Population(generator("precision", 0, POPULATION), shares=shares or list(GRID.values())[number], size=size, n=SPLIT[labels])
 
 
 def precision(task):
     """-> estimates (repetition, way) of theta_all; with resamples > 0 — the widths of the intervals of ways 1–3 instead."""
-    number, first, last, resamples, *other = task  # other — the size of the corpus and the number of labels (§10.7)
+    number, first, last, resamples, *other = task  # other — the size of the corpus, the number of labels (§10.7), the shares (§12.9)
     p = precision_population(number, *other)
     labels = 2 * int(p.budget.sum())
     n2, chance = allocation(p, labels), p.chance()

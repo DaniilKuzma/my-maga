@@ -6,6 +6,7 @@
   python scripts/validity_recount.py thinnings   the power at the size of TyDi QA over 200 random thinnings of E
   python scripts/validity_recount.py precision   §11.5: Т1–Т3 on the real pairs of TyDi QA, own seeds and 20 000 repetitions
   python scripts/validity_recount.py tydi        §11.5: the naive gap and the chance of У1 and У1б on the real pairs of TyDi QA
+  python scripts/validity_recount.py labels      §12.9: θ, У1 and У1б from the labels and the key, the variance linearised over the articles
 They compare with outputs/validity/estimate/*.json (tydi — with outputs/validity/tydi/*.json) and write recount*.json there.
 """
 from collections import defaultdict
@@ -228,6 +229,27 @@ def tydi_pairs():
     return rows, len(units), len(tests)
 
 
+def linearised(units, V, N, dV, dN, cells, parts, good, unit):
+    """((θ and its contributions of the units) for all layers and ALLOW, the gaps — naive, corrected, blind) from the labelled
+    parts of the cells (layer, violation, pairs); contributions are linear terms, their deviation is the error."""
+    import numpy as np
+    E, G, dE, dG = np.zeros(3), np.zeros(3), np.zeros((3, units)), np.zeros((3, units))
+    for (g, v, every), part in zip(cells, parts):
+        share = good[part].mean()
+        d = share * (dV[g] if v else dN[g] - dV[g]) + len(every) / len(part) * np.bincount(unit[part], weights=good[part] - share, minlength=units)
+        G[g] += share * len(every); dG[g] += d
+        if v:
+            E[g], dE[g] = share * len(every), d
+    rate = V / N
+    B, dB = rate * G, rate[:, None] * dG + (G / N)[:, None] * (dV - rate[:, None] * dN)
+
+    def both(top, dtop, bottom, dbottom):
+        r, r0 = top.sum() / bottom.sum(), top[0] / bottom[0]
+        return (r, (dtop.sum(0) - r * dbottom.sum(0)) / bottom.sum()), (r0, (dtop[0] - r0 * dbottom[0]) / bottom[0])
+    rates = [both(V, dV, N, dN), both(E, dE, G, dG), both(B, dB, G, dG)]
+    return rates[1], [(x[0] - y[0], x[1] - y[1]) for x, y in rates]
+
+
 def precision(repetitions=20000):
     """The widths of theta_all of the three ways for 2000 pairs: articles with replacement, copies carry one label."""
     import numpy as np
@@ -329,21 +351,8 @@ def tydi(repetitions=2000):
             good = rng.random(tests)[test] < np.where(failed, a[layer], rest[layer])
             order = [rng.permutation(c) for _, _, c in cells]
             for b, labels in enumerate(budgets):
-                E, G, dE, dG = np.zeros(3), np.zeros(3), np.zeros((3, m)), np.zeros((3, m))
-                for (g, v, every), mixed in zip(cells, order):
-                    part = mixed[:round(labels * (.35 if g == 2 else .075))] if labels else mixed
-                    share = good[part].mean()
-                    d = share * (dV[g] if v else dN[g] - dV[g]) + len(every) / len(part) * np.bincount(unit[part], weights=good[part] - share, minlength=m)
-                    G[g] += share * len(every); dG[g] += d
-                    if v:
-                        E[g], dE[g] = share * len(every), d
-                rate = V / N
-                B, dB = rate * G, rate[:, None] * dG + (G / N)[:, None] * (dV - rate[:, None] * dN)
-
-                def gap(top, dtop, bottom, dbottom):
-                    r, r0 = top.sum() / bottom.sum(), top[0] / bottom[0]
-                    return r - r0, (dtop.sum(0) - r * dbottom.sum(0)) / bottom.sum() - (dtop[0] - r0 * dbottom[0]) / bottom[0]
-                (n, zn), (t, zt), (s, zs) = gap(V, dV, N, dN), gap(E, dE, G, dG), gap(B, dB, G, dG)
+                parts = [mixed[:round(labels * (.35 if g == 2 else .075))] if labels else mixed for (g, _, _), mixed in zip(cells, order)]
+                _, ((n, zn), (t, zt), (s, zs)) = linearised(m, V, N, dV, dN, cells, parts, good, unit)
                 low = lambda x, z: x - 1.96 * deviation(z) > 0
                 passed[k, b] = (low(n / 2 - t, zn / 2 - zt) and low(n / 2 + t, zn / 2 + zt), low(s - t, zs - zt) and low(s + t, zs + zt))
         for b, labels in enumerate(budgets):
@@ -354,5 +363,51 @@ def tydi(repetitions=2000):
     (ROOT / folder / "recount.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
+def labels():
+    """The result of Задача 4 straight from the labels of the units, the key and the predictions."""
+    import numpy as np
+    folder = "outputs/validity/tydi"
+    key, unit_of = load(f"{folder}/review/key.json"), load(f"{folder}/units.json")
+    row = {r["id"]: r for path in sorted(glob.glob(str(ROOT / folder / "review/a1/*.jsonl"))) for r in load(str(Path(path).relative_to(ROOT)).replace("\\", "/"))}
+    reading = {"main": ("OK", "MARKED"), "second": ("OK",)}
+    fits = {name: {t: row[x["source"]]["source"] == "OK" and row[x["step"]]["grammar"] in grammar and row[x["step"]]["meaning"] == "SAME"
+                   and row[x["step"]]["answer"] == "CORRECT" for t, x in key["tests"].items()} for name, grammar in reading.items()}
+    articles, number, pairs = {}, {}, []
+    for path in sorted(glob.glob(str(ROOT / folder / "runs/*/predictions.jsonl"))):
+        for r in load(str(Path(path).relative_to(ROOT)).replace("\\", "/")):
+            if r["source_correct"]:
+                number[r["model"], r["test_id"]] = len(pairs)
+                pairs.append((articles.setdefault(unit_of[r["context_cluster"]], len(articles)), LAYERS.index(r["status"]), r["test_correct"] is False, r["test_id"]))
+    m, unit, layer, broken = len(articles), *(np.array(x) for x in list(zip(*pairs))[:3])
+    by_unit = lambda x: np.bincount(unit, weights=x.astype(float), minlength=m)
+    deviation = lambda z: (((z - z.mean()) ** 2).sum() * m / (m - 1)) ** .5
+    V, N = (np.bincount(layer[x], minlength=3).astype(float) for x in (broken, np.ones(len(pairs), bool)))
+    dV, dN = (np.array([by_unit((layer == g) & x) for g in range(3)]) for x in (broken, np.ones(len(pairs), bool)))
+    cells = [(g, v, np.flatnonzero((layer == g) & (broken == v))) for g in range(3) for v in (True, False)]
+    chosen = {True: [number[tuple(x)] for x in key["samples"]["violations"]], False: [number[tuple(x)] for x in key["samples"]["random"]]}
+    parts = [np.array([i for i in chosen[v] if layer[i] == g]) for g, v, _ in cells]
+    if any(not set(part) <= set(every) for (_, _, every), part in zip(cells, parts)):
+        raise SystemExit("a labelled pair is not in the cell of its sample")
+    project, out = load(f"{folder}/result.json")["readings"], {}
+    for name, fit in fits.items():
+        good = np.array([fit.get(x[3], False) for x in pairs], float)
+        thetas, gaps = linearised(m, V, N, dV, dN, cells, parts, good, unit)
+        line = {}
+        for k, (x, z) in zip(("theta_all", "theta_ALLOW"), thetas):
+            half = 1.96 * deviation(z) / x
+            line[k] = [x, x * np.exp(-half), x * np.exp(half)]
+        (n, zn), (t, zt), (b, zb) = gaps
+        for k, x, z in (("gap_naive", n, zn), ("gap_corrected", t, zt), ("gap_blind", b, zb), ("h1_minus", n / 2 - t, zn / 2 - zt), ("h1_plus", n / 2 + t, zn / 2 + zt),
+                        ("h1b_minus", b - t, zb - zt), ("h1b_plus", b + t, zb + zt)):
+            line[k] = [x, x - 1.96 * deviation(z), x + 1.96 * deviation(z)]
+        line = {k: [float(y) for y in x] for k, x in line.items()}
+        out[name] = {"formula": line, "project": {k: [project[name]["point"][k], *(project[name]["interval"][k] or [None, None])] for k in line},
+                     "h1": line["h1_minus"][1] > 0 and line["h1_plus"][1] > 0, "h1b": line["h1b_minus"][1] > 0 and line["h1b_plus"][1] > 0}
+        for k in line:
+            print(name, f"{k:14s}", *(" ".join("—" if y is None else f"{100 * y:7.3f}" for y in out[name][w][k]) + " |" for w in ("formula", "project")))
+        print(name, {k: out[name][k] for k in ("h1", "h1b")}, "| project:", {k: project[name]["hypothesis"][k] for k in ("h1", "h1b")}, flush=True)
+    (ROOT / folder / "recount_result.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
-    {"table": table, "tydi": tydi, "precision": precision, "simulation": simulation, "thinnings": lambda: simulation(200)}[sys.argv[1]]()
+    {"table": table, "labels": labels, "tydi": tydi, "precision": precision, "simulation": simulation, "thinnings": lambda: simulation(200)}[sys.argv[1]]()

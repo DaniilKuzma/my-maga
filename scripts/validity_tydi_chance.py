@@ -81,18 +81,22 @@ def chance(args):
     write("chance.json", {"threshold": .5, "chance_at_3000": float(both), "tell_the_user": bool(both < .5), "cells": json.loads(json.dumps(rows, default=float))})
 
 
+def widths(x, rng):
+    """The widths of the three ways from the estimates (repetition, way) and their ratios with intervals (§9.6)."""
+    width = lambda a: np.diff(np.percentile(a, [2.5, 97.5], axis=0), axis=0)[0]
+    w, b = width(x), np.array([width(x[rng.integers(0, len(x), len(x))]) for _ in range(1000)])
+    ratio = lambda j: {"ratio": float(w[j] / w[2]), "interval": np.percentile(b[:, j] / b[:, 2], [2.5, 97.5]).tolist()}
+    return {"width": w[:3].tolist(), "t1": ratio(0), "t2": ratio(1)}
+
+
 def precision(args):
     complete()
     rng, got, rows = np.random.default_rng(validity.SEEDS["simulation"]), collections.defaultdict(list), []
     tasks = [(i, a, b, 0, "real", n) for n in (2000, 3000) for i in range(len(s.GRID)) for a, b in v.chunks(args.repetitions, 250)]
     for t, (_, _, out) in zip(tasks, v.run(s.precision, tasks)):
         got[t[0], t[5]].append(out[:, :, 0])
-    width = lambda a: np.diff(np.percentile(a, [2.5, 97.5], axis=0), axis=0)[0]
     for (i, n), x in got.items():
-        x = np.concatenate(x)
-        w, b = width(x), np.array([width(x[rng.integers(0, len(x), len(x))]) for _ in range(1000)])
-        ratio = lambda j: {"ratio": float(w[j] / w[2]), "interval": np.percentile(b[:, j] / b[:, 2], [2.5, 97.5]).tolist()}
-        rows.append({"shares": list(s.GRID)[i], "labels": n, "width": w[:3].tolist(), "t1": ratio(0), "t2": ratio(1)})
+        rows.append({"shares": list(s.GRID)[i], "labels": n, **widths(np.concatenate(x), rng)})
         print(json.dumps(rows[-1]), flush=True)
     write("precision.json", {"repetitions": args.repetitions, "grid": rows})
 
