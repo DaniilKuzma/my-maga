@@ -4,7 +4,9 @@
   python scripts/validity_recount.py simulation  coverage and power by an explicit list of pairs and a variance formula
                                                  (linearisation over the contexts), without a bootstrap
   python scripts/validity_recount.py thinnings   the power at the size of TyDi QA over 200 random thinnings of E
-They compare with outputs/validity/estimate/*.json; the last two write recount.json and recount_thinnings.json there.
+  python scripts/validity_recount.py precision   §11.5: Т1–Т3 on the real pairs of TyDi QA, own seeds and 20 000 repetitions
+  python scripts/validity_recount.py tydi        §11.5: the naive gap and the chance of У1 and У1б on the real pairs of TyDi QA
+They compare with outputs/validity/estimate/*.json (tydi — with outputs/validity/tydi/*.json) and write recount*.json there.
 """
 from collections import defaultdict
 import glob
@@ -214,5 +216,143 @@ def simulation(thinnings=None):
     (DONE / ("recount_thinnings.json" if thinnings else "recount.json")).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
+def tydi_pairs():
+    """(article, test, layer, violation, model) of the pairs with a correct source."""
+    folder = "outputs/validity/tydi"
+    article, tests, units, rows = load(f"{folder}/units.json"), {}, {}, []
+    for path in sorted(glob.glob(str(ROOT / folder / "runs/*/predictions.jsonl"))):
+        for r in load(str(Path(path).relative_to(ROOT)).replace("\\", "/")):
+            if r["source_correct"]:
+                rows.append((units.setdefault(article[r["context_cluster"]], len(units)), tests.setdefault(r["test_id"], len(tests)),
+                             LAYERS.index(r["status"]), int(r["test_correct"] is False), r["model"]))
+    return rows, len(units), len(tests)
+
+
+def precision(repetitions=20000):
+    """The widths of theta_all of the three ways for 2000 pairs: articles with replacement, copies carry one label."""
+    import numpy as np
+    rows, m, tests = tydi_pairs()
+    unit, test, layer, broken = np.array([r[:4] for r in rows]).T
+    order = np.argsort(unit, kind="stable")
+    unit, test, layer, broken = unit[order], test[order], layer[order], broken[order] == 1
+    size = np.bincount(unit, minlength=m)
+    first = np.cumsum(size) - size
+    failed = np.zeros(tests, bool)
+    failed[test[broken]] = True
+    failed = failed[test]
+    count = lambda mask: np.bincount(layer[mask], minlength=3).astype(float)
+    N, V, F = count(broken | ~broken), count(broken), count(failed)
+    done, out = load("outputs/validity/tydi/precision.json")["grid"], []
+    grid = {f"REJECT {round(100 * q)}%": ((.89, .72, .07 / .12 * q), (.81, .72, q)) for q in (.04, .08, .12, .20)}
+    for number, (name, (a, q)) in enumerate({**grid, "control": ((.40,) * 3, (.45,) * 3)}.items()):
+        a, q = np.array(a), np.array(q)
+        chance = np.where(failed, a[layer], ((q * N - a * F) / (N - F))[layer])
+        good_broken, good_rest = (a * V).sum(), (q * N - a * V).sum()
+        x, y = good_broken / V.sum(), good_rest / (N - V).sum()
+        theta = good_broken / (good_broken + good_rest)
+        x, y = V.sum() * (1 - theta) * (x * (1 - x)) ** .5, (N - V).sum() * theta * (y * (1 - y)) ** .5
+        many = round(2000 * x / (x + y))
+        rng, est = np.random.default_rng([80, number]), np.empty((repetitions, 3))
+        for k in range(repetitions):
+            pick = rng.integers(0, m, m)
+            n = size[pick]
+            pairs = np.repeat(first[pick] - np.cumsum(n) + n, n) + np.arange(n.sum())
+            pairs = pairs[rng.permutation(len(pairs))]  # then the first ones of any group are its random sample
+            good = rng.random(tests)[test[pairs]] < chance[pairs]
+            v, g = broken[pairs], layer[pairs]
+            est[k, 0] = (good & v)[:2000].sum() / good[:2000].sum()
+            e, r = v.sum() * good[v][:many].mean(), (~v).sum() * good[~v][:2000 - many].mean()
+            est[k, 1] = e / (e + r)
+            e = r = 0
+            for j, labels in enumerate((150, 150, 700)):
+                e += (v & (g == j)).sum() * good[v & (g == j)][:labels].mean()
+                r += (~v & (g == j)).sum() * good[~v & (g == j)][:labels].mean()
+            est[k, 2] = e / (e + r)
+        width = lambda e: np.diff(np.percentile(e, [2.5, 97.5], axis=0), axis=0)[0]
+        w, draws = width(est), np.array([width(est[rng.integers(0, repetitions, repetitions)]) for _ in range(500)])
+        line = {"shares": name, "width": w.tolist()}
+        for t, j in (("t1", 0), ("t2", 1)):
+            line[t] = {"ratio": w[j] / w[2], "interval": np.percentile(draws[:, j] / draws[:, 2], [2.5, 97.5]).tolist()}
+        line["project"] = next({t: r[t] for t in ("t1", "t2")} for r in done if r["shares"] == name and r["labels"] == 2000)
+        out.append(line)
+        print(name, np.round(100 * w, 2), *(f"{t} {line[t]['ratio']:.3f} {np.round(line[t]['interval'], 3)} project {line['project'][t]['ratio']:.3f}" for t in ("t1", "t2")), flush=True)
+    (ROOT / "outputs/validity/tydi/recount_precision.json").write_text(json.dumps({"repetitions": repetitions, "grid": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def tydi(repetitions=2000):
+    """The pairs stay as they are, only the validity and the choice of the labels are random; the variance is linearised over
+    the articles, without a bootstrap. A layer with fewer violations than its labels is labelled whole."""
+    import numpy as np
+    folder = "outputs/validity/tydi"
+    rows, m, tests = tydi_pairs()
+    model = np.array([r[4] for r in rows])
+    unit, test, layer, broken = np.array([r[:4] for r in rows]).T
+    broken = broken == 1
+    by_unit = lambda x: np.bincount(unit, weights=x.astype(float), minlength=m)
+    deviation = lambda z: (((z - z.mean()) ** 2).sum() * m / (m - 1)) ** .5
+    allow = layer == 0
+
+    def naive(of):
+        z, point = [], []
+        for s in (of, of & allow):
+            point.append(broken[s].sum() / s.sum())
+            z.append(by_unit(s * (broken - point[-1])) / s.sum())
+        d = 1.96 * deviation(z[0] - z[1])
+        return point[0], point[1], point[0] - point[1] - d, point[0] - point[1] + d
+
+    project = load(f"{folder}/gap.json")
+    result = {"gap": {}, "chance": []}
+    for name in ["together", *sorted(set(model))]:
+        mine = naive(model == name if name != "together" else np.ones(len(rows), bool))
+        theirs = project["article"] if name == "together" else project["by_model"][name]
+        result["gap"][name] = {"all": mine[0], "ALLOW": mine[1], "gap_interval": mine[2:]}
+        print(f"{name:18s} all {100 * mine[0]:.2f} ALLOW {100 * mine[1]:.2f} gap {100 * mine[2]:.2f}..{100 * mine[3]:.2f} | project",
+              " ".join(f"{100 * x:.2f}" for x in (theirs["naive_all"]["value"], theirs["naive_ALLOW"]["value"], *theirs["gap_naive"]["interval"])), flush=True)
+
+    failed = np.zeros(tests, bool)
+    failed[test[broken]] = True
+    failed = failed[test]
+    count = lambda mask: np.bincount(layer[mask], minlength=3).astype(float)
+    N, V, F = count(np.ones(len(rows), bool)), count(broken), count(failed)
+    dV, dN = (np.array([by_unit((layer == g) & x) for g in range(3)]) for x in (broken, np.ones(len(rows), bool)))
+    cells = [(g, v, np.flatnonzero((layer == g) & (broken == v))) for g in range(3) for v in (True, False)]
+    posterior = (((.865 * 141, 141), (.717 * 157, 157), (.051 * 135, 135)), ((109, 134), (18, 25), (3, 25)))
+    budgets, theirs = (2000, 3000, 4000, None), load(f"{folder}/chance.json")["cells"]
+    for number, who in enumerate(("expected chance", "plan")):
+        rng, passed = np.random.default_rng([79, number]), np.zeros((repetitions, len(budgets), 2), bool)
+        for k in range(repetitions):
+            while True:
+                a, q = ((.89, .72, .07), (.81, .72, .12)) if who == "plan" else ([rng.beta(x + .5, n - x + .5) for x, n in y] for y in posterior)
+                a, rest = np.array(a), (np.array(q) * N - np.array(a) * F) / (N - F)
+                if (rest >= 0).all() and (rest <= 1).all():
+                    break
+            good = rng.random(tests)[test] < np.where(failed, a[layer], rest[layer])
+            order = [rng.permutation(c) for _, _, c in cells]
+            for b, labels in enumerate(budgets):
+                E, G, dE, dG = np.zeros(3), np.zeros(3), np.zeros((3, m)), np.zeros((3, m))
+                for (g, v, every), mixed in zip(cells, order):
+                    part = mixed[:round(labels * (.35 if g == 2 else .075))] if labels else mixed
+                    share = good[part].mean()
+                    d = share * (dV[g] if v else dN[g] - dV[g]) + len(every) / len(part) * np.bincount(unit[part], weights=good[part] - share, minlength=m)
+                    G[g] += share * len(every); dG[g] += d
+                    if v:
+                        E[g], dE[g] = share * len(every), d
+                rate = V / N
+                B, dB = rate * G, rate[:, None] * dG + (G / N)[:, None] * (dV - rate[:, None] * dN)
+
+                def gap(top, dtop, bottom, dbottom):
+                    r, r0 = top.sum() / bottom.sum(), top[0] / bottom[0]
+                    return r - r0, (dtop.sum(0) - r * dbottom.sum(0)) / bottom.sum() - (dtop[0] - r0 * dbottom[0]) / bottom[0]
+                (n, zn), (t, zt), (s, zs) = gap(V, dV, N, dN), gap(E, dE, G, dG), gap(B, dB, G, dG)
+                low = lambda x, z: x - 1.96 * deviation(z) > 0
+                passed[k, b] = (low(n / 2 - t, zn / 2 - zt) and low(n / 2 + t, zn / 2 + zt), low(s - t, zs - zt) and low(s + t, zs + zt))
+        for b, labels in enumerate(budgets):
+            x, p = passed[:, b], next(r for r in theirs if r["labeller"] == who and r["labels"] == (labels or "all"))
+            mine = {"h1": float(x[:, 0].mean()), "h1b": float(x[:, 1].mean()), "both": float(x.all(1).mean())}
+            result["chance"].append({"labeller": who, "labels": labels or "all", "formula": mine, "project": {i: p[i] for i in mine}})
+            print(who, labels or "all", mine, "| project:", result["chance"][-1]["project"], flush=True)
+    (ROOT / folder / "recount.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
-    {"table": table, "simulation": simulation, "thinnings": lambda: simulation(200)}[sys.argv[1]]()
+    {"table": table, "tydi": tydi, "precision": precision, "simulation": simulation, "thinnings": lambda: simulation(200)}[sys.argv[1]]()

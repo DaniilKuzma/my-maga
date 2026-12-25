@@ -49,5 +49,29 @@ class RecordTest(unittest.TestCase):
                 self.assertAlmostEqual(v, done[r["reading"]]["point"][k], places=12, msg=k)
 
 
+class TydiTest(unittest.TestCase):
+    """§11.7: the runs are complete, the records follow from them, the second way agrees."""
+
+    def setUp(self):
+        self.read = lambda name: json.loads((s.TYDI["runs"].parent / name).read_text(encoding="utf-8"))
+
+    def test_the_gap_from_the_runs(self):
+        gap, (rows, units, tests, models) = self.read("gap.json"), s.load_tydi()
+        self.assertEqual((units, tests), (gap["article"]["units"], gap["article"]["tests"]))
+        self.assertEqual((len(rows), list(models)), (sum(gap["together"]["pairs"]), list(gap["by_model"])))
+        self.assertEqual(gap["testable"], gap["article"]["gap_naive"]["interval"][0] > 0)
+        for i, m in enumerate(models):
+            self.assertEqual(int(rows[rows[:, 4] == i, 3].sum()), sum(gap["by_model"][m]["violations"]))
+
+    def test_the_chance_and_the_second_way(self):
+        chance, second = self.read("chance.json"), self.read("recount.json")
+        self.assertEqual(chance["tell_the_user"], chance["chance_at_3000"] < chance["threshold"])
+        for r, other in zip(chance["cells"], second["chance"]):
+            self.assertEqual((r["labeller"], r["labels"]), (other["labeller"], other["labels"]))
+            self.assertLess(abs(r["both"] - other["formula"]["both"]), .03)
+        for r in self.read("recount_precision.json")["grid"]:
+            self.assertLess(abs(r["t1"]["ratio"] - r["project"]["t1"]["ratio"]), .15)
+
+
 if __name__ == "__main__":
     unittest.main()
