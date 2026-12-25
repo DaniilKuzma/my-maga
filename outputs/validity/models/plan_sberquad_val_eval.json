@@ -1,0 +1,103 @@
+{
+ "corpus": "sberquad_val_eval",
+ "repetitions": 1000,
+ "resamples": 400,
+ "shares": {
+  "broken": [
+   0.76,
+   0.74,
+   0.14
+  ],
+  "other": [
+   0.85,
+   0.75,
+   0.22
+  ]
+ },
+ "models": {
+  "mbert_squad1": {
+   "theta_all": {
+    "truth": 0.06220095693779904,
+    "read": 1.0,
+    "coverage": 0.921,
+    "half_width": 0.016351931611498526
+   },
+   "theta_ALLOW": {
+    "truth": 0.030405405405405407,
+    "read": 0.411,
+    "coverage": 0.9732360097323601,
+    "half_width": 0.021771952817799305
+   }
+  },
+  "mbert_tydiqa": {
+   "theta_all": {
+    "truth": 0.07590759075907591,
+    "read": 1.0,
+    "coverage": 0.931,
+    "half_width": 0.019589830734816335
+   },
+   "theta_ALLOW": {
+    "truth": 0.05639097744360902,
+    "read": 0.89,
+    "coverage": 0.9775280898876404,
+    "half_width": 0.03159486303014591
+   }
+  },
+  "mdeberta_ctrl": {
+   "theta_all": {
+    "truth": 0.02406417112299465,
+    "read": 1.0,
+    "coverage": 0.937,
+    "half_width": 0.008211963450683105
+   },
+   "theta_ALLOW": {
+    "truth": 0.014141414141414142,
+    "read": 0.163,
+    "coverage": 0.9202453987730062,
+    "half_width": 0.01247351690218788
+   }
+  },
+  "mdeberta_squad2": {
+   "theta_all": {
+    "truth": 0.04212454212454213,
+    "read": 1.0,
+    "coverage": 0.944,
+    "half_width": 0.0130149223645116
+   },
+   "theta_ALLOW": {
+    "truth": 0.028481012658227847,
+    "read": 0.424,
+    "coverage": 0.9669811320754716,
+    "half_width": 0.021128421018294378
+   }
+  },
+  "qwen2.5-7b-instruct-nf4": {
+   "theta_all": {
+    "truth": 0.0736196319018405,
+    "read": 1.0,
+    "coverage": 0.942,
+    "half_width": 0.03178495386405985
+   },
+   "theta_ALLOW": {
+    "truth": 0.0736196319018405,
+    "read": 1.0,
+    "coverage": 0.942,
+    "half_width": 0.03178495386405985
+   }
+  },
+  "xlmr_large_squad2": {
+   "theta_all": {
+    "truth": 0.082010582010582,
+    "read": 1.0,
+    "coverage": 0.938,
+    "half_width": 0.018679799023528253
+   },
+   "theta_ALLOW": {
+    "truth": 0.08902077151335312,
+    "read": 1.0,
+    "coverage": 0.951,
+    "half_width": 0.03453828921453973
+   }
+  }
+ }
+}

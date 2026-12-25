@@ -1,0 +1,150 @@
+{
+ "family": 16,
+ "shown_on_average": 9.201,
+ "comparisons": [
+  {
+   "corpus": "E",
+   "models": [
+    "mbert_squad1",
+    "mbert_tydiqa"
+   ],
+   "difference": -0.005535332579974357,
+   "chance": 0.043
+  },
+  {
+   "corpus": "E",
+   "models": [
+    "mbert_squad1",
+    "mdeberta_squad2"
+   ],
+   "difference": 0.00978561511445717,
+   "chance": 0.23
+  },
+  {
+   "corpus": "E",
+   "models": [
+    "mbert_squad1",
+    "xlmr_large_squad2"
+   ],
+   "difference": -0.005559072125838373,
+   "chance": 0.046
+  },
+  {
+   "corpus": "E",
+   "models": [
+    "mbert_tydiqa",
+    "mdeberta_squad2"
+   ],
+   "difference": 0.015320947694431528,
+   "chance": 0.551
+  },
+  {
+   "corpus": "E",
+   "models": [
+    "mbert_tydiqa",
+    "xlmr_large_squad2"
+   ],
+   "difference": -2.37395458640155e-05,
+   "chance": 0.014
+  },
+  {
+   "corpus": "E",
+   "models": [
+    "mdeberta_squad2",
+    "xlmr_large_squad2"
+   ],
+   "difference": -0.015344687240295543,
+   "chance": 0.675
+  },
+  {
+   "corpus": "E",
+   "models": [
+    "mdeberta_ctrl",
+    "mbert_squad1|E_A"
+   ],
+   "difference": -0.0293208380044463,
+   "chance": 0.981
+  },
+  {
+   "corpus": "E",
+   "models": [
+    "mdeberta_ctrl",
+    "mbert_tydiqa|E_A"
+   ],
+   "difference": -0.03717002707599279,
+   "chance": 0.996
+  },
+  {
+   "corpus": "E",
+   "models": [
+    "mdeberta_ctrl",
+    "mdeberta_squad2|E_A"
+   ],
+   "difference": -0.01979664750382587,
+   "chance": 0.821
+  },
+  {
+   "corpus": "E",
+   "models": [
+    "mdeberta_ctrl",
+    "xlmr_large_squad2|E_A"
+   ],
+   "difference": -0.04142691921770009,
+   "chance": 1.0
+  },
+  {
+   "corpus": "NER",
+   "models": [
+    "natasha",
+    "rubert_collection3"
+   ],
+   "difference": 0.004397236856963735,
+   "chance": 0.073
+  },
+  {
+   "corpus": "NER",
+   "models": [
+    "natasha",
+    "wikineural_mbert"
+   ],
+   "difference": -0.021153868826560084,
+   "chance": 0.874
+  },
+  {
+   "corpus": "NER",
+   "models": [
+    "natasha",
+    "xlmr_large_wikiann"
+   ],
+   "difference": -0.031118704724068073,
+   "chance": 0.961
+  },
+  {
+   "corpus": "NER",
+   "models": [
+    "rubert_collection3",
+    "wikineural_mbert"
+   ],
+   "difference": -0.02555110568352382,
+   "chance": 0.895
+  },
+  {
+   "corpus": "NER",
+   "models": [
+    "rubert_collection3",
+    "xlmr_large_wikiann"
+   ],
+   "difference": -0.03551594158103181,
+   "chance": 0.996
+  },
+  {
+   "corpus": "NER",
+   "models": [
+    "wikineural_mbert",
+    "xlmr_large_wikiann"
+   ],
+   "difference": -0.00996483589750799,
+   "chance": 0.045
+  }
+ ]
+}

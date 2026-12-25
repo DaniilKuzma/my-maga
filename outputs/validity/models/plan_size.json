@@ -1,0 +1,621 @@
+{
+ "sberquad_val_eval": {
+  "strata": {
+   "broken": [
+    95,
+    64,
+    680
+   ],
+   "other": [
+    561,
+    555,
+    2731
+   ]
+  },
+  "chosen": {
+   "broken": [
+    95,
+    64,
+    680
+   ],
+   "other": [
+    200,
+    200,
+    400
+   ]
+  },
+  "tests": 1639,
+  "models": {
+   "mbert_squad1": {
+    "pairs": [
+     370,
+     402,
+     2310
+    ],
+    "violations": [
+     13,
+     16,
+     253
+    ],
+    "labelled_violations": [
+     13,
+     16,
+     253
+    ],
+    "labelled_other": [
+     157,
+     160,
+     523
+    ]
+   },
+   "mbert_tydiqa": {
+    "pairs": [
+     321,
+     344,
+     1959
+    ],
+    "violations": [
+     19,
+     25,
+     233
+    ],
+    "labelled_violations": [
+     19,
+     25,
+     233
+    ],
+    "labelled_other": [
+     123,
+     126,
+     419
+    ]
+   },
+   "mdeberta_squad2": {
+    "pairs": [
+     392,
+     407,
+     2434
+    ],
+    "violations": [
+     13,
+     17,
+     180
+    ],
+    "labelled_violations": [
+     13,
+     17,
+     180
+    ],
+    "labelled_other": [
+     155,
+     165,
+     641
+    ]
+   },
+   "xlmr_large_squad2": {
+    "pairs": [
+     412,
+     403,
+     2411
+    ],
+    "violations": [
+     35,
+     22,
+     237
+    ],
+    "labelled_violations": [
+     35,
+     22,
+     237
+    ],
+    "labelled_other": [
+     148,
+     155,
+     569
+    ]
+   },
+   "mdeberta_ctrl": {
+    "pairs": [
+     594,
+     549,
+     2979
+    ],
+    "violations": [
+     8,
+     13,
+     149
+    ],
+    "labelled_violations": [
+     8,
+     13,
+     149
+    ],
+    "labelled_other": [
+     257,
+     227,
+     766
+    ]
+   },
+   "qwen2.5-7b-instruct-nf4": {
+    "pairs": [
+     401,
+     0,
+     0
+    ],
+    "violations": [
+     33,
+     0,
+     0
+    ],
+    "labelled_violations": [
+     33,
+     0,
+     0
+    ],
+    "labelled_other": [
+     159,
+     0,
+     0
+    ]
+   }
+  },
+  "units": {
+   "sources": 1007,
+   "steps": 1639
+  }
+ },
+ "xquad_ru": {
+  "strata": {
+   "broken": [
+    55,
+    53,
+    498
+   ],
+   "other": [
+    306,
+    315,
+    1424
+   ]
+  },
+  "chosen": {
+   "broken": [
+    55,
+    53,
+    498
+   ],
+   "other": [
+    200,
+    200,
+    400
+   ]
+  },
+  "tests": 1406,
+  "models": {
+   "mbert_squad1": {
+    "pairs": [
+     259,
+     270,
+     1472
+    ],
+    "violations": [
+     17,
+     14,
+     183
+    ],
+    "labelled_violations": [
+     17,
+     14,
+     183
+    ],
+    "labelled_other": [
+     166,
+     176,
+     502
+    ]
+   },
+   "mdeberta_squad2": {
+    "pairs": [
+     262,
+     266,
+     1415
+    ],
+    "violations": [
+     7,
+     13,
+     160
+    ],
+    "labelled_violations": [
+     7,
+     13,
+     160
+    ],
+    "labelled_other": [
+     178,
+     166,
+     497
+    ]
+   },
+   "xlmr_large_sberquad": {
+    "pairs": [
+     233,
+     266,
+     1375
+    ],
+    "violations": [
+     9,
+     12,
+     128
+    ],
+    "labelled_violations": [
+     9,
+     12,
+     128
+    ],
+    "labelled_other": [
+     148,
+     173,
+     497
+    ]
+   },
+   "xlmr_large_squad2": {
+    "pairs": [
+     266,
+     281,
+     1522
+    ],
+    "violations": [
+     11,
+     12,
+     190
+    ],
+    "labelled_violations": [
+     11,
+     12,
+     190
+    ],
+    "labelled_other": [
+     174,
+     184,
+     523
+    ]
+   },
+   "mdeberta_ctrl": {
+    "pairs": [
+     238,
+     238,
+     1271
+    ],
+    "violations": [
+     7,
+     13,
+     149
+    ],
+    "labelled_violations": [
+     7,
+     13,
+     149
+    ],
+    "labelled_other": [
+     159,
+     149,
+     431
+    ]
+   },
+   "qwen2.5-7b-instruct-nf4": {
+    "pairs": [
+     243,
+     0,
+     0
+    ],
+    "violations": [
+     13,
+     0,
+     0
+    ],
+    "labelled_violations": [
+     13,
+     0,
+     0
+    ],
+    "labelled_other": [
+     160,
+     0,
+     0
+    ]
+   }
+  },
+  "units": {
+   "sources": 618,
+   "steps": 1401
+  }
+ },
+ "NER": {
+  "strata": {
+   "broken": [
+    72,
+    50,
+    487
+   ],
+   "other": [
+    621,
+    629,
+    2759
+   ]
+  },
+  "chosen": {
+   "broken": [
+    72,
+    50,
+    487
+   ],
+   "other": [
+    200,
+    200,
+    400
+   ]
+  },
+  "tests": 1409,
+  "models": {
+   "natasha": {
+    "pairs": [
+     685,
+     647,
+     3166
+    ],
+    "violations": [
+     20,
+     9,
+     74
+    ],
+    "labelled_violations": [
+     20,
+     9,
+     74
+    ],
+    "labelled_other": [
+     250,
+     227,
+     793
+    ]
+   },
+   "rubert_collection3": {
+    "pairs": [
+     679,
+     646,
+     3125
+    ],
+    "violations": [
+     9,
+     9,
+     73
+    ],
+    "labelled_violations": [
+     9,
+     9,
+     73
+    ],
+    "labelled_other": [
+     259,
+     225,
+     787
+    ]
+   },
+   "wikineural_mbert": {
+    "pairs": [
+     671,
+     643,
+     3105
+    ],
+    "violations": [
+     32,
+     25,
+     148
+    ],
+    "labelled_violations": [
+     32,
+     25,
+     148
+    ],
+    "labelled_other": [
+     233,
+     208,
+     706
+    ]
+   },
+   "xlmr_large_wikiann": {
+    "pairs": [
+     667,
+     649,
+     3109
+    ],
+    "violations": [
+     33,
+     21,
+     269
+    ],
+    "labelled_violations": [
+     33,
+     21,
+     269
+    ],
+    "labelled_other": [
+     228,
+     219,
+     604
+    ]
+   }
+  }
+ },
+ "E": {
+  "strata": {
+   "broken": [
+    504,
+    530,
+    4542
+   ],
+   "other": [
+    3067,
+    3384,
+    16049
+   ]
+  },
+  "chosen": {
+   "broken": [
+    504,
+    530,
+    1400
+   ],
+   "other": [
+    400,
+    400,
+    1000
+   ]
+  },
+  "tests": 4234,
+  "models": {
+   "mbert_squad1": {
+    "pairs": [
+     2402,
+     2809,
+     14825
+    ],
+    "violations": [
+     91,
+     148,
+     1753
+    ],
+    "labelled_violations": [
+     91,
+     148,
+     554
+    ],
+    "labelled_other": [
+     510,
+     548,
+     1196
+    ]
+   },
+   "mbert_tydiqa": {
+    "pairs": [
+     1988,
+     2323,
+     12237
+    ],
+    "violations": [
+     68,
+     168,
+     1490
+    ],
+    "labelled_violations": [
+     68,
+     168,
+     459
+    ],
+    "labelled_other": [
+     408,
+     395,
+     941
+    ]
+   },
+   "mdeberta_squad2": {
+    "pairs": [
+     2516,
+     2954,
+     15665
+    ],
+    "violations": [
+     95,
+     124,
+     1287
+    ],
+    "labelled_violations": [
+     95,
+     124,
+     393
+    ],
+    "labelled_other": [
+     541,
+     600,
+     1415
+    ]
+   },
+   "xlmr_large_squad2": {
+    "pairs": [
+     2593,
+     3001,
+     15691
+    ],
+    "violations": [
+     171,
+     177,
+     1510
+    ],
+    "labelled_violations": [
+     171,
+     177,
+     436
+    ],
+    "labelled_other": [
+     506,
+     565,
+     1346
+    ]
+   },
+   "mdeberta_ctrl": {
+    "pairs": [
+     1765,
+     1834,
+     9439
+    ],
+    "violations": [
+     27,
+     42,
+     537
+    ],
+    "labelled_violations": [
+     27,
+     42,
+     174
+    ],
+    "labelled_other": [
+     464,
+     365,
+     909
+    ]
+   },
+   "qwen2.5-7b-instruct-nf4": {
+    "pairs": [
+     1333,
+     0,
+     0
+    ],
+    "violations": [
+     120,
+     0,
+     0
+    ],
+    "labelled_violations": [
+     120,
+     0,
+     0
+    ],
+    "labelled_other": [
+     293,
+     0,
+     0
+    ]
+   }
+  },
+  "units": {
+   "sources": 3349,
+   "steps": 4234
+  }
+ },
+ "total": {
+  "tests": 8688,
+  "sources": 4974,
+  "steps": 7274,
+  "ner_steps": 1409,
+  "units": 13657
+ }
+}
