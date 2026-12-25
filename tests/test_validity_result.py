@@ -175,6 +175,17 @@ class RecordTest(unittest.TestCase):
         for name in ("main", "second"):
             self.assertEqual((second[name]["h1"], second[name]["h1b"]), tuple(done["readings"][name]["hypothesis"][k] for k in ("h1", "h1b")))
 
+    @unittest.skipUnless((c.TYDI / "agreement.json").exists(), "no labels of A3 yet")
+    def test_the_recorded_agreement(self):
+        read = lambda name: json.loads((c.TYDI / name).read_text(encoding="utf-8"))
+        done, second, a1 = read("agreement.json"), read("recount_agreement.json"), r.labels_of_a1()
+        a3 = {x["id"]: x for x in c.read(c.REVIEW / "yandex/units.jsonl")}
+        self.assertEqual(set(a3), {u["id"] for u in c.read(c.REVIEW / "units.jsonl")})
+        self.assertEqual(result.agreement({i: a1[i] for i in a3}, a3), done["a1_a3"])
+        self.assertTrue(all(x["formula"] == x["project"] for x in second["agreement"].values()))
+        for name, x in second["with_the_labels_of_a3"].items():
+            self.assertEqual((x["h1"], x["h1b"]), tuple(done["with_the_labels_of_a3"][name]["hypothesis"][k] for k in ("h1", "h1b")))
+
 
 if __name__ == "__main__":
     unittest.main()

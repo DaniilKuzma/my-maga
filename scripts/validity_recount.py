@@ -8,6 +8,7 @@
   python scripts/validity_recount.py tydi        §11.5: the naive gap and the chance of У1 and У1б on the real pairs of TyDi QA
   python scripts/validity_recount.py precision_labels  §12.9: Т1–Т3 with the shares measured by the labels
   python scripts/validity_recount.py labels      §12.9: θ, У1 and У1б from the labels and the key, the variance linearised over the articles
+  python scripts/validity_recount.py labels_a3   §12.9: the same with the labels of A3, and the agreement of A1 and A3
 They compare with outputs/validity/estimate/*.json (tydi — with outputs/validity/tydi/*.json) and write recount*.json there.
 """
 from collections import defaultdict
@@ -385,12 +386,37 @@ def tydi(repetitions=2000):
     (ROOT / folder / "recount.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
-def labels():
+def labels_a3():
+    """The agreement of A1 and A3 over the units, counted anew, and the numbers of `labels` with A3."""
+    folder = "outputs/validity/tydi"
+    labels("yandex/units.jsonl", f"{folder}/recount_agreement.json", lambda: load(f"{folder}/agreement.json")["with_the_labels_of_a3"])
+    first, second = ({r["id"]: r for r in rows_of(f"{folder}/review/{name}")} for name in ("a1/*.jsonl", "yandex/units.jsonl"))
+    fits = {"main": ("OK", "MARKED"), "second": ("OK",)}
+    good = {"q": lambda r, _: r["source"] == "OK", "s": lambda r, x: r["grammar"] in fits[x] and (r["meaning"], r["answer"]) == ("SAME", "CORRECT")}
+    out, theirs = {}, load(f"{folder}/agreement.json")["a1_a3"]
+    for kind, fields in (("q", ["source"]), ("s", ["grammar", "meaning", "answer"])):
+        ids = [i for i in second if i[0] == kind]
+        views = {f: [(first[i][f], second[i][f]) for i in ids] for f in fields} | {f"valid_{x}": [(good[kind](first[i], x), good[kind](second[i], x)) for i in ids] for x in fits}
+        for name, seen in views.items():
+            n, same = len(seen), sum(x == y for x, y in seen) / len(seen)
+            by_chance = sum(sum(x == v for x, _ in seen) * sum(y == v for _, y in seen) for v in {v for x in seen for v in x}) / n ** 2
+            mine, project = (n, round(same, 4), round((same - by_chance) / (1 - by_chance), 4)), tuple(theirs[kind][name][x] for x in ("n", "agreement", "cohen_kappa"))
+            out[f"{kind}_{name}"] = {"formula": mine, "project": project}
+            print(kind, name, mine, "| project:", project, flush=True)
+    path = ROOT / folder / "recount_agreement.json"
+    path.write_text(json.dumps({"agreement": out, "with_the_labels_of_a3": json.loads(path.read_text(encoding="utf-8"))}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def rows_of(pattern):
+    return [r for path in sorted(glob.glob(str(ROOT / pattern))) for r in load(str(Path(path).relative_to(ROOT)).replace("\\", "/"))]
+
+
+def labels(files="a1/*.jsonl", to="outputs/validity/tydi/recount_result.json", of_project=lambda: load("outputs/validity/tydi/result.json")["readings"]):
     """The result of Задача 4 straight from the labels of the units, the key and the predictions."""
     import numpy as np
     folder = "outputs/validity/tydi"
     key, unit_of = load(f"{folder}/review/key.json"), load(f"{folder}/units.json")
-    row = {r["id"]: r for path in sorted(glob.glob(str(ROOT / folder / "review/a1/*.jsonl"))) for r in load(str(Path(path).relative_to(ROOT)).replace("\\", "/"))}
+    row = {r["id"]: r for r in rows_of(f"{folder}/review/{files}")}
     reading = {"main": ("OK", "MARKED"), "second": ("OK",)}
     fits = {name: {t: row[x["source"]]["source"] == "OK" and row[x["step"]]["grammar"] in grammar and row[x["step"]]["meaning"] == "SAME"
                    and row[x["step"]]["answer"] == "CORRECT" for t, x in key["tests"].items()} for name, grammar in reading.items()}
@@ -410,7 +436,7 @@ def labels():
     parts = [np.array([i for i in chosen[v] if layer[i] == g]) for g, v, _ in cells]
     if any(not set(part) <= set(every) for (_, _, every), part in zip(cells, parts)):
         raise SystemExit("a labelled pair is not in the cell of its sample")
-    project, out = load(f"{folder}/result.json")["readings"], {}
+    project, out = of_project(), {}
     for name, fit in fits.items():
         good = np.array([fit.get(x[3], False) for x in pairs], float)
         thetas, gaps = linearised(m, V, N, dV, dN, cells, parts, good, unit)
@@ -428,8 +454,8 @@ def labels():
         for k in line:
             print(name, f"{k:14s}", *(" ".join("—" if y is None else f"{100 * y:7.3f}" for y in out[name][w][k]) + " |" for w in ("formula", "project")))
         print(name, {k: out[name][k] for k in ("h1", "h1b")}, "| project:", {k: project[name]["hypothesis"][k] for k in ("h1", "h1b")}, flush=True)
-    (ROOT / folder / "recount_result.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (ROOT / to).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
-    {"table": table, "labels": labels, "tydi": tydi, "precision": precision, "precision_labels": precision_labels, "simulation": simulation, "thinnings": lambda: simulation(200)}[sys.argv[1]]()
+    {"table": table, "labels": labels, "labels_a3": labels_a3, "tydi": tydi, "precision": precision, "precision_labels": precision_labels, "simulation": simulation, "thinnings": lambda: simulation(200)}[sys.argv[1]]()
