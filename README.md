@@ -68,6 +68,7 @@ python3 -m venv .venv
 - данные и производные от них файлы в `data/` и `outputs/` — по лицензиям источников:
   - SberQuAD — условия источника;
   - XQuAD — CC BY-SA 4.0; тесты и результаты, построенные из XQuAD, распространяются на тех же условиях;
+  - TyDi QA, русская часть (GoldP, `secondary_task`) — Apache-2.0; источник — [google-research-datasets/tydiqa](https://huggingface.co/datasets/google-research-datasets/tydiqa), ревизия `da78f23f9119363459acbaf46bf89426ff26c259`; в `data/tydiqa_ru.jsonl` восстановлены начала ответов и убраны пересечения с корпусами проекта (`research/validity.md` §11);
   - FactRuEval-2016 — MIT;
 - сторонние компоненты:
   - HTMX 2.0.4 — 0BSD ([nir4/web/static/htmx.LICENSE](nir4/web/static/htmx.LICENSE));
