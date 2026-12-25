@@ -13,7 +13,7 @@ SAMPLES = ("violations", "random")
 MODEL = "claude-opus-5-6"  # §12.3: the one annotator of the reference labels
 BATCH = 60
 REPEATS = .04
-FIELDS = {"q": ("source",), "s": ("grammar", "meaning", "answer")}  # the order in which the labels are written
+FIELDS = {"q": ("source",), "s": ("grammar", "meaning", "answer"), "n": ("grammar", "meaning")}  # the order in which the labels are written; n — NER (§14.2)
 
 
 def digest(*parts):
@@ -41,10 +41,10 @@ def units_of(test):
     return source, steps[0]
 
 
-def batches(units):
+def batches(units, seed=validity.SEEDS["packet"]):
     """({name: rows}, {id of a repeat: id of its unit}): the units of a kind by the hash of the packet; a repeat looks like any
     other unit and stands half of the packet away from its unit."""
-    seed, out, repeats = validity.SEEDS["packet"], {}, {}
+    out, repeats = {}, {}
     for kind in FIELDS:
         rows = sorted((u for u in units if u["id"][0] == kind), key=lambda u: digest(seed, u["id"]))
         place = {u["id"]: n for n, u in enumerate(rows)}
@@ -80,7 +80,7 @@ def show(rows):
     """The text of a batch for the annotator, numbered from 1."""
     out = []
     for n, u in enumerate(rows, 1):
-        lines = [f"{n}. В: {u['question']}"]
+        lines = [f"{n}. В: {u['question']}" if "question" in u else f"{n}. У: {'; '.join(u['mentions'])}" if u.get("mentions") else f"{n}."]
         lines += [f"О: {u['answer']}", f"Т: {u['sentence']}"] if u["type"] == "source" else [f"Б: {u['before']}", f"С: {u['after']}"]
         out.append("\n".join(lines))
     return "\n".join(out)
