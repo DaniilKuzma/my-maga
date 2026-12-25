@@ -94,6 +94,24 @@ def load_questions():
     return rows, len(contexts), tests, models
 
 
+TYDI = {"runs": validity.ROOT / "outputs/validity/tydi/runs", "units": validity.ROOT / "outputs/validity/tydi/units.json"}
+
+
+@lru_cache(maxsize=2)
+def load_tydi(unit="article"):
+    """The real pairs of TyDi QA (§11.5) in the form of `load`; unit — the article (§11.3) or, descriptively, the paragraph."""
+    article = json.loads(TYDI["units"].read_text(encoding="utf-8"))
+    contexts, tests, rows, models = {}, {}, [], []
+    for path in sorted(TYDI["runs"].glob("*/predictions.jsonl")):
+        with open(path, encoding="utf-8") as f:
+            pairs = e.read_pairs(map(json.loads, f))
+        for (_, t), (c, g, v) in sorted(pairs.items()):
+            c = article[c] if unit == "article" else c
+            rows.append((contexts.setdefault(c, len(contexts)), tests.setdefault(t, len(tests)), validity.LAYERS.index(g), v, len(models)))
+        models.append(path.parts[-2])
+    return np.array(rows, dtype=np.int64), len(contexts), len(tests), tuple(models)
+
+
 def expit(x):
     return 1 / (1 + exp(-x))
 
@@ -110,7 +128,7 @@ class Population:
     """Pairs sorted by (cell, context), cell = 3·(no violation) + layer; p — the chance to be valid of the test of a pair."""
 
     def __init__(self, rng, corpus="E", size="tydi", model=None, copies=1, shares=PLAN, broken=None, odds=None, rho=0, labeller=None, n=None, fifth=None):
-        rows, self.contexts, tests, models = load_questions() if size == "questions" else load(corpus)
+        rows, self.contexts, tests, models = load_questions() if size == "questions" else load_tydi() if size == "real" else load(corpus)
         if model or copies > 1:
             rows = rows[rows[:, 4] == models.index(model or "mbert_squad1")]
         rows = np.tile(rows, (copies, 1))
