@@ -1,0 +1,147 @@
+{
+ "opus56": {
+  "rucola": {
+   "n": 983,
+   "mcc": 0.72,
+   "mcc_interval": [
+    0.669,
+    0.769
+   ],
+   "accuracy": 0.8983,
+   "accuracy_interval": [
+    0.879,
+    0.917
+   ],
+   "by_type": {
+    "Morphology": {
+     "n": 16,
+     "right": 14
+    },
+    "Semantics": {
+     "n": 100,
+     "right": 45
+    },
+    "Syntax": {
+     "n": 134,
+     "right": 107
+    },
+    "acceptable": {
+     "n": 733,
+     "right": 717
+    }
+   }
+  },
+  "rublimp": {
+   "n": 450,
+   "right": 449,
+   "accuracy": 0.9978,
+   "wrong_by_paradigm": {
+    "conj_verb_tense": 1
+   }
+  }
+ },
+ "a1": {
+  "rucola": {
+   "n": 983,
+   "mcc": 0.6681,
+   "mcc_interval": [
+    0.612,
+    0.721
+   ],
+   "accuracy": 0.88,
+   "accuracy_interval": [
+    0.86,
+    0.899
+   ],
+   "by_type": {
+    "Morphology": {
+     "n": 16,
+     "right": 11
+    },
+    "Semantics": {
+     "n": 100,
+     "right": 43
+    },
+    "Syntax": {
+     "n": 134,
+     "right": 112
+    },
+    "acceptable": {
+     "n": 733,
+     "right": 699
+    }
+   }
+  },
+  "rublimp": {
+   "n": 450,
+   "right": 448,
+   "accuracy": 0.9956,
+   "wrong_by_paradigm": {
+    "conj_verb_tense": 1,
+    "transitive_verb_subject": 1
+   }
+  }
+ },
+ "yandex": {
+  "rucola": {
+   "n": 983,
+   "mcc": 0.5103,
+   "mcc_interval": [
+    0.446,
+    0.573
+   ],
+   "accuracy": 0.8199,
+   "accuracy_interval": [
+    0.796,
+    0.843
+   ],
+   "by_type": {
+    "Morphology": {
+     "n": 16,
+     "right": 13
+    },
+    "Semantics": {
+     "n": 100,
+     "right": 37
+    },
+    "Syntax": {
+     "n": 134,
+     "right": 99
+    },
+    "acceptable": {
+     "n": 733,
+     "right": 657
+    }
+   }
+  },
+  "rublimp": {
+   "n": 450,
+   "right": 421,
+   "accuracy": 0.9356,
+   "wrong_by_paradigm": {
+    "add_verb_prefix": 1,
+    "anaphor_agreement_gender": 1,
+    "change_duration_aspect": 1,
+    "clause_subj_predicate_agreement_number": 1,
+    "conj_verb_tense": 1,
+    "deontic_imperative_aspect": 2,
+    "external_possessor": 1,
+    "floating_quantifier_agreement_case": 1,
+    "floating_quantifier_agreement_gender": 1,
+    "genitive_subj_predicate_agreement_number": 1,
+    "negative_pronoun_to_indefinite": 1,
+    "nominalization_case": 1,
+    "noun_subj_predicate_agreement_gender": 1,
+    "noun_subj_predicate_agreement_number": 2,
+    "noun_subj_predicate_agreement_person": 1,
+    "np_agreement_case": 3,
+    "subj_predicate_agreement_number_attractor": 2,
+    "tense_marker": 2,
+    "transitive_verb": 1,
+    "transitive_verb_object": 2,
+    "transitive_verb_subject": 1,
+    "verb_gen_object": 1
+   }
+  }
+ }
+}
