@@ -1,0 +1,57 @@
+{
+ "schema": "nir2_run",
+ "fingerprint": {
+  "model": {
+   "model": "xlmr_large_squad2",
+   "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+   "hf_id": "deepset/xlm-roberta-large-squad2",
+   "files_sha256": {
+    "config.json": "0629d4b60f84aac3789b4651b142e5c84abd34db0a3ca89c9ed9caf76e45fa1c",
+    "model.safetensors": "576193300af48c0c1094085190d071fc55e22acf336343ca996d63a3839bb957",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "tokenizer_config.json": "febbd9e84f4eed9070d92a4e619dd8ee7f60a4bf26479bd481137e9eb6e3e462",
+    "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+    "README.md": "834a4392f39297e3e7050f098db0131f8da993b215ef0052f5d3027217718ca9"
+   },
+   "settings_sha256": "2ddc82556bed99b3bcb6220e367c92a830cc5bb86f5ca3f4a8e56b59ecbf6929",
+   "adapter": "nir3/adapter.py",
+   "adapter_sha256": "ffa3f4023e52510af26880002879ef0e1268cc68e70b00196595132f01a4333f"
+  },
+  "input_sha256": "20dcc5ac3cc068e44680081f77c17fa4b6efe33294d5bcdad6ab478cc960b79a",
+  "input_kind": "suite",
+  "corpus": "tydiqa_ru",
+  "code": {
+   "nir2/runner.py": "404d4378f3b19a2c14d35efef98ed20e93c9e2e9b4043b063435926621989d7f",
+   "nir2/models.py": "bae90ac010ecefb017d117786d20996f122a009c87f918edd0d4f35ce8c41a8f",
+   "nir2/oracle.py": "e0ffbbc7232440a337315cde9ad18efaf64fc30e559d00cb71555799692daa44",
+   "scripts/qa_pilot.py": "17ec1648b92130ab9f0a558a34b9e83dde73e0b2d8218ff21b4423e480249d52"
+  }
+ },
+ "fingerprint_sha256": "0f190bc3d113d0ad311c393d877bfd01e9a53732966dbafd67178d3a396ced61",
+ "input_path": "outputs/validity/tydi/suite/suite.jsonl",
+ "status": "complete",
+ "invocations": [
+  {
+   "started_pairs_cached": 0,
+   "device": {
+    "device": "cpu"
+   },
+   "model_calls": 14983,
+   "stopped_by": null,
+   "seconds": 11539.64,
+   "peak_ram_mb": 3699.7,
+   "peak_vram_mb": null
+  }
+ ],
+ "cache_directory": "outputs/validity/cache/xlmr_large_squad2/2ddc82556bed99b3/ffa3f402",
+ "cache_legacy": {
+  "directory": "outputs/validity/cache/xlmr_large_squad2/2ddc82556bed99b3",
+  "status": "absent"
+ },
+ "items": 11081,
+ "pairs": 14983,
+ "predictions_sha256": "032687ac9e4ec7f806097a4747c93a1841c96d36fd99f2aeb8d13101e28aa3a2",
+ "answer_devices": [
+  "cpu"
+ ]
+}
