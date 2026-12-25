@@ -4,6 +4,7 @@
   python scripts/validity_models_result.py main        -> outputs/validity/models/result.json: the table, the 16 comparisons, the controls; once
   python scripts/validity_models_result.py agreement   -> outputs/validity/models/agreement.json: the repeats of A1, the archive labels of Opus 5.5
   python scripts/validity_models_result.py show        the table and the comparisons as text
+  python scripts/validity_models_result.py tables      the tables of research/validity.md §15
 """
 from __future__ import annotations
 
@@ -143,9 +144,10 @@ def agreement(_):
     from scripts.relabel import agreement_of
     key, a1 = tydi.read_key(), tydi.labels_of_a1()
     units = {u["id"]: u for u in c.read(c.REVIEW / "units.jsonl")}
-    old_units = {u["id"]: u for u in c.read(ROOT / "outputs/relabel/units.jsonl")}
+    here = {u["id"]: "n" + u["id"][1:] if u["type"] == "ner" else u["id"] for u in c.read(ROOT / "outputs/relabel/units.jsonl")}  # NER has a letter of its own here (§14.2)
+    old_units = {here[u["id"]]: u for u in c.read(ROOT / "outputs/relabel/units.jsonl")}
     text = lambda u: tuple(u.get(f) for f in ("before", "after", "sentence", "question", "answer"))
-    old = {r["id"]: r for r in c.read(ARCHIVE) if r["id"] in units and text(old_units[r["id"]]) == text(units[r["id"]])}
+    old = {here[r["id"]]: r for r in c.read(ARCHIVE) if here[r["id"]] in units and text(old_units[here[r["id"]]]) == text(units[here[r["id"]]])}
     out = {"note": "agreement, not accuracy", "archive_units_with_another_text": sum(i in units for i in old_units) - len(old)}
     for name, first, second in (("repeats_of_a1", {i: a1[u] for i, u in key["repeats"].items()}, a1), ("archive_opus_5_5", {i: a1[i] for i in old}, old)):
         out[name] = {}
@@ -177,10 +179,52 @@ def show(_):
               "ПОКАЗАНО" if a["shown"] else "не показано", "| второе", cell(b["difference"] is not None and [b["difference"], *b["interval"]] or None))
 
 
+TITLES = {"sberquad_val_eval": "SberQuAD eval", "xquad_ru": "XQuAD", "E": "E", "NER": "NER", "TyDi QA": "TyDi QA"}
+
+
+def number(x, sign=False):
+    return (f"{100 * x:+.1f}" if sign else f"{100 * x:.1f}").replace(".", ",").replace("-", "−")
+
+
+def cell(x, sign=False):
+    return "мало данных" if x is None else f"{number(x[0], sign)} [{number(x[1], sign)}; {number(x[2], sign)}]"
+
+
+def tables():
+    """[lines] of the three tables of §15: all layers, ALLOW, the comparisons."""
+    r = json.loads((OUT / "result.json").read_text(encoding="utf-8"))
+    out = []
+    for s in ("all", "ALLOW"):
+        out.append(["| Корпус, модель | N | V | Обычная доля | Ответ изменился | Чистая потеря | **θ** | Ложные тревоги | Размечено / пригодно |", "|---|---:|---:|---|---|---|---|---|---:|"])
+        for corpus, title in TITLES.items():
+            rows = r["answers"][corpus]
+            for m in sorted(rows, key=lambda m: (m == "together", m in ONLY_ALLOW, m)):
+                name = "**вместе**" if m == "together" else f"`{m}`" + (" (E_A)" if corpus == "E" and m in E_A + ONLY_ALLOW else "")
+                changed = [cell(rows[m][s]["changed"]), cell(rows[m][s]["net_loss"])]
+                if corpus == "TyDi QA":
+                    x, k = r["tydi"][m], slice(None) if s == "all" else slice(1)
+                    old = {q: x["interval"][f"{q}_{s}"] and [x["point"][f"{q}_{s}"], *x["interval"][f"{q}_{s}"]] for q in v.RATES}
+                    pairs, violations, labelled, good = (int(sum(y[k])) for y in (x["pairs"], x["violations"], x["labels"]["tests"][0], x["labels"]["valid_tests"][0]))
+                else:
+                    x = r["table"]["main"][corpus][m][s]
+                    if x == "no runs":
+                        out[-1].append(f"| {title}, {name} | нет прогонов | | | | | | | |")
+                        continue
+                    old, pairs, violations, labelled, good = x, x["pairs"], x["violations"], x["labelled_violations"], x["valid_violations"]
+                out[-1].append(f"| {title}, {name} | {pairs} | {violations} | {cell(old['naive'])} | {changed[0]} | {changed[1]} | **{cell(old['theta'])}** | {cell(old['false_alarms'])} | {labelled} / {good} |")
+    out.append(["| Корпус | Сравнение | Разность θ_все, п. п. | p с Холмом | Итог | Второе чтение, п. п. |", "|---|---|---|---:|---|---|"])
+    for a, b in zip(r["differences"]["main"], r["differences"]["second"]):
+        x, y = ([z["difference"], *z["interval"]] if z["interval"] else None for z in (a, b))
+        ours, first, second = "E_A" if a["models"][0] in E_A else a["corpus"], a["models"][0], a["models"][1].replace(plan.ON_E_A, "")
+        p_holm = "< 0,0001" if a["p_holm"] < 1e-4 else f"{a['p_holm']:.4f}".replace(".", ",") if a["p_holm"] < .1 else f"{a['p_holm']:.2f}".replace(".", ",")
+        out[-1].append(f"| {ours} | `{first}` − `{second}` | {cell(x, True)} | {p_holm} | {'**показано**' if a['shown'] else 'не показано'} | {cell(y, True)}{', знак другой' if x and y and x[0] * y[0] < 0 else ''} |")
+    return out
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(required=True)
-    for name, f in (("open", tydi.open_key), ("main", main_result), ("agreement", agreement), ("show", show)):
+    for name, f in (("open", tydi.open_key), ("main", main_result), ("agreement", agreement), ("show", show), ("tables", lambda _: print("\n\n".join("\n".join(x) for x in tables())))):
         commands.add_parser(name).set_defaults(run=f)
     args = cli.parse_args()
     args.run(args)

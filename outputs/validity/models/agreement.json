@@ -1,0 +1,307 @@
+{
+ "note": "agreement, not accuracy",
+ "archive_units_with_another_text": 0,
+ "repeats_of_a1": {
+  "q": {
+   "source": {
+    "n": 210,
+    "agreement": 0.9905,
+    "cohen_kappa": 0.6624,
+    "confusion": {
+     "OK / OK": 206,
+     "OK / QUESTIONABLE": 2,
+     "QUESTIONABLE / QUESTIONABLE": 2
+    }
+   },
+   "valid_main": {
+    "n": 210,
+    "agreement": 0.9905,
+    "cohen_kappa": 0.6624,
+    "confusion": {
+     "False / False": 2,
+     "True / False": 2,
+     "True / True": 206
+    }
+   },
+   "valid_second": {
+    "n": 210,
+    "agreement": 0.9905,
+    "cohen_kappa": 0.6624,
+    "confusion": {
+     "False / False": 2,
+     "True / False": 2,
+     "True / True": 206
+    }
+   }
+  },
+  "s": {
+   "grammar": {
+    "n": 296,
+    "agreement": 0.9561,
+    "cohen_kappa": 0.9239,
+    "confusion": {
+     "BROKEN / BROKEN": 167,
+     "BROKEN / MARKED": 2,
+     "BROKEN / OK": 1,
+     "MARKED / BROKEN": 2,
+     "MARKED / MARKED": 55,
+     "MARKED / OK": 1,
+     "OK / BROKEN": 3,
+     "OK / MARKED": 4,
+     "OK / OK": 61
+    }
+   },
+   "meaning": {
+    "n": 296,
+    "agreement": 0.9696,
+    "cohen_kappa": 0.9344,
+    "confusion": {
+     "CHANGED / CHANGED": 101,
+     "CHANGED / SAME": 6,
+     "SAME / CHANGED": 3,
+     "SAME / SAME": 185,
+     "UNSURE / UNSURE": 1
+    }
+   },
+   "answer": {
+    "n": 296,
+    "agreement": 0.9561,
+    "cohen_kappa": 0.7165,
+    "confusion": {
+     "CORRECT / CORRECT": 265,
+     "CORRECT / UNSURE": 6,
+     "UNSURE / CORRECT": 6,
+     "UNSURE / UNSURE": 18,
+     "WRONG / UNSURE": 1
+    }
+   },
+   "valid_main": {
+    "n": 296,
+    "agreement": 0.9831,
+    "cohen_kappa": 0.9646,
+    "confusion": {
+     "False / False": 177,
+     "False / True": 2,
+     "True / False": 3,
+     "True / True": 114
+    }
+   },
+   "valid_second": {
+    "n": 296,
+    "agreement": 0.9797,
+    "cohen_kappa": 0.9357,
+    "confusion": {
+     "False / False": 235,
+     "False / True": 1,
+     "True / False": 5,
+     "True / True": 55
+    }
+   }
+  },
+  "n": {
+   "grammar": {
+    "n": 60,
+    "agreement": 0.9833,
+    "cohen_kappa": 0.9723,
+    "confusion": {
+     "BROKEN / BROKEN": 31,
+     "MARKED / MARKED": 19,
+     "OK / MARKED": 1,
+     "OK / OK": 9
+    }
+   },
+   "meaning": {
+    "n": 60,
+    "agreement": 0.9833,
+    "cohen_kappa": 0.9527,
+    "confusion": {
+     "CHANGED / CHANGED": 13,
+     "SAME / SAME": 46,
+     "UNSURE / SAME": 1
+    }
+   },
+   "valid_main": {
+    "n": 60,
+    "agreement": 0.9833,
+    "cohen_kappa": 0.9664,
+    "confusion": {
+     "False / False": 32,
+     "False / True": 1,
+     "True / True": 27
+    }
+   },
+   "valid_second": {
+    "n": 60,
+    "agreement": 0.9833,
+    "cohen_kappa": 0.9315,
+    "confusion": {
+     "False / False": 51,
+     "True / False": 1,
+     "True / True": 8
+    }
+   }
+  }
+ },
+ "archive_opus_5_5": {
+  "q": {
+   "source": {
+    "n": 526,
+    "agreement": 0.9791,
+    "cohen_kappa": 0.4691,
+    "confusion": {
+     "DEFECT / DEFECT": 2,
+     "DEFECT / QUESTIONABLE": 1,
+     "OK / DEFECT": 1,
+     "OK / OK": 512,
+     "OK / QUESTIONABLE": 6,
+     "QUESTIONABLE / DEFECT": 3,
+     "QUESTIONABLE / QUESTIONABLE": 1
+    }
+   },
+   "valid_main": {
+    "n": 526,
+    "agreement": 0.9867,
+    "cohen_kappa": 0.6606,
+    "confusion": {
+     "False / False": 7,
+     "True / False": 7,
+     "True / True": 512
+    }
+   },
+   "valid_second": {
+    "n": 526,
+    "agreement": 0.9867,
+    "cohen_kappa": 0.6606,
+    "confusion": {
+     "False / False": 7,
+     "True / False": 7,
+     "True / True": 512
+    }
+   }
+  },
+  "s": {
+   "grammar": {
+    "n": 1289,
+    "agreement": 0.9116,
+    "cohen_kappa": 0.8638,
+    "confusion": {
+     "BROKEN / BROKEN": 541,
+     "BROKEN / MARKED": 23,
+     "BROKEN / OK": 10,
+     "MARKED / BROKEN": 14,
+     "MARKED / MARKED": 301,
+     "MARKED / OK": 18,
+     "MARKED / UNSURE": 1,
+     "OK / BROKEN": 10,
+     "OK / MARKED": 37,
+     "OK / OK": 333,
+     "OK / UNSURE": 1
+    }
+   },
+   "meaning": {
+    "n": 1289,
+    "agreement": 0.8658,
+    "cohen_kappa": 0.7104,
+    "confusion": {
+     "CHANGED / CHANGED": 341,
+     "CHANGED / SAME": 15,
+     "CHANGED / UNSURE": 11,
+     "SAME / CHANGED": 124,
+     "SAME / SAME": 771,
+     "SAME / UNSURE": 21,
+     "UNSURE / CHANGED": 2,
+     "UNSURE / UNSURE": 4
+    }
+   },
+   "answer": {
+    "n": 1289,
+    "agreement": 0.8239,
+    "cohen_kappa": 0.3732,
+    "confusion": {
+     "CORRECT / CORRECT": 1019,
+     "CORRECT / UNSURE": 103,
+     "CORRECT / WRONG": 32,
+     "UNSURE / CORRECT": 1,
+     "UNSURE / UNSURE": 26,
+     "UNSURE / WRONG": 91,
+     "WRONG / WRONG": 17
+    }
+   },
+   "valid_main": {
+    "n": 1289,
+    "agreement": 0.9527,
+    "cohen_kappa": 0.9053,
+    "confusion": {
+     "False / False": 599,
+     "False / True": 23,
+     "True / False": 38,
+     "True / True": 629
+    }
+   },
+   "valid_second": {
+    "n": 1289,
+    "agreement": 0.9503,
+    "cohen_kappa": 0.8689,
+    "confusion": {
+     "False / False": 930,
+     "False / True": 19,
+     "True / False": 45,
+     "True / True": 295
+    }
+   }
+  },
+  "n": {
+   "grammar": {
+    "n": 129,
+    "agreement": 0.8992,
+    "cohen_kappa": 0.8452,
+    "confusion": {
+     "BROKEN / BROKEN": 51,
+     "BROKEN / MARKED": 5,
+     "MARKED / BROKEN": 3,
+     "MARKED / MARKED": 27,
+     "MARKED / OK": 3,
+     "OK / BROKEN": 1,
+     "OK / MARKED": 1,
+     "OK / OK": 38
+    }
+   },
+   "meaning": {
+    "n": 129,
+    "agreement": 0.8682,
+    "cohen_kappa": 0.6906,
+    "confusion": {
+     "CHANGED / CHANGED": 27,
+     "CHANGED / SAME": 7,
+     "CHANGED / UNSURE": 4,
+     "SAME / CHANGED": 4,
+     "SAME / SAME": 85,
+     "SAME / UNSURE": 1,
+     "UNSURE / SAME": 1
+    }
+   },
+   "valid_main": {
+    "n": 129,
+    "agreement": 0.9147,
+    "cohen_kappa": 0.8285,
+    "confusion": {
+     "False / False": 54,
+     "False / True": 7,
+     "True / False": 4,
+     "True / True": 64
+    }
+   },
+   "valid_second": {
+    "n": 129,
+    "agreement": 0.9535,
+    "cohen_kappa": 0.8881,
+    "confusion": {
+     "False / False": 88,
+     "False / True": 4,
+     "True / False": 2,
+     "True / True": 35
+    }
+   }
+  }
+ }
+}

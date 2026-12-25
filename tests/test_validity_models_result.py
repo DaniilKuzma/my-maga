@@ -80,6 +80,20 @@ class ModelsTest(unittest.TestCase):
         self.assertAlmostEqual(got["gap_corrected"]["mean"], got["gap_naive"]["mean"], delta=.01)
         self.assertAlmostEqual(got["gap_naive"]["mean"], float(e.quantities(x.of(None)[0])["gap_naive"]))
 
+    def test_the_document_has_the_numbers_of_the_result(self):
+        from scripts import validity_models_result as r
+        text = r.ROOT.joinpath("research/validity.md").read_text(encoding="utf-8")
+        got = r.tables()
+        self.assertEqual([len(x) for x in got], [34, 34, 18])
+        self.assertEqual([line for x in got for line in x if line not in text], [])
+
+    def test_the_second_way_gives_the_same(self):
+        import json
+        from scripts import validity_models_result as r
+        done, again = (json.loads((r.OUT / name).read_text(encoding="utf-8")) for name in ("result.json", "recount.json"))
+        self.assertEqual((again["same_verdicts"], sum(x["shown"] for x in done["differences"]["main"])), (16, 11))
+        self.assertTrue(all(x < 1e-9 for k, x in again["largest_disagreement"].items() if k.endswith("value")))
+
 
 if __name__ == "__main__":
     unittest.main()
