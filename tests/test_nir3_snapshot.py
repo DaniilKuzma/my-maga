@@ -8,6 +8,7 @@ import unittest
 
 from scripts import nir2_snapshot, nir3_snapshot as snapshot, nir4_snapshot
 from scripts.audit_sberquad import digest
+from tests import needs
 
 
 class SnapshotTest(unittest.TestCase):
@@ -77,7 +78,7 @@ class SnapshotTest(unittest.TestCase):
                 self.assertEqual(nir4_snapshot.manifest_at(path, self.document["checked_at_utc"]),
                                  self.document["files"][path], path)
             elif path not in nir4_snapshot.DOCUMENTS:
-                actual = digest((snapshot.ROOT / path).read_bytes())
+                actual = digest(needs.located(path).read_bytes())
                 self.assertEqual(actual, recorded.get(path, self.document["files"][path]), path)
 
 

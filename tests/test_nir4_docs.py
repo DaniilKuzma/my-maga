@@ -4,7 +4,7 @@ The documentation describes only what is in the code. Every command of docs/ —
 code that runs the interpreter — exists: the script or the module, its subcommand and every option it gives (checked
 against the help of argparse); the files of the project the documents name exist; the paths of pages are routes of the
 application; docs/cli.md has a section for every command of scripts/nir4.py; the keys of the review in the guide are
-the keys of the page; README.md has the section of semester 4 and the footnote to Ц4; research/NIR3.md is not changed
+the keys of the page; docs/README_full.md has the section of semester 4 and the footnote to Ц4; research/NIR3.md is not changed
 since the tag nir3-frozen.
 """
 import re
@@ -134,11 +134,28 @@ class ContentTest(unittest.TestCase):
         for code in ("KeyS", "KeyN", "KeyP", "Enter"):
             self.assertIn(code, script)
 
+    def test_the_links_of_the_documents(self):
+        """Every relative link of README.md, docs/ and research/ leads to a file; README.md stays short (two pages)."""
+        for path in [ROOT / "README.md", ROOT / "GENERATOR.md", ROOT / "TESTING.md", *DOCS.rglob("*.md"), *(ROOT / "research").glob("*.md")]:
+            for link in re.findall(r"(?<!!)\[[^\]\n]*\]\(([^)\s]+)\)", path.read_text(encoding="utf-8")):
+                if re.match(r"[a-z]+:|#", link) or link == "TYPE":  # a link of the page, not of a file; a formula of related_work_systematic.md
+                    continue
+                self.assertTrue((path.parent / link.split("#")[0]).exists(), (path.name, link))
+        self.assertLess(len((ROOT / "README.md").read_text(encoding="utf-8")), 8000)
+
+    def test_the_archive_lists_its_files(self):
+        index = (DOCS / "archive/README.md").read_text(encoding="utf-8")
+        for path in (DOCS / "archive").glob("*.md"):
+            if path.name != "README.md":
+                self.assertIn(f"]({path.name})", index)
+                self.assertFalse((ROOT / path.name).exists(), path.name)
+
     def test_readme_and_the_footnote_to_c4(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("## Семестр 4: программный комплекс (PLAN_NIR4.md)", readme)
+        """The details of the stages moved from README.md to docs/README_full.md on 26.12.2026."""
         for name in FILES:
-            self.assertIn(f"docs/{name}", readme)
+            self.assertIn(f"docs/{name}", (ROOT / "README.md").read_text(encoding="utf-8"))
+        readme = (DOCS / "README_full.md").read_text(encoding="utf-8")
+        self.assertIn("## Семестр 4: программный комплекс (PLAN_NIR4.md)", readme)
         self.assertIn("| подтверждено¹ | 170 у всех моделей |", readme)
         footnote = next(line for line in readme.splitlines() if line.startswith("¹ Уточнение семестра 4"))
         for part in ("§18", "27 размеченных «исправна»", "201", "420", "170", "не пересматривается"):

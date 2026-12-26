@@ -17,6 +17,13 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT / "docs/archive"  # the plans, prompts and reviews moved there unchanged on 26.12.2026
+
+
+def located(path):
+    """A document named by its old place in the root: there, or in docs/archive (the snapshots and manifests keep the old names)."""
+    return ROOT / path if (ROOT / path).exists() or not (ARCHIVE / path).is_file() else ARCHIVE / path
+
 
 REVISION = "deb870ee29b280657470f2c3851e9b23899fdbc3"  # = scripts/audit_sberquad.py::REVISION (tests/test_needs.py)
 UDPIPE = ".cache/udpipe/russian-syntagrus-ud-2.5-191206.udpipe"  # = nir1/second_parser.py::DEFAULT_MODEL

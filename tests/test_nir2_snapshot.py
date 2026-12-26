@@ -77,12 +77,12 @@ class SnapshotTest(unittest.TestCase):
             code = set(snapshot.code_files())
             for path, expected in sorted(archive["files"].items()):
                 with self.subTest(archive=key, path=path):
-                    if not (snapshot.ROOT / path).exists():
+                    if not needs.located(path).exists():
                         needs.require(path)
                     if path.startswith("research/") and path.endswith("_manifest.json"):
                         self.assertEqual(nir4_snapshot.manifest_at(path, archive["checked_at_utc"]), expected)
                         continue
-                    actual = digest((snapshot.ROOT / path).read_bytes())
+                    actual = digest(needs.located(path).read_bytes())
                     if path in code or path.endswith(".py"):
                         if actual != expected:
                             self.assertIn(actual, revised.get(path, set()), "changed without a documented revision")

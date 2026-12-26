@@ -14,6 +14,7 @@ import unittest
 
 from scripts import nir3_snapshot, nir4_snapshot as snapshot
 from scripts.audit_sberquad import digest
+from tests import needs
 
 # PLAN_REVIEW_FIXES.md, Задача 24: the tests a snapshot of the project may skip — those of the GPU and of the history
 # of the snapshots (4 in the snapshot of Задача 22); a run without the caches of the project skips over a hundred
@@ -25,7 +26,7 @@ FROZEN_DOCUMENTS = ("research/nir4_protocol.md", "requirements-lock.txt", "requi
 
 def current(path):
     """SHA-256 of a file of the project now (None: missing)."""
-    file = snapshot.ROOT / path
+    file = needs.located(path)
     return digest(file.read_bytes()) if file.is_file() else None
 
 
@@ -120,7 +121,7 @@ class SnapshotTest(unittest.TestCase):
             if entry.get("kind") == "documents":
                 continue
             for path in entry.get("files_sha256") or {}:
-                self.assertTrue((snapshot.ROOT / path).is_file(), path)
+                self.assertTrue(needs.located(path).is_file(), path)
                 self.assertNotIn(path, self.document["files"], f"{path}: a file of the snapshot is checked strictly")
 
     def test_key_numbers_are_those_of_the_results(self):
@@ -211,7 +212,9 @@ class OrderTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = __import__("pathlib").Path(folder) / "verification.json"
             shutil.copyfile(snapshot.VERIFICATION, path)
-            with mock.patch.object(snapshot, "VERIFICATION", path), \
+            # PLAN_NIR4.md is in docs/archive since 26.12.2026; the snapshot itself is not taken again (freeze-end)
+            documents = [needs.located(name).relative_to(snapshot.ROOT).as_posix() for name in snapshot.DOCUMENTS]
+            with mock.patch.object(snapshot, "VERIFICATION", path), mock.patch.object(snapshot, "DOCUMENTS", documents), \
                     mock.patch.object(snapshot, "unit_tests", lambda: {"ok": True, "failed": 0, "errors": 0}), \
                     mock.patch.object(snapshot, "weight_checks", lambda: {"w": "intact"}), \
                     mock.patch.object(snapshot, "eight_checks", eight_checks):
