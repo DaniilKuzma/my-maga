@@ -15,6 +15,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -24,11 +25,21 @@ from scripts import validity_models as packet_of_models, validity_models_plan as
 from validity import models as v, packet as p, simulate
 
 OUT = plan.OUT
-c.REVIEW, c.KEY = packet_of_models.REVIEW, packet_of_models.KEY  # the checks of Задача 4 on this packet
-tydi.KEY = c.REVIEW / "key.json"
+REVIEW = packet_of_models.REVIEW
 ONLY_ALLOW = (plan.LLM,)
 E_A = ("mdeberta_ctrl",)  # its tests are the part E_A
 ARCHIVE = ROOT / "outputs/relabel/a1_units.jsonl"
+
+
+def on_this_packet(f):
+    """The function of Задача 4 on the packet of Задача 5; the paths of that module are put back afterwards."""
+    def run(*args):
+        with mock.patch.multiple(c, REVIEW=REVIEW, KEY=packet_of_models.KEY), mock.patch.object(tydi, "KEY", REVIEW / "key.json"):
+            return f(*args)
+    return run
+
+
+open_key, read_key, labels_of_a1 = map(on_this_packet, (tydi.open_key, tydi.read_key, tydi.labels_of_a1))
 
 
 def whole(corpus, models):
@@ -108,7 +119,7 @@ def main_result(_):
     path = OUT / "result.json"
     if path.exists():
         raise SystemExit("counted once already (§14.8)")
-    key, labels = tydi.read_key(), tydi.labels_of_a1()
+    key, labels = read_key(), labels_of_a1()
     fields, pairs_of = v.fields_of_tests(key, labels), {}
     for corpus, groups in key["corpora"].items():
         pairs = plan.pairs_of(corpus)
@@ -118,7 +129,7 @@ def main_result(_):
             if group["size"] != sum(x == (g, s == "broken") for x in strata.values()) or any(strata[t] != (g, s == "broken") for t in group["tests"]):
                 raise SystemExit(f"{corpus} {name}: the groups of the key are not those of the predictions")
         pairs_of[corpus] = plan.with_e_a(pairs) if corpus == "E" else pairs
-    out = {"annotator": p.MODEL, "corrections_of_the_labels": len(c.read(c.REVIEW / "a1_changes.jsonl")), "table": {}, "differences": {}, "outside": {}}
+    out = {"annotator": p.MODEL, "corrections_of_the_labels": len(c.read(REVIEW / "a1_changes.jsonl")), "table": {}, "differences": {}, "outside": {}}
     for reading in ("main", "second", "check"):
         corpora, out["table"][reading] = count(pairs_of, key, fields, reading)
         out["differences"][reading], out["outside"][reading] = differences(corpora, out["table"][reading])
@@ -142,8 +153,8 @@ def main_result(_):
 def agreement(_):
     """Agreement, not accuracy: over the common units, every field and «valid or not» of the unit in the main and the second reading."""
     from scripts.relabel import agreement_of
-    key, a1 = tydi.read_key(), tydi.labels_of_a1()
-    units = {u["id"]: u for u in c.read(c.REVIEW / "units.jsonl")}
+    key, a1 = read_key(), labels_of_a1()
+    units = {u["id"]: u for u in c.read(REVIEW / "units.jsonl")}
     here = {u["id"]: "n" + u["id"][1:] if u["type"] == "ner" else u["id"] for u in c.read(ROOT / "outputs/relabel/units.jsonl")}  # NER has a letter of its own here (§14.2)
     old_units = {here[u["id"]]: u for u in c.read(ROOT / "outputs/relabel/units.jsonl")}
     text = lambda u: tuple(u.get(f) for f in ("before", "after", "sentence", "question", "answer"))
@@ -224,7 +235,7 @@ def tables():
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(required=True)
-    for name, f in (("open", tydi.open_key), ("main", main_result), ("agreement", agreement), ("show", show), ("tables", lambda _: print("\n\n".join("\n".join(x) for x in tables())))):
+    for name, f in (("open", open_key), ("main", main_result), ("agreement", agreement), ("show", show), ("tables", lambda _: print("\n\n".join("\n".join(x) for x in tables())))):
         commands.add_parser(name).set_defaults(run=f)
     args = cli.parse_args()
     args.run(args)

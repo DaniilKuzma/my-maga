@@ -94,6 +94,12 @@ class ModelsTest(unittest.TestCase):
         self.assertEqual((again["same_verdicts"], sum(x["shown"] for x in done["differences"]["main"])), (16, 11))
         self.assertTrue(all(x < 1e-9 for k, x in again["largest_disagreement"].items() if k.endswith("value")))
 
+    def test_the_import_leaves_the_paths_of_the_first_packet(self):
+        from scripts import validity_models_result as r, validity_packet as c, validity_tydi_result as tydi
+        self.assertEqual(len(r.labels_of_a1()), 13655 + 566)
+        self.assertIn("corpora", r.read_key())
+        self.assertEqual((c.REVIEW, tydi.KEY), (c.TYDI / "review", c.TYDI / "review/key.json"))
+
 
 if __name__ == "__main__":
     unittest.main()

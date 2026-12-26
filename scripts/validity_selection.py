@@ -30,7 +30,7 @@ TITLES = five.TITLES
 
 def rows_of_models(reading):
     """The labelled tests of Задача 5; a violation has the weight of its test."""
-    key, a1 = json.loads(signals.KEYS["models"].read_text(encoding="utf-8")), five.tydi.labels_of_a1()
+    key, a1 = json.loads(signals.KEYS["models"].read_text(encoding="utf-8")), five.labels_of_a1()
     fields, out = m5.fields_of_tests(key, a1), {}
     for corpus, groups in key["corpora"].items():
         pairs = plan.pairs_of(corpus)
