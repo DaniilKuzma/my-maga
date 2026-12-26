@@ -118,8 +118,9 @@ class FormTest(unittest.TestCase):
                 return {leaf for k, v in value.items() for leaf in leaves(f"{prefix}.{k}", v)}
             return {prefix}
         expected = {"schema"} | {leaf for name, value in settings.DEFAULTS.items() for leaf in leaves(name, value)}
-        expected |= {name for name in settings.FIELDS if name not in settings.DEFAULTS and name != "custom_model"}
+        expected |= {name for name in settings.FIELDS if name not in settings.DEFAULTS and name not in ("custom_model", "validity")}
         expected |= {"custom_model.hf_id", "custom_model.revision", "custom_model.abstains"}  # second review, Задача 17
+        expected |= {"validity.violations", "validity.others"}  # PLAN_VALIDITY.md, Задача 8
         expected |= {"custom_model.kind", "custom_model.quantization"}  # PLAN_NIR4_FINISH.md, Задача 2
         self.assertEqual(paths, expected)
         widgets = {spec["path"]: spec["widget"] for spec in runs.flat_specs()}

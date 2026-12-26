@@ -15,15 +15,18 @@ from functools import lru_cache
 from pathlib import Path
 import unittest
 
-from nir4 import pipeline, reading, registry, report, review, settings
+from nir4 import pipeline, reading, registry, report, review, settings, valid_rate
 
 ROOT = pipeline.ROOT
-PACKAGES = ("nir1", "nir2", "nir3", "nir4", "scripts")
+PACKAGES = ("nir1", "nir2", "nir3", "nir4", "scripts", "validity")
 PIPELINE = "nir4/pipeline.py"
 GUARD_UNITS = {(PIPELINE, "guard_generator_run"), (PIPELINE, "guard_explanation"), (PIPELINE, "record_decision")}
 # the reader llm runs only with a generative model (PLAN_NIR4_FINISH.md, Задача 2): its modules are checked against the
 # code list of a stage with a generative model (pipeline.stage_code adds registry.LLM_CODE then)
 LLM_MODULES = "nir4/llm"
+# the error rate on the valid tests is counted only with the setting `validity` (PLAN_VALIDITY.md, Задача 8): the stages read
+# and report add its code to their lists then, runs without the setting keep theirs
+VALID_RATE = "nir4/valid_rate.py"
 DEMO = settings.load(ROOT / "nir4/data/demo_settings.json")
 
 
@@ -145,15 +148,24 @@ class StageCodeTest(unittest.TestCase):
     def test_every_used_module_is_in_the_code_of_its_stage(self):
         for stage, (entries, patterns) in STAGES.items():
             with self.subTest(stage=stage, guards=False):
-                found = used(entries, frozenset(GUARD_UNITS | {"nir4/detectors/", LLM_MODULES}))
+                found = used(entries, frozenset(GUARD_UNITS | {"nir4/detectors/", LLM_MODULES, VALID_RATE}))
                 self.assertEqual(sorted(found - code_of(patterns, False)), [])
             with self.subTest(stage=stage, guards=True):
-                self.assertEqual(sorted(used(entries, frozenset({LLM_MODULES})) - code_of(patterns, True)), [])
+                self.assertEqual(sorted(used(entries, frozenset({LLM_MODULES, VALID_RATE})) - code_of(patterns, True)), [])
             with self.subTest(stage=stage, guards=True, generative=True):
-                self.assertEqual(sorted(used(entries) - code_of(patterns, True, True)), [])
+                self.assertEqual(sorted(used(entries, frozenset({VALID_RATE})) - code_of(patterns, True, True)), [])
 
     def test_report(self):
-        self.assertEqual(sorted(used([("nir4/report.py", "report_stage")]) - listed(report.REPORT_CODE)), [])
+        entry = [("nir4/report.py", "report_stage")]
+        self.assertEqual(sorted(used(entry, frozenset({VALID_RATE})) - listed(report.REPORT_CODE)), [])
+        self.assertEqual(sorted(used(entry) - listed(report.REPORT_CODE + valid_rate.CODE)), [])
+
+    def test_the_valid_rate(self):
+        """With the setting `validity` the stage read has the code of the estimate; the lists without it do not."""
+        found = used(STAGES["read"][0], frozenset(GUARD_UNITS | {"nir4/detectors/", LLM_MODULES}))
+        self.assertTrue(set(valid_rate.CODE) <= found)
+        self.assertEqual(sorted(found - code_of(reading.READ_CODE + valid_rate.CODE, False)), [])
+        self.assertFalse(set(valid_rate.CODE) & code_of(reading.READ_CODE, False))
 
     def test_the_finding_of_the_review(self):
         """REVIEW.md, finding 14: nir3/chain.py writes chain.certificate_sha256 by nir2/suite.py; the detectors call

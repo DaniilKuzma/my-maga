@@ -19,6 +19,9 @@ none. Intervals — bootstrap over the source contexts (the function of NIR-1 th
   1 / inclusion probability of the group, overall and by length. In every state of the labelling (Задача 18): the
   openings of the texts of the items on the page «Результаты» before their labels were written
   (review.reveal_check) and the agreement of the reviewers when there are several files of labels.
+- validity — only with the setting `validity` (PLAN_VALIDITY.md, Задача 8; research/validity.md §19): the error rate on
+  the valid tests and the shares of valid tests by layer (nir4/valid_rate.py). The false alarms of `review` are then
+  counted over the sample of violations alone.
 """
 from __future__ import annotations
 
@@ -26,7 +29,7 @@ from collections import Counter, defaultdict
 import json
 
 from nir2 import metrics
-from nir4 import pipeline, reveals, review
+from nir4 import pipeline, reveals, review, valid_rate
 
 READ_CODE = (*review.REVIEW_CODE, "nir2/metrics.py", "scripts/main_experiment.py", "nir4/reading.py")
 ENDS = ("violation", "budget", "space", "strategy")
@@ -135,7 +138,7 @@ def review_numbers(run, corpus_of):
     probability = {g: v["inclusion_probability"] for g, v in key["groups"].items()}
     observations = []
     for item in key["items"]:
-        if not item["selected"]:
+        if not item["selected"] or item.get("sample") == "others":
             continue
         label = labels[item["review_item"]]["label"]
         weight = 1.0 / probability[item["group"]]
@@ -174,7 +177,8 @@ def read_stage(run):
     for path in [packet / name for name in names] + [run.dir / reveals.JOURNAL]:  # and the journal of openings
         if path.exists():
             inputs[run.relative(path)] = pipeline.digest(path.read_bytes())
-    if stage.begin(inputs, pipeline.stage_code(READ_CODE, s), derived=True):
+    two = "validity" in s
+    if stage.begin(inputs, pipeline.stage_code(READ_CODE + (valid_rate.CODE if two else ()), s), derived=True):
         return stage.manifest
     boot = s["bootstrap"]
     corpus_of = lambda contexts: metrics.Corpus(contexts, boot["seed"], boot["resamples"]) if contexts else None  # noqa: E731
@@ -186,7 +190,7 @@ def read_stage(run):
                 "single_step": single_step(run),
                 "chains": chains(run, corpus_of) if s["kind"] == "chains" else None,
                 "minimal_chains": minimal_chains(run) if s["kind"] == "chains" else None,
-                "review": review_numbers(run, corpus_of)}
+                "review": review_numbers(run, corpus_of), **({"validity": valid_rate.of_run(run)} if two else {})}
     pipeline.write_atomic(stage.dir / "reading.json", pipeline.dump(document))
     counts = {"review": document["review"]["status"]}
     return stage.finish([stage.dir / "reading.json"], counts)

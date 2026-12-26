@@ -12,10 +12,10 @@ from collections import defaultdict
 import json
 import subprocess
 
-from nir4 import pipeline, reading, registry, review, settings as settings_module
+from nir4 import pipeline, reading, registry, review, settings as settings_module, valid_rate
 from scripts.audit_sberquad import digest
 
-REPORT_CODE = (*reading.READ_CODE, "nir4/report.py")
+REPORT_CODE = (*reading.READ_CODE, "nir4/report.py")  # and valid_rate.CODE with the setting `validity`
 CRITICAL_ROWS = 50
 STAGE_NAMES = ("generate", "test", "search", "minimize", "packet", "read")
 LAYERS = ("ALLOW", "DEFER", "B")
@@ -123,6 +123,7 @@ def build(run):
             "settings_sha256": run.sha256, "deviations": settings_module.deviations(s), "code": git_state(),
             "stages": [{"stage": name, "status": m["status"], "progress": m["progress"], "seconds": m["seconds"],
                         "counts": m["counts"]} for name, m in stages.items()],
+            **({"validity": document["validity"]} if "validity" in document else {}),
             "single_step": document["single_step"], "chains": document["chains"],
             "minimal_chains": document["minimal_chains"], "critical_chains": critical_chains(run),
             "packet": packet_facts(run), "review": document["review"], "verdicts": None,
@@ -157,6 +158,64 @@ def share(entry):
     low, high = entry["ci95"] if entry.get("ci95") else (None, None)
     text = f"{number(entry['value'])} [{number(low)}; {number(high)}]"
     return text + (" (мало данных)" if entry.get("low_data") else "")
+
+
+def rate(entry):
+    """A cell of the error rate on the valid tests: «мало данных» stands in place of the number (research/validity.md §19.3)."""
+    return "мало данных" if entry["value"] is None else share(entry)
+
+
+def annotators(validity):
+    """Who made the labels, always next to the numbers (research/validity.md §19.5)."""
+    names = {review.ASSISTANT: "assistant (языковая модель, не человек)", review.EXAMPLE: f"{review.EXAMPLE} (пример, не разметка)"}
+    return ", ".join(f"{names.get(x['reviewer'], x['reviewer'])} — {x['labels']}, independent: {number(x['independent'])}"
+                     for x in validity["annotators"]) or "меток нет"
+
+
+def validity_state(validity):
+    """Why there is no number yet (None when there is one)."""
+    return {"labels_incomplete": f"Пока не посчитана: меток записано {validity['labelled']}, не хватает {validity['missing']}.",
+            "key_not_opened": f"Пока не посчитана: все метки записаны ({validity['labelled']}), ключ ещё не открыт.",
+            "no_tests": "Не посчитана: нет ни одного теста с верным исходником."}.get(validity["status"])
+
+
+EXAMPLE_NOTE = ("Метки — пример для демонстрации, а не разметка. Числа показывают только вид отчёта, выводов о модели и "
+                "генераторе из них нет.")
+VALIDITY_NOTE = ("Обычная доля считает и испорченные тесты. Доля на пригодных тестах верна относительно меток, указанных выше. "
+                 "Непривычный, но допустимый порядок слов — норма. «Мало данных» — меток или пригодных тестов не хватает для "
+                 "интервала.")
+VALIDITY_SETS = (("all", "все слои", "B"), ("ALLOW", "ALLOW", "ALLOW"))  # the set, its name, the layer of its usual rate
+VALIDITY_LAYERS = settings_module.VALIDITY_LAYERS
+
+
+def validity_section(validity, single):
+    """The lines of report.md on the error rate on the valid tests and the passport of the generator (research/validity.md §19)."""
+    out = ["", "## Доля ошибок на пригодных тестах", "", f"Кто ставил метки: {annotators(validity)}.", ""]
+    if validity["example"]:
+        out += [f"**{EXAMPLE_NOTE}**", ""]
+    if validity_state(validity):
+        return out + [validity_state(validity)]
+    sets = [(name, validity["sets"][s], (single["layers"].get(layer) or {}).get("violation_rate")) for s, name, layer in VALIDITY_SETS]
+    out += table(["Слои", "Исходник верен", "Нарушения", "Размечено: нарушений / остальных", "Из них пригодно",
+                  "Обычная доля нарушений [95 %]", "**Доля ошибок на пригодных тестах [95 %]**"],
+                 [[name, x["pairs"], x["violations"], f"{x['labelled']['violations']} / {x['labelled']['others']}",
+                   f"{x['valid']['violations']} / {x['valid']['others']}", share(usual), f"**{rate(x['theta']['main'])}**"]
+                  for name, x, usual in sets])
+    out += ["", VALIDITY_NOTE, "", "<small>Другие чтения тех же меток. "
+            + " ".join(f"{name[0].upper() + name[1:]}: непривычный порядок слов — брак — {rate(x['theta']['second'])}; «неоднозначно» — "
+                       f"пригоден — {rate(x['theta']['check'])}." for name, x, _ in sets) + "</small>"]
+    return out + ["", "### Паспорт генератора", "", *passport(validity)]
+
+
+def passport(validity):
+    """The lines of the passport of the generator: the shares of valid tests by layer (research/validity.md §19.4)."""
+    out = table(["Слой", "Исходник верен", "Размечено", "Пригодных среди нарушений [95 %]", "Среди остальных [95 %]",
+                 "**Среди всех тестов слоя [95 %]**", "Все: непривычный порядок — брак", "Все: «неоднозначно» — пригоден"],
+                [[g, x["pairs"], sum(x["labelled"].values()), rate(x["valid_share"]["violations"]["main"]),
+                  rate(x["valid_share"]["others"]["main"]), f"**{rate(x['valid_share']['all']['main'])}**",
+                  rate(x["valid_share"]["all"]["second"]), rate(x["valid_share"]["all"]["check"])]
+                 for g, x in in_order(validity["layers"], VALIDITY_LAYERS)])
+    return out + ["", "Доли — среди тестов, на исходнике которых эта модель ответила верно."]
 
 
 def table(header, rows):
@@ -211,6 +270,8 @@ def render(document):
         src = single["sources"]
         out += ["", f"Исходные вопросы: {src['questions']}, доля верных — {share(src['correct_share'])}, "
                     f"EM — {share(src['em'])}, F1 — {share(src['f1'])}."]
+    if "validity" in document:
+        out += validity_section(document["validity"], single)
     if document["chains"]:
         out += ["", f"## Цепочки (`{s['chain_mode']}` / `{s['profile']}`, D = {s['depth']})", ""]
         for strategy, part in sorted(document["chains"].items()):
@@ -246,7 +307,8 @@ def render(document):
                   for n, c in enumerate(critical[:CRITICAL_ROWS], 1)])
     packet = document["packet"]
     out += ["", "## Пакет разбора", "",
-            f"Элементов {packet['items']}, в пакете {packet['selected']}, предел на группу {packet['cap']}; меток "
+            f"Элементов {packet['items']}, в пакете {packet['selected']}, "
+            + ("две выборки по слоям" if "validity" in document else f"предел на группу {packet['cap']}") + "; меток "
             f"записано {packet['labelled']}, не хватает {packet['missing']}; ключ "
             + ("открыт" if packet["key_opened"] else "не открыт") + f" (`{packet['labels']}`).", ""]
     out += table(["Группа", "Элементов", "В пакете", "Вероятность включения"],
@@ -261,6 +323,8 @@ def render(document):
                      [[name, part["observations"], share(part["lower"]), share(part["upper"])]
                       for name, part in (("все", result["all"]), ("длина 1", result["by_length"]["1"]),
                                          ("длина ≥ 2", result["by_length"]["2+"]))])
+        if "validity" in document:
+            out += ["", "Ложные тревоги посчитаны только по выборке нарушений."]
     else:
         out += [{"labels_incomplete": f"Метки не записаны: есть {result['labelled']}, не хватает {result.get('missing')}.",
                  "key_not_opened": "Все метки записаны, ключ ещё не открыт."}[result["status"]]]
@@ -304,7 +368,8 @@ def report_stage(run):
         if not manifest or manifest["status"] not in ("complete", "skipped"):
             raise pipeline.PipelineError(f"этап report требует завершённого этапа {name}")
         inputs.update(manifest["outputs"])
-    if stage.begin(inputs, pipeline.code_hashes(REPORT_CODE), derived=True):
+    if stage.begin(inputs, pipeline.code_hashes(REPORT_CODE + (valid_rate.CODE if "validity" in run.settings else ())),
+                   derived=True):
         return stage.manifest
     text = pipeline.dump(build(run))
     document = json.loads(text)  # rendered from what is written, as render_file reads it

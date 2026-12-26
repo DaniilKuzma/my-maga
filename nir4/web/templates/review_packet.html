@@ -23,7 +23,7 @@
     {% set rv = state.reveals %}
     {% if rv.reveals %}
       <p>В журнале прогона {{ rv.reveals }} раскрытий; элементов пакета среди раскрытых — {{ rv.packet_items_revealed }}.</p>
-      <p class="{{ 'bad' if rv.revealed_before_label else 'ok' }}">Раскрыты до записи своей метки: {{ rv.revealed_before_label }}{% if rv.items_revealed_before_label %} ({{ rv.items_revealed_before_label | join(", ") }}){% endif %}{% if rv.label_time_unknown %}; у {{ rv.label_time_unknown }} время записи метки неизвестно — считаются раскрытыми до неё{% endif %}.</p>
+      <p class="{{ 'bad' if rv.revealed_before_label else 'ok' }}">Раскрыты до записи своей метки: {{ rv.revealed_before_label }}{% if rv.items_revealed_before_label and not state.hide_opened %} ({{ rv.items_revealed_before_label | join(", ") }}){% endif %}{% if rv.label_time_unknown %}; у {{ rv.label_time_unknown }} время записи метки неизвестно — считаются раскрытыми до неё{% endif %}.</p>
     {% else %}<p class="ok">Тексты элементов пакета на странице «Результаты» не раскрывались{% if not rv.journal_kept %} (журнал ведётся только для оценочных корпусов){% endif %}.</p>{% endif %}
   </div>
 </div>
@@ -42,7 +42,7 @@
 <section>
   <h2>Ключ</h2>
   {% if not state.opened %}
-    <p>Ключ (модель, стратегия, режим, профиль, корпус, решения генератора, группа и класс каждого элемента) открывается отдельным действием после записи всех меток основной разметки; после этого метки не меняются.</p>
+    <p>Ключ (модель, стратегия, режим, профиль, корпус, решения генератора, группа и класс каждого элемента) открывается отдельным действием после записи всех меток основной разметки; после этого метки не меняются.{% if state.hide_opened %} До этого не показывается и то, какие элементы раскрывались на странице «Результаты».{% endif %}</p>
     <button class="primary" hx-post="/review/open-key" hx-vals='{"packet": "{{ packet }}"}' hx-target="#notice" hx-swap="innerHTML"{% if state.missing %} disabled title="не хватает {{ state.missing }} меток"{% endif %} hx-confirm="Открыть ключ пакета? После этого метки не меняются.">Открыть ключ</button>
     {% if state.missing %}<span class="muted">не хватает {{ state.missing }} меток</span>{% endif %}
   {% else %}
@@ -51,7 +51,7 @@
     <div class="scroll">
     <table>
       <thead><tr><th>Элемент</th><th>Метка</th><th>Ход</th><th>Заметка</th><th>Группа</th><th>Длина</th><th>Класс</th><th>Семейства</th><th>Найдена</th><th>Цепочка</th></tr></thead>
-      <tbody>{% for r in rows %}<tr><td>{{ r.item }}</td><td>{{ labels.get(r.label, r.label) }}</td><td>{{ r.move or "—" }}</td><td><small>{{ r.note }}</small></td><td><code>{{ r.group }}</code></td><td>{{ r.length }}</td><td>{{ r.class }}</td><td><small>{{ r.families | join(", ") }}</small></td><td>{{ r.found | join(", ") }}</td><td><a href="{{ results_url(r.state_id) }}"><code>{{ r.state_id[:12] }}</code></a></td></tr>{% endfor %}</tbody>
+      <tbody>{% for r in rows %}<tr><td>{{ r.item }}</td><td>{{ r.label }}</td><td>{{ r.move or "—" }}</td><td><small>{{ r.note }}</small></td><td><code>{{ r.group }}</code></td><td>{{ r.length }}</td><td>{{ r.class }}</td><td><small>{{ r.families | join(", ") }}</small></td><td>{{ r.found | join(", ") }}</td><td>{% if r.violation %}<a href="{{ results_url(r.state_id) }}"><code>{{ r.state_id[:12] }}</code></a>{% else %}<code>{{ r.state_id[:12] }}</code>{% endif %}</td></tr>{% endfor %}</tbody>
     </table>
     </div>
   {% endif %}
@@ -59,7 +59,7 @@
 
 <section>
   <h2>Элементы</h2>
-  <p class="items-grid">{% for n in state.numbers %}<a href="{{ item_url(n) }}" class="{{ 'done' if n in state.own else '' }}" title="{{ labels.get(state.own[n].label) if n in state.own else 'без вашей метки' }}">{{ n }}</a>{% endfor %}</p>
+  <p class="items-grid">{% for n in state.numbers %}<a href="{{ item_url(n) }}" class="{{ 'done' if n in state.own else '' }}" title="{{ state.names.get(n, 'без вашей метки') }}">{{ n }}</a>{% endfor %}</p>
   <p class="muted">Отмечены элементы с вашей меткой{% if not reviewer %} (имя оценщика не указано){% endif %}.</p>
 </section>
 {% endblock %}

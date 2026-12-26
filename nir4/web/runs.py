@@ -76,6 +76,9 @@ LABELS = {
     "custom_model.quantization": "квантование генеративной модели: nf4 или bf16 (без квантования)",
     "corpus_file": "Свой корпус (вне протокола): файл JSONL или SQuAD JSON в проекте",
     "task": "Задача",
+    "validity": "Доля ошибок на пригодных тестах: пакет из двух выборок",
+    "validity.violations": "нарушений в слоях ALLOW, DEFER, REJECT (пусто — обычный пакет)",
+    "validity.others": "тестов без нарушения в слоях ALLOW, DEFER, REJECT",
 }
 MAIN = ("name", "task", "model", "corpus", "device", "kind", "chain_mode", "profile", "strategies", "budgets", "depth", "sample")
 NESTED_CHOICES = {"generator.families": settings_module.FAMILIES, "generator.guards": settings_module.DETECTORS,
@@ -90,7 +93,7 @@ BF16 = "bf16"  # the form's name of "quantization": null
 RECOMMENDED = registry.ROOT / "nir4/data/recommended_settings.json"  # PLAN_NIR4_FINISH.md, Задача 3
 RECOMMENDED_FIELDS = ("profile", "strategies", "budgets", "generator.guards")  # what the button fills in
 # the fields an NER form does not show and does not send (PLAN_NER.md, Задача 15): the schema fills them in
-NER_HIDDEN = (*settings_module.NER_FIXED, "kind", "reader", "custom_model", "corpus_file")
+NER_HIDDEN = (*settings_module.NER_FIXED, "kind", "reader", "custom_model", "corpus_file", "validity")
 NER_HELP = {"model": "модель NER из реестра: natasha — только CPU; трансформеры — GPU или CPU; stub_ner — подставная "
                      "(demo_ner и ner_dev)",
             "corpus": "корпус NER из реестра (окна FactRuEval-2016): demo_ner — демонстрация, а не измерение; ner_dev; "
@@ -135,6 +138,11 @@ def specs():
             result.append((name, [{"path": path, "widget": widget, "label": LABELS.get(path, path), "help": None,
                                    "choices": list(choices), "min": None, "max": None, "optional": True}
                                   for path, widget, choices in CUSTOM_SPECS]))
+            continue
+        if facts["type"] == "validity":  # PLAN_VALIDITY.md, Задача 8: left out of the settings while both are empty
+            result.append((name, [{"path": f"{name}.{sample}", "widget": "intlist", "label": LABELS[f"{name}.{sample}"],
+                                   "help": None, "choices": [], "min": None, "max": None, "optional": True}
+                                  for sample in settings_module.VALIDITY_SAMPLES]))
             continue
         if facts["type"] == "object":
             result.append((name, list(nested_specs(name, settings_module.DEFAULTS[name]))))
@@ -218,7 +226,7 @@ def layout(raw=None):
         facts = settings_module.FIELDS[name]
         groups["main" if name in MAIN else "more"].append(
             {"name": name, "label": LABELS.get(name, name), "help": facts["help"],
-             "object": facts["type"] in ("object", "custom_model"),
+             "object": facts["type"] in ("object", "custom_model", "validity"),
              "fields": fields})
     groups["main"].sort(key=lambda item: MAIN.index(item["name"]))
     return groups
@@ -270,6 +278,8 @@ def parse(form):
             place(value, path, number(text))
         elif widget == "intlist":
             parts = [p for p in re.split(r"[\s,;]+", text) if p]
+            if not parts and path.startswith("validity."):
+                continue
             place(value, path, [int(p) if INT.fullmatch(p) else p for p in parts])
         elif widget == "path":
             place(value, path, text.strip() or None)

@@ -65,6 +65,16 @@ def quantities(t, second="clean", design="layers"):
     return q
 
 
+def layer_shares(t):
+    """a — valid among the violations of a layer, c — among its other pairs, b — among all of them (§2.4) from the totals t
+    (..., 3, 2, 3) with a second sample drawn from the pairs without a violation; nan where a share is not defined."""
+    t = np.asarray(t, float)
+    a, c = (_ratio(t[..., VALID, s, :], t[..., LABELLED, s, :]) for s in (BROKEN, OTHER))
+    mass = t[..., MASS, :, :]
+    part = lambda s, share: np.where(mass[..., s, :] > 0, mass[..., s, :] * share, 0.0)
+    return {"a": a, "c": c, "b": _ratio(part(BROKEN, a) + part(OTHER, c), mass.sum(-2))}
+
+
 def resample(block, resamples, rng, chunk=10):
     """Totals of `resamples` bootstrap samples of the contexts of a block (contexts, ..., 3, 2, 3). The chunk does not change the
     numbers; a small one stays in the cache of a core, which is several times faster with many processes."""

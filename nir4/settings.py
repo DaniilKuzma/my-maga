@@ -21,6 +21,10 @@ model is not admitted to QA and back) with the reader "ner" (filled in when the 
 single_step only (filled in when absent); the fields of the chains, the generator and the review given otherwise than
 by default are refused — the NER path of the complex has only single-step tests by the configuration S2. The device
 follows the model: Natasha and the stub — the CPU, a transformer — the GPU or the CPU.
+The error rate on the valid tests (PLAN_VALIDITY.md, Задача 8; research/validity.md §19): the optional field `validity`,
+{"violations": [ALLOW, DEFER, REJECT], "others": [ALLOW, DEFER, REJECT]} — how many violating tests and how many tests
+without a violation of every layer the packet takes. It enters the normalized settings only when given (null is the same
+as no field); single-step runs of QA only, and the caps of `review`, which it replaces, stay at their defaults.
 """
 from __future__ import annotations
 
@@ -108,7 +112,13 @@ FIELDS = {
 FIELDS["task"] = {"type": "string", "choices": ["qa", registry.NER_TASK],
                   "help": "qa — извлечение ответа (по умолчанию); ner — распознавание именованных сущностей: только "
                           "одношаговые тесты, модели и корпуса NER"}
-OPTIONAL = ("custom_model", "corpus_file", "task")
+FIELDS["validity"] = {"type": "validity", "help": "пакет из двух выборок для доли ошибок на пригодных тестах: violations — "
+                                               "сколько нарушений, others — сколько тестов без нарушения взять в слоях "
+                                               "ALLOW, DEFER, REJECT, например 200, 200, 400; только kind = single_step; "
+                                               "пусто — обычный пакет разбора"}
+OPTIONAL = ("custom_model", "corpus_file", "task", "validity")
+VALIDITY_SAMPLES = ("violations", "others")  # research/validity.md §19.1; the numbers are those of the layers in the order
+VALIDITY_LAYERS = ("ALLOW", "DEFER", "REJECT")  # = validity.LAYERS (tested)
 # the fields an NER run may not set otherwise than by default (PLAN_NER.md, Задача 13)
 NER_FIXED = ("chain_mode", "profile", "strategies", "budgets", "depth", "depth_cap", "strategy_params", "k_int",
              "generator", "review")
@@ -327,6 +337,29 @@ def check_budgets(problems, value):
                         f"например {show(sorted(set(value)))}")
 
 
+def check_validity(problems, value, result, ner):
+    """`validity`: the two samples of the packet (research/validity.md §19.1), only for the single-step tests of QA."""
+    if ner:
+        problems.append("поле `validity`: для задачи ner не поддерживается — у прогона NER нет пакета разбора")
+        return
+    if result["kind"] != "single_step":
+        problems.append('поле `validity`: только для одношаговых тестов — укажите "kind": "single_step"')
+    if not isinstance(value, dict):
+        problems.append(f"поле `validity`: значение {show(value)} — нужен объект с полями {', '.join(VALIDITY_SAMPLES)}")
+        return
+    problems.extend(unknown("validity.", value, list(VALIDITY_SAMPLES)))
+    for sample in VALIDITY_SAMPLES:
+        numbers = value.get(sample)
+        if not (isinstance(numbers, list) and len(numbers) == len(VALIDITY_LAYERS) and all(is_int(n) and n >= 1 for n in numbers)):
+            problems.append(f"поле `validity.{sample}`: значение {show(numbers)} — нужны три целых числа не меньше 1: сколько "
+                            f"тестов взять в слоях {', '.join(VALIDITY_LAYERS)}")
+    for field in ("cap_per_group", "new_labels_limit"):
+        if isinstance(result["review"], dict) and result["review"].get(field) != DEFAULTS["review"][field]:
+            problems.append(f"поле `review.{field}`: вместе с `validity` не действует — размер пакета задаёт `validity`; "
+                            "уберите это поле")
+    result["validity"] = {sample: value.get(sample) for sample in VALIDITY_SAMPLES}
+
+
 def check_generator(problems, value):
     generator = merged(problems, "generator", value, DEFAULTS["generator"])
     for key, allowed in GENERATOR_CHOICES.items():
@@ -442,6 +475,8 @@ def normalize(value):
     integer(problems, "review.new_labels_limit", review["new_labels_limit"], 1)
     if not (isinstance(review["order_seed"], str) and review["order_seed"]):
         problems.append(f"поле `review.order_seed`: значение {show(review['order_seed'])} — нужна непустая строка")
+    if result.pop("validity", None) is not None:  # null or no field: the packet of every former run
+        check_validity(problems, value["validity"], result, ner)
     boot = result["bootstrap"] = merged(problems, "bootstrap", result["bootstrap"], DEFAULTS["bootstrap"])
     integer(problems, "bootstrap.resamples", boot["resamples"], 1)
     integer(problems, "bootstrap.seed", boot["seed"], 0)

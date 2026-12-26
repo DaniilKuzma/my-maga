@@ -41,9 +41,7 @@ def counts(pairs, key, labels):
 
 def shares(total):
     """a — valid among the violations of a layer, c — among its other pairs, b — among all of them (§2.4)."""
-    rate = lambda s: total[e.VALID, s] / total[e.LABELLED, s]
-    a, c, mass = rate(e.BROKEN), rate(e.OTHER), total[e.MASS]
-    return {"a": a.tolist(), "c": c.tolist(), "b": ((mass[e.BROKEN] * a + mass[e.OTHER] * c) / mass.sum(0)).tolist()}
+    return {k: x.tolist() for k, x in e.layer_shares(total).items()}
 
 
 def blind_alone(c, resamples=validity.RESAMPLES):

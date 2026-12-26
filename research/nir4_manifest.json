@@ -10562,6 +10562,150 @@
    "frozen_sha256": null,
    "revised_sha256": "9742bee02d5c6304aaa5a922f2aae9c70c4a3bc130ed5c6a41251b89cec49157",
    "reason": "порог свободного места min_free_disk_gb из настроек передаётся кэшу разборов; раньше кэш требовал 20 ГБ НИР-3 при любых настройках; на разборы и записи не влияет"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:36:38.962179+00:00",
+   "path": "nir4/reading.py",
+   "frozen_sha256": "8d249254268a7c47ca441a1162935e9412812a5264f7e0441bf0fdd39a94aa96",
+   "revised_sha256": "328fb58c78ed4a27432505dabeacad97b74cc4b8a0e69ced14336219d285bee9",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:01.594156+00:00",
+   "path": "nir4/report.py",
+   "frozen_sha256": "2b5ec9b5cafc5efbe5295e7673d52f511676cf397896ac555fae22e1dc5e4dd2",
+   "revised_sha256": "d7e5059bd7a8effab52179734be5de3cdb1c8b6fe5b69c6c04a94ec63062b0ac",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:01.999207+00:00",
+   "path": "nir4/review.py",
+   "frozen_sha256": "14965d15c417e79e75035d554ecbde90362f313f53208a7e14dcf1419e43d157",
+   "revised_sha256": "54724755827675d671f56c39691177b9b38e330b87105e4137db2f74b38f65b7",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:02.427676+00:00",
+   "path": "nir4/settings.py",
+   "frozen_sha256": "8ca6860a28e7a487c84e181962186745a28c05bac725642193c8f9bf5ba88cc0",
+   "revised_sha256": "b6655ba416ff89286830a9d17cc007c7ed8bfecb09b5d809fed9d20eb5ec6a48",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:02.845758+00:00",
+   "path": "nir4/valid_rate.py",
+   "frozen_sha256": null,
+   "revised_sha256": "c404bb44916ac871f89aa00fb2d83df5d41c368ca9b658317de906a0bf511c95",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:03.244926+00:00",
+   "path": "nir4/web/results.py",
+   "frozen_sha256": "f17a91772e557bea4ead9db56c872fb820ec3110cb13b7551a14db498081b5f9",
+   "revised_sha256": "7dbad02fef1f541c8a39d2e53d24937a6fb9d4f7fbaf021147be69d63e1df5bf",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:03.678337+00:00",
+   "path": "nir4/web/review.py",
+   "frozen_sha256": "bf7f56e5372154aea9145a466f133611b503bbb20aaa344fbbb2354c68a12ec5",
+   "revised_sha256": "00bde0507e3230deff282839db7c6834c69cbf449955c8671ea3d467121ec700",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:04.112617+00:00",
+   "path": "nir4/web/runs.py",
+   "frozen_sha256": "32664936a2eced4ee5be4f3454193927823ec2edbdba731cc6a0e90ef1f1cdc2",
+   "revised_sha256": "50b498385329813ae72578d5c5db4eb3061b68b51f1a3fa8aafb123b2732fc36",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:04.516925+00:00",
+   "path": "nir4/web/static/review-keys.js",
+   "frozen_sha256": "88e2c86ad762fac75154b3144b08c0bb9a29171d56cad1cfa9c491b78ab8211e",
+   "revised_sha256": "2909dbd15acfb3c67c6d26893ecf87ed53b282e5dd7e477f1145545e6c3b422b",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:04.933670+00:00",
+   "path": "nir4/web/static/style.css",
+   "frozen_sha256": "2a02dc2b1bde1618ea7179fa723317f1d3cf1f97a09d447c9f1e33e8fcab29ed",
+   "revised_sha256": "16274535107c88864a17b31bfcd78ddf59d8d91aa7d47c48b2f0df21d2f3e4f5",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:05.350219+00:00",
+   "path": "nir4/web/templates/result.html",
+   "frozen_sha256": "9b65427ce4a5b74072f2da4522a1eb0a656ee9f544b3c95991cc309bacef9e7d",
+   "revised_sha256": "64907930c424333a721c13bb9448c6ff22d57a8f491adfce65e6c6a0fa203684",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:05.775015+00:00",
+   "path": "nir4/web/templates/review_item.html",
+   "frozen_sha256": "ba5d10f072c5b409c72427dbe73d14f0a42ba97f5665dd31fa6fbe40a19b3b6d",
+   "revised_sha256": "99d3df9800860e77a211afe9af6355388a44d3b6e6fd88a927b7b8fd7454092d",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:06.187482+00:00",
+   "path": "nir4/web/templates/review_packet.html",
+   "frozen_sha256": "e9d020a4e2191b81cd56603a3d77ab335bbccd72ae5340f70b91093000ce232f",
+   "revised_sha256": "a4eda5980f01f398c70eb4ce24b121ff702ae43f38a879f5ad4d2eebf77a2283",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:06.592159+00:00",
+   "path": "scripts/nir4.py",
+   "frozen_sha256": "7303f4a1c06decab283fffe7205afe26bae11a91d378174446fd2d4ea6df4eeb",
+   "revised_sha256": "9f10b32b302d5afdcf245265317a32e50cfcd8a40597753502e368a3ce2af25a",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:06.984365+00:00",
+   "path": "nir4/data/demo_validity_settings.json",
+   "frozen_sha256": null,
+   "revised_sha256": "7e404e24abb84c1e19a9b0d68290ca6f62e89644db046d936f636dabed750462",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
+  },
+  {
+   "kind": "code_revision",
+   "task": "Пригодность, Задача 8",
+   "recorded_at_utc": "2026-12-26T10:38:07.412020+00:00",
+   "path": "nir4/data/demo_validity_labels.jsonl",
+   "frozen_sha256": null,
+   "revised_sha256": "1a1d9d32bea01b3a35e9025d886551fedf5743e860b2841f27d504165a4ec524",
+   "reason": "доля ошибок на пригодных тестах в программе: необязательное поле настроек validity, пакет из двух выборок, паспорт генератора, показ рядом с обычной долей (research/validity.md §19); без поля validity записи прогонов прежние"
   }
  ]
 }

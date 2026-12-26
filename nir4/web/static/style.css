@@ -143,6 +143,7 @@ ol.steps li { margin: .35rem 0; }
 fieldset.rubric { border: 1px solid var(--line); border-radius: 6px; margin: .5rem 0; padding: .3rem .75rem .5rem;
                   display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 fieldset.rubric legend { font-weight: 600; font-size: .92rem; padding: 0 .3rem; }
+fieldset.rubric.explained { flex-direction: column; align-items: flex-start; }
 .label-form textarea { font: inherit; width: 100%; padding: .3rem .4rem; border: 1px solid var(--line); border-radius: 4px; }
 .label-form .reviewer input { max-width: 22rem; }
 kbd { font-size: .72rem; padding: 0 .25rem; border: 1px solid var(--line); border-radius: 3px; background: #f3f3f0;

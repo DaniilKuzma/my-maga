@@ -1,6 +1,6 @@
 // Keyboard shortcuts of an item of the page «Разбор» (PLAN_NIR4.md, Задача 18; research/NIR4.md §22).
 // 1–4 — the label of the rubric; 5–8 — the number of a defective move (it chooses «дефектный ход» as well); 0 — no
-// move; S or Ctrl+Enter — write the label; N / P — the next / previous item. Keys are taken by their place on the
+// move; in a packet of two samples 1–5 — the label (the form says which digit is a label: data-key); S or Ctrl+Enter — write the label; N / P — the next / previous item. Keys are taken by their place on the
 // keyboard (event.code), so the layout does not matter; keys typed into a field — a text input, a text area, a list,
 // an editable element — stay there (except Ctrl+Enter); Alt+… (the access keys of the browser) is the spare way.
 // Nothing is sent but the form itself, through HTMX; no network of its own, no eval.
@@ -36,11 +36,10 @@
     var code = event.code;
     var digit = /^(Digit|Numpad)([0-9])$/.exec(code);
     var handled = false;
-    if (digit && "1234".indexOf(digit[2]) >= 0) {
-      handled = pick(form, 'input[name="label"][data-key="' + digit[2] + '"]');
-    } else if (digit && "5678".indexOf(digit[2]) >= 0) {
-      handled = pick(form, 'input[name="move"][data-key="' + digit[2] + '"]') &&
-        pick(form, 'input[name="label"][value="defective_move"]');
+    if (digit && "12345678".indexOf(digit[2]) >= 0) {
+      handled = pick(form, 'input[name="label"][data-key="' + digit[2] + '"]') ||
+        (pick(form, 'input[name="move"][data-key="' + digit[2] + '"]') &&
+          pick(form, 'input[name="label"][value="defective_move"]'));
     } else if (digit && digit[2] === "0") {
       handled = pick(form, 'input[name="move"][value=""]');
     } else if (code === "KeyS") {

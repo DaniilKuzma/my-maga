@@ -15,6 +15,12 @@ mechanically). Every write is logged (labels.log.jsonl); the page tells which it
 page «Результаты» before their label was written (nir4/reveals.py). The key is opened by a separate action once
 every item has a label, and labels no longer change; the reading and the report are computed again by a job of the
 queue.
+
+A packet of two samples (the setting `validity`; PLAN_VALIDITY.md, Задача 8; research/validity.md §19) holds tests with and
+without a violation. Its form has five answers with their explanations: «исправна» is split by the order of the words, which
+the label keeps in the field word_order; its test has one step, so the number of a defective move is not asked. Neither the
+form nor the pages of such a packet tell the outcome: until the key is opened they do not name the items whose texts were
+opened on the page «Результаты», because only violations can be opened there.
 """
 from __future__ import annotations
 
@@ -36,8 +42,28 @@ ITEM = re.compile(r"N\d{4,6}")
 COOKIE = "nir4_reviewer"
 RUBRIC = (("sound", "исправна", "1"), ("defective_move", "дефектный ход", "2"),
           ("source_defect", "дефект исходника", "3"), ("ambiguous", "неоднозначно", "4"))
+# the packet of two samples (research/validity.md §19.2): the value of the form — the label and the order of the words
+RUBRIC_TWO = (("sound:usual", "исправна", "1", "текст грамматичен, смысл и ответ сохранены"),
+              ("sound:marked", "исправна, порядок слов непривычный", "2",
+               "то же, но в обычном письменном тексте так почти не пишут"),
+              ("defective_move", "дефектный ход", "3", "текст неграмматичен либо изменились смысл или ответ"),
+              ("source_defect", "дефект исходника", "4", "неверна исходная пара «вопрос — ответ»"),
+              ("ambiguous", "неоднозначно", "5", "решить нельзя"))
 MOVE_KEYS = "5678"  # access keys of the number of a defective move (D <= 4)
 LABEL_NAMES = {name: text for name, text, _ in RUBRIC}
+LABEL_NAMES_TWO = {name: text for name, text, *_ in RUBRIC_TWO}
+
+
+def answer_of(label):
+    """The value of the form for a written label."""
+    order = label.get(review_module.WORD_ORDER)
+    return f"{label['label']}:{order}" if order else label["label"]
+
+
+def label_name(label):
+    """The answer of a written label as the pages name it."""
+    value = answer_of(label)
+    return LABEL_NAMES_TWO.get(value) or LABEL_NAMES.get(value, value)
 
 
 def packet_id(run, packet_sha256):
@@ -85,7 +111,8 @@ def overview(run, reviewer):
                              "reviewers": sorted({l["reviewer"] for l in
                                                   review_module.read_labels(directory, name)[0].values()})}
                       for name in files},
-            "own_file": own_file, "own": own, "agreement": review_module.agreement(directory),
+            "own_file": own_file, "own": own, "names": {i: label_name(l) for i, l in own.items()},
+            "hide_opened": "validity" in run.settings and not opened, "agreement": review_module.agreement(directory),
             "reveals": review_module.reveal_check(run), "numbers": [i["item"] for i in items]}
 
 
@@ -95,7 +122,8 @@ def key_rows(run, labels):
     rows = []
     for entry in sorted((i for i in key["items"] if i["selected"]), key=lambda i: i["review_item"]):
         label = labels.get(entry["review_item"], {})
-        rows.append({"item": entry["review_item"], "label": label.get("label"), "move": label.get("move"),
+        rows.append({"item": entry["review_item"], "label": label_name(label) if label else None,
+                     "violation": entry.get("sample") != "others", "move": label.get("move"),
                      "note": label.get("note"), "group": entry["group"], "length": entry["length"],
                      "class": entry["class"], "families": entry["families"], "found": entry["found"],
                      "state_id": entry["state_id"]})
@@ -146,7 +174,7 @@ def router(queue, templates):
         first_open = next((n for n in state["numbers"] if n not in (state["own"] or {})), None)
         return templates.TemplateResponse(request, "review_packet.html", {
             "page": "review", "packet": packet, "state": state, "reviewer": reviewer, "rows": rows, "key": key,
-            "labels": LABEL_NAMES, "start": item_url(packet, first_open or state["numbers"][0]) if state["numbers"]
+            "start": item_url(packet, first_open or state["numbers"][0]) if state["numbers"]
             else None, "item_url": lambda n: item_url(packet, n),
             "results_url": (lambda state_id: results.run_url(key_, "/results/chain", state=state_id))
             if state["opened"] else None})
@@ -167,13 +195,16 @@ def router(queue, templates):
         own_file = review_module.file_for(directory, reviewer) if reviewer else review_module.MAIN
         own = review_module.read_labels(directory, own_file)[0] if (directory / own_file).exists() else {}
         check = review_module.reveal_check(run)
+        opened, two = (directory / "key_opened.json").exists(), "validity" in run.settings
+        label = own.get(item)
         context = {
             "page": "review", "packet": packet, "item": current, "number": place + 1, "total": len(items),
-            "reviewer": reviewer, "own_file": own_file, "label": own.get(item), "labelled": len(own),
-            "opened": (directory / "key_opened.json").exists(), "rubric": RUBRIC, "move_keys": MOVE_KEYS,
+            "reviewer": reviewer, "own_file": own_file, "label": label, "labelled": len(own), "two": two,
+            "answer": answer_of(label) if label else None, "label_name": label_name(label) if label and two else None,
+            "opened": opened, "rubric": RUBRIC_TWO if two else RUBRIC, "move_keys": MOVE_KEYS,
             "before": highlight(current["context_before"], current["answers_before"], current["moved_before"]),
             "after": highlight(current["context_after"], current["answers_after"], current["moved_after"]),
-            "revealed": check["revealed"].get(item),
+            "revealed": None if two and not opened else check["revealed"].get(item),
             "previous": item_url(packet, numbers[place - 1]) if place > 0 else None,
             "next": item_url(packet, numbers[place + 1]) if place + 1 < len(numbers) else None,
             "overview": "/review/packet?" + urlencode({"packet": packet})}
@@ -190,9 +221,12 @@ def router(queue, templates):
         # answers with its message (PLAN_REVIEW_FIXES.md, Задача 11)
         move_text = values["move"].strip()
         move = int(move_text) if re.fullmatch(r"[0-9]{1,18}", move_text) else (move_text or None)
-        label = values["label"] or ("defective_move" if move is not None else "")
+        label, _, order = values["label"].partition(":") if "validity" in run.settings else (values["label"], "", "")
+        if label == "defective_move" and "validity" in run.settings:
+            move = 1  # a test of the packet of two samples has one step
+        label = label or ("defective_move" if move is not None else "")
         try:
-            written = review_module.write_label(directory, values["item"], label, move, values["note"], reviewer)
+            written = review_module.write_label(directory, values["item"], label, move, values["note"], reviewer, order or None)
         except review_module.ReviewError as error:
             return templates.TemplateResponse(request, "_notice.html", {"error": str(error)})
         own = review_module.read_labels(directory, written["file"])[0]

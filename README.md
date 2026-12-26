@@ -47,7 +47,7 @@ python -m venv .venv
 .venv\Scripts\python.exe -m nir4.web
 ```
 
-На Linux и macOS — `.venv/bin/python` вместо `.venv\Scripts\python.exe`. Отчёт появится в `outputs/nir4/runs/demo/report.md`, интерфейс — на http://127.0.0.1:8000/. Полная установка, прогоны на видеокарте и тесты — [TESTING.md](TESTING.md). Проверки замороженных опытов требуют Python 3.12.1.
+На Linux и macOS — `.venv/bin/python` вместо `.venv\Scripts\python.exe`. Отчёт появится в `outputs/nir4/runs/demo/report.md`, интерфейс — на http://127.0.0.1:8000/. Пример с долей ошибок на пригодных тестах — [руководство](docs/user_guide.md), раздел 5. Полная установка, прогоны на видеокарте и тесты — [TESTING.md](TESTING.md). Проверки замороженных опытов требуют Python 3.12.1.
 
 ## Где что лежит
 

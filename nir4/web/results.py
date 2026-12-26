@@ -196,6 +196,29 @@ def single_step_tables(run):
             "dropped": metrics.get("records_dropped_by_exclusion")}
 
 
+def validity_table(reading):
+    """What the page shows of the error rate on the valid tests and of the passport of the generator (PLAN_VALIDITY.md, Задача 8):
+    the cells as in report.md (nir4/report.py::validity_section); None for a run without the setting `validity`."""
+    validity = (reading or {}).get("validity")
+    if validity is None:
+        return None
+    state = report_module.validity_state(validity)
+    result = {"state": state, "annotators": report_module.annotators(validity),
+              "example": report_module.EXAMPLE_NOTE if validity["example"] else None, "note": report_module.VALIDITY_NOTE}
+    if state:
+        return result
+    layers, cell = reading["single_step"]["layers"], report_module.rate
+    sets = [{"name": name, **{k: validity["sets"][s][k] for k in ("pairs", "violations", "labelled", "valid")},
+             "usual": report_module.share((layers.get(layer) or {}).get("violation_rate")),
+             **{reading_: cell(entry) for reading_, entry in validity["sets"][s]["theta"].items()}}
+            for s, name, layer in report_module.VALIDITY_SETS]
+    passport = [{"layer": g, "pairs": x["pairs"], "labelled": sum(x["labelled"].values()),
+                 "violations": cell(x["valid_share"]["violations"]["main"]), "others": cell(x["valid_share"]["others"]["main"]),
+                 **{reading_: cell(entry) for reading_, entry in x["valid_share"]["all"].items()}}
+                for g, x in report_module.in_order(validity["layers"], report_module.VALIDITY_LAYERS)]
+    return {**result, "sets": sets, "passport": passport}
+
+
 def ner_tables(run, stages):
     """The tables of an NER run (PLAN_NER.md, Задача 15): by the metrics of the stage test and, once read is complete,
     its reading; the cells as in report.md of the run (nir4/ner_stages.py::share)."""
@@ -686,7 +709,7 @@ def router(queue, templates):
         context = {"page": "results", "key": key, "s": s, "summary": run_summary(key, s, queue.root),
                    "stages": [{"stage": n, "status": STAGE_STATUS.get((stages[n] or {}).get("status"), "не начат")}
                               for n in pipeline.IMPLEMENTED],
-                   "single": single, "reading": reading, "strategy_rows": rows, "charts": charts,
+                   "single": single, "reading": reading, "validity": validity_table(reading), "strategy_rows": rows, "charts": charts,
                    "several_strategies": len({r["strategy"] for r in rows}) > 1, "checker": checker,
                    "downloads": downloads, "layers": LAYERS, "divergence": DIVERGENCE, "classes": CLASSES,
                    "reveals": reveals.summary(run_.dir) if evaluation_corpus(s["corpus"]) else None,

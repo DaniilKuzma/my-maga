@@ -28,7 +28,7 @@
 <section>
   <h2>Метка</h2>
   {% if opened %}
-    <p class="muted">Ключ пакета открыт: метки больше не меняются.{% if label %} Ваша метка — {{ label.label }}{% if label.move %}, ход {{ label.move }}{% endif %}.{% endif %}</p>
+    <p class="muted">Ключ пакета открыт: метки больше не меняются.{% if label %} Ваша метка — {{ label_name or label.label }}{% if label.move and not two %}, ход {{ label.move }}{% endif %}.{% endif %}</p>
   {% else %}
   <form class="label-form" hx-post="/review/label" hx-target="#notice" hx-swap="innerHTML">
     <input type="hidden" name="packet" value="{{ packet }}">
@@ -38,6 +38,14 @@
       <input type="text" name="reviewer" id="f-reviewer" value="{{ reviewer }}" required maxlength="64" accesskey="r" autocomplete="off" placeholder="имя; ассистент — assistant">
       <small class="help">assistant — independent: false; любое другое имя — человек, independent: true. Ваш файл: <code>{{ own_file }}</code>; размечено вами {{ labelled }} из {{ total }}.</small>
     </div>
+    {% if two %}
+    <fieldset class="rubric explained">
+      <legend>Метка</legend>
+      {% for value, text, key, meaning in rubric %}
+      <label><input type="radio" name="label" value="{{ value }}" data-key="{{ key }}" accesskey="{{ key }}"{% if answer == value %} checked{% endif %}> <kbd>{{ key }}</kbd> <strong>{{ text }}</strong> — {{ meaning }}</label>
+      {% endfor %}
+    </fieldset>
+    {% else %}
     <fieldset class="rubric">
       <legend>Рубрика НИР-3</legend>
       {% for value, text, key in rubric %}
@@ -51,6 +59,7 @@
       <label><input type="radio" name="move" value="{{ loop.index }}" data-key="{{ move_keys[loop.index0] }}" accesskey="{{ move_keys[loop.index0] }}"{% if label and label.move == loop.index %} checked{% endif %}> ход {{ loop.index }} <kbd>{{ move_keys[loop.index0] }}</kbd></label>
       {% endfor %}
     </fieldset>
+    {% endif %}
     <div class="field">
       <label for="f-note"><span class="label">Заметка</span></label>
       <textarea name="note" id="f-note" rows="2" maxlength="2000" accesskey="z">{{ label.note if label else "" }}</textarea>
@@ -58,7 +67,7 @@
     <div class="actions">
       <button type="submit" class="primary" accesskey="s">Записать и к следующему <kbd>S</kbd></button>
     </div>
-    <p class="muted">Клавиши: 1…4 — метка, 5…8 — номер дефектного хода (выбирает и метку «дефектный ход»), 0 — без хода, S или Ctrl+Enter — записать и перейти к следующему без вашей метки, N / P — следующий / предыдущий элемент; в поле ввода клавиши печатают текст. Те же действия доступны клавишами доступа браузера (Alt+…, в Firefox Alt+Shift+…).</p>
+    <p class="muted">Клавиши: {% if two %}1…5 — метка,{% else %}1…4 — метка, 5…8 — номер дефектного хода (выбирает и метку «дефектный ход»), 0 — без хода,{% endif %} S или Ctrl+Enter — записать и перейти к следующему без вашей метки, N / P — следующий / предыдущий элемент; в поле ввода клавиши печатают текст. Те же действия доступны клавишами доступа браузера (Alt+…, в Firefox Alt+Shift+…).</p>
   </form>
   <script src="/static/review-keys.js"></script>
   {% endif %}

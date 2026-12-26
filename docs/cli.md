@@ -60,6 +60,14 @@ python scripts/nir4.py open-key outputs/nir4/runs/demo
 
 Только когда у всех элементов пакета есть метка в `packet/labels.jsonl`; после этого — `resume`, чтобы пересчитать чтение и отчёт.
 
+### `passport` — паспорт генератора
+
+```powershell
+python scripts/nir4.py passport outputs/nir4/runs/demo-validity
+```
+
+Для прогона с полем настроек `validity` (пакет из двух выборок, [docs/user_guide.md](user_guide.md), раздел 5), когда записаны все метки и открыт ключ. Печатает по файлу меток доли пригодных тестов в слоях ALLOW, DEFER и REJECT, долю ошибок на пригодных тестах рядом с обычной и то, кто ставил метки. Это те же таблицы, что в `report.md`; файлов команда не пишет. Если меток не хватает, ключ закрыт или поля `validity` нет, говорит об этом и завершается с кодом 1. Определения — `research/validity.md` §19.
+
 ### `model` — своя модель и свой корпус
 
 ```powershell

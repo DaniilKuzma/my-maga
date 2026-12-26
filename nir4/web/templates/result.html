@@ -76,6 +76,41 @@
 </section>
 {% endif %}
 
+{% if validity %}
+<section id="validity">
+  <h2>Доля ошибок на пригодных тестах</h2>
+  <p>Кто ставил метки: {{ validity.annotators }}.</p>
+  {% if validity.example %}<p class="bad">{{ validity.example }}</p>{% endif %}
+  {% if validity.state %}<p>{{ validity.state }} Разметка — на странице «Разбор».</p>{% else %}
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Слои</th><th>Исходник верен</th><th>Нарушения</th><th>Размечено: нарушений / остальных</th><th>Из них пригодно</th><th>Обычная доля нарушений [95 %]</th><th>Доля ошибок на пригодных тестах [95 %]</th></tr></thead>
+    <tbody>
+    {% for x in validity.sets %}
+      <tr><td>{{ x.name }}</td><td>{{ x.pairs }}</td><td>{{ x.violations }}</td><td>{{ x.labelled.violations }} / {{ x.labelled.others }}</td><td>{{ x.valid.violations }} / {{ x.valid.others }}</td>
+          <td>{{ x.usual }}</td><td><strong>{{ x.main }}</strong><br><small class="muted">непривычный порядок слов — брак: {{ x.second }}<br>«неоднозначно» — пригоден: {{ x.check }}</small></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">{{ validity.note }}</p>
+  <h3>Паспорт генератора: доля пригодных тестов по слоям</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Слой</th><th>Исходник верен</th><th>Размечено</th><th>Среди нарушений [95 %]</th><th>Среди остальных [95 %]</th><th>Среди всех тестов слоя [95 %]</th></tr></thead>
+    <tbody>
+    {% for x in validity.passport %}
+      <tr><td>{{ x.layer }}</td><td>{{ x.pairs }}</td><td>{{ x.labelled }}</td><td>{{ x.violations }}</td><td>{{ x.others }}</td>
+          <td><strong>{{ x.main }}</strong><br><small class="muted">непривычный порядок слов — брак: {{ x.second }}<br>«неоднозначно» — пригоден: {{ x.check }}</small></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">Доли — среди тестов, на исходнике которых эта модель ответила верно.</p>
+  {% endif %}
+</section>
+{% endif %}
+
 {% if reading and reading.chains %}
 <section>
   <h2>Цепочки{% if several_strategies %}: сравнение стратегий{% endif %}</h2>
@@ -109,6 +144,7 @@
       <thead><tr><th>Группа</th><th>Наблюдений</th><th>Ложные тревоги, нижняя граница</th><th>Верхняя граница</th></tr></thead>
       <tbody>{% for name, part in (("все", r.all), ("длина 1", r.by_length["1"]), ("длина ≥ 2", r.by_length["2+"])) %}<tr><td>{{ name }}</td><td>{{ part.observations }}</td><td>{{ part.lower | share }}</td><td>{{ part.upper | share }}</td></tr>{% endfor %}</tbody>
     </table>
+    {% if validity %}<p class="muted">Ложные тревоги посчитаны только по выборке нарушений.</p>{% endif %}
   {% elif r.status == "key_not_opened" %}<p>Все {{ r.labelled }} меток записаны, ключ ещё не открыт.</p>
   {% else %}<p>Метки пакета не записаны: есть {{ r.labelled }}, не хватает {{ r.missing }}. Разметка — на странице «Разбор».</p>{% endif %}
 </section>

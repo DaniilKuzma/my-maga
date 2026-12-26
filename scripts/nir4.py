@@ -7,6 +7,9 @@
   python scripts/nir4.py verify <run>                           the outputs and inputs of the complete stages, their
                                                                 order and the labels against the opened key
   python scripts/nir4.py open-key <run>                         open the review key once every label is written
+  python scripts/nir4.py passport <run>                         the shares of valid tests by layer from the labels of the
+                                                                packet of two samples (setting `validity`), and the
+                                                                error rate on the valid tests (nir4/valid_rate.py)
   python scripts/nir4.py model <settings.json>                  download a model of the user (custom_model) and bring a
                                                                 corpus of the user (corpus_file) to the rows of the project
   python scripts/nir4.py checks [--only NAME ...]               the six checks of NIR-1–3 and the test of the snapshot
@@ -35,7 +38,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from nir4 import checks, llm, pipeline, registry, report, review, settings  # noqa: E402
+from nir4 import checks, llm, pipeline, registry, report, review, settings, valid_rate  # noqa: E402
 from scripts.audit_sberquad import digest  # noqa: E402
 
 STATUS = {"complete": "завершён", "partial": "не завершён", "skipped": "пропущен", "absent": "не начат"}
@@ -138,12 +141,32 @@ def verify(run):
     return problems
 
 
+def passport(run):
+    """The lines of the passport of the generator and of the error rate on the valid tests, counted from the labels now; the
+    same as in report.md (research/validity.md §19)."""
+    if "validity" not in run.settings:
+        raise pipeline.PipelineError("паспорт генератора считается по пакету из двух выборок: в настройках прогона нет поля "
+                                     "`validity` (docs/user_guide.md, раздел 5)")
+    if not run.stage("read").complete:
+        raise pipeline.PipelineError("паспорт генератора требует завершённых этапов packet и read")
+    changed = review.labels_problems(run.stage("packet").dir)
+    if changed:
+        raise pipeline.PipelineError(changed[0])
+    validity = valid_rate.of_run(run)
+    if report.validity_state(validity):
+        raise pipeline.PipelineError(report.validity_state(validity))
+    single = json.loads((run.stage("read").dir / "reading.json").read_text(encoding="utf8"))["single_step"]
+    return [f"прогон {run.relative(run.dir)}: модель {run.settings['model']}, корпус {run.settings['corpus']}",
+            *report.validity_section(validity, single)]
+
+
 def main(argv=None, root=ROOT):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = cli.add_subparsers(dest="command", required=True)
     for name, help_text in (("run", "все этапы прогона по файлу настроек"), ("resume", "продолжить прогон"),
                             ("status", "состояние этапов"), ("report", "отчёт прогона"),
                             ("verify", "сверка выходов этапов с хешами"), ("open-key", "открыть ключ разбора"),
+                            ("passport", "паспорт генератора: доли пригодных тестов по слоям из файла меток"),
                             ("model", "загрузить свою модель и подготовить свой корпус (вне протокола)")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("target", help="файл настроек" if name in ("run", "model") else
@@ -226,6 +249,8 @@ def main(argv=None, root=ROOT):
             with run.locked():
                 pipeline.stages_of(run.settings)["report"](run)
             print(f"отчёт: {shown(run, run.dir / 'report.md', bool(args.root))}")
+        elif args.command == "passport":
+            print("\n".join(passport(run)))
         elif args.command == "verify":
             problems = verify(run)
             print("\n".join(problems) if problems else "intact")
