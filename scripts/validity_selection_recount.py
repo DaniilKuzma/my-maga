@@ -109,6 +109,11 @@ def main():
     for r in rows("outputs/validity/selection/signals.jsonl"):
         saved[r["corpus"]][r["test"]] = r
     project = json.loads((OUT / "result.json").read_text(encoding="utf-8"))
+    path = OUT / "delta_lp.jsonl"
+    delta = {r["id"]: r["delta_lp"] for r in rows(path)} if path.exists() else {}
+    models, tydi = (json.loads((ROOT / f"outputs/validity/{k}/review/key.json").read_text(encoding="utf-8")) for k in ("models", "tydi"))
+    units = {k: {t: u["step"] for g in groups.values() for t, u in g["tests"].items()} for k, groups in models["corpora"].items()}
+    units["TyDi QA"] = {t: u["step"] for t, u in tydi["tests"].items()}
     out, worst, everything = {}, defaultdict(float), []
 
     def compare(kind, mine, theirs):
@@ -124,6 +129,14 @@ def main():
         data = [(x[0], x[1], x[2], sum(x[3]), *found[t], saved[corpus][t]) for t, x in tests.items()]
         chosen = {"all": lambda x: True, "ALLOW": lambda x: x[4] == "ALLOW", "ALLOW+DEFER": lambda x: x[4] != "REJECT", "rules": lambda x: x[4] == "ALLOW" or x[5] == ["parser_disagreement"],
                   "reparse": lambda x: x[6], "udpipe": lambda x: x[7]["udpipe"], "ALLOW&udpipe": lambda x: x[4] == "ALLOW" and x[7]["udpipe"], "ALLOW&guards": lambda x: x[4] == "ALLOW" and not x[7]["guards"]}
+        for border in ("ALLOW", "ALLOW+DEFER") if delta else ():  # the tests with the greatest ΔLP, as many by weight as the layers keep
+            left, best = sum(x[1] for x in data if chosen[border](x)), set()
+            for x in sorted(data, key=lambda x: (-delta[units[corpus][x[7]["test"]]], x[7]["test"])):
+                if left < x[1] / 2:
+                    break
+                best.add(x[7]["test"])
+                left -= x[1]
+            chosen[f"delta={border}"] = lambda x, best=best: x[7]["test"] in best
         out[corpus] = {}
         for name, yes in chosen.items():
             mine = {"coverage": share(data, lambda x: x[1] * yes(x), lambda x: x[1]), "test_precision": share(data, lambda x: x[1] * x[2] * yes(x), lambda x: x[1] * yes(x)),
