@@ -135,7 +135,9 @@ def layers(rows, signals, budgets, resamples=1000):
         only = np.sqrt(x[..., 0])
         out[n]["half_width_by_outcome"] = float(e.Z * full[0, 0])
         for k, name in enumerate(signals, 1):
-            out[n][name] = {q: [float(y[0, 0] / y[0, k]), *map(float, np.percentile(y[1:, 0] / y[1:, k], [2.5, 97.5]))] for q, y in (("full", full), ("labels_only", only))}
+            # as many labels as tests: the labels add no variance, their ratio is not defined
+            out[n][name] = {q: None if not (y[:, k] > 0).all() else [float(y[0, 0] / y[0, k]), *map(float, np.percentile(y[1:, 0] / y[1:, k], [2.5, 97.5]))]
+                            for q, y in (("full", full), ("labels_only", only))}
     return out
 
 

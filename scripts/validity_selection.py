@@ -1,7 +1,6 @@
 """Задача 6 (research/validity.md §16): the count from the labels of Задачи 4 and 5 and the signals of scripts/validity_signals.py.
 
   python scripts/validity_selection.py main      -> outputs/validity/selection/result.json
-  python scripts/validity_selection.py tables    the tables of research/validity.md §17
 """
 from __future__ import annotations
 

@@ -1,0 +1,1068 @@
+{
+ "sberquad_val_eval": {
+  "tests": 5035,
+  "layers": {
+   "REJECT": 3693,
+   "DEFER": 662,
+   "ALLOW": 680
+  },
+  "reparse_agrees": {
+   "REJECT": 1000,
+   "ALLOW": 680,
+   "DEFER": 299
+  },
+  "codes": {
+   "adjacent_modifier_left_behind": {
+    "tests": 64,
+    "sole": 5,
+    "layers": {
+     "REJECT": 42,
+     "DEFER": 22
+    }
+   },
+   "capitalization_conflict": {
+    "tests": 60,
+    "sole": 6,
+    "layers": {
+     "DEFER": 7,
+     "REJECT": 53
+    }
+   },
+   "clause_attachment": {
+    "tests": 2,
+    "sole": 0,
+    "layers": {
+     "DEFER": 2
+    }
+   },
+   "clause_internal_punctuation": {
+    "tests": 13,
+    "sole": 2,
+    "layers": {
+     "DEFER": 11,
+     "REJECT": 2
+    }
+   },
+   "clause_membership": {
+    "tests": 272,
+    "sole": 13,
+    "layers": {
+     "REJECT": 272
+    }
+   },
+   "clause_pronoun": {
+    "tests": 8,
+    "sole": 1,
+    "layers": {
+     "DEFER": 8
+    }
+   },
+   "correlative_word": {
+    "tests": 2,
+    "sole": 1,
+    "layers": {
+     "REJECT": 2
+    }
+   },
+   "crossed_boundary": {
+    "tests": 2893,
+    "sole": 131,
+    "layers": {
+     "REJECT": 2893
+    }
+   },
+   "different_clause": {
+    "tests": 2438,
+    "sole": 11,
+    "layers": {
+     "REJECT": 2438
+    }
+   },
+   "discourse_marker": {
+    "tests": 245,
+    "sole": 5,
+    "layers": {
+     "REJECT": 229,
+     "DEFER": 16
+    }
+   },
+   "focus_scope": {
+    "tests": 555,
+    "sole": 8,
+    "layers": {
+     "REJECT": 555
+    }
+   },
+   "group_punctuation": {
+    "tests": 561,
+    "sole": 61,
+    "layers": {
+     "REJECT": 561
+    }
+   },
+   "morphology": {
+    "tests": 764,
+    "sole": 25,
+    "layers": {
+     "REJECT": 764
+    }
+   },
+   "motion_verb_argument": {
+    "tests": 12,
+    "sole": 2,
+    "layers": {
+     "DEFER": 8,
+     "REJECT": 4
+    }
+   },
+   "multiple_adverbial_clauses": {
+    "tests": 2,
+    "sole": 0,
+    "layers": {
+     "DEFER": 1,
+     "REJECT": 1
+    }
+   },
+   "multiple_direct_subjects": {
+    "tests": 665,
+    "sole": 54,
+    "layers": {
+     "DEFER": 98,
+     "REJECT": 567
+    }
+   },
+   "nonfinite_clause": {
+    "tests": 234,
+    "sole": 19,
+    "layers": {
+     "DEFER": 128,
+     "REJECT": 106
+    }
+   },
+   "parser_disagreement": {
+    "tests": 385,
+    "sole": 192,
+    "layers": {
+     "DEFER": 363,
+     "REJECT": 22
+    }
+   },
+   "reference_group": {
+    "tests": 922,
+    "sole": 53,
+    "layers": {
+     "REJECT": 830,
+     "DEFER": 92
+    }
+   },
+   "relative_clause_left_behind": {
+    "tests": 11,
+    "sole": 0,
+    "layers": {
+     "REJECT": 5,
+     "DEFER": 6
+    }
+   },
+   "sentence_initial_conjunction": {
+    "tests": 2,
+    "sole": 0,
+    "layers": {
+     "REJECT": 2
+    }
+   },
+   "uncertain_lowercase": {
+    "tests": 1467,
+    "sole": 101,
+    "layers": {
+     "REJECT": 1311,
+     "DEFER": 156
+    }
+   },
+   "unsupported_time_from": {
+    "tests": 4,
+    "sole": 2,
+    "layers": {
+     "REJECT": 4
+    }
+   }
+  },
+  "torn_dates": {
+   "ALLOW": {
+    "tests": 1,
+    "sentences": 1
+   },
+   "DEFER": {
+    "tests": 4,
+    "sentences": 4
+   },
+   "REJECT": {
+    "tests": 12,
+    "sentences": 11
+   }
+  }
+ },
+ "xquad_ru": {
+  "tests": 3196,
+  "layers": {
+   "ALLOW": 430,
+   "DEFER": 453,
+   "REJECT": 2313
+  },
+  "reparse_agrees": {
+   "ALLOW": 430,
+   "REJECT": 674,
+   "DEFER": 171
+  },
+  "codes": {
+   "adjacent_modifier_left_behind": {
+    "tests": 52,
+    "sole": 0,
+    "layers": {
+     "REJECT": 42,
+     "DEFER": 10
+    }
+   },
+   "capitalization_conflict": {
+    "tests": 82,
+    "sole": 6,
+    "layers": {
+     "REJECT": 73,
+     "DEFER": 9
+    }
+   },
+   "clause_attachment": {
+    "tests": 3,
+    "sole": 0,
+    "layers": {
+     "DEFER": 3
+    }
+   },
+   "clause_internal_punctuation": {
+    "tests": 16,
+    "sole": 0,
+    "layers": {
+     "DEFER": 16
+    }
+   },
+   "clause_membership": {
+    "tests": 212,
+    "sole": 8,
+    "layers": {
+     "REJECT": 212
+    }
+   },
+   "clause_pronoun": {
+    "tests": 15,
+    "sole": 0,
+    "layers": {
+     "DEFER": 15
+    }
+   },
+   "crossed_boundary": {
+    "tests": 1862,
+    "sole": 104,
+    "layers": {
+     "REJECT": 1862
+    }
+   },
+   "different_clause": {
+    "tests": 1463,
+    "sole": 7,
+    "layers": {
+     "REJECT": 1463
+    }
+   },
+   "discourse_marker": {
+    "tests": 116,
+    "sole": 5,
+    "layers": {
+     "REJECT": 104,
+     "DEFER": 12
+    }
+   },
+   "focus_scope": {
+    "tests": 265,
+    "sole": 7,
+    "layers": {
+     "REJECT": 265
+    }
+   },
+   "group_punctuation": {
+    "tests": 318,
+    "sole": 35,
+    "layers": {
+     "REJECT": 318
+    }
+   },
+   "morphology": {
+    "tests": 405,
+    "sole": 36,
+    "layers": {
+     "REJECT": 405
+    }
+   },
+   "motion_verb_argument": {
+    "tests": 5,
+    "sole": 4,
+    "layers": {
+     "REJECT": 1,
+     "DEFER": 4
+    }
+   },
+   "multiple_direct_subjects": {
+    "tests": 359,
+    "sole": 5,
+    "layers": {
+     "REJECT": 338,
+     "DEFER": 21
+    }
+   },
+   "nonfinite_clause": {
+    "tests": 190,
+    "sole": 20,
+    "layers": {
+     "DEFER": 134,
+     "REJECT": 56
+    }
+   },
+   "output_annotation": {
+    "tests": 1,
+    "sole": 0,
+    "layers": {
+     "REJECT": 1
+    }
+   },
+   "parser_disagreement": {
+    "tests": 291,
+    "sole": 128,
+    "layers": {
+     "DEFER": 282,
+     "REJECT": 9
+    }
+   },
+   "place_apposition_left_behind": {
+    "tests": 1,
+    "sole": 0,
+    "layers": {
+     "REJECT": 1
+    }
+   },
+   "reference_group": {
+    "tests": 562,
+    "sole": 21,
+    "layers": {
+     "DEFER": 52,
+     "REJECT": 510
+    }
+   },
+   "relative_clause_left_behind": {
+    "tests": 16,
+    "sole": 0,
+    "layers": {
+     "DEFER": 12,
+     "REJECT": 4
+    }
+   },
+   "uncertain_lowercase": {
+    "tests": 860,
+    "sole": 77,
+    "layers": {
+     "REJECT": 760,
+     "DEFER": 100
+    }
+   },
+   "unsupported_time_from": {
+    "tests": 6,
+    "sole": 0,
+    "layers": {
+     "REJECT": 6
+    }
+   },
+   "unusual_spacing": {
+    "tests": 6,
+    "sole": 2,
+    "layers": {
+     "DEFER": 2,
+     "REJECT": 4
+    }
+   }
+  },
+  "torn_dates": {
+   "ALLOW": {
+    "tests": 0,
+    "sentences": 0
+   },
+   "DEFER": {
+    "tests": 4,
+    "sentences": 4
+   },
+   "REJECT": {
+    "tests": 23,
+    "sentences": 10
+   }
+  }
+ },
+ "E": {
+  "tests": 33647,
+  "layers": {
+   "REJECT": 24678,
+   "ALLOW": 4391,
+   "DEFER": 4578
+  },
+  "reparse_agrees": {
+   "REJECT": 7178,
+   "ALLOW": 4391,
+   "DEFER": 2045
+  },
+  "codes": {
+   "adjacent_modifier_left_behind": {
+    "tests": 413,
+    "sole": 30,
+    "layers": {
+     "DEFER": 100,
+     "REJECT": 313
+    }
+   },
+   "capitalization_conflict": {
+    "tests": 569,
+    "sole": 60,
+    "layers": {
+     "DEFER": 91,
+     "REJECT": 478
+    }
+   },
+   "clause_attachment": {
+    "tests": 28,
+    "sole": 0,
+    "layers": {
+     "DEFER": 28
+    }
+   },
+   "clause_internal_punctuation": {
+    "tests": 87,
+    "sole": 8,
+    "layers": {
+     "REJECT": 13,
+     "DEFER": 74
+    }
+   },
+   "clause_membership": {
+    "tests": 2013,
+    "sole": 116,
+    "layers": {
+     "REJECT": 2013
+    }
+   },
+   "clause_pronoun": {
+    "tests": 63,
+    "sole": 7,
+    "layers": {
+     "DEFER": 57,
+     "REJECT": 6
+    }
+   },
+   "correlative_word": {
+    "tests": 11,
+    "sole": 0,
+    "layers": {
+     "REJECT": 11
+    }
+   },
+   "crossed_boundary": {
+    "tests": 19301,
+    "sole": 890,
+    "layers": {
+     "REJECT": 19301
+    }
+   },
+   "different_clause": {
+    "tests": 15834,
+    "sole": 114,
+    "layers": {
+     "REJECT": 15834
+    }
+   },
+   "discourse_marker": {
+    "tests": 1655,
+    "sole": 56,
+    "layers": {
+     "REJECT": 1558,
+     "DEFER": 97
+    }
+   },
+   "focus_scope": {
+    "tests": 3733,
+    "sole": 81,
+    "layers": {
+     "REJECT": 3733
+    }
+   },
+   "group_punctuation": {
+    "tests": 3744,
+    "sole": 405,
+    "layers": {
+     "REJECT": 3744
+    }
+   },
+   "morphology": {
+    "tests": 4760,
+    "sole": 239,
+    "layers": {
+     "REJECT": 4760
+    }
+   },
+   "motion_verb_argument": {
+    "tests": 82,
+    "sole": 20,
+    "layers": {
+     "DEFER": 42,
+     "REJECT": 40
+    }
+   },
+   "multiple_adverbial_clauses": {
+    "tests": 10,
+    "sole": 0,
+    "layers": {
+     "DEFER": 6,
+     "REJECT": 4
+    }
+   },
+   "multiple_direct_subjects": {
+    "tests": 4497,
+    "sole": 414,
+    "layers": {
+     "REJECT": 3802,
+     "DEFER": 695
+    }
+   },
+   "nonfinite_clause": {
+    "tests": 1501,
+    "sole": 103,
+    "layers": {
+     "DEFER": 908,
+     "REJECT": 593
+    }
+   },
+   "numeral_adjacency": {
+    "tests": 12,
+    "sole": 2,
+    "layers": {
+     "REJECT": 4,
+     "DEFER": 8
+    }
+   },
+   "output_annotation": {
+    "tests": 4,
+    "sole": 0,
+    "layers": {
+     "REJECT": 4
+    }
+   },
+   "parser_disagreement": {
+    "tests": 2666,
+    "sole": 1227,
+    "layers": {
+     "DEFER": 2533,
+     "REJECT": 133
+    }
+   },
+   "place_apposition_left_behind": {
+    "tests": 42,
+    "sole": 3,
+    "layers": {
+     "DEFER": 10,
+     "REJECT": 32
+    }
+   },
+   "reference_group": {
+    "tests": 6226,
+    "sole": 340,
+    "layers": {
+     "REJECT": 5533,
+     "DEFER": 693
+    }
+   },
+   "relative_clause_left_behind": {
+    "tests": 139,
+    "sole": 11,
+    "layers": {
+     "DEFER": 62,
+     "REJECT": 77
+    }
+   },
+   "sentence_initial_conjunction": {
+    "tests": 8,
+    "sole": 0,
+    "layers": {
+     "REJECT": 8
+    }
+   },
+   "uncertain_lowercase": {
+    "tests": 9051,
+    "sole": 672,
+    "layers": {
+     "REJECT": 7983,
+     "DEFER": 1068
+    }
+   },
+   "unsupported_time_from": {
+    "tests": 7,
+    "sole": 0,
+    "layers": {
+     "REJECT": 7
+    }
+   }
+  },
+  "torn_dates": {
+   "ALLOW": {
+    "tests": 20,
+    "sentences": 10
+   },
+   "DEFER": {
+    "tests": 19,
+    "sentences": 8
+   },
+   "REJECT": {
+    "tests": 111,
+    "sentences": 50
+   }
+  }
+ },
+ "TyDi QA": {
+  "tests": 11081,
+  "layers": {
+   "REJECT": 7181,
+   "ALLOW": 2150,
+   "DEFER": 1750
+  },
+  "reparse_agrees": {
+   "REJECT": 2690,
+   "ALLOW": 2150,
+   "DEFER": 947
+  },
+  "codes": {
+   "adjacent_modifier_left_behind": {
+    "tests": 97,
+    "sole": 4,
+    "layers": {
+     "REJECT": 79,
+     "DEFER": 18
+    }
+   },
+   "capitalization_conflict": {
+    "tests": 50,
+    "sole": 7,
+    "layers": {
+     "DEFER": 9,
+     "REJECT": 41
+    }
+   },
+   "clause_attachment": {
+    "tests": 2,
+    "sole": 0,
+    "layers": {
+     "DEFER": 2
+    }
+   },
+   "clause_internal_punctuation": {
+    "tests": 9,
+    "sole": 1,
+    "layers": {
+     "REJECT": 1,
+     "DEFER": 8
+    }
+   },
+   "clause_membership": {
+    "tests": 848,
+    "sole": 73,
+    "layers": {
+     "REJECT": 848
+    }
+   },
+   "clause_pronoun": {
+    "tests": 9,
+    "sole": 0,
+    "layers": {
+     "REJECT": 1,
+     "DEFER": 8
+    }
+   },
+   "correlative_word": {
+    "tests": 1,
+    "sole": 0,
+    "layers": {
+     "REJECT": 1
+    }
+   },
+   "crossed_boundary": {
+    "tests": 5496,
+    "sole": 404,
+    "layers": {
+     "REJECT": 5496
+    }
+   },
+   "different_clause": {
+    "tests": 3915,
+    "sole": 19,
+    "layers": {
+     "REJECT": 3915
+    }
+   },
+   "discourse_marker": {
+    "tests": 175,
+    "sole": 14,
+    "layers": {
+     "REJECT": 152,
+     "DEFER": 23
+    }
+   },
+   "focus_scope": {
+    "tests": 438,
+    "sole": 21,
+    "layers": {
+     "REJECT": 438
+    }
+   },
+   "group_punctuation": {
+    "tests": 1509,
+    "sole": 229,
+    "layers": {
+     "REJECT": 1509
+    }
+   },
+   "morphology": {
+    "tests": 1182,
+    "sole": 74,
+    "layers": {
+     "REJECT": 1182
+    }
+   },
+   "motion_verb_argument": {
+    "tests": 49,
+    "sole": 10,
+    "layers": {
+     "DEFER": 27,
+     "REJECT": 22
+    }
+   },
+   "multiple_direct_subjects": {
+    "tests": 1110,
+    "sole": 138,
+    "layers": {
+     "DEFER": 209,
+     "REJECT": 901
+    }
+   },
+   "nonfinite_clause": {
+    "tests": 276,
+    "sole": 24,
+    "layers": {
+     "REJECT": 115,
+     "DEFER": 161
+    }
+   },
+   "numeral_adjacency": {
+    "tests": 10,
+    "sole": 1,
+    "layers": {
+     "DEFER": 5,
+     "REJECT": 5
+    }
+   },
+   "output_annotation": {
+    "tests": 4,
+    "sole": 0,
+    "layers": {
+     "REJECT": 4
+    }
+   },
+   "parser_disagreement": {
+    "tests": 840,
+    "sole": 528,
+    "layers": {
+     "DEFER": 803,
+     "REJECT": 37
+    }
+   },
+   "place_apposition_left_behind": {
+    "tests": 31,
+    "sole": 9,
+    "layers": {
+     "DEFER": 17,
+     "REJECT": 14
+    }
+   },
+   "reference_group": {
+    "tests": 1250,
+    "sole": 68,
+    "layers": {
+     "REJECT": 1124,
+     "DEFER": 126
+    }
+   },
+   "relative_clause_left_behind": {
+    "tests": 27,
+    "sole": 6,
+    "layers": {
+     "DEFER": 14,
+     "REJECT": 13
+    }
+   },
+   "uncertain_capital": {
+    "tests": 282,
+    "sole": 1,
+    "layers": {
+     "REJECT": 233,
+     "DEFER": 49
+    }
+   },
+   "uncertain_lowercase": {
+    "tests": 3288,
+    "sole": 518,
+    "layers": {
+     "REJECT": 2584,
+     "DEFER": 704
+    }
+   },
+   "unsupported_time_from": {
+    "tests": 3,
+    "sole": 0,
+    "layers": {
+     "REJECT": 3
+    }
+   },
+   "unusual_spacing": {
+    "tests": 175,
+    "sole": 10,
+    "layers": {
+     "REJECT": 149,
+     "DEFER": 26
+    }
+   }
+  },
+  "torn_dates": {
+   "ALLOW": {
+    "tests": 61,
+    "sentences": 38
+   },
+   "DEFER": {
+    "tests": 86,
+    "sentences": 63
+   },
+   "REJECT": {
+    "tests": 204,
+    "sentences": 130
+   }
+  }
+ },
+ "NER": {
+  "tests": 4709,
+  "layers": {
+   "REJECT": 3315,
+   "ALLOW": 699,
+   "DEFER": 695
+  },
+  "reparse_agrees": {
+   "ALLOW": 699,
+   "DEFER": 356,
+   "REJECT": 1180
+  },
+  "codes": {
+   "adjacent_modifier_left_behind": {
+    "tests": 35,
+    "sole": 2,
+    "layers": {
+     "DEFER": 13,
+     "REJECT": 22
+    }
+   },
+   "capitalization_conflict": {
+    "tests": 14,
+    "sole": 1,
+    "layers": {
+     "REJECT": 12,
+     "DEFER": 2
+    }
+   },
+   "clause_attachment": {
+    "tests": 4,
+    "sole": 0,
+    "layers": {
+     "DEFER": 4
+    }
+   },
+   "clause_internal_punctuation": {
+    "tests": 18,
+    "sole": 1,
+    "layers": {
+     "DEFER": 14,
+     "REJECT": 4
+    }
+   },
+   "clause_membership": {
+    "tests": 240,
+    "sole": 14,
+    "layers": {
+     "REJECT": 240
+    }
+   },
+   "clause_pronoun": {
+    "tests": 15,
+    "sole": 3,
+    "layers": {
+     "DEFER": 13,
+     "REJECT": 2
+    }
+   },
+   "correlative_word": {
+    "tests": 4,
+    "sole": 1,
+    "layers": {
+     "REJECT": 4
+    }
+   },
+   "crossed_boundary": {
+    "tests": 2430,
+    "sole": 196,
+    "layers": {
+     "REJECT": 2430
+    }
+   },
+   "different_clause": {
+    "tests": 1919,
+    "sole": 15,
+    "layers": {
+     "REJECT": 1919
+    }
+   },
+   "discourse_marker": {
+    "tests": 153,
+    "sole": 13,
+    "layers": {
+     "REJECT": 134,
+     "DEFER": 19
+    }
+   },
+   "focus_scope": {
+    "tests": 531,
+    "sole": 30,
+    "layers": {
+     "REJECT": 531
+    }
+   },
+   "group_punctuation": {
+    "tests": 625,
+    "sole": 63,
+    "layers": {
+     "REJECT": 625
+    }
+   },
+   "morphology": {
+    "tests": 701,
+    "sole": 54,
+    "layers": {
+     "REJECT": 701
+    }
+   },
+   "motion_verb_argument": {
+    "tests": 16,
+    "sole": 4,
+    "layers": {
+     "REJECT": 8,
+     "DEFER": 8
+    }
+   },
+   "multiple_direct_subjects": {
+    "tests": 309,
+    "sole": 23,
+    "layers": {
+     "REJECT": 267,
+     "DEFER": 42
+    }
+   },
+   "nonfinite_clause": {
+    "tests": 327,
+    "sole": 41,
+    "layers": {
+     "REJECT": 138,
+     "DEFER": 189
+    }
+   },
+   "output_annotation": {
+    "tests": 2,
+    "sole": 0,
+    "layers": {
+     "REJECT": 2
+    }
+   },
+   "parser_disagreement": {
+    "tests": 352,
+    "sole": 143,
+    "layers": {
+     "DEFER": 339,
+     "REJECT": 13
+    }
+   },
+   "place_apposition_left_behind": {
+    "tests": 3,
+    "sole": 0,
+    "layers": {
+     "REJECT": 3
+    }
+   },
+   "reference_group": {
+    "tests": 839,
+    "sole": 107,
+    "layers": {
+     "REJECT": 675,
+     "DEFER": 164
+    }
+   },
+   "relative_clause_left_behind": {
+    "tests": 10,
+    "sole": 3,
+    "layers": {
+     "REJECT": 4,
+     "DEFER": 6
+    }
+   },
+   "sentence_initial_conjunction": {
+    "tests": 3,
+    "sole": 1,
+    "layers": {
+     "REJECT": 3
+    }
+   },
+   "uncertain_capital": {
+    "tests": 74,
+    "sole": 0,
+    "layers": {
+     "DEFER": 17,
+     "REJECT": 57
+    }
+   },
+   "uncertain_lowercase": {
+    "tests": 1193,
+    "sole": 100,
+    "layers": {
+     "DEFER": 161,
+     "REJECT": 1032
+    }
+   }
+  },
+  "torn_dates": {
+   "ALLOW": {
+    "tests": 0,
+    "sentences": 0
+   },
+   "DEFER": {
+    "tests": 1,
+    "sentences": 1
+   },
+   "REJECT": {
+    "tests": 5,
+    "sentences": 2
+   }
+  }
+ }
+}
