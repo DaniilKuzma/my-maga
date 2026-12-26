@@ -1,6 +1,7 @@
 """Задача 6 (research/validity.md §16): the count from the labels of Задачи 4 and 5 and the signals of scripts/validity_signals.py.
 
   python scripts/validity_selection.py main      -> outputs/validity/selection/result.json
+  python scripts/validity_selection.py tables    the tables of research/validity.md §17
 """
 from __future__ import annotations
 
@@ -166,5 +167,74 @@ def main_result():
     print("written", {k: (x["tests"], round(x["sum_of_weights"])) for k, x in out["weights"].items()})
 
 
+NAMES = {"all": "всё", "ALLOW": "**ALLOW**", "ALLOW+DEFER": "ALLOW ∪ DEFER", "rules": "правила без повторного разбора", "reparse": "только повторный разбор", "udpipe": "только UDPipe",
+         "ALLOW&udpipe": "ALLOW и UDPipe", "ALLOW&guards": "ALLOW и стражи S3", "delta=ALLOW": "ΔLP, охват как у ALLOW", "delta=ALLOW+DEFER": "ΔLP, охват как у ALLOW ∪ DEFER", "yandex": "YandexGPT"}
+RULES = {  # code: (the feature of Russian or the reason of the check, what the rule does)
+    "crossed_boundary": ("обороты и части предложения обособлены знаками", "не переносить через запятую, тире, скобку, кавычку"),
+    "different_clause": ("порядок слов свободен внутри клаузы, но не между ними", "группа только при сказуемом главной клаузы"),
+    "clause_membership": ("то же, для дополнительных позиций", "группа и всё, что она пересекает, — одна клауза"),
+    "group_punctuation": ("обособленный оборот внутри группы требует парных знаков", "не переносить группу со знаком внутри"),
+    "uncertain_lowercase": ("прописная в начале предложения скрывает, имя это или нет", "не понижать букву у знаменательного слова"),
+    "capitalization_conflict": ("имя собственное совпадает с обычным словом", "риск, если у первого слова есть обычное прочтение"),
+    "reference_group": ("местоимение согласуется с тем, что стоит раньше", "риск, если в группе есть отсылка"),
+    "morphology": ("роль выражена падежом, а не местом", "подлежащее — именительный, дополнение — винительный"),
+    "multiple_direct_subjects": ("два именительных при одном сказуемом", "риск: разбор ненадёжен"),
+    "focus_scope": ("«не», «только», «даже» относятся к слову справа", "не переносить через частицу"),
+    "nonfinite_clause": ("в причастном и деепричастном обороте порядок жёстче", "риск, если группа внутри оборота"),
+    "discourse_marker": ("вводное слово обособлено и стоит на своём месте", "риск, если рядом «однако», «например»"),
+    "adjacent_modifier_left_behind": ("оборот стоит сразу после своего слова", "риск, если за группой «, который» или причастие"),
+    "relative_clause_left_behind": ("придаточное стоит сразу после своего слова", "риск, если за группой относительное слово"),
+    "parser_disagreement": ("проверка результата, а не правило языка", "после переноса связь группы должна сохраниться")}
+
+
+def cell(x, digits=0, sign=False):
+    if x is None:
+        return "мало данных"
+    a, b, c_ = (f"{100 * y:{'+' if sign else ''}.{digits}f}".replace(".", ",").replace("-", "−") for y in x)
+    return f"{a} [{b}; {c_}]"
+
+
+def ratio(x):
+    return "—" if x is None else "{} [{}; {}]".format(*(f"{y:.2f}".replace(".", ",") for y in x))
+
+
+def tables():
+    """[lines] of the tables of §17: the selections, the second parse, the layers, the rules for QA and for NER, torn dates."""
+    r, counts = (json.loads((OUT / name).read_text(encoding="utf-8")) for name in ("result.json", "codes.json"))
+    main, second = r["readings"]["main"], r["readings"]["second"]
+    out = [["| Корпус | Отбор | Охват | Точность тестов | Полнота тестов | **Точность ошибок** | **Полнота ошибок** | Точность ошибок, второе чтение |", "|---|---|---|---|---|---|---|---|"]]
+    for corpus, title in TITLES.items():
+        for name, label in NAMES.items():
+            if name in main[corpus]:
+                x = main[corpus][name]
+                out[-1].append(f"| {title} | {label} | " + " | ".join(cell(x[q]) for q in s.QUANTITIES) + f" | {cell(second[corpus][name]['error_precision'])} |")
+    out.append(["| Корпус | Брак среди убранных | Брак в ALLOW | Точность тестов, п. п. | Полнота тестов, п. п. | Точность ошибок, п. п. | Полнота ошибок, п. п. |", "|---|---|---|---|---|---|---|"])
+    for corpus, title in TITLES.items():
+        d, x = main[corpus]["rules"]["difference"], r["reparse_main"][corpus]
+        back = [d[q] and [-d[q][0], -d[q][2], -d[q][1]] for q in ("test_precision", "test_recall", "error_precision", "error_recall")]  # ALLOW minus the rules alone
+        out[-1].append(f"| {title} | {cell(x['removed']['share'])} | {cell(x['ALLOW']['share'])} | " + " | ".join(cell(y, 1, True) for y in back) + " |")
+    label = {"generator": "решение генератора", "rules": "правила без повторного разбора", "reparse": "повторный разбор", "udpipe": "UDPipe", "delta": "ΔLP, трети", "yandex": "YandexGPT", "control": "случайные части (контроль)"}
+    out.append(["| Корпус | Полуширина «по исходу», п. п. | Слои | Вся ширина | Только от меток |", "|---|---:|---|---|---|"])
+    for corpus, title in TITLES.items():
+        x = r["layers"][corpus]["1500"]
+        out[-1] += [f"| {title} | {100 * x['half_width_by_outcome']:.2f} | ".replace(".", ",") + f"{label[k]} | {ratio(x[k]['full'])} | {ratio(x[k]['labels_only'])} |" for k in label if k in x]
+    for kind, corpora in (("QA", QA), ("NER", ("NER",))):
+        codes, other = r[f"codes_main"][kind]["codes"], r["codes_second"][kind]["codes"]
+        total = lambda code, q: sum(counts[k]["codes"].get(code, {}).get(q, 0) for k in corpora)
+        head = ["| Особенность языка | Правило | Код | Отсекает тестов | Брак среди них | Единственный код: тестов (размечено) | Брак | Брак, второе чтение |", "|---|---|---|---:|---|---:|---|---|"]
+        for code in sorted((k for k in RULES if codes[k]["any"]["tests"] >= 20 and (kind == "QA" or codes[k]["sole"]["tests"] >= 20)), key=lambda k: -total(k, "tests")):
+            x, y = codes[code], other[code]
+            head.append(f"| {RULES[code][0]} | {RULES[code][1]} | `{code}` | {total(code, 'tests')} | {cell(x['any']['share'])} | {total(code, 'sole')} ({x['sole']['tests']}) | {cell(x['sole']['share'])} | {cell(y['sole']['share'])} |")
+        a, b = r["codes_main"][kind]["ALLOW"], r["codes_second"][kind]["ALLOW"]
+        head.append(f"| для сравнения | — | ALLOW | {sum(counts[k]['layers']['ALLOW'] for k in corpora)} | {cell(a['share'])} | — | — | {cell(b['share'])} |")
+        out.append(head)
+    out.append(["| Корпус | ALLOW: тестов (предложений) | DEFER | REJECT | Размечено в ALLOW / брак | Размечено всего / брак |", "|---|---:|---:|---:|---:|---:|"])
+    for corpus, title in TITLES.items():
+        x, y = counts[corpus]["torn_dates"], r["torn_main"][corpus]
+        out[-1].append(f"| {title} | " + " | ".join(f"{x[g]['tests']} ({x[g]['sentences']})" for g in ("ALLOW", "DEFER", "REJECT")) + f" | {y['ALLOW']['tests']} / {y['ALLOW']['not_valid']} | "
+                       f"{sum(y[g]['tests'] for g in ('ALLOW', 'DEFER', 'REJECT'))} / {sum(y[g]['not_valid'] for g in ('ALLOW', 'DEFER', 'REJECT'))} |")
+    return out
+
+
 if __name__ == "__main__":
-    {"main": main_result}[sys.argv[1]]()
+    {"main": main_result, "tables": lambda: print("\n\n".join("\n".join(x) for x in tables()))}[sys.argv[1]]()

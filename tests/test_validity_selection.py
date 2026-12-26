@@ -50,6 +50,16 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual([signals.sole(row(*x)) for x in ((["morphology"], True), (["morphology"], False), (["parser_disagreement"], False), (["a", "b"], True), ([], True))],
                          ["morphology", None, "parser_disagreement", None, None])
 
+    def test_the_document_and_the_second_way(self):
+        import json
+        from scripts import validity_selection as v
+        text = v.ROOT.joinpath("research/validity.md").read_text(encoding="utf-8")
+        got = v.tables()
+        self.assertEqual(len(got), 6)
+        self.assertEqual([line for x in got for line in x if line not in text], [])
+        again = json.loads((v.OUT / "recount.json").read_text(encoding="utf-8"))["largest_disagreement"]
+        self.assertTrue(all(x < 1e-9 for k, x in again.items() if k.endswith("value")))
+
 
 if __name__ == "__main__":
     unittest.main()
